@@ -1,0 +1,324 @@
+2026-12-19T18:43:08.216939+08:00
+Windows-11-10.0.26100-SP0
+vault_test  exit=0  PASS
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --headless --script tests/vault_test.gd
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS recovery, write rollback, proximity, exchange and replay
+
+expedition_test  exit=0  PASS
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --headless --script tests/expedition_test.gd
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS permanent path: desk
+PASS permanent path: well
+PASS permanent path: sign
+PASS permanent path: cache
+PASS permanent path: pipe
+PASS permanent path: valve
+PASS permanent path: spring
+PASS permanent path: sign2
+PASS permanent path: note
+PASS permanent path: camp
+PASS permanent path: berry
+PASS permanent path: leak
+PASS permanent path: vent
+PASS permanent path: frost
+PASS permanent path: view
+PASS permanent path: storm
+PASS permanent path: wind
+PASS permanent path: plume
+PASS all monsters on open cells
+PASS walk to (42.0, 118.0)
+PASS make agreement
+PASS walk to (39.0, 107.0)
+PASS ice opens crossing
+PASS walk to (39.0, 99.0)
+PASS xia crosses with player
+PASS walk to (60.0, 87.0)
+PASS walk to (56.0, 78.0)
+PASS Xia turns winch under live combat
+PASS walk to (54.0, 67.0)
+PASS walk to (44.0, 53.0)
+PASS walk to (19.0, 49.0)
+PASS walk to (30.0, 36.0)
+PASS walk to (30.0, 30.0)
+PASS walk to (41.0, 14.0)
+PASS actual sample
+PASS walk to (50.0, 39.0)
+PASS walk to (54.0, 76.0)
+PASS walk to (35.0, 118.0)
+PASS arrival and handoff
+PASS load outcome
+Route true time=92.9999999999986 trust=7 events=[{ "id": "team1", "time": 0, "pos": (41.0, 118.0), "text": "夏芒同行 · 共同署名 · 体力 35 时提醒", "xia": true }, { "id": "first", "time": 2, "pos": (40.0, 113.0), "text": "北门的兽倒下了", "xia": true }, { "id": "cover", "time": 10, "pos": (48.0, 92.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "pipe", "time": 13, "pos": (59.0, 87.0), "text": "铜管锈痕朝下，回水却停了", "xia": true }, { "id": "valve", "time": 20, "pos": (55.0, 78.0), "text": "夏芒转动绞盘，东侧浮桥升起", "xia": true }, { "id": "cover", "time": 24, "pos": (52.0, 79.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "cover", "time": 28, "pos": (55.0, 58.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "cover", "time": 36, "pos": (24.0, 52.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "note", "time": 38, "pos": (20.0, 49.0), "text": "维护簿记着制冷取水与回水闸故障", "xia": true }, { "id": "cover", "time": 46, "pos": (35.0, 21.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "sample", "time": 50, "pos": (41.0, 15.0), "text": "对照刻度，取下霜晶，证实回水停滞", "xia": true }, { "id": "cover", "time": 50, "pos": (38.0, 20.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "cover", "time": 54, "pos": (51.0, 31.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "cover", "time": 56, "pos": (51.0, 36.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "cover", "time": 62, "pos": (55.0, 58.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "pledge1", "time": 84, "pos": (30.0, 116.0), "text": "兑现了撤退约定", "xia": true }, { "id": "settled", "time": 92, "pos": (34.0, 118.0), "text": "共同署名，夏芒收下霜晶，获得两份干粮与术式研习资格", "xia": true }] hp=55
+PASS permanent path: desk
+PASS permanent path: well
+PASS permanent path: sign
+PASS permanent path: cache
+PASS permanent path: pipe
+PASS permanent path: valve
+PASS permanent path: spring
+PASS permanent path: sign2
+PASS permanent path: note
+PASS permanent path: camp
+PASS permanent path: berry
+PASS permanent path: leak
+PASS permanent path: vent
+PASS permanent path: frost
+PASS permanent path: view
+PASS permanent path: storm
+PASS permanent path: wind
+PASS permanent path: plume
+PASS all monsters on open cells
+PASS walk to (22.0, 100.0)
+PASS walk to (13.0, 68.0)
+PASS walk to (19.0, 49.0)
+PASS walk to (33.0, 22.0)
+PASS single clue needs a safe window
+PASS vent works on spring alone
+PASS walk to (41.0, 14.0)
+PASS actual sample
+PASS walk to (13.0, 76.0)
+PASS walk to (35.0, 118.0)
+PASS arrival and handoff
+PASS load outcome
+Route false time=86.9599999999998 trust=0 events=[{ "id": "note", "time": 22, "pos": (19.0, 50.0), "text": "维护簿记着制冷取水与回水闸故障", "xia": false }, { "id": "sample", "time": 42, "pos": (41.0, 15.0), "text": "霜结泄压，取下霜晶，证实回水停滞", "xia": false }, { "id": "first", "time": 83, "pos": (34.0, 118.0), "text": "北门的兽倒下了", "xia": false }, { "id": "settled", "time": 86, "pos": (34.0, 118.0), "text": "霜晶已存驿站，调查归档，获得两份干粮与术式研习资格", "xia": false }] hp=6
+PASS melt brings player to bank
+PASS no water no wet
+PASS wet/freeze and immunity
+PASS available dodge, not already immune
+PASS dodge invulnerability
+PASS partner rescue
+PASS player rescue
+PASS defeat protects key item
+PASS repeat defeat no duplication
+PASS recovery exactly once
+PASS pledge stays binding
+PASS manual winch under attack
+PASS temporary pressure seal
+PASS pressure seal expires
+PASS cannot bypass pressure
+PASS combat solution using melee hits
+TOTAL pass=87 fail=0
+
+combat_test  exit=0  PASS
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --headless --script tests/combat_test.gd
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS no target does not consume energy
+PASS unknown spells cannot be cast
+PASS insufficient energy
+PASS fire orb launches
+PASS cooldown rejects repeated input
+PASS charge and travel precede fire damage
+PASS in-flight checkpoint
+PASS flight and cooldown survive load
+PASS fire center, splash and out-of-range damage differ
+PASS three burn ticks and wet extinguishing
+PASS fire kill uses normal drop path
+PASS dead targets cannot drop twice
+PASS house blocks target lock
+PASS chain jumps once per target with falloff
+PASS lightning interrupts charge
+PASS wet conductor gains damage and fourth link
+PASS wind launches
+PASS wind shatters ice and cuts only the corridor once
+PASS wind dispels thorns and pushes back
+PASS defensive wind still targets an incoming thorn after caster death
+PASS world tick resolves the parry before contact
+PASS combo first cut
+PASS third cut finishes ordinary enemy
+PASS frontal slash glances off a charging boar
+PASS sidestep bypasses charge armor
+PASS finisher breaks ordinary armor and interrupts the rush
+PASS upgrades strengthen melee
+PASS upgrades strengthen magic
+PASS thorn opens with a single shot
+PASS second volley is a telegraphed fan
+PASS elite telegraphs before charging
+PASS elite rush prepares second strike
+PASS king stops at the warned strike point
+PASS dodge avoids stomp
+PASS first encounter waits outside the inn
+PASS first encounter telegraph can be countered with fire
+PASS first fire strike wins without harm and grants real loot
+COMBAT pass=37 fail=0
+
+experience_test  exit=0  PASS
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --headless --script tests/experience_test.gd
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS speech is not an order: 不要跟我走
+PASS speech is not an order: 你说守住这里是什么意思？
+PASS speech is not an order: 能不能不要撤退
+PASS speech is not an order: 我开机关
+PASS speech is not an order: 你守得住吗？
+PASS speech is not an order: 别开机关
+PASS speech is not an order: 我说‘撤’了吗？
+PASS explicit guard order
+PASS low HP reminder keeps companion
+PASS first trip honored
+PASS duplicate retreat no points
+PASS later failure scored independently
+PASS walking home resolves only retreat history
+PASS walking out wounded cannot farm retreat trust
+PASS walking home and withdrawal cannot double claim
+PASS actual field contact before reporting
+PASS cancel fieldwork before delivery
+PASS autonomous return and sourced observation
+PASS real wild foraging while player idle
+PASS no duplicate gathering
+PASS first charge starts
+PASS leaving gate does not freeze charge
+PASS cannot talk across closed terrain
+PASS chest is unique
+PASS bad write rolls back unlock
+PASS hidden magic survives restart
+PASS guardian protects rare accessory
+PASS fought and defeated elite
+PASS equipped frost plume changes dodge
+PASS invalid logical snapshot rejected
+PASS retains last valid after bad snapshot
+PASS previous journey settled
+PASS exactly one active bounty
+PASS returning player walks to river
+PASS repeat ice bridge
+PASS second adventure reaches bounty
+PASS elite killed, remote redemption refused
+PASS new boss ore recovered
+PASS reward pending across restart, old pact kept
+PASS walk back from hunt
+PASS claim without duplicating crystal
+PASS two ore consumed, no repeated upgrade
+PASS next hunt varies, no payout exploit
+PASS saves new target and growth
+EXPERIENCE pass=44 fail=0
+
+slot_test  exit=0  PASS
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --headless --script tests/slot_test.gd
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS write schema 1 test snapshot
+PASS legacy save migrates, identity and inventory retained
+PASS slot two starts clean
+PASS relaunch selected slot while paused
+PASS return to original without overwriting
+PASS lifecycle pause clears input
+SLOT failures=0
+
+network_test  exit=0  PASS
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --headless --script tests/network_test.gd
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS real party formed using isolated save
+PASS four Uvicorn Mock endpoints listening on loopback
+PASS reject URL credentials, plain HTTP, provider key and header injection
+PASS bad account rejected before plan
+PASS authenticated mock handshake
+PASS invalid replacement preserves last connection
+PASS cancel pending handshake
+PASS HTTP response cached while paused, world untouched
+PASS wrong JSON types rejected in all ten response fields
+PASS mock cannot self-label as cloud
+PASS isolated usage validator binds typed counters to exact request
+PASS normal Chinese allowed, fabricated handoff blocked
+PASS genuine questions about progress pass local filtering
+PASS counterfeit settlement and markup cannot piggyback on questions
+PASS resume consumes exactly one intent
+PASS companion reached valve, turned handle and opened bridge
+PASS automatic event cannot preempt explicit chat
+PASS request still pending before cancellation
+PASS in-flight cancellation
+PASS reload drops queued intent
+PASS revalidation preserves newer local order
+PASS illegal action
+PASS wrong version
+PASS timeout with active movement and save (7539 ms)
+PASS connection refused, current plan preserved
+PASS offline questions and negations never issue orders
+PASS offline local rule action
+PASS automatic decline retains plan for eight game seconds
+PASS real-time event cooldown prevents repeated requests
+PASS manual chat bypasses event cooldown
+PASS manual command accepted during cooldown
+PASS stale scout target is rejected
+PASS Mock scout proposal triggers plan but not receipt
+PASS Mock scout real path, evidence and restart
+PASS stale gather target is rejected
+PASS Mock gather proposal triggers plan but not receipt
+PASS Mock gather real path, evidence and restart
+PASS cover plan does not inflict damage before local execution
+PASS Mock cover inflicts real damage and records event
+PASS request goal changes from water investigation to active bounty
+PASS Mock subprocesses closed
+Mock only, no live model. Failures: 0
+
+gateway  exit=0  PASS
+tmp\gateway\.venv\Scripts\python.exe -m unittest discover -s gateway -v
+test_auth_and_validation_before_charge (test_app.GatewayTests.test_auth_and_validation_before_charge) ... ok
+test_budget_reserved_before_simultaneous_dispatch (test_app.GatewayTests.test_budget_reserved_before_simultaneous_dispatch) ... ok
+test_cloud_contract_and_usage (test_app.GatewayTests.test_cloud_contract_and_usage) ... ok
+test_cloud_disabled_without_config (test_app.GatewayTests.test_cloud_disabled_without_config) ... ok
+test_cloud_v2_receipt_is_bound_and_bill_matches_ledger (test_app.GatewayTests.test_cloud_v2_receipt_is_bound_and_bill_matches_ledger) ... ok
+test_duplicate_account_limit_and_restart (test_app.GatewayTests.test_duplicate_account_limit_and_restart) ... ok
+test_handshake_auth_integrity_no_bill (test_app.GatewayTests.test_handshake_auth_integrity_no_bill) ... ok
+test_invalid_model_output_is_charged_but_never_executed (test_app.GatewayTests.test_invalid_model_output_is_charged_but_never_executed) ... ok
+test_mock_actions_and_binding (test_app.GatewayTests.test_mock_actions_and_binding) ... ok
+test_mock_explicit_orders_and_autonomy_are_distinct (test_app.GatewayTests.test_mock_explicit_orders_and_autonomy_are_distinct) ... ok
+test_mock_timeout_and_recovery (test_app.GatewayTests.test_mock_timeout_and_recovery) ... ok
+test_normal_chinese_dialog_and_rejected_fabrications (test_app.GatewayTests.test_normal_chinese_dialog_and_rejected_fabrications) ... ok
+test_progress_questions_cannot_smuggle_settlement_claims (test_app.GatewayTests.test_progress_questions_cannot_smuggle_settlement_claims) ... ok
+test_timeout_and_unknown_usage_preserve_budget (test_app.GatewayTests.test_timeout_and_unknown_usage_preserve_budget) ... ok
+test_uvicorn_loopback_mock (test_app.GatewayTests.test_uvicorn_loopback_mock) ... ok
+test_world_actor_and_account_concurrency (test_app.GatewayTests.test_world_actor_and_account_concurrency) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.870s
+
+OK
+
+interruption  exit=0  PASS
+python tools/interruption.py
+Snapshot acknowledged; force-stopping child PID 63404
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS restart after forced termination
+
+
+touch_run  exit=0  PASS
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --script tests/touch_run.gd --fixed-fps 30 --resolution 1280x720 --disable-vsync --quit-after 9000 -- fast
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+scene 01-title t=0.0 p=(39.0, 120.0) x=(42.0, 118.0) page=title
+scene 02-inn t=3.4 p=(39.0, 120.0) x=(42.0, 118.0) page=
+scene 03-pact t=4.3 p=(41.36185, 118.1985) x=(42.0, 118.0) page=invite
+scene 04-fire t=6.2 p=(39.50739, 116.4609) x=(40.68241, 117.1675) page=
+scene 05-ford t=10.7 p=(39.00137, 107.7495) x=(39.00356, 109.1283) page=
+scene 06-learn t=13.9 p=(40.83987, 98.6545) x=(40.59734, 100.0252) page=storm
+scene 07-bolt t=15.6 p=(43.57053, 94.58289) x=(42.90133, 95.77236) page=
+scene 08-wind t=29.7 p=(9.446868, 88.45657) x=(10.53764, 89.30492) page=wind
+Wind target within range: true
+scene 09-gale t=35.2 p=(26.31157, 91.99949) x=(24.95861, 91.99821) page=
+scene 10-map t=35.7 p=(26.31157, 91.99949) x=(24.95861, 91.99821) page=map
+scene 11-scout t=44.7 p=(53.41319, 88.44158) x=(57.97579, 87.77882) page=
+scene 12-winch t=52.0 p=(57.81604, 78.82829) x=(55.07091, 78.16066) page=
+scene 13-vent t=84.1 p=(32.83009, 22.71801) x=(34.40865, 22.71499) page=
+scene 14-sample t=87.4 p=(40.77806, 14.64446) x=(40.57158, 16.22777) page=frost
+scene 15-settlement t=126.9 p=(34.30132, 117.8509) x=(32.96146, 117.646) page=end
+scene 16-journal t=127.1 p=(34.30132, 117.8509) x=(32.96146, 117.646) page=journal
+scene 17-bounty t=127.9 p=(34.30132, 117.8509) x=(32.96146, 117.646) page=
+PASS live route, onscreen controls, multi-touch, combat, partner, handoff, study, forced lifecycle notifications, restore. frames=4505 shots=0
+
+performance  exit=0  PASS
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --script tests/profile.gd --resolution 1280x720 --disable-vsync --quit-after 1500
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Windows rendered 6 enemies + companion / (1280.0, 720.0) 60fps cap. Spells=13 peak FX=8
+n=900 mean_ms=16.67 median_ms=16.66 p95_ms=16.74 p99_ms=17.00 worst_ms=20.40 effective_fps=60.00
+PASS desktop frame sample
+
+APK SHA-256 e1e43ae164a8e63d1d60d2f0068058b7cf311486b3a470cdc01ad54b480080e6
+PASS APK CRC, license notices, no assets/tests or keystore
+Input manifest SHA-256 6bed00023ad26b5df40bfd7c5e79635c8018a3082e63690c9661ab10d49d8fb0

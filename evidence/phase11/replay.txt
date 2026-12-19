@@ -1,0 +1,25 @@
+APK resource replay on desktop, no Android VM. e1e43ae164a8e63d1d60d2f0068058b7cf311486b3a470cdc01ad54b480080e6
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --main-pack tmp\ph11\verify-pack.zip --script tests/touch_run.gd --fixed-fps 30 --resolution 1600x720 --disable-vsync --quit-after 9000 -- fast
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+scene 01-title t=0.0 p=(39.0, 120.0) x=(42.0, 118.0) page=title
+scene 02-inn t=3.4 p=(39.0, 120.0) x=(42.0, 118.0) page=
+scene 03-pact t=4.3 p=(41.36185, 118.1985) x=(42.0, 118.0) page=invite
+scene 04-fire t=6.2 p=(39.50739, 116.4609) x=(40.68241, 117.1675) page=
+scene 05-ford t=10.7 p=(39.00137, 107.7495) x=(39.00356, 109.1283) page=
+scene 06-learn t=13.9 p=(40.83987, 98.6545) x=(40.59734, 100.0252) page=storm
+scene 07-bolt t=15.6 p=(43.57053, 94.58289) x=(42.90133, 95.77236) page=
+scene 08-wind t=29.7 p=(9.446868, 88.45657) x=(10.53764, 89.30492) page=wind
+Wind target within range: true
+scene 09-gale t=35.2 p=(26.31157, 91.99949) x=(24.95861, 91.99821) page=
+scene 10-map t=35.7 p=(26.31157, 91.99949) x=(24.95861, 91.99821) page=map
+scene 11-scout t=44.7 p=(53.41319, 88.44158) x=(57.97579, 87.77882) page=
+scene 12-winch t=52.0 p=(57.81604, 78.82829) x=(55.07091, 78.16066) page=
+scene 13-vent t=84.1 p=(32.83009, 22.71801) x=(34.40865, 22.71499) page=
+scene 14-sample t=87.4 p=(40.77806, 14.64446) x=(40.57158, 16.22777) page=frost
+scene 15-settlement t=126.9 p=(34.30132, 117.8509) x=(32.96146, 117.646) page=end
+scene 16-journal t=127.1 p=(34.30132, 117.8509) x=(32.96146, 117.646) page=journal
+scene 17-bounty t=127.9 p=(34.30132, 117.8509) x=(32.96146, 117.646) page=
+PASS live route, onscreen controls, multi-touch, combat, partner, handoff, study, forced lifecycle notifications, restore. frames=4505 shots=0

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string] $Project = "$PSScriptRoot\..\game",
-    [string] $Apk = "$PSScriptRoot\..\dist\MountainTraveler-Phase1.apk",
+    [string] $Apk = "$PSScriptRoot\..\dist\Phase1.1\MountainTraveler-Phase1.1.apk",
     [string] $ToolRoot = "$PSScriptRoot\..\tmp\android",
     [switch] $Prepare,
     [switch] $Stock

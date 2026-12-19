@@ -53,3 +53,8 @@ git -C tmp/art/cc0 checkout 0476a561d5e6da477d5d2de2e738f0595754adbb -- Assets/N
 - [Noto Sans SC 可变字体](https://github.com/google/fonts/tree/main/ofl/notosanssc) 来自 Google Fonts，2026-12-19 获取。保留原字体，运行时选择字重。SIL OFL 1.1 见 [OFL.txt](../game/OFL.txt)。[Godot 引擎许可](../game/GodotLicense.txt) 和 [第三方声明](../game/GodotThirdParty.txt) 一起进入 APK。
 - 开场远景 `game/summit.png` 由内置图像生成工具基于本项目原创文字描述生成。2026-12-19 生成一张，采用一张，未提供外部参考图。画面为夏日山谷、覆雪的山顶育种庭和背向观者的两位旅人。引擎叠加阴影、中文标题和交互按钮。该图单独登记，未将其列入 CC0 素材包。工具未返回单次费用或精确人工适配时长。
 - 图标 `game/icon.svg`、按钮图形、地图、粒子和战斗预警以本项目代码绘制。使用的源文件摘要见 [inputs.sha256](../evidence/inputs.sha256)。
+
+## Phase 1.1 探索与法术
+
+- `game/tiles/Chest.png` 沿用 Pixel-Boy 和 AAA 的 Ninja Adventure 素材包，源文件为 [Items/Treasure/BigTreasureChest.png](https://github.com/MarioLDD/Kuroshiro-adventure/blob/0476a561d5e6da477d5d2de2e738f0595754adbb/Assets/NinjaAdventure/Items/Treasure/BigTreasureChest.png)，CC0。复制后逐字节比对一致，运行时选取开合帧。
+- 火球、连雷、风刃、爆裂与预警由本项目绘制，见 [spell_art.gd](../game/spell_art.gd)。四段新增法术音效由 [spell_sound.py](../tools/spell_sound.py) 使用 NumPy 和 SciPy 合成，无外部采样。文件校验见 [本版输入摘要](../evidence/phase11/inputs.sha256)。

@@ -1,0 +1,50 @@
+2026-12-19T18:19:04+08:00 target emulator-5578 (Mid) API 28 on independent adb port 5047
+2026-12-19T18:19:04+08:00 wait-for-device
+2026-12-19T18:19:04+08:00 exit 0 
+2026-12-19T18:19:04+08:00 shell getprop sys.boot_completed
+2026-12-19T18:19:11+08:00 exit 0 
+2026-12-19T18:19:21+08:00 shell getprop sys.boot_completed
+2026-12-19T18:19:22+08:00 exit 0 
+2026-12-19T18:19:32+08:00 shell getprop sys.boot_completed
+2026-12-19T18:19:33+08:00 exit 0 
+2026-12-19T18:19:43+08:00 shell getprop sys.boot_completed
+2026-12-19T18:19:45+08:00 exit 0 
+2026-12-19T18:19:55+08:00 shell getprop sys.boot_completed
+2026-12-19T18:20:01+08:00 exit 0 
+2026-12-19T18:20:11+08:00 shell getprop sys.boot_completed
+2026-12-19T18:20:29+08:00 exit 0 
+2026-12-19T18:20:39+08:00 shell getprop sys.boot_completed
+2026-12-19T18:20:46+08:00 exit 0 1
+2026-12-19T18:20:46+08:00 shell getprop ro.build.version.sdk
+2026-12-19T18:20:55+08:00 exit 0 28
+2026-12-19T18:20:55+08:00 shell getprop ro.build.display.id
+2026-12-19T18:21:00+08:00 exit 0 sdk_phone_x86_64-userdebug 9 PSR1.180720.012 4923214 test-keys
+2026-12-19T18:21:00+08:00 shell getprop ro.opengles.version
+2026-12-19T18:21:05+08:00 exit 0 196609
+2026-12-19T18:21:05+08:00 shell wm size
+2026-12-19T18:21:20+08:00 exit 0 Physical size: 540x960
+2026-12-19T18:21:20+08:00 shell pm path org.mountaintraveler.snowgarden
+2026-12-19T18:21:37+08:00 exit 0 package:/data/app/org.mountaintraveler.snowgarden-Gxq0JROPg3znnNBUigfiGQ==/base.apk
+2026-12-19T18:21:41+08:00 dumpsys package org.mountaintraveler.snowgarden versionCode=1 minSdk=24 targetSdk=35
+versionName=0.1.0
+firstInstallTime=2026-12-19 03:50:32
+lastUpdateTime=2026-12-19 03:55:55
+User 0: ceDataInode=115057 installed=true hidden=false suspended=false stopped=false notLaunched=false enabled=0 instant=false virtual=false
+2026-12-19T18:21:41+08:00 shell am start -W -n org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+2026-12-19T18:22:55+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+
+ThisTime: 65940
+
+TotalTime: 65940
+
+WaitTime: 69252
+
+Complete
+2026-12-19T18:23:16+08:00 baseline-0.png 21493
+2026-12-19T18:23:36+08:00 baseline-1.png 22644
+2026-12-19T18:24:00+08:00 baseline-2.png 23142
+2026-12-19T18:24:22+08:00 baseline-3.png 65238

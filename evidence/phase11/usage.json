@@ -1,0 +1,35 @@
+[
+  {
+    "request_id": "654f87fb412cf17d6b1af603",
+    "model": "deepseek-v4.1-flash",
+    "created_utc": "2026-12-19 10:25:12",
+    "status": "ok",
+    "prompt": 461,
+    "cached": 0,
+    "completion": 24,
+    "reasoning": 0,
+    "elapsed_ms": 1992
+  },
+  {
+    "request_id": "f485071ae31d2961a9e89f40",
+    "model": "deepseek-v4.1-flash",
+    "created_utc": "2026-12-19 10:25:14",
+    "status": "ok",
+    "prompt": 453,
+    "cached": 0,
+    "completion": 21,
+    "reasoning": 0,
+    "elapsed_ms": 2425
+  },
+  {
+    "request_id": "2e88cf12bc927f7fb48d2b52",
+    "model": "deepseek-v4.1-flash",
+    "created_utc": "2026-12-19 10:27:45",
+    "status": "ok",
+    "prompt": 461,
+    "cached": 0,
+    "completion": 20,
+    "reasoning": 0,
+    "elapsed_ms": 3098
+  }
+]

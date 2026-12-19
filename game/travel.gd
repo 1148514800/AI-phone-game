@@ -15,9 +15,22 @@ func _init(path = "user://journey"):
 	s = vault.restore()
 	if s.is_empty():
 		s = fresh()
+	# Additive schema migration. No reset of unique items, learned history or time.
+	var legacy=s.schema==1
+	s.merge({"skills":["fire"],"spell_cd":0.0,"spell_total":1.0,"missiles":[],"effects":[],
+		"power":0,"tips":{},"task_id":"","task_time":0.0,"ai_cool":0.0,"readings":{},
+		"trip":1,"answered":false,"hunt":0,"hunt_state":"","hunt_target":"","field_kit":false,
+		"save_hint":legacy,"retreat_dispute":false,"seen_sites":{},"story11":false})
+	s.merge({"in_field":s.p.pos.y<110,"warned_outside":false,"task_start":s.clock})
+	s.merge({"retreat_armed":s.p.hp>s.limit and s.x.hp>s.limit})
+	s.schema=2
+	if legacy:
+		s.answered=false
+		s.retreat_dispute=s.conflict=="没能及时撤回"
+		if s.retreat_dispute: s.conflict=""
 
 func fresh():
-	return {"world":Crypto.new().generate_random_bytes(12).hex_encode(),"schema":1,"clock":0.0,
+	return {"world":Crypto.new().generate_random_bytes(12).hex_encode(),"schema":2,"clock":0.0,
 	"p":body(HOME,100),"x":body(CAMP,82),"energy":100.0,"water":3,"food":3,"pack":[],
 	"desk":[],"xia_pack":[],"events":[],"done":{},"trust":0,"conflict":"","joined":false,
 	"mode":"idle","pledge":"","limit":35,"warned":false,"plan":1,"loot":{},"monsters":[],
@@ -26,7 +39,24 @@ func fresh():
 	"share":false,"caught":false,"owned":false,"expedition":0,"route":"","rank":0}
 
 func together(distance=5.0):
-	return s.joined and s.x.hp>0 and s.x.pos.distance_to(s.p.pos)<=distance
+	return s.joined and s.x.hp>0 and in_reach(s.x.pos,distance)
+
+func in_reach(pos,distance):
+	return s.p.pos.distance_to(pos)<=distance
+
+func close_trip(dead=false):
+	if s.joined and s.warned and not s.answered and s.warned_outside:
+		s.trust+=-1 if dead else 1
+		s.retreat_dispute=dead
+		record("pledge%d"%s.trip,"没能及时撤回" if dead else "兑现了撤退约定",true)
+	if s.in_field or s.warned:
+		s.trip+=1
+		s.plan+=1
+	s.warned=false
+	s.warned_outside=false
+	s.in_field=false
+	s.answered=false
+	s.retreat_armed=false
 
 func record(id,what,seen=false,where=null):
 	s.events.append({"id":id,"time":int(s.clock),"pos":(s.p.pos if where==null else where).round(),"text":what,"xia":seen})
@@ -55,7 +85,7 @@ func meet(share: bool,limit: int):
 	if s.sample and not s.paid:
 		notice.emit("先交接本次样本，之后可以重新约定。","")
 		return false
-	if s.joined or s.x.pos.distance_to(s.p.pos)>2.5 or s.x.hp<=0:
+	if s.joined or not in_reach(s.x.pos,2.5) or s.x.hp<=0 or s.p.hp<=0:
 		return false
 	if s.trust<0 and not share:
 		notice.emit("夏芒想先把上次的分歧说清。请约定共同署名。","")
@@ -65,14 +95,20 @@ func meet(share: bool,limit: int):
 	s.joined=true
 	s.plan+=1
 	s.warned=false
+	s.warned_outside=false
+	s.answered=false
+	s.task_id=""
+	s.task_time=0.0
+	s.ai_cool=0.0
 	s.mode="follow"
 	s.limit=limit
+	s.retreat_armed=s.p.hp>limit and s.x.hp>limit
 	s.pledge="共同署名" if share else "样本归驿"
-	var note="与夏芒约定继续勘察山谷" if s.paid else "与夏芒约定查清支渠，%s，体力低于%d提醒撤退"%[s.pledge,limit]
+	var note="与夏芒继续勘察山谷" if s.paid else "夏芒同行 · %s · 体力 %d 时提醒"%[s.pledge,limit]
 	return commit(before,"team%d"%s.expedition,note,true)
 
 func at_desk():
-	return s.p.pos.distance_to(DESK)<2.5
+	return s.p.hp>0 and in_reach(DESK,2.4)
 
 func finish(share):
 	if not at_desk() or not s.sample or s.paid or not "frost" in s.pack:
@@ -83,6 +119,7 @@ func finish(share):
 	if share and not s.joined:
 		return false
 	var prev = s.duplicate(true)
+	close_trip()
 	s.pack.erase("frost")
 	s.share=share
 	if share:

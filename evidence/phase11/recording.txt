@@ -1,0 +1,30 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+scene 01-title t=0.0 p=(39.0, 120.0) x=(42.0, 118.0) page=title
+scene 02-inn t=3.4 p=(39.0, 120.0) x=(42.0, 118.0) page=
+scene 03-pact t=4.3 p=(41.36185, 118.1985) x=(42.0, 118.0) page=invite
+scene 04-fire t=6.2 p=(39.50739, 116.4609) x=(40.68241, 117.1675) page=
+scene 05-ford t=10.7 p=(39.00137, 107.7495) x=(39.00356, 109.1283) page=
+scene 06-learn t=14.0 p=(40.83987, 98.6545) x=(40.59734, 100.0252) page=storm
+scene 07-bolt t=15.6 p=(43.57053, 94.58289) x=(42.90133, 95.77236) page=
+scene 08-wind t=29.8 p=(9.446868, 88.45657) x=(10.5605, 89.26386) page=wind
+Wind target within range: true
+scene 09-gale t=35.2 p=(26.31157, 91.99949) x=(24.96105, 91.99821) page=
+scene 10-map t=35.7 p=(26.31157, 91.99949) x=(24.96105, 91.99821) page=map
+scene 11-scout t=44.7 p=(53.41319, 88.44158) x=(57.7147, 87.97457) page=
+scene 12-winch t=52.0 p=(57.81604, 78.82829) x=(55.0666, 78.19065) page=
+scene 13-vent t=84.1 p=(32.83009, 22.71801) x=(34.40777, 22.71632) page=
+scene 14-sample t=87.4 p=(40.77806, 14.64446) x=(40.50351, 16.21318) page=frost
+scene 15-settlement t=126.9 p=(34.30132, 117.8509) x=(32.96252, 117.6467) page=end
+scene 16-journal t=127.0 p=(34.30132, 117.8509) x=(32.96252, 117.6467) page=journal
+scene 17-bounty t=127.8 p=(34.30132, 117.8509) x=(32.96252, 117.6467) page=
+PASS live route, onscreen controls, multi-touch, combat, partner, handoff, study, forced lifecycle notifications, restore. frames=4508 shots=17
+--------------------------------------------------------------------------------
+Done recording movie at path: game/../tmp/ph11/expedition.avi
+4509 frames at 30 FPS (movie length: 00:02:30:09), recorded in 00:01:55 (130% of real-time speed).
+CPU render time: 7.87 seconds (average: 1.75 ms/frame)
+GPU render time: 2.20 seconds (average: 0.49 ms/frame)
+Encoding time: 50.75 seconds (average: 11.26 ms/frame)
+--------------------------------------------------------------------------------

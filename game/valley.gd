@@ -17,8 +17,12 @@ const POINTS={
 	"leak":[Vector2(25,38),"冷泉"],
 	"vent":[Vector2(33,22),"泄压槽"],
 	"frost":[Vector2(41,14),"霜晶水尺"],
-	"view":[Vector2(59,18),"旧观景台"]
+	"view":[Vector2(59,18),"旧观景台"],
+	"storm":[Vector2(41,98),"雷纹宝箱"],
+	"wind":[Vector2(9,88),"风蚀宝箱"],
+	"plume":[Vector2(64,16),"霜羽宝箱"]
 }
+const CHESTS=["storm","wind","plume"]
 const SPRINGS=["well","spring","leak","camp"]
 const ENEMIES=[[32,90,0],[48,92,1],[62,90,0],[16,79,0],[13,67,1],[59,78,0],[52,79,1],[39,63,0],[55,58,1],[23,52,0],[17,46,1],[60,46,0],[51,32,0],[51,36,1],[35,21,1],[44,18,0],[40,11,1],[59,21,0]]
 # Linear spines with open basins, three lateral crossings and hidden spurs.
@@ -67,7 +71,9 @@ func _init():
 						var q=c+Vector2i(x,y)
 						if x*x+y*y<=2: roads[q]=true
 						if x*x+y*y<27: clear[q]=true
-	for pos in POINTS.values():
+	for key in POINTS:
+		if key in CHESTS: continue
+		var pos=POINTS[key]
 		for i in range(-4,5):
 			for j in range(-4,5):
 				clear[Vector2i(pos[0])+Vector2i(i,j)]=true
@@ -103,7 +109,9 @@ func _init():
 					tree(x,y)
 			elif not roads.has(q) and rng.randf()<0.068:
 				var near=false
-				for site in POINTS.values():
+				for key in POINTS:
+					if key in CHESTS: continue
+					var site=POINTS[key]
 					if site[0].distance_to(Vector2(q))<2: near=true
 				if not near and y<108 and not spawns.has(q):
 					tree(x,y)
@@ -138,6 +146,17 @@ func _init():
 			"pipe","valve","frost","vent":
 				for i in range(4): prop(p.x+i*2-3,p.y-1,"Pipes",6,0,2,1)
 				prop(p.x,p.y,"House",0,19,3,3)
+	# Carve only these glades after laying out v1.0 terrain, keeping legacy
+	# snapshots and random decoration stable elsewhere.
+	var glades={}
+	for c in [Vector2i(41,98),Vector2i(13,92),Vector2i(11,90),Vector2i(9,88),Vector2i(64,16),Vector2i(62,18)]:
+		for i in range(-2,3):
+			for j in range(-2,3):
+				var q=c+Vector2i(i,j)
+				glades[q]=true
+				walls.erase(q)
+				grove.erase(q)
+	props=props.filter(func(a):return not (a[1]=="Nature" and glades.has(Vector2i(a[0]))))
 	for q in walls:
 		if nav.is_in_boundsv(q): nav.set_point_solid(q,true)
 	props.sort_custom(func(a,b):return a[0].y<b[0].y)
@@ -169,6 +188,19 @@ func refresh(s):
 func open(pos):
 	var q=Vector2i(pos.round())
 	return nav.is_in_boundsv(q) and not nav.is_point_solid(q)
+
+func visible(a,b):
+	if not open(a) or not open(b): return false
+	var last=Vector2i(a.round())
+	var steps=ceili(a.distance_to(b)*5)
+	for i in range(1,steps+1):
+		var next=Vector2i(a.lerp(b,float(i)/steps).round())
+		if next==last: continue
+		if nav.is_point_solid(next): return false
+		if next.x!=last.x and next.y!=last.y:
+			if nav.is_point_solid(Vector2i(last.x,next.y)) and nav.is_point_solid(Vector2i(next.x,last.y)): return false
+		last=next
+	return true
 
 func step_to(pos,target):
 	var a=Vector2i(pos.round())

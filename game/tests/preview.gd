@@ -41,6 +41,8 @@ func capture():
 	g.s.p.pos=Vector2(40,16)
 	g.s.x.pos=Vector2(40,18)
 	await shot("snow")
+	root_game.music.stop()
+	await create_timer(0.25).timeout
 	root_game.queue_free()
 	await process_frame
 	quit()

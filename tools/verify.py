@@ -1,4 +1,4 @@
-"""Windows desktop tests for Phase 1. No accounts, device or external network needed."""
+"""Windows desktop tests for Phase 1.1. No accounts, device or external network needed."""
 from pathlib import Path
 import hashlib
 import datetime
@@ -10,11 +10,11 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-output = Path('evidence')
-output.mkdir(exist_ok=True)
+output = Path('evidence/phase11')
+output.mkdir(exist_ok=True,parents=True)
 engine = Path('tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe')
 python = Path('tmp/gateway/.venv/Scripts/python.exe')
-apk = Path('dist/MountainTraveler-Phase1.apk')
+apk = Path('dist/Phase1.1/MountainTraveler-Phase1.1.apk')
 session = [datetime.datetime.now().astimezone().isoformat(), platform.platform()]
 failures = []
 
@@ -29,21 +29,27 @@ def test(name, args, marker):
     if not ok:
         failures.append(name)
     print(status, flush=True)
-    session.extend([status, subprocess.list2cmdline([str(a) for a in args]), report])
+    session.extend([status, subprocess.list2cmdline([str(a) for a in args]).replace(sys.executable,'python'), report.replace('\r','')])
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-for script, marker in [('vault_test', 'PASS recovery'), ('expedition_test', 'TOTAL pass=80 fail=0'),
+for script, marker in [('vault_test', 'PASS recovery'), ('expedition_test', 'TOTAL pass=87 fail=0'),
+                       ('combat_test', 'COMBAT pass=37 fail=0'),
+                       ('experience_test','EXPERIENCE pass=44 fail=0'),
+                       ('slot_test','SLOT failures=0'),
                        ('network_test', 'Failures: 0')]:
     test(script, [engine,'--path','game','--headless','--script',f'tests/{script}.gd'], marker)
-test('gateway', [python,'-m','unittest','discover','-s','gateway','-v'], 'Ran 11 tests')
+test('gateway', [python,'-m','unittest','discover','-s','gateway','-v'], 'Ran 16 tests')
 test('interruption', [sys.executable,'tools/interruption.py'], 'PASS restart')
 test('touch_run', [engine,'--path','game','--script','tests/touch_run.gd','--fixed-fps','30',
-                   '--resolution','1280x720','--disable-vsync','--quit-after','6500','--','fast'],
+                   '--resolution','1280x720','--disable-vsync','--quit-after','9000','--','fast'],
      'PASS live route')
+test('performance', [engine,'--path','game','--script','tests/profile.gd',
+                     '--resolution','1280x720','--disable-vsync','--quit-after','1500'],
+     'PASS desktop frame sample')
 if apk.exists():
     session.append('APK SHA-256 '+digest(apk))
     with zipfile.ZipFile(apk) as archive:

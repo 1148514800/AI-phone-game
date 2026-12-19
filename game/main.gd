@@ -25,6 +25,7 @@ var muted=false
 var song=""
 var sound_bank={}
 var snapshot_path="user://journey"
+var second=false
 var paused=false
 var facing=Vector2.ZERO
 
@@ -39,41 +40,82 @@ func _ready():
 		RenderingServer.viewport_set_render_direct_to_screen(get_viewport().get_viewport_rid(),true)
 		get_viewport().size_changed.connect(orient_emulator_canvas)
 		orient_emulator_canvas()
-	g=Game.new(snapshot_path)
+	var last=snapshot_path+".slot"
+	second=FileAccess.file_exists(last) and FileAccess.get_file_as_string(last)=="2"
+	g=Game.new(snapshot_path+("-second" if second else ""))
 	add_child(ai)
 	add_child(land)
 	add_child(hud)
 	add_child(music)
 	hud.setup(self)
 	land.setup(g,hud.font)
-	g.notice.connect(toast)
-	g.panel.connect(show_page)
-	g.sound.connect(play)
-	g.decision.connect(func(prompt):
-		if ai.url!="" and ai.pending.is_empty() and g.together(6): ai.request(g,prompt))
-	ai.reply.connect(func(text):
-		ai_line=text
-		toast(text,"click"))
+	bind_world()
 	for i in 2:
 		var f=LineEdit.new()
 		f.z_index=6
 		f.add_theme_font_override("font",hud.font)
 		f.add_theme_font_size_override("font_size",23)
-		f.max_length=180
+		f.max_length=256 if i==1 else 180
 		f.virtual_keyboard_enabled=true
 		f.secret=i==1
+		f.context_menu_enabled=true
+		f.clear_button_enabled=true
 		f.visible=false
 		f.text_submitted.connect(func(_txt):hide_keyboard())
 		add_child(f)
 		fields.append(f)
 	music.finished.connect(func():music.play())
 	set_song()
+	open_journey()
+
+func bind_world():
+	g.notice.connect(toast)
+	g.panel.connect(show_page)
+	g.sound.connect(play)
+	g.decision.connect(on_event)
+	if not ai.reply.is_connected(on_reply): ai.reply.connect(on_reply)
+
+func on_event(prompt):
+	if ai.ready_for_plan() and ai.pending.is_empty() and g.together(8):
+		g.brain_busy=ai.request(g,prompt,true)
+
+func on_reply(value):
+	ai_line=value
+	toast(value,"click")
+
+func open_journey():
 	if g.vault.damaged: show_page("damaged")
-	elif g.vault.recovered: toast("最近一次存档损坏，已恢复有效记录","")
 	elif not g.s.get("begun",false): show_page("title")
 	else: show_page("pause")
+	if g.vault.recovered and not g.vault.damaged: toast("已恢复上一份有效记录","")
+
+func switch_journey():
+	if not g.vault.damaged and not g.save(): return
+	ai.invalidate()
+	ai_line=""
+	remaining=0.0
+	second=not second
+	var marker=FileAccess.open(snapshot_path+".slot",FileAccess.WRITE)
+	if marker==null:
+		second=not second
+		toast("无法保存旅程选择","")
+		return
+	marker.store_string("2" if second else "1")
+	marker.close()
+	g=Game.new(snapshot_path+("-second" if second else ""))
+	land.g=g
+	land.map=g.map
+	land.update_camera()
+	hud.g=g
+	hud.route_time=-1.0
+	share=true
+	limit=35
+	bind_world()
+	set_song()
+	open_journey()
 
 func set_song():
+	if DisplayServer.get_name()=="headless": return
 	var name_="village" if g.s.p.pos.y>105 else "trail"
 	if name_==song: return
 	song=name_
@@ -82,7 +124,7 @@ func set_song():
 	music.play()
 
 func play(id):
-	if id=="" or muted: return
+	if id=="" or muted or DisplayServer.get_name()=="headless": return
 	if not sound_bank.has(id): sound_bank[id]=load("res://audio/"+id+".wav")
 	var audio=AudioStreamPlayer.new()
 	audio.stream=sound_bank[id]
@@ -93,7 +135,7 @@ func play(id):
 
 func toast(text,sfx):
 	message=text
-	remaining=4.4
+	remaining=3.1
 	play(sfx)
 
 func hide_keyboard():
@@ -113,6 +155,7 @@ func show_page(id):
 	for i in fields.size():
 		var f=fields[i]
 		f.release_focus()
+		f.text=""
 		f.visible=id=="network" or (id=="chat" and i==0)
 		if id=="network":
 			f.text=ai.url if i==0 else ai.token
@@ -125,6 +168,7 @@ func show_page(id):
 func _notification(what):
 	if g==null or not is_node_ready(): return
 	if what==NOTIFICATION_APPLICATION_PAUSED or what==NOTIFICATION_APPLICATION_FOCUS_OUT or what==NOTIFICATION_WM_CLOSE_REQUEST:
+		if paused: return
 		paused=true
 		ai.invalidate()
 		if page!="title": show_page("pause")
@@ -134,6 +178,10 @@ func _notification(what):
 		paused=false
 		music.stream_paused=muted
 	elif what==NOTIFICATION_WM_GO_BACK_REQUEST:
+		if page in ["network","chat"] and (fields[0].has_focus() or fields[1].has_focus()):
+			for f in fields: f.release_focus()
+			hide_keyboard()
+			return
 		back()
 
 func back():
@@ -150,6 +198,7 @@ func _process(delta):
 	remaining=maxf(0,remaining-delta)
 	if page=="":
 		ai.poll(g)
+		g.brain_busy=not ai.pending.is_empty()
 		facing=direction()
 		var left=minf(delta,0.1)
 		while left>0 and page=="":
@@ -166,12 +215,12 @@ func _input(e):
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode==KEY_ESCAPE: back()
 		elif page=="":
-			var shortcuts={KEY_SPACE:"dash",KEY_E:"use",KEY_Q:"water",KEY_R:"ice",KEY_M:"map",KEY_TAB:"team",KEY_H:"eat",KEY_B:"journal",KEY_J:"attack"}
+			var shortcuts={KEY_SPACE:"dash",KEY_E:"use",KEY_Q:"water",KEY_R:"ice",KEY_M:"map",KEY_TAB:"team",KEY_H:"eat",KEY_B:"journal",KEY_J:"attack",KEY_F:"fire",KEY_K:"bolt",KEY_L:"gale"}
 			if e.keycode in shortcuts: action(shortcuts[e.keycode])
 		elif page=="title" and e.keycode==KEY_ENTER: action("begin")
 	if e is InputEventScreenTouch or (e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT):
 		var idx=e.index if e is InputEventScreenTouch else 99
-		if not e.pressed:
+		if not e.pressed or (e is InputEventScreenTouch and e.canceled):
 			if idx==joystick: joystick=-1; stick=Vector2.ZERO
 			if idx==held: held=-1
 			return
@@ -197,12 +246,20 @@ func action(id):
 			s.begun=true
 			show_page("")
 			g.save()
-			toast("盛夏的山顶在落雪。去问问橙衣的夏芒。","click")
-		"close": show_page("")
+			toast("你是新来的旅人。帮折枝驿找回山泉。","click")
+		"close":
+			if page=="pause": s.save_hint=false
+			show_page("")
 		"save":
 			if g.save(): toast("行程已保存","success")
-		"quit": 
+		"quit":
 			if g.save(): get_tree().quit()
+		"switch": switch_journey()
+		"fire","bolt","gale": g.spell(id)
+		"forge":
+			if g.forge(): show_page("")
+		"bounty":
+			if g.bounty(): show_page("")
 		"attack": g.slash(s.p,true)
 		"dash": g.dodge(direction())
 		"water","ice": g.cast(id=="ice")
@@ -214,19 +271,22 @@ func action(id):
 		"pledge": share=not share
 		"limit": limit=20 if limit==35 else 35
 		"join":
-			if g.meet(true if s.paid else share,limit): show_page("")
+			if g.meet(true if s.paid else share,limit):
+				show_page("")
+				remaining=0.0
+				g.scout.speak(g,"北门有兽！用火球，我掩护你。" if not s.paid and g.by_id("gate")!=null and g.by_id("gate").hp>0 else "我想再找找泉水的线索。" if not s.paid else "去接悬赏吧，看看谁先找到它。")
 		"solo":
 			s.solo=true
 			show_page("")
 		"team":
 			if s.joined: show_page("team")
-			elif g.near(s.x.pos,2.4): show_page("invite")
+			elif g.in_reach(s.x.pos,2.4): show_page("invite")
 			else: toast("夏芒在折枝驿等你，走近她商量行程","")
 		"leave":
 			ai.invalidate()
 			g.leave()
 			show_page("")
-		"follow","hold","assist","retreat":
+		"follow","hold","assist","retreat","cover","scout","gather":
 			ai.invalidate()
 			g.order(id)
 			show_page("")
@@ -248,25 +308,34 @@ func action(id):
 				s.upgrade=id.trim_prefix("learn_")
 				if g.commit(before,"study","研习了"+("引水远引" if id=="learn_water" else "霜结延时"),g.together()): show_page("")
 		"rest":
+			if not g.at_desk(): return
+			var before=s.duplicate(true)
+			g.close_trip()
 			s.p.hp=100
 			if g.together(): s.x.hp=82
 			s.water=3
 			s.food=maxi(s.food,3)
-			g.save()
-			show_page("")
-			toast("休整完毕 · 体力、水囊与干粮已补充","heal")
+			if g.commit(before,"","休整完毕 · 体力、水囊与干粮已补充"): show_page("")
 		"send":
 			var text=fields[0].text
+			if text.strip_edges()=="": return
 			show_page("")
 			ai.request(g,text)
 			if not ai.pending.is_empty(): toast("夏芒正在考虑，行动照常","")
+		"local":
+			ai.configure("","")
+			ai_line=""
+			show_page("pause")
+		"usb": fields[0].text="http://127.0.0.1:8787"
 		"connect":
 			if ai.configure(fields[0].text,fields[1].text):
 				show_page("pause")
-				toast("已应用本次连接设置","click")
-			else: toast("仅接受 HTTPS 网关或本机回环地址","")
+				ai_line=""
+				toast(ai.status_text(),"click")
+			else: toast("请填 HTTPS 网关和测试令牌，勿填供应商密钥","")
 		"cancel":
 			ai.invalidate()
+			s.ai_cool=s.clock+6.0
 			toast("已取消协商","")
 		"mute":
 			muted=not muted

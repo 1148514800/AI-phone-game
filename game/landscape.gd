@@ -12,14 +12,21 @@ var camera
 var bounds
 var ground=TileMapLayer.new()
 var details=TileMapLayer.new()
+var scenery_rows={}
 var font:Font
 var t=0.0
+var spell_art=preload("res://spell_art.gd").new()
+const CHEST=preload("res://tiles/Chest.png")
 const GOLD=Color("ffdc81")
 const INK=Color("142934")
 
 func setup(world,face):
 	g=world
 	map=g.map
+	for prop in map.props:
+		var row=int(prop[0].y)
+		if not scenery_rows.has(row): scenery_rows[row]=[]
+		scenery_rows[row].append(prop)
 	font=face
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 	var tiles=TileSet.new()
@@ -78,6 +85,10 @@ func mark(pt,c):
 	draw_colored_polygon(PackedVector2Array([p+Vector2(0,-4),p+Vector2(3,0),p+Vector2(0,4),p+Vector2(-3,0)]),INK)
 	draw_colored_polygon(PackedVector2Array([p+Vector2(0,-3),p+Vector2(2,0),p+Vector2(0,3),p+Vector2(-2,0)]),c)
 
+func scenery(s):
+	for row in range(floori(bounds.position.y),ceili(bounds.end.y)):
+		if scenery_rows.has(row): scenery_row(scenery_rows[row],s)
+
 func _draw():
 	if g==null: return
 	var s=g.s
@@ -111,19 +122,7 @@ func _draw():
 			var p=ford*16+Vector2(fmod(j*109+t*6,700)-350,sin(j*27)*14)
 			if absf(p.x-ford.x*16)>30 and not map.bridges.has(Vector2i((p/16).round())):
 				draw_line(p,p+Vector2(4,0),Color(1,1,1,0.38+0.26*sin(t*2+j)),1)
-	for prop in map.props:
-		var at=prop[0]
-		if not bounds.has_point(at): continue
-		var tex=prop[1]
-		var src=prop[2]
-		var pos=Vector2(at.x*16-src.size.x/2,at.y*16-src.size.y+9)
-		var dst=Rect2(pos,src.size)
-		var shade=Color.WHITE
-		if tex=="Nature":
-			shade=Color("eaf4f4") if at.y<30 else Color(0.95,1,0.98)
-			if (dst.has_point(camera*16) or dst.has_point(s.x.pos*16)) and at.y>camera.y: shade.a=0.52
-		if tex=="House" and src.size.y>=64 and dst.has_point(camera*16): shade.a=0.6
-		draw_texture_rect_region(TEX[tex],dst,src,shade)
+	scenery(s)
 	if s.done.has("valve"):
 		for j in 7:
 			var z=Vector2(33+j,117)*16
@@ -133,6 +132,16 @@ func _draw():
 		var p=Valley.POINTS[key][0]
 		if not bounds.has_point(p): continue
 		var done=s.done.has(key) or (key=="frost" and s.sample)
+		if key in Valley.CHESTS:
+			var tint={"storm":Color("ffed82"),"wind":Color("87ffbf"),"plume":Color("baefff")}[key]
+			if not done:
+				draw_circle(p*16,17,Color(tint,0.27+0.11*sin(t*4)))
+				for j in 8:
+					var off=Vector2(sin(9*j+t*2)*12,-fmod(t*13+j*11,31))
+					draw_rect(Rect2(p*16+off,Vector2.ONE*1.7),tint)
+			draw_texture_rect_region(CHEST,Rect2(p*16-Vector2(12,16),Vector2(24,24)),Rect2(16 if done else 0,0,16,16))
+			if not done: mark(p*16+Vector2(0,-21+sin(t*3)*2),tint)
+			continue
 		if key=="vent" and (s.get("primed") or s.get("vent_time",0)>0):
 			draw_circle(p*16,13,Color("78f9ff99"))
 			draw_arc(p*16,14,0,TAU,6,Color.WHITE,1.4)
@@ -143,10 +152,10 @@ func _draw():
 		if m.hp<=0 or not bounds.has_point(m.pos): continue
 		if m.warn>0:
 			var start=m.pos*16
-			var end=start+m.aim*(165 if m.thorn else 96)
+			var end=start+m.aim*16*m.get("reach",10.3 if m.thorn else 6.0)
 			draw_line(start,end,Color("ff532f66"),13.0)
 			draw_line(start,end,Color("fff0b2"),1.0)
-			draw_arc(start,13,0,TAU*(1-m.warn/0.81),24,Color("ffcf55"),2)
+			draw_arc(start,13,0,TAU*(1-m.warn/(m.get("tell",0.8)+0.01)),24,Color("ffcf55"),2)
 		actor(m,"thorn" if m.thorn else "boar")
 	for shot in s.shots:
 		draw_line(shot.pos*16,shot.pos*16-shot.v*1.7,Color("7b2438"),4)
@@ -157,6 +166,9 @@ func _draw():
 		var z=Valley.POINTS.valve[0]*16-Vector2(16,28)
 		draw_rect(Rect2(z,Vector2(32,4)),INK)
 		draw_rect(Rect2(z+Vector2.ONE,Vector2(30*s.channel/3,2)),GOLD)
+	spell_art.paint(self)
+	if s.mode in ["scout","gather"] and s.task_time>0 and not s.readings.has(s.task_id):
+		draw_arc(s.x.pos*16,13,0,TAU*minf(1,s.task_time/0.65),16,Color("90ffe3"),1.8)
 	for e in g.fx:
 		var z=e[0]*16
 		if e.size()==4:
@@ -165,9 +177,9 @@ func _draw():
 			draw_line(e[3]*16,z,col,1+e[1]*4)
 			for j in 8: draw_circle(z+Vector2.RIGHT.rotated(j*PI/4+t)*e[1]*36,1.5,col)
 		else:
-			var pos=z+Vector2(-7,-30+e[1]*28)
-			draw_string_outline(font,pos,e[2],0,-1,9,3,INK)
-			draw_string(font,pos,e[2],0,-1,9,Color("ffde9f"))
+			var pos=z+Vector2(-8+sin(z.y)*4,-42+e[1]*29)
+			draw_string_outline(font,pos,e[2],0,-1,11,3,INK)
+			draw_string(font,pos,e[2],0,-1,11,Color("ffe7a6"))
 	var snow=camera.y<32
 	for j in (96 if snow else 27):
 		var v=Vector2(fposmod(j*61+sin(t+j)*7+t*4,640)-320,fposmod(j*73+t*(15+j%7),300)-150)
@@ -196,7 +208,7 @@ func actor(a,key):
 	if a.hp<=0: row=5
 	if a.hurt>0 and sin(t*34)>0: c=Color(1,0.43,0.36,0.8)
 	if mob and a.frozen>0: c=Color("8deaef")
-	var width=24 if mob else 22
+	var width=(31 if a.get("elite",false) else 24) if mob else 22
 	draw_set_transform(p+Vector2(0,6),0,Vector2(1,0.4))
 	draw_circle(Vector2.ZERO,9,Color("18243469"))
 	draw_set_transform(Vector2.ZERO)
@@ -213,5 +225,20 @@ func actor(a,key):
 			color=Color("81f3ff")
 			draw_arc(p,13,0,TAU,6 if a.frozen>0 else 32,color,1.4)
 		draw_rect(Rect2(p-Vector2(10,22),Vector2(20,3)),INK)
-		draw_rect(Rect2(p-Vector2(9,21),Vector2(18*a.hp/(52.0 if a.thorn else 70.0),1)),color)
+		draw_rect(Rect2(p-Vector2(9,21),Vector2(18.0*a.hp/a.get("max_hp",52 if a.thorn else 70),1)),color)
 	if friend: mark(p+Vector2(0,-22),Color("6bffe0") if a.hp>0 else Color.RED)
+
+func scenery_row(props,s):
+	for prop in props:
+		var at=prop[0]
+		if not bounds.has_point(at): continue
+		var tex=prop[1]
+		var src=prop[2]
+		var pos=Vector2(at.x*16-src.size.x/2,at.y*16-src.size.y+9)
+		var dst=Rect2(pos,src.size)
+		var shade=Color.WHITE
+		if tex=="Nature":
+			shade=Color("eaf4f4") if at.y<30 else Color(0.95,1,0.98)
+			if (dst.has_point(camera*16) or dst.has_point(s.x.pos*16)) and at.y>camera.y: shade.a=0.52
+		if tex=="House" and src.size.y>=64 and dst.has_point(camera*16): shade.a=0.6
+		draw_texture_rect_region(TEX[tex],dst,src,shade)

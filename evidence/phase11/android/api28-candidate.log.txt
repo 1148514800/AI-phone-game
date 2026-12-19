@@ -1,0 +1,41 @@
+2026-12-19T18:37:28+08:00 shell am force-stop org.mountaintraveler.snowgarden
+2026-12-19T18:37:28+08:00 exit 0 
+2026-12-19T18:37:29+08:00 dumpsys package org.mountaintraveler.snowgarden versionCode=1 minSdk=24 targetSdk=35
+versionName=0.1.0
+firstInstallTime=2026-12-19 03:50:32
+lastUpdateTime=2026-12-19 03:55:55
+User 0: ceDataInode=115057 installed=true hidden=false suspended=false stopped=true notLaunched=false enabled=0 instant=false virtual=false
+2026-12-19T18:37:29+08:00 apk MountainTraveler-Phase1.1.apk bytes 94748695 sha256 7c15b1a00744c18aea4d1943f461f32aee2303ce6ee1e4896c8922ad831ca398
+2026-12-19T18:37:30+08:00 shell getprop sys.boot_completed
+2026-12-19T18:37:30+08:00 exit 0 1
+2026-12-19T18:37:30+08:00 shell getprop ro.build.version.sdk
+2026-12-19T18:37:30+08:00 exit 0 28
+2026-12-19T18:37:30+08:00 push dist\Phase1.1\MountainTraveler-Phase1.1.apk /data/local/tmp/phase11.apk
+2026-12-19T18:37:34+08:00 exit 0 dist\Phase1.1\MountainTraveler-Phase1.1.apk: 1 file pushed, 0 skipped. 22.6 MB/s (94748695 bytes in 4.002s)
+2026-12-19T18:37:34+08:00 shell pm install -r /data/local/tmp/phase11.apk
+2026-12-19T18:38:05+08:00 exit 0 Success
+2026-12-19T18:38:05+08:00 shell pm path org.mountaintraveler.snowgarden
+2026-12-19T18:38:07+08:00 exit 0 package:/data/app/org.mountaintraveler.snowgarden-TQ1Vxy9mVMlwMK15OtNtyg==/base.apk
+2026-12-19T18:38:08+08:00 dumpsys package org.mountaintraveler.snowgarden versionCode=2 minSdk=24 targetSdk=35
+versionName=0.1.1
+firstInstallTime=2026-12-19 03:50:32
+lastUpdateTime=2026-12-19 05:37:49
+User 0: ceDataInode=115057 installed=true hidden=false suspended=false stopped=true notLaunched=false enabled=0 instant=false virtual=false
+User 0:
+2026-12-19T18:38:08+08:00 same installation time retained after replacement
+2026-12-19T18:38:08+08:00 shell am start -W -n org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+2026-12-19T18:38:23+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+
+ThisTime: 13418
+
+TotalTime: 13418
+
+WaitTime: 14017
+
+Complete
+2026-12-19T18:38:42+08:00 api28-candidate-0.png 2106
+2026-12-19T18:39:02+08:00 api28-candidate-1.png 87999

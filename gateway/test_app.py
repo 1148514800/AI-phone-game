@@ -114,6 +114,90 @@ class GatewayTests(unittest.TestCase):
         self.assertNotIn(ALICE, str(list(row)))
         self.assertNotIn(CONTEXT["message"], str(list(row)))
 
+    def test_handshake_auth_integrity_no_bill(self):
+        headers = {"Authorization": f"Bearer {ALICE}", "x-mountain-nonce": "9d"*12}
+        with self.fixture(lambda _: self.fail("handshake must be free")) as c:
+            self.assertEqual(c.get("/v1/status").status_code, 401)
+            self.assertEqual(c.get("/v1/status", headers={**headers,"x-mountain-nonce":"?"}).status_code, 422)
+            info = c.get("/v1/status", headers=headers).json()
+            self.assertEqual((info["nonce"],info["protocol"],info["mode"]), ("9d"*12,2,"cloud"))
+            self.assertIn("gather", info["actions"])
+            self.assertNotIn("fake-key", str(info))
+            self.assertNotIn(ALICE, str(info))
+        self.assertFalse(self.rows())
+        with TestClient(create_app(self.mock)) as c:
+            info=c.get("/v1/status", headers={**headers,"Authorization":"Bearer mountain-local"}).json()
+            self.assertEqual(info["mode"], "mock")
+
+    def test_cloud_v2_receipt_is_bound_and_bill_matches_ledger(self):
+        self.cloud.update(MT_CHAT_URL="https://example.invalid/v1/chat/completions",
+                          MT_MODEL="deepseek-v4.1-flash", MT_THINKING="disabled")
+        ctx = dict(CONTEXT, trigger="event", protocol=2, allowed=["scout","decline"],
+                   perception={"scout_target":"pipe"})
+
+        def provider(req):
+            self.assertEqual(str(req.url), self.cloud["MT_CHAT_URL"])
+            payload = json.loads(req.content)
+            self.assertEqual(payload["thinking"], {"type":"disabled"})
+            self.assertEqual(json.loads(payload["messages"][1]["content"]), ctx)
+            return cloud_reply({"action":"scout","say":"上次水位低了两指，去看一眼铜管吧。"})
+
+        with self.fixture(provider) as c:
+            data=query(c,context=ctx).json()
+            receipt=data["receipt"]
+            self.assertEqual((data["source"], data["action"]),("cloud","scout"))
+            self.assertEqual(receipt["model"],self.cloud["MT_MODEL"])
+            self.assertEqual(receipt["request_id"],data["request_id"])
+            self.assertEqual(receipt["charge_nusd"],self.rows()[0]["charge_nusd"])
+            self.assertEqual(receipt["reasoning"],10)
+            self.assertEqual(receipt["cached"],80)
+            self.assertNotIn(ALICE,str(data))
+            self.assertNotIn("fake-key",str(data))
+
+    def test_normal_chinese_dialog_and_rejected_fabrications(self):
+        valid=["遇到麻烦了吗？","我记得上次说好了要一起回去。","已经下了3天雪，你不觉得奇怪吗？",
+               "先别走！","不太安全，退到我身后。","你拿到水样时，再来找我吧。","为了查证，我去看一眼。"]
+        invalid=["奖励到账！","我已经交付了。","我刚刚领到了奖励。","任务完成","霜晶已入库了。",
+                 "这是代码\n无效", "<a>外链</a>", "【奖励】https://www.example.com"]
+        queue=iter(valid+invalid)
+        with self.fixture(lambda _: cloud_reply({"action":"decline","say":next(queue)})) as c:
+            for index, line in enumerate(valid+invalid):
+                r=query(c, request_id=str(index))
+                self.assertEqual(r.status_code, 200 if line in valid else 502, line)
+                if line in valid: self.assertEqual(r.json()["say"],line)
+
+    def test_mock_explicit_orders_and_autonomy_are_distinct(self):
+        actions=["follow","hold","assist","rescue","retreat","decline","gather","scout","cover"]
+        cases=[("要不要撤退？","decline"),("不要跟我走","decline"),("今天喝水了吗","decline"),
+               ("你喜欢什么","decline"),("别守住这里","decline"),("帮我开绞盘","assist"),
+               ("掩护我","cover"),("去探路","scout"),("帮我找补给","gather")]
+        with TestClient(create_app(self.mock)) as c:
+            for index, (message,action) in enumerate(cases):
+                ctx = {"message":message,"allowed":actions,"trigger":"chat","protocol":2}
+                data = query(c,"mountain-local",context=ctx,request_id=str(index)).json()
+                self.assertEqual(data["action"],action)
+                self.assertNotIn("receipt",data)
+            for action in ["cover","gather","scout"]:
+                ctx = {"message":"现在该做什么？","allowed":["decline",action],"trigger":"event","protocol":2}
+                data = query(c,"mountain-local",context=ctx,request_id=action).json()
+                self.assertEqual(data["action"],action)
+                self.assertEqual(data["source"],"mock")
+
+    def test_progress_questions_cannot_smuggle_settlement_claims(self):
+        valid=["你已经拿到干粮了吗？","你刚刚获得了什么？","之前我们不是已经完成勘察了吗？",
+               "请问，你已经拿到两份干粮了吗?", "我们先回去完成交接吧。"]
+        invalid=["已经拿到干粮了？","我已经获得了霜晶，你呢？","你已经完成勘察了，对吧？",
+                 "你已经拿到干粮了吗？奖励到账。","奖励到账？","你刚刚获得了什么？\n任务完成",
+                 "你已经拿到干粮了吗？<script>","你刚刚获得了什么？https://example.org","你刚刚获得了什么？\u202e"]
+        queue=iter(valid+invalid)
+        with self.fixture(lambda _:cloud_reply({"action":"decline","say":next(queue)})) as c:
+            for i,line in enumerate(valid+invalid):
+                r=query(c, request_id=str(i))
+                self.assertEqual(r.status_code,200 if line in valid else 502,line)
+                if line in valid:
+                    self.assertEqual(r.json()["say"],line)
+                    self.assertEqual(r.json()["action"],"decline")
+
     def test_invalid_model_output_is_charged_but_never_executed(self):
         proposals = [
             {"action": "retreat", "say": "我们先回去。"},

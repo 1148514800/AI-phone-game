@@ -18,10 +18,36 @@ func read(path):
 	if digest(payload) != bytes.slice(0,32):
 		return {}
 	var data = bytes_to_var(payload)
-	if typeof(data) != TYPE_DICTIONARY or data.get("schema") != 1:
+	if typeof(data) != TYPE_DICTIONARY or not data.get("schema") in [1,2]:
 		return {}
-	if not data.has_all(["world","p","x","pack","events","done","clock","monsters","mode"]):
+	if not data.has_all(["world","clock","mode","food","energy","water","plan","joined","sample","paid","lever","channel","limit","trust","pledge","warned","conflict","upgrade","rank","route","share","roll","dodge","dash","expedition"]):
 		return {}
+	for key in ["pack","desk","xia_pack","events","monsters","shots"]:
+		if not data.get(key) is Array: return {}
+	for key in ["done","loot","ice","trough","p","x"]:
+		if not data.get(key) is Dictionary: return {}
+	for key in ["food","energy","water","clock","trust","limit","plan","channel","roll","dodge"]:
+		if typeof(data[key]) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(data[key]): return {}
+	for a in [data.p,data.x]+data.monsters:
+		if not a is Dictionary or not a.has_all(["pos","hp","cd","cast","swing","look","hurt","walk"]): return {}
+		if not a.pos is Vector2 or not a.pos.is_finite() or not a.hp is int or not a.look is Vector2: return {}
+	for m in data.monsters:
+		if not m.has_all(["id","home","warn","aim","wet","frozen","guard","rush","thorn"]): return {}
+	for e in data.events:
+		if not e is Dictionary or not e.has_all(["id","pos","time","text","xia"]): return {}
+	for shot in data.shots:
+		if not shot is Dictionary or not shot.has_all(["pos","v","life"]): return {}
+	if data.schema==2:
+		if not data.has_all(["power","spell_cd","spell_total","hunt_state","trip","hunt","hunt_target","task_id","ai_cool"]): return {}
+		for key in ["skills","missiles","effects"]:
+			if not data.get(key) is Array: return {}
+		if not "fire" in data.skills or data.spell_total<=0: return {}
+		for orb in data.missiles:
+			if not orb is Dictionary or not orb.has_all(["kind","pos","dir","age","passed","target","power","range"]): return {}
+		for e in data.effects:
+			if not e is Dictionary or not e.has_all(["pos","span","ttl","kind","ray"]): return {}
+	if data.sample and not data.paid and data.pack.count("frost")!=1: return {}
+	if data.paid and ("frost" in data.pack or data.desk.count("frost")+data.xia_pack.count("frost")!=1): return {}
 	return data
 
 func digest(payload):
@@ -57,10 +83,9 @@ func write(state):
 	if file == null:
 		return false
 	var payload = var_to_bytes(state)
-	file.store_buffer(digest(payload))
-	file.store_buffer(payload)
+	var ok=file.store_buffer(digest(payload)) and file.store_buffer(payload)
 	file.close()
-	if read(tmp).is_empty():
+	if not ok or read(tmp).is_empty() or FileAccess.get_file_as_bytes(tmp).slice(32)!=payload:
 		return false
 	var dest = folder.path_join("%012d.sav" % (seq+1))
 	if DirAccess.rename_absolute(tmp,dest) != OK:

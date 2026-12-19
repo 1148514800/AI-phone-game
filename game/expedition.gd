@@ -1,6 +1,12 @@
 extends "res://travel.gd"
 const Valley=preload("res://valley.gd")
 var map=Valley.new()
+var combat=preload("res://combat.gd").new()
+var scout=preload("res://scouting.gd").new()
+var brain_busy=false
+var save_next=false
+const NESTS=[Vector2(28,90),Vector2(57,56),Vector2(51,26)]
+const NAMES=["溪谷","松风台","雪线"]
 var checkpoint=0.0
 var fx=[]
 signal panel(id)
@@ -12,63 +18,195 @@ func _init(path="user://journey"):
 	map.refresh(s)
 	if s.monsters.is_empty():
 		for spec in Valley.ENEMIES:
-			var mob=body(Vector2(spec[0],spec[1]),52 if spec[2] else 70)
-			mob.merge({"thorn":bool(spec[2]),"home":mob.pos,"wet":0.0,"frozen":0.0,"guard":0.0,
-			"warn":0.0,"rush":0.0,"aim":Vector2.DOWN,"id":"ore%d"%s.monsters.size()})
-			s.monsters.append(mob)
+			s.monsters.append(make_enemy("ore%d"%s.monsters.size(),Vector2(spec[0],spec[1]),bool(spec[2])))
+	if not s.story11:
+		s.story11=true
+		if not s.sample and not s.paid and s.p.pos.y>=106:
+			var gate=make_enemy("gate",Vector2(39,111),false,48)
+			gate.starter=true
+			s.monsters.append(gate)
+		s.monsters.append(make_enemy("watcher",Vector2(61,18),false,145,true))
+		for ally in [s.p,s.x]:
+			if not map.open(ally.pos): ally.pos=map.safe(ally.pos)
+	for m in s.monsters:
+		if not m.has("max_hp"): m.max_hp=52 if m.thorn else 70
+	s.merge({"task_start":s.clock})
+
+func make_enemy(id,pos,thorn,hp=0,elite=false):
+	var at=map.safe(pos) if not map.open(pos) else pos
+	var mob=body(at,hp if hp>0 else (52 if thorn else 70))
+	mob.merge({"thorn":thorn,"home":at,"wet":0.0,"frozen":0.0,"guard":0.0,"elite":elite,
+		"warn":0.0,"rush":0.0,"aim":Vector2.DOWN,"id":id,"max_hp":mob.hp})
+	return mob
+
+func by_id(id):
+	for m in s.monsters:
+		if m.id==id: return m
+	return null
 
 func target():
-	if s.paid: return ["远征已归档",DESK]
-	if s.sample: return ["回折枝驿交接",DESK]
-	if s.p.pos.y>106 and not s.joined and s.expedition==0 and not s.get("solo"):
-		return ["与夏芒商量出发",s.x.pos]
+	var p=s.p.pos
+	if s.paid:
+		if s.hunt_state=="active":
+			var boss=by_id(s.hunt_target)
+			if boss!=null: return ["追击 · "+NAMES[(s.hunt-1)%3]+"兽王",boss.pos]
+		if s.hunt_state=="won": return ["回柜台领赏",DESK]
+		if s.upgrade=="": return ["回柜台研习魔法",DESK]
+		return ["柜台有新悬赏",DESK]
+	if s.sample: return ["带霜晶回驿站",DESK]
+	if p.y>115 and not s.joined and not s.get("solo") and s.expedition==0: return ["靠近橙衣的夏芒",s.x.pos]
+	if p.y>=106:
+		var gate=by_id("gate")
+		if gate!=null and gate.hp>0 and p.y>=109 and near(gate.pos,10): return ["火球击退北门兽",gate.pos]
+		if s.ice.has(0): return ["沿冰桥向北",Vector2(39,101)]
+		if p.x>30: return ["向北过溪",Vector2(39,106)]
+		return ["走西边木桥",Vector2(22,101)]
+	if not s.done.has("storm") and p.y>=93 and p.x>28:
+		return ["打开雷纹宝箱",Valley.POINTS.storm[0]]
 	if not (s.done.has("pipe") or s.done.has("note")):
-		if s.p.pos.y<75: return ["查阅旧维护簿",Valley.POINTS.note[0]]
-		return ["查看回水铜管",Valley.POINTS.pipe[0]]
-	if s.get("vent_time",0.0)<=0 and near(Valley.POINTS.vent[0],6) and not pressure_safe():
-		return ["引水霜结或清场",Valley.POINTS.vent[0]]
-	return ["到北面水尺取霜晶",Valley.POINTS.frost[0]]
+		if p.y<75 or p.x<26: return ["查找维护簿",Valley.POINTS.note[0]]
+		return ["查明断水原因",Valley.POINTS.pipe[0]]
+	if p.y>=75:
+		if p.x>46 and not s.done.has("valve"): return ["转绞盘升桥",Valley.POINTS.valve[0]]
+		if p.x>25 and p.x<=46 and not s.ice.has(1): return ["在浅槽造冰桥",Vector2(36,75)]
+		return ["过河去北岸",Vector2(54 if p.x>46 else (13 if p.x<26 else 36),69)]
+	if not pressure_safe() and p.y<=30 and s.get("locked",false):
+		return ["冻住泄压槽",Valley.POINTS.vent[0]]
+	return ["取回水尺上的霜晶",Valley.POINTS.frost[0]]
+
+func in_reach(pos,distance):
+	return near(pos,distance) and clear(s.p.pos,pos)
+
+func ore():
+	return s.pack.size()-int("frost" in s.pack)
+
+func forge():
+	if not at_desk() or s.power>=3 or ore()<2: return false
+	var before=s.duplicate(true)
+	var count=0
+	for id in s.pack.duplicate():
+		if id=="frost": continue
+		s.pack.erase(id)
+		count+=1
+		if count==2: break
+	s.power+=1
+	return commit(before,"forge%d"%s.power,"刻印 +%d · 剑与魔法变强了"%s.power,together())
+
+func bounty():
+	if not s.paid or not at_desk() or s.hunt_state=="active": return false
+	var before=s.duplicate(true)
+	close_trip()
+	if s.hunt_state=="won":
+		s.hunt_state=""
+		s.pack.append("bounty%d"%s.hunt)
+		s.food+=1
+		s.plan+=1
+		return commit(before,"reward%d"%s.hunt,"悬赏兑现 · 矿石和干粮各一份",together())
+	s.hunt+=1
+	var slot=(s.hunt-1)%3
+	s.hunt_target="chief%d"%s.hunt
+	s.hunt_state="active"
+	s.plan+=1
+	s.monsters=s.monsters.filter(func(m): return not m.id.begins_with("chief") or m.hp>0)
+	var mob=make_enemy(s.hunt_target,NESTS[slot],slot==1,145+mini(5,s.hunt)*10,true)
+	s.monsters.append(mob)
+	return commit(before,"hunt%d"%s.hunt,"接下悬赏 · 追击"+NAMES[slot]+"兽王",together())
+
+func unseal(key):
+	if not key in Valley.CHESTS or s.done.has(key) or not in_reach(Valley.POINTS[key][0],2.4): return
+	if key=="plume" and by_id("watcher").hp>0:
+		notice.emit("先击倒戴金冠的守卫","alert")
+		return
+	var prev=s.duplicate(true)
+	match key:
+		"storm": s.skills.append("bolt")
+		"wind": s.skills.append("gale")
+		"plume": s.field_kit=true
+	var msg={"storm":"学会连雷 · 近敌之间跳跃","wind":"学会风刃 · 贯穿敌群，吹散飞刺","plume":"佩戴霜羽 · 闪避耗能减半，冷却缩短"}
+	if commit(prev,key,msg[key],together()):
+		panel.emit(key)
+
+func on_kill(m,is_player):
+	if not s.loot.has(m.id) and not m.id in s.pack: s.loot[m.id]=map.safe(m.pos)
+	if not is_player: record("guard","夏芒击退了"+("棘藤" if m.thorn else "岩背兽"),true,m.pos)
+	if m.id==s.hunt_target and s.hunt_state=="active":
+		s.hunt_state="won"
+		record("won%d"%s.hunt,"击退兽王，回驿领赏",together(),m.pos)
+		notice.emit("悬赏完成 · 回柜台领赏","success")
+	elif m.id=="gate":
+		record("first","北门的兽倒下了",together(),m.pos)
+		notice.emit("走近捡矿石，两块可在柜台强化","collect")
+		if s.joined: scout.speak(self,"河对岸有光，我想去看看。")
+	elif m.id=="watcher":
+		notice.emit("霜羽宝箱的封印解开了！","success")
+	else: sound.emit("collect")
+	save_next=true
 
 func near(pos,d):
 	return s.p.pos.distance_to(pos)<=d
 
 func local_answer(message):
-	if "跟" in message: order("follow")
-	elif "守" in message: order("hold")
-	elif ("开" in message or "机关" in message) and "assist" in allowed(): order("assist")
-	elif "撤" in message: order("retreat")
-	else:
-		if s.conflict!="": return "上次署名的事，我还在意。下次请把我的名字也写上。"
-		if s.x.hp<30: return "我快撑不住了，回驿再整备吧。"
-		if s.done.has("valve") and s.events.any(func(e):return e.id=="valve" and e.xia):
-			return "我记得绞盘已经转过，东侧的桥可以走。"
-		return "我想先看铜管磨痕，再去雪线查水尺。"
-	return "就这么办。"
+	# Only unambiguous, affirmative commands can order the companion offline.
+	var line=message.strip_edges().trim_suffix("。").trim_suffix("！").trim_prefix("请")
+	var phrases={"跟我走":"follow","跟上":"follow","回来":"follow","守住这里":"hold","守在这里":"hold","原地守位":"hold",
+		"帮我开绞盘":"assist","开绞盘":"assist","你先回驿站":"retreat","你先撤":"retreat","去调查":"scout","去采集":"gather","掩护我":"cover"}
+	if phrases.has(line):
+		if order(phrases[line]): return "好，我现在就去。"
+		return "现在够不到目标，再走近些吧。"
+	if s.conflict!="": return "署名的事，我还记着。下回把我的名字也写上吧。"
+	if s.retreat_dispute: return "上次伤得太重，这次早些回去吧。"
+	if s.x.hp<30: return "我快撑不住了，回驿再整备吧。"
+	if s.paid or s.sample: return partner_goal()
+	if s.events.any(func(e):return e.id=="pipe" and e.xia): return "铜管是干的，得去水尺旁验证。"
+	return "我想亲眼看看水管里的水去了哪儿。"
 
 func can_assist():
-	return not s.done.has("valve") and near(Valley.POINTS.valve[0],8.5) and together(8)
+	var valve=Valley.POINTS.valve[0]
+	return not s.done.has("valve") and s.lever!="p" and together(8) and in_reach(valve,8.5) and s.x.pos.distance_to(valve)<=9 and clear(s.x.pos,valve)
+
+func perception():
+	return scout.sense(self)
+
+func partner_goal():
+	if s.hunt_state=="active": return "去"+NAMES[(s.hunt-1)%3]+"找到兽王，别让它冲到你身边。"
+	if s.hunt_state=="won": return "一起回驿站领赏吧。"
+	if s.paid: return "我想再接一份悬赏，试试我们的新招。"
+	if s.sample: return "把霜晶带回驿站，记得咱们的约定。"
+	return "查清山泉减水的原因，亲自查证，遵守署名约定。"
 
 func allowed():
 	var actions=["decline"]
 	if s.joined and s.x.hp>0:
+		if s.p.hp<=0:
+			if s.food>0 and together(6): actions.append("rescue")
+			return actions
 		actions.append_array(["hold","follow","retreat"])
 		if can_assist(): actions.append("assist")
-		if s.p.hp<=0 and s.food>0 and together(5): actions.append("rescue")
+		if together(8):
+			var data=perception()
+			for key in ["scout","gather","cover"]:
+				if data[key+"_target"]!="": actions.append(key)
 	return actions
 
 func order(action):
-	if action=="decline" or not action in allowed(): return
+	if action=="decline" or not action in allowed(): return false
 	s.plan+=1
-	s.mode=action
-	if s.lever!="p" or action=="assist":
+	if s.lever!="p":
 		s.channel=0.0
 		s.lever=""
-	notice.emit({"assist":"夏芒正赶往绞盘，掩护她！","hold":"夏芒就地守卫","follow":"夏芒前来会合","retreat":"夏芒先行返驿，可在手记中全队撤回","rescue":"夏芒正赶来救援"}[action],"click")
+	scout.begin(self,action)
+	if action in ["follow","hold","retreat","rescue"]:
+		notice.emit({"hold":"夏芒就地守卫","follow":"夏芒前来会合","retreat":"夏芒先行返驿","rescue":"夏芒赶来救援"}[action],"click")
+	return true
 
 func leave():
 	if s.sample and not s.paid: return
 	if not at_desk() or not together(4): return
 	var prev=s.duplicate(true)
+	close_trip()
+	s.readings.clear()
+	s.task_id=""
+	if s.lever=="x": s.lever=""
 	s.joined=false
 	s.mode="home"
 	s.plan+=1
@@ -78,22 +216,24 @@ func leave():
 func nearby():
 	var list=[]
 	for k in Valley.POINTS:
-		if near(Valley.POINTS[k][0],2.4): list.append([k,Valley.POINTS[k][1],Valley.POINTS[k][0]])
-	if (not s.joined or s.x.hp<=0) and near(s.x.pos,2.4):
+		if k in Valley.CHESTS and s.done.has(k): continue
+		if in_reach(Valley.POINTS[k][0],2.4): list.append([k,Valley.POINTS[k][1],Valley.POINTS[k][0]])
+	if (not s.joined or s.x.hp<=0) and in_reach(s.x.pos,2.4):
 		list.append(["xia","救援夏芒" if s.x.hp<=0 else "夏芒",s.x.pos])
 	for k in s.loot:
-		if near(s.loot[k],1.8): list.append([k,"找回矿石",s.loot[k]])
+		if in_reach(s.loot[k],1.8): list.append([k,"拾取矿石",s.loot[k]])
 	list.sort_custom(func(a,b):return a[2].distance_to(s.p.pos)<b[2].distance_to(s.p.pos))
 	return list
 
 func interact(key):
-	if not nearby().any(func(a):return a[0]==key): return
+	if s.p.hp<=0 or not nearby().any(func(a):return a[0]==key): return
+	if key in Valley.CHESTS: return unseal(key)
 	if key in s.loot:
 		var before=s.duplicate(true)
 		s.pack.append(key)
 		s.loot.erase(key)
 		record("recover","拾得矿石",together())
-		commit(before,"","矿石 +1")
+		commit(before,"","矿石 +1 · 够强化了，回柜台试试！" if ore()==2 and s.power<3 else "矿石 +1")
 		return
 	match key:
 		"xia":
@@ -102,6 +242,7 @@ func interact(key):
 				var prev=s.duplicate(true)
 				s.food-=1
 				s.x.hp=50
+				s.task_id=""
 				s.mode="follow"
 				s.plan+=1
 				record("aid","我用干粮救起夏芒",true)
@@ -120,6 +261,7 @@ func interact(key):
 		"cache","berry","pipe","note","view":
 			if not s.done.has(key):
 				var before=s.duplicate(true)
+				s.readings.erase(key)
 				if key in ["cache","berry"]: s.food+=2
 				if key in ["pipe","note"] and together(): s.trust+=1
 				if not commit(before,key,{"pipe":"铜管锈痕朝下，回水却停了","note":"维护簿记着制冷取水与回水闸故障","view":"从高台看见白雪只落在育种庭一带","cache":"拾得两份干粮","berry":"采到两份山莓"}[key],together()): return
@@ -130,7 +272,9 @@ func interact(key):
 		"frost":
 			if s.sample: panel.emit("result")
 			elif not (s.done.has("pipe") or s.done.has("note")): panel.emit("missing")
-			elif not pressure_safe(): panel.emit("pressure")
+			elif not pressure_safe():
+				s.locked=true
+				panel.emit("pressure")
 			else: panel.emit("frost")
 		_: panel.emit(key)
 
@@ -142,7 +286,7 @@ func pressure_safe():
 	return true
 
 func sample():
-	if s.sample or not pressure_safe() or not near(Valley.POINTS.frost[0],2.5) or not (s.done.has("pipe") or s.done.has("note")): return
+	if s.sample or not pressure_safe() or not in_reach(Valley.POINTS.frost[0],2.4) or not (s.done.has("pipe") or s.done.has("note")): return
 	var before=s.duplicate(true)
 	s.sample=true
 	s.pack.append("frost")
@@ -162,10 +306,7 @@ func retreat(dead):
 				s.loot[k]=map.safe(s.p.pos)
 				s.pack.erase(k)
 	var msg="全队失利，普通矿石留在原地" if dead else "撤回驿站，保留随身物品"
-	if s.joined and s.warned and not s.get("answered",false):
-		s.answered=true
-		s.trust+=-1 if dead else 1
-		if dead: s.conflict="没能及时撤回"
+	close_trip(dead)
 	s.p=body(HOME,100)
 	if s.joined:
 		s.x=body(CAMP,82)
@@ -173,12 +314,20 @@ func retreat(dead):
 	s.plan+=1
 	s.roll=0.0
 	s.shots.clear()
+	s.missiles.clear()
+	s.effects.clear()
+	fx.clear()
+	s.task_id=""
+	s.ai_cool=s.clock+2
+	s.readings.clear()
+	s.task_time=0.0
 	s.food=maxi(s.food,3)
 	s.water=3
 	s.energy=100.0
 	s.lever=""
 	s.channel=0.0
 	s.warned=false
+	s.answered=false
 	record("return",msg,s.joined,origin)
 	# Respawn must stay available even on storage failure.
 	if not save():
@@ -207,45 +356,24 @@ func enemy(at,d,wet=false):
 	return closest
 
 func clear(a,b):
-	for i in range(1,ceili(a.distance_to(b)*3)):
-		if not map.open(a.move_toward(b,i/3.0)): return false
-	return true
+	return map.visible(a,b)
 
 func slash(a,is_player):
-	if a.cd>0 or a.hp<=0: return
-	a.cd=0.48 if is_player else 0.83
-	a.swing=0.24
-	var hit=enemy(a.pos,2.05)
-	if hit!=null: a.look=a.pos.direction_to(hit.pos)
-	sound.emit("sword")
-	for m in s.monsters:
-		if m.hp<=0 or m.pos.distance_to(a.pos)>2.1 or not clear(a.pos,m.pos): continue
-		if a.look.dot(a.pos.direction_to(m.pos))<0.15 and a.pos.distance_to(m.pos)>0.7: continue
-		harm(m,24 if is_player else 14)
-		if m.hp<=0:
-			s.loot[m.id]=map.safe(m.pos)
-			if not is_player:
-				record("guard","夏芒击退了"+("棘藤" if m.thorn else "岩背兽"),true,a.pos)
-			sound.emit("collect")
+	combat.slash(self,a,is_player)
 
 func harm(a,n):
-	if a.hp<=0: return
-	if not a.has("id"):
-		if a.hurt>0 or (a==s.p and s.roll>0): return
-		a.hurt=0.78
-		sound.emit("hit")
-	else: a.hurt=0.16
-	a.hp=maxi(0,a.hp-n)
-	fx.append([a.pos,0.45,"-"+str(n)])
-	if a==s.x and a.hp==0:
-		s.plan+=1
-		s.mode="down"
-		notice.emit("夏芒倒地！靠近救援，或在手记中撤回。","alert")
+	combat.harm(self,a,n)
+
+func spell(id):
+	return combat.cast(self,id)
 
 func ford_index():
 	for i in 3:
 		var d=(s.p.pos-Valley.FORDS[i]).abs()
-		if d.x<=3.5 and d.y<=5.2: return i
+		if d.x>3.5 or d.y>5.2: continue
+		var offset=[2.5,3,2][i]
+		var bank=Valley.FORDS[i]+Vector2.DOWN*signf(s.p.pos.y-Valley.FORDS[i].y)*offset
+		if map.spans.get(Vector2i(s.p.pos.round()))==i or clear(s.p.pos,bank): return i
 	return -1
 
 func tell(text,sfx):
@@ -256,10 +384,10 @@ func cast(ice):
 	if s.p.hp<=0 or s.p.cast>0: return
 	if s.energy<20: return tell("稍等，精力正在恢复","")
 	var i=ford_index()
-	var vent=near(Valley.POINTS.vent[0],3.5) and not s.sample and s.get("vent_time",0.0)<=0
+	var vent=in_reach(Valley.POINTS.vent[0],3.5) and not s.sample and s.get("vent_time",0.0)<=0
 	var source=i>=0 or vent
 	for id in Valley.SPRINGS:
-		if near(Valley.POINTS[id][0],4): source=true
+		if in_reach(Valley.POINTS[id][0],4): source=true
 	if not ice and s.water<1 and not source: return tell("水囊空了，靠近浅槽或泉眼引水","")
 	var m=enemy(s.p.pos,7 if s.upgrade=="water" else 5,ice)
 	var pos
@@ -273,7 +401,7 @@ func cast(ice):
 		else:
 			s.primed=true
 			notice.emit("泄压槽蓄满了，点雪花霜结","")
-	elif i>=0 and not s.ice.has(i) and (m==null or not s.trough.has(i)):
+	elif i>=0 and not s.ice.has(i):
 		if ice and not s.trough.has(i): return tell("浅槽还干着，先引水","")
 		pos=Valley.FORDS[i]
 		if ice:
@@ -304,11 +432,12 @@ func cast(ice):
 	sound.emit("ice" if ice else "water")
 
 func dodge(dir):
-	if s.dodge>0 or s.energy<12 or s.p.hp<=0: return
-	s.dodge=1.2
+	var cost=6 if s.field_kit else 12
+	if s.dodge>0 or s.energy<cost or s.p.hp<=0: return
+	s.dodge=0.82 if s.field_kit else 1.2
 	s.roll=0.26
 	s.dash=dir.normalized() if dir.length()>0.15 else s.p.look
-	s.energy-=12.0
+	s.energy-=cost
 	sound.emit("dodge")
 
 func eat():
@@ -318,7 +447,8 @@ func eat():
 	notice.emit("干粮 -1 · 体力恢复","heal")
 
 func turn_handle(who):
-	if not s.done.has("valve") and near(Valley.POINTS.valve[0],2.5):
+	var a=s.x if who=="x" else s.p
+	if a.hp>0 and not s.done.has("valve") and a.pos.distance_to(Valley.POINTS.valve[0])<=2.4 and clear(a.pos,Valley.POINTS.valve[0]):
 		s.plan+=1
 		s.lever=who
 		s.channel=0.0
@@ -327,7 +457,7 @@ func handle(dt):
 	if s.lever=="": return
 	var partner=s.lever=="x"
 	var a=s.x if partner else s.p
-	if a.hp<=0 or a.pos.distance_to(Valley.POINTS.valve[0])>2.5:
+	if a.hp<=0 or a.pos.distance_to(Valley.POINTS.valve[0])>2.5 or not clear(a.pos,Valley.POINTS.valve[0]):
 		s.lever=""
 		return
 	if a.hurt>0: return
@@ -349,7 +479,12 @@ func handle(dt):
 func companion(dt):
 	var a=s.x
 	a.walk=false
-	if a.hp<=0: return
+	if a.hp<=0:
+		s.readings.clear()
+		s.task_id=""
+		return
+	scout.think(self)
+	if scout.work(self,dt): return
 	var dest=s.p.pos
 	var radius=1.4
 	if s.mode=="follow" and a.hurt<=0 and a.get("evade_cd",0.0)<s.clock:
@@ -380,9 +515,7 @@ func companion(dt):
 			if a.pos.distance_to(dest)<0.2:
 				a.look=Vector2.RIGHT
 				if s.lever!="x": turn_handle("x")
-				if s.lever=="":
-					s.lever="x"
-					s.channel=0.0
+				if s.lever=="": scout.finish(self)
 				return
 		"rescue": radius=0.9
 		_:
@@ -394,52 +527,20 @@ func companion(dt):
 			if foe!=null and together(2.6) and (not s.p.walk or near(foe.pos,3.5)):
 				dest=foe.pos
 				radius=1.35
-			elif can_assist() and not s.get("suggested") and s.lever=="":
-				s.suggested=true
-				notice.emit("夏芒：我去转绞盘。帮我挡一下！","click")
-				s.mode="assist"
-				s.plan+=1
-				return
 	if a.pos.distance_to(dest)>radius:
 		var dir=map.step_to(a.pos,dest)
 		move(a,dir,dt*(5.75 if s.mode=="follow" and not together(3) else 4.5))
 
 func hostile(m,dt):
-	m.walk=false
-	if m.hp<=0: return
-	for key in ["wet","guard","frozen"]: m[key]=maxf(0,m[key]-dt)
-	if m.frozen>0: return
-	var a=s.p
-	if s.joined and s.x.hp>0 and m.pos.distance_to(s.x.pos)<m.pos.distance_to(a.pos): a=s.x
-	var dist=m.pos.distance_to(a.pos)
-	if m.rush>0:
-		m.rush-=dt
-		if not move(m,m.aim,10.0*dt): m.rush=0.0
-		for who in ([s.p,s.x] if s.joined else [s.p]):
-			if m.pos.distance_to(who.pos)<0.95:
-				harm(who,19)
-		return
-	if m.warn>0:
-		m.warn-=dt
-		if m.warn<=0:
-			m.swing=0.25
-			if m.thorn: s.shots.append({"pos":m.pos,"v":m.aim*6.7,"life":1.8})
-			else: m.rush=0.60
-			m.cd=1.8 if m.thorn else 2.0
-		return
-	if dist>8 or a.hp<=0:
-		if not m.thorn and m.pos.distance_to(m.home)>0.45: move(m,map.step_to(m.pos,m.home),dt*1.7)
-		return
-	m.look=m.pos.direction_to(a.pos)
-	if m.cd<=0 and dist<(7.7 if m.thorn else 5.0) and clear(m.pos,a.pos):
-		m.aim=m.look
-		m.warn=0.8
-		if near(m.pos,8): sound.emit("alert")
-	elif not m.thorn and dist>1.5 and m.pos.distance_to(m.home)<8:
-		move(m,m.look,dt*1.55)
+	if m.get("starter",false) and not m.get("awake",false):
+		if s.p.pos.y>115 and m.hp==m.max_hp and m.wet<=0 and m.frozen<=0: return
+		m.awake=true
+	combat.hostile(self,m,dt)
 
 func tick(dt,dir,attack):
 	s.clock+=dt
+	if s.joined and s.p.hp>s.limit and s.x.hp>s.limit and not s.warned:
+		s.retreat_armed=true
 	if s.get("vent_time",0.0)>0:
 		s.vent_time=maxf(0,s.vent_time-dt)
 		if s.vent_time==0: notice.emit("泄压冰封融化了，西南的槽可以再次蓄水","")
@@ -460,7 +561,15 @@ func tick(dt,dir,attack):
 		if e[1]<0: fx.erase(e)
 	if s.p.hp>0:
 		move(s.p,s.dash if s.roll>0 else dir,dt*(11 if s.roll>0 else 3.65))
+		if s.p.walk: s.moved=true
+		if s.p.pos.y<111: s.in_field=true
+		elif s.in_field and s.p.pos.y>116 and (not s.joined or together(5)):
+			close_trip()
+			save_next=true
+		for key in Valley.CHESTS:
+			if not s.seen_sites.has(key) and in_reach(Valley.POINTS[key][0],6): s.seen_sites[key]=true
 		if attack and s.roll<=0: slash(s.p,true)
+	combat.tick(self,dt)
 	for m in s.monsters: hostile(m,dt)
 	for shot in s.shots.duplicate():
 		shot.pos+=shot.v*dt
@@ -469,13 +578,17 @@ func tick(dt,dir,attack):
 		if shot.life>0:
 			for who in ([s.p,s.x] if s.joined else [s.p]):
 				if shot.pos.distance_to(who.pos)<0.59:
-					harm(who,13)
+					harm(who,shot.get("damage",13))
 					shot.life=0.0
 		if shot.life<=0: s.shots.erase(shot)
 	if s.p.hp<=0:
 		if not together(6) or s.food==0:
 			retreat(true)
 			return
+		if s.mode!="rescue":
+			s.plan+=1
+			s.readings.clear()
+			s.task_id=""
 		s.mode="rescue"
 		s.lever=""
 		if together(1.1):
@@ -487,13 +600,17 @@ func tick(dt,dir,attack):
 			record("rescue","夏芒赶来救起我",true)
 			notice.emit("夏芒用一份干粮救起了你","heal")
 			save()
-	elif s.joined and not s.warned and (s.p.hp<=s.limit or s.x.hp<=s.limit):
+	elif s.in_field and together(7) and not s.warned and (s.p.hp<=s.limit or s.x.hp<=s.limit):
 		s.warned=true
+		s.warned_outside=s.retreat_armed
+		s.plan+=1
+		scout.speak(self,"上次说好的，该撤了。")
 		notice.emit("夏芒：到撤退线了，去火塘或回驿吧！","alert")
 		decision.emit("队伍有人受伤，请根据约定建议下一步。")
 	companion(dt)
 	handle(dt)
 	checkpoint+=dt
-	if checkpoint>=10:
+	if checkpoint>=10 or save_next:
+		save_next=false
 		checkpoint=0
 		save()

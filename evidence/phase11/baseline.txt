@@ -1,0 +1,9 @@
+python evidence/phase11/compare.py  baseline
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+boar 4.4s enemy_hp=70 player_hp=62 high_water_arrows=0
+thorn 4.4s enemy_hp=70 player_hp=74 high_water_arrows=1
+king 4.4s enemy_hp=145 player_hp=62 high_water_arrows=0
+fire 4.4s enemy_hp=70 player_hp=62 high_water_arrows=0
+frozen 4.4s enemy_hp=70 player_hp=81 high_water_arrows=0
+timed_roll 4.4s enemy_hp=145 player_hp=81 high_water_arrows=0
+end
