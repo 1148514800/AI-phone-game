@@ -1,0 +1,5 @@
+# Keep the byte-level inputs and test records in evidence/ reproducible on checkout.
+game/** -text
+gateway/** -text
+tools/** -text
+evidence/** -text

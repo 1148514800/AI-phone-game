@@ -1,0 +1,65 @@
+"""Windows desktop tests for Phase 1. No accounts, device or external network needed."""
+from pathlib import Path
+import hashlib
+import datetime
+import os
+import platform
+import subprocess
+import sys
+import zipfile
+
+root = Path(__file__).resolve().parents[1]
+os.chdir(root)
+output = Path('evidence')
+output.mkdir(exist_ok=True)
+engine = Path('tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe')
+python = Path('tmp/gateway/.venv/Scripts/python.exe')
+apk = Path('dist/MountainTraveler-Phase1.apk')
+session = [datetime.datetime.now().astimezone().isoformat(), platform.platform()]
+failures = []
+
+
+def test(name, args, marker):
+    result = subprocess.run([str(a) for a in args], stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, timeout=150, env={**os.environ, "PYTHONUTF8":"1"})
+    report = result.stdout.decode('utf-8', errors='replace')
+    ok = result.returncode == 0 and marker in report and not any(
+        m in report for m in ['ERROR:', 'FAIL ', 'WARNING:'])
+    status = f"{name}  exit={result.returncode}  {'PASS' if ok else 'FAIL'}"
+    if not ok:
+        failures.append(name)
+    print(status, flush=True)
+    session.extend([status, subprocess.list2cmdline([str(a) for a in args]), report])
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+for script, marker in [('vault_test', 'PASS recovery'), ('expedition_test', 'TOTAL pass=80 fail=0'),
+                       ('network_test', 'Failures: 0')]:
+    test(script, [engine,'--path','game','--headless','--script',f'tests/{script}.gd'], marker)
+test('gateway', [python,'-m','unittest','discover','-s','gateway','-v'], 'Ran 11 tests')
+test('interruption', [sys.executable,'tools/interruption.py'], 'PASS restart')
+test('touch_run', [engine,'--path','game','--script','tests/touch_run.gd','--fixed-fps','30',
+                   '--resolution','1280x720','--disable-vsync','--quit-after','6500','--','fast'],
+     'PASS live route')
+if apk.exists():
+    session.append('APK SHA-256 '+digest(apk))
+    with zipfile.ZipFile(apk) as archive:
+        files = archive.namelist()
+        assert archive.testzip() is None
+        assert not any('assets/tests/' in f or 'keystore' in f for f in files)
+        assert all('assets/'+n in files for n in ['GodotLicense.txt','GodotThirdParty.txt','OFL.txt'])
+        session.append('PASS APK CRC, license notices, no assets/tests or keystore')
+inputs = []
+for folder in ['game', 'gateway', 'tools']:
+    for f in sorted(Path(folder).rglob('*')):
+        if not f.is_file() or any(part in ['.godot','__pycache__','.venv'] for part in f.parts):
+            continue
+        if f.suffix in ('.sqlite3', '.env','.log','.keystore'): continue
+        inputs.append(f'{digest(f)}  {f.as_posix()}')
+(output/'inputs.sha256').write_text('\n'.join(inputs)+'\n', encoding='utf8')
+session.append('Input manifest SHA-256 '+digest(output/'inputs.sha256'))
+(output/'checks.txt').write_text('\n'.join(session)+'\n', encoding='utf8')
+sys.exit(1 if failures else 0)

@@ -1,0 +1,217 @@
+extends Node2D
+const Valley=preload("res://valley.gd")
+const TEX={
+"House":preload("res://tiles/TilesetHouse.png"),"Nature":preload("res://tiles/TilesetNature.png"),
+"Element":preload("res://tiles/TilesetElement.png"),"Pipes":preload("res://tiles/Pipes.png"),
+"Floor":preload("res://tiles/TilesetFloor.png"),"Water":preload("res://tiles/TilesetWater.png"),
+"hero":preload("res://actors/hero.png"),"xia":preload("res://actors/xia.png"),
+"boar":preload("res://actors/boar.png"),"thorn":preload("res://actors/thorn.png")}
+var g
+var map
+var camera
+var bounds
+var ground=TileMapLayer.new()
+var details=TileMapLayer.new()
+var font:Font
+var t=0.0
+const GOLD=Color("ffdc81")
+const INK=Color("142934")
+
+func setup(world,face):
+	g=world
+	map=g.map
+	font=face
+	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	var tiles=TileSet.new()
+	tiles.tile_size=Vector2i(16,16)
+	for key in ["Floor","Water","Nature","House"]:
+		var src=TileSetAtlasSource.new()
+		src.texture=TEX[key]
+		src.texture_region_size=Vector2i(16,16)
+		tiles.add_source(src)
+		for y in src.get_atlas_grid_size().y:
+			for x in src.get_atlas_grid_size().x: src.create_tile(Vector2i(x,y))
+	for layer in [ground,details]:
+		layer.tile_set=tiles
+		layer.position=Vector2(-8,-8)
+		layer.z_index=-2 if layer==ground else -1
+		add_child(layer)
+	var rng=RandomNumberGenerator.new()
+	rng.seed=4311
+	for y in range(-11,145):
+		for x in range(-22,102):
+			var q=Vector2i(x,y)
+			var snow=y<29+sin(x*0.3)*2
+			var r=rng.randf()
+			if map.water.has(q):
+				ground.set_cell(q,1,edge(q,map.water)+Vector2i(0,6))
+				if map.bridges.has(q):
+					var u=10 if not map.bridges.has(q+Vector2i.LEFT) else (12 if not map.bridges.has(q+Vector2i.RIGHT) else 11)
+					details.set_cell(q,3,Vector2i(u,16))
+				elif r<0.10 and map.water.has(q+Vector2i.UP) and map.water.has(q+Vector2i.DOWN) and not map.spans.has(q):
+					details.set_cell(q,1,Vector2i(11,rng.randi_range(2,4)))
+			elif map.roads.has(q):
+				ground.set_cell(q,0,edge(q,map.roads)+Vector2i(0,21 if snow else 7))
+			else:
+				ground.set_cell(q,0,Vector2i(1,15) if snow else Vector2i(0 if r<0.7 else (1 if r<0.89 else 3),12))
+				if r<0.15 and not map.grove.has(q):
+					var v=[Vector2i(4,11),Vector2i(1,11),Vector2i(0,11),Vector2i(5,11),Vector2i(2,11),Vector2i(1,10)]
+					details.set_cell(q,2,Vector2i(rng.randi_range(4,9),12) if snow else v[rng.randi_range(0,5)])
+	update_camera()
+
+func edge(q,data):
+	var u=0 if not data.has(q+Vector2i.LEFT) else (2 if not data.has(q+Vector2i.RIGHT) else 1)
+	var v=0 if not data.has(q+Vector2i.UP) else (2 if not data.has(q+Vector2i.DOWN) else 1)
+	return Vector2i(u,v)
+
+func update_camera():
+	var size=get_viewport_rect().size
+	scale=Vector2.ONE*3.0
+	camera=g.s.p.pos
+	position=(size*0.5-camera*48).round()
+	bounds=Rect2(camera-size/96,size/48).grow(5)
+	t=g.s.clock
+	queue_redraw()
+
+func mark(pt,c):
+	var p=pt.round()
+	draw_colored_polygon(PackedVector2Array([p+Vector2(0,-4),p+Vector2(3,0),p+Vector2(0,4),p+Vector2(-3,0)]),INK)
+	draw_colored_polygon(PackedVector2Array([p+Vector2(0,-3),p+Vector2(2,0),p+Vector2(0,3),p+Vector2(-2,0)]),c)
+
+func _draw():
+	if g==null: return
+	var s=g.s
+	for q in map.spans:
+		if not bounds.has_point(q): continue
+		var i=map.spans[q]
+		var r=Rect2(Vector2(q)*16-Vector2(8,8),Vector2(16,16))
+		if i==3:
+			if s.done.has("valve"):
+				draw_texture_rect_region(TEX.House,r,Rect2((q.x-53+10)*16,256,16,16))
+			else:
+				draw_texture_rect_region(TEX.Pipes,r,Rect2(80,16,16,16))
+		elif s.ice.has(i):
+			draw_rect(r,Color("8ae3fa"))
+			draw_texture_rect_region(TEX.Water,r,Rect2(224,16,16,16))
+			draw_line(r.position+Vector2(3,9),r.position+Vector2(10,2),Color.WHITE,1)
+			if s.ice[i]<3 and sin(t*12)>0: draw_rect(r,Color("f8a66399"))
+		else:
+			draw_rect(r,Color("388ab8ac") if s.trough.has(i) else Color("a26b52"))
+			for j in 3:
+				var z=r.position+Vector2(0,2+5*j)
+				draw_line(z,z+Vector2(16,0),Color("bdf7fb") if s.trough.has(i) else Color("76473e"),1.0)
+			if int(q.x)==int(Valley.FORDS[i].x):
+				var mid=r.get_center()
+				draw_line(mid-Vector2(3,0),mid-Vector2(0,3),Color.WHITE,1)
+				draw_line(mid-Vector2(0,3),mid+Vector2(3,0),Color.WHITE,1)
+	for i in 3:
+		var ford=Valley.FORDS[i]
+		if not bounds.has_point(ford): continue
+		for j in 42:
+			var p=ford*16+Vector2(fmod(j*109+t*6,700)-350,sin(j*27)*14)
+			if absf(p.x-ford.x*16)>30 and not map.bridges.has(Vector2i((p/16).round())):
+				draw_line(p,p+Vector2(4,0),Color(1,1,1,0.38+0.26*sin(t*2+j)),1)
+	for prop in map.props:
+		var at=prop[0]
+		if not bounds.has_point(at): continue
+		var tex=prop[1]
+		var src=prop[2]
+		var pos=Vector2(at.x*16-src.size.x/2,at.y*16-src.size.y+9)
+		var dst=Rect2(pos,src.size)
+		var shade=Color.WHITE
+		if tex=="Nature":
+			shade=Color("eaf4f4") if at.y<30 else Color(0.95,1,0.98)
+			if (dst.has_point(camera*16) or dst.has_point(s.x.pos*16)) and at.y>camera.y: shade.a=0.52
+		if tex=="House" and src.size.y>=64 and dst.has_point(camera*16): shade.a=0.6
+		draw_texture_rect_region(TEX[tex],dst,src,shade)
+	if s.done.has("valve"):
+		for j in 7:
+			var z=Vector2(33+j,117)*16
+			draw_rect(Rect2(z,Vector2(16,5)),Color("60d6ec"))
+			draw_line(z+Vector2(3,1),z+Vector2(8,1),Color.WHITE)
+	for key in Valley.POINTS:
+		var p=Valley.POINTS[key][0]
+		if not bounds.has_point(p): continue
+		var done=s.done.has(key) or (key=="frost" and s.sample)
+		if key=="vent" and (s.get("primed") or s.get("vent_time",0)>0):
+			draw_circle(p*16,13,Color("78f9ff99"))
+			draw_arc(p*16,14,0,TAU,6,Color.WHITE,1.4)
+		if not done: mark(p*16+Vector2(0,-19+sin(t*3)*2),Color("81ffff") if key in Valley.SPRINGS else GOLD)
+	for pos in s.loot.values():
+		draw_texture_rect_region(TEX.Nature,Rect2(pos*16-Vector2(8,9+sin(t*3)),Vector2(16,16)),Rect2(32,224,16,16))
+	for m in s.monsters:
+		if m.hp<=0 or not bounds.has_point(m.pos): continue
+		if m.warn>0:
+			var start=m.pos*16
+			var end=start+m.aim*(165 if m.thorn else 96)
+			draw_line(start,end,Color("ff532f66"),13.0)
+			draw_line(start,end,Color("fff0b2"),1.0)
+			draw_arc(start,13,0,TAU*(1-m.warn/0.81),24,Color("ffcf55"),2)
+		actor(m,"thorn" if m.thorn else "boar")
+	for shot in s.shots:
+		draw_line(shot.pos*16,shot.pos*16-shot.v*1.7,Color("7b2438"),4)
+		draw_circle(shot.pos*16,3,Color("ffd644"))
+	actor(s.x,"xia")
+	actor(s.p,"hero")
+	if s.lever!="":
+		var z=Valley.POINTS.valve[0]*16-Vector2(16,28)
+		draw_rect(Rect2(z,Vector2(32,4)),INK)
+		draw_rect(Rect2(z+Vector2.ONE,Vector2(30*s.channel/3,2)),GOLD)
+	for e in g.fx:
+		var z=e[0]*16
+		if e.size()==4:
+			var col=Color("e1ffff") if e[2]=="ice" else Color("5adfff")
+			draw_arc(z,3+(.45-e[1])*36,0,TAU,32,col,1.6)
+			draw_line(e[3]*16,z,col,1+e[1]*4)
+			for j in 8: draw_circle(z+Vector2.RIGHT.rotated(j*PI/4+t)*e[1]*36,1.5,col)
+		else:
+			var pos=z+Vector2(-7,-30+e[1]*28)
+			draw_string_outline(font,pos,e[2],0,-1,9,3,INK)
+			draw_string(font,pos,e[2],0,-1,9,Color("ffde9f"))
+	var snow=camera.y<32
+	for j in (96 if snow else 27):
+		var v=Vector2(fposmod(j*61+sin(t+j)*7+t*4,640)-320,fposmod(j*73+t*(15+j%7),300)-150)
+		var p=camera*16+v
+		draw_rect(Rect2(p.round(),Vector2(2,1+j%2)),Color(1,1,1,0.9) if snow else Color(1,0.93,0.62,0.7))
+
+func actor(a,key):
+	if not bounds.has_point(a.pos): return
+	var player=key=="hero"
+	var friend=key=="xia"
+	var p=(a.pos*16).round()
+	if friend and a.pos.distance_to(camera)<1.1:
+		# Keep both silhouettes readable at a shared mechanism.
+		p.x+=signf(-1 if a.pos.x<=camera.x else 1)*round((1.1-a.pos.distance_to(camera))*15)
+	var mob=not player and not friend
+	var c=Color.WHITE
+	var col=0 if a.look.y>=0 else 1
+	if absf(a.look.x)>absf(a.look.y): col=2 if a.look.x<0 else 3
+	var row=[0,1,0,2][int(t*10)%4] if a.walk else 0
+	if a.swing>0: row=3
+	if a.cast>0: row=4
+	if player and g.s.roll>0:
+		row=4
+		for j in range(1,4):
+			draw_texture_rect_region(TEX[key],Rect2(p-Vector2(11,13)-g.s.dash*j*5,Vector2(22,22)),Rect2(col*16,row*16,16,16),Color(1,1,1,0.20))
+	if a.hp<=0: row=5
+	if a.hurt>0 and sin(t*34)>0: c=Color(1,0.43,0.36,0.8)
+	if mob and a.frozen>0: c=Color("8deaef")
+	var width=24 if mob else 22
+	draw_set_transform(p+Vector2(0,6),0,Vector2(1,0.4))
+	draw_circle(Vector2.ZERO,9,Color("18243469"))
+	draw_set_transform(Vector2.ZERO)
+	var dest=Rect2(p-Vector2(width/2.0,width-7+(1 if not a.walk and sin(t*3)>0 else 0)),Vector2(width,width))
+	draw_texture_rect_region(TEX[key],dest,Rect2(col*16,row*16,16,16),c)
+	if a.swing>0 and not mob:
+		var angle=a.look.angle()
+		var end=angle+1.25-a.swing*10
+		draw_arc(p,24,angle-1.3,end,16,Color("fff4d7"),2.5)
+		draw_line(p+Vector2.RIGHT.rotated(end)*8,p+Vector2.RIGHT.rotated(end)*26,Color("ffcc62"),2)
+	if mob:
+		var color=Color("f4815c")
+		if a.wet>0 or a.frozen>0:
+			color=Color("81f3ff")
+			draw_arc(p,13,0,TAU,6 if a.frozen>0 else 32,color,1.4)
+		draw_rect(Rect2(p-Vector2(10,22),Vector2(20,3)),INK)
+		draw_rect(Rect2(p-Vector2(9,21),Vector2(18*a.hp/(52.0 if a.thorn else 70.0),1)),color)
+	if friend: mark(p+Vector2(0,-22),Color("6bffe0") if a.hp>0 else Color.RED)

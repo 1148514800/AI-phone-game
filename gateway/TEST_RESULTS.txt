@@ -1,0 +1,27 @@
+2026-12-19T16:17:10+08:00
+Windows-11-10.0.26100-SP0
+3.13.13
+python -m unittest discover -s gateway -v
+Uvicorn TCP: localhost Mock only. All provider calls intercepted with httpx.MockTransport.
+Live model requests: 0. No device involved.
+b4db33f94873063f3986280a03cb2518dcf0bc80098fbd66f9bafdcc4304df30  app.py
+68fad38b4bcdf9ea9d2c31bb011c24b6cb8936cc434590eaabe1c0e7686ae76f  ledger.py
+a1ff5a91abae508e79473355c58f6428cdc60183dfa80240a04207e8e2a65acf  requirements.txt
+f00694d0a9051d7c85a686ebbfb7da0317e04be3f2a536b640d0db1998bea024  test_app.py
+test_auth_and_validation_before_charge (test_app.GatewayTests.test_auth_and_validation_before_charge) ... ok
+test_budget_reserved_before_simultaneous_dispatch (test_app.GatewayTests.test_budget_reserved_before_simultaneous_dispatch) ... ok
+test_cloud_contract_and_usage (test_app.GatewayTests.test_cloud_contract_and_usage) ... ok
+test_cloud_disabled_without_config (test_app.GatewayTests.test_cloud_disabled_without_config) ... ok
+test_duplicate_account_limit_and_restart (test_app.GatewayTests.test_duplicate_account_limit_and_restart) ... ok
+test_invalid_model_output_is_charged_but_never_executed (test_app.GatewayTests.test_invalid_model_output_is_charged_but_never_executed) ... ok
+test_mock_actions_and_binding (test_app.GatewayTests.test_mock_actions_and_binding) ... ok
+test_mock_timeout_and_recovery (test_app.GatewayTests.test_mock_timeout_and_recovery) ... ok
+test_timeout_and_unknown_usage_preserve_budget (test_app.GatewayTests.test_timeout_and_unknown_usage_preserve_budget) ... ok
+test_uvicorn_loopback_mock (test_app.GatewayTests.test_uvicorn_loopback_mock) ... ok
+test_world_actor_and_account_concurrency (test_app.GatewayTests.test_world_actor_and_account_concurrency) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.085s
+
+OK
+exit_code=0

@@ -1,0 +1,30 @@
+Diagnostic APK, not final build. Selected GLES diagnostics, Android 7 SwiftShader.
+12-19 08:47:07.538  2687  2704 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-19 08:47:07.569  2687  2704 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-19 08:47:07.585  2687  2704 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-19 08:47:07.601  2687  2704 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-19 08:47:07.637  2687  2704 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-19 08:47:21.211  2687  2704 I godot   : PROBE entered main
+12-19 08:47:24.612  2687  2704 I godot   : PROBE ready page title size (1281.0, 720.0)
+12-19 08:47:26.490  2687  2704 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-19 08:47:26.490  2687  2704 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-19 08:47:26.517  2687  2704 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-19 08:47:26.517  2687  2704 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-19 08:47:26.808  2687  2704 I godot   : PROBE phase 0 paused false page title clock 0.0 input targets 1
+12-19 08:47:26.850  2687  2704 I godot   : PROBE viewport (854, 480) hash 3985131008 center (0.0667, 0.1294, 0.149, 1.0)
+12-19 08:47:27.038  2687  2704 I godot   : PROBE screenshot 0
+12-19 08:47:27.384  2687  2704 I godot   : PROBE phase 1 paused false page title clock 0.0 input targets 1
+12-19 08:47:28.639  2687  2704 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-19 08:47:28.639  2687  2704 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-19 08:47:30.415  2687  2704 I godot   : PROBE phase 2 paused false page  clock 0.5 input targets 11
+12-19 08:47:32.786  2687  2704 I godot   : PROBE phase 3 paused false page  clock 1.0 input targets 11
+12-19 08:47:32.832  2687  2704 I godot   : PROBE viewport (854, 480) hash 3985131008 center (0.0667, 0.1294, 0.149, 1.0)
+12-19 08:47:33.008  2687  2704 I godot   : PROBE screenshot 0
+12-19 08:47:35.715  2687  2704 I godot   : PROBE phase 4 paused false page  clock 1.5 input targets 11
+12-19 08:47:38.116  2687  2704 I godot   : PROBE phase 5 paused false page  clock 2.0 input targets 11
+12-19 08:47:40.787  2687  2704 I godot   : PROBE phase 6 paused false page  clock 2.5 input targets 11
+12-19 08:47:41.523  2687  2704 I godot   : PROBE phase 7 paused false page pause clock 2.5 input targets 7
+12-19 08:47:41.531  2687  2704 I godot   : PROBE viewport (854, 480) hash 3985131008 center (0.0667, 0.1294, 0.149, 1.0)
+12-19 08:47:41.703  2687  2704 I godot   : PROBE screenshot 0
+12-19 08:47:42.203  2687  2704 I godot   : PROBE phase 8 paused false page pause clock 2.5 input targets 7
+12-19 08:47:42.698  2687  2704 I godot   : PROBE phase 9 paused false page pause clock 2.5 input targets 7

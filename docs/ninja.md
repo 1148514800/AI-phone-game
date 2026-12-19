@@ -1,0 +1,55 @@
+﻿# 《山外旅人》角色与声音素材登记
+
+本次选用 Pixel-Boy 与 AAA 制作的 [Ninja Adventure – Asset Pack](https://pixel-boy.itch.io/ninja-adventure-asset-pack)。作者页标注 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)，允许商用和修改，可保留来源致谢。版本核对日期为 2026-12-19。
+
+本次取材自 [NinjaAdventure 素材目录](https://github.com/MarioLDD/Kuroshiro-adventure/tree/0476a561d5e6da477d5d2de2e738f0595754adbb/Assets/NinjaAdventure)，该目录保留了 [CC0 声明全文](https://github.com/MarioLDD/Kuroshiro-adventure/blob/0476a561d5e6da477d5d2de2e738f0595754adbb/Assets/NinjaAdventure/LICENSE.txt)。只选取此目录下的原始资源。该许可不适用于镜像项目的其他内容。本项目没有引入其工程、场景、脚本、Unity 元数据或角色设定。
+
+## 选材与帧布局
+
+| 工程资源 | 原文件（相对上述目录） | 用途 |
+| --- | --- | --- |
+| game/actors/hero.png | Actor/Characters/Hunter/SpriteSheet.png | 旅人，头巾与红发 |
+| game/actors/xia.png | Actor/Characters/SorcererOrange/SpriteSheet.png | 夏芒，深色发髻与橙衣 |
+| game/actors/hero_face.png、xia_face.png | 上述角色子目录内各自的 Faceset.png | 原图 38 × 38 头像 |
+| game/actors/boar.png | Actor/Monsters/KappaRed/SpriteSheet.png | 岩背兽，红身、浅色背甲、尖牙 |
+| game/actors/thorn.png | Actor/Monsters/HeartGreen/SpriteSheet.png | 棘藤，食人花式开合 |
+
+每张动作表 64 × 96，按 16 × 16 格原像素取帧。四列自左向右为下、上、左、右。人物六行从 0 开始依次是待机、行走 A、行走 B、攻击、腾身、倒地。行走可按 0、1、0、2 循环。第 4 行可辅助表现闪避或施法，第 5 行共用正面倒地帧。怪物以同一接口重排行列，攻击取动作幅度最大的帧，末两行复用动作或待机。独立武器、技能和受击反馈由运行时叠加。
+
+## 声音
+
+| 工程资源（game/audio/） | 原文件 | 处理 |
+| --- | --- | --- |
+| village.ogg | Musics/4 - Village.ogg | 原始立体声，51.69 秒 |
+| trail.ogg | Musics/13 - Mystical.ogg | 原始立体声，60 秒 |
+| sword.wav | Sounds/Game/Sword2.wav | −12 dB |
+| hit.wav | Sounds/Game/Hit.wav | −8 dB |
+| dodge.wav | Sounds/Game/Hit5.wav | −3 dB |
+| water.wav | Sounds/Game/Magic2.wav | 0 dB |
+| ice.wav | Sounds/Game/Magic1.wav | +2 dB |
+| success.wav | Sounds/Game/Success3.wav | −1 dB |
+| collect.wav | Sounds/Game/Gold1.wav | +4 dB |
+| alert.wav | Sounds/Game/Alert.wav | +4 dB |
+| heal.wav | Sounds/Game/PowerUp1.wav | −6 dB |
+| click.wav | Sounds/Menu/Menu3.wav | 0 dB |
+
+短音效采用 44.1 kHz 单声道 16 位 PCM。两张头像、四张人物和怪物图表、十二个声音文件共 2,682,453 字节，统计不含导入缓存。
+
+## 复建与检查
+
+Godot 可直接导入已经选取的资源。若需从同一上游版本重新打包，在项目根目录用 Windows PowerShell 与 FFmpeg 执行以下命令。本次打包使用 FFmpeg 8.1.2。
+
+```powershell
+git clone --no-checkout --filter=blob:none https://github.com/MarioLDD/Kuroshiro-adventure.git tmp/art/cc0
+git -C tmp/art/cc0 checkout 0476a561d5e6da477d5d2de2e738f0595754adbb -- Assets/NinjaAdventure
+./tools/actors.ps1
+```
+
+初次打包后逐格比对了 96 格 RGBA 像素，均非空并与对应源帧相同。两张头像与原文件字节相同。使用 libsndfile 解码全部 12 个音频，采样率均为 44.1 kHz，无空片段，短音效峰值介于 −13.5 和 −5.9 dBFS。以上是资源层检查，实际移动设备的混音效果仍需试听。
+
+## 地形、字体与开场
+
+- 地图引用同一 CC0 包里的 [Backgrounds/Tilesets](https://github.com/MarioLDD/Kuroshiro-adventure/tree/0476a561d5e6da477d5d2de2e738f0595754adbb/Assets/NinjaAdventure/Backgrounds/Tilesets) 下的 Pipes、TilesetElement、TilesetFloor、TilesetHouse、TilesetNature、TilesetWater。六个 PNG 与来源逐字节核对。工程用图块和矩形区域选取、排列和绘制，路线及装饰布局独立制作。
+- [Noto Sans SC 可变字体](https://github.com/google/fonts/tree/main/ofl/notosanssc) 来自 Google Fonts，2026-12-19 获取。保留原字体，运行时选择字重。SIL OFL 1.1 见 [OFL.txt](../game/OFL.txt)。[Godot 引擎许可](../game/GodotLicense.txt) 和 [第三方声明](../game/GodotThirdParty.txt) 一起进入 APK。
+- 开场远景 `game/summit.png` 由内置图像生成工具基于本项目原创文字描述生成。2026-12-19 生成一张，采用一张，未提供外部参考图。画面为夏日山谷、覆雪的山顶育种庭和背向观者的两位旅人。引擎叠加阴影、中文标题和交互按钮。该图单独登记，未将其列入 CC0 素材包。工具未返回单次费用或精确人工适配时长。
+- 图标 `game/icon.svg`、按钮图形、地图、粒子和战斗预警以本项目代码绘制。使用的源文件摘要见 [inputs.sha256](../evidence/inputs.sha256)。

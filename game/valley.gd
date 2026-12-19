@@ -1,0 +1,191 @@
+extends RefCounted
+const SIZE=Vector2i(80,132)
+const FORDS=[Vector2(39,103.5),Vector2(36,72),Vector2(30,33)]
+const GATE=Vector2(54,72)
+const POINTS={
+	"desk":[Vector2(35,118),"驿站柜台"],
+	"well":[Vector2(46,120),"应急井"],
+	"sign":[Vector2(36,110),"浅槽木牌"],
+	"cache":[Vector2(14,94),"行囊"],
+	"pipe":[Vector2(60,87),"回水铜管"],
+	"valve":[Vector2(56,78),"支渠绞盘"],
+	"spring":[Vector2(32,77),"苔泉"],
+	"sign2":[Vector2(39,80),"分岔木牌"],
+	"note":[Vector2(19,49),"旧维护簿"],
+	"camp":[Vector2(44,53),"避风火塘"],
+	"berry":[Vector2(65,44),"山莓"],
+	"leak":[Vector2(25,38),"冷泉"],
+	"vent":[Vector2(33,22),"泄压槽"],
+	"frost":[Vector2(41,14),"霜晶水尺"],
+	"view":[Vector2(59,18),"旧观景台"]
+}
+const SPRINGS=["well","spring","leak","camp"]
+const ENEMIES=[[32,90,0],[48,92,1],[62,90,0],[16,79,0],[13,67,1],[59,78,0],[52,79,1],[39,63,0],[55,58,1],[23,52,0],[17,46,1],[60,46,0],[51,32,0],[51,36,1],[35,21,1],[44,18,0],[40,11,1],[59,21,0]]
+# Linear spines with open basins, three lateral crossings and hidden spurs.
+const TRAILS=[
+	[[39,126],[39,96],[32,91],[35,79],[36,62],[44,53],[38,47],[27,42],[30,28],[41,19],[41,11]],
+	[[28,120],[49,120],[52,114],[39,114],[25,111],[22,99],[33,91]],
+	[[14,94],[22,95],[13,82],[13,64],[19,49],[31,43]],
+	[[13,80],[29,80],[35,79],[56,78],[62,87],[52,92],[33,91]],
+	[[56,78],[54,62],[60,45],[52,32],[50,25],[41,19],[59,18]],
+	[[19,57],[37,61],[55,61]],[[44,53],[53,46],[65,44]],
+	[[25,38],[31,40],[53,39]],[[25,23],[31,27],[49,27]]
+]
+var roads={}
+var walls={}
+var water={}
+var bridges={}
+var props=[]
+var grove={}
+var nav=AStarGrid2D.new()
+var rng=RandomNumberGenerator.new()
+var flags=[]
+var spans={}
+var cache={}
+
+func area(y):
+	if y>106: return "折枝驿"
+	if y>83: return "垂藤溪谷"
+	if y>58: return "响石支渠"
+	if y>30: return "松风台地"
+	return "雪线遗址"
+
+func _init():
+	rng.seed=7791
+	nav.region=Rect2i(Vector2i.ZERO,SIZE)
+	nav.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	nav.update()
+	var clear={}
+	for trail in TRAILS:
+		for j in range(1,trail.size()):
+			var a=Vector2(trail[j-1][0],trail[j-1][1])
+			var b=Vector2(trail[j][0],trail[j][1])
+			for i in range(0,ceil(a.distance_to(b)*2)+1):
+				var c=Vector2i(a.move_toward(b,i*0.5).round())
+				for x in range(-6,7):
+					for y in range(-6,7):
+						var q=c+Vector2i(x,y)
+						if x*x+y*y<=2: roads[q]=true
+						if x*x+y*y<27: clear[q]=true
+	for pos in POINTS.values():
+		for i in range(-4,5):
+			for j in range(-4,5):
+				clear[Vector2i(pos[0])+Vector2i(i,j)]=true
+	for cross in [[102,105,22],[70,74,13],[32,34,51]]:
+		for y in range(cross[0],cross[1]+1):
+			for x in SIZE.x:
+				var q=Vector2i(x,y)
+				water[q]=true
+				if absi(x-cross[2])<=1:
+					bridges[q]=true
+				else:
+					walls[q]=true
+	for i in 4:
+		var c=GATE if i==3 else FORDS[i]
+		for q in water:
+			if absf(q.x-c.x)<=1 and absf(q.y-c.y)<3:
+				spans[q]=i
+	var spawns={}
+	for spec in ENEMIES:
+		var at=Vector2i(spec[0],spec[1])
+		spawns[at]=true
+		clear[at]=true
+	for y in range(-10,SIZE.y+10):
+		for x in range(-16,SIZE.x+16):
+			var q=Vector2i(x,y)
+			if not nav.is_in_boundsv(q) or x<5 or x>74 or y<5 or y>126:
+				walls[q]=true
+			if water.has(q) or water.has(q+Vector2i.UP): continue
+			if (not clear.has(q) and not (y>108 and x>24 and x<53 and y<126)) or (y>=126 or y<6):
+				grove[q]=true
+				walls[q]=true
+				if (x%2==0 and y%2==0) or rng.randf()<0.11:
+					tree(x,y)
+			elif not roads.has(q) and rng.randf()<0.068:
+				var near=false
+				for site in POINTS.values():
+					if site[0].distance_to(Vector2(q))<2: near=true
+				if not near and y<108 and not spawns.has(q):
+					tree(x,y)
+					walls[q]=true
+	# The roofs extend above the collision footprint.
+	for spec in [[33,116,25,7,4,5],[48,116,25,14,4,5],[28,122,25,7,4,5],[51,123,25,14,4,5],[43,111,25,14,4,5],[42,10,25,14,4,5]]:
+		prop(spec[0],spec[1],"House",spec[2],spec[3],spec[4],spec[5])
+		for i in range(-2,2):
+			for j in range(-2,1):
+				walls[Vector2i(spec[0]+i,spec[1]+j)]=true
+	for coords in [[30,117],[31,117],[45,116],[49,117],[35,115],[29,123],[46,115],[53,123],[48,124],[36,115]]:
+		prop(coords[0],coords[1],"House",16+rng.randi_range(0,1),15,1,1)
+	for q in [[37,116],[44,116],[32,123],[45,123],[36,106],[42,106],[33,75],[39,75],[27,35],[33,35],[38,14],[44,14]]:
+		prop(q[0],q[1],"House",21,13,1,2)
+	for q in [[35,123],[43,123],[36,114],[45,114]]:
+		prop(q[0],q[1],"House",22,12,3,2)
+	prop(31,119,"Element",3,3,2,2)
+	prop(35,117,"House",16,16,3,2)
+	prop(54,116,"Nature",12,2,4,3)
+	prop(29,116,"Nature",12,2,4,3)
+	prop(44,120,"Nature",0,18,3,3)
+	for site in POINTS:
+		var p=POINTS[site][0]
+		match site:
+			"desk": prop(p.x,p.y,"Element",11,1,3,1)
+			"well","spring","leak": prop(p.x,p.y,"House",3,15,2,2)
+			"sign","sign2": prop(p.x,p.y,"House",31,15,2,1)
+			"cache","note": prop(p.x,p.y,"Element",4,0,1,1)
+			"berry": prop(p.x,p.y,"Nature",3,18,3,3)
+			"camp": prop(p.x,p.y,"House",3,8,3,3)
+			"view": prop(p.x,p.y,"House",0,15,3,3)
+			"pipe","valve","frost","vent":
+				for i in range(4): prop(p.x+i*2-3,p.y-1,"Pipes",6,0,2,1)
+				prop(p.x,p.y,"House",0,19,3,3)
+	for q in walls:
+		if nav.is_in_boundsv(q): nav.set_point_solid(q,true)
+	props.sort_custom(func(a,b):return a[0].y<b[0].y)
+
+func tree(x,y):
+	var variant
+	var r=rng.randf()
+	if y<31: variant=[8,2] if r<0.52 else [4,5]
+	elif y>104: variant=[12,2] if r<0.45 else [16,2]
+	elif y<61: variant=[0,2] if r<0.7 else [4,2]
+	else: variant=[16,2] if r<0.45 else ([0,2] if r<0.75 else [4,2])
+	if r>0.88 and y<105:
+		var rock=12 if y>60 else 16
+		prop(x,y,"Nature",rock,5,4,3)
+	else:
+		prop(x,y,"Nature",variant[0],variant[1],4,3)
+
+func prop(x,y,tex,u,v,w,h):
+	props.append([Vector2(x,y),tex,Rect2(u*16,v*16,w*16,h*16)])
+
+func refresh(s):
+	var current=[s.ice.has(0),s.ice.has(1),s.ice.has(2),s.done.has("valve")]
+	if flags==current: return
+	flags=current
+	for q in spans:
+		nav.set_point_solid(q,not flags[spans[q]])
+	cache.clear()
+
+func open(pos):
+	var q=Vector2i(pos.round())
+	return nav.is_in_boundsv(q) and not nav.is_point_solid(q)
+
+func step_to(pos,target):
+	var a=Vector2i(pos.round())
+	var b=Vector2i(target.round())
+	if not open(pos) or not open(target): return Vector2.ZERO
+	if a==b: return pos.direction_to(target)
+	if not cache.has([a,b]):
+		var route=nav.get_id_path(a,b)
+		if cache.size()>500: cache.clear()
+		cache[[a,b]]=Vector2(route[1]) if route.size()>1 else pos
+	return pos.direction_to(cache[[a,b]])
+
+func safe(pos):
+	var q=Vector2i(pos.round())
+	if open(pos) and not water.has(q): return pos
+	for d in range(1,15):
+		for v in [Vector2i.DOWN,Vector2i.UP,Vector2i.RIGHT,Vector2i.LEFT]:
+			var n=q+v*d
+			if open(Vector2(n)) and not water.has(n): return Vector2(n)
+	return Vector2(39,120)

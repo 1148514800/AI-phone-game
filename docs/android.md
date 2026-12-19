@@ -1,0 +1,44 @@
+# Android 构建与安装
+
+在 Windows x64 的 PowerShell 中，从仓库根目录执行。随本地工作区交付的工具链已在 `tmp/android` 配置好，直接运行下列命令即可。
+
+```powershell
+& .\tools\build.ps1
+```
+
+从源码压缩包或全新工作区开始时，先查阅 [Godot 4.5 Android 导出说明](https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_android.html) 和 [Android SDK 使用条款](https://developer.android.com/studio#downloads)，确认具备使用相应工具的许可。首次构建需联网下载约 1.76 GB，预留 5 GB 空间。需要 PowerShell 5.1 或更新版、Python 3.11 以上和 `curl.exe`。
+
+```powershell
+& .\tools\build.ps1 -Prepare
+```
+
+`-Prepare` 使用固定版本和摘要校验下载归档，在独立目录内创建编辑器配置。后续构建可离线执行。工具链目录变动时，编辑器设置中的 SDK 路径也需要更新。在新位置可用空目录配合 `-ToolRoot` 和 `-Prepare` 重新创建。合适的目录名示例为 `D:\SnowGardenTools`。
+
+| 组件 | 版本与用途 |
+| --- | --- |
+| [Godot](https://godotengine.org/download/archive/4.5.1-stable/) | 4.5.1 stable f62fdbde1 Windows x64 和同版 Android Release 模板 |
+| [Temurin](https://github.com/adoptium/temurin17-binaries/releases/tag/jdk-17.0.21.1%2B2) | OpenJDK 17.0.21.1+2 |
+| [Android SDK](https://developer.android.com/tools/releases/platform-tools) | Platform 35 r2，Build Tools 35.0.0，Platform Tools 37.0.4 |
+
+本工程使用官方预编译模板，导出过程不编译原生库。脚本运行资源导入、Release 导出、`apksigner verify`、`zipalign -c -P 16 4` 和 `aapt` 清单检查，最后将签名产物写入 `dist/MountainTraveler-Phase1.apk` 并打印 SHA-256。导出包括授权文本，排除 `game/tests`。使用本地开发签名，仅供内部试玩。若希望覆盖安装并保留存档，请留存原始 `tmp/android/debug.keystore`，避免将密钥放进源码包。其他机器新生成的开发签名不能直接覆盖原版本。
+
+### x86_64 模拟器的兼容设置
+
+默认脚本调用 [compat.py](../tools/compat.py) 在隔离目录创建工程副本和专用模板。原版 Godot 的两个 ARM 引擎库原样保留。此游戏不使用自定义全局着色器变量或动态光源。旧模拟器驱动无法链接原始画布着色器。仅对 x86_64 使用较小的内嵌 GLSL 数组声明，全局项 16 个，二维光照 8 个。脚本按原始库 SHA-256、字符串数量及等长条件校验。具体声明和来源可核查 [Godot 的 GLES3 画布实现](https://github.com/godotengine/godot/blob/4.5.1-stable/drivers/gles3/rasterizer_canvas_gles3.cpp) 和 [画布 uniform 声明](https://github.com/godotengine/godot/blob/4.5.1-stable/drivers/gles3/shaders/canvas_uniforms_inc.glsl)。
+
+另在导出副本中调低全局变量及三维灯光上限。主场景仅在 Android x86_64 启用直接绘制和 Y 轴补偿。ARM 手机走引擎的常规呈现流程。若使用新引擎、引入动态灯光或全局着色器变量，需要重新验证这些界限。构建参数 `-Stock` 供诊断时跳过临时模板和副本，无法在老款 SwiftShader 上保证正常显示。
+
+## 安装与验证
+
+APK 包名为 `org.mountaintraveler.snowgarden`，版本 0.1.0，版本号 1。面向 Android 7.0 及以上、支持 OpenGL ES 3.0 的 ARM64、ARMv7 或 x86_64 设备。最低 API 24，目标 API 35。横屏沉浸模式，仅申请联网权限。
+
+在手机上打开 APK 并按系统提示安装，或在已授权的测试设备上使用下列命令。将 `SERIAL` 替换成列表中对应的序列号。
+
+```powershell
+$adb = ".\tmp\android\sdk\platform-tools\adb.exe"
+& $adb devices -l
+& $adb -s SERIAL install -r .\dist\MountainTraveler-Phase1.apk
+& $adb -s SERIAL shell am start -W -n org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+```
+
+检查横屏、刘海避让、双指移动与攻击、中文输入、返回键及切后台暂停、进程结束后重启恢复。测试触控、温升与长时间帧率仍需真实手机，模拟器性能不能作为手机指标。实际验证范围见项目开发报告。

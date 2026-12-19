@@ -1,0 +1,16 @@
+Windows release EXE, APK assets via pack-replay.py, exit=0
+514cad4f064c6e7ed2635c14b816670af5ccce8b8aeb682df8463bcde6e765bf
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+scene 01-title t=0.0 p=(39.0, 120.0) x=(42.0, 118.0) page=title
+scene 02-inn t=0.9 p=(39.0, 120.0) x=(42.0, 118.0) page=
+scene 03-pact t=1.8 p=(41.36185, 118.1985) x=(42.0, 118.0) page=invite
+scene 04-ford t=5.9 p=(39.13783, 107.6319) x=(39.30694, 108.9932) page=
+scene 05-map t=8.1 p=(39.00002, 99.73119) x=(39.00003, 101.1243) page=map
+scene 06-winch t=18.6 p=(58.129, 78.60736) x=(55.11304, 78.17689) page=
+scene 07-vent t=50.7 p=(32.83018, 22.7178) x=(34.14009, 22.63202) page=
+scene 08-sample t=54.0 p=(40.77813, 14.64436) x=(39.59647, 17.65999) page=frost
+scene 09-settlement t=93.5 p=(34.30132, 117.8509) x=(32.96562, 117.6487) page=end
+scene 10-journal t=93.6 p=(34.30132, 117.8509) x=(32.96562, 117.6487) page=journal
+PASS live route, onscreen controls, multi-touch, combat, partner, handoff, study, forced lifecycle notifications, restore. frames=3414 shots=0

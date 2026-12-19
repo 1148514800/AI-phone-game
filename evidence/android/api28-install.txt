@@ -1,0 +1,31 @@
+2026-12-19T16:55:21+08:00 Device ['sdk/platform-tools/adb.exe', '-P', '5047', '-s', 'emulator-5578']
+2026-12-19T16:55:21+08:00 file candidate.apk 514cad4f064c6e7ed2635c14b816670af5ccce8b8aeb682df8463bcde6e765bf
+2026-12-19T16:55:21+08:00 shell am force-stop org.mountaintraveler.snowgarden
+2026-12-19T16:55:29+08:00 exit 0 
+2026-12-19T16:55:29+08:00 push candidate.apk /data/local/tmp/candidate.apk
+2026-12-19T16:55:42+08:00 exit 0 candidate.apk: 1 file pushed, 0 skipped. 7.9 MB/s (94644887 bytes in 11.399s)
+2026-12-19T16:55:42+08:00 shell pm install -r /data/local/tmp/candidate.apk
+2026-12-19T16:56:11+08:00 exit 0 Success
+2026-12-19T16:56:11+08:00 shell pm path org.mountaintraveler.snowgarden
+2026-12-19T16:56:13+08:00 exit 0 package:/data/app/org.mountaintraveler.snowgarden-Gxq0JROPg3znnNBUigfiGQ==/base.apk
+2026-12-19T16:56:13+08:00 shell wm size
+2026-12-19T16:56:13+08:00 exit 0 Physical size: 540x960
+2026-12-19T16:56:13+08:00 shell am start -W -n org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+2026-12-19T16:56:28+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+
+ThisTime: 13769
+
+TotalTime: 13769
+
+WaitTime: 14358
+
+Complete
+2026-12-19T16:56:44+08:00 proof/candidate0.png 24960
+2026-12-19T16:57:06+08:00 proof/candidate1.png 2106
+2026-12-19T16:57:36+08:00 proof/candidate2.png 979408
+2026-12-19T16:57:36+08:00 shell pidof org.mountaintraveler.snowgarden
+2026-12-19T16:57:38+08:00 exit 0 3433
