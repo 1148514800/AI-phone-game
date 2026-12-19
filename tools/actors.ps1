@@ -46,6 +46,10 @@ function Write-ActorAtlas([string]$Source, [string]$Name, [int[]]$Frames) {
 $HeroFrames = 0,1,2,3, 4,5,6,7, 12,13,14,15, 16,17,18,19, 20,21,22,23, 24,24,24,24
 Write-ActorAtlas "Characters/Hunter" "hero" $HeroFrames
 Write-ActorAtlas "Characters/SorcererOrange" "xia" $HeroFrames
+Write-ActorAtlas "Characters/Princess" "mi" $HeroFrames
+Write-ActorAtlas "Characters/BlueSamurai" "wu" $HeroFrames
+Write-ActorAtlas "Characters/Villager3" "shi" $HeroFrames
+Write-ActorAtlas "Characters/Woman" "tao" $HeroFrames
 Write-ActorAtlas "Monsters/KappaRed" "boar" @(0,8,4,12, 1,9,5,13, 3,11,7,15, 2,10,6,14, 1,9,5,13, 0,8,4,12)
 Write-ActorAtlas "Monsters/HeartGreen" "thorn" @(0,8,4,12, 1,9,5,13, 3,11,7,15, 2,10,6,14, 1,9,5,13, 0,8,4,12)
 

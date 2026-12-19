@@ -63,13 +63,13 @@ func finish(g):
 	s.task_id=""
 	s.task_time=0.0
 	s.plan+=1
-	s.ai_cool=s.clock+1.5
+	s.ai_cool=maxf(s.get("decline_until",0.0),s.clock+1.5)
 
 func think(g):
 	var s=g.s
 	if s.mode!="follow" or not g.together(7.8) or s.p.hp<=0 or next_look>s.clock: return
 	next_look=s.clock+0.33
-	if s.ai_cool>s.clock or g.brain_busy or s.lever!="": return
+	if s.get("decline_until",0.0)>s.clock or s.ai_cool>s.clock or g.brain_busy or s.lever!="": return
 	var data=sense(g)
 	var intent=""
 	var reason=""

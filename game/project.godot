@@ -1,9 +1,9 @@
 config_version=5
 
 [application]
-config/name="山外旅人"
+config/name="山外旅人 2"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="SnowGardenPhase1"
+config/custom_user_dir_name="SnowGardenPhase2"
 run/main_scene="res://main.tscn"
 config/icon="res://icon.svg"
 config/features=PackedStringArray("4.5","GL Compatibility")

@@ -1,0 +1,152 @@
+2026-12-19T19:40:28.098+08:00 API 24 x86_64 Sky emulator-5588 ADB 5058, one core TCG, SwiftShader indirect, no snapshots
+2026-12-19T19:40:28.098+08:00 wait-for-device
+2026-12-19T19:40:28.112+08:00 exit 0 
+2026-12-19T19:40:28.112+08:00 shell getprop sys.boot_completed
+2026-12-19T19:40:30.071+08:00 exit 0 
+2026-12-19T19:40:38.072+08:00 shell getprop sys.boot_completed
+2026-12-19T19:40:38.619+08:00 exit 0 
+2026-12-19T19:40:46.620+08:00 shell getprop sys.boot_completed
+2026-12-19T19:40:47.148+08:00 exit 0 
+2026-12-19T19:40:55.149+08:00 shell getprop sys.boot_completed
+2026-12-19T19:40:55.331+08:00 exit 0 
+2026-12-19T19:41:03.331+08:00 shell getprop sys.boot_completed
+2026-12-19T19:41:03.835+08:00 exit 0 
+2026-12-19T19:41:11.836+08:00 shell getprop sys.boot_completed
+2026-12-19T19:41:12.047+08:00 exit 0 
+2026-12-19T19:41:20.048+08:00 shell getprop sys.boot_completed
+2026-12-19T19:41:20.238+08:00 exit 0 
+2026-12-19T19:41:28.239+08:00 shell getprop sys.boot_completed
+2026-12-19T19:41:28.525+08:00 exit 0 
+2026-12-19T19:41:36.525+08:00 shell getprop sys.boot_completed
+2026-12-19T19:41:36.974+08:00 exit 0 
+2026-12-19T19:41:44.975+08:00 shell getprop sys.boot_completed
+2026-12-19T19:41:45.607+08:00 exit 0 
+2026-12-19T19:41:53.608+08:00 shell getprop sys.boot_completed
+2026-12-19T19:41:55.680+08:00 exit 0 
+2026-12-19T19:42:03.680+08:00 shell getprop sys.boot_completed
+2026-12-19T19:42:03.991+08:00 exit 0 
+2026-12-19T19:42:11.992+08:00 shell getprop sys.boot_completed
+2026-12-19T19:42:12.519+08:00 exit 0 
+2026-12-19T19:42:20.521+08:00 shell getprop sys.boot_completed
+2026-12-19T19:42:21.793+08:00 exit 0 1
+2026-12-19T19:42:21.794+08:00 shell getprop ro.build.version.sdk
+2026-12-19T19:42:22.562+08:00 exit 0 24
+2026-12-19T19:42:22.562+08:00 shell getprop ro.build.display.id
+2026-12-19T19:42:22.966+08:00 exit 0 sdk_phone_x86_64-userdebug 7.0 NYC 4174735 test-keys
+2026-12-19T19:42:22.966+08:00 shell getprop ro.opengles.version
+2026-12-19T19:42:23.426+08:00 exit 0 
+2026-12-19T19:42:23.427+08:00 shell wm size
+2026-12-19T19:42:31.744+08:00 exit 0 Physical size: 432x768
+2026-12-19T19:42:31.745+08:00 shell getprop sys.boot_completed
+2026-12-19T19:42:32.088+08:00 exit 0 1
+2026-12-19T19:42:32.088+08:00 shell getprop ro.build.version.sdk
+2026-12-19T19:42:32.341+08:00 exit 0 24
+2026-12-19T19:42:34.595+08:00 MountainTraveler-Phase1.1.apk 94748695 e1e43ae164a8e63d1d60d2f0068058b7cf311486b3a470cdc01ad54b480080e6
+2026-12-19T19:42:35.596+08:00 push [repo]\dist\Phase1.1\MountainTraveler-Phase1.1.apk /data/local/tmp/sky.apk
+2026-12-19T19:42:41.064+08:00 exit 0 [repo]\dist\Phase1.1\MountainTraveler-Phase1.1.apk: 1 file pushed, 0 skipped. 16.8 MB/s (94748695 bytes in 5.378s)
+2026-12-19T19:42:41.064+08:00 shell pm install -r /data/local/tmp/sky.apk
+2026-12-19T19:43:48.741+08:00 exit 0 Success
+2026-12-19T19:43:48.741+08:00 shell pm path org.mountaintraveler.snowgarden
+2026-12-19T19:43:55.186+08:00 exit 0 package:/data/app/org.mountaintraveler.snowgarden-1/base.apk
+2026-12-19T19:43:55.186+08:00 shell dumpsys package org.mountaintraveler.snowgarden
+2026-12-19T19:43:55.530+08:00 exit 0 
+2026-12-19T19:43:55.530+08:00 versionCode=2 minSdk=24 targetSdk=35
+2026-12-19T19:43:55.531+08:00 versionName=0.1.1
+2026-12-19T19:43:55.531+08:00 firstInstallTime=2026-12-19 11:43:47
+2026-12-19T19:43:55.531+08:00 lastUpdateTime=2026-12-19 11:43:47
+2026-12-19T19:43:55.531+08:00 shell am start -W -n org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+2026-12-19T19:44:03.876+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+
+ThisTime: 5272
+
+TotalTime: 5272
+
+WaitTime: 5519
+
+Complete
+2026-12-19T19:44:12.878+08:00 exec-out screencap -p 01-launch.png
+2026-12-19T19:44:14.448+08:00 image 01-launch.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-19T19:44:17.448+08:00 exec-out screencap -p 01-launch-2.png
+2026-12-19T19:44:18.736+08:00 image 01-launch-2.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-19T19:44:21.740+08:00 exec-out screencap -p 01-launch-3.png
+2026-12-19T19:44:22.832+08:00 image 01-launch-3.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-19T19:44:25.834+08:00 exec-out screencap -p 01-launch-4.png
+2026-12-19T19:44:28.775+08:00 image 01-launch-4.png (768, 432) 666257 2e278cfd45b8b56891b51916308a08d7a9d4d758ee4f561195a2cfdac707c3a2
+2026-12-19T19:44:38.728+08:00 shell input tap 158 319
+2026-12-19T19:44:45.577+08:00 exit 0 
+2026-12-19T19:44:47.578+08:00 exec-out screencap -p 02-inn.png
+2026-12-19T19:44:49.302+08:00 image 02-inn.png (768, 432) 95001 24e07498730d036c5d3571980f02d4a458ff16e41948b613fca009a2df3260fa
+2026-12-19T19:44:49.303+08:00 shell input swipe 96 334 233 242 2450
+2026-12-19T19:44:58.863+08:00 exit 0 
+2026-12-19T19:44:59.864+08:00 exec-out screencap -p 03-walk.png
+2026-12-19T19:45:02.448+08:00 image 03-walk.png (768, 432) 96063 4581949c56931e6c4c89eba3b9120e09c6e4882c0b7c3d2f6924444ffc888cdb
+2026-12-19T19:45:02.448+08:00 shell input keyevent 4
+2026-12-19T19:45:12.181+08:00 exit 0 
+2026-12-19T19:45:13.182+08:00 exec-out screencap -p 04-back.png
+2026-12-19T19:45:15.245+08:00 image 04-back.png (768, 432) 67361 0225027479a625cdec62cc44158ea0e0bed9e8f84ebc3777edc95e27305c84b9
+2026-12-19T19:45:15.245+08:00 shell input tap 542 349
+2026-12-19T19:45:22.388+08:00 exit 0 
+2026-12-19T19:45:23.388+08:00 exec-out screencap -p 05-resume.png
+2026-12-19T19:45:24.990+08:00 image 05-resume.png (768, 432) 96082 54a9f5351d785902ce5fe42637f1a4cc6deb2705af835fb3c4f2cd88a2fb6b0d
+2026-12-19T19:45:46.408+08:00 emu event send 3:47:0 3:57:1 3:53:7374 3:54:4101 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:45:46.443+08:00 exit 0 OK
+2026-12-19T19:45:47.044+08:00 emu event send 3:47:0 3:53:10872 3:54:6964 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:45:47.058+08:00 exit 0 OK
+2026-12-19T19:45:47.459+08:00 emu event send 3:47:0 3:53:12696 3:54:8672 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:45:47.476+08:00 exit 0 OK
+2026-12-19T19:45:48.476+08:00 emu event send 3:47:1 3:57:2 3:53:11252 3:54:29392 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:45:48.492+08:00 exit 0 OK
+2026-12-19T19:45:49.142+08:00 emu event send 3:47:1 3:57:-1 0:0:0
+2026-12-19T19:45:49.158+08:00 exit 0 OK
+2026-12-19T19:45:49.159+08:00 emu screenrecord screenshot [repo]\tmp\mobile20\baseline\held
+2026-12-19T19:45:49.201+08:00 exit 0 OK
+2026-12-19T19:45:49.202+08:00 emu event send 3:47:1 3:57:-1 0:0:0
+2026-12-19T19:45:49.218+08:00 exit 0 OK
+2026-12-19T19:45:49.219+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-19T19:45:49.235+08:00 exit 0 OK
+2026-12-19T19:45:50.736+08:00 emu screenrecord screenshot [repo]\tmp\mobile20\baseline\released
+2026-12-19T19:45:50.776+08:00 exit 0 OK
+2026-12-19T19:45:50.776+08:00 exec-out screencap -p 07-console-release.png
+2026-12-19T19:45:52.638+08:00 image 07-console-release.png (768, 432) 94403 fcbfa71e13b261f009cc3c23740742243284e879d331bd01fa6e46b55b4d10ff
+2026-12-19T19:46:03.587+08:00 shell input keyevent 3
+2026-12-19T19:46:16.015+08:00 exit 0 
+2026-12-19T19:46:21.016+08:00 shell am start -n org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+2026-12-19T19:46:24.702+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden/com.godot.game.GodotApp }
+
+Warning: Activity not started, its current task has been brought to the front
+2026-12-19T19:46:29.703+08:00 exec-out screencap -p 06-return.png
+2026-12-19T19:46:31.375+08:00 image 06-return.png (768, 432) 68070 4ca27a2f67ba0036b4942c66c8007e482758a8d1e991d884c9210698bce5ea77
+2026-12-19T19:46:31.375+08:00 shell pidof org.mountaintraveler.snowgarden
+2026-12-19T19:46:31.943+08:00 exit 0 2912
+2026-12-19T19:46:31.943+08:00 logcat -d -t 250 -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-19T19:46:33.430+08:00 exit 0 
+2026-12-19T19:46:33.430+08:00 shell am force-stop org.mountaintraveler.snowgarden
+2026-12-19T19:46:41.159+08:00 exit 0 
+2026-12-19T19:46:41.159+08:00 shell am start -W -n org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+2026-12-19T19:46:49.166+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden/com.godot.game.GodotApp
+
+ThisTime: 3955
+
+TotalTime: 3955
+
+WaitTime: 4175
+
+Complete
+2026-12-19T19:46:58.167+08:00 exec-out screencap -p 01-launch-5.png
+2026-12-19T19:46:59.623+08:00 image 01-launch-5.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-19T19:47:02.625+08:00 exec-out screencap -p 01-launch-6.png
+2026-12-19T19:47:03.850+08:00 image 01-launch-6.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-19T19:47:06.851+08:00 exec-out screencap -p 01-launch-7.png
+2026-12-19T19:47:08.109+08:00 image 01-launch-7.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-19T19:47:11.110+08:00 exec-out screencap -p 01-launch-8.png
+2026-12-19T19:47:12.821+08:00 image 01-launch-8.png (768, 432) 68070 4ca27a2f67ba0036b4942c66c8007e482758a8d1e991d884c9210698bce5ea77
+2026-12-19T19:47:19.365+08:00 shell am force-stop org.mountaintraveler.snowgarden
+2026-12-19T19:47:29.374+08:00 exit 0 

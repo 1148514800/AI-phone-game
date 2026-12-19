@@ -85,7 +85,10 @@ func meet(share: bool,limit: int):
 	if s.sample and not s.paid:
 		notice.emit("先交接本次样本，之后可以重新约定。","")
 		return false
-	if s.joined or not in_reach(s.x.pos,2.5) or s.x.hp<=0 or s.p.hp<=0:
+	if s.get("market",{}).get("team","")!="" or s.joined or not in_reach(s.x.pos,2.5) or s.x.hp<=0 or s.p.hp<=0:
+		return false
+	if s.has("folk") and s.folk.xia.mission=="decline" and s.folk.xia.at>s.clock:
+		notice.emit("夏芒刚决定休整，稍后再邀她。","")
 		return false
 	if s.trust<0 and not share:
 		notice.emit("夏芒想先把上次的分歧说清。请约定共同署名。","")
@@ -93,6 +96,7 @@ func meet(share: bool,limit: int):
 	var before = s.duplicate(true)
 	s.expedition+=1
 	s.joined=true
+	if s.has("folk"): call("cancel_solo")
 	s.plan+=1
 	s.warned=false
 	s.warned_outside=false

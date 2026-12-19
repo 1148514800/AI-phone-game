@@ -58,3 +58,7 @@ git -C tmp/art/cc0 checkout 0476a561d5e6da477d5d2de2e738f0595754adbb -- Assets/N
 
 - `game/tiles/Chest.png` 沿用 Pixel-Boy 和 AAA 的 Ninja Adventure 素材包，源文件为 [Items/Treasure/BigTreasureChest.png](https://github.com/MarioLDD/Kuroshiro-adventure/blob/0476a561d5e6da477d5d2de2e738f0595754adbb/Assets/NinjaAdventure/Items/Treasure/BigTreasureChest.png)，CC0。复制后逐字节比对一致，运行时选取开合帧。
 - 火球、连雷、风刃、爆裂与预警由本项目绘制，见 [spell_art.gd](../game/spell_art.gd)。四段新增法术音效由 [spell_sound.py](../tools/spell_sound.py) 使用 NumPy 和 SciPy 合成，无外部采样。文件校验见 [本版输入摘要](../evidence/phase11/inputs.sha256)。
+
+## Phase 2.0 公会与种园
+
+四位新人物沿用首版 Pixel-Boy 和 AAA 的 Ninja Adventure 素材，CC0。原始素材位于 [Actor/Characters](https://github.com/MarioLDD/Kuroshiro-adventure/tree/0476a561d5e6da477d5d2de2e738f0595754adbb/Assets/NinjaAdventure/Actor/Characters)。弥朔选用 Princess，石遥选用 Villager3，陶茵选用 Woman，乌澈选用 BlueSamurai。[actors.ps1](../tools/actors.ps1) 按既有角色规则保留原像素，重排四方向行走、攻击、施术与倒地帧，复制同目录的头像。游戏界面另绘名字、血条与状态。公会、花圃、霜籽、机关、警告与踏雪效果用已有图集和游戏代码绘制。没有引入新的付费素材。见 [本轮输入摘要](../evidence/phase20/inputs.sha256)。

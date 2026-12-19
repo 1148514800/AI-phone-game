@@ -1,0 +1,139 @@
+2026-12-19T19:56:19.183+08:00 API 24 x86_64 Sky emulator-5588 ADB 5058, one core TCG, SwiftShader indirect, no snapshots
+2026-12-19T19:56:19.183+08:00 wait-for-device
+2026-12-19T19:56:19.198+08:00 exit 0 
+2026-12-19T19:56:19.198+08:00 shell getprop sys.boot_completed
+2026-12-19T19:56:19.337+08:00 exit 0 1
+2026-12-19T19:56:19.337+08:00 shell getprop ro.build.version.sdk
+2026-12-19T19:56:19.489+08:00 exit 0 24
+2026-12-19T19:56:19.489+08:00 shell getprop ro.build.display.id
+2026-12-19T19:56:19.807+08:00 exit 0 sdk_phone_x86_64-userdebug 7.0 NYC 4174735 test-keys
+2026-12-19T19:56:19.807+08:00 shell getprop ro.opengles.version
+2026-12-19T19:56:20.008+08:00 exit 0 
+2026-12-19T19:56:20.008+08:00 shell wm size
+2026-12-19T19:56:22.459+08:00 exit 0 Physical size: 432x768
+2026-12-19T19:56:22.459+08:00 shell getprop sys.boot_completed
+2026-12-19T19:56:22.605+08:00 exit 0 1
+2026-12-19T19:56:22.605+08:00 shell getprop ro.build.version.sdk
+2026-12-19T19:56:22.749+08:00 exit 0 24
+2026-12-19T19:56:22.806+08:00 MountainTraveler-Phase2.0.apk 94824495 8a0f0bf5663001effdefbd5d561bc6fce6600e38a48f6d68c03541a88a313dc9
+2026-12-19T19:56:23.541+08:00 push [repo]\dist\Phase2.0\MountainTraveler-Phase2.0.apk /data/local/tmp/sky.apk
+2026-12-19T19:56:26.229+08:00 exit 0 [repo]\dist\Phase2.0\MountainTraveler-Phase2.0.apk: 1 file pushed, 0 skipped. 34.1 MB/s (94824495 bytes in 2.649s)
+2026-12-19T19:56:26.230+08:00 shell pm install -r /data/local/tmp/sky.apk
+2026-12-19T19:56:45.543+08:00 exit 0 Success
+2026-12-19T19:56:45.543+08:00 shell pm path org.mountaintraveler.snowgarden.phase2
+2026-12-19T19:56:48.540+08:00 exit 0 package:/data/app/org.mountaintraveler.snowgarden.phase2-1/base.apk
+2026-12-19T19:56:48.540+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-19T19:56:48.744+08:00 exit 0 
+2026-12-19T19:56:48.744+08:00 versionCode=3 minSdk=24 targetSdk=35
+2026-12-19T19:56:48.744+08:00 versionName=0.2.0
+2026-12-19T19:56:48.744+08:00 firstInstallTime=2026-12-19 11:56:44
+2026-12-19T19:56:48.744+08:00 lastUpdateTime=2026-12-19 11:56:44
+2026-12-19T19:56:48.744+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-19T19:56:56.328+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 4717
+
+TotalTime: 4717
+
+WaitTime: 4995
+
+Complete
+2026-12-19T19:57:05.329+08:00 exec-out screencap -p 01-launch.png
+2026-12-19T19:57:06.814+08:00 image 01-launch.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-19T19:57:09.814+08:00 exec-out screencap -p 01-launch-2.png
+2026-12-19T19:57:11.079+08:00 image 01-launch-2.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-19T19:57:14.080+08:00 exec-out screencap -p 01-launch-3.png
+2026-12-19T19:57:14.939+08:00 image 01-launch-3.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-19T19:57:17.940+08:00 exec-out screencap -p 01-launch-4.png
+2026-12-19T19:57:20.981+08:00 image 01-launch-4.png (768, 432) 666389 79e6def3fe620f8508557a9d568038eaf4ce73b59d12df211f817f395e0c7474
+2026-12-19T19:57:20.982+08:00 shell input tap 158 319
+2026-12-19T19:57:28.569+08:00 exit 0 
+2026-12-19T19:57:30.570+08:00 exec-out screencap -p 02-inn.png
+2026-12-19T19:57:32.921+08:00 image 02-inn.png (768, 432) 102809 3bb883bf1a282f742cb23d85c18c378772bbd282aeecdb8b779fbfe6128c0df3
+2026-12-19T19:57:32.921+08:00 shell input swipe 96 334 233 242 2450
+2026-12-19T19:57:42.888+08:00 exit 0 
+2026-12-19T19:57:43.889+08:00 exec-out screencap -p 03-walk.png
+2026-12-19T19:57:45.677+08:00 image 03-walk.png (768, 432) 101760 bd3ffb8f16aff1f56097e8dc5a6433c3bf2f637f278ac772455669ae734c6e42
+2026-12-19T19:57:45.677+08:00 shell input keyevent 4
+2026-12-19T19:57:53.387+08:00 exit 0 
+2026-12-19T19:57:54.388+08:00 exec-out screencap -p 04-back.png
+2026-12-19T19:57:56.091+08:00 image 04-back.png (768, 432) 67765 5b0370edbc16f85289e8118689cb6a157c319d65cb1464c3655e8e5ac99d14bd
+2026-12-19T19:57:56.092+08:00 shell input tap 542 349
+2026-12-19T19:58:04.763+08:00 exit 0 
+2026-12-19T19:58:05.764+08:00 exec-out screencap -p 05-resume.png
+2026-12-19T19:58:07.540+08:00 image 05-resume.png (768, 432) 95541 47623063ca152a9984450d0d92308df2f4e6350b6229da61fc876ff428d37f78
+2026-12-19T19:58:07.594+08:00 Batched left swipe from (96,334) to (20,334)
+2026-12-19T19:58:07.594+08:00 emu event send 3:47:0 3:57:1 3:53:7374 3:54:4101 3:58:600 3:48:4 3:49:4 0:0:0 3:47:0 3:53:7374 3:54:854 3:58:600 0:0:0 3:47:0 3:57:-1 0:0:0
+2026-12-19T19:58:07.610+08:00 exit 0 OK
+2026-12-19T19:58:09.611+08:00 exec-out screencap -p 08-quick.png
+2026-12-19T19:58:11.407+08:00 image 08-quick.png (768, 432) 97105 050a8b03240ede6ea5021fa33b1a474656ca56cbd0ac65d82a526e51cc56026b
+2026-12-19T19:58:11.408+08:00 emu event send 3:47:0 3:57:1 3:53:7374 3:54:4101 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:58:11.424+08:00 exit 0 OK
+2026-12-19T19:58:12.024+08:00 emu event send 3:47:0 3:53:5094 3:54:2179 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:58:12.041+08:00 exit 0 OK
+2026-12-19T19:58:12.441+08:00 emu event send 3:47:0 3:53:4257 3:54:1153 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:58:12.457+08:00 exit 0 OK
+2026-12-19T19:58:13.458+08:00 emu event send 3:47:1 3:57:2 3:53:11252 3:54:29392 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:58:13.475+08:00 exit 0 OK
+2026-12-19T19:58:14.126+08:00 emu screenrecord screenshot [repo]\tmp\mobile20\final\held
+2026-12-19T19:58:14.167+08:00 exit 0 OK
+2026-12-19T19:58:14.167+08:00 exec-out screencap -p 07-held.png
+2026-12-19T19:58:15.820+08:00 image 07-held.png (768, 432) 98359 7ced6558abc16cdd2dadac37d909fc2c160a0b7fac0499b7978457a72a31d08b
+2026-12-19T19:58:15.820+08:00 emu event send 3:47:1 3:57:-1 0:0:0
+2026-12-19T19:58:15.840+08:00 exit 0 OK
+2026-12-19T19:58:15.840+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-19T19:58:15.856+08:00 exit 0 OK
+2026-12-19T19:58:17.357+08:00 emu screenrecord screenshot [repo]\tmp\mobile20\final\released
+2026-12-19T19:58:17.399+08:00 exit 0 OK
+2026-12-19T19:58:17.399+08:00 exec-out screencap -p 07-console-release.png
+2026-12-19T19:58:19.097+08:00 image 07-console-release.png (768, 432) 99237 e8fa3dabafbba059b324cb0e79627dd8531fb242efc44e4a6667b9edd34ffddf
+2026-12-19T19:58:21.097+08:00 exec-out screencap -p 09-still.png
+2026-12-19T19:58:22.739+08:00 image 09-still.png (768, 432) 98434 3561b61772b708664b23a4fa131fe239c614f3a874bcd54b62b0f8e69bdad312
+2026-12-19T19:58:28.076+08:00 Android console touch slot 0 landscape 692 86 10-board
+2026-12-19T19:58:28.076+08:00 emu event send 3:47:0 3:57:1 3:53:26229 3:54:29563 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:58:28.092+08:00 exit 0 OK
+2026-12-19T19:58:28.602+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-19T19:58:28.617+08:00 exit 0 OK
+2026-12-19T19:58:29.818+08:00 exec-out screencap -p 10-board.png
+2026-12-19T19:58:32.122+08:00 image 10-board.png (768, 432) 81261 27f79d631f22850be096d675c1eb194213e4f2fb9e789a1fdae21ceae013a8c9
+2026-12-19T19:58:32.122+08:00 Android console touch slot 0 landscape 142 183 11-route
+2026-12-19T19:58:32.122+08:00 emu event send 3:47:0 3:57:1 3:53:18854 3:54:6066 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:58:32.138+08:00 exit 0 OK
+2026-12-19T19:58:32.588+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-19T19:58:32.605+08:00 exit 0 OK
+2026-12-19T19:58:33.806+08:00 exec-out screencap -p 11-route.png
+2026-12-19T19:58:35.427+08:00 image 11-route.png (768, 432) 93655 21740f05d3d004367752844137d47377732734f5c0e87a30bacd27e82c9a48a3
+2026-12-19T19:58:45.841+08:00 Android console touch slot 0 landscape 226 337 12-watch
+2026-12-19T19:58:45.841+08:00 emu event send 3:47:0 3:57:1 3:53:7146 3:54:9655 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:58:45.857+08:00 exit 0 OK
+2026-12-19T19:58:46.307+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-19T19:58:46.322+08:00 exit 0 OK
+2026-12-19T19:58:47.523+08:00 exec-out screencap -p 12-watch.png
+2026-12-19T19:58:49.234+08:00 image 12-watch.png (768, 432) 65068 da7c3d8d11acc2225d241a40873f61e6b76577a2a7294da106f2fb246d763b6b
+2026-12-19T19:58:51.234+08:00 exec-out screencap -p 13-watch-later.png
+2026-12-19T19:58:52.899+08:00 image 13-watch-later.png (768, 432) 55600 d9ef048ef601c014263eb83f7060f50c2757b9a764152bf809f3f17daffbd1e4
+2026-12-19T19:58:52.899+08:00 Android console touch slot 0 landscape 692 37 14-return
+2026-12-19T19:58:52.899+08:00 emu event send 3:47:0 3:57:1 3:53:29954 3:54:29563 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-19T19:58:52.914+08:00 exit 0 OK
+2026-12-19T19:58:53.365+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-19T19:58:53.380+08:00 exit 0 OK
+2026-12-19T19:58:54.581+08:00 exec-out screencap -p 14-return.png
+2026-12-19T19:58:56.222+08:00 image 14-return.png (768, 432) 94011 cc8dc5ab566e047f05704c921db95734fe6462b46fd481c625e5f60462992f91
+2026-12-19T19:59:08.937+08:00 shell input keyevent 3
+2026-12-19T19:59:19.982+08:00 exit 0 
+2026-12-19T19:59:24.983+08:00 shell am start -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-19T19:59:28.610+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Warning: Activity not started, its current task has been brought to the front
+2026-12-19T19:59:33.611+08:00 exec-out screencap -p 06-return.png
+2026-12-19T19:59:35.579+08:00 image 06-return.png (768, 432) 68486 14abfce69788e48dd4b012cdd6493b48baef8816cece3547f302e254c8f0b68e
+2026-12-19T19:59:35.579+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-19T19:59:36.293+08:00 exit 0 3310
+2026-12-19T19:59:36.293+08:00 logcat -d -t 250 -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-19T19:59:37.150+08:00 exit 0 
+2026-12-19T19:59:37.150+08:00 shell am force-stop org.mountaintraveler.snowgarden.phase2
+2026-12-19T19:59:44.980+08:00 exit 0 

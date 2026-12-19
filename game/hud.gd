@@ -165,6 +165,11 @@ func _draw():
 		text(z,game.message if game.message.length()<=42 else game.message.left(41)+"…",22,GOLD,true,false,width-32)
 
 func guidance():
+	if s.market.team!="": return "跟上队友，协助清敌，回到柜台领口粮"
+	if s.market.track!="": return "靠近后互动，查看对方的行程"
+	if s.market.commission!="": return "公会委托 · "+g.target()[0]
+	if not s.joined and s.folk.xia.mission=="decline" and s.clock<s.folk.xia.at: return "夏芒要歇一会儿，你可以先去北门"
+	if not s.joined and not g.near(s.x.pos,9) and p.y>115: return "夏芒已动身，点公会可追踪或旁观"
 	var gate=g.by_id("gate")
 	if not s.get("moved") and not s.joined and not s.paid and p.distance_to(g.HOME)<0.8:
 		return "左手拖动，向右上走到夏芒身边"
@@ -181,9 +186,9 @@ func guidance():
 	return ""
 
 func route(goal):
-	if route_time>time or route_time+0.5<time or route_goal!=goal:
+	if route_time>time or route_time+0.5<time or route_goal!=goal.round():
 		route_time=time
-		route_goal=goal
+		route_goal=goal.round()
 		route_cache=[]
 		if g.map.open(goal) and g.map.open(p):
 			route_cache=g.map.nav.get_id_path(Vector2i(p.round()),Vector2i(goal.round()))
@@ -203,9 +208,16 @@ func spell_key(at,id):
 	text(at+Vector2(0,r-14),data[0],17,PAPER,true,true)
 
 func overlay():
+	game.board.names(self)
+	game.board.overlay(self)
+	if g.guild.watch!="": return
 	avatar(Vector2(safe+40,59),HERO,s.p.hp,100,"旅人")
-	avatar(Vector2(safe+35,144),XIA,s.x.hp,82,"夏芒 · "+(MODES[s.mode] if s.joined else "邀约"),true)
-	if not game.ai.pending.is_empty(): button(Vector2(safe+102,242),201,"取消协商","cancel",false,57)
+	if s.market.team!="":
+		var name_=s.market.team
+		var leader=g.guild.actor(s,name_)
+		avatar(Vector2(safe+35,144),game.board.FACES[name_],leader.hp,108 if name_=="shi" else 82 if name_=="xia" else 90,g.guild.tag(name_)+" · 领路",true)
+	else: avatar(Vector2(safe+35,144),XIA,s.x.hp,82,"夏芒 · "+(MODES.get(s.mode,"同行") if s.joined else "在外" if s.folk.xia.jobs.size() else "邀约"),true)
+	if game.ai.party_busy(): button(Vector2(safe+102,242),201,"取消协商","cancel",false,57)
 	var top=Vector2(center.x,54)
 	box(Rect2(top-Vector2(202,38),Vector2(404,78)),Color("102a35e8"),20,Color("fcdb904d"))
 	text(top-Vector2(0,16),"—  "+g.map.area(p.y)+"  —",20,GOLD,true)
@@ -245,8 +257,7 @@ func overlay():
 		if pt.distance_to(p)<6 and not (id in Valley.CHESTS and s.done.has(id)):
 			var pos=center+(pt-p)*48-Vector2(0,86)
 			if pos.y>110: text(pos,Valley.POINTS[id][1],19,PAPER,true,true)
-	if p.distance_to(s.x.pos)<7 and not s.joined:
-		text(center+(s.x.pos-p)*48-Vector2(0,100),"夏芒",21,JADE,true,true)
+	
 	var j=game.base if game.joystick>=0 else Vector2(safe+122,low-108)
 	draw_circle(j,88,Color("0c26375e"),true,-1,true)
 	draw_arc(j,82,0,TAU,64,Color("fff3c58c"),2,true)
@@ -274,9 +285,16 @@ func overlay():
 	round_btn(meal,39,"eat",PANEL)
 	text(meal+Vector2(27,25),str(s.food),19,GOLD,true,true)
 	var objs=g.nearby()
+	game.shown_site=""
 	if objs.size():
-		button(a+Vector2(-315,31),202,objs[game.nav_index%objs.size()][1],"use",true,71)
+		var choice=objs[0]
+		for row in objs:
+			if row[0]==game.selected_site: choice=row
+		game.shown_site=choice[0]
+		if game.shown_site!=game.selected_site: game.selected_site=""
+		button(a+Vector2(-315,31),202,choice[1],"use",true,71)
 		if objs.size()>1: button(a+Vector2(-389,-54),150,"切换目标","cycle")
+	else: game.selected_site=""
 	var ford=g.ford_index()
 	if s.get("vent_time",0)>0:
 		text(center+Vector2(0,118),"泄压剩余 %d 秒   ·   去水尺取样"%ceili(s.vent_time),23,PAPER,true,true)
@@ -298,13 +316,16 @@ func title_screen():
 	var shade=Color(0.008,0.084,0.125,0.7)
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	var at=Vector2(maxf(264,size.x*0.2),center.y)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     1 . 1",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     2 . 0",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"你是会用火的旅人。找回消失的山泉。",20,PAPER,true,true)
 	button(at+Vector2(0,172),286,"走进折枝驿","begin",true,72)
 
 func dialog():
+	if game.page=="guild":
+		game.board.panel(self)
+		return
 	draw_rect(Rect2(Vector2.ZERO,size),Color("0617259e"))
 	var id=game.page
 	var wide=id=="map"
@@ -325,6 +346,9 @@ func dialog():
 		draw_circle(origin+Vector2(67,52),39,TEAL)
 		draw_texture_rect(XIA,Rect2(origin+Vector2(34,19),Vector2(66,66)),false)
 		title_x=129
+	if id.begins_with("folk_"):
+		game.board.portrait(self,id.trim_prefix("folk_"),origin+Vector2(67,52),37)
+		title_x=129
 	if id in Valley.CHESTS:
 		var pos=origin+Vector2(68,54)
 		draw_circle(pos,37,TEAL)
@@ -335,7 +359,7 @@ func dialog():
 	var y=143
 	for word in content[1]:
 		text(origin+Vector2(48,y),word,23,PAPER,false,false,w-96)
-		y+=43
+		y+=37 if id.begins_with("folk_") else 43
 	if id in ["chat","network"]:
 		for i in game.fields.size():
 			game.fields[i].position=origin+Vector2(45,193+i*68)
@@ -364,16 +388,19 @@ func atlas(o):
 		draw_circle(pt,5,GOLD)
 		if key in ["desk","valve","pipe","note","camp","frost","vent","storm"] or key in s.seen_sites:
 			text(pt+Vector2(9,-7),Valley.POINTS[key][1],16,PAPER,false,true)
-	if s.joined: draw_circle(at+s.x.pos*d,6,JADE)
+	for person in g.guild.IDS:
+		draw_circle(at+g.guild.actor(s,person).pos*d,5,game.board.ACCENT[person])
 	draw_circle(at+p*d,9,INK)
 	draw_circle(at+p*d,6,Color("ff7859"))
 	var goal=g.target()
 	draw_arc(at+goal[1]*d,10,0,TAU,24,Color.WHITE,2)
-	var lines=["现在  ·  "+goal[0],"白圈是目的地，金色桥面可常走。","沿河找浅蓝浅槽，点水滴，再点雪花。","","找回泉水","查铜管或旧簿，去水尺取霜晶，回驿交接。","","寻宝   %d / 3    刻印   %d / 3"%[s.skills.size()-1+int(s.field_kit),s.power],"第一条溪流北岸有雷光，西边行囊后有风声。","雪线东侧守着一件能让人轻如飞羽的宝物。"]
+	var lines=["现在  ·  "+goal[0],"白圈是目的地，金色桥面可常走。","沿河找浅蓝浅槽，点水滴，再点雪花。","","找回泉水","查铜管或旧簿，水尺取样，主闸调水。","","寻宝   %d / 3    刻印   %d / 3"%[s.skills.size()-1+int(s.field_kit),s.power],"第一条溪流北岸有雷光，西边行囊后有风声。","雪线东侧守着一件能让人轻如飞羽的宝物。"]
 	for i in lines.size(): text(o+Vector2(431,100+38*i),lines[i],22,GOLD if i in [0,4] else PAPER)
 	button(o+Vector2(687,514),490,"回到旅途","close",true)
 
 func copy(id):
+	if id.begins_with("garden_"): return g.chapter.copy(g,id)
+	if id.begins_with("folk_") or id=="quests": return game.board.copy(g,id)
 	var opts=[]
 	var clues=int(s.done.has("pipe"))+int(s.done.has("note"))
 	match id:
@@ -386,7 +413,7 @@ func copy(id):
 		"book":
 			return ["切换旅程",["当前记录会保留。两段旅程的收获与约定相互独立。","切换到空记录会从折枝驿重新开始。","下次启动会记住你的选择。"],[["返回","pause"],["前往旅程一" if game.second else "前往旅程二","switch",1]]]
 		"network":
-			return ["夏芒   /   "+game.ai.status_text(),["测试网关会收到商量内容与近期经历。请勿填供应商密钥。"],[["离线玩","local"],["本机 / USB","usb"],["连接并验证","connect",1]]]
+			return ["人物规划   /   "+game.ai.status_text(),[game.ai.plan_label()+"   ·   仅填游戏令牌，勿填供应商密钥"],[["离线玩","local"],["本机 / USB","usb"],["连接并验证","connect",1]]]
 		"chat":
 			return ["和夏芒商量   /   "+game.ai.status_text(),["可以说「去调查」「掩护我」「守住这里」或「跟我走」。"],[["返回","team"],["发送","send",1]]]
 		"invite":
@@ -421,6 +448,9 @@ func copy(id):
 			return ["手记   /   "+g.target()[0],lines,opts]
 		"help": return ["行路指南",["左手拖动走，右手按住剑连斩，双箭头闪避。","火球会爆燃，连雷打成群敌人，风刃能吹散飞刺。","过浅槽先点水滴，再点雪花。饭团能补血。","点夏芒头像分工，点顶部目标看地图，点书本撤回。","两块矿石可在柜台强化。倒地时只会掉矿石。","桌面   WASD 走   J 剑   空格闪避   E 互动","F 火球   K 连雷   L 风刃   Q 引水   R 霜结"],[["明白了","close",1]]]
 		"desk":
+			if s.market.commission!="" and ("herb" in s.market.pocket if s.market.commission=="herb" else clues>0): return ["公会委托",["陶茵正在等这份交付。"],[["交付委托","deliver",1],["普通柜台","desk_only"]]]
+			return copy("desk_only")
+		"desk_only":
 			if s.sample and not s.paid:
 				opts=[["样本留驿","station"]]
 				if s.joined: opts.append(["共同署名","joint",1])
@@ -443,7 +473,7 @@ func copy(id):
 			if g.can_assist(): opts.append(["交给夏芒","assist",1])
 			return ["支渠绞盘",["转动三秒升起浮桥，受伤会停手。","不想打？往西走，有冰道和木桥。"],opts]
 		"frost": return ["霜晶水尺",["制冷还在取水，回水却停了。难怪山下会缺水。","带一枚霜晶回驿站，给大家看看。","两处线索互相印证，额外获得干粮。" if clues==2 else "另一处记录尚未查验。现在取样，或先去找齐证据。"],[["再看看","close"],["采集霜晶","take",1]]]
-		"end": return ["远征完成   /   "+s.route,["回水停滞的证据已登记。修复主闸还要等下一次远征。","证据  %d / 2     夏芒信任  %+d      东侧浮桥  %s"%[clues,s.trust,"已通" if s.done.has("valve") else "未开"],"夏芒保管霜晶，你们在报告上签下了两个人的名字。" if s.share else "驿站收下样本，水路记录留在柜台。","选一项研习。远引增加对敌施法距离，延时让冰桥更持久。"],[["引水 · 远引","learn_water",1],["霜结 · 延时","learn_ice",1]]]
+		"end": return ["远征完成   /   "+s.route,[g.chapter.summary(g),"证据  %d / 2     夏芒信任  %+d      东侧浮桥  %s"%[clues,s.trust,"已通" if s.done.has("valve") else "未开"],"夏芒保管霜晶，你们在报告上签下了两个人的名字。" if s.share else "驿站收下样本，水路记录留在柜台。","选一项研习。远引增加对敌施法距离，延时让冰桥更持久。"],[["引水 · 远引","learn_water",1],["霜结 · 延时","learn_ice",1]]]
 		"damaged": return ["没有可读的快照",["已停止写入，原有档案仍保留。可切换到另一段旅程。"],[["切换旅程","switch",1]]]
 	var lore={
 	"pipe":["回水铜管","下缘的锈痕顺坡朝南。过去这里有很急的水流。","铜管现在是空的，进水支管却仍在颤动。去北面查水尺。"],
@@ -456,6 +486,6 @@ func copy(id):
 	"missing":["水尺旁的碎冰","还缺对照记录。去西南找维护簿，或往南查回水铜管。","点击行旅图可找到它们的位置。"],
 	"pressure":["水压不稳   /   三种取样办法","去西南的泄压槽引水再霜结，趁冰没融化回来取样。","也可以消灭水尺的三只守兽，或查齐铜管与维护簿对照刻度。"],
 	"vent":["泄压槽   /   霜结窗口","先点水滴引入槽边泉水，再点雪花封住泄漏。","冰封持续十六秒。向东北走，趁水压稳定取下水尺上的霜晶。"],
-	"result":["水尺已查验","调查已归档。这里的霜晶已经取过了。",""] if s.paid else ["霜晶已收好","沿原路回驿，在柜台完成交接。记得等夏芒跟上。","需要紧急返回时，也可从手记选择撤回。"]}
+	"result":["水尺已查验","调查已归档。这里的霜晶已经取过了。",""] if s.paid else ["霜晶已收好","西边主闸能调水。可先处理，也能回柜台交接后再来。","需要紧急返回时，也可从手记选择撤回。"]}
 	var item=lore[id]
 	return [item[0],[item[1],item[2]],[["继续","close",1]]]

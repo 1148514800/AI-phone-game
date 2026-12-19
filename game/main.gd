@@ -13,7 +13,8 @@ var remaining=0.0
 var ai_line=""
 var share=true
 var limit=35
-var nav_index=0
+var selected_site=""
+var shown_site=""
 var scroll=0
 var joystick=-1
 var base=Vector2.ZERO
@@ -28,6 +29,10 @@ var snapshot_path="user://journey"
 var second=false
 var paused=false
 var facing=Vector2.ZERO
+var pulse=Vector2.ZERO
+var pulse_left=0.0
+var dragged=false
+var board=preload("res://guild_ui.gd").new()
 
 func orient_emulator_canvas():
 	# Direct GLES presents the canvas before the ordinary final Y-flip.
@@ -69,6 +74,7 @@ func _ready():
 	open_journey()
 
 func bind_world():
+	g.plan_request=func(id): return ai.request_plan(id,g)
 	g.notice.connect(toast)
 	g.panel.connect(show_page)
 	g.sound.connect(play)
@@ -145,12 +151,18 @@ func hide_keyboard():
 func show_page(id):
 	if g.vault.damaged: id="damaged"
 	page=id
+	if id.begins_with("folk_"): board.current=id.trim_prefix("folk_")
+	pulse_left=0.0
+	dragged=false
+	if id!="": g.guild.watch=""
+	land.update_camera()
 	hud.hits.clear()
 	joystick=-1
 	held=-1
 	stick=Vector2.ZERO
 	scroll=0
-	nav_index=0
+	selected_site=""
+	shown_site=""
 	hide_keyboard()
 	for i in fields.size():
 		var f=fields[i]
@@ -185,6 +197,9 @@ func _notification(what):
 		back()
 
 func back():
+	if g.guild.watch!="":
+		show_page("guild")
+		return
 	if page=="": show_page("pause")
 	elif page=="title": g.save(); get_tree().quit()
 	else: show_page("")
@@ -198,12 +213,17 @@ func _process(delta):
 	remaining=maxf(0,remaining-delta)
 	if page=="":
 		ai.poll(g)
-		g.brain_busy=not ai.pending.is_empty()
+		g.brain_busy=ai.party_busy()
 		facing=direction()
+		if joystick>=0 and stick.length()>0.1: dragged=true
+		if joystick<0 and pulse_left>0:
+			facing=pulse
+			pulse_left=maxf(0,pulse_left-delta)
+		if g.guild.watch!="": facing=Vector2.ZERO
 		var left=minf(delta,0.1)
 		while left>0 and page=="":
 			var dt=minf(left,1.0/45)
-			g.tick(dt,facing,held>=0 or Input.is_key_pressed(KEY_J))
+			g.tick(dt,facing,g.guild.watch=="" and (held>=0 or Input.is_key_pressed(KEY_J)))
 			left-=dt
 		land.update_camera()
 		set_song()
@@ -215,13 +235,19 @@ func _input(e):
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode==KEY_ESCAPE: back()
 		elif page=="":
-			var shortcuts={KEY_SPACE:"dash",KEY_E:"use",KEY_Q:"water",KEY_R:"ice",KEY_M:"map",KEY_TAB:"team",KEY_H:"eat",KEY_B:"journal",KEY_J:"attack",KEY_F:"fire",KEY_K:"bolt",KEY_L:"gale"}
+			var shortcuts={KEY_G:"guild",KEY_SPACE:"dash",KEY_E:"use",KEY_Q:"water",KEY_R:"ice",KEY_M:"map",KEY_TAB:"team",KEY_H:"eat",KEY_B:"journal",KEY_J:"attack",KEY_F:"fire",KEY_K:"bolt",KEY_L:"gale"}
 			if e.keycode in shortcuts: action(shortcuts[e.keycode])
 		elif page=="title" and e.keycode==KEY_ENTER: action("begin")
 	if e is InputEventScreenTouch or (e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT):
 		var idx=e.index if e is InputEventScreenTouch else 99
 		if not e.pressed or (e is InputEventScreenTouch and e.canceled):
-			if idx==joystick: joystick=-1; stick=Vector2.ZERO
+			if idx==joystick:
+				# A slow device can deliver an entire drag between simulation frames.
+				if not dragged and stick.length()>0.15 and not (e is InputEventScreenTouch and e.canceled):
+					pulse=stick
+					pulse_left=0.085
+				joystick=-1
+				stick=Vector2.ZERO
 			if idx==held: held=-1
 			return
 		for hit in hud.hits:
@@ -230,8 +256,10 @@ func _input(e):
 				action(hit[1])
 				return
 		var size=get_viewport_rect().size
-		if page=="" and e.position.x<size.x*0.53 and e.position.y>size.y*0.36 and joystick<0:
+		if page=="" and g.guild.watch=="" and e.position.x<size.x*0.53 and e.position.y>size.y*0.36 and joystick<0:
 			joystick=idx
+			dragged=false
+			pulse_left=0.0
 			base=e.position
 	if e is InputEventScreenDrag or e is InputEventMouseMotion:
 		var idx=e.index if e is InputEventScreenDrag else 99
@@ -241,6 +269,9 @@ func _input(e):
 
 func action(id):
 	var s=g.s
+	if g.guild.watch!="" and not id in ["guild","watch_end","close"]: return
+	if id.begins_with("garden_"): return g.chapter.action(self,id)
+	if board.action(self,id): return
 	match id:
 		"begin":
 			s.begun=true
@@ -265,9 +296,11 @@ func action(id):
 		"water","ice": g.cast(id=="ice")
 		"eat": g.eat()
 		"use":
-			var objs=g.nearby()
-			if objs.size(): g.interact(objs[nav_index%objs.size()][0])
-		"cycle": nav_index+=1
+			# Revalidate the exact target the player saw, even when a traveller passes by.
+			if shown_site!="": g.interact(shown_site)
+		"cycle":
+			var ids=g.nearby().map(func(row):return row[0])
+			if ids.size()>1: selected_site=ids[(ids.find(shown_site)+1)%ids.size()]
 		"pledge": share=not share
 		"limit": limit=20 if limit==35 else 35
 		"join":
@@ -280,8 +313,9 @@ func action(id):
 			show_page("")
 		"team":
 			if s.joined: show_page("team")
+			elif s.market.team!="" or not s.folk.xia.jobs.is_empty(): show_page("folk_"+(s.market.team if s.market.team!="" else "xia"))
 			elif g.in_reach(s.x.pos,2.4): show_page("invite")
-			else: toast("夏芒在折枝驿等你，走近她商量行程","")
+			else: show_page("folk_xia")
 		"leave":
 			ai.invalidate()
 			g.leave()
@@ -314,7 +348,7 @@ func action(id):
 			s.p.hp=100
 			if g.together(): s.x.hp=82
 			s.water=3
-			s.food=maxi(s.food,3)
+			s.food=maxi(s.food,g.chapter.rations(g))
 			if g.commit(before,"","休整完毕 · 体力、水囊与干粮已补充"): show_page("")
 		"send":
 			var text=fields[0].text

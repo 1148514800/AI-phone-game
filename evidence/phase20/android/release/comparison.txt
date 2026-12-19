@@ -1,0 +1,29 @@
+08-quick.png -> 07-console-release.png background drift px -28 134 normalized correlation 0.5269 zero-offset 0.0204 overlap pixels 39594
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.97 -4.65
+07-console-release.png -> 09-still.png background drift px 0 0 normalized correlation 0.93 zero-offset 0.93 overlap pixels 123125
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+05-resume.png -> 03-walk.png background drift px -15 10 normalized correlation 0.8378 zero-offset 0.0209 overlap pixels 111235
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.52 -0.35
+03-walk.png -> 05-resume-2.png background drift px 0 0 normalized correlation 0.9839 zero-offset 0.9839 overlap pixels 123125
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+05-resume-2.png -> 08-quick.png background drift px 10 0 normalized correlation 0.8657 zero-offset 0.0526 overlap pixels 119825
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -0.35 0.0
+Candidate last screen vs replacement restart 01-launch-4.png identical
+14abfce69788e48dd4b012cdd6493b48baef8816cece3547f302e254c8f0b68e  01-launch-4.png
+73cda9af34ad60bf87899f2c9690fd98287b38d80dd490d9ab1a9d8b48584bd9  03-walk.png
+3e8598b5c5dcb36f35d15545462bab8a49d2273737db0d998b188f362e3db000  04-back.png
+ba219389fe794a98ed13c006a50cfd4058d424319673af85490e39ef4bdd4e66  05-resume-2.png
+85fb8b31ab2c9bb59689e7049b69210bfcfe112e09ab4d8ce3264b474a35b2b6  05-resume.png
+42dd4733640166320d574a59832cd988e83f3df4b5daafe122d10df15c8a82ff  07-console-release.png
+19fb984ebd9a97336dabf23fa773af25ce59b93b3d61d914f28fdc06810fc4e9  07-held.png
+c377a89ed87d1c2aeeb7d76e2d86417f01b61b785b127079ec1623b65a40f143  08-quick.png
+9a9c3c2210aecd1b0af7b5eb5090aba4a8db314320fbff03d1eb7a9ea4aa522b  09-still.png
+fc29f749a675ec1f8dd2b3b3c4bc844dc6c2e56271f7a3155fcfc72460898190  10-board.png
+18baafdcf46276a3159b1867d3742dcf208e7bf2307b2d8c9ec89b5a95fd3377  14-return.png
+632adda7c4a905c8b1e99d72e7299d85e2436000ac669eeb3c26eb6a34b9d11f  15-pause.png
+551468136c29c733977f9760c720e2f73af57c401d798a611056a8675bc0e69e  16-book.png
+551468136c29c733977f9760c720e2f73af57c401d798a611056a8675bc0e69e  17-second-title.png
+915bb656208138c6041bdd644750b9a086b828ff913d961c4f7acc32292d6534  18-second-start.png
+9887ce1bfee2e4dbf2d1a6f8c6e34bd1755efc54467dfbd2c252b8620b5785c7  19-paused-second.png
+54a0b9d72df18c6802d705a9c6bad5522743f8aa40f9c95a7939fd7193dffb79  held-Screenshot_1797681769.png
+27f35b57bc00778df7069f9e72d060361edf5871792d06dbcfa34dbcdb6f0c5c  released-Screenshot_1797681773.png

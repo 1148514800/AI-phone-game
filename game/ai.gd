@@ -1,6 +1,7 @@
 extends Node
-# One authenticated endpoint, one companion. HTTP callbacks cannot mutate gameplay.
+# One shared, nonblocking channel. HTTP callbacks cannot mutate gameplay.
 const ACTIONS=["decline","follow","hold","retreat","rescue","assist","scout","gather","cover"]
+const CAST={"xia":"夏芒","mi":"弥朔","wu":"乌澈","shi":"石遥","tao":"陶茵"}
 const TARGETED=["scout","gather","cover"]
 const EVENT_COOLDOWN=12000 # Wall time in ms, unaffected by accelerated game clocks.
 var url=""
@@ -19,6 +20,9 @@ var nonce=""
 var code=0
 var last_receipt={}
 var last_action=""
+var last_actor=""
+var supports_plans=false
+var model_name=""
 signal reply(text)
 
 func status_text():
@@ -32,6 +36,15 @@ func status_text():
 
 func ready_for_plan():
 	return not mode.is_empty() and Time.get_ticks_msec()>=next_auto
+
+func party_busy():
+	return not pending.is_empty() and pending.context.trigger!="journey"
+
+func plan_label():
+	if mode=="": return "填写网关域名和游戏令牌"
+	var scope="五人规划" if supports_plans else "仅夏芒"
+	var provider="模拟 Mock" if mode=="mock" else model_name
+	return scope+(" · "+provider.left(28) if provider!="" else "")
 
 func invalidate():
 	epoch=Crypto.new().generate_random_bytes(10).hex_encode()
@@ -51,6 +64,8 @@ func invalidate():
 
 func offline(reason):
 	mode=""
+	supports_plans=false
+	model_name=""
 	source="fallback"
 	failure=reason
 
@@ -66,6 +81,8 @@ func legal_endpoint(endpoint):
 
 func configure(endpoint,key):
 	endpoint=endpoint.strip_edges().trim_suffix("/")
+	if endpoint!="" and not "://" in endpoint and "." in endpoint.get_slice("/",0):
+		endpoint="https://"+endpoint
 	if endpoint.ends_with("/v1/plan"): endpoint=endpoint.trim_suffix("/v1/plan")
 	elif endpoint.ends_with("/v1/status"): endpoint=endpoint.trim_suffix("/v1/status")
 	elif endpoint.ends_with("/v1"): endpoint=endpoint.trim_suffix("/v1")
@@ -78,9 +95,12 @@ func configure(endpoint,key):
 	url=endpoint
 	token=key if url!="" else ""
 	mode=""
+	supports_plans=false
+	model_name=""
 	failure=""
 	last_receipt={}
 	last_action=""
+	last_actor=""
 	next_auto=0
 	if url=="":
 		source="local"
@@ -123,8 +143,43 @@ func connected(result,status,_headers,body,sent):
 		return offline("验证失败")
 	if not info.get("actions") is Array or not ACTIONS.all(func(a):return a in info.actions):
 		return offline("网关缺少行动")
+	supports_plans=info.get("journey") is Array and CAST.keys().all(func(id):return id in info.journey)
+	if info.get("model") is String:
+		var identifier=RegEx.new()
+		identifier.compile("^[A-Za-z0-9_./:@+-]{1,96}$")
+		if identifier.search(info.model) and not info.model.begins_with("sk-"):
+			model_name=info.model
 	mode=info.mode
 	source="mock" if mode=="mock" else "configured"
+
+func request_plan(id,g):
+	if not supports_plans or not ready_for_plan() or not pending.is_empty() or not CAST.has(id):
+		return false
+	var data=g.plan_context(id)
+	if data.is_empty() or data.options.is_empty() or data.name!=CAST[id]: return false
+	var context={"name":data.name,"traits":data.traits,"goal":data.goal,"status":data.status,
+		"memories":data.memories.slice(0,8),"options":data.options,
+		"allowed":data.options.keys()+["decline"],"trigger":"journey","protocol":2}
+	return dispatch(g,id,str(data.revision),int(data.revision),context)
+
+func companion_memories(g,message,sensed):
+	# Reserve places for older matching facts as well as the latest two observations.
+	var recent=[]
+	var selected=[]
+	var topics=[]
+	for term in ["署名","约定","撤","救","山泉","铜管","绞盘","种园","水尺","兽王","霜晶","采集","干粮"]:
+		if term in message or term in sensed.goal: topics.append(term)
+	if g.s.conflict!="": topics.append("署名")
+	if g.s.retreat_dispute: topics.append("撤")
+	for i in range(g.s.events.size()-1,-1,-1):
+		var event=g.s.events[i]
+		if not event.xia: continue
+		if recent.size()<2: recent.append(event.text)
+		elif topics.any(func(term): return term in event.text): selected.append(event.text)
+		if selected.size()==3: break
+	var facts=recent+selected
+	facts.reverse()
+	return facts
 
 func request(g,message,automatic=false):
 	if not g.s.joined or g.s.x.hp<=0: return false
@@ -133,19 +188,19 @@ func request(g,message,automatic=false):
 		if not automatic:
 			reply.emit("基础对话 · "+g.local_answer(message))
 		return false
-	invalidate()
 	var s=g.s
-	if automatic: next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
-	var memories=[]
-	for e in s.events:
-		if e.xia: memories.append(e.text)
 	var sensed=g.perception().duplicate(true)
-	var context={"message":message.left(512),"goal":sensed.get("goal","查清山泉减水，验证后署名"),"memories":memories.slice(-5),
+	var context={"message":message.left(512),"goal":sensed.get("goal","查清山泉减水，验证后署名"),"memories":companion_memories(g,message,sensed),
 		"agreement":s.pledge+"，低于%d提醒撤退"%s.limit,"status":{"area":g.map.area(s.x.pos.y),"hp":s.x.hp,
 		"trust":s.trust,"conflict":s.conflict,"mode":s.mode},"allowed":g.allowed().duplicate(),
 		"trigger":"event" if automatic else "chat","protocol":2,"perception":sensed}
-	pending={"world_id":s.world,"actor_id":"xia","request_id":Crypto.new().generate_random_bytes(12).hex_encode(),
-		"plan_id":str(s.plan),"save_epoch":epoch,"version":s.events.size(),"ttl":8,"context":context}
+	return dispatch(g,"xia",str(s.plan),s.events.size(),context)
+
+func dispatch(g,id,plan,version,context):
+	invalidate()
+	if context.trigger!="chat": next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
+	pending={"world_id":g.s.world,"actor_id":id,"request_id":Crypto.new().generate_random_bytes(12).hex_encode(),
+		"plan_id":plan,"save_epoch":epoch,"version":version,"ttl":8,"context":context.duplicate(true)}
 	deadline=Time.get_ticks_msec()+8000
 	code=0
 	http=make_http(7.5)
@@ -163,6 +218,7 @@ func valid_receipt(receipt):
 	if not receipt is Dictionary or receipt.size()!=7: return false
 	if not receipt.get("request_id") is String or receipt.request_id!=pending.request_id: return false
 	if not receipt.get("model") is String or receipt.model.strip_edges()=="": return false
+	if mode=="cloud" and model_name!="" and receipt.model!=model_name: return false
 	for k in ["prompt","completion","cached","reasoning","charge_nusd"]:
 		if not typeof(receipt.get(k)) in [TYPE_FLOAT,TYPE_INT]: return false
 		if receipt[k]<0 or receipt[k]!=floor(receipt[k]): return false
@@ -192,8 +248,7 @@ func safe_line(line):
 
 func valid(g,r):
 	if not r is Dictionary or pending.is_empty() or Time.get_ticks_msec()>=deadline: return false
-	if not g.s.joined or g.s.x.hp<=0 or g.s.world!=pending.world_id or epoch!=pending.save_epoch: return false
-	if str(g.s.plan)!=pending.plan_id or g.s.events.size()!=pending.version: return false
+	if g.s.world!=pending.world_id or epoch!=pending.save_epoch: return false
 	for k in pending:
 		if k=="context": continue
 		if k in ["ttl","version"]:
@@ -204,8 +259,17 @@ func valid(g,r):
 	if r.source!=mode or not mode in ["mock","cloud"]: return false
 	if mode=="mock" and r.size()!=10: return false
 	if mode=="cloud" and (r.size()!=11 or not valid_receipt(r.get("receipt"))): return false
-	if not safe_line(r.say): return false
-	if not r.action in ACTIONS or not r.action in pending.context.allowed or not r.action in g.allowed(): return false
+	if not safe_line(r.say) or not r.action in pending.context.allowed: return false
+	if pending.context.trigger=="journey":
+		# Other travellers may have advanced while this character was deciding.
+		# Recheck only this traveller's revision and the selected destination.
+		var live=g.plan_context(pending.actor_id)
+		if live.is_empty() or live.revision!=pending.version or live.name!=pending.context.name: return false
+		return r.action=="decline" or (live.options.has(r.action) and live.options[r.action]==pending.context.options[r.action])
+	if not g.s.joined or g.s.x.hp<=0 or str(g.s.plan)!=pending.plan_id: return false
+	if g.s.events.size()!=pending.version and g.s.events.slice(pending.version).any(func(e):return e.xia):
+		return false
+	if not r.action in ACTIONS or not r.action in g.allowed(): return false
 	if r.action in TARGETED:
 		var key=r.action+"_target"
 		var target=pending.context.perception.get(key,"")
@@ -214,19 +278,29 @@ func valid(g,r):
 
 func poll(g):
 	if get_tree().paused or pending.is_empty() or (candidate==null and Time.get_ticks_msec()<deadline): return
-	var automatic=pending.context.trigger=="event"
+	var automatic=pending.context.trigger!="chat"
+	var journey=pending.context.trigger=="journey"
+	var actor=pending.actor_id
 	var r=candidate
 	var accept=valid(g,r)
 	invalidate()
+	if accept and journey:
+		accept=g.accept_plan(actor,r.action,r.say,"模拟" if r.source=="mock" else "云端")
 	if accept:
 		next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
 		source=r.source
+		last_actor=actor
 		last_action=r.action
 		last_receipt=r.get("receipt",{}).duplicate()
+		if journey: return
 		if r.action!="decline":
 			g.order(r.action)
-		elif automatic:
-			g.s.ai_cool=maxf(g.s.ai_cool,g.s.clock+8.0)
+		else:
+			# Both manual refusals and autonomous decisions outlast the offer window.
+			g.s.decline_until=g.s.clock+32.0
+			g.s.ai_cool=maxf(g.s.ai_cool,g.s.decline_until)
+			g.scout.offer_until=g.s.clock
+			g.save_next=true
 		reply.emit(("模拟提议" if source=="mock" else "云端提议")+" · "+r.say)
 		return
 	if code==401 or code==403: offline("令牌失效")
@@ -237,4 +311,8 @@ func poll(g):
 		next_auto=Time.get_ticks_msec()+30000
 	elif code==200 and r is Dictionary and (not r.get("source") is String or r.source!=mode):
 		offline("请重新验证")
+	elif code!=200:
+		source="fallback"
+		failure="网关拒绝请求"
+		next_auto=Time.get_ticks_msec()+30000
 	if not automatic: reply.emit("请求失效 · 继续本地行动")

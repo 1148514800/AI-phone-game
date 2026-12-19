@@ -208,7 +208,7 @@ func harm(g,a,n,is_player=true):
 	if not a.has("id"):
 		if a.hurt>0 or (is_same(a,s.p) and s.roll>0): return
 		a.hurt=0.78
-		g.sound.emit("hit")
+		if g.near(a.pos,12): g.sound.emit("hit")
 	else:
 		a.hurt=0.16
 		if n>6: _effect(s,"strike",a.pos,0.22,a.look)
@@ -218,7 +218,7 @@ func harm(g,a,n,is_player=true):
 	if a.has("id"):
 		_effect(s,"fall",a.pos,0.41)
 		g.on_kill(a,is_player)
-	elif is_same(a,s.x):
+	elif is_same(a,s.x) and s.joined:
 		s.plan+=1
 		s.mode="down"
 		g.notice.emit("夏芒倒地！靠近救援，或在手记中撤回。","alert")
@@ -264,11 +264,15 @@ func hostile(g,m,dt):
 		return
 	var a=s.p
 	if s.joined and s.x.hp>0 and m.pos.distance_to(s.x.pos)<m.pos.distance_to(a.pos): a=s.x
+	if not elite and not starter and m.id!="briar":
+		for person in g.guild.contacts(g):
+			if person.hp<=0 or person.pos.y>106: continue
+			if m.pos.distance_squared_to(person.pos)<minf(40.0,m.pos.distance_squared_to(a.pos)): a=person
 	var dist=m.pos.distance_to(a.pos)
 	if m.rush>0:
 		m.rush-=dt
 		if not g.move(m,m.aim,(12.0 if elite else 10.0)*dt): m.rush=0.0
-		for who in [s.p,s.x] if s.joined else [s.p]:
+		for who in g.guild.contacts(g):
 			if m.pos.distance_to(who.pos)<0.95 and g.clear(m.pos,who.pos):
 				harm(g,who,24 if elite else (11 if starter else 19))
 		if m.rush<=0 and elite:

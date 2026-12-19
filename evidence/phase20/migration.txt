@@ -1,0 +1,13 @@
+Desktop model of save migration. Baseline v0.1.1 archive ed2cb472a6bc8ee35721295f83f7388e4dfe17d90f6a19731000b9bfed77f837
+old exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+old world e503ab158ea3ff7ae1a946ea
+PASS old schema 2: party, chest, evidence, inventory
+
+current exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS new schema 3: same world, location, pact, inventory and rewards, 5 people, stable after resave
+
+PASS preceding generations unchanged. Archived source and fresh temporary snapshots only.

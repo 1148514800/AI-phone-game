@@ -1,4 +1,4 @@
-"""Windows desktop tests for Phase 1.1. No accounts, device or external network needed."""
+"""Windows desktop tests for Phase 2.0. No accounts, device or external network needed."""
 from pathlib import Path
 import hashlib
 import datetime
@@ -10,11 +10,11 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-output = Path('evidence/phase11')
+output = Path('evidence/phase20')
 output.mkdir(exist_ok=True,parents=True)
 engine = Path('tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe')
 python = Path('tmp/gateway/.venv/Scripts/python.exe')
-apk = Path('dist/Phase1.1/MountainTraveler-Phase1.1.apk')
+apk = Path('dist/Phase2.0/MountainTraveler-Phase2.0.apk')
 session = [datetime.datetime.now().astimezone().isoformat(), platform.platform()]
 failures = []
 
@@ -36,17 +36,21 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-for script, marker in [('vault_test', 'PASS recovery'), ('expedition_test', 'TOTAL pass=87 fail=0'),
+for script, marker in [('vault_test', 'PASS recovery'), ('expedition_test', 'TOTAL pass=97 fail=0'),
                        ('combat_test', 'COMBAT pass=37 fail=0'),
                        ('experience_test','EXPERIENCE pass=44 fail=0'),
                        ('slot_test','SLOT failures=0'),
-                       ('network_test', 'Failures: 0')]:
+                       ('guild_test','GUILD pass=39 fail=0'), ('chapter_test','CHAPTER pass=84 fail=0'), ('network_test', 'Failures: 0')]:
     test(script, [engine,'--path','game','--headless','--script',f'tests/{script}.gd'], marker)
 test('gateway', [python,'-m','unittest','discover','-s','gateway','-v'], 'Ran 16 tests')
+test('cloud20', [sys.executable,'tools/cloud20.py'],'PASS Cloud20 offline')
 test('interruption', [sys.executable,'tools/interruption.py'], 'PASS restart')
 test('touch_run', [engine,'--path','game','--script','tests/touch_run.gd','--fixed-fps','30',
                    '--resolution','1280x720','--disable-vsync','--quit-after','9000','--','fast'],
      'PASS live route')
+test('watch_run', [engine,'--path','game','--script','tests/watch_run.gd','--fixed-fps','30',
+                   '--resolution','1600x720','--disable-vsync','--quit-after','4400','--','fast'],
+     'PASS field co-op')
 test('performance', [engine,'--path','game','--script','tests/profile.gd',
                      '--resolution','1280x720','--disable-vsync','--quit-after','1500'],
      'PASS desktop frame sample')

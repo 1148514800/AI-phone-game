@@ -4,6 +4,20 @@ var map=Valley.new()
 var combat=preload("res://combat.gd").new()
 var scout=preload("res://scouting.gd").new()
 var brain_busy=false
+var fighter=""
+var chapter=preload("res://chapter.gd").new()
+var guild=preload("res://guild.gd").new()
+var plan_request:Callable
+
+func cancel_solo():
+	guild.reset_xia(self)
+
+func plan_context(id):
+	return guild.context(self,id)
+
+func accept_plan(id,action,say,source):
+	return guild.accept(self,id,action,say,source)
+
 var save_next=false
 const NESTS=[Vector2(28,90),Vector2(57,56),Vector2(51,26)]
 const NAMES=["溪谷","松风台","雪线"]
@@ -31,6 +45,8 @@ func _init(path="user://journey"):
 	for m in s.monsters:
 		if not m.has("max_hp"): m.max_hp=52 if m.thorn else 70
 	s.merge({"task_start":s.clock})
+	chapter.setup(self)
+	guild.setup(self)
 
 func make_enemy(id,pos,thorn,hp=0,elite=false):
 	var at=map.safe(pos) if not map.open(pos) else pos
@@ -45,6 +61,10 @@ func by_id(id):
 	return null
 
 func target():
+	var mission=guild.goal(self)
+	if mission!=null: return mission
+	var trail=chapter.target(self)
+	if trail!=null and s.hunt_state=="": return trail
 	var p=s.p.pos
 	if s.paid:
 		if s.hunt_state=="active":
@@ -54,7 +74,7 @@ func target():
 		if s.upgrade=="": return ["回柜台研习魔法",DESK]
 		return ["柜台有新悬赏",DESK]
 	if s.sample: return ["带霜晶回驿站",DESK]
-	if p.y>115 and not s.joined and not s.get("solo") and s.expedition==0: return ["靠近橙衣的夏芒",s.x.pos]
+	if p.y>115 and not (s.folk.xia.mission=="decline" and s.clock<s.folk.xia.at) and near(s.x.pos,9) and not s.joined and not s.get("solo") and s.expedition==0: return ["靠近橙衣的夏芒",s.x.pos]
 	if p.y>=106:
 		var gate=by_id("gate")
 		if gate!=null and gate.hp>0 and p.y>=109 and near(gate.pos,10): return ["火球击退北门兽",gate.pos]
@@ -127,6 +147,13 @@ func unseal(key):
 		panel.emit(key)
 
 func on_kill(m,is_player):
+	if fighter!="":
+		var f=s.folk[fighter]
+		f.xp+=1
+		f.bag.append(m.id)
+		guild.remember(self,fighter,"battle","击退"+("棘藤" if m.thorn else "岩背兽")+"，获得矿石","",0,"亲历",m.pos)
+		save_next=true
+		return
 	if not s.loot.has(m.id) and not m.id in s.pack: s.loot[m.id]=map.safe(m.pos)
 	if not is_player: record("guard","夏芒击退了"+("棘藤" if m.thorn else "岩背兽"),true,m.pos)
 	if m.id==s.hunt_target and s.hunt_state=="active":
@@ -194,6 +221,7 @@ func order(action):
 	if s.lever!="p":
 		s.channel=0.0
 		s.lever=""
+	s.decline_until=0.0
 	scout.begin(self,action)
 	if action in ["follow","hold","retreat","rescue"]:
 		notice.emit({"hold":"夏芒就地守卫","follow":"夏芒前来会合","retreat":"夏芒先行返驿","rescue":"夏芒赶来救援"}[action],"click")
@@ -211,7 +239,8 @@ func leave():
 	s.mode="home"
 	s.plan+=1
 	s.expedition+=1
-	commit(prev,"leave%d"%s.expedition,"夏芒留在折枝驿",true)
+	commit(prev,"leave%d"%s.expedition,"与夏芒分开行动",true)
+	guild.reset_xia(self)
 
 func nearby():
 	var list=[]
@@ -222,11 +251,20 @@ func nearby():
 		list.append(["xia","救援夏芒" if s.x.hp<=0 else "夏芒",s.x.pos])
 	for k in s.loot:
 		if in_reach(s.loot[k],1.8): list.append([k,"拾取矿石",s.loot[k]])
-	list.sort_custom(func(a,b):return a[2].distance_to(s.p.pos)<b[2].distance_to(s.p.pos))
+	guild.nearby(self,list)
+	list.sort_custom(func(a,b):
+		var excess=2.5 if a[0].begins_with("folk_") else 0.0
+		var other=2.5 if b[0].begins_with("folk_") else 0.0
+		return a[2].distance_to(s.p.pos)+excess<b[2].distance_to(s.p.pos)+other)
 	return list
 
 func interact(key):
 	if s.p.hp<=0 or not nearby().any(func(a):return a[0]==key): return
+	if key.begins_with("garden_"): return chapter.interact(self,key)
+	if key.begins_with("folk_"):
+		panel.emit(key)
+		return
+	if key.begins_with("guild_"): return guild.collect(self,key)
 	if key in Valley.CHESTS: return unseal(key)
 	if key in s.loot:
 		var before=s.duplicate(true)
@@ -237,7 +275,7 @@ func interact(key):
 		return
 	match key:
 		"xia":
-			if s.x.hp>0: panel.emit("invite")
+			if s.x.hp>0: panel.emit("folk_xia" if s.market.team!="" or not s.folk.xia.jobs.is_empty() else "invite")
 			elif s.food>0:
 				var prev=s.duplicate(true)
 				s.food-=1
@@ -255,7 +293,7 @@ func interact(key):
 			if key in ["well","camp"]:
 				s.p.hp=100
 				if together(): s.x.hp=82
-				s.food=maxi(s.food,3 if key=="well" else 1)
+				s.food=maxi(s.food,chapter.rations(self) if key=="well" else 1)
 			notice.emit("已休整，水囊装满" if key in ["well","camp"] else "水囊装满","heal")
 			save()
 		"cache","berry","pipe","note","view":
@@ -299,6 +337,8 @@ func sample():
 	if commit(before,"sample",s.route+"，取下霜晶，证实回水停滞",together()): panel.emit("result")
 
 func retreat(dead):
+	guild.watch=""
+	if s.market.team!="": guild.stop_team(self,s.market.team)
 	var origin=s.p.pos
 	if dead:
 		for k in s.pack.duplicate():
@@ -414,7 +454,7 @@ func cast(ice):
 	elif m!=null:
 		pos=m.pos
 		if ice:
-			m.frozen=2.4 if s.upgrade=="ice" else 1.6
+			m.frozen=(2.4 if s.upgrade=="ice" else 1.6)+(0.85 if "bud" in s.market.pocket else 0.0)
 			m.guard=m.frozen+3.0
 			m.warn=0.0
 			m.rush=0.0
@@ -443,7 +483,7 @@ func dodge(dir):
 func eat():
 	if s.food<1 or s.p.hp>=100 or s.p.hp<=0: return
 	s.food-=1
-	s.p.hp=mini(100,s.p.hp+42)
+	s.p.hp=mini(100,s.p.hp+42+(18 if s.market.elixir else 0))
 	notice.emit("干粮 -1 · 体力恢复","heal")
 
 func turn_handle(who):
@@ -556,6 +596,9 @@ func tick(dt,dir,attack):
 			map.refresh(s)
 			for a in [s.p,s.x]+s.monsters:
 				if not map.open(a.pos): a.pos=map.safe(a.pos)
+			for id in guild.IDS:
+				var npc=guild.actor(s,id)
+				if not map.open(npc.pos): npc.pos=map.safe(npc.pos)
 	for e in fx.duplicate():
 		e[1]-=dt
 		if e[1]<0: fx.erase(e)
@@ -569,6 +612,8 @@ func tick(dt,dir,attack):
 		for key in Valley.CHESTS:
 			if not s.seen_sites.has(key) and in_reach(Valley.POINTS[key][0],6): s.seen_sites[key]=true
 		if attack and s.roll<=0: slash(s.p,true)
+	chapter.tick(self,dt)
+	guild.tick(self,dt)
 	combat.tick(self,dt)
 	for m in s.monsters: hostile(m,dt)
 	for shot in s.shots.duplicate():
@@ -576,7 +621,7 @@ func tick(dt,dir,attack):
 		shot.life-=dt
 		if not map.open(shot.pos): shot.life=0.0
 		if shot.life>0:
-			for who in ([s.p,s.x] if s.joined else [s.p]):
+			for who in guild.bodies:
 				if shot.pos.distance_to(who.pos)<0.59:
 					harm(who,shot.get("damage",13))
 					shot.life=0.0
@@ -607,7 +652,7 @@ func tick(dt,dir,attack):
 		scout.speak(self,"上次说好的，该撤了。")
 		notice.emit("夏芒：到撤退线了，去火塘或回驿吧！","alert")
 		decision.emit("队伍有人受伤，请根据约定建议下一步。")
-	companion(dt)
+	if s.joined: companion(dt)
 	handle(dt)
 	checkpoint+=dt
 	if checkpoint>=10 or save_next:

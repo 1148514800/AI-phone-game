@@ -4,6 +4,8 @@ const TEX={
 "House":preload("res://tiles/TilesetHouse.png"),"Nature":preload("res://tiles/TilesetNature.png"),
 "Element":preload("res://tiles/TilesetElement.png"),"Pipes":preload("res://tiles/Pipes.png"),
 "Floor":preload("res://tiles/TilesetFloor.png"),"Water":preload("res://tiles/TilesetWater.png"),
+"mi":preload("res://actors/mi.png"),"wu":preload("res://actors/wu.png"),
+"tao":preload("res://actors/tao.png"),"shi":preload("res://actors/shi.png"),
 "hero":preload("res://actors/hero.png"),"xia":preload("res://actors/xia.png"),
 "boar":preload("res://actors/boar.png"),"thorn":preload("res://actors/thorn.png")}
 var g
@@ -74,7 +76,7 @@ func edge(q,data):
 func update_camera():
 	var size=get_viewport_rect().size
 	scale=Vector2.ONE*3.0
-	camera=g.s.p.pos
+	camera=g.s.p.pos if g.guild.watch=="" else g.guild.actor(g.s,g.guild.watch).pos
 	position=(size*0.5-camera*48).round()
 	bounds=Rect2(camera-size/96,size/48).grow(5)
 	t=g.s.clock
@@ -123,6 +125,8 @@ func _draw():
 			if absf(p.x-ford.x*16)>30 and not map.bridges.has(Vector2i((p/16).round())):
 				draw_line(p,p+Vector2(4,0),Color(1,1,1,0.38+0.26*sin(t*2+j)),1)
 	scenery(s)
+	g.chapter.paint(self)
+	garden_items(s)
 	if s.done.has("valve"):
 		for j in 7:
 			var z=Vector2(33+j,117)*16
@@ -160,7 +164,8 @@ func _draw():
 	for shot in s.shots:
 		draw_line(shot.pos*16,shot.pos*16-shot.v*1.7,Color("7b2438"),4)
 		draw_circle(shot.pos*16,3,Color("ffd644"))
-	actor(s.x,"xia")
+	for id in g.guild.IDS:
+		actor(g.guild.actor(s,id),id)
 	actor(s.p,"hero")
 	if s.lever!="":
 		var z=Valley.POINTS.valve[0]*16-Vector2(16,28)
@@ -180,7 +185,7 @@ func _draw():
 			var pos=z+Vector2(-8+sin(z.y)*4,-42+e[1]*29)
 			draw_string_outline(font,pos,e[2],0,-1,11,3,INK)
 			draw_string(font,pos,e[2],0,-1,11,Color("ffe7a6"))
-	var snow=camera.y<32
+	var snow=camera.y<32 and s.garden.mode!="flow"
 	for j in (96 if snow else 27):
 		var v=Vector2(fposmod(j*61+sin(t+j)*7+t*4,640)-320,fposmod(j*73+t*(15+j%7),300)-150)
 		var p=camera*16+v
@@ -189,9 +194,9 @@ func _draw():
 func actor(a,key):
 	if not bounds.has_point(a.pos): return
 	var player=key=="hero"
-	var friend=key=="xia"
+	var friend=key in g.guild.IDS
 	var p=(a.pos*16).round()
-	if friend and a.pos.distance_to(camera)<1.1:
+	if friend and g.guild.watch!=key and a.pos.distance_to(camera)<1.1:
 		# Keep both silhouettes readable at a shared mechanism.
 		p.x+=signf(-1 if a.pos.x<=camera.x else 1)*round((1.1-a.pos.distance_to(camera))*15)
 	var mob=not player and not friend
@@ -226,7 +231,26 @@ func actor(a,key):
 			draw_arc(p,13,0,TAU,6 if a.frozen>0 else 32,color,1.4)
 		draw_rect(Rect2(p-Vector2(10,22),Vector2(20,3)),INK)
 		draw_rect(Rect2(p-Vector2(9,21),Vector2(18.0*a.hp/a.get("max_hp",52 if a.thorn else 70),1)),color)
-	if friend: mark(p+Vector2(0,-22),Color("6bffe0") if a.hp>0 else Color.RED)
+	if friend:
+		if a.hp<(82 if key=="xia" else 108 if key=="shi" else 90):
+			draw_rect(Rect2(p-Vector2(10,19),Vector2(20,2)),INK)
+			draw_rect(Rect2(p-Vector2(10,19),Vector2(20.0*a.hp/(82 if key=="xia" else 108 if key=="shi" else 90),2)),Color("78edbe"))
+		elif key=="xia" or g.s.market.team==key:
+			mark(p+Vector2(0,-20),Color("6bffe0") if a.hp>0 else Color.RED)
+
+func garden_items(s):
+	for pair in [[g.guild.PLOT,s.market.patch,Color("65efac")],[g.guild.SEED,int(s.market.owner==""),Color("bddbff")]]:
+		if not bounds.has_point(pair[0]): continue
+		var z=pair[0]*16
+		for k in 3:
+			var v=z+Vector2((k-1)*11,6*abs(k-1))
+			draw_circle(v,6,Color("68423d"))
+			if k>=pair[1]: continue
+			draw_rect(Rect2(v-Vector2(1,10),Vector2(2,11)),Color("285742"))
+			for side in [-1,1]: draw_line(v+Vector2(0,-1),v+Vector2(side*4,-5),Color("78bd5c"),3)
+			draw_circle(v-Vector2(0,10),4,Color("d8ffda"))
+			draw_circle(v-Vector2(0,10),2,Color("ef9370"))
+		if pair[1]: mark(z-Vector2(0,21+sin(t*3)),pair[2])
 
 func scenery_row(props,s):
 	for prop in props:

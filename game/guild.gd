@@ -1,0 +1,591 @@
+extends RefCounted
+# A plan contains only site jobs. Actions that change ownership require physical contact.
+const IDS=["shi","mi","wu","xia","tao"]
+const PEOPLE={
+	"shi":["石遥","采集者","探明安全的采药路，给驿站带药","熟路，愿意和园艺师分担风险","短斧",Vector2(36,121),2.0],
+	"mi":["弥朔","园艺师","保护育种庭，收集能在雪中萌芽的种子","先备粮再动身，善用霜结","霜杖",Vector2(33,119),4.0],
+	"wu":["乌澈","寻种人","赶在别人之前拿到霜籽","抢先发现，也接受有利交换","猎弓",Vector2(29,120),11.0],
+	"xia":["夏芒","勘察学徒","亲自查证回水停滞的原因","重证据与署名，优先恢复山泉","勘察刀",Vector2(42,118),28.0],
+	"tao":["陶茵","驿站主人","保证驿站的饮水和药品","公平换粮，余粮不足就去井边备餐","汤锅",Vector2(34,118),7.0]}
+const LOC={"forage":Vector2(20,95),"survey":Vector2(36,110),"seed":Vector2(52,11),"pipe":Vector2(60,87),
+	"note":Vector2(19,49),"botany":Vector2(44,53),"supplies":Vector2(46,120),"cook":Vector2(35,118),
+	"buy":Vector2(35,118),"report":Vector2(35,118),"sleep":Vector2(35,118),"pair":Vector2(27,111),
+	"watch":Vector2(36,110),"garden":Vector2(52,15),"bridge":Vector2(54,69)}
+const ROUTES={"forage":"过西桥采药","survey":"勘查北门水槽","seed":"争取首枚霜籽","pipe":"查回水铜管","note":"查旧维护簿",
+	"bridge":"复查新开的浮桥","botany":"去火塘采寒苔","supplies":"汲水做饭","watch":"巡查北门","garden":"记录活株","sleep":"回驿疗伤"}
+const LABEL={"forage":"西桥药圃","survey":"北门浅槽","seed":"霜籽花台","pipe":"回水铜管","note":"旧维护簿","botany":"火塘寒苔",
+	"bridge":"东桥北岸","supplies":"应急井","watch":"北门","garden":"种园","buy":"柜台备粮","pair":"西口结伴","report":"返驿交付","cook":"柜台烹煮","sleep":"回驿歇脚"}
+const GOODS={"herb":"药草","seed":"霜籽","moss":"寒苔","water":"井水","cutting":"枝条"}
+const PLOT=Vector2(20,95)
+const SEED=Vector2(52,11)
+var pending={}
+var bodies=[]
+var watch=""
+var spoken=""
+var until=0.0
+
+func setup(g):
+	var s=g.s
+	if not s.has("folk"):
+		s.folk={}
+		for id in IDS:
+			var d=PEOPLE[id]
+			var a=g.body(g.map.safe(d[5]),90 if id!="shi" else 108)
+			s.folk[id]={"actor":a if id!="xia" else {},"jobs":[],"mission":"","at":s.clock+d[6],"revision":1,
+				"mem":[],"known":[],"bag":[],"trust":{},"trips":0,"xp":0,"tool":d[4],"rations":0,"coin":2,
+				"last":"","origin":"本地","phrase":"","mate":"","work":0.0,"stuck":0.0,"harvest":-1,"lost":false}
+		s.market={"herbs":0,"patch":3,"owner":"","orders":0,"commission":"","pocket":[],"elixir":false,
+			"team":"","track":"","seq":0,"season":0,"due":s.clock+155}
+		s.folk.tao.rations=6
+		s.folk.tao.coin=18
+		s.folk.wu.coin=4
+		s.monsters.append(g.make_enemy("root",Vector2(18,94),false,66))
+	s.schema=3
+	for id in IDS:
+		var a=actor(s,id)
+		if not g.map.open(a.pos): a.pos=g.map.safe(a.pos)
+	refresh(g)
+
+func refresh(g):
+	var s=g.s
+	bodies=[s.p]
+	if s.joined: bodies.append(s.x)
+	for id in IDS:
+		if id=="xia" and s.joined: continue
+		if s.folk[id].jobs.size()>0: bodies.append(actor(s,id))
+
+func contacts(g):
+	if bodies.is_empty() or not is_same(bodies[0],g.s.p): refresh(g)
+	return bodies
+
+func actor(s,id):
+	return s.x if id=="xia" else s.folk[id].actor
+
+func tag(id):
+	return PEOPLE[id][0] if id in PEOPLE else "旅人"
+
+func state(g,id):
+	var f=g.s.folk[id]
+	if id=="xia" and g.s.joined: return "和你同行"
+	if actor(g.s,id).hp<=0: return "负伤求援"
+	if pending.has(id): return "考虑路线"
+	if f.jobs.is_empty(): return "暂不出发" if f.last=="decline" else "驿站休整"
+	var task=f.jobs[0]
+	if f.work>0: return "协作等候" if task=="pair" else "正在"+LABEL[task]
+	return LABEL[task]
+
+func remember(g,id,key,words,peer="",delta=0,source="亲历",where=null):
+	var s=g.s
+	var f=s.folk[id]
+	s.market.seq+=1
+	if peer!="":
+		f.trust[peer]=clampi(f.trust.get(peer,0)+delta,-9,9)
+	var p=actor(s,id).pos if where==null else where
+	var e={"serial":s.market.seq,"key":key,"who":id,"peer":peer,"place":p.round(),"time":int(s.clock),"result":words,"source":source,"weight":abs(delta)+int(key in ["seed","water","report","lost","first","deal"])}
+	f.mem.append(e)
+	if f.mem.size()>32:
+		var idx=0
+		for j in range(1,25):
+			if f.mem[j].weight<f.mem[idx].weight: idx=j
+		f.mem.remove_at(idx)
+	f.last=key
+
+func recall(g,id,topic,peer="",limit=4):
+	var rows=[]
+	for e in g.s.folk[id].mem:
+		var rank=e.weight+int(e.key==topic)*6+int(peer!="" and e.peer==peer)*5
+		rank+=int(e.place.distance_to(actor(g.s,id).pos)<8)*2
+		rows.append([rank,e])
+	rows.sort_custom(func(a,b): return a[0]>b[0] if a[0]!=b[0] else a[1].serial>b[1].serial)
+	var result=[]
+	for i in mini(limit,rows.size()):
+		var e=rows[i][1]
+		result.append("%ds %s · %s"%[e.time,e.source,e.result])
+	return result
+
+func water(g,mode):
+	for id in IDS:
+		var key="水闸"+mode
+		var f=g.s.folk[id]
+		if key in f.known: continue
+		f.known.append(key)
+		var change=-2 if id=="mi" and mode=="flow" else 1 if mode=="split" or (mode=="flow" and id=="xia") or (id=="mi" and mode=="keep") else 0
+		var effect={"flow":"山泉恢复，种园失冷","keep":"保留冷却，山下限水","split":"修复了分流器"}[mode]
+		remember(g,id,"water",effect,"player",change,"水闸公报",Vector2(35,14))
+
+func options(g,id):
+	var s=g.s
+	var f=s.folk[id]
+	var m=s.market
+	var keys=[]
+	if actor(s,id).hp<35: keys=["sleep"]
+	elif id=="xia": keys=["pipe","note"]
+	elif id=="tao":
+		if f.rations<6: keys.append("supplies")
+		keys.append("watch")
+	elif id=="wu":
+		if m.owner=="": keys.append("seed")
+		keys.append("botany")
+		keys.append("survey")
+	elif id=="mi":
+		if m.patch>0 and m.herbs<3 and f.harvest<m.season: keys.append("forage")
+		if not s.garden.lost: keys.append("garden")
+		keys.append("botany")
+	else:
+		if m.patch>0 and m.herbs<3 and f.harvest<m.season: keys.append("forage")
+		keys.append_array(["survey","botany"])
+	if s.done.has("valve") and id in ["shi","xia"] and actor(s,id).hp>=35:
+		keys.push_front("bridge")
+	var out={}
+	for k in keys:
+		if k in f.known and k not in ["forage","supplies","sleep"]: continue
+		out[k]=ROUTES[k]
+	return out
+
+func context(g,id):
+	var s=g.s
+	if id not in IDS or (id=="xia" and s.joined): return {}
+	var f=s.folk[id]
+	if f.jobs.size() or s.clock<f.at: return {}
+	var actions=options(g,id)
+	if actions.is_empty(): return {}
+	var a=actor(s,id)
+	var d=PEOPLE[id]
+	var foe=g.enemy(a.pos,7)
+	return {"name":d[0],"revision":f.revision,"traits":d[1]+"，"+d[3],"goal":d[2],"options":actions,
+		"memories":recall(g,id,actions.keys()[0],f.mate),"status":{"life":a.hp,"food":f.rations,"gear":f.tool,
+		"place":g.map.area(a.pos.y),"xp":f.xp,"knows":f.known.duplicate(),"inventory":f.bag.duplicate(),"bonds":f.trust.duplicate(),
+		"medicine_needed":maxi(0,3-s.market.herbs),"near_danger":foe!=null,"seed_claimed":s.market.owner!=""}}
+
+func announce(g,id,text):
+	if watch==id or (watch=="" and g.near(actor(g.s,id).pos,6)):
+		spoken=tag(id)+"   "+text
+		until=g.s.clock+3.0
+
+func accept(g,id,choice,say,source):
+	var c=context(g,id)
+	if c.is_empty() or (choice!="decline" and not c.options.has(choice)): return false
+	var s=g.s
+	var f=s.folk[id]
+	var old=s.duplicate(true) if source!="本地" else {}
+	pending.erase(id)
+	f.revision+=1
+	f.origin=source
+	f.phrase=say.left(42)
+	f.mission=choice
+	f.work=0.0
+	f.stuck=0.0
+	f.lost=false
+	if choice=="decline":
+		f.at=s.clock+35
+		remember(g,id,"decline","决定留在驿站，稍后再议")
+	else:
+		if choice=="sleep": f.jobs=["sleep"]
+		elif choice=="supplies": f.jobs=["supplies","cook","sleep"]
+		else:
+			if id!="tao" and f.rations<(2 if id=="wu" and choice=="seed" else 1): f.jobs.append("buy")
+			if choice=="forage" and id in ["mi","shi"]: f.jobs.append("pair")
+			f.jobs.append_array([choice,"report","sleep"])
+		remember(g,id,"route","决定"+ROUTES[choice])
+	if source!="本地":
+		if not g.save():
+			g.s=old
+			refresh(g)
+			return false
+	else: g.save_next=true
+	if g.s.clock>7 or watch==id or source!="本地": announce(g,id,say if say!="" else "我先去"+LABEL[choice]+"。" if choice!="decline" else "我再等等。")
+	return true
+
+func choose(g,id):
+	var s=g.s
+	var f=s.folk[id]
+	if s.clock<f.at or (id=="xia" and (s.joined or s.clock<s.get("decline_until",0.0))): return
+	if pending.has(id):
+		if s.clock<pending[id]: return
+		pending.erase(id)
+		f.revision+=1
+	else:
+		if options(g,id).is_empty():
+			f.at=s.clock+9.0
+			return
+		if g.plan_request.is_valid() and g.plan_request.call(id):
+			pending[id]=s.clock+9.0
+			return
+	var opts=options(g,id)
+	if opts.is_empty(): return
+	var choice=opts.keys()[0]
+	if f.lost and opts.size()>1: choice=opts.keys()[1]
+	if f.trust.get("mi",0)>0 and opts.has("forage") and g.s.folk.mi.mission=="forage" and g.s.folk.mi.jobs.size(): choice="forage"
+	accept(g,id,choice,"","本地")
+
+func reset_xia(g):
+	if g.s.market.track=="xia": g.s.market.track=""
+	pending.erase("xia")
+	var f=g.s.folk.xia
+	f.revision+=1
+	f.jobs=[]
+	f.at=maxf(f.at,g.s.clock+12)
+	f.work=0.0
+	refresh(g)
+
+func advance(g,f):
+	f.jobs.pop_front()
+	f.work=0.0
+	f.stuck=0.0
+	f.revision+=1
+	g.save_next=true
+
+func close_pair(g,id):
+	var f=g.s.folk[id]
+	if f.mate!="":
+		g.s.folk[f.mate].mate=""
+		f.mate=""
+
+func stop_team(g,id):
+	if g.s.market.team==id:
+		g.s.market.team=""
+		g.s.market.track=""
+
+func fail(g,id,reason):
+	var s=g.s
+	var f=s.folk[id]
+	close_pair(g,id)
+	remember(g,id,"lost",reason)
+	f.lost=true
+	f.jobs=["sleep"]
+	f.work=0.0
+	f.stuck=0.0
+	f.revision+=1
+	stop_team(g,id)
+	g.save_next=true
+
+func route(g,id):
+	var f=g.s.folk[id]
+	var at=LOC[f.jobs[0]]
+	if f.jobs[0]=="sleep": at=PEOPLE[id][5]
+	elif f.jobs[0] in ["buy","report","cook"]:
+		at+=Vector2(0.48*(IDS.find(id)-2),0.55)
+	return at if g.map.open(at) else g.map.safe(at)
+
+func run_job(g,id,dt):
+	var s=g.s
+	var f=s.folk[id]
+	var a=actor(s,id)
+	var job=f.jobs[0]
+	var market=s.market
+	var loc=route(g,id)
+	var dist=a.pos.distance_to(loc)
+	if dist>0.82 or not g.clear(a.pos,loc):
+		if market.team==id and s.p.pos.distance_to(a.pos)>4.2 and job!="sleep":
+			# Wait for a straggler, never freeze behind a faster player.
+			if s.p.pos.distance_to(loc)>dist+0.8: return
+		if f.mate!="" and job=="forage" and a.pos.distance_to(actor(s,f.mate).pos)>3.5:
+			f.stuck+=dt
+			if f.stuck<6: return
+			close_pair(g,id)
+		if g.move(a,g.map.step_to(a.pos,loc),speed(s,id)*dt): f.stuck=0.0
+		else:
+			f.stuck+=dt
+			if f.stuck>4: fail(g,id,"道路不通，改走回程")
+		return
+	a.cast=0.18
+	f.work+=dt
+	if job=="pair":
+		var other="mi" if id=="shi" else "shi"
+		var h=s.folk[other]
+		if not h.jobs.is_empty() and h.jobs[0]=="pair" and h.work>0 and a.pos.distance_to(actor(s,other).pos)<2:
+			f.mate=other
+			h.mate=id
+			remember(g,id,"pair","和"+tag(other)+"组队去西桥",other)
+			remember(g,other,"pair","和"+tag(id)+"组队去西桥",id)
+			announce(g,"mi","你开路，我冻住拦路的兽。")
+			advance(g,h)
+		elif f.work<6.5: return
+	elif f.work<(3.0 if job=="sleep" else 1.35): return
+	elif job=="buy":
+		var host=s.folk.tao
+		if a.pos.distance_to(actor(s,"tao").pos)>3.3 or not g.clear(a.pos,actor(s,"tao").pos) or host.rations<=0:
+			if f.work<15: return
+			fail(g,id,"柜台缺粮，下次再去")
+			return
+		var n=mini(host.rations,2-f.rations if id=="wu" and f.mission=="seed" else 1)
+		if f.coin<n: return fail(g,id,"路费不足")
+		f.coin-=n
+		host.coin+=n
+		f.rations+=n
+		host.rations-=n
+		remember(g,id,"buy","用%d枚铜钱向陶茵买粮"%n,"tao")
+		remember(g,"tao","sell","收钱并给"+tag(id)+"备粮",id)
+		if id=="shi" and f.trips==0 and f.mission=="forage": announce(g,id,"我去西桥采药，想来就点公会！")
+	elif job=="sleep":
+		a.hp=82 if id=="xia" else (108 if id=="shi" else 90)
+		f.at=s.clock+(10 if f.lost else 18 if id=="tao" else 26)
+		stop_team(g,id)
+		close_pair(g,id)
+	elif job=="report":
+		if id!="tao" and (a.pos.distance_to(actor(s,"tao").pos)>3.3 or not g.clear(a.pos,actor(s,"tao").pos) or s.folk.tao.coin<1):
+			if f.work<18: return
+			return fail(g,id,"陶茵不在，物资留在身上")
+		if id!="tao" and "herb" in f.bag:
+			f.bag.erase("herb")
+			market.herbs+=1
+			s.folk.tao.bag.append("herb")
+			remember(g,"tao","trade","收到"+tag(id)+"交来的药草",id,1)
+			f.trust.tao=mini(9,f.trust.get("tao",0)+1)
+		if id!="tao":
+			s.folk.tao.coin-=1
+			f.coin+=1
+		f.trips+=1
+		f.xp+=2
+		if f.xp>=2: f.tool=PEOPLE[id][4]+"·精制"
+		if f.mission in ["bridge","pipe","note","survey"] and not f.mission in s.folk.tao.known:
+			s.folk.tao.known.append(f.mission)
+			remember(g,"tao","news",tag(id)+"回来报告了"+LABEL[f.mission]+"的情况",id,1,"当面转述")
+		remember(g,id,"report","完成"+ROUTES[f.mission]+"，领酬并打磨工具" if id!="tao" else "北门巡查完毕")
+		if market.team==id and g.in_reach(a.pos,4.5) and (f.rations>0 or s.folk.tao.rations>0):
+			if f.rations>0: f.rations-=1
+			elif s.folk.tao.rations>0: s.folk.tao.rations-=1
+			s.food+=1
+			remember(g,id,"team","旅人护送我归来，分给旅人一份口粮","player",1)
+			g.record("escort"+str(market.seq),"与"+tag(id)+"结伴回驿 · 干粮 +1")
+			g.notice.emit("护送完成 · 干粮 +1","success")
+		stop_team(g,id)
+		announce(g,id,"回来了，下次这条路就熟了。")
+	elif job=="supplies":
+		f.bag.append("water")
+	elif job=="cook":
+		if "water" in f.bag:
+			f.bag.erase("water")
+			f.rations+=4
+			f.xp+=1
+			remember(g,id,"cook","用井水补了四份饭")
+	else:
+		var event=ROUTES[job]
+		if job=="seed":
+			if market.owner!="":
+				remember(g,id,"lost",tag(market.owner)+"先取了霜籽，改采寒苔",market.owner,-1)
+				f.jobs[0]="botany"
+				f.mission="botany"
+				f.revision+=1
+				f.work=0.0
+				return
+			f.bag.append("seed")
+			market.owner=id
+			event="取得首枚霜籽，愿意换两块矿石"
+		if job=="forage":
+			if market.patch<=0: return fail(g,id,"药圃已空，换条路线")
+			market.patch-=1
+			f.harvest=market.season
+			f.bag.append("herb")
+			if f.mate!="" and actor(s,f.mate).pos.distance_to(a.pos)<=3 and "herb" in s.folk[f.mate].bag:
+				var mate=f.mate
+				remember(g,id,"share","与"+tag(mate)+"分采药草，记下西桥路线",mate,2)
+				remember(g,mate,"share","与"+tag(id)+"分采药草，记下西桥路线",id,2)
+				close_pair(g,id)
+		if job=="garden":
+			if s.garden.lost: return fail(g,id,"失冷后无活株，另找寒苔")
+			f.bag.append("cutting")
+		if job=="botany": f.bag.append("moss")
+		if not job in f.known: f.known.append(job)
+		remember(g,id,job,event)
+		announce(g,id,"这趟有收获，回驿站吧。")
+	advance(g,f)
+
+func speed(s,id):
+	var f=s.folk[id]
+	if s.market.team==id: return 4.2 if actor(s,id).pos.distance_to(s.p.pos)>2.4 else 3.32
+	return (3.35 if id=="shi" else 3.05)+(0.32 if f.xp>=2 else 0.0)
+
+func guard(g,id,dt):
+	var s=g.s
+	var a=actor(s,id)
+	var f=s.folk[id]
+	if a.hp<=0:
+		if not f.lost: fail(g,id,"负伤，停下包扎")
+		f.work+=dt
+		if f.work>6: a.hp=42; f.work=0
+		return true
+	if a.hp<=44 and f.rations>0:
+		f.rations-=1
+		a.hp+=36
+		remember(g,id,"heal","用掉行粮疗伤")
+	if a.hp<24 and not f.lost: fail(g,id,"伤势太重，放弃任务撤退")
+	if f.lost: return false
+	if a.pos.y>106 and s.market.team!=id: return false
+	var foe=null
+	var best=5.0 if s.market.team==id else 4.1
+	for mob in s.monsters:
+		if mob.hp<=0 or mob.get("elite",false) or mob.get("starter",false) or mob.id=="briar": continue
+		var d=mob.pos.distance_to(a.pos)
+		if d<best and g.clear(a.pos,mob.pos):
+			foe=mob
+			best=d
+	if foe==null: return false
+	var ranged=id in ["mi","wu"]
+	if best>(4.0 if ranged else 1.9):
+		g.move(a,a.pos.direction_to(foe.pos),3.5*dt)
+		return true
+	if a.cd>0: return true
+	a.look=a.pos.direction_to(foe.pos)
+	a.cd=1.05 if ranged else 0.8
+	if ranged:
+		a.cast=0.32
+		g.fx.append([foe.pos,0.30,"ice" if id=="mi" else "arrow",a.pos])
+	else: a.swing=0.22
+	if id=="mi" and foe.guard<=0:
+		foe.frozen=1.45
+		foe.guard=5.2
+		foe.warn=0.0
+		foe.rush=0.0
+	g.fighter=id
+	g.combat.harm(g,foe,(19 if ranged else 24)+(4 if f.xp>=2 else 0),false)
+	g.fighter=""
+	return true
+
+func tick(g,dt):
+	var s=g.s
+	var m=s.market
+	for id in IDS:
+		if id=="xia" and s.joined: continue
+		var f=s.folk[id]
+		var a=actor(s,id)
+		a.walk=false
+		if id!="xia":
+			for k in ["cd","swing","cast","hurt"]: a[k]=maxf(0,a[k]-dt)
+		if f.jobs.is_empty():
+			choose(g,id)
+			continue
+		if not guard(g,id,dt): run_job(g,id,dt)
+	refresh(g)
+	if s.clock>=m.due:
+		m.due=s.clock+155
+		m.season+=1
+		if m.herbs>0:
+			m.herbs-=1
+			s.folk.tao.bag.erase("herb")
+			remember(g,"tao","use","给伤员用了药草")
+		if m.herbs<3:
+			m.patch=3
+	if watch!="" and (g.enemy(s.p.pos,8)!=null or s.p.hurt>0):
+		watch=""
+		g.notice.emit("身边有危险，已回到旅人身边","alert")
+
+func join(g,id):
+	var s=g.s
+	if id not in IDS or id=="tao" or s.joined or s.market.team!="" or not g.in_reach(actor(s,id).pos,3.2): return false
+	var f=s.folk[id]
+	if f.jobs.is_empty() or f.jobs[0] in ["sleep","report"] or actor(s,id).hp<=0: return false
+	if id=="mi" and (s.food<1 or f.trust.get("player",0)<0 and s.food<2): return false
+	var old=s.duplicate(true)
+	s.market.team=id
+	s.market.track=id
+	remember(g,id,"join","旅人加入，约好一起回驿","player")
+	return g.commit(old,"","与"+tag(id)+"结伴 · 跟上队伍，一起回驿")
+
+func disband(g):
+	var s=g.s
+	if s.market.team=="": return
+	var id=s.market.team
+	var old=s.duplicate(true)
+	stop_team(g,id)
+	remember(g,id,"leave","旅人提前离开队伍","player")
+	g.commit(old,"","已分开行动")
+
+func goal(g):
+	var s=g.s
+	var m=s.market
+	if m.team!="":
+		var a=actor(s,m.team)
+		var f=s.folk[m.team]
+		if s.p.pos.distance_to(a.pos)>3 or f.jobs.is_empty(): return ["跟上"+tag(m.team),a.pos]
+		return [tag(m.team)+" · "+state(g,m.team),route(g,m.team)]
+	if m.track in IDS: return ["去找"+tag(m.track),actor(s,m.track).pos]
+	if m.commission=="herb":
+		if "herb" in m.pocket: return ["去柜台交药",g.DESK]
+		return ["西桥采药",PLOT]
+	if m.commission=="map":
+		if s.done.has("pipe") or s.done.has("note"): return ["回柜台交情报",g.DESK]
+		return ["查回水铜管",LOC.pipe]
+	return null
+
+func nearby(g,list):
+	var s=g.s
+	for id in IDS:
+		if id=="xia": continue
+		var pos=actor(s,id).pos
+		if g.in_reach(pos,2.4): list.append(["folk_"+id,tag(id),pos])
+	if s.market.owner=="" and g.in_reach(SEED,2.4): list.append(["guild_seed","采霜籽",SEED])
+	if s.market.patch>0 and not "herb" in s.market.pocket and g.in_reach(PLOT,2.4): list.append(["guild_herb","采药",PLOT])
+
+func collect(g,key):
+	var s=g.s
+	var m=s.market
+	if not g.nearby().any(func(row):return row[0]==key): return
+	var old=s.duplicate(true)
+	if key=="guild_seed":
+		m.owner="player"
+		m.pocket.append("seed")
+		g.commit(old,"first_seed","首发现 · 你取得了霜籽")
+	elif key=="guild_herb":
+		m.patch-=1
+		m.pocket.append("herb")
+		g.commit(old,"","采到药草 · 在公会接委托，回柜台交付")
+
+func contract(g,kind):
+	var s=g.s
+	var m=s.market
+	if m.commission!="" or not kind in ["map","herb"]: return false
+	if kind=="herb" and (s.done.has("quest_herb") or (m.herbs>=3 and not "herb" in m.pocket)): return false
+	if kind=="map" and (s.done.has("quest_map") or s.garden.mode!=""): return false
+	var old=s.duplicate(true)
+	m.commission=kind
+	m.track=""
+	return g.commit(old,"","接下公会委托 · 可从公会撤销")
+
+func submit(g):
+	var s=g.s
+	var m=s.market
+	if not g.at_desk() or m.commission=="": return false
+	var kind=m.commission
+	var old=s.duplicate(true)
+	if kind=="herb":
+		if not "herb" in m.pocket: return false
+		m.pocket.erase("herb")
+		m.herbs+=1
+		s.folk.tao.bag.append("herb")
+		m.elixir=true
+	elif kind=="map":
+		if not s.done.has("pipe") and not s.done.has("note"): return false
+		s.food+=2
+	else: return false
+	m.commission=""
+	m.orders+=1
+	remember(g,"tao","deal","旅人交来"+("药草" if kind=="herb" else "水路情报"),"player",2)
+	return g.commit(old,"quest_"+kind,"获得药包 · 饭团额外恢复 18" if kind=="herb" else "水路情报已收 · 干粮 +2")
+
+func trade(g,id):
+	var s=g.s
+	if not id in IDS or not g.in_reach(actor(s,id).pos,3.2): return false
+	var f=s.folk[id]
+	var old=s.duplicate(true)
+	var msg=""
+	if id=="wu" and "seed" in f.bag and g.ore()>=2:
+		for i in 2:
+			var ore=s.pack.filter(func(x):return x!="frost")[0]
+			s.pack.erase(ore)
+			f.bag.append(ore)
+		f.bag.erase("seed")
+		s.market.pocket.append("seed")
+		msg="以两块矿石换到霜籽"
+	elif id=="mi" and "seed" in s.market.pocket:
+		f.bag.append("seed")
+		s.market.pocket.erase("seed")
+		s.market.pocket.append("bud")
+		msg="分享霜籽，获得芽符 · 霜结延时"
+	elif id=="xia" and "pipe" in f.known and not s.done.has("pipe"):
+		s.done.pipe=true
+		g.record("pipe","夏芒带回铜管的调查记录",true)
+		msg="共享实地笔记 · 铜管无回水"
+	else: return false
+	remember(g,id,"deal",msg,"player",2)
+	return g.commit(old,"exchange_"+id,msg)

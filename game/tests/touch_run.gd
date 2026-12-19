@@ -8,7 +8,7 @@ var attacking=false
 var frames=0
 var snaps=0
 var fast=false
-var capture_dir="res://../dist/Phase1.1/screens/"
+var capture_dir="res://../dist/Phase2.0/screens/"
 var script_id=Crypto.new().generate_random_bytes(10).hex_encode()
 
 func _initialize():
@@ -89,7 +89,7 @@ func travel(dest):
 func use_site(key):
 	var found=g.nearby()
 	for i in found.size():
-		if found[app.nav_index%found.size()][0]==key:
+		if app.shown_site==key:
 			await tap("use")
 			return
 		await tap("cycle")
@@ -200,6 +200,30 @@ func play():
 	await tap("take")
 	await tick(47)
 	await tap("close")
+	await travel(pts.garden_gate[0])
+	await use_site("garden_gate")
+	await tick(73)
+	await shot("15-gate")
+	await tap("garden_keep")
+	await tick(64)
+	await tap("garden_confirm")
+	await tick(47)
+	await shot("16-keep")
+	await tap("close")
+	await travel(pts.garden_bed[0])
+	await use_site("garden_bed")
+	await tick(35)
+	await tap("garden_collect")
+	await tick(54)
+	await shot("17-garden")
+	await travel(pts.garden_roof[0])
+	await use_site("garden_roof")
+	await tick(38)
+	await tap("garden_read")
+	await tick(74)
+	await shot("18-roof")
+	await tap("close")
+	if not g.s.garden.charted or g.s.garden.seed!="full" or g.s.garden.mode!="keep": fail("chapter incomplete")
 	await travel(Vector2(50,39))
 	await travel(Vector2(54,76))
 	await travel(g.DESK)
@@ -208,19 +232,19 @@ func play():
 	await tick(42)
 	await tap("joint")
 	await tick(80)
-	await shot("15-settlement")
+	await shot("19-settlement")
 	await tap("learn_ice")
 	if g.ore()>=2:
 		await use_site("desk")
 		await tap("forge")
 	await tap("journal")
 	await tick(50)
-	await shot("16-journal")
+	await shot("20-journal")
 	await tap("close")
 	await use_site("desk")
 	await tap("bounty")
 	await tick(18)
-	await shot("17-bounty")
+	await shot("21-bounty")
 	if g.s.hunt_state!="active": fail("next expedition")
 	app._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	var before=g.s.clock
@@ -231,7 +255,7 @@ func play():
 	if not g.s.paid or g.s.upgrade!="ice" or g.s.xia_pack!=["frost"]: fail("handoff")
 	if g.s.events.any(func(e):return e.id=="return"): fail("route involved an unplanned retreat")
 	var copy=load("res://expedition.gd").new(app.snapshot_path)
-	if not copy.s.paid or copy.s.clock!=before or copy.s.xia_pack!=["frost"]: fail("restart")
+	if not copy.s.garden.charted or not copy.s.paid or copy.s.clock!=before or copy.s.xia_pack!=["frost"]: fail("restart")
 	print("PASS live route, onscreen controls, multi-touch, combat, partner, handoff, study, forced lifecycle notifications, restore. frames=",frames," shots=",snaps)
 	app.queue_free()
 	await process_frame

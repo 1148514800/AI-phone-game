@@ -1,0 +1,17 @@
+02-inn.png -> 03-walk.png background drift px -34 23 normalized correlation 0.8243 zero-offset 0.0131 overlap pixels 97254
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 1.18 -0.8
+03-walk.png -> 05-resume.png background drift px 0 0 normalized correlation 0.9976 zero-offset 0.9976 overlap pixels 123125
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+05-resume.png -> 07-console-release.png background drift px -53 35 normalized correlation 0.8698 zero-offset 0.0115 overlap pixels 85335
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 1.84 -1.22
+On resuming Android from HOME vs restarting after force-stop: 01-launch-8.png identical
+2e278cfd45b8b56891b51916308a08d7a9d4d758ee4f561195a2cfdac707c3a2  01-launch-4.png
+4ca27a2f67ba0036b4942c66c8007e482758a8d1e991d884c9210698bce5ea77  01-launch-8.png
+24e07498730d036c5d3571980f02d4a458ff16e41948b613fca009a2df3260fa  02-inn.png
+4581949c56931e6c4c89eba3b9120e09c6e4882c0b7c3d2f6924444ffc888cdb  03-walk.png
+0225027479a625cdec62cc44158ea0e0bed9e8f84ebc3777edc95e27305c84b9  04-back.png
+54a9f5351d785902ce5fe42637f1a4cc6deb2705af835fb3c4f2cd88a2fb6b0d  05-resume.png
+4ca27a2f67ba0036b4942c66c8007e482758a8d1e991d884c9210698bce5ea77  06-return.png
+fcbfa71e13b261f009cc3c23740742243284e879d331bd01fa6e46b55b4d10ff  07-console-release.png
+2b64b38cb743bc004af07bba0f9ad02518da1ce38b12ab8ba95b70cd84c6983a  held-Screenshot_1797680749.png
+8f69d9a9095dbf48367a3ad7796f3b4f32b2e21cf17130b70d651ba7180cbaaf  released-Screenshot_1797680750.png

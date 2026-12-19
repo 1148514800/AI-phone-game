@@ -20,7 +20,12 @@ const POINTS={
 	"view":[Vector2(59,18),"旧观景台"],
 	"storm":[Vector2(41,98),"雷纹宝箱"],
 	"wind":[Vector2(9,88),"风蚀宝箱"],
-	"plume":[Vector2(64,16),"霜羽宝箱"]
+	"plume":[Vector2(64,16),"霜羽宝箱"],
+	"garden_gate":[Vector2(35,14),"回水主闸"],
+	"garden_roof":[Vector2(47,10),"屋顶刻图"],
+	"garden_shop":[Vector2(20,22),"西工坊"],
+	"garden_nut":[Vector2(26,14),"漏水阀座"],
+	"garden_bed":[Vector2(52,15),"霜花苗圃"]
 }
 const CHESTS=["storm","wind","plume"]
 const SPRINGS=["well","spring","leak","camp"]
@@ -72,7 +77,7 @@ func _init():
 						if x*x+y*y<=2: roads[q]=true
 						if x*x+y*y<27: clear[q]=true
 	for key in POINTS:
-		if key in CHESTS: continue
+		if key in CHESTS or key.begins_with("garden_"): continue
 		var pos=POINTS[key]
 		for i in range(-4,5):
 			for j in range(-4,5):
@@ -110,7 +115,7 @@ func _init():
 			elif not roads.has(q) and rng.randf()<0.068:
 				var near=false
 				for key in POINTS:
-					if key in CHESTS: continue
+					if key in CHESTS or key.begins_with("garden_"): continue
 					var site=POINTS[key]
 					if site[0].distance_to(Vector2(q))<2: near=true
 				if not near and y<108 and not spawns.has(q):
@@ -156,7 +161,38 @@ func _init():
 				glades[q]=true
 				walls.erase(q)
 				grove.erase(q)
+	# The repair loop and garden stairs only open new paths. Do this after
+	# consuming the legacy decoration RNG, keeping existing snapshots valid.
+	for trail in [
+		[Vector2i(33,22),Vector2i(20,22),Vector2i(20,18),Vector2i(26,14),Vector2i(41,14)],
+		[Vector2i(41,14),Vector2i(47,14),Vector2i(47,10),Vector2i(52,10),Vector2i(52,15),Vector2i(52,18)]]:
+		for i in range(1,trail.size()):
+			var start=Vector2(trail[i-1])
+			var end=Vector2(trail[i])
+			for k in ceili(start.distance_to(end)*2)+1:
+				var c=Vector2i(start.move_toward(end,k*0.5).round())
+				var radius=4 if c.x<23 else 2
+				for x in range(-radius,radius+1):
+					for y in range(-radius,radius+1):
+						var q=c+Vector2i(x,y)
+						if x*x+y*y>radius*radius+2: continue
+						glades[q]=true
+						walls.erase(q)
+						grove.erase(q)
+						if x*x+y*y<=1: roads[q]=true
 	props=props.filter(func(a):return not (a[1]=="Nature" and glades.has(Vector2i(a[0]))))
+	prop(18,18,"House",25,14,4,5)
+	for i in range(16,20):
+		for j in range(16,19):
+			var q=Vector2i(i,j)
+			walls[q]=true
+			roads.erase(q)
+	prop(20,22,"Element",11,1,3,1)
+	prop(20,21,"Element",0,1,1,1)
+	for x in [27.5,30.5,33.5]: prop(x,14,"Pipes",1,0,3,1)
+	prop(35,14,"House",0,19,3,3)
+	prop(26,14,"House",0,15,3,3)
+	prop(47,10,"House",31,15,2,1)
 	for q in walls:
 		if nav.is_in_boundsv(q): nav.set_point_solid(q,true)
 	props.sort_custom(func(a,b):return a[0].y<b[0].y)

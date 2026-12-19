@@ -1,0 +1,27 @@
+02-inn.png -> 03-walk.png background drift px -17 12 normalized correlation 0.7809 zero-offset 0.0122 overlap pixels 109259
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.59 -0.42
+03-walk.png -> 05-resume.png background drift px 0 0 normalized correlation 0.9298 zero-offset 0.9298 overlap pixels 123125
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+05-resume.png -> 08-quick.png background drift px 10 0 normalized correlation 0.9041 zero-offset 0.0959 overlap pixels 119825
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -0.35 0.0
+08-quick.png -> 07-console-release.png background drift px 72 -44 normalized correlation 0.8257 zero-offset 0.0183 overlap pixels 76353
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -2.5 1.53
+07-console-release.png -> 09-still.png background drift px 0 0 normalized correlation 0.8779 zero-offset 0.8779 overlap pixels 123125
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+79e6def3fe620f8508557a9d568038eaf4ce73b59d12df211f817f395e0c7474  01-launch-4.png
+3bb883bf1a282f742cb23d85c18c378772bbd282aeecdb8b779fbfe6128c0df3  02-inn.png
+bd3ffb8f16aff1f56097e8dc5a6433c3bf2f637f278ac772455669ae734c6e42  03-walk.png
+5b0370edbc16f85289e8118689cb6a157c319d65cb1464c3655e8e5ac99d14bd  04-back.png
+47623063ca152a9984450d0d92308df2f4e6350b6229da61fc876ff428d37f78  05-resume.png
+14abfce69788e48dd4b012cdd6493b48baef8816cece3547f302e254c8f0b68e  06-return.png
+e8fa3dabafbba059b324cb0e79627dd8531fb242efc44e4a6667b9edd34ffddf  07-console-release.png
+7ced6558abc16cdd2dadac37d909fc2c160a0b7fac0499b7978457a72a31d08b  07-held.png
+050a8b03240ede6ea5021fa33b1a474656ca56cbd0ac65d82a526e51cc56026b  08-quick.png
+3561b61772b708664b23a4fa131fe239c614f3a874bcd54b62b0f8e69bdad312  09-still.png
+27f79d631f22850be096d675c1eb194213e4f2fb9e789a1fdae21ceae013a8c9  10-board.png
+21740f05d3d004367752844137d47377732734f5c0e87a30bacd27e82c9a48a3  11-route.png
+da7c3d8d11acc2225d241a40873f61e6b76577a2a7294da106f2fb246d763b6b  12-watch.png
+d9ef048ef601c014263eb83f7060f50c2757b9a764152bf809f3f17daffbd1e4  13-watch-later.png
+cc8dc5ab566e047f05704c921db95734fe6462b46fd481c625e5f60462992f91  14-return.png
+fb0b14865e4fa5b8b07aa66cdcca4ee7e9a8d9bf070efb5b7ec35ccda978069d  held-Screenshot_1797681494.png
+59be4a578d357bd4da8d59779a4feaf5b10226f9d249f63bd2983b22520ed30f  released-Screenshot_1797681497.png

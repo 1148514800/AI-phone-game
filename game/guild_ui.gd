@@ -1,0 +1,217 @@
+extends RefCounted
+const FACES={"shi":preload("res://actors/shi_face.png"),"mi":preload("res://actors/mi_face.png"),"wu":preload("res://actors/wu_face.png"),"tao":preload("res://actors/tao_face.png"),"xia":preload("res://actors/xia_face.png")}
+const ACCENT={"shi":Color("aee3a0"),"mi":Color("ffc0a2"),"wu":Color("a5cfff"),"tao":Color("ffc977"),"xia":Color("72e8c9")}
+var current="shi"
+
+func action(app,id):
+	var g=app.g
+	var s=g.s
+	var b=g.guild
+	if id.begins_with("folk_"):
+		app.show_page(id)
+		return true
+	var m=s.market
+	match id:
+		"guild":
+			b.watch=""
+			app.show_page(id)
+		"observe":
+			if g.enemy(s.p.pos,8)!=null or s.p.hp<=0:
+				app.show_page("")
+				app.toast("先脱离危险再旁观","")
+				return true
+			b.watch=current
+			app.show_page("")
+			app.remaining=0
+		"watch_end":
+			b.watch=""
+			app.show_page("")
+		"track":
+			m.track="" if m.track==current else current
+			app.show_page("")
+			g.save()
+		"escort":
+			app.show_page("")
+			if not b.join(g,current): app.toast("先靠近，空出队伍位置再加入","")
+		"separate":
+			b.disband(g)
+			app.show_page("")
+		"swap":
+			app.show_page("")
+			if not b.trade(g,current): app.toast("请靠近并备好物品","")
+		"quest_herb","quest_map":
+			app.show_page("")
+			b.contract(g,id.trim_prefix("quest_"))
+		"deliver":
+			app.show_page("")
+			if not b.submit(g): app.toast("带上委托物品，到柜台交付","")
+		"drop_quest":
+			m.commission=""
+			g.save()
+			app.show_page("guild")
+		"untrack":
+			m.track=""
+			g.save()
+			app.show_page("")
+		_: return false
+	return true
+
+func names(ui):
+	var g=ui.g
+	var b=g.guild
+	var s=g.s
+	var used=[]
+	for id in b.IDS:
+		if id=="xia" and s.joined: continue
+		var a=b.actor(s,id)
+		var pos=ui.center+(a.pos-ui.game.land.camera)*48-Vector2(0,91)
+		if pos.y<111 or pos.y>ui.size.y-58 or pos.x<ui.safe+55 or pos.x>ui.size.x-ui.safe-55: continue
+		if b.watch!="" and b.watch!=id and a.pos.distance_to(ui.game.land.camera)<0.65: continue
+		if b.watch=="":
+			for place in g.Valley.POINTS:
+				var pt=g.Valley.POINTS[place][0]
+				if pt.distance_to(s.p.pos)>=6: continue
+				var label=ui.center+(pt-s.p.pos)*48-Vector2(0,86)
+				if absf(label.x-pos.x)<88 and absf(label.y-pos.y)<29:
+					pos.x=label.x+(91 if pos.x>label.x else -91)
+		for pass_ in 3:
+			if not used.any(func(v):return absf(v.x-pos.x)<76 and absf(v.y-pos.y)<29): break
+			pos.y-=32
+		if pos.y<111: continue
+		used.append(pos)
+		var text=b.tag(id)
+		if s.market.team==id: text="◆ "+text
+		ui.box(Rect2(pos-Vector2(36,14),Vector2(72,28)),Color("112e38dc"),9)
+		ui.text(pos,text,18,ACCENT[id],true)
+	if b.watch=="":
+		for pair in [[b.PLOT,s.market.patch>0,"药圃"],[b.SEED,s.market.owner=="","霜籽"]]:
+			if pair[1] and g.near(pair[0],6): ui.text(ui.center+(pair[0]-s.p.pos)*48-Vector2(0,95),pair[2],19,ui.GOLD,true,true)
+
+func overlay(ui):
+	var g=ui.g
+	var b=g.guild
+	var s=g.s
+	var id=b.watch
+	if id!="":
+		var f=s.folk[id]
+		var a=b.actor(s,id)
+		var top=Vector2(ui.safe+197,65)
+		ui.box(Rect2(top-Vector2(198,47),Vector2(396,94)),ui.PANEL,22,Color(ACCENT[id],0.6))
+		portrait(ui,id,top-Vector2(146,0),34)
+		ui.text(top+Vector2(-91,-16),b.tag(id)+"  /  "+b.state(g,id),23,ACCENT[id])
+		ui.text(top+Vector2(-91,18),"体力 %d    口粮 %d    %s"%[a.hp,f.rations,f.origin],18,ui.PAPER)
+		ui.button(Vector2(ui.size.x-ui.safe-95,62),190,"回到旅人","watch_end",true)
+		var o=Vector2(ui.center.x,ui.low-34)
+		ui.box(Rect2(o-Vector2(410,42),Vector2(820,84)),ui.PANEL,18)
+		var steps=[]
+		for item in f.jobs: steps.append(b.LABEL[item])
+		ui.text(o-Vector2(0,15),"  ›  ".join(steps) if steps else "休整，等待下一次出发",21,ACCENT[id],true,false,770)
+		var last=f.mem.back().result if f.mem.size() else b.PEOPLE[id][2]
+		ui.text(o+Vector2(0,16),"最近  ·  "+last,19,ui.PAPER,true,false,760)
+		ui.button(Vector2(ui.size.x-ui.safe-88,ui.low-34),172,"公会","guild")
+	else:
+		ui.button(Vector2(ui.size.x-ui.safe-95,143),185,"冒险者公会","guild",false,56)
+	if b.until>s.clock and ui.game.remaining<=0 and (id!="" or not s.joined):
+		var o=Vector2(ui.center.x,197)
+		var w=minf(620,ui.font.get_string_size(b.spoken,0,-1,20).x+52)
+		ui.box(Rect2(o-Vector2(w/2,22),Vector2(w,44)),ui.PANEL,17)
+		ui.text(o,b.spoken,20,ui.JADE,true,false,w-26)
+
+func portrait(ui,id,pos,r):
+	ui.box(Rect2(pos-Vector2.ONE*(r+2),Vector2.ONE*(2*r+4)),Color("101c23"),8,ACCENT[id],1.5)
+	ui.draw_texture_rect(FACES[id],Rect2(pos-Vector2.ONE*(r-2),Vector2.ONE*(2*r-4)),false)
+
+func panel(ui):
+	var g=ui.g
+	var s=g.s
+	var b=g.guild
+	var m=s.market
+	var o=(ui.center-Vector2(530,300)).round()
+	ui.draw_rect(Rect2(Vector2.ZERO,ui.size),Color("091d28b0"))
+	ui.box(Rect2(o,Vector2(1060,600)),Color("102d37fb"),24,Color("abddc374"),2)
+	ui.text(o+Vector2(42,49),"折枝驿   /   冒险者公会",30,ui.GOLD)
+	ui.text(o+Vector2(776,49),ui.game.ai.status_text(),18,ui.JADE,true,false,320)
+	ui.round_btn(o+Vector2(1003,50),31,"close",ui.TEAL,0.92)
+	ui.text(o+Vector2(43,98),"点头像查看行程，或切到他们身边旁观。",19,ui.PALE)
+	for j in b.IDS.size():
+		var id=b.IDS[j]
+		var f=s.folk[id]
+		var c=o+Vector2(127+j*201,258)
+		var tint=ACCENT[id]
+		var rect=Rect2(c-Vector2(92,134),Vector2(184,268))
+		ui.box(rect,Color("1c424a"),17,Color(tint,0.5 if m.team==id else 0.18))
+		ui.hits.append([rect,"folk_"+id])
+		portrait(ui,id,c-Vector2(0,71),42)
+		ui.text(c,b.tag(id),26,tint,true)
+		ui.text(c+Vector2(0,34),b.state(g,id),20,ui.PAPER,true,false,161)
+		ui.text(c+Vector2(0,69),g.map.area(b.actor(s,id).pos.y),18,ui.PALE,true)
+		ui.text(c+Vector2(0,104),("与你同行" if m.team==id else "查看  ›"),19,tint,true)
+	var label="暂无委托"
+	if m.commission=="herb": label="陶茵等你送药草" if "herb" in m.pocket else "去西桥采药"
+	elif m.commission=="map": label="为陶茵核实水路"
+	elif not s.done.has("quest_herb") and (m.herbs<3 or "herb" in m.pocket): label="陶茵需要药草"
+	elif not s.done.has("quest_map") and s.garden.mode=="": label="陶茵想知道断水原因"
+	ui.text(o+Vector2(43,438),"驿站药草  %d 份     ·     %s"%[m.herbs,label],23,ui.GOLD)
+	var seed="首枚霜籽还在屋顶" if m.owner=="" else "首发现归"+b.tag(m.owner)
+	ui.text(o+Vector2(43,478),seed+"    ·    委托已完成 %d 份"%m.orders,19,ui.PALE)
+	ui.button(o+Vector2(171,544),267,"委托板","quests",true)
+	ui.button(o+Vector2(458,544),264,"伙伴连接","network")
+	if m.team!="": ui.button(o+Vector2(764,544),306,"离开"+b.tag(m.team)+"的队伍","separate")
+	elif m.track!="": ui.button(o+Vector2(764,544),306,"取消追踪","untrack")
+	else: ui.button(o+Vector2(764,544),306,"回到旅途","close")
+
+func copy(g,id):
+	var s=g.s
+	var b=g.guild
+	var m=s.market
+	var opts=[]
+	if id=="quests":
+		if m.commission!="":
+			var ok="herb" in m.pocket if m.commission=="herb" else s.done.has("pipe") or s.done.has("note")
+			var tip="去西桥北岸采一株药草。" if m.commission=="herb" else "核实回水铜管或维护簿。"
+			if ok and g.at_desk(): opts.append(["交付","deliver",1])
+			opts.append_array([["撤销委托","drop_quest"],["出发","close"]])
+			return ["陶茵的委托",["物品齐了，回驿站柜台交付。" if ok else tip,"顶部箭头会指路。追踪人物或组队时优先跟人。"],opts]
+		var lines=[]
+		if not s.done.has("quest_herb") and (m.herbs<3 or "herb" in m.pocket):
+			lines.append("药箱未满。西桥北岸采药，送到柜台换强化药包。")
+			opts.append(["去采药","quest_herb",1])
+		if not s.done.has("quest_map") and s.garden.mode=="":
+			lines.append("断水未解。查铜管或维护簿，回柜台换两份干粮。")
+			opts.append(["查水路","quest_map"])
+		if lines.is_empty(): lines.append("驿站眼下没有新的需要。去看看其他人的行程吧。")
+		opts.append(["返回公会","guild"])
+		return ["驿站委托   /   陶茵",lines,opts]
+	var who=id.trim_prefix("folk_")
+	var f=s.folk[who]
+	var a=b.actor(s,who)
+	var d=b.PEOPLE[who]
+	var near=g.in_reach(a.pos,3.2)
+	var steps=[]
+	for item in f.jobs: steps.append(b.LABEL[item])
+	var pack=[]
+	for item in f.bag: pack.append(b.GOODS.get(item,"矿石"))
+	var plan="  ›  ".join(steps) if steps.size() else b.state(g,who)
+	var buddy=f.mate if f.mate!="" else ("mi" if who=="shi" else "shi" if who in ["mi","tao"] else "tao")
+	var lines=[d[2]+"   ·   "+d[3],plan,
+		"%s   体力 %d   口粮 %d   铜钱 %d   历练 %d   %s"%[f.tool,a.hp,f.rations,f.coin,f.xp,"、".join(pack.slice(-3))],
+		"对你 %+d    对%s %+d    已归来 %d 次   ·   %s"%[f.trust.get("player",0)+(s.trust if who=="xia" else 0),b.tag(buddy),f.trust.get(buddy,0),f.trips,f.origin]]
+	var memo=b.recall(g,who,f.mission,"player",2)
+	if f.phrase!="": lines.append("“"+f.phrase+"”")
+	elif f.mem.size(): lines.append("刚才   "+f.mem.back().result)
+	if memo and f.mem.size()>1:
+		var row=memo[1] if memo.size()>1 and f.mem.back().result in memo[0] else memo[0]
+		lines.append("记得   "+row)
+	if who=="wu" and "seed" in f.bag: lines.append("我愿意拿霜籽换两块矿石。")
+	elif who=="mi" and "seed" in m.pocket: lines.append("把霜籽留给我，我教你延长霜结。")
+	elif who=="mi" and not f.jobs.is_empty(): lines.append("带好%d份干粮再同行吧。"%[2 if f.trust.get("player",0)<0 else 1])
+	elif not near: lines.append("离你 %d 步。追上后可参与行程。"%a.pos.distance_to(s.p.pos))
+	opts=[["旁观行程","observe",1],["返回公会","guild"]]
+	if m.team=="" and not (who=="xia" and s.joined): opts.append(["取消追踪" if m.track==who else "追踪位置","track"])
+	if m.team==who: opts.append(["离开队伍","separate"])
+	elif near and who!="tao" and m.team=="" and not s.joined and f.jobs and not f.jobs[0] in ["sleep","report"]:
+		opts.append(["加入行程","escort",1])
+	if who=="xia" and near and m.team=="" and not s.joined and not (s.sample and not s.paid) and a.pos.distance_to(s.p.pos)<=2.4: opts.append(["邀她同行","invite"])
+	if near and ((who=="wu" and "seed" in f.bag) or (who=="mi" and "seed" in m.pocket) or (who=="xia" and "pipe" in f.known and not s.done.has("pipe"))): opts.append(["换霜籽" if who=="wu" else "分享霜籽" if who=="mi" else "共享笔记","swap",1])
+	return [d[0]+"   /   "+d[1],lines,opts]
+

@@ -1,0 +1,29 @@
+Terminal capture without VT escapes, includes console wrap artifacts.
+
+a07a021fe3be3b6a417d83254a50e5ee2d3dbc5d337d393c727cf42b687f1eff game/ai.gd
+9948ad3191326485fcbf5f1fda6913b0e7c9e81fa4c2b29f91d09ab62af4e0af game/guild.gd
+d1aa0680845c9766b72591410357365d408d9aa8b0de79d77a71f7fd772f103f game/tests/cloud20_field.gd
+76a458b5157d393c535388febdc9b06ac076ad201caa61ac51b3043677263b93 gateway/app.py
+2026-12-19T19:45:46.947305+08:00 cloud20_field live exit=0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.orgStart 五人规划 · deepseek-v4.1-flash mode=cloud participants=["shi", "mi", "wu", "xia", "tao"] hostiles=22 party=false
+t=2.0 request=d4324a9bf2b199611dbaed69 actor=shi legal=["forage", "survey", "botany", "decline"] position=(36.0, 121.0)
+accepted actor=shi plan=forage steps=["buy", "pair", "forage", "report", "sleep"] simulation frames waiting=218 game seconds=3.633
+source=cloud actor origin=云端 usage={"cached":0.0,"charge_nusd":211500.0,"completion":21.0,"model":"deepseek-v4.1-flash","prompt":339.0,"reasoning":0.0,"request_id":"d4324a9bf2b199611dbaed69"}
+t=5.7 shi job=buy pos=(35.9, 120.9) coins=2 rations=0 bag=[] history=route
+t=7.7 shi job=pair pos=(34.4, 119.3) coins=1 rations=1 bag=[] history=buy
+t=11.1 shi job=forage pos=(27.2, 111.7) coins=1 rations=1 bag=[] history=pair
+t=17.4 shi job=forage pos=(19.7, 95.8) coins=1 rations=1 bag=["root"] history=ba
+attle
+t=18.8 shi job=report pos=(19.8, 95.8) coins=1 rations=1 bag=["root", "herb"] hi
+istory=forage
+t=19.4 shi job=report pos=(21.2, 97.2) coins=1 rations=1 bag=["root", "herb"] hi
+istory=share
+t=28.8 shi job=sleep pos=(33.3, 118.9) coins=2 rations=1 bag=["root"] history=re
+eport
+Reloaded shi max displacement=30.0 history=["route", "buy", "pair", "battle", "f
+forage", "share", "report"] known=["forage"] tool=短斧·精制 xp=3 trips=1
+PASS Unprompted cloud choice -> route -> reward -> restored
+
+Server usage [{"request_id": "d4324a9bf2b199611dbaed69", "model": "deepseek-v4.1
+1-flash", "created_utc": "2026-12-19 11:45:35", "status": "ok", "prompt": 339, "c
+cached": 0, "completion": 21, "reasoning": 0, "elapsed_ms": 3524}]

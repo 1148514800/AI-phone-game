@@ -1,0 +1,24 @@
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --path game --resolution 1280x720 --disable-vsync --fixed-fps 30 --quit-after 9500 --script tests/watch_run.gd --write-movie ../tmp/ph20/watch_run.avi
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+scene a01-town t=2.3 p=(36.68872, 120.8577) x=(42.0, 118.0) page=
+scene a02-board t=2.4 p=(36.68872, 120.8577) x=(42.0, 118.0) page=guild
+scene a03-steps t=2.4 p=(36.68872, 120.8577) x=(42.0, 118.0) page=folk_shi
+scene a04-pair t=9.5 p=(27.15673, 111.7052) x=(42.0, 118.0) page=
+scene a05-trio t=12.7 p=(22.15684, 102.7142) x=(42.0, 118.0) page=
+scene a06-harvest t=18.0 p=(20.15172, 95.69961) x=(42.0, 118.0) page=
+Escorted (35.35287, 120.6197) [] { "player": 1, "tao": 1, "mi": 2 }
+scene a07-report t=33.2 p=(34.30294, 117.8516) x=(35.31783, 113.4731) page=desk
+scene a08-friends t=34.9 p=(34.30294, 117.8516) x=(31.66462, 109.6737) page=folk_shi
+scene a09-watch t=38.3 p=(34.30294, 117.8516) x=(23.20204, 105.2509) page=
+PASS field co-op: followed active expedition, met and worked with companion, completed real supply order, watched third traveller. { "player": 1, "tao": 1, "mi": 2 } herbs=3 frames=1685
+--------------------------------------------------------------------------------
+Done recording movie at path: game/../tmp/ph20/watch_run.avi
+1686 frames at 30 FPS (movie length: 00:00:56:06), recorded in 00:00:41 (136% of real-time speed).
+CPU render time: 2.42 seconds (average: 1.44 ms/frame)
+GPU render time: 0.63 seconds (average: 0.37 ms/frame)
+Encoding time: 19.37 seconds (average: 11.49 ms/frame)
+--------------------------------------------------------------------------------

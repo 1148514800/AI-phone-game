@@ -1,0 +1,8 @@
+05-resume.png -> 08-quick.png background drift px 0 0 normalized correlation 0.9774 zero-offset 0.9774 overlap pixels 123125
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+08-quick.png -> 08-quick-2.png background drift px 0 0 normalized correlation 0.9964 zero-offset 0.9964 overlap pixels 123125
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+4ca27a2f67ba0036b4942c66c8007e482758a8d1e991d884c9210698bce5ea77  01-launch-3.png
+88cbcb4554385159c5195a9c9a130a1e5c860ca330be5df6b5e7ab0212a61372  05-resume.png
+179dae59c189d936c9afa9870f38ce983682ac57a94b950c5529213eaf859f27  08-quick-2.png
+0e4ec0e0e2e0872d0d98cd2edba704a6715b46cc12af605977fa0f6ae490d7be  08-quick.png

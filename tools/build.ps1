@@ -1,12 +1,15 @@
 [CmdletBinding()]
 param(
-    [string] $Project = "$PSScriptRoot\..\game",
-    [string] $Apk = "$PSScriptRoot\..\dist\Phase1.1\MountainTraveler-Phase1.1.apk",
-    [string] $ToolRoot = "$PSScriptRoot\..\tmp\android",
+    [string] $Project,
+    [string] $Apk,
+    [string] $ToolRoot,
     [switch] $Prepare,
     [switch] $Stock
 )
 $ErrorActionPreference = 'Stop'
+if (!$Project) { $Project = "$PSScriptRoot\..\game" }
+if (!$ToolRoot) { $ToolRoot = "$PSScriptRoot\..\tmp\android" }
+if (!$Apk) { $Apk = "$PSScriptRoot\..\dist\Phase2.0\MountainTraveler-Phase2.0.apk" }
 if ($Prepare) {
     [IO.Directory]::CreateDirectory($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ToolRoot)) | Out-Null
 }
@@ -128,7 +131,7 @@ try {
     & "$tools\zipalign.exe" -c -P 16 4 $tmp
     if ($LASTEXITCODE) { throw 'APK alignment check failed.' }
     $badging = & "$tools\aapt.exe" dump badging $tmp
-    if ($LASTEXITCODE -or !($badging -match "package: name='org\.mountaintraveler\.snowgarden'") -or
+    if ($LASTEXITCODE -or !($badging -match "package: name='org\.mountaintraveler\.snowgarden\.phase2'") -or
         !($badging -match "uses-permission: name='android\.permission\.INTERNET'") -or
         !($badging -match 'native-code:.*arm64-v8a') -or ($badging -match 'application-debuggable')) {
         throw 'Unexpected APK manifest or missing arm64 ABI.'
