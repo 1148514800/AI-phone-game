@@ -32,6 +32,8 @@ var facing=Vector2.ZERO
 var pulse=Vector2.ZERO
 var pulse_left=0.0
 var dragged=false
+var atlas=preload("res://atlas.gd").new()
+var conversation=preload("res://parley.gd").new()
 var board=preload("res://guild_ui.gd").new()
 
 func orient_emulator_canvas():
@@ -60,7 +62,7 @@ func _ready():
 		f.z_index=6
 		f.add_theme_font_override("font",hud.font)
 		f.add_theme_font_size_override("font_size",23)
-		f.max_length=256 if i==1 else 180
+		f.max_length=512
 		f.virtual_keyboard_enabled=true
 		f.secret=i==1
 		f.context_menu_enabled=true
@@ -74,12 +76,16 @@ func _ready():
 	open_journey()
 
 func bind_world():
-	g.plan_request=func(id): return ai.request_plan(id,g)
+	g.plan_request=func(id): return g.council.dispatch(g,ai,id)
+	if not ai.plan_resolved.is_connected(on_resolved): ai.plan_resolved.connect(on_resolved)
 	g.notice.connect(toast)
 	g.panel.connect(show_page)
 	g.sound.connect(play)
 	g.decision.connect(on_event)
 	if not ai.reply.is_connected(on_reply): ai.reply.connect(on_reply)
+
+func on_resolved(id,kind,ok):
+	g.council.resolved(g,id,kind,ok)
 
 func on_event(prompt):
 	if ai.ready_for_plan() and ai.pending.is_empty() and g.together(8):
@@ -168,10 +174,12 @@ func show_page(id):
 		var f=fields[i]
 		f.release_focus()
 		f.text=""
-		f.visible=id=="network" or (id=="chat" and i==0)
+		f.visible=id=="network" or (id in ["chat","exchange"] and i==0)
 		if id=="network":
 			f.text=ai.url if i==0 else ai.token
-			f.placeholder_text="网关根地址   https://..." if i==0 else "测试账户令牌（仅本次运行）"
+			f.placeholder_text="网关域名，可留空在下方粘贴连接码" if i==0 else "游戏令牌，或 域名 空格 令牌"
+		elif id=="exchange":
+			f.placeholder_text="写给"+g.guild.tag(board.current)+"，可询问近况或商量行动"
 		elif id=="chat":
 			f.text=""
 			f.placeholder_text="例如，帮我开绞盘"
@@ -190,7 +198,7 @@ func _notification(what):
 		paused=false
 		music.stream_paused=muted
 	elif what==NOTIFICATION_WM_GO_BACK_REQUEST:
-		if page in ["network","chat"] and (fields[0].has_focus() or fields[1].has_focus()):
+		if page in ["network","chat","exchange"] and (fields[0].has_focus() or fields[1].has_focus()):
 			for f in fields: f.release_focus()
 			hide_keyboard()
 			return
@@ -213,6 +221,7 @@ func _process(delta):
 	remaining=maxf(0,remaining-delta)
 	if page=="":
 		ai.poll(g)
+		g.council.tick(g,ai)
 		g.brain_busy=ai.party_busy()
 		facing=direction()
 		if joystick>=0 and stick.length()>0.1: dragged=true
@@ -271,6 +280,8 @@ func action(id):
 	var s=g.s
 	if g.guild.watch!="" and not id in ["guild","watch_end","close"]: return
 	if id.begins_with("garden_"): return g.chapter.action(self,id)
+	if atlas.action(self,id): return
+	if conversation.action(self,id): return
 	if board.action(self,id): return
 	match id:
 		"begin":
@@ -345,14 +356,11 @@ func action(id):
 			if not g.at_desk(): return
 			var before=s.duplicate(true)
 			g.close_trip()
-			s.p.hp=100
-			if g.together(): s.x.hp=82
-			s.water=3
-			s.food=maxi(s.food,g.chapter.rations(g))
-			if g.commit(before,"","休整完毕 · 体力、水囊与干粮已补充"): show_page("")
+			g.replenish()
+			if g.commit(before,"","休整完毕 · 生命、水囊与干粮已补充"): show_page("")
 		"send":
 			var text=fields[0].text
-			if text.strip_edges()=="": return
+			if text.strip_edges()=="" or text.to_lower().contains("sk-") or (ai.token!="" and text.contains(ai.token)): return
 			show_page("")
 			ai.request(g,text)
 			if not ai.pending.is_empty(): toast("夏芒正在考虑，行动照常","")

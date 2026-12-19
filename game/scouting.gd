@@ -69,7 +69,7 @@ func think(g):
 	var s=g.s
 	if s.mode!="follow" or not g.together(7.8) or s.p.hp<=0 or next_look>s.clock: return
 	next_look=s.clock+0.33
-	if s.get("decline_until",0.0)>s.clock or s.ai_cool>s.clock or g.brain_busy or s.lever!="": return
+	if g.council.blocked(g,"xia") or s.ai_cool>s.clock or g.brain_busy or s.lever!="": return
 	var data=sense(g)
 	var intent=""
 	var reason=""
@@ -117,9 +117,10 @@ func work(g,dt):
 			x.cast=0.38
 			x.cd=1.6
 			var pos=foe.pos
-			foe.stagger=0.55
-			foe.rush=0.0
-			foe.warn=0.0
+			if not foe.get("elite",false) or g.combat.boss.open(foe):
+				foe.stagger=0.55
+				foe.rush=0.0
+				foe.warn=0.0
 			g.fx.append([pos,0.36,"ice",x.pos])
 			g.sound.emit("ice")
 			g.combat.harm(g,foe,16+mini(6,maxi(0,s.trust)),false)

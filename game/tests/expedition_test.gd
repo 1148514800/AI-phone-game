@@ -118,7 +118,7 @@ func _init():
 	g.cast(true)
 	check(s.monsters[0].frozen>0 and s.water==0 and s.monsters[0].guard>3,"wet/freeze and immunity")
 	var hp_before=s.p.hp
-	check(hp_before>0 and s.p.hurt==0 and s.energy>=12,"available dodge, not already immune")
+	check(hp_before>0 and s.p.hurt==0 and s.energy>=16,"available dodge, not already immune")
 	g.dodge(Vector2.RIGHT)
 	g.harm(s.p,100)
 	check(s.roll>0 and s.p.hp==hp_before,"dodge invulnerability")

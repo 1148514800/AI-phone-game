@@ -1,0 +1,9 @@
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --headless --path tmp\phase20-baseline-42ju3qjh --script resource_trial.gd
+Exit 0
+SHA-256 script 42dcfb3ee4c3f83496675cb8b899e47b3512afb0499a530bf54fcc24956065e5
+Baseline source archive 27211ce8f3ec0bc8e0d413a0d0d7968c7a47c7a4847e2deac84800a52375b7be
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+SAMPLE {"casts":9,"damage":449,"dodges":0,"energy_5":30,"energy_end":4,"energy_min":0,"hp":100,"meal_used":0,"policy":"spam","seconds":12}
+SAMPLE {"casts":9,"damage":449,"dodges":0,"energy_5":30,"energy_end":4,"energy_min":0,"hp":100,"meal_used":0,"policy":"meal","seconds":12}
+SAMPLE {"casts":0,"damage":0,"dodges":10,"energy_5":90,"energy_end":100,"energy_min":88,"hp":100,"meal_used":0,"policy":"dodge","seconds":12}

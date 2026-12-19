@@ -58,9 +58,9 @@ func _init():
 	s.energy=100
 	var b=place(1,Vector2(41,121),true)
 	var c=place(2,Vector2(45,120),true)
-	check(combat.cast(g,"fire") and s.energy==76 and s.missiles.size()==1,"fire orb launches")
+	check(combat.cast(g,"fire") and s.energy==74 and s.missiles.size()==1 and s.recover_delay>1.3,"fire orb launches")
 	s.p.cast=0.0
-	check(not combat.cast(g,"fire") and s.energy==76,"cooldown rejects repeated input")
+	check(not combat.cast(g,"fire") and s.energy==74,"cooldown rejects repeated input")
 	run(0.24)
 	check(a.hp==70 and b.hp==70,"charge and travel precede fire damage")
 	check(g.save(),"in-flight checkpoint")
@@ -92,7 +92,7 @@ func _init():
 	var d=place(3,Vector2(45,120))
 	a.warn=0.55
 	check(combat.cast(g,"bolt") and a.hp==27 and b.hp==33 and c.hp==39 and d.hp==70,"chain jumps once per target with falloff")
-	check(a.warn==0 and a.stagger>0 and s.energy==70,"lightning interrupts charge")
+	check(a.warn==0 and a.stagger>0 and s.energy==68,"lightning interrupts charge")
 	reset_field()
 	s.skills.append("bolt")
 	a=place(0,Vector2(39,120))

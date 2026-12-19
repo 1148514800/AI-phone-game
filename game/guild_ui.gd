@@ -27,6 +27,7 @@ func action(app,id):
 			b.watch=""
 			app.show_page("")
 		"track":
+			s.navigation="auto"
 			m.track="" if m.track==current else current
 			app.show_page("")
 			g.save()
@@ -67,6 +68,7 @@ func names(ui):
 		var pos=ui.center+(a.pos-ui.game.land.camera)*48-Vector2(0,91)
 		if pos.y<111 or pos.y>ui.size.y-58 or pos.x<ui.safe+55 or pos.x>ui.size.x-ui.safe-55: continue
 		if b.watch!="" and b.watch!=id and a.pos.distance_to(ui.game.land.camera)<0.65: continue
+		if b.watch=="" and pos.x<ui.safe+284 and pos.y<210: continue
 		if b.watch=="":
 			for place in g.Valley.POINTS:
 				var pt=g.Valley.POINTS[place][0]
@@ -99,7 +101,7 @@ func overlay(ui):
 		ui.box(Rect2(top-Vector2(198,47),Vector2(396,94)),ui.PANEL,22,Color(ACCENT[id],0.6))
 		portrait(ui,id,top-Vector2(146,0),34)
 		ui.text(top+Vector2(-91,-16),b.tag(id)+"  /  "+b.state(g,id),23,ACCENT[id])
-		ui.text(top+Vector2(-91,18),"体力 %d    口粮 %d    %s"%[a.hp,f.rations,f.origin],18,ui.PAPER)
+		ui.text(top+Vector2(-91,18),"生命 %d    口粮 %d    %s"%[a.hp,f.rations,f.origin],18,ui.PAPER)
 		ui.button(Vector2(ui.size.x-ui.safe-95,62),190,"回到旅人","watch_end",true)
 		var o=Vector2(ui.center.x,ui.low-34)
 		ui.box(Rect2(o-Vector2(410,42),Vector2(820,84)),ui.PANEL,18)
@@ -111,7 +113,7 @@ func overlay(ui):
 		ui.button(Vector2(ui.size.x-ui.safe-88,ui.low-34),172,"公会","guild")
 	else:
 		ui.button(Vector2(ui.size.x-ui.safe-95,143),185,"冒险者公会","guild",false,56)
-	if b.until>s.clock and ui.game.remaining<=0 and (id!="" or not s.joined):
+	if g.combat.boss.nearby(g)==null and b.until>s.clock and ui.game.remaining<=0 and (id!="" or not s.joined):
 		var o=Vector2(ui.center.x,197)
 		var w=minf(620,ui.font.get_string_size(b.spoken,0,-1,20).x+52)
 		ui.box(Rect2(o-Vector2(w/2,22),Vector2(w,44)),ui.PANEL,17)
@@ -132,7 +134,7 @@ func panel(ui):
 	ui.text(o+Vector2(42,49),"折枝驿   /   冒险者公会",30,ui.GOLD)
 	ui.text(o+Vector2(776,49),ui.game.ai.status_text(),18,ui.JADE,true,false,320)
 	ui.round_btn(o+Vector2(1003,50),31,"close",ui.TEAL,0.92)
-	ui.text(o+Vector2(43,98),"点头像查看行程，或切到他们身边旁观。",19,ui.PALE)
+	ui.text(o+Vector2(43,98),"点头像可传话、加入行程，或切到他们身边旁观。",19,ui.PALE)
 	for j in b.IDS.size():
 		var id=b.IDS[j]
 		var f=s.folk[id]
@@ -145,7 +147,8 @@ func panel(ui):
 		ui.text(c,b.tag(id),26,tint,true)
 		ui.text(c+Vector2(0,34),b.state(g,id),20,ui.PAPER,true,false,161)
 		ui.text(c+Vector2(0,69),g.map.area(b.actor(s,id).pos.y),18,ui.PALE,true)
-		ui.text(c+Vector2(0,104),("与你同行" if m.team==id else "查看  ›"),19,tint,true)
+		ui.text(c+Vector2(0,104),("与你同行" if m.team==id else "云端 · %d 次"%f.clouds if f.clouds else "传话  ›"),19,tint,true)
+	ui.button(o+Vector2(899,447),218,"行程动态  "+str(s.dispatch_log.size()),"reports",false,60)
 	var label="暂无委托"
 	if m.commission=="herb": label="陶茵等你送药草" if "herb" in m.pocket else "去西桥采药"
 	elif m.commission=="map": label="为陶茵核实水路"
@@ -192,12 +195,13 @@ func copy(g,id):
 	var pack=[]
 	for item in f.bag: pack.append(b.GOODS.get(item,"矿石"))
 	var plan="  ›  ".join(steps) if steps.size() else b.state(g,who)
+	if f.stance!="" and f.until>s.clock: plan=g.council.TITLES[f.stance]+"  ·  "+plan
 	var buddy=f.mate if f.mate!="" else ("mi" if who=="shi" else "shi" if who in ["mi","tao"] else "tao")
 	var lines=[d[2]+"   ·   "+d[3],plan,
-		"%s   体力 %d   口粮 %d   铜钱 %d   历练 %d   %s"%[f.tool,a.hp,f.rations,f.coin,f.xp,"、".join(pack.slice(-3))],
+		"%s   生命 %d   口粮 %d   铜钱 %d   历练 %d   %s"%[f.tool,a.hp,f.rations,f.coin,f.xp,"、".join(pack.slice(-3))],
 		"对你 %+d    对%s %+d    已归来 %d 次   ·   %s"%[f.trust.get("player",0)+(s.trust if who=="xia" else 0),b.tag(buddy),f.trust.get(buddy,0),f.trips,f.origin]]
 	var memo=b.recall(g,who,f.mission,"player",2)
-	if f.phrase!="": lines.append("“"+f.phrase+"”")
+	if f.phrase!="": lines.append("“"+f.phrase.left(32)+("…" if f.phrase.length()>32 else "")+"”")
 	elif f.mem.size(): lines.append("刚才   "+f.mem.back().result)
 	if memo and f.mem.size()>1:
 		var row=memo[1] if memo.size()>1 and f.mem.back().result in memo[0] else memo[0]
@@ -206,12 +210,13 @@ func copy(g,id):
 	elif who=="mi" and "seed" in m.pocket: lines.append("把霜籽留给我，我教你延长霜结。")
 	elif who=="mi" and not f.jobs.is_empty(): lines.append("带好%d份干粮再同行吧。"%[2 if f.trust.get("player",0)<0 else 1])
 	elif not near: lines.append("离你 %d 步。追上后可参与行程。"%a.pos.distance_to(s.p.pos))
-	opts=[["旁观行程","observe",1],["返回公会","guild"]]
+	opts=[["传话","exchange",1],["旁观行程","observe"],["返回公会","guild"]]
 	if m.team=="" and not (who=="xia" and s.joined): opts.append(["取消追踪" if m.track==who else "追踪位置","track"])
 	if m.team==who: opts.append(["离开队伍","separate"])
 	elif near and who!="tao" and m.team=="" and not s.joined and f.jobs and not f.jobs[0] in ["sleep","report"]:
 		opts.append(["加入行程","escort",1])
 	if who=="xia" and near and m.team=="" and not s.joined and not (s.sample and not s.paid) and a.pos.distance_to(s.p.pos)<=2.4: opts.append(["邀她同行","invite"])
 	if near and ((who=="wu" and "seed" in f.bag) or (who=="mi" and "seed" in m.pocket) or (who=="xia" and "pipe" in f.known and not s.done.has("pipe"))): opts.append(["换霜籽" if who=="wu" else "分享霜籽" if who=="mi" else "共享笔记","swap",1])
+	if opts.size()>6: opts.remove_at(2)
 	return [d[0]+"   /   "+d[1],lines,opts]
 

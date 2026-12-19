@@ -87,7 +87,7 @@ func meet(share: bool,limit: int):
 		return false
 	if s.get("market",{}).get("team","")!="" or s.joined or not in_reach(s.x.pos,2.5) or s.x.hp<=0 or s.p.hp<=0:
 		return false
-	if s.has("folk") and s.folk.xia.mission=="decline" and s.folk.xia.at>s.clock:
+	if s.has("folk") and s.folk.xia.get("refuse",0.0)>s.clock:
 		notice.emit("夏芒刚决定休整，稍后再邀她。","")
 		return false
 	if s.trust<0 and not share:

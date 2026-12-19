@@ -49,7 +49,7 @@ static func copy(g,id):
 		"garden_shop":
 			if c.relic: return ["西工坊   /   铜镜已佩戴",["闪避时能扫开近身的飞刺。","阀座已经锁好，去主闸调水。" if c.seal else "漏水阀座在东北，夹具已备好。"],[["明白","close",1]]]
 			if g.by_id("briar").hp>0:
-				return ["西工坊   /   霜冠藤",["霜冠藤守着铜材。红圈锁住地面时，走出圈外。","先引水再霜结，冻住它就能打断冰刺。"],[["迎战","close",1]]]
+				return ["西工坊   /   霜冠藤",["它耐雷。躲开冰刺破甲，趁血条变绿时用火球。","先引水再霜结，冻住它能打断冰刺。半血后小心连射。"],[["迎战","close",1]]]
 			return ["西工坊   /   旧图纸",["用台上的铜片和螺栓，就能做一副维修夹具。","还有块镀银铜镜，佩戴后闪避能扫开近身的飞刺。"],[["稍后","close"],["制作并佩戴","garden_craft",1]]]
 		"garden_nut":
 			if c.seal: return ["漏水阀座   /   已锁定",["水压稳定了。去东面的主闸接通分流。"],[["好","close",1]]]
@@ -134,20 +134,21 @@ static func paint(l):
 			l.draw_rect(Rect2(nut-Vector2(23,36),Vector2(46,7)),PINE)
 			l.draw_rect(Rect2(nut-Vector2(21,34),Vector2(42*ch.work/ch.HOLD,3)),GILT)
 	var m=l.g.by_id("briar")
-	if m!=null and m.hp>0 and l.bounds.has_point(m.pos):
+	if m!=null and m.hp>0 and (l.bounds.has_point(m.pos) or m.root_warn>0):
 		l.draw_circle(m.pos*16,17,Color("79e9ff58"))
 		for i in 4:
 			var a=Vector2.RIGHT.rotated(l.t+i*TAU/4)
 			l.draw_rect(Rect2((m.pos*16+17*a).round(),Vector2.ONE*3),AQUA)
 		if m.root_warn>0:
-			var z=m.patch*16
-			var size=16*ch.ROOT_RADIUS
-			l.draw_circle(z,size,Color("ff543055"))
-			l.draw_arc(z,size,0,TAU,36,ALARM,2)
-			l.draw_arc(z,size*minf(m.root_warn/1.2,1.0),0,TAU,36,GILT,1.8)
-			for j in 8:
-				var a=Vector2.RIGHT.rotated(j*TAU/8)
-				l.draw_line(z+a*(size-5),z+a*(size+4),Color.WHITE,2)
+			for patch in ch.patches(m):
+				var z=patch*16
+				var size=16*ch.ROOT_RADIUS
+				l.draw_circle(z,size,Color("ff543055"))
+				l.draw_arc(z,size,0,TAU,36,ALARM,2)
+				l.draw_arc(z,size*minf(m.root_warn/1.2,1.0),0,TAU,36,GILT,1.8)
+				for j in 8:
+					var a=Vector2.RIGHT.rotated(j*TAU/8)
+					l.draw_line(z+a*(size-5),z+a*(size+4),Color.WHITE,2)
 
 static func _wheel(l,at,open):
 	l.draw_circle(at,10,PINE)

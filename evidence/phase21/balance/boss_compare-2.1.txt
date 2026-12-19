@@ -1,0 +1,30 @@
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --headless --path game --script tests/boss_compare.gd
+Exit 0
+SHA-256 script 7940ea5b3886c42df6eba1b6b3ae6e022d2e2542dbdb5103fdb9eabffc96bf9f
+Baseline source archive 27211ce8f3ec0bc8e0d413a0d0d7968c7a47c7a4847e2deac84800a52375b7be
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+SIM {"ally_hp":0,"boss":"watcher","boss_hp":42,"casts":0,"cleared":false,"dodges":0,"energy":100,"hits":4,"hp":100,"lost":true,"offset":-1,"phase2":true,"seconds":5.42,"style":"sword"}
+SIM {"ally_hp":0,"boss":"watcher","boss_hp":0,"casts":0,"cleared":true,"dodges":0,"energy":100,"hits":4,"hp":6,"lost":false,"offset":0,"phase2":true,"seconds":6.66,"style":"sword"}
+SIM {"ally_hp":0,"boss":"watcher","boss_hp":42,"casts":0,"cleared":false,"dodges":0,"energy":100,"hits":4,"hp":100,"lost":true,"offset":1,"phase2":true,"seconds":5.46,"style":"sword"}
+SIM {"ally_hp":0,"boss":"watcher","boss_hp":44,"casts":4,"cleared":false,"dodges":0,"energy":100,"hits":4,"hp":100,"lost":true,"offset":-1,"phase2":true,"seconds":5.02,"style":"burn"}
+SIM {"ally_hp":0,"boss":"watcher","boss_hp":0,"casts":4,"cleared":true,"dodges":0,"energy":0,"hits":4,"hp":6,"lost":false,"offset":0,"phase2":true,"seconds":6.52,"style":"burn"}
+SIM {"ally_hp":0,"boss":"watcher","boss_hp":42,"casts":3,"cleared":false,"dodges":0,"energy":100,"hits":4,"hp":100,"lost":true,"offset":1,"phase2":true,"seconds":5.06,"style":"burn"}
+SIM {"ally_hp":0,"boss":"watcher","boss_hp":0,"casts":2,"cleared":true,"dodges":0,"energy":12,"hits":1,"hp":76,"lost":false,"offset":-1,"phase2":true,"seconds":4.9,"style":"react"}
+SIM {"ally_hp":0,"boss":"watcher","boss_hp":0,"casts":2,"cleared":true,"dodges":0,"energy":12,"hits":1,"hp":76,"lost":false,"offset":0,"phase2":true,"seconds":4.9,"style":"react"}
+SIM {"ally_hp":0,"boss":"watcher","boss_hp":0,"casts":2,"cleared":true,"dodges":0,"energy":12,"hits":1,"hp":76,"lost":false,"offset":1,"phase2":true,"seconds":4.9,"style":"react"}
+SIM {"ally_hp":82,"boss":"watcher","boss_hp":44,"casts":4,"cleared":false,"dodges":0,"energy":100,"hits":4,"hp":100,"lost":true,"offset":-1,"phase2":true,"seconds":5.02,"style":"ally"}
+SIM {"ally_hp":82,"boss":"watcher","boss_hp":0,"casts":4,"cleared":true,"dodges":0,"energy":0,"hits":4,"hp":6,"lost":false,"offset":0,"phase2":true,"seconds":5.3,"style":"ally"}
+SIM {"ally_hp":82,"boss":"watcher","boss_hp":0,"casts":4,"cleared":true,"dodges":0,"energy":0,"hits":4,"hp":6,"lost":false,"offset":1,"phase2":true,"seconds":5.3,"style":"ally"}
+SIM {"ally_hp":0,"boss":"briar","boss_hp":0,"casts":0,"cleared":true,"dodges":0,"energy":100,"hits":5,"hp":2,"lost":false,"offset":-1,"phase2":true,"seconds":7.06,"style":"sword"}
+SIM {"ally_hp":0,"boss":"briar","boss_hp":0,"casts":0,"cleared":true,"dodges":0,"energy":100,"hits":5,"hp":2,"lost":false,"offset":0,"phase2":true,"seconds":7.06,"style":"sword"}
+SIM {"ally_hp":0,"boss":"briar","boss_hp":0,"casts":0,"cleared":true,"dodges":0,"energy":100,"hits":5,"hp":2,"lost":false,"offset":1,"phase2":true,"seconds":7.06,"style":"sword"}
+SIM {"ally_hp":0,"boss":"briar","boss_hp":0,"casts":4,"cleared":true,"dodges":0,"energy":0,"hits":3,"hp":44,"lost":false,"offset":-1,"phase2":true,"seconds":5.3,"style":"burn"}
+SIM {"ally_hp":0,"boss":"briar","boss_hp":0,"casts":4,"cleared":true,"dodges":0,"energy":0,"hits":3,"hp":44,"lost":false,"offset":0,"phase2":true,"seconds":5.3,"style":"burn"}
+SIM {"ally_hp":0,"boss":"briar","boss_hp":0,"casts":4,"cleared":true,"dodges":0,"energy":0,"hits":3,"hp":44,"lost":false,"offset":1,"phase2":true,"seconds":5.3,"style":"burn"}
+SIM {"ally_hp":0,"boss":"briar","boss_hp":0,"casts":3,"cleared":true,"dodges":1,"energy":16,"hits":1,"hp":83,"lost":false,"offset":-1,"phase2":true,"seconds":7.5,"style":"react"}
+SIM {"ally_hp":0,"boss":"briar","boss_hp":0,"casts":3,"cleared":true,"dodges":1,"energy":16,"hits":1,"hp":83,"lost":false,"offset":0,"phase2":true,"seconds":7.5,"style":"react"}
+SIM {"ally_hp":0,"boss":"briar","boss_hp":0,"casts":3,"cleared":true,"dodges":1,"energy":16,"hits":1,"hp":83,"lost":false,"offset":1,"phase2":true,"seconds":7.5,"style":"react"}
+SIM {"ally_hp":82,"boss":"briar","boss_hp":0,"casts":3,"cleared":true,"dodges":0,"energy":24,"hits":3,"hp":44,"lost":false,"offset":-1,"phase2":true,"seconds":4.3,"style":"ally"}
+SIM {"ally_hp":82,"boss":"briar","boss_hp":0,"casts":3,"cleared":true,"dodges":0,"energy":24,"hits":3,"hp":44,"lost":false,"offset":0,"phase2":true,"seconds":4.3,"style":"ally"}
+SIM {"ally_hp":82,"boss":"briar","boss_hp":0,"casts":3,"cleared":true,"dodges":0,"energy":24,"hits":3,"hp":44,"lost":false,"offset":1,"phase2":true,"seconds":4.3,"style":"ally"}

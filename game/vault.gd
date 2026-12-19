@@ -38,6 +38,7 @@ func read(path):
 	for shot in data.shots:
 		if not shot is Dictionary or not shot.has_all(["pos","v","life"]): return {}
 	if data.schema==3 and not validate_people(data): return {}
+	if data.schema==3 and data.has("rules21") and not validate_rules(data): return {}
 	if data.schema>=2:
 		if not data.has_all(["power","spell_cd","spell_total","hunt_state","trip","hunt","hunt_target","task_id","ai_cool"]): return {}
 		for key in ["skills","missiles","effects"]:
@@ -50,6 +51,26 @@ func read(path):
 	if data.sample and not data.paid and data.pack.count("frost")!=1: return {}
 	if data.paid and ("frost" in data.pack or data.desk.count("frost")+data.xia_pack.count("frost")!=1): return {}
 	return data
+
+func validate_rules(d):
+	if d.get("navigation") not in ["auto","story","person","team","hunt","quest"]: return false
+	for k in ["meal_cd","recover_delay","round_turn","camp_stock"]:
+		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[k]) or d[k]<0: return false
+	if not d.market.get("medicine") is int or not d.get("dispatch_log") is Array or d.dispatch_log.size()>18: return false
+	for e in d.dispatch_log:
+		if not e is Dictionary or not e.has_all(["who","when","line","action","source"]) or not d.folk.has(e.who) or not e.line is String or not e.when is int: return false
+	for id in d.folk:
+		var f=d.folk[id]
+		if not f is Dictionary or not f.get("rounds") is Dictionary or not f.get("dialog") is Array: return false
+		if not f.has_all(["decision","brief","last_plan","stance","agenda","clouds"]): return false
+		for k in ["turn","refuse","until","agenda","clouds","delivery","aid_deadline"]:
+			if typeof(f.get(k)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(f[k]): return false
+		if f.dialog.size()>6: return false
+		for item in f.dialog:
+			if not item is Dictionary or not item.has_all(["text","time","who","action"]) or not item.text is String or not item.time is int: return false
+		for n in f.rounds.values():
+			if not n is int: return false
+	return true
 
 func validate_people(d):
 	if not d.get("folk") is Dictionary or not d.get("market") is Dictionary or not d.get("garden") is Dictionary: return false
@@ -66,12 +87,12 @@ func validate_people(d):
 	for id in ["shi","mi","wu","xia","tao"]:
 		var f=d.folk.get(id)
 		if not f is Dictionary or not f.has_all(["actor","jobs","mission","at","revision","mem","known","bag","trust","trips","xp","tool","rations","coin","last","origin","phrase","mate","work","stuck","lost"]): return false
-		if f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden"]: return false
+		if f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		if not f.trust is Dictionary or not f.mate in ["","shi","mi"]: return false
 		for k in ["mem","known","bag","jobs"]:
 			if not f[k] is Array: return false
 		for j in f.jobs:
-			if j not in ["buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden"]: return false
+			if j not in ["aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		for e in f.mem:
 			if not e is Dictionary or not e.has_all(["place","serial","key","peer","time","result","source","weight"]) or not e.place is Vector2: return false
 		for key in ["work","stuck","at","coin","xp","rations","revision","trips","harvest"]:

@@ -2,7 +2,8 @@ extends RefCounted
 # Positions and speeds are in map cells. All live attacks belong to the world
 # snapshot; no timers or delayed callbacks may damage a later journey.
 
-const COST = {"fire":24, "bolt":30, "gale":18}
+var boss=preload("res://boss.gd").new()
+const COST = {"fire":26, "bolt":32, "gale":20}
 const COOL = {"fire":1.05, "bolt":1.45, "gale":0.80}
 const REACH = {"fire":8.0, "bolt":7.5, "gale":8.6}
 const FIRE_RADIUS = 2.4
@@ -54,6 +55,7 @@ func cast(g,id):
 	a.look=dir
 	a.cast=0.31
 	s.energy-=COST[id]
+	s.recover_delay=1.35
 	s.spell_cd=COOL[id]
 	s.spell_total=COOL[id]
 	g.sound.emit("spell_"+id)
@@ -76,9 +78,13 @@ func _lightning(g,target):
 		var end=target.pos
 		_effect(s,"bolt",end,0.41,start-end)
 		hit.append(target.id)
-		_interrupt(target,0.65 if wet else 0.24)
+		if not target.get("elite",false) or boss.open(target) or (wet and boss.conductive(g,target)):
+			_interrupt(target,0.65 if wet else 0.24)
+		if target.get("elite",false) and wet and boss.conductive(g,target):
+			target.charged_until=s.clock+5.0
+			boss.expose(g,target,1.2)
 		if wet: target.wet=0.0
-		harm(g,target,43+4*s.power-6*(hit.size()-1)+(22 if wet else 0))
+		harm(g,target,43+4*s.power-6*(hit.size()-1)+(22 if wet else 0),true,"bolt")
 		start=end
 		if hit.size()>=jumps: break
 		target=_target(g,end,6.2 if wet else 4.5,hit,true)
@@ -94,7 +100,7 @@ func _burst(g,orb):
 		m.burn=3
 		m.ember=0.53
 		m.wet=0.0
-		harm(g,m,(48 if close else 27)+5*orb.power)
+		harm(g,m,(48 if close else 27)+5*orb.power,true,"fire")
 
 func _gust(g,blade):
 	var s=g.s
@@ -113,12 +119,13 @@ func _gust(g,blade):
 		if frozen:
 			m.frozen=0.0
 			_effect(s,"shatter",m.pos,0.40)
-		_interrupt(m,0.24)
+			if m.get("elite",false): boss.expose(g,m,1.0)
+		if not m.get("elite",false) or boss.open(m): _interrupt(m,0.24)
 		if not m.thorn and not m.get("elite",false):
 			# Sweep in small increments; a shove must never bypass a barrier.
 			for j in 5:
 				if not g.move(m,blade.dir,0.27): break
-		harm(g,m,31+4*blade.power+(36 if frozen else 0))
+		harm(g,m,31+4*blade.power+(36 if frozen else 0),true,"gale")
 
 func _advance(g,orb,dt):
 	orb.age+=dt
@@ -200,16 +207,18 @@ func slash(g,a,is_player):
 			_effect(s,"block",m.pos,0.23,m.aim)
 		if finisher and not m.get("elite",false):
 			_interrupt(m,0.19)
-		harm(g,m,damage,is_player)
+		harm(g,m,damage,is_player,"finish" if finisher else "melee")
 
-func harm(g,a,n,is_player=true):
+func harm(g,a,n,is_player=true,kind="melee"):
 	var s=g.s
 	if a.hp<=0 or n<=0: return
 	if not a.has("id"):
-		if a.hurt>0 or (is_same(a,s.p) and s.roll>0): return
+		if a.hurt>0 or (is_same(a,s.p) and (s.roll>0 or a.get("protected_until",0)>s.clock)): return
 		a.hurt=0.78
 		if g.near(a.pos,12): g.sound.emit("hit")
 	else:
+		if a.get("elite",false):
+			n=boss.scale_hit(g,a,n,kind)
 		a.hurt=0.16
 		if n>6: _effect(s,"strike",a.pos,0.22,a.look)
 	a.hp=maxi(0,a.hp-n)
@@ -226,15 +235,18 @@ func harm(g,a,n,is_player=true):
 func _stomp(g,m):
 	_effect(g.s,"quake",m.pos,0.4)
 	if g.near(m.pos,10): g.sound.emit("spell_burst")
-	for a in [g.s.p,g.s.x] if g.s.joined else [g.s.p]:
-		if a.pos.distance_to(m.pos)<=STOMP_RADIUS and g.clear(m.pos,a.pos):
-			harm(g,a,24)
+	boss.area(g,m,STOMP_RADIUS,0,24)
+	boss.recover(g,m)
+
+func bolt_shot(g,m,angle,elite):
+	g.s.shots.append({"pos":m.pos,"v":m.aim.rotated(angle)*(8.0 if elite else 6.7),
+		"life":1.70,"damage":17 if elite else (9 if m.get("starter",false) else 13)})
 
 func _launch(g,m,elite):
 	var fan=m.get("fan",false)
 	for angle in ([-FAN,0.0,FAN] if fan else [0.0]):
-		g.s.shots.append({"pos":m.pos,"v":m.aim.rotated(angle)*(8.0 if elite else 6.7),
-			"life":1.70,"damage":17 if elite else (9 if m.get("starter",false) else 13)})
+		bolt_shot(g,m,angle,elite)
+	if elite: boss.recover(g,m)
 
 func hostile(g,m,dt):
 	m.walk=false
@@ -248,8 +260,9 @@ func hostile(g,m,dt):
 			if m.ember<=0:
 				m.burn-=1
 				m.ember=0.53
-				harm(g,m,5)
+				harm(g,m,5,true,"ember")
 				if m.hp<=0: return
+	if m.get("elite",false) and boss.update(g,m,dt): return
 	if m.frozen>0: return
 	if m.get("stagger",0.0)>0:
 		m.stagger-=dt
@@ -272,7 +285,7 @@ func hostile(g,m,dt):
 	if m.rush>0:
 		m.rush-=dt
 		if not g.move(m,m.aim,(12.0 if elite else 10.0)*dt): m.rush=0.0
-		for who in g.guild.contacts(g):
+		for who in boss.targets(g) if elite else g.guild.contacts(g):
 			if m.pos.distance_to(who.pos)<0.95 and g.clear(m.pos,who.pos):
 				harm(g,who,24 if elite else (11 if starter else 19))
 		if m.rush<=0 and elite:
@@ -287,7 +300,8 @@ func hostile(g,m,dt):
 				_launch(g,m,elite)
 			else:
 				m.rush=m.get("reach",6.0)/12.0 if elite else 0.6
-			m.cd=1.08 if enraged else (1.45 if elite else (2.3 if starter else 1.85))
+			if not (elite and m.thorn):
+				m.cd=1.08 if enraged else (1.45 if elite else (2.3 if starter else 1.85))
 		return
 	if dist>(10.0 if elite else 8.0) or a.hp<=0 or m.pos.distance_to(m.home)>10.5:
 		if not m.thorn and m.pos.distance_to(m.home)>0.45:
@@ -301,7 +315,7 @@ func hostile(g,m,dt):
 		# The king commits to this particular impact point during the warning.
 		# Ordinary chargers overshoot; the king stops by its prey and stomps.
 		m.reach=(13.6 if elite else 11.4) if m.thorn else (clampf(dist+0.42,1.0,6.0) if elite else 6.0)
-		m.tell=0.55 if enraged else (0.94 if starter else 0.78)
+		m.tell=0.68 if enraged else (0.94 if starter else 0.78)
 		m.warn=m.tell
 		m.volley=m.get("volley",0)+1
 		m.fan=m.thorn and (elite or (not starter and m.volley%2==0))

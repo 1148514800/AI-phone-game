@@ -5,18 +5,21 @@ var combat=preload("res://combat.gd").new()
 var scout=preload("res://scouting.gd").new()
 var brain_busy=false
 var fighter=""
+var danger=false
+var check_danger=0.0
 var chapter=preload("res://chapter.gd").new()
+var council=preload("res://council.gd").new()
 var guild=preload("res://guild.gd").new()
 var plan_request:Callable
 
 func cancel_solo():
 	guild.reset_xia(self)
 
-func plan_context(id):
-	return guild.context(self,id)
+func plan_context(id,kind="plan",message=""):
+	return council.detail(self,id,kind,message)
 
-func accept_plan(id,action,say,source):
-	return guild.accept(self,id,action,say,source)
+func accept_plan(id,action,say,source,kind="plan"):
+	return council.apply(self,id,action,say,source,kind)
 
 var save_next=false
 const NESTS=[Vector2(28,90),Vector2(57,56),Vector2(51,26)]
@@ -44,9 +47,10 @@ func _init(path="user://journey"):
 			if not map.open(ally.pos): ally.pos=map.safe(ally.pos)
 	for m in s.monsters:
 		if not m.has("max_hp"): m.max_hp=52 if m.thorn else 70
-	s.merge({"task_start":s.clock})
+	s.merge({"task_start":s.clock,"navigation":"auto","meal_cd":0.0,"recover_delay":0.0,"camp_stock":2})
 	chapter.setup(self)
 	guild.setup(self)
+	council.setup(self)
 
 func make_enemy(id,pos,thorn,hp=0,elite=false):
 	var at=map.safe(pos) if not map.open(pos) else pos
@@ -61,18 +65,15 @@ func by_id(id):
 	return null
 
 func target():
-	var mission=guild.goal(self)
-	if mission!=null: return mission
+	return preload("res://atlas.gd").target(self)
+
+func story_target():
 	var trail=chapter.target(self)
-	if trail!=null and s.hunt_state=="": return trail
+	if trail!=null: return trail
 	var p=s.p.pos
 	if s.paid:
-		if s.hunt_state=="active":
-			var boss=by_id(s.hunt_target)
-			if boss!=null: return ["追击 · "+NAMES[(s.hunt-1)%3]+"兽王",boss.pos]
-		if s.hunt_state=="won": return ["回柜台领赏",DESK]
 		if s.upgrade=="": return ["回柜台研习魔法",DESK]
-		return ["柜台有新悬赏",DESK]
+		return ["回驿站整理补给" if s.hunt_state!="" else "柜台有新悬赏",DESK]
 	if s.sample: return ["带霜晶回驿站",DESK]
 	if p.y>115 and not (s.folk.xia.mission=="decline" and s.clock<s.folk.xia.at) and near(s.x.pos,9) and not s.joined and not s.get("solo") and s.expedition==0: return ["靠近橙衣的夏芒",s.x.pos]
 	if p.y>=106:
@@ -122,6 +123,7 @@ func bounty():
 		s.food+=1
 		s.plan+=1
 		return commit(before,"reward%d"%s.hunt,"悬赏兑现 · 矿石和干粮各一份",together())
+	s.navigation="auto"
 	s.hunt+=1
 	var slot=(s.hunt-1)%3
 	s.hunt_target="chief%d"%s.hunt
@@ -288,14 +290,24 @@ func interact(key):
 			else: notice.emit("没有干粮，打开手记可以全队撤回","")
 		"desk": panel.emit("desk")
 		"well","camp","spring","leak":
+			if key=="camp" and enemy(s.p.pos,7)!=null: return tell("先把敌人引开再休息","")
+			var before=s.duplicate(true)
 			s.water=3
-			s.energy=100.0
-			if key in ["well","camp"]:
-				s.p.hp=100
-				if together(): s.x.hp=82
-				s.food=maxi(s.food,chapter.rations(self) if key=="well" else 1)
-			notice.emit("已休整，水囊装满" if key in ["well","camp"] else "水囊装满","heal")
-			save()
+			var msg="水囊已满 · 泉水不恢复生命"
+			if key=="well":
+				replenish()
+				msg="驿站休整 · 生命、精力和干粮已补充"
+			if key=="camp":
+				s.energy=100.0
+				s.recover_delay=0.0
+				s.p.hp=maxi(s.p.hp,62)
+				if together(): s.x.hp=maxi(s.x.hp,55)
+				msg="火塘休整 · 恢复精力，生命至少 62"
+				if s.food<2 and s.camp_stock>0:
+					s.food+=1
+					s.camp_stock-=1
+					msg+=" · 干粮 +1"
+			commit(before,"",msg)
 		"cache","berry","pipe","note","view":
 			if not s.done.has(key):
 				var before=s.duplicate(true)
@@ -361,9 +373,7 @@ func retreat(dead):
 	s.ai_cool=s.clock+2
 	s.readings.clear()
 	s.task_time=0.0
-	s.food=maxi(s.food,3)
-	s.water=3
-	s.energy=100.0
+	replenish()
 	s.lever=""
 	s.channel=0.0
 	s.warned=false
@@ -422,7 +432,7 @@ func tell(text,sfx):
 
 func cast(ice):
 	if s.p.hp<=0 or s.p.cast>0: return
-	if s.energy<20: return tell("稍等，精力正在恢复","")
+	if s.energy<14: return tell("引水和霜结各需 14 精力","")
 	var i=ford_index()
 	var vent=in_reach(Valley.POINTS.vent[0],3.5) and not s.sample and s.get("vent_time",0.0)<=0
 	var source=i>=0 or vent
@@ -465,26 +475,55 @@ func cast(ice):
 		return tell("已从水源装满水囊","collect")
 	else: return tell("先湿润敌人或浅槽，解冻后有短暂保护" if ice else "靠近浅槽或敌人引水","")
 	if not ice and not source: s.water-=1
-	s.energy-=20.0
+	s.energy-=14.0
+	s.recover_delay=1.0
 	s.p.cast=0.32
 	s.p.look=s.p.pos.direction_to(pos)
 	fx.append([pos,0.45,"ice" if ice else "water",s.p.pos])
 	sound.emit("ice" if ice else "water")
 
 func dodge(dir):
-	var cost=6 if s.field_kit else 12
+	var cost=8 if s.field_kit else 16
 	if s.dodge>0 or s.energy<cost or s.p.hp<=0: return
 	s.dodge=0.82 if s.field_kit else 1.2
 	s.roll=0.26
 	s.dash=dir.normalized() if dir.length()>0.15 else s.p.look
 	s.energy-=cost
+	s.recover_delay=maxf(s.recover_delay,0.9)
 	sound.emit("dodge")
 
 func eat():
-	if s.food<1 or s.p.hp>=100 or s.p.hp<=0: return
+	if s.p.hp<=0: return false
+	if s.food<1: return tell("干粮用完了 · 回驿补给或去火塘","")
+	if s.meal_cd>0: return tell("再过 %d 秒能吃下一份"%ceili(s.meal_cd),"")
+	if s.p.hp>=100 and s.energy>65: return tell("受伤或精力不足时吃干粮","")
+	var before=s.duplicate(true)
 	s.food-=1
-	s.p.hp=mini(100,s.p.hp+42+(18 if s.market.elixir else 0))
-	notice.emit("干粮 -1 · 体力恢复","heal")
+	s.meal_cd=5.0
+	var health=mini(100-s.p.hp,36+(18 if s.market.elixir else 0))
+	var energy=minf(100-s.energy,42.0)
+	s.p.hp+=health
+	s.energy+=energy
+	return commit(before,"","干粮 −1    生命 +%d    精力 +%d"%[health,roundi(energy)])
+
+func replenish():
+	s.energy=100.0
+	s.p.hp=100
+	s.meal_cd=0.0
+	s.recover_delay=0.0
+	s.water=3
+	s.food=maxi(s.food,chapter.rations(self))
+	if together(): s.x.hp=82
+
+func resources(dt,dir):
+	s.meal_cd=maxf(0.0,s.meal_cd-dt)
+	s.recover_delay=maxf(0.0,s.recover_delay-dt)
+	if s.energy>=100 or s.recover_delay>0: return
+	if s.clock>=check_danger:
+		check_danger=s.clock+0.22
+		danger=enemy(s.p.pos,8.5)!=null
+	var rate=2.4 if danger else (5.0 if dir.length()>0.1 else 7.0)
+	s.energy=minf(100,s.energy+rate*dt)
 
 func turn_handle(who):
 	var a=s.x if who=="x" else s.p
@@ -523,8 +562,16 @@ func companion(dt):
 		s.readings.clear()
 		s.task_id=""
 		return
+	if a.hp<=26 and s.food>=2 and together(5.0) and s.clock>=s.get("ally_meal",0.0):
+		s.food-=1
+		s.ally_meal=s.clock+28
+		a.hp=mini(82,a.hp+36)
+		record("ally_meal","夏芒用了干粮疗伤，留下一份应急",true,a.pos)
+		notice.emit("夏芒疗伤 · 干粮 −1","heal")
+		save_next=true
 	scout.think(self)
 	if scout.work(self,dt): return
+	if s.mode=="follow" and combat.boss.support(self,"xia",dt): return
 	var dest=s.p.pos
 	var radius=1.4
 	if s.mode=="follow" and a.hurt<=0 and a.get("evade_cd",0.0)<s.clock:
@@ -584,7 +631,7 @@ func tick(dt,dir,attack):
 	if s.get("vent_time",0.0)>0:
 		s.vent_time=maxf(0,s.vent_time-dt)
 		if s.vent_time==0: notice.emit("泄压冰封融化了，西南的槽可以再次蓄水","")
-	s.energy=minf(100,s.energy+dt*10.0)
+	resources(dt,dir)
 	for key in ["roll","dodge"]: s[key]=maxf(0,s[key]-dt)
 	for a in [s.p,s.x]+s.monsters:
 		for k in ["cd","swing","cast","hurt"]: a[k]=maxf(0,a[k]-dt)

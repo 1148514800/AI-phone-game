@@ -141,6 +141,14 @@ func _effect(l,e,t):
 		"quake":
 			_ring(l,p,(1-v*v)*Combat.STOMP_RADIUS*16,Color(RED,v),7)
 			_ring(l,p,(1-v*v)*Combat.STOMP_RADIUS*16,Color(SUN,v),3)
+		"rim","howl":
+			var boss=l.g.combat.boss
+			var r=16*lerpf(boss.SAFE,boss.RIM,u) if e.kind=="rim" else boss.SPREAD*16*(1-v*v)
+			_ring(l,p,r,Color(RED,v),6)
+			_ring(l,p,r,Color(SUN,v),2)
+			for k in 12:
+				var dir=Vector2.RIGHT.rotated(TAU*k/12+0.09)
+				_diamond(l,p+dir*r,dir,7*v,3*v,CORE)
 		"block":
 			var a=e.ray.angle()
 			l.draw_arc(p,15+u*5,a-0.95,a+0.95,12,Color(CORE,v),2.6)
@@ -156,12 +164,58 @@ func _effect(l,e,t):
 				var z=p+d*((9 if small else 21)*u+4)
 				_diamond(l,z,d,5*v,1.9*v,color if j%2 else CORE)
 
+func _boss(l,m,p):
+	var b=l.g.combat.boss
+	if m.get("roar",0)>0:
+		var r=b.SPREAD*16
+		l.draw_circle(p,r,Color("ee492b57"))
+		_ring(l,p,r,RED,3.5)
+		_ring(l,p,r,SUN)
+		_ring(l,p,r*clampf(m.roar/b.ROAR,0,1),CORE,1.8)
+		for k in 10:
+			var u=Vector2.RIGHT.rotated(k*TAU/10)
+			_diamond(l,p+u*(r+3),u,5,2.7,RED)
+	elif m.get("echo",0)>0:
+		var v=clampf(m.echo/b.ECHO,0,1)
+		if m.thorn:
+			for k in [-1.5,-0.5,0.5,1.5]:
+				var dir=m.aim.rotated(k*Combat.FAN)
+				var tip=dir*m.get("reach",13.6)*16
+				l.draw_line(p,p+tip,Color("6a236086"),8)
+				l.draw_line(p,p+tip,Color("ff775c"),1.1)
+				_diamond(l,p+tip*(1-v),dir,6,2.2,CORE)
+		else:
+			var inner=b.SAFE*16
+			var radius=b.RIM*16
+			_ring(l,p,(radius+inner)*0.5,Color("c533445e"),radius-inner)
+			_ring(l,p,radius,RED,3.5)
+			_ring(l,p,radius,SUN)
+			_ring(l,p,lerpf(inner,radius,v),CORE,1.6)
+			_ring(l,p,inner,SEA,3)
+			_ring(l,p,inner,MINT,1.25)
+			for k in 8:
+				var u=Vector2.RIGHT.rotated(k*TAU/8+0.4)
+				_diamond(l,p+u*(inner+7),u,4,2,CORE)
+	if b.open(m):
+		# Distinct mint chevrons frame the counter window, independent of the bar.
+		for side in [-1,1]:
+			var z=p+Vector2(side*(19+sin(l.t*18)*2),-9)
+			l.draw_polyline(PackedVector2Array([z+Vector2(side*4,-5),z,z+Vector2(side*4,5)]),SEA,3.4)
+			l.draw_polyline(PackedVector2Array([z+Vector2(side*4,-5),z,z+Vector2(side*4,5)]),MINT,1.6)
+	else:
+		for k in 3:
+			var axis=Vector2.RIGHT.rotated(l.t*1.3+TAU*k/3)
+			var z=p+axis*Vector2(18,12)-Vector2(0,7)
+			_diamond(l,z,Vector2.UP,5,3,INK)
+			_diamond(l,z,Vector2.UP,4,2,ARC if m.thorn else FLAME)
+
 func paint(land):
 	var s=land.g.s
 	for m in s.monsters:
 		if m.hp<=0 or not land.bounds.has_point(m.pos): continue
 		var p=m.pos*16
 		if m.get("elite",false):
+			_boss(land,m,p)
 			var c=FLAME if m.hp*2<m.get("max_hp",145) else SUN
 			var z=p+Vector2(0,-27)
 			_diamond(land,z,Vector2.UP,5,5,INK)

@@ -62,3 +62,7 @@ git -C tmp/art/cc0 checkout 0476a561d5e6da477d5d2de2e738f0595754adbb -- Assets/N
 ## Phase 2.0 公会与种园
 
 四位新人物沿用首版 Pixel-Boy 和 AAA 的 Ninja Adventure 素材，CC0。原始素材位于 [Actor/Characters](https://github.com/MarioLDD/Kuroshiro-adventure/tree/0476a561d5e6da477d5d2de2e738f0595754adbb/Assets/NinjaAdventure/Actor/Characters)。弥朔选用 Princess，石遥选用 Villager3，陶茵选用 Woman，乌澈选用 BlueSamurai。[actors.ps1](../tools/actors.ps1) 按既有角色规则保留原像素，重排四方向行走、攻击、施术与倒地帧，复制同目录的头像。游戏界面另绘名字、血条与状态。公会、花圃、霜籽、机关、警告与踏雪效果用已有图集和游戏代码绘制。没有引入新的付费素材。见 [本轮输入摘要](../evidence/phase20/inputs.sha256)。
+
+## Phase 2.1 界面与首领表现
+
+行旅图使用既有的 CC0 自然和建筑图集，按实际地形绘制。旗帜、路线箭头、预警范围、破甲标记、公会动态及生命精力条为工程内绘制。人物头像、字体与音乐沿用前版授权。没有新增外部图片或音频。见 [本版源文件与素材校验](../evidence/phase21/inputs.sha256)。

@@ -7,13 +7,13 @@ const PEOPLE={
 	"wu":["乌澈","寻种人","赶在别人之前拿到霜籽","抢先发现，也接受有利交换","猎弓",Vector2(29,120),11.0],
 	"xia":["夏芒","勘察学徒","亲自查证回水停滞的原因","重证据与署名，优先恢复山泉","勘察刀",Vector2(42,118),28.0],
 	"tao":["陶茵","驿站主人","保证驿站的饮水和药品","公平换粮，余粮不足就去井边备餐","汤锅",Vector2(34,118),7.0]}
-const LOC={"forage":Vector2(20,95),"survey":Vector2(36,110),"seed":Vector2(52,11),"pipe":Vector2(60,87),
+const LOC={"remedy":Vector2(35,118),"supply":Vector2(44,53),"aid":Vector2(35,118),"forage":Vector2(20,95),"survey":Vector2(36,110),"seed":Vector2(52,11),"pipe":Vector2(60,87),
 	"note":Vector2(19,49),"botany":Vector2(44,53),"supplies":Vector2(46,120),"cook":Vector2(35,118),
 	"buy":Vector2(35,118),"report":Vector2(35,118),"sleep":Vector2(35,118),"pair":Vector2(27,111),
 	"watch":Vector2(36,110),"garden":Vector2(52,15),"bridge":Vector2(54,69)}
-const ROUTES={"forage":"过西桥采药","survey":"勘查北门水槽","seed":"争取首枚霜籽","pipe":"查回水铜管","note":"查旧维护簿",
+const ROUTES={"remedy":"用两株药草制成两份疗伤药","supply":"把口粮送去山上火塘","forage":"过西桥采药","survey":"勘查北门水槽","seed":"争取首枚霜籽","pipe":"查回水铜管","note":"查旧维护簿",
 	"bridge":"复查新开的浮桥","botany":"去火塘采寒苔","supplies":"汲水做饭","watch":"巡查北门","garden":"记录活株","sleep":"回驿疗伤"}
-const LABEL={"forage":"西桥药圃","survey":"北门浅槽","seed":"霜籽花台","pipe":"回水铜管","note":"旧维护簿","botany":"火塘寒苔",
+const LABEL={"remedy":"驿站制药","supply":"火塘送粮","aid":"给旅人送粮","forage":"西桥药圃","survey":"北门浅槽","seed":"霜籽花台","pipe":"回水铜管","note":"旧维护簿","botany":"火塘寒苔",
 	"bridge":"东桥北岸","supplies":"应急井","watch":"北门","garden":"种园","buy":"柜台备粮","pair":"西口结伴","report":"返驿交付","cook":"柜台烹煮","sleep":"回驿歇脚"}
 const GOODS={"herb":"药草","seed":"霜籽","moss":"寒苔","water":"井水","cutting":"枝条"}
 const PLOT=Vector2(20,95)
@@ -41,6 +41,7 @@ func setup(g):
 		s.folk.wu.coin=4
 		s.monsters.append(g.make_enemy("root",Vector2(18,94),false,66))
 	s.schema=3
+	s.market.merge({"medicine":0})
 	for id in IDS:
 		var a=actor(s,id)
 		if not g.map.open(a.pos): a.pos=g.map.safe(a.pos)
@@ -122,6 +123,7 @@ func options(g,id):
 	elif id=="xia": keys=["pipe","note"]
 	elif id=="tao":
 		if f.rations<6: keys.append("supplies")
+		if m.herbs>=2 and m.medicine<2: keys.append("remedy")
 		keys.append("watch")
 	elif id=="wu":
 		if m.owner=="": keys.append("seed")
@@ -138,8 +140,10 @@ func options(g,id):
 		keys.push_front("bridge")
 	var out={}
 	for k in keys:
-		if k in f.known and k not in ["forage","supplies","sleep"]: continue
+		if k in f.known and k not in ["forage","supplies","sleep","remedy"] and f.rounds.get(k,0)>=m.season: continue
 		out[k]=ROUTES[k]
+	if actor(s,id).hp>=35 and id!="tao" and s.camp_stock<2 and f.delivery!=m.season and (f.rations or f.coin):
+		out.supply=ROUTES.supply
 	return out
 
 func context(g,id):
@@ -162,7 +166,7 @@ func announce(g,id,text):
 		spoken=tag(id)+"   "+text
 		until=g.s.clock+3.0
 
-func accept(g,id,choice,say,source):
+func accept(g,id,choice,say,source,save_now=true):
 	var c=context(g,id)
 	if c.is_empty() or (choice!="decline" and not c.options.has(choice)): return false
 	var s=g.s
@@ -171,6 +175,8 @@ func accept(g,id,choice,say,source):
 	pending.erase(id)
 	f.revision+=1
 	f.origin=source
+	f.agenda+=1
+	f.stance=""
 	f.phrase=say.left(42)
 	f.mission=choice
 	f.work=0.0
@@ -181,13 +187,14 @@ func accept(g,id,choice,say,source):
 		remember(g,id,"decline","决定留在驿站，稍后再议")
 	else:
 		if choice=="sleep": f.jobs=["sleep"]
+		elif choice=="remedy": f.jobs=["remedy","sleep"]
 		elif choice=="supplies": f.jobs=["supplies","cook","sleep"]
 		else:
 			if id!="tao" and f.rations<(2 if id=="wu" and choice=="seed" else 1): f.jobs.append("buy")
 			if choice=="forage" and id in ["mi","shi"]: f.jobs.append("pair")
 			f.jobs.append_array([choice,"report","sleep"])
 		remember(g,id,"route","决定"+ROUTES[choice])
-	if source!="本地":
+	if source!="本地" and save_now:
 		if not g.save():
 			g.s=old
 			refresh(g)
@@ -199,7 +206,7 @@ func accept(g,id,choice,say,source):
 func choose(g,id):
 	var s=g.s
 	var f=s.folk[id]
-	if s.clock<f.at or (id=="xia" and (s.joined or s.clock<s.get("decline_until",0.0))): return
+	if s.clock<f.at or g.council.blocked(g,id) or (id=="xia" and (s.joined or s.clock<s.get("decline_until",0.0))): return
 	if pending.has(id):
 		if s.clock<pending[id]: return
 		pending.erase(id)
@@ -223,6 +230,7 @@ func reset_xia(g):
 	pending.erase("xia")
 	var f=g.s.folk.xia
 	f.revision+=1
+	f.agenda+=1
 	f.jobs=[]
 	f.at=maxf(f.at,g.s.clock+12)
 	f.work=0.0
@@ -244,6 +252,7 @@ func close_pair(g,id):
 func stop_team(g,id):
 	if g.s.market.team==id:
 		g.s.market.team=""
+		g.s.folk[id].agenda+=1
 		g.s.market.track=""
 
 func fail(g,id,reason):
@@ -252,6 +261,7 @@ func fail(g,id,reason):
 	close_pair(g,id)
 	remember(g,id,"lost",reason)
 	f.lost=true
+	f.agenda+=1
 	f.jobs=["sleep"]
 	f.work=0.0
 	f.stuck=0.0
@@ -262,6 +272,7 @@ func fail(g,id,reason):
 func route(g,id):
 	var f=g.s.folk[id]
 	var at=LOC[f.jobs[0]]
+	if f.jobs[0]=="aid": return g.s.p.pos
 	if f.jobs[0]=="sleep": at=PEOPLE[id][5]
 	elif f.jobs[0] in ["buy","report","cook"]:
 		at+=Vector2(0.48*(IDS.find(id)-2),0.55)
@@ -273,10 +284,14 @@ func run_job(g,id,dt):
 	var a=actor(s,id)
 	var job=f.jobs[0]
 	var market=s.market
+	if job=="aid" and (s.clock>=f.aid_deadline or f.rations<1 or (s.food>=2 and s.p.hp>=55)):
+		remember(g,id,"cancel_aid","送粮条件改变，继续原计划")
+		advance(g,f)
+		return
 	var loc=route(g,id)
 	var dist=a.pos.distance_to(loc)
 	if dist>0.82 or not g.clear(a.pos,loc):
-		if market.team==id and s.p.pos.distance_to(a.pos)>4.2 and job!="sleep":
+		if market.team==id and s.p.pos.distance_to(a.pos)>4.2 and job not in ["sleep","aid"]:
 			# Wait for a straggler, never freeze behind a faster player.
 			if s.p.pos.distance_to(loc)>dist+0.8: return
 		if f.mate!="" and job=="forage" and a.pos.distance_to(actor(s,f.mate).pos)>3.5:
@@ -317,7 +332,25 @@ func run_job(g,id,dt):
 		remember(g,id,"buy","用%d枚铜钱向陶茵买粮"%n,"tao")
 		remember(g,"tao","sell","收钱并给"+tag(id)+"备粮",id)
 		if id=="shi" and f.trips==0 and f.mission=="forage": announce(g,id,"我去西桥采药，想来就点公会！")
+	elif job=="aid":
+		if f.rations>0 and g.in_reach(a.pos,1.2):
+			f.rations-=1
+			s.food+=1
+			remember(g,id,"donate","给旅人送了一份干粮","player",1)
+			g.notice.emit(tag(id)+"把自己的干粮分给了你 · 干粮 +1","heal")
+	elif job=="remedy":
+		if market.herbs<2 or market.medicine>=2: return fail(g,id,"药箱已满，重新盘点")
+		market.herbs-=2
+		for n in 2: f.bag.erase("herb")
+		market.medicine+=2
+		f.xp+=1
+		remember(g,id,"remedy","把两株药草制成了两份疗伤药")
 	elif job=="sleep":
+		f.agenda+=1
+		if a.hp<60 and market.medicine>0:
+			market.medicine-=1
+			remember(g,id,"recover","在驿站用了陶茵的疗伤药","tao",1)
+			f.lost=false
 		a.hp=82 if id=="xia" else (108 if id=="shi" else 90)
 		f.at=s.clock+(10 if f.lost else 18 if id=="tao" else 26)
 		stop_team(g,id)
@@ -361,6 +394,11 @@ func run_job(g,id,dt):
 			remember(g,id,"cook","用井水补了四份饭")
 	else:
 		var event=ROUTES[job]
+		if job=="supply":
+			if f.rations<=0 or s.camp_stock>=3: return fail(g,id,"补给情况改变，先回驿")
+			f.rations-=1
+			s.camp_stock+=1
+			f.delivery=market.season
 		if job=="seed":
 			if market.owner!="":
 				remember(g,id,"lost",tag(market.owner)+"先取了霜籽，改采寒苔",market.owner,-1)
@@ -384,8 +422,9 @@ func run_job(g,id,dt):
 				close_pair(g,id)
 		if job=="garden":
 			if s.garden.lost: return fail(g,id,"失冷后无活株，另找寒苔")
-			f.bag.append("cutting")
-		if job=="botany": f.bag.append("moss")
+			if not "cutting" in f.bag: f.bag.append("cutting")
+		if job=="botany" and not "moss" in f.bag: f.bag.append("moss")
+		f.rounds[job]=market.season
 		if not job in f.known: f.known.append(job)
 		remember(g,id,job,event)
 		announce(g,id,"这趟有收获，回驿站吧。")
@@ -393,6 +432,8 @@ func run_job(g,id,dt):
 
 func speed(s,id):
 	var f=s.folk[id]
+	if f.stance=="push" and s.clock<f.until: return 4.25
+	if f.stance=="cautious" and s.clock<f.until: return 2.53
 	if s.market.team==id: return 4.2 if actor(s,id).pos.distance_to(s.p.pos)>2.4 else 3.32
 	return (3.35 if id=="shi" else 3.05)+(0.32 if f.xp>=2 else 0.0)
 
@@ -405,15 +446,16 @@ func guard(g,id,dt):
 		f.work+=dt
 		if f.work>6: a.hp=42; f.work=0
 		return true
-	if a.hp<=44 and f.rations>0:
+	if a.hp<=(62 if f.stance=="cautious" else 44) and f.rations>0:
 		f.rations-=1
-		a.hp+=36
+		a.hp=mini(82 if id=="xia" else 108 if id=="shi" else 90,a.hp+36)
 		remember(g,id,"heal","用掉行粮疗伤")
 	if a.hp<24 and not f.lost: fail(g,id,"伤势太重，放弃任务撤退")
 	if f.lost: return false
+	if s.market.team==id and g.combat.boss.support(g,id,dt): return true
 	if a.pos.y>106 and s.market.team!=id: return false
 	var foe=null
-	var best=5.0 if s.market.team==id else 4.1
+	var best=5.0 if s.market.team==id or f.stance=="cautious" else 4.1
 	for mob in s.monsters:
 		if mob.hp<=0 or mob.get("elite",false) or mob.get("starter",false) or mob.id=="briar": continue
 		var d=mob.pos.distance_to(a.pos)
@@ -455,11 +497,12 @@ func tick(g,dt):
 		if f.jobs.is_empty():
 			choose(g,id)
 			continue
-		if not guard(g,id,dt): run_job(g,id,dt)
+		if not guard(g,id,dt) and not (f.stance=="wait" and f.until>s.clock): run_job(g,id,dt)
 	refresh(g)
 	if s.clock>=m.due:
 		m.due=s.clock+155
 		m.season+=1
+		s.camp_stock=maxi(0,s.camp_stock-1)
 		if m.herbs>0:
 			m.herbs-=1
 			s.folk.tao.bag.erase("herb")
@@ -477,7 +520,9 @@ func join(g,id):
 	if f.jobs.is_empty() or f.jobs[0] in ["sleep","report"] or actor(s,id).hp<=0: return false
 	if id=="mi" and (s.food<1 or f.trust.get("player",0)<0 and s.food<2): return false
 	var old=s.duplicate(true)
+	s.navigation="auto"
 	s.market.team=id
+	f.agenda+=1
 	s.market.track=id
 	remember(g,id,"join","旅人加入，约好一起回驿","player")
 	return g.commit(old,"","与"+tag(id)+"结伴 · 跟上队伍，一起回驿")
@@ -538,6 +583,7 @@ func contract(g,kind):
 	if kind=="herb" and (s.done.has("quest_herb") or (m.herbs>=3 and not "herb" in m.pocket)): return false
 	if kind=="map" and (s.done.has("quest_map") or s.garden.mode!=""): return false
 	var old=s.duplicate(true)
+	if m.team=="": s.navigation="auto"
 	m.commission=kind
 	m.track=""
 	return g.commit(old,"","接下公会委托 · 可从公会撤销")

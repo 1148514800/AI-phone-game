@@ -1,0 +1,45 @@
+"""Gather Android test evidence from this isolated workspace only."""
+from pathlib import Path
+import contextlib, hashlib, io, re, shutil
+from movement import measure
+home=Path(__file__).resolve().parent
+stage=home/'evidence'
+stage.mkdir(exist_ok=True)
+for script in ('boot.ps1','run.py','touch_console.py','movement.py','gather.py','steps.py'):
+ if (home/script).exists():
+  shutil.copyfile(home/script, stage/script)
+def copy(label):
+ src=home/label
+ if not src.is_dir(): return
+ dst=stage/label
+ dst.mkdir(exist_ok=True)
+ for path in src.glob("*.png"):
+  if path.stat().st_size<35000: continue
+  shutil.copyfile(path, dst/path.name)
+ for path in src.glob('*.txt'):
+  text=path.read_text(encoding='utf8')
+  if re.search(r'(?i)(?:[a-z]:[\\/](?:users|naijia)|sk-[\w-]{20,}|token=|password=)', text):
+   raise RuntimeError('Log needs review '+str(path.name))
+  (dst/path.name).write_text(text,encoding='utf8')
+ for ext in ('held','released'):
+  for p in (src/ext).glob('*.png'):
+   shutil.copyfile(p,dst/(ext+'-'+p.name))
+ buf=io.StringIO()
+ with contextlib.redirect_stdout(buf):
+  for x,y in [('02-inn','03-walk'),('03-walk','05-resume'),('05-resume','08-quick'),('08-quick','07-console-release'),('07-console-release','09-still')]:
+   one=dst/(x+'.png')
+   two=dst/(y+'.png')
+   if one.exists() and two.exists():
+    measure(one,two)
+  if label=='release':
+   past=stage/'baseline'/'06-return.png'
+   if past.exists():
+    print('After HOME and reopen under v0.2.0',hashlib.sha256(past.read_bytes()).hexdigest())
+    for current in sorted(dst.glob('01-launch*.png')):
+     print('Fresh launch after in-place upgrade to v0.2.1',current.name,hashlib.sha256(current.read_bytes()).hexdigest())
+     print('Byte identical',current.read_bytes()==past.read_bytes())
+  for f in sorted(dst.glob('*.png')):
+   print(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.name)
+ (dst/'comparison.txt').write_text(buf.getvalue(), encoding='utf8')
+for label in ('baseline','release'):
+ copy(label)

@@ -28,26 +28,42 @@ func tick(g,dt):
 	if s.garden.seed!="" or s.garden.relic: _stride(g)
 	if s.p.pos.y<33: _briar(g,g.by_id("briar"),dt)
 
+func patches(m):
+	if m.get("flank",false):
+		var side=m.get("root_axis",Vector2.RIGHT)*3.6
+		return [m.patch,m.patch-side,m.patch+side]
+	return [m.patch]
+
 # A delayed, fixed ground telegraph can be escaped or disrupted by freezing
 # the caster. Both the cast and the impact point survive saving mid-fight.
 func _briar(g,m,dt):
 	if m==null or m.hp<=0: return
-	if m.frozen>0 or not g.near(m.home,11) or g.s.p.hp<=0:
+	if m.frozen>0 or m.get("roar",0)>0 or not g.near(m.home,11) or g.s.p.hp<=0:
 		m.root_warn=0.0
 		m.root_cd=1.0
 		return
 	if m.root_warn>0:
 		m.root_warn-=dt
 		if m.root_warn>0: return
-		g.combat._effect(g.s,"shatter",m.patch,0.45)
 		g.sound.emit("ice")
-		for a in ([g.s.p,g.s.x] if g.s.joined else [g.s.p]):
-			if m.patch.distance_to(a.pos)<=ROOT_RADIUS and g.clear(m.patch,a.pos): g.harm(a,21)
-		m.root_cd=2.25
-	elif g.clear(m.pos,g.s.p.pos):
+		var hit=false
+		for v in patches(m):
+			g.combat._effect(g.s,"shatter",v,0.45)
+			for a in g.combat.boss.targets(g):
+				if v.distance_to(a.pos)<=ROOT_RADIUS and g.clear(v,a.pos):
+					if is_same(a,g.s.p) and g.s.roll<=0: hit=true
+					g.harm(a,21)
+		m.root_cd=2.8
+		if not hit:
+			g.combat.boss.expose(g,m,1.55)
+			m.cd=maxf(1.55,m.cd)
+	elif m.get("echo",0)<=0 and g.clear(m.pos,g.s.p.pos):
 		m.root_cd-=dt
 		if m.root_cd<=0:
 			m.patch=g.s.p.pos
+			m.flank=g.combat.boss.furious(m)
+			m.root_axis=m.pos.direction_to(m.patch).orthogonal()
+			if m.root_axis.is_zero_approx(): m.root_axis=Vector2.RIGHT
 			m.root_warn=1.2
 			g.sound.emit("alert")
 
@@ -110,7 +126,6 @@ func target(g):
 		if not c.seal:
 			return ["固定漏水阀座",POS.garden_nut[0]]
 		return ["回主闸接通分流",POS.garden_gate[0]]
-	if s.hunt_state!="": return null
 	if not s.paid and s.p.pos.y>35: return null
 	if c.mode=="": return ["主闸决定水量",POS.garden_gate[0]]
 	if not c.charted: return ["去屋顶读刻图",POS.garden_roof[0]]

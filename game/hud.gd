@@ -156,18 +156,21 @@ func _draw():
 		return
 	if game.page=="": overlay()
 	else: dialog()
-	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["network","pause","desk","invite"]):
+	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["network","pause","desk","invite","exchange"]):
 		var width=minf(size.x-60,minf(820,maxf(300,font.get_string_size(game.message,0,-1,22).x+64)))
 		var z=Vector2(center.x,134) if game.page=="" else Vector2(center.x,39)
+		if game.page=="" and g.combat.boss.nearby(g)!=null: z.y=210
 		if game.page=="" and game.message.begins_with("走近捡矿石"):
 			z.y=center.y+135
 		box(Rect2(z.x-width/2,z.y-24,width,48),Color("112b37ef"),16)
 		text(z,game.message if game.message.length()<=42 else game.message.left(41)+"…",22,GOLD,true,false,width-32)
 
 func guidance():
-	if s.market.team!="": return "跟上队友，协助清敌，回到柜台领口粮"
-	if s.market.track!="": return "靠近后互动，查看对方的行程"
-	if s.market.commission!="": return "公会委托 · "+g.target()[0]
+	if s.meal_cd<=0 and s.food>0 and (s.energy<24 or s.p.hp<47): return "点干粮同时恢复生命和精力"
+	var mode=game.atlas.kind(g)
+	if mode=="team": return "跟上队友，协助清敌，回到柜台领口粮"
+	if mode=="person": return "靠近后互动，查看对方的行程"
+	if mode=="quest": return "公会委托 · "+g.target()[0]
 	if not s.joined and s.folk.xia.mission=="decline" and s.clock<s.folk.xia.at: return "夏芒要歇一会儿，你可以先去北门"
 	if not s.joined and not g.near(s.x.pos,9) and p.y>115: return "夏芒已动身，点公会可追踪或旁观"
 	var gate=g.by_id("gate")
@@ -205,13 +208,29 @@ func spell_key(at,id):
 	round_btn(at,r,id,data[1],1.08,not ready)
 	if s.spell_cd>0:
 		draw_arc(at,r-1,-PI/2,-PI/2+TAU*(1-s.spell_cd/s.spell_total),40,GOLD,5)
-	text(at+Vector2(0,r-14),data[0],17,PAPER,true,true)
+	text(at+Vector2(0,r-15),data[0]+" "+str(g.combat.COST[id]),16,PAPER,true,true)
+
+func vitals():
+	var o=Vector2(safe,16)
+	box(Rect2(o,Vector2(302,85)),PANEL,21,Color("acd8d543"))
+	draw_circle(o+Vector2(41,42),34,GOLD)
+	draw_circle(o+Vector2(41,42),31,INK)
+	draw_texture_rect(HERO,Rect2(o+Vector2(13,14),Vector2(56,56)),false)
+	for i in 2:
+		var value=s.p.hp if i==0 else floori(s.energy)
+		var color=Color("ff9673") if i==0 else Color("77e1da")
+		var at=o+Vector2(86,26+i*33)
+		text(at,"生命" if i==0 else "精力",17,PAPER)
+		box(Rect2(at+Vector2(45,-5),Vector2(110,10)),Color("081d26"),4)
+		if value>0: box(Rect2(at+Vector2(45,-5),Vector2(1.1*value,10)),color,4)
+		text(at+Vector2(182,0),value,19,color,true)
+	hits.append([Rect2(o,Vector2(302,85)),"journal"])
 
 func overlay():
 	game.board.names(self)
 	game.board.overlay(self)
 	if g.guild.watch!="": return
-	avatar(Vector2(safe+40,59),HERO,s.p.hp,100,"旅人")
+	vitals()
 	if s.market.team!="":
 		var name_=s.market.team
 		var leader=g.guild.actor(s,name_)
@@ -220,7 +239,8 @@ func overlay():
 	if game.ai.party_busy(): button(Vector2(safe+102,242),201,"取消协商","cancel",false,57)
 	var top=Vector2(center.x,54)
 	box(Rect2(top-Vector2(202,38),Vector2(404,78)),Color("102a35e8"),20,Color("fcdb904d"))
-	text(top-Vector2(0,16),"—  "+g.map.area(p.y)+"  —",20,GOLD,true)
+	var label=game.atlas.kind(g)
+	text(top-Vector2(0,16),game.atlas.KIND[label]+"   /   "+g.map.area(p.y),20,game.atlas.TINT[label],true)
 	var goal=g.target()
 	var guide=route(goal[1])
 	var dir=p.direction_to(guide)
@@ -237,7 +257,7 @@ func overlay():
 				line([v-dir*10+dir.orthogonal()*12,v,v-dir*10-dir.orthogonal()*12],INK,7)
 				line([v-dir*10+dir.orthogonal()*12,v,v-dir*10-dir.orthogonal()*12],GOLD,4)
 	hits.append([Rect2(top-Vector2(202,38),Vector2(404,78)),"map"])
-	if game.remaining<=0:
+	if game.remaining<=0 and g.combat.boss.nearby(g)==null:
 		var hint=guidance()
 		if hint!="":
 			var w=font.get_string_size(hint,0,-1,21).x+52
@@ -245,7 +265,7 @@ func overlay():
 			text(Vector2(center.x,133),hint,21,PAPER,true)
 	if s.joined:
 		text(Vector2(safe+98,192),game.ai.status_text(),17,JADE,true,true,205)
-		if time<g.scout.speech_until and g.scout.last_phrase!="" and s.x.hp>0 and game.remaining<=0:
+		if g.combat.boss.nearby(g)==null and time<g.scout.speech_until and g.scout.last_phrase!="" and s.x.hp>0 and game.remaining<=0:
 			var bubble=Vector2(center.x,202)
 			var w=font.get_string_size(g.scout.last_phrase,0,-1,20).x+144
 			box(Rect2(bubble-Vector2(w/2,23),Vector2(w,46)),Color("102e37ed"),19,JADE)
@@ -282,8 +302,11 @@ func overlay():
 		text(at+Vector2(0,30),"霜结" if ice else "引水",16,PAPER,true,true)
 		for i in 3: draw_circle(at+Vector2(-11+i*11,-32),3.4,Color.WHITE if i<s.water else INK)
 	var meal=Vector2(safe+275,low-54)
-	round_btn(meal,39,"eat",PANEL)
-	text(meal+Vector2(27,25),str(s.food),19,GOLD,true,true)
+	var need=s.p.hp<58 or s.energy<30
+	round_btn(meal,39,"eat",Color("236152") if need and s.food>0 else PANEL,1,s.meal_cd>0 or s.food==0)
+	if s.meal_cd>0: draw_arc(meal,40,-PI/2,-PI/2+TAU*s.meal_cd/5.0,36,GOLD,4)
+	elif need and s.food>0: draw_arc(meal,43,0,TAU,36,JADE,3)
+	text(meal+Vector2(0,50),"干粮 ×%d"%s.food,19,GOLD,true,true)
 	var objs=g.nearby()
 	game.shown_site=""
 	if objs.size():
@@ -306,6 +329,7 @@ func overlay():
 		var hint_at=center+Vector2(0,147)
 		box(Rect2(hint_at-Vector2(132,22),Vector2(264,44)),PANEL,14)
 		text(hint_at,hint,21,GOLD,true)
+	g.combat.boss.hud(self)
 	if s.p.hurt>0.52: draw_rect(Rect2(Vector2.ZERO,size),Color(1,0.14,0.03,0.15),false,26)
 
 func title_screen():
@@ -316,31 +340,33 @@ func title_screen():
 	var shade=Color(0.008,0.084,0.125,0.7)
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	var at=Vector2(maxf(264,size.x*0.2),center.y)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     2 . 0",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     2 . 1",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"你是会用火的旅人。找回消失的山泉。",20,PAPER,true,true)
 	button(at+Vector2(0,172),286,"走进折枝驿","begin",true,72)
 
 func dialog():
+	if game.page in ["exchange","reports"]:
+		game.conversation.draw(self)
+		return
 	if game.page=="guild":
 		game.board.panel(self)
 		return
 	draw_rect(Rect2(Vector2.ZERO,size),Color("0617259e"))
 	var id=game.page
-	var wide=id=="map"
-	var w=1040 if wide else 870
-	var content=[] if wide else copy(id)
+	if id=="map":
+		game.atlas.draw(self)
+		return
+	var w=870
+	var content=copy(id)
 	var height=578
-	if not wide and not id in ["network","chat","pause"]:
+	if not id in ["network","chat","pause"]:
 		height=clampi(157+43*content[1].size()+79*ceili(content[2].size()/3.0),338,578)
 	var origin=(center-Vector2(w/2,height/2.0)).round()
 	box(Rect2(origin,Vector2(w,height)),PANEL,22,Color("e7cb9166"),2)
 	if id!="damaged":
 		round_btn(origin+Vector2(w-53,52),32,"close",TEAL,0.93)
-	if wide:
-		atlas(origin)
-		return
 	var title_x=45
 	if id in ["invite","team","roles","pact","chat"]:
 		draw_circle(origin+Vector2(67,52),39,TEAL)
@@ -371,33 +397,6 @@ func dialog():
 		var width=790.0/cols
 		button(origin+Vector2(40+width*(0.5+i%3),height-67-(rows-1-int(i/3))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
 	
-func atlas(o):
-	text(o+Vector2(44,49),"行旅图   /   垂藤溪谷",29,GOLD)
-	var at=o+Vector2(56,75)
-	var d=3.68
-	box(Rect2(at,Vector2(80,132)*d),Color("193839"),12)
-	for q in g.map.roads:
-		draw_rect(Rect2(at+Vector2(q)*d,Vector2.ONE*(d+0.5)),Color("b79363"))
-	for q in g.map.water:
-		var c=Color("4d95aa")
-		if g.map.bridges.has(q) or g.map.spans.has(q) and g.map.open(Vector2(q)): c=GOLD
-		draw_rect(Rect2(at+Vector2(q)*d,Vector2.ONE*(d+0.5)),c)
-	for i in Valley.FORDS: draw_circle(at+i*d,6,Color("a9e9fc"))
-	for key in Valley.POINTS:
-		var pt=at+Valley.POINTS[key][0]*d
-		draw_circle(pt,5,GOLD)
-		if key in ["desk","valve","pipe","note","camp","frost","vent","storm"] or key in s.seen_sites:
-			text(pt+Vector2(9,-7),Valley.POINTS[key][1],16,PAPER,false,true)
-	for person in g.guild.IDS:
-		draw_circle(at+g.guild.actor(s,person).pos*d,5,game.board.ACCENT[person])
-	draw_circle(at+p*d,9,INK)
-	draw_circle(at+p*d,6,Color("ff7859"))
-	var goal=g.target()
-	draw_arc(at+goal[1]*d,10,0,TAU,24,Color.WHITE,2)
-	var lines=["现在  ·  "+goal[0],"白圈是目的地，金色桥面可常走。","沿河找浅蓝浅槽，点水滴，再点雪花。","","找回泉水","查铜管或旧簿，水尺取样，主闸调水。","","寻宝   %d / 3    刻印   %d / 3"%[s.skills.size()-1+int(s.field_kit),s.power],"第一条溪流北岸有雷光，西边行囊后有风声。","雪线东侧守着一件能让人轻如飞羽的宝物。"]
-	for i in lines.size(): text(o+Vector2(431,100+38*i),lines[i],22,GOLD if i in [0,4] else PAPER)
-	button(o+Vector2(687,514),490,"回到旅途","close",true)
-
 func copy(id):
 	if id.begins_with("garden_"): return g.chapter.copy(g,id)
 	if id.begins_with("folk_") or id=="quests": return game.board.copy(g,id)
@@ -419,7 +418,7 @@ func copy(id):
 		"invite":
 			if s.paid: return ["夏芒",["新悬赏贴出来了。要不要再走一趟？"],[["独行","close"],["结伴探索","join",1]]]
 			if s.sample: return ["夏芒",["先去柜台交接霜晶吧，下趟记得叫上我。"],[["好","close",1]]]
-			return ["夏芒   /   勘察学徒",["“泉水断了，我想顺着水管去找原因。”","“你会用火吧？帮我赶走北门那头兽！”","",("约好一起署名" if game.share else "约好把样本交给驿站")+"   ·   体力 %d 时提醒撤退"%game.limit],[["调整约定","pact"],["独自出发","solo"],["一起出发","join",1]]]
+			return ["夏芒   /   勘察学徒",["“泉水断了，我想顺着水管去找原因。”","“你会用火吧？帮我赶走北门那头兽！”","",("约好一起署名" if game.share else "约好把样本交给驿站")+"   ·   生命 %d 时提醒撤退"%game.limit],[["调整约定","pact"],["独自出发","solo"],["一起出发","join",1]]]
 		"pact":
 			return ["出发约定",["共同署名，夏芒保管霜晶。留给驿站，则由柜台保管。","谁的体力先降到约定值，夏芒都会提醒。"],[["共同署名" if game.share else "留给驿站","pledge"],["撤退线 · "+str(game.limit),"limit"],["约好了","invite",1]]]
 		"team":
@@ -446,7 +445,7 @@ func copy(id):
 			if game.scroll>0: opts.append(["更近","newer"])
 			if s.events.size()>game.scroll+5: opts.append(["更早","older"])
 			return ["手记   /   "+g.target()[0],lines,opts]
-		"help": return ["行路指南",["左手拖动走，右手按住剑连斩，双箭头闪避。","火球会爆燃，连雷打成群敌人，风刃能吹散飞刺。","过浅槽先点水滴，再点雪花。饭团能补血。","点夏芒头像分工，点顶部目标看地图，点书本撤回。","两块矿石可在柜台强化。倒地时只会掉矿石。","桌面   WASD 走   J 剑   空格闪避   E 互动","F 火球   K 连雷   L 风刃   Q 引水   R 霜结"],[["明白了","close",1]]]
+		"help": return ["行路指南",["左手拖动走，右手按住剑连斩，双箭头闪避。","火球会爆燃，连雷打成群敌人，风刃能吹散飞刺。","施法和闪避消耗精力。干粮补 36 生命和 42 精力。","点目标栏切换路线。公会里点头像可传话或旁观。","柜台和井可休整。火塘只补部分生命，干粮有限。","桌面   WASD 走   J 剑   空格闪避   E 互动","F 火球   K 连雷   L 风刃   Q 引水   R 霜结"],[["明白了","close",1]]]
 		"desk":
 			if s.market.commission!="" and ("herb" in s.market.pocket if s.market.commission=="herb" else clues>0): return ["公会委托",["陶茵正在等这份交付。"],[["交付委托","deliver",1],["普通柜台","desk_only"]]]
 			return copy("desk_only")

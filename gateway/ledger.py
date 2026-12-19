@@ -13,6 +13,7 @@ class Account(BaseModel):
     token: SecretStr
     calls: int = Field(ge=1, le=1000000)
     budget_micro_usd: int = Field(ge=0, le=1000000000)
+    profile: str | None = Field(default=None, pattern=r"^[a-z0-9_-]{1,32}$")
 
 
 @dataclass(frozen=True)

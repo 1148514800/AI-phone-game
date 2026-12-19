@@ -28,7 +28,7 @@ func walk(dest):
 	for i in 3500:
 		if g.near(dest,0.8): return true
 		var m=g.enemy(g.s.p.pos,7.8)
-		if m and g.s.energy>=24 and g.s.spell_cd<=0: g.spell("fire")
+		if m and g.s.energy>=26 and g.s.spell_cd<=0: g.spell("fire")
 		if g.s.p.hp<52: g.eat()
 		g.tick(.02,g.map.step_to(g.s.p.pos,dest),g.enemy(g.s.p.pos,2.0)!=null)
 	return false
@@ -120,17 +120,20 @@ func scenario():
 	g.unseal("plume")
 	check(not s.field_kit,"guardian protects rare accessory")
 	var foe=g.by_id("watcher")
-	for i in 450:
+	for i in 1050:
 		if foe.hp==0: break
-		if s.energy>=24 and s.spell_cd<=0: g.spell("fire")
+		if s.p.hp<55 or s.energy<18: g.eat()
+		if s.energy>=48 and s.spell_cd<=0: g.spell("fire" if foe.get("last_spell","")!="fire" else "gale")
+		if foe.warn>0 and foe.warn<0.22: g.dodge(foe.aim.orthogonal())
 		g.tick(.02,g.map.step_to(s.p.pos,foe.pos),true)
 	check(foe.hp==0,"fought and defeated elite")
 	walk(g.Valley.POINTS.plume[0])
 	g.unseal("plume")
+	run_for(2.8)
 	s.dodge=0
 	var before=s.energy
 	g.dodge(Vector2.LEFT)
-	check(s.field_kit and s.energy==before-6 and s.dodge<1,"equipped frost plume changes dodge")
+	check(s.field_kit and s.energy==before-8 and s.dodge<1,"equipped frost plume changes dodge")
 	var invalid=s.duplicate(true)
 	invalid.erase("energy")
 	check(not g.vault.write(invalid),"invalid logical snapshot rejected")
@@ -158,10 +161,11 @@ func repeated():
 	g.interact("storm")
 	var foe=g.by_id(first)
 	check(walk(foe.home),"second adventure reaches bounty")
-	for i in 600:
+	for i in 1200:
 		if foe.hp==0: break
 		if s.p.hp<56: g.eat()
-		if s.spell_cd<=0 and s.energy>=24: g.spell("fire")
+		if s.spell_cd<=0 and s.energy>=48: g.spell("fire" if i%2==0 else "bolt")
+		if foe.warn>0 and foe.warn<0.22: g.dodge(foe.aim.orthogonal())
 		g.tick(.02,g.map.step_to(s.p.pos,foe.pos),true)
 	check(s.hunt_state=="won" and not g.bounty(),"elite killed, remote redemption refused")
 	if s.loot.has(first):

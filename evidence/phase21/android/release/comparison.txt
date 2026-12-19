@@ -1,0 +1,33 @@
+05-resume.png -> 08-quick.png background drift px 10 0 normalized correlation 0.8401 zero-offset 0.1101 overlap pixels 119825
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -0.35 0.0
+08-quick.png -> 07-console-release.png background drift px -22 103 normalized correlation 0.6688 zero-offset 0.0159 overlap pixels 52792
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.76 -3.58
+07-console-release.png -> 09-still.png background drift px 0 0 normalized correlation 0.8136 zero-offset 0.8136 overlap pixels 123125
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+After HOME and reopen under v0.2.0 3010b2cd8fdb2043de531cb01b813bdeda32a474a1c20e502e5e987bee360741
+Fresh launch after in-place upgrade to v0.2.1 01-launch-5.png 3010b2cd8fdb2043de531cb01b813bdeda32a474a1c20e502e5e987bee360741
+Byte identical True
+3010b2cd8fdb2043de531cb01b813bdeda32a474a1c20e502e5e987bee360741  01-launch-5.png
+765bcc402fcd023fc3e804f49623518c00abf68e8989ec0c30be13c66925c3d6  04-back-2.png
+773478a166e2694586bb5d55f847a2d9ee6e7ddbc1f9c2cab93c87f0e7646c0d  04-back.png
+8f44cbff9f31f179170bac3be3d0eba79491f1f3e784e1db170436d9a39a897c  05-resume-2.png
+cdefb99e9b7862d6b020217b7ab3d3977d28c140a41026ba72ff240f26924bfe  05-resume.png
+5374a54c65a865ab940263097ffb7603d179c2243b99cad6bcce074879746684  07-console-release.png
+6366f122b659ef9265beee13f91d35144149f87eacedebfa2426b9c90a81df60  07-held.png
+29a8f58583efe8b76d401bae6737dbc5e52af66f733514355711c333bc049ce7  08-quick.png
+fbef3a27cb0a044f346ece7894fd8a1533c6da10893a3fee41838ce569aea72d  09-still.png
+27341d0952450e6020c53269681c825ed4ccb0a15c6efbb51bdb9e60bb054d62  10-map.png
+84714989c7ef03080eb43868c1a0cc710e8e44a5135734577da7c122e9a41343  11-tracking.png
+52b027e21c93c025f26dd7f349ef3d3e74d0e0d3f32e3638bf5ef12fde705329  12-overview.png
+f2bea49d7177baa8307c7248350d03275aa235a403bff35ff3c6133aab0ee28a  13-story.png
+dbe356080bddb83f8f65eda42be684b9d7e50b8e20e27bde4887cd50d66dfe16  14-map-close.png
+7d6a94cfa62ae789b7545aaf76def527220e3dfe35cebae968c47c34a11525fb  15-guild.png
+f7a7e49ffbaf36bbfe15a1f50d015f0d15977938c91e25619033e50a71e6e944  16-mi.png
+2f927261ff3b03bf232f3f0fd72a13385c0eced394e756f4029ef4608c6b94a3  17-exchange.png
+5c6db7eed8f8011d16b0ee4c6c19d5764859a96af99977e2d98a136975cf0166  18-answer.png
+cf79d237f6ad01a240752325419cfcc1efbe163952cc3f42b1712e1840805fe7  19-return.png
+a5fe86d14400293c4d64297385f0f019733182ab23a2f74c53718252e4dcc2eb  20-guild.png
+a5fe86d14400293c4d64297385f0f019733182ab23a2f74c53718252e4dcc2eb  21-history.png
+a5fe86d14400293c4d64297385f0f019733182ab23a2f74c53718252e4dcc2eb  22-after.png
+b41967eb9082d4199aa4caa5ecc5b9407aa3844626cfe10edef34e3384979847  held-Screenshot_1797683680.png
+a0ee6a3c2d5f22ee5a89bbdc9d34c37a92454c574bb6b318112b84a3a4277be0  released-Screenshot_1797683685.png

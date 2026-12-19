@@ -21,9 +21,14 @@ var code=0
 var last_receipt={}
 var last_action=""
 var last_actor=""
+var last_kind=""
+var last_say=""
+var last_request_id=""
 var supports_plans=false
+var supports_dialog=false
 var model_name=""
 signal reply(text)
+signal plan_resolved(actor,kind,ok)
 
 func status_text():
 	match source:
@@ -35,18 +40,24 @@ func status_text():
 	return "本地规则"
 
 func ready_for_plan():
-	return not mode.is_empty() and Time.get_ticks_msec()>=next_auto
+	return pending.is_empty() and not mode.is_empty() and Time.get_ticks_msec()>=next_auto
 
 func party_busy():
 	return not pending.is_empty() and pending.context.trigger!="journey"
 
 func plan_label():
-	if mode=="": return "填写网关域名和游戏令牌"
-	var scope="五人规划" if supports_plans else "仅夏芒"
+	if mode=="": return "填域名和令牌，或在下栏粘贴连接码"
+	var scope="五人交谈与规划" if supports_dialog else "五人规划" if supports_plans else "仅夏芒"
 	var provider="模拟 Mock" if mode=="mock" else model_name
 	return scope+(" · "+provider.left(28) if provider!="" else "")
 
 func invalidate():
+	var abandoned=pending
+	clear_channel()
+	if not abandoned.is_empty() and abandoned.context.trigger=="journey":
+		plan_resolved.emit(abandoned.actor_id,abandoned.context.get("kind","plan"),false)
+
+func clear_channel():
 	epoch=Crypto.new().generate_random_bytes(10).hex_encode()
 	if is_instance_valid(http):
 		http.cancel_request()
@@ -65,6 +76,7 @@ func invalidate():
 func offline(reason):
 	mode=""
 	supports_plans=false
+	supports_dialog=false
 	model_name=""
 	source="fallback"
 	failure=reason
@@ -80,15 +92,28 @@ func legal_endpoint(endpoint):
 	return true
 
 func configure(endpoint,key):
+	endpoint=endpoint.strip_edges()
+	key=key.strip_edges()
+	# A pairing code is a domain and a game token separated by whitespace.
+	# Never put a token in a URL, query string, deep link or player snapshot.
+	if endpoint=="" and key!="":
+		var fields=key.replace("\t"," ").replace("\n"," ").split(" ",false)
+		if fields.size()!=2: return false
+		endpoint=fields[0]
+		key=fields[1]
+	elif endpoint!="" and key=="":
+		var fields=endpoint.replace("\t"," ").replace("\n"," ").split(" ",false)
+		if fields.size()!=2: return false
+		endpoint=fields[0]
+		key=fields[1]
 	endpoint=endpoint.strip_edges().trim_suffix("/")
 	if endpoint!="" and not "://" in endpoint and "." in endpoint.get_slice("/",0):
 		endpoint="https://"+endpoint
 	if endpoint.ends_with("/v1/plan"): endpoint=endpoint.trim_suffix("/v1/plan")
 	elif endpoint.ends_with("/v1/status"): endpoint=endpoint.trim_suffix("/v1/status")
 	elif endpoint.ends_with("/v1"): endpoint=endpoint.trim_suffix("/v1")
-	key=key.strip_edges()
 	if endpoint!="":
-		if not legal_endpoint(endpoint) or key=="" or key.length()>256 or key.begins_with("sk-"): return false
+		if not legal_endpoint(endpoint) or key=="" or key.length()>256 or key.to_lower().begins_with("sk-"): return false
 		for c in key.to_utf32_buffer().to_int32_array():
 			if c<33 or c>126: return false
 	invalidate()
@@ -96,11 +121,15 @@ func configure(endpoint,key):
 	token=key if url!="" else ""
 	mode=""
 	supports_plans=false
+	supports_dialog=false
 	model_name=""
 	failure=""
 	last_receipt={}
 	last_action=""
 	last_actor=""
+	last_kind=""
+	last_say=""
+	last_request_id=""
 	next_auto=0
 	if url=="":
 		source="local"
@@ -144,6 +173,7 @@ func connected(result,status,_headers,body,sent):
 	if not info.get("actions") is Array or not ACTIONS.all(func(a):return a in info.actions):
 		return offline("网关缺少行动")
 	supports_plans=info.get("journey") is Array and CAST.keys().all(func(id):return id in info.journey)
+	supports_dialog=supports_plans and info.get("journey_kinds") is Array and ["plan","field","chat"].all(func(k):return k in info.journey_kinds)
 	if info.get("model") is String:
 		var identifier=RegEx.new()
 		identifier.compile("^[A-Za-z0-9_./:@+-]{1,96}$")
@@ -152,14 +182,25 @@ func connected(result,status,_headers,body,sent):
 	mode=info.mode
 	source="mock" if mode=="mock" else "configured"
 
-func request_plan(id,g):
-	if not supports_plans or not ready_for_plan() or not pending.is_empty() or not CAST.has(id):
+func request_plan(id,g,message="",kind="plan"):
+	message=message.strip_edges()
+	if message!="": kind="chat"
+	if not supports_plans or mode=="" or not CAST.has(id) or kind not in ["plan","field","chat"]: return false
+	if kind!="plan" and not supports_dialog: return false
+	if kind=="chat":
+		if message=="" or message.length()>512 or (token!="" and token in message): return false
+		# Explicit input can take priority over an automatic request, never a conversation.
+		if not pending.is_empty() and (pending.context.trigger=="chat" or pending.context.get("kind")=="chat"): return false
+	elif not ready_for_plan():
 		return false
-	var data=g.plan_context(id)
-	if data.is_empty() or data.options.is_empty() or data.name!=CAST[id]: return false
+	var data=g.plan_context(id,kind,message)
+	if data.is_empty() or data.options.is_empty() or data.options.has("decline") or data.name!=CAST[id]: return false
+	if data.options.has("talk")!=(kind=="chat"): return false
 	var context={"name":data.name,"traits":data.traits,"goal":data.goal,"status":data.status,
 		"memories":data.memories.slice(0,8),"options":data.options,
 		"allowed":data.options.keys()+["decline"],"trigger":"journey","protocol":2}
+	if supports_dialog: context.kind=kind
+	if kind=="chat": context.message=message
 	return dispatch(g,id,str(data.revision),int(data.revision),context)
 
 func companion_memories(g,message,sensed):
@@ -183,6 +224,7 @@ func companion_memories(g,message,sensed):
 
 func request(g,message,automatic=false):
 	if not g.s.joined or g.s.x.hp<=0: return false
+	if not automatic and token!="" and token in message: return false
 	if automatic and (not pending.is_empty() or not ready_for_plan()): return false
 	if mode=="":
 		if not automatic:
@@ -198,7 +240,7 @@ func request(g,message,automatic=false):
 
 func dispatch(g,id,plan,version,context):
 	invalidate()
-	if context.trigger!="chat": next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
+	if context.trigger!="chat" and context.get("kind")!="chat": next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
 	pending={"world_id":g.s.world,"actor_id":id,"request_id":Crypto.new().generate_random_bytes(12).hex_encode(),
 		"plan_id":plan,"save_epoch":epoch,"version":version,"ttl":8,"context":context.duplicate(true)}
 	deadline=Time.get_ticks_msec()+8000
@@ -263,7 +305,7 @@ func valid(g,r):
 	if pending.context.trigger=="journey":
 		# Other travellers may have advanced while this character was deciding.
 		# Recheck only this traveller's revision and the selected destination.
-		var live=g.plan_context(pending.actor_id)
+		var live=g.plan_context(pending.actor_id,pending.context.get("kind","plan"),pending.context.get("message",""))
 		if live.is_empty() or live.revision!=pending.version or live.name!=pending.context.name: return false
 		return r.action=="decline" or (live.options.has(r.action) and live.options[r.action]==pending.context.options[r.action])
 	if not g.s.joined or g.s.x.hp<=0 or str(g.s.plan)!=pending.plan_id: return false
@@ -278,21 +320,29 @@ func valid(g,r):
 
 func poll(g):
 	if get_tree().paused or pending.is_empty() or (candidate==null and Time.get_ticks_msec()<deadline): return
-	var automatic=pending.context.trigger!="chat"
 	var journey=pending.context.trigger=="journey"
+	var kind=pending.context.get("kind","plan") if journey else pending.context.trigger
+	var automatic=kind!="chat"
 	var actor=pending.actor_id
+	var rid=pending.request_id
 	var r=candidate
 	var accept=valid(g,r)
-	invalidate()
+	clear_channel()
 	if accept and journey:
-		accept=g.accept_plan(actor,r.action,r.say,"模拟" if r.source=="mock" else "云端")
+		accept=g.accept_plan(actor,r.action,r.say,"模拟" if r.source=="mock" else "云端",kind)
 	if accept:
-		next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
+		if automatic and not journey: next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
 		source=r.source
+		failure=""
 		last_actor=actor
 		last_action=r.action
+		last_say=r.say
+		last_kind=kind
+		last_request_id=rid
 		last_receipt=r.get("receipt",{}).duplicate()
-		if journey: return
+		if journey:
+			plan_resolved.emit(actor,kind,true)
+			return
 		if r.action!="decline":
 			g.order(r.action)
 		else:
@@ -315,4 +365,5 @@ func poll(g):
 		source="fallback"
 		failure="网关拒绝请求"
 		next_auto=Time.get_ticks_msec()+30000
+	if journey: plan_resolved.emit(actor,kind,false)
 	if not automatic: reply.emit("请求失效 · 继续本地行动")
