@@ -1,0 +1,151 @@
+2026-12-20T11:21:31.911+08:00 reverse --no-rebind tcp:8787 tcp:19822
+2026-12-20T11:21:31.931+08:00 exit 0
+2026-12-20T11:21:31.931+08:00 reverse --list
+2026-12-20T11:21:31.947+08:00 exit 0 host-9 tcp:8787 tcp:19822
+2026-12-20T11:21:31.947+08:00 Local mock status200 0 plan200 0
+2026-12-20T11:27:05.131+08:00 Android console touch slot 0 landscape 384 302 20-connection
+2026-12-20T11:27:05.131+08:00 emu event send 3:47:0 3:57:1 3:53:9807 3:54:16405 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:27:05.147+08:00 exit 0 OK
+2026-12-20T11:27:05.597+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:27:05.613+08:00 exit 0 OK
+2026-12-20T11:27:06.813+08:00 exec-out screencap -p 20-connection.png
+2026-12-20T11:27:08.871+08:00 image 20-connection.png (768, 432) 84098 c75cde23782a7919d9e66927334ddb6cc93b680a06e36ec3cd224dbc25b23673
+2026-12-20T11:27:08.872+08:00 Android console touch slot 0 landscape 227 191 21-remember
+2026-12-20T11:27:08.872+08:00 emu event send 3:47:0 3:57:1 3:53:18246 3:54:9698 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:27:08.886+08:00 exit 0 OK
+2026-12-20T11:27:09.337+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:27:09.354+08:00 exit 0 OK
+2026-12-20T11:27:10.554+08:00 exec-out screencap -p 21-remember.png
+2026-12-20T11:27:12.401+08:00 image 21-remember.png (768, 432) 83899 549851c29ce1ca0860a4e25506f013a3e18425f08fce1f9a129ef6e6438f99de
+2026-12-20T11:27:12.401+08:00 Android console touch slot 0 landscape 573 191 22-mock
+2026-12-20T11:27:12.401+08:00 emu event send 3:47:0 3:57:1 3:53:18246 3:54:24479 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:27:12.416+08:00 exit 0 OK
+2026-12-20T11:27:12.866+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:27:12.883+08:00 exit 0 OK
+2026-12-20T11:27:14.083+08:00 exec-out screencap -p 22-mock.png
+2026-12-20T11:27:16.316+08:00 image 22-mock.png (768, 432) 79443 79c4ca8ef81aceee2e4aebb42b96a975a0d1c4c2feb515bdbf2c56f44fce303d
+2026-12-20T11:27:16.316+08:00 Android console touch slot 0 landscape 580 140 23-checking
+2026-12-20T11:27:16.316+08:00 emu event send 3:47:0 3:57:1 3:53:22123 3:54:24778 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:27:16.333+08:00 exit 0 OK
+2026-12-20T11:27:16.784+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:27:16.800+08:00 exit 0 OK
+2026-12-20T11:27:18.001+08:00 exec-out screencap -p 23-checking.png
+2026-12-20T11:27:19.766+08:00 image 23-checking.png (768, 432) 82763 4d04ad1f8b537e66526e6b6a46e0c521635de00a5608767aa29d7bccda82e625
+2026-12-20T11:27:22.767+08:00 exec-out screencap -p 24-connected.png
+2026-12-20T11:27:24.884+08:00 image 24-connected.png (768, 432) 82763 4d04ad1f8b537e66526e6b6a46e0c521635de00a5608767aa29d7bccda82e625
+2026-12-20T11:27:24.885+08:00 Local mock status200 1 plan200 0
+2026-12-20T11:27:24.885+08:00 shell am force-stop org.mountaintraveler.snowgarden.phase2
+2026-12-20T11:27:34.470+08:00 exit 0
+2026-12-20T11:27:36.471+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T11:27:44.371+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 4610
+
+TotalTime: 4610
+
+WaitTime: 4710
+
+Complete
+2026-12-20T11:27:53.373+08:00 exec-out screencap -p 25-reopen.png
+2026-12-20T11:27:54.938+08:00 image 25-reopen.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T11:27:57.939+08:00 exec-out screencap -p 25-reopen-2.png
+2026-12-20T11:27:59.508+08:00 image 25-reopen-2.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T11:28:02.509+08:00 exec-out screencap -p 25-reopen-3.png
+2026-12-20T11:28:03.802+08:00 image 25-reopen-3.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T11:28:06.803+08:00 exec-out screencap -p 25-reopen-4.png
+2026-12-20T11:28:08.555+08:00 image 25-reopen-4.png (768, 432) 68002 867b913d2c7ce5508c6034d68ff4dc003f3e90f282b5ed21c8078c341b60dafd
+2026-12-20T11:28:11.556+08:00 exec-out screencap -p 26-restored.png
+2026-12-20T11:28:14.092+08:00 image 26-restored.png (768, 432) 67410 274a306ed55156910f0f303a7ca230c87e5fdf36c7b5f8dca261b8749bec4c03
+2026-12-20T11:28:14.095+08:00 Local mock status200 2 plan200 0
+2026-12-20T11:28:14.095+08:00 Android console touch slot 0 landscape 384 302 20-connection
+2026-12-20T11:28:14.095+08:00 emu event send 3:47:0 3:57:1 3:53:9807 3:54:16405 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:28:14.112+08:00 exit 0 OK
+2026-12-20T11:28:14.563+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:28:14.579+08:00 exit 0 OK
+2026-12-20T11:28:15.781+08:00 exec-out screencap -p 20-connection-2.png
+2026-12-20T11:28:17.699+08:00 image 20-connection-2.png (768, 432) 80192 d22a6162484d31679ffe26004df14bf01e2fee79ec378e84fe207353ae91fc63
+2026-12-20T11:28:17.699+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T11:28:18.259+08:00 exit 0 2853
+2026-12-20T11:28:18.259+08:00 logcat -d -t 250 -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-20T11:28:18.960+08:00 Android console touch slot 0 landscape 563 348 29-leave
+2026-12-20T11:28:18.960+08:00 emu event send 3:47:0 3:57:1 3:53:6310 3:54:24052 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:28:18.975+08:00 exit 0 OK
+2026-12-20T11:28:19.249+08:00 exit 0
+2026-12-20T11:28:19.250+08:00 12-20 03:27:42.871  2853  2872 I godot   : Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+2026-12-20T11:28:19.425+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:28:19.441+08:00 exit 0 OK
+2026-12-20T11:28:20.642+08:00 exec-out screencap -p 29-leave.png
+2026-12-20T11:28:22.639+08:00 image 29-leave.png (768, 432) 98566 b50d4f5e85db7a9e4a846d6c61146f5573099d2b1f8230b5ddb9873e8bc2b5b8
+2026-12-20T11:28:26.640+08:00 exec-out screencap -p 31-final.png
+2026-12-20T11:28:29.036+08:00 image 31-final.png (768, 432) 106378 b09d4ca3650a3e2103d5f242592b0db372f2b72e1d92571eea5b3b6b13c5d992
+2026-12-20T11:28:29.036+08:00 Local mock status200 2 plan200 1
+2026-12-20T11:28:29.036+08:00 Android console touch slot 0 landscape 722 33 30-pause
+2026-12-20T11:28:29.036+08:00 emu event send 3:47:0 3:57:1 3:53:30258 3:54:30845 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:28:29.055+08:00 exit 0 OK
+2026-12-20T11:28:29.506+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:28:29.522+08:00 exit 0 OK
+2026-12-20T11:28:30.722+08:00 exec-out screencap -p 30-pause.png
+2026-12-20T11:28:32.684+08:00 image 30-pause.png (768, 432) 67505 26327ed6f5b438957496503cc0847b46fe64fb99f81ff04cab53b4bd56a97306
+2026-12-20T11:28:32.684+08:00 Android console touch slot 0 landscape 384 302 20-connection
+2026-12-20T11:28:32.685+08:00 emu event send 3:47:0 3:57:1 3:53:9807 3:54:16405 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:28:32.700+08:00 exit 0 OK
+2026-12-20T11:28:33.151+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:28:33.167+08:00 exit 0 OK
+2026-12-20T11:28:34.367+08:00 exec-out screencap -p 20-connection-3.png
+2026-12-20T11:28:36.171+08:00 image 20-connection-3.png (768, 432) 80271 79ddf1abae108da1969d218e4d8693d2af815c857192437f4c41ae29fca3f155
+2026-12-20T11:28:36.171+08:00 Android console touch slot 0 landscape 384 348 27-forget
+2026-12-20T11:28:36.171+08:00 emu event send 3:47:0 3:57:1 3:53:6310 3:54:16405 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:28:36.188+08:00 exit 0 OK
+2026-12-20T11:28:36.639+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:28:36.656+08:00 exit 0 OK
+2026-12-20T11:28:37.856+08:00 exec-out screencap -p 27-forget.png
+2026-12-20T11:28:39.752+08:00 image 27-forget.png (768, 432) 82079 7662758ebc11ce6eb09ce2b6f485de5347e0ff42110344d9412f124f20d117e5
+2026-12-20T11:28:41.752+08:00 exec-out screencap -p 28-forgot.png
+2026-12-20T11:28:43.747+08:00 image 28-forgot.png (768, 432) 82079 7662758ebc11ce6eb09ce2b6f485de5347e0ff42110344d9412f124f20d117e5
+2026-12-20T11:28:43.747+08:00 Local mock status200 2 plan200 1
+2026-12-20T11:28:43.747+08:00 shell am force-stop org.mountaintraveler.snowgarden.phase2
+2026-12-20T11:28:53.056+08:00 exit 0
+2026-12-20T11:28:55.056+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T11:29:03.706+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 5156
+
+TotalTime: 5156
+
+WaitTime: 5393
+
+Complete
+2026-12-20T11:29:12.707+08:00 exec-out screencap -p 25-reopen-5.png
+2026-12-20T11:29:14.296+08:00 image 25-reopen-5.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T11:29:17.298+08:00 exec-out screencap -p 25-reopen-6.png
+2026-12-20T11:29:18.650+08:00 image 25-reopen-6.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T11:29:21.652+08:00 exec-out screencap -p 25-reopen-7.png
+2026-12-20T11:29:23.097+08:00 image 25-reopen-7.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T11:29:26.097+08:00 exec-out screencap -p 25-reopen-8.png
+2026-12-20T11:29:28.055+08:00 image 25-reopen-8.png (768, 432) 67275 21cbe0b68336efb6531be281cc12c0373e05d78070a07f39724ec243e14ad8d8
+2026-12-20T11:29:31.055+08:00 exec-out screencap -p 26-restored-2.png
+2026-12-20T11:29:32.815+08:00 image 26-restored-2.png (768, 432) 67275 21cbe0b68336efb6531be281cc12c0373e05d78070a07f39724ec243e14ad8d8
+2026-12-20T11:29:32.815+08:00 Local mock status200 2 plan200 1
+2026-12-20T11:29:32.815+08:00 Android console touch slot 0 landscape 384 302 20-connection
+2026-12-20T11:29:32.815+08:00 emu event send 3:47:0 3:57:1 3:53:9807 3:54:16405 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:29:32.834+08:00 exit 0 OK
+2026-12-20T11:29:33.285+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:29:33.301+08:00 exit 0 OK
+2026-12-20T11:29:34.502+08:00 exec-out screencap -p 20-connection-4.png
+2026-12-20T11:29:36.409+08:00 image 20-connection-4.png (768, 432) 84148 e6ab9eddebb38e1b6b1a67a2e103c7cf95bcd3fd08d0c48de629184fc63efc53
+2026-12-20T11:29:36.410+08:00 Local mock status200 2 plan200 1
+2026-12-20T11:29:36.410+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T11:29:36.945+08:00 exit 0 2967
+2026-12-20T11:29:36.945+08:00 logcat -d -t 250 -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-20T11:29:37.728+08:00 exit 0
+2026-12-20T11:30:18.896+08:00 Local mock status200 2 plan200 1
+2026-12-20T11:30:18.896+08:00 reverse --remove tcp:8787
+2026-12-20T11:30:18.923+08:00 exit 0

@@ -5,6 +5,7 @@ const Advisor=preload("res://ai.gd")
 const UI=preload("res://hud.gd")
 var g
 var ai=Advisor.new()
+var link=preload("res://link_session.gd").new()
 var land=Land.new()
 var hud=UI.new()
 var page=""
@@ -71,6 +72,7 @@ func _ready():
 		f.text_submitted.connect(func(_txt):hide_keyboard())
 		add_child(f)
 		fields.append(f)
+	if snapshot_path=="user://journey": link.setup(ai)
 	music.finished.connect(func():music.play())
 	set_song()
 	open_journey()
@@ -174,10 +176,10 @@ func show_page(id):
 		var f=fields[i]
 		f.release_focus()
 		f.text=""
-		f.visible=id=="network" or (id in ["chat","exchange"] and i==0)
+		f.visible=(id=="network" and i==1) or (id in ["chat","exchange"] and i==0)
 		if id=="network":
-			f.text=ai.url if i==0 else ai.token
-			f.placeholder_text="网关域名，可留空在下方粘贴连接码" if i==0 else "游戏令牌，或 域名 空格 令牌"
+			f.text=""
+			f.placeholder_text="网关域名 空格 游戏令牌"
 		elif id=="exchange":
 			f.placeholder_text="写给"+g.guild.tag(board.current)+"，可询问近况或商量行动"
 		elif id=="chat":
@@ -218,7 +220,9 @@ func direction():
 
 func _process(delta):
 	if paused: return
+	link.tick(ai,Time.get_ticks_msec())
 	remaining=maxf(0,remaining-delta)
+	if page=="exchange" and not ai.pending.is_empty() and ai.pending.context.get("kind")=="chat": ai.poll(g)
 	if page=="":
 		ai.poll(g)
 		g.council.tick(g,ai)
@@ -278,8 +282,20 @@ func _input(e):
 
 func action(id):
 	var s=g.s
+	if id=="chat":
+		board.current="xia"
+		show_page("exchange")
+		return
+	if id=="road_reply":
+		if g.radio.active(g):
+			board.current=g.radio.card.id
+			var invite=g.radio.card.get("invite",false)
+			g.radio.card.clear()
+			show_page("folk_"+board.current if invite else "exchange")
+		return
 	if g.guild.watch!="" and not id in ["guild","watch_end","close"]: return
 	if id.begins_with("garden_"): return g.chapter.action(self,id)
+	if link.action(self,id): return
 	if atlas.action(self,id): return
 	if conversation.action(self,id): return
 	if board.action(self,id): return
@@ -364,17 +380,6 @@ func action(id):
 			show_page("")
 			ai.request(g,text)
 			if not ai.pending.is_empty(): toast("夏芒正在考虑，行动照常","")
-		"local":
-			ai.configure("","")
-			ai_line=""
-			show_page("pause")
-		"usb": fields[0].text="http://127.0.0.1:8787"
-		"connect":
-			if ai.configure(fields[0].text,fields[1].text):
-				show_page("pause")
-				ai_line=""
-				toast(ai.status_text(),"click")
-			else: toast("请填 HTTPS 网关和测试令牌，勿填供应商密钥","")
 		"cancel":
 			ai.invalidate()
 			s.ai_cool=s.clock+6.0

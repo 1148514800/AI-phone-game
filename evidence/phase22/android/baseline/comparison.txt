@@ -1,0 +1,7 @@
+02-inn.png -> 08-quick.png background drift px 11 0 normalized correlation 0.9326 zero-offset 0.0847 overlap pixels 119495
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -0.38 0.0
+ec213d5705e696fe4a7c47b869c92add2b056cbd0999a311f190ade6af8316a4  01-launch-4.png
+1d7b3b57dd936333fd34590496b48aca0e03f270f58e2c880aea66619743b75d  02-inn.png
+c76ff0074453dcd95112aa1315351e59f699a98ce204fb0e720094b23fd1647a  04-back.png
+e7286067dbedfe819216305f781355efebb5e33b64ac39d394447284c8fb1fd3  06-return.png
+64ada4e59340233a1b9524c2163b0be0600181708f96469828a4aea75be995da  08-quick.png

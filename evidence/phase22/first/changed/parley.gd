@@ -1,0 +1,84 @@
+extends RefCounted
+# Only accepted replies are journalled. Raw input and account credentials never enter a journey.
+func action(app,id):
+	if id not in ["follow_up","ask","send_letter","reports","exchange","flip","letter_back"]: return false
+	var who=app.board.current
+	var g=app.g
+	var s=g.s
+	var ai=app.ai
+	match id:
+		"exchange","reports": app.show_page(id)
+		"flip": app.scroll=0 if app.scroll+4>=g.s.dispatch_log.size() else app.scroll+4
+		"letter_back": app.show_page("team" if who=="xia" and s.joined else "folk_"+who)
+		"follow_up","ask","send_letter":
+			var line="你准备去哪儿？" if id=="ask" else "为什么？" if id=="follow_up" else app.fields[0].text.strip_edges()
+			if line.is_empty() or line.to_lower().contains("sk-") or (ai.token!="" and line.contains(ai.token)):
+				app.toast("请填写给人物的话，勿输入密钥或令牌。","")
+				return true
+			if not ai.pending.is_empty() and (ai.pending.context.get("kind")=="chat" or ai.pending.context.trigger=="chat"):
+				app.toast("上一封还没回，稍等片刻。","")
+				return true
+			app.show_page("")
+			g.radio.card.clear()
+			if ai.supports_dialog and ai.request_plan(who,g,line,"chat"):
+				if g.s.folk[who].jobs.is_empty() and not (who=="xia" and s.joined): g.guild.pending[who]=g.s.clock+9.0
+				app.toast("已传给"+g.guild.tag(who)+"，可以继续走。","click")
+			else:
+				g.council.local_chat(g,who,line)
+	return true
+
+func draw(ui):
+	var game=ui.game
+	var b=game.board
+	var who=b.current
+	var s=ui.g.s
+	var f=s.folk[who]
+	var listing=game.page=="reports"
+	var o=(ui.center-Vector2(470,295)).round()
+	ui.draw_rect(Rect2(Vector2.ZERO,ui.size),Color("051624b8"))
+	ui.box(Rect2(o,Vector2(940,590)),ui.PANEL,23,Color("8cc3b673"))
+	ui.round_btn(o+Vector2(886,50),31,"close",ui.TEAL)
+	if not listing: b.portrait(ui,who,o+Vector2(69,62),39)
+	ui.text(o+Vector2(44 if listing else 132,43),"公会   /   行程动态" if listing else "传话   /   "+ui.g.guild.tag(who),29,ui.GOLD)
+	var caption="按收到时间排列，点一条可查看人物。" if listing else ui.g.guild.state(ui.g,who)+"     ·     "+game.ai.status_text()
+	ui.text(o+Vector2(44 if listing else 132,84),caption,19,ui.PALE)
+	var records=s.dispatch_log if listing else f.dialog
+	var thread=ui.g.radio.context(who)
+	if not listing:
+		var field=game.fields[0]
+		field.position=o+Vector2(44,123)
+		field.size=Vector2(647,61)
+		ui.button(o+Vector2(802,154),188,"发送","send_letter",true,61)
+		var example="离线也能问「你准备去哪」「记得上次吗」，或商量「慢一点」「给我送干粮」。"
+		if game.ai.supports_dialog: example="请用自己的话商量。对方可能拒绝，答应的事仍要到现场完成。"
+		if thread.size()>0: example="你刚才说   "+thread.back()["旅人"].left(38)
+		ui.text(o+Vector2(46,215),example,19,ui.PALE,false,false,844)
+	var count=4 if listing else 2
+	for i in range(count):
+		var idx=records.size()-1-i-game.scroll
+		if idx<0: break
+		var e=records[idx]
+		var actor=e.who if listing else who
+		var source=e.source if listing else e.who
+		var v=o+Vector2(43,120+i*88 if listing else 245+i*118)
+		var rect=Rect2(v,Vector2(854,80 if listing else 108))
+		ui.box(rect,Color("1e414b"),13)
+		if listing:
+			b.portrait(ui,actor,v+Vector2(44,40),27)
+			ui.hits.append([rect,"folk_"+actor])
+		var sec=e.when if listing else e.time
+		var at=v+Vector2(94 if listing else 23,23)
+		var label="%02d:%02d   %s   ·   %s   /   %s"%[int(sec/60),sec%60,ui.g.guild.tag(actor),source,e.action]
+		ui.text(at,label,19,ui.GOLD if source=="云端" else ui.JADE)
+		var line=e.line if listing else e.text
+		ui.text(at+Vector2(0,32),line.left(35)+("…" if listing and line.length()>35 else ""),21,ui.PAPER,false,false,735)
+		if not listing and line.length()>35: ui.text(at+Vector2(0,61),line.substr(35),20,ui.PAPER)
+	if records.is_empty():
+		ui.text(o+Vector2(470,306),"还没有传话记录" if listing else ui.g.guild.PEOPLE[who][2],25,ui.PAPER,true)
+		ui.text(o+Vector2(470,354),"云端决策和本地传话会在这里留档。" if listing else "可以先问问对方打算去哪里。",20,ui.PALE,true)
+	ui.button(o+Vector2(180,531),266,"返回公会" if listing else "查看行程","guild" if listing else "letter_back")
+	ui.button(o+Vector2(466,531),266,"伙伴连接","network")
+	if not listing:
+		var has_prior=not ui.g.radio.context(who).is_empty()
+		ui.button(o+Vector2(752,531),266,"追问 · 为什么" if has_prior else "问问打算","follow_up" if has_prior else "ask",true)
+	elif records.size()>4: ui.button(o+Vector2(752,531),266,"更早" if game.scroll+4<records.size() else "最新","flip",true)

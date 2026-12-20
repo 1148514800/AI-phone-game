@@ -38,13 +38,14 @@ func play():
 	var paired=false
 	var bolt=false
 	var rolled=false
-	for i in 700:
+	for i in 1450:
 		if king.hp<=0: break
+		if app.page!="": return fail("watchman interrupted")
 		var d=s.p.pos.distance_to(king.pos)
 		var away=king.pos.direction_to(s.p.pos)
 		if away.is_zero_approx(): away=Vector2.DOWN
 		var dir=Vector2.ZERO
-		var strike=false
+		var strike=d<1.9
 		if not bolt:
 			if king.warn>0 and not paired:
 				await tap("water")
@@ -74,10 +75,10 @@ func play():
 			if g.combat.boss.open(king) and king.hp*2<=king.max_hp:
 				await cue("b05-punish")
 				if s.spell_cd<=0 and s.energy>=20: await tap("gale")
-			strike=d<2 and g.combat.boss.open(king)
+			strike=d<2
 		steer(dir)
 		fight(strike)
-		if s.p.hp<40 and s.meal_cd==0: await tap("eat")
+		if s.p.hp<48 and s.meal_cd==0 and s.food>0: await tap("eat")
 		await tick()
 	stop()
 	print("Watchman hp=",king.hp," player=",s.p.hp," time=",snapped(s.clock,0.01))
@@ -87,8 +88,9 @@ func play():
 	await process_frame
 	var vine=await arena("briar",true)
 	s=g.s
-	for i in 760:
+	for i in 1450:
 		if vine.hp<=0: break
+		if app.page!="": return fail("briar interrupted")
 		var d=s.p.pos.distance_to(vine.pos)
 		var dir=Vector2.ZERO
 		if d>5.2:
@@ -106,13 +108,13 @@ func play():
 		elif vine.get("echo",0)>0:
 			await cue("b07-echo")
 			if vine.echo<0.45: dir=-vine.aim.orthogonal()
-		elif d>4: dir=g.map.step_to(s.p.pos,vine.pos)
-		elif d<2.8: dir=vine.pos.direction_to(s.p.pos)
+		elif d>1.4: dir=g.map.step_to(s.p.pos,vine.pos)
 		steer(dir)
+		fight(d<=1.98)
 		if (g.combat.boss.open(vine) or seen.has("b08-frost")) and s.spell_cd<=0 and s.energy>=26 and (vine.hp*2>vine.max_hp or seen.has("b08-frost")):
 			await tap("fire")
 			await tick(6)
-		if s.p.hp<50 and s.meal_cd<=0: await tap("eat")
+		if (s.p.hp<50 or (s.energy<19 and s.p.hp<78)) and s.meal_cd<=0 and s.food>0: await tap("eat")
 		await tick()
 	stop()
 	print("Briar hp=",vine.hp," player=",s.p.hp," ally=",s.x.hp," time=",snapped(s.clock,0.01))

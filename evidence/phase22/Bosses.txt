@@ -1,0 +1,41 @@
+Godot desktop movie. Scripted touch input and local rules.
+Test driver SHA256 d382dd16fe3827a2cfbb9287a147cbbc0e27effb58e875057b6d2cd9b17d8269
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --script tests/boss_run.gd --resolution 1280x720 --disable-vsync --fixed-fps 30 --quit-after 9500 --write-movie tmp\ph22\Bosses.avi
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+Controlled encounter started watcher hp=650 joined=false
+supplies b01-lightning hp=100 xia=82 food=3 energy=54
+scene b01-lightning t=0.6 p=(60.0, 21.4) x=(42.0, 118.0) page=
+supplies b03-stomp hp=100 xia=82 food=3 energy=38
+scene b03-stomp t=2.7 p=(63.45972, 20.42671) x=(42.0, 118.0) page=
+supplies b02-roar hp=82 xia=82 food=3 energy=54
+scene b02-roar t=9.4 p=(60.37798, 16.58959) x=(42.0, 118.0) page=
+supplies b04-hollow hp=64 xia=82 food=3 energy=63
+scene b04-hollow t=13.0 p=(60.46302, 17.19995) x=(42.0, 118.0) page=
+supplies b05-punish hp=64 xia=82 food=3 energy=64
+scene b05-punish t=13.7 p=(60.38072, 16.97095) x=(42.0, 118.0) page=
+Watchman hp=0 player=64 time=20.76
+Controlled encounter started briar hp=588 joined=true
+supplies b06-lock hp=87 xia=69 food=3 energy=100
+scene b06-lock t=2.4 p=(21.56112, 19.38174) x=(20.53726, 17.56236) page=
+supplies b07-echo hp=87 xia=69 food=3 energy=58
+scene b07-echo t=9.8 p=(19.78075, 15.98248) x=(21.25127, 17.83348) page=
+supplies b08-frost hp=74 xia=43 food=3 energy=68
+scene b08-frost t=12.4 p=(20.66507, 17.88802) x=(21.74346, 18.03433) page=
+Briar hp=0 player=100 ally=43 time=15.97
+PASS two boss duels with movement, elemental counter, opening, paired second phase. frames=1188 shots=8
+--------------------------------------------------------------------------------
+Done recording movie at path: tmp\ph22\Bosses.avi
+1190 frames at 30 FPS (movie length: 00:00:39:20), recorded in 00:00:32 (121% of real-time speed).
+CPU render time: 1.87 seconds (average: 1.57 ms/frame)
+GPU render time: 0.48 seconds (average: 0.40 ms/frame)
+Encoding time: 12.92 seconds (average: 10.86 ms/frame)
+--------------------------------------------------------------------------------
+
+ffmpeg -hide_banner -loglevel error -xerror -y -threads 3 -i tmp\ph22\Bosses.avi -vcodec libx264 -threads 5 -preset veryfast -crf 20 -pix_fmt yuv420p -acodec aac -b:a 144k -movflags +faststart dist\Phase2.2\Bosses.mp4
+ffmpeg -hide_banner -loglevel error -xerror -threads 5 -i dist\Phase2.2\Bosses.mp4 -f null -
+PASS MP4 decode, A/V length, frame count, 8 PNGs.
+SHA256 bd115cd259ea083e56ba422fd6e3b26b8bd34b66b1fc8285eabb8a4eb9d8ae7b  Bosses.mp4

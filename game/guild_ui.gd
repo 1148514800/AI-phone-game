@@ -113,7 +113,7 @@ func overlay(ui):
 		ui.button(Vector2(ui.size.x-ui.safe-88,ui.low-34),172,"公会","guild")
 	else:
 		ui.button(Vector2(ui.size.x-ui.safe-95,143),185,"冒险者公会","guild",false,56)
-	if g.combat.boss.nearby(g)==null and b.until>s.clock and ui.game.remaining<=0 and (id!="" or not s.joined):
+	if not g.radio.active(g) and g.combat.boss.nearby(g)==null and b.until>s.clock and ui.game.remaining<=0 and (id!="" or not s.joined):
 		var o=Vector2(ui.center.x,197)
 		var w=minf(620,ui.font.get_string_size(b.spoken,0,-1,20).x+52)
 		ui.box(Rect2(o-Vector2(w/2,22),Vector2(w,44)),ui.PANEL,17)

@@ -14,7 +14,7 @@ class Fixture:
 		if kind=="chat": offers={"talk":"仅回答，保留路线","aid":"和"+selected+"一起退回火塘"}
 		if not consent: return {}
 		return {"name":AI.CAST[id],"revision":revision,"traits":"看重承诺","goal":"去找同路人",
-			"options":offers,"memories":["听说西桥很滑"],"status":{"ally":selected,"asked":message!=""}}
+			"options":offers,"memories":["听说西桥很滑"],"status":{"ally":selected,"asked":message!="","conversation":[{"来源":"模拟","旅人":"刚刚"},{"来源":"本地","旅人":"offline"},{"来源":"云端","旅人":"cloud"}]}}
 	func accept_plan(id,action,say,source,kind):
 		if not accept: return false
 		history.append([id,action,source,kind,say])
@@ -113,6 +113,7 @@ func run():
 	for id in AI.CAST:
 		var before=g.history.size()
 		check(ai.request_plan(id,g,basic),"Start natural-language request for "+id)
+		check(ai.pending.context.status.conversation==[{"来源":"模拟","旅人":"刚刚"}],"No local or cloud messages leaked to mock")
 		check(ai.pending.context.kind=="chat" and ai.pending.context.message==basic,"Binding dialogue kind and message")
 		var bound=ai.pending.request_id
 		check(not ai.request_plan("xia",g,basic) and ai.pending.request_id==bound,"No concurrent conversation")

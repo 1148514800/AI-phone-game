@@ -8,7 +8,7 @@ var attacking=false
 var frames=0
 var snaps=0
 var fast=false
-var capture_dir="res://../dist/Phase2.1/screens/"
+var capture_dir="res://../dist/Phase2.2/screens/"
 var script_id=Crypto.new().generate_random_bytes(10).hex_encode()
 
 func _initialize():
@@ -21,6 +21,7 @@ func tick(n=1):
 		await process_frame
 
 func shot(name_):
+	print("supplies ",name_," hp=",g.s.p.hp," xia=",g.s.x.hp," food=",g.s.food," energy=",roundi(g.s.energy))
 	print("scene ",name_, " t=",snapped(g.s.clock,0.1)," p=",g.s.p.pos," x=",g.s.x.pos," page=",app.page)
 	if fast: return
 	await RenderingServer.frame_post_draw

@@ -8,12 +8,16 @@ var fighter=""
 var danger=false
 var check_danger=0.0
 var chapter=preload("res://chapter.gd").new()
+var radio=preload("res://road_call.gd").new()
 var council=preload("res://council.gd").new()
 var guild=preload("res://guild.gd").new()
 var plan_request:Callable
 
 func cancel_solo():
 	guild.reset_xia(self)
+
+func remember_turn(id,line,say,origin):
+	radio.remember(id,line,say,origin)
 
 func plan_context(id,kind="plan",message=""):
 	return council.detail(self,id,kind,message)
@@ -57,6 +61,7 @@ func make_enemy(id,pos,thorn,hp=0,elite=false):
 	var mob=body(at,hp if hp>0 else (52 if thorn else 70))
 	mob.merge({"thorn":thorn,"home":at,"wet":0.0,"frozen":0.0,"guard":0.0,"elite":elite,
 		"warn":0.0,"rush":0.0,"aim":Vector2.DOWN,"id":id,"max_hp":mob.hp})
+	if elite: combat.boss.prepare(mob)
 	return mob
 
 func by_id(id):
@@ -219,6 +224,7 @@ func allowed():
 
 func order(action):
 	if action=="decline" or not action in allowed(): return false
+	s.folk.xia.agenda+=1
 	s.plan+=1
 	if s.lever!="p":
 		s.channel=0.0
@@ -357,6 +363,7 @@ func retreat(dead):
 			if k!="frost":
 				s.loot[k]=map.safe(s.p.pos)
 				s.pack.erase(k)
+	s.folk.xia.agenda+=1
 	var msg="全队失利，普通矿石留在原地" if dead else "撤回驿站，保留随身物品"
 	close_trip(dead)
 	s.p=body(HOME,100)
@@ -626,6 +633,7 @@ func hostile(m,dt):
 
 func tick(dt,dir,attack):
 	s.clock+=dt
+	radio.tick(self)
 	if s.joined and s.p.hp>s.limit and s.x.hp>s.limit and not s.warned:
 		s.retreat_armed=true
 	if s.get("vent_time",0.0)>0:
@@ -668,10 +676,11 @@ func tick(dt,dir,attack):
 		shot.life-=dt
 		if not map.open(shot.pos): shot.life=0.0
 		if shot.life>0:
-			for who in guild.bodies:
+			for who in combat.boss.targets(self) if shot.get("elite",false) else guild.bodies:
 				if shot.pos.distance_to(who.pos)<0.59:
 					harm(who,shot.get("damage",13))
 					shot.life=0.0
+					break
 		if shot.life<=0: s.shots.erase(shot)
 	if s.p.hp<=0:
 		if not together(6) or s.food==0:

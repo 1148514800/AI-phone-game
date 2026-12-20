@@ -43,7 +43,7 @@ func ready_for_plan():
 	return pending.is_empty() and not mode.is_empty() and Time.get_ticks_msec()>=next_auto
 
 func party_busy():
-	return not pending.is_empty() and pending.context.trigger!="journey"
+	return not pending.is_empty() and (pending.context.trigger!="journey" or (pending.actor_id=="xia" and pending.context.get("kind","")=="chat"))
 
 func plan_label():
 	if mode=="": return "填域名和令牌，或在下栏粘贴连接码"
@@ -188,13 +188,16 @@ func request_plan(id,g,message="",kind="plan"):
 	if not supports_plans or mode=="" or not CAST.has(id) or kind not in ["plan","field","chat"]: return false
 	if kind!="plan" and not supports_dialog: return false
 	if kind=="chat":
-		if message=="" or message.length()>512 or (token!="" and token in message): return false
+		if message=="" or message.length()>512 or "sk-" in message.to_lower() or (token!="" and token in message): return false
 		# Explicit input can take priority over an automatic request, never a conversation.
 		if not pending.is_empty() and (pending.context.trigger=="chat" or pending.context.get("kind")=="chat"): return false
 	elif not ready_for_plan():
 		return false
 	var data=g.plan_context(id,kind,message)
 	if data.is_empty() or data.options.is_empty() or data.options.has("decline") or data.name!=CAST[id]: return false
+	if data.status.has("conversation"):
+		var origin="云端" if mode=="cloud" else "模拟"
+		data.status.conversation=data.status.conversation.filter(func(row):return row.get("来源","")==origin)
 	if data.options.has("talk")!=(kind=="chat"): return false
 	var context={"name":data.name,"traits":data.traits,"goal":data.goal,"status":data.status,
 		"memories":data.memories.slice(0,8),"options":data.options,
@@ -241,11 +244,14 @@ func request(g,message,automatic=false):
 func dispatch(g,id,plan,version,context):
 	invalidate()
 	if context.trigger!="chat" and context.get("kind")!="chat": next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
+	# The gateway may spend eight seconds on a decision. Leave room for
+	# transport on mobile. Combat events still use the original deadline.
+	var ttl=10 if context.trigger=="journey" and mode=="cloud" else 8
 	pending={"world_id":g.s.world,"actor_id":id,"request_id":Crypto.new().generate_random_bytes(12).hex_encode(),
-		"plan_id":plan,"save_epoch":epoch,"version":version,"ttl":8,"context":context.duplicate(true)}
-	deadline=Time.get_ticks_msec()+8000
+		"plan_id":plan,"save_epoch":epoch,"version":version,"ttl":ttl,"context":context.duplicate(true)}
+	deadline=Time.get_ticks_msec()+ttl*1000
 	code=0
-	http=make_http(7.5)
+	http=make_http(ttl-0.5)
 	http.request_completed.connect(receive.bind(pending.request_id))
 	var err=http.request(url+"/v1/plan",["Authorization: Bearer "+token,"Content-Type: application/json"],HTTPClient.METHOD_POST,JSON.stringify(pending))
 	if err!=OK: candidate={}
@@ -301,7 +307,7 @@ func valid(g,r):
 	if r.source!=mode or not mode in ["mock","cloud"]: return false
 	if mode=="mock" and r.size()!=10: return false
 	if mode=="cloud" and (r.size()!=11 or not valid_receipt(r.get("receipt"))): return false
-	if not safe_line(r.say) or not r.action in pending.context.allowed: return false
+	if not safe_line(r.say) or "sk-" in r.say.to_lower() or (token.length()>=8 and token in r.say) or not r.action in pending.context.allowed: return false
 	if pending.context.trigger=="journey":
 		# Other travellers may have advanced while this character was deciding.
 		# Recheck only this traveller's revision and the selected destination.
@@ -324,6 +330,7 @@ func poll(g):
 	var kind=pending.context.get("kind","plan") if journey else pending.context.trigger
 	var automatic=kind!="chat"
 	var actor=pending.actor_id
+	var question=pending.context.get("message","")
 	var rid=pending.request_id
 	var r=candidate
 	var accept=valid(g,r)
@@ -341,6 +348,8 @@ func poll(g):
 		last_request_id=rid
 		last_receipt=r.get("receipt",{}).duplicate()
 		if journey:
+			if kind=="chat" and g.has_method("remember_turn"):
+				g.remember_turn(actor,question,g.s.folk[actor].dialog.back().text,"模拟" if source=="mock" else "云端")
 			plan_resolved.emit(actor,kind,true)
 			return
 		if r.action!="decline":

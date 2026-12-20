@@ -1,0 +1,8 @@
+Offline card timing regression on exported APK resources. No model requests.
+10bd6ab96de035e4e8101af68b6ab0d43ded2b2be687acc880f5420bdbc1c5c3
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+Visible messages at original timings 10/13
+Hidden mi 83.08 cautious
+Hidden tao 99.83 watch
+Hidden xia 112.14 note

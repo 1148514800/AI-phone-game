@@ -4,12 +4,13 @@ param(
     [string] $Apk,
     [string] $ToolRoot,
     [switch] $Prepare,
+    [switch] $Probe,
     [switch] $Stock
 )
 $ErrorActionPreference = 'Stop'
 if (!$Project) { $Project = "$PSScriptRoot\..\game" }
 if (!$ToolRoot) { $ToolRoot = "$PSScriptRoot\..\tmp\android" }
-if (!$Apk) { $Apk = "$PSScriptRoot\..\dist\Phase2.1\MountainTraveler-Phase2.1.apk" }
+if (!$Apk) { $Apk = "$PSScriptRoot\..\dist\Phase2.2\MountainTraveler-Phase2.2.apk" }
 if ($Prepare) {
     [IO.Directory]::CreateDirectory($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ToolRoot)) | Out-Null
 }
@@ -119,6 +120,12 @@ try {
             throw 'Preparing the x86_64 GLES shader variant failed.'
         }
     }
+    $linkArgs = @('prepare', $Project, $ToolRoot)
+    if ($Stock) { $linkArgs += '--stock' }
+    $Project = & python "$PSScriptRoot\link_build.py" @linkArgs
+    if ($LASTEXITCODE -or !(Test-Path -LiteralPath "$Project\project.godot")) {
+        throw 'Preparing the embedded Android Keystore bridge failed.'
+    }
     $dir = Split-Path -Parent $Apk
     [IO.Directory]::CreateDirectory($dir) | Out-Null
     $tmp = "$ToolRoot\build-$([guid]::NewGuid()).apk"
@@ -126,14 +133,18 @@ try {
     if ($LASTEXITCODE) { throw 'Godot import failed.' }
     & $godot --headless --path $Project --export-release Android $tmp
     if ($LASTEXITCODE -or !(Test-Path -LiteralPath $tmp)) { throw 'Godot export failed.' }
+    & python "$PSScriptRoot\link_build.py" verify $tmp
+    if ($LASTEXITCODE) { throw 'Android Keystore bridge missing.' }
     & "$java\java.exe" -jar "$tools\lib\apksigner.jar" verify --verbose --print-certs $tmp
     if ($LASTEXITCODE) { throw 'APK signature verification failed.' }
     & "$tools\zipalign.exe" -c -P 16 4 $tmp
     if ($LASTEXITCODE) { throw 'APK alignment check failed.' }
     $badging = & "$tools\aapt.exe" dump badging $tmp
-    if ($LASTEXITCODE -or !($badging -match "package: name='org\.mountaintraveler\.snowgarden\.phase2'") -or
+    $expectedPackage = 'org.mountaintraveler.snowgarden.phase2'
+    if ($Probe) { $expectedPackage += '.linkprobe' }
+    if ($LASTEXITCODE -or !($badging -match ("package: name='" + [regex]::Escape($expectedPackage) + "'")) -or
         !($badging -match "uses-permission: name='android\.permission\.INTERNET'") -or
-        !($badging -match 'native-code:.*arm64-v8a') -or ($badging -match 'application-debuggable')) {
+        !($badging -match $(if ($Probe) { 'native-code:.*x86_64' } else { 'native-code:.*arm64-v8a' })) -or ($badging -match 'application-debuggable')) {
         throw 'Unexpected APK manifest or missing arm64 ABI.'
     }
     $badging | Where-Object { $_ -match '^(package:|sdkVersion:|targetSdkVersion:|uses-permission:|native-code:|launchable-activity:|uses-gl-es:)' }

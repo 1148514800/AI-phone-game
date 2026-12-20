@@ -1,16 +1,17 @@
 extends RefCounted
 # Only accepted replies are journalled. Raw input and account credentials never enter a journey.
 func action(app,id):
-	if id not in ["ask","send_letter","reports","exchange","flip","letter_back"]: return false
+	if id not in ["follow_up","ask","send_letter","reports","exchange","flip","letter_back"]: return false
 	var who=app.board.current
 	var g=app.g
+	var s=g.s
 	var ai=app.ai
 	match id:
 		"exchange","reports": app.show_page(id)
 		"flip": app.scroll=0 if app.scroll+4>=g.s.dispatch_log.size() else app.scroll+4
-		"letter_back": app.show_page("folk_"+who)
-		"ask","send_letter":
-			var line="你准备去哪儿？" if id=="ask" else app.fields[0].text.strip_edges()
+		"letter_back": app.show_page("team" if who=="xia" and s.joined else "folk_"+who)
+		"follow_up","ask","send_letter":
+			var line="你准备去哪儿？" if id=="ask" else "为什么？" if id=="follow_up" else app.fields[0].text.strip_edges()
 			if line.is_empty() or line.to_lower().contains("sk-") or (ai.token!="" and line.contains(ai.token)):
 				app.toast("请填写给人物的话，勿输入密钥或令牌。","")
 				return true
@@ -18,8 +19,9 @@ func action(app,id):
 				app.toast("上一封还没回，稍等片刻。","")
 				return true
 			app.show_page("")
+			g.radio.card.clear()
 			if ai.supports_dialog and ai.request_plan(who,g,line,"chat"):
-				if g.s.folk[who].jobs.is_empty(): g.guild.pending[who]=g.s.clock+9.0
+				if g.s.folk[who].jobs.is_empty() and not (who=="xia" and s.joined): g.guild.pending[who]=g.s.clock+11.0
 				app.toast("已传给"+g.guild.tag(who)+"，可以继续走。","click")
 			else:
 				g.council.local_chat(g,who,line)
@@ -41,6 +43,7 @@ func draw(ui):
 	var caption="按收到时间排列，点一条可查看人物。" if listing else ui.g.guild.state(ui.g,who)+"     ·     "+game.ai.status_text()
 	ui.text(o+Vector2(44 if listing else 132,84),caption,19,ui.PALE)
 	var records=s.dispatch_log if listing else f.dialog
+	var thread=ui.g.radio.context(who)
 	if not listing:
 		var field=game.fields[0]
 		field.position=o+Vector2(44,123)
@@ -48,6 +51,7 @@ func draw(ui):
 		ui.button(o+Vector2(802,154),188,"发送","send_letter",true,61)
 		var example="离线也能问「你准备去哪」「记得上次吗」，或商量「慢一点」「给我送干粮」。"
 		if game.ai.supports_dialog: example="请用自己的话商量。对方可能拒绝，答应的事仍要到现场完成。"
+		if thread.size()>0: example="你刚才说   "+thread.back()["旅人"].left(38)
 		ui.text(o+Vector2(46,215),example,19,ui.PALE,false,false,844)
 	var count=4 if listing else 2
 	for i in range(count):
@@ -74,5 +78,7 @@ func draw(ui):
 		ui.text(o+Vector2(470,354),"云端决策和本地传话会在这里留档。" if listing else "可以先问问对方打算去哪里。",20,ui.PALE,true)
 	ui.button(o+Vector2(180,531),266,"返回公会" if listing else "查看行程","guild" if listing else "letter_back")
 	ui.button(o+Vector2(466,531),266,"伙伴连接","network")
-	if not listing: ui.button(o+Vector2(752,531),266,"问问打算","ask",true)
+	if not listing:
+		var has_prior=not ui.g.radio.context(who).is_empty()
+		ui.button(o+Vector2(752,531),266,"追问 · 为什么" if has_prior else "问问打算","follow_up" if has_prior else "ask",true)
 	elif records.size()>4: ui.button(o+Vector2(752,531),266,"更早" if game.scroll+4<records.size() else "最新","flip",true)

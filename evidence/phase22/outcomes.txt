@@ -1,0 +1,42 @@
+Final APK resources. Offline, controlled scenarios using decisions from the initial run. No network or model.
+cf3daa73a331f546d07a968888c6ba90270c1f42099ab98dcd1fb9676f4065d8
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS recorded utterance enters test card for shi
+PASS recorded utterance enters test card for mi
+PASS recorded utterance enters test card for wu
+PASS eligible in isolated test conditions mi cautious
+PASS field message after commit mi
+PASS lower movement speed after decision
+actor mi start (23.0, 99.0) after (22.20995, 95.6282) action cautious
+PASS traveller really moved mi
+PASS record persisted mi
+PASS recorded utterance enters test card for tao
+PASS eligible in isolated test conditions tao watch
+PASS field message after commit tao
+planned steps ["watch", "report", "sleep"]
+PASS selected destination follows any necessary supply stop
+actor tao start (34.0, 118.0) after (34.99215, 113.6969) action watch
+PASS traveller really moved tao
+PASS Tao reached the patrol point
+PASS record persisted tao
+PASS recorded utterance enters test card for shi
+PASS eligible in isolated test conditions xia note
+PASS field message after commit xia
+planned steps ["buy", "note", "report", "sleep"]
+PASS selected destination follows any necessary supply stop
+actor xia start (42.0, 118.0) after (37.43533, 118.0341) action note
+PASS traveller really moved xia
+PASS Xia investigated the maintenance book
+PASS record persisted xia
+PASS recorded utterance enters test card for mi
+PASS recorded utterance enters test card for wu
+PASS recorded utterance enters test card for xia
+PASS recorded utterance enters test card for tao
+PASS eligible in isolated test conditions mi cautious
+PASS field message after commit mi
+PASS lower movement speed after decision
+actor mi start (23.0, 99.0) after (23.0, 102.7949) action cautious
+PASS traveller really moved mi
+PASS record persisted mi
+PASS full set of previously accepted decisions, independent save

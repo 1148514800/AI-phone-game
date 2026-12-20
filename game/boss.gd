@@ -1,12 +1,30 @@
 extends RefCounted
 # Attack timers and openings live on the same monster as the hit points. Missing
 # fields in an older journey represent an inactive ability.
-const ROAR=1.2
+const ROAR=1.4
 const SPREAD=3.0
 const RIM=4.65
 const SAFE=1.7
-const ECHO=0.96
-const COUNTER=1.45
+const ECHO=1.18
+const COUNTER=2.0
+const STOMP=0.92
+const ROOT=1.32
+
+# Carry forward old health as a fraction. Only the three shipped boss
+# families are migrated, never ordinary monsters, training dummies or loot.
+func prepare(m):
+	if not m.get("elite",false) or m.hp<=0 or m.get("duel22",false): return
+	var cap=0
+	if m.id=="watcher": cap=650
+	elif m.id=="briar": cap=588
+	elif m.id.begins_with("chief"): cap=(565 if m.thorn else 594)+mini(5,int(m.id.substr(5)))*12
+	if not cap: return
+	var old=maxi(1,m.get("max_hp",m.hp))
+	var second=furious(m)
+	m.max_hp=cap
+	m.hp=clampi(roundi(float(m.hp)*cap/old),1,cap)
+	if second: m.hp=mini(m.hp,cap/2)
+	m.duel22=true
 
 func nearby(g):
 	var best=100.0
@@ -34,6 +52,7 @@ func expose(g,m,seconds):
 	if m.get("roar",0.0)>0: return
 	if not open(m): g.combat._effect(g.s,"shatter",m.pos,0.35)
 	m.opening=maxf(seconds,m.get("opening",0.0))
+	m.counter_span=maxf(m.opening,m.frozen)
 
 func conductive(g,m):
 	return not m.thorn and m.get("roar",0)<=0 and m.get("charged_until",0.0)<=g.s.clock
@@ -50,7 +69,7 @@ func _rage(g,m):
 	m.frozen=0.0
 	m.guard=maxf(m.guard,ROAR)
 	m.burn=0
-	m.cd=0.25
+	m.cd=0.37
 	m.charged_until=g.s.clock+4.2
 	if g.near(m.pos,10): g.sound.emit("alert")
 
@@ -58,10 +77,10 @@ func scale_hit(g,m,n,kind):
 	# Every route has a melee answer. Broken armour and frozen targets
 	# reward burst damage even when the chosen element normally glances.
 	if open(m):
-		n=ceili(n*(1.2 if kind=="finish" else 1.0))
+		n=ceili(n*(1.1 if kind=="finish" else 1.0))
 	else:
-		var factor=0.25 if furious(m) else 0.36
-		if kind=="finish": factor=0.45 if furious(m) else 0.60
+		var factor=0.24 if furious(m) else 0.30
+		if kind=="finish": factor=0.42 if furious(m) else 0.52
 		elif kind=="fire": factor=0.44 if m.thorn else 0.15
 		elif kind=="bolt": factor=0.15 if m.thorn else 0.35
 		elif kind=="ember": factor=0.35 if m.thorn else 0.2
@@ -80,9 +99,34 @@ func scale_hit(g,m,n,kind):
 func targets(g):
 	var s=g.s
 	var party=[s.p]
-	if s.joined: party.append(s.x)
-	if s.market.team!="": party.append(g.guild.actor(s,s.market.team))
+	if s.joined and s.x.hp>0: party.append(s.x)
+	if s.market.team!="":
+		var member=g.guild.actor(s,s.market.team)
+		if member.hp>0: party.append(member)
 	return party
+
+# A telegraph commits to a point. Resolve the new target only when an
+# attack is ready. An ally in guard stance can take a little more heat.
+func pick(g,m):
+	var s=g.s
+	var chosen=s.p
+	var best=INF
+	for a in targets(g):
+		if a.hp<=0: continue
+		var d=a.pos.distance_to(m.pos)
+		var ally=not is_same(a,s.p)
+		if ally:
+			if a.pos.distance_squared_to(s.p.pos)>64.0: continue
+			var id="xia" if s.joined else s.market.team
+			if s.folk[id].get("stance","")=="screen": d-=0.9
+		if d<10 and not g.clear(m.pos,a.pos): d+=12
+		if d<best:
+			chosen=a
+			best=d
+	return chosen
+
+func lock_target(g,m,a):
+	m.focus="player" if is_same(a,g.s.p) else ("xia" if g.s.joined else g.s.market.team)
 
 func area(g,m,radius,inner,damage):
 	for a in targets(g):
@@ -102,7 +146,7 @@ func update(g,m,dt):
 	if m.get("roar",0.0)>0:
 		m.roar-=dt
 		if m.roar<=0:
-			area(g,m,SPREAD,0,22)
+			area(g,m,SPREAD,0,18)
 			g.combat._effect(g.s,"howl",m.pos,0.4)
 			if g.near(m.pos,10): g.sound.emit("spell_burst")
 		return true
@@ -117,12 +161,14 @@ func update(g,m,dt):
 				for angle in [-1.5,-0.5,0.5,1.5]:
 					g.combat.bolt_shot(g,m,angle*g.combat.FAN,true)
 			else:
-				area(g,m,RIM,SAFE,20)
+				area(g,m,RIM,SAFE,17)
 				g.combat._effect(g.s,"rim",m.pos,0.32)
 				if g.near(m.pos,10): g.sound.emit("spell_burst")
 			if m.id!="briar": expose(g,m,COUNTER)
-			m.cd=COUNTER
+			m.cd=COUNTER+0.42
 		return true
+	if m.warn<=0 and m.rush<=0 and m.get("root_warn",0.0)<=0 and m.get("stomp",0.0)<=0:
+		m.focus=""
 	return false
 
 func recover(g,m):
@@ -131,7 +177,7 @@ func recover(g,m):
 		if g.near(m.pos,9): g.sound.emit("alert")
 	else:
 		if m.id!="briar": expose(g,m,COUNTER)
-		m.cd=COUNTER
+		m.cd=COUNTER+0.42
 
 func _dodge(g,m,a,dt):
 	var dir=Vector2.ZERO
@@ -148,7 +194,10 @@ func _dodge(g,m,a,dt):
 	elif m.warn>0 and absf((a.pos-m.pos).cross(m.aim))<1.0:
 		dir=m.aim.orthogonal()
 		if not g.clear(a.pos,a.pos+dir*1.2): dir=-dir
-	if dir==Vector2.ZERO: return false
+	if dir==Vector2.ZERO:
+		if a.pos.distance_to(m.pos)<=0.1 and (m.get("stomp",0)>0 or m.get("roar",0)>0): dir=Vector2.UP
+		elif m.get("root_warn",0)>0 and a.pos.distance_to(m.patch)<0.1: dir=m.pos.direction_to(a.pos)
+		else: return false
 	return g.move(a,dir,dt*4.9)
 
 func _record(g,m,id,what):
@@ -177,7 +226,13 @@ func support(g,id,dt):
 				a.cd=0.95
 				_record(g,m,id,"替旅人挡住飞刺")
 				return true
-		if (m.get("roar",0)>0 and m.roar<0.5) or (m.get("stomp",0)>0 and m.stomp<0.5) or m.rush>0:
+		var d=s.p.pos.distance_to(m.pos)
+		var incoming=(m.get("roar",0)>0 and m.roar<0.5 and d<SPREAD) or (m.get("stomp",0)>0 and m.stomp<0.5 and d<=g.combat.STOMP_RADIUS)
+		if m.get("echo",0)>0 and m.echo<0.5 and not m.thorn and d>=SAFE and d<=RIM:
+			incoming=true
+		if m.id=="briar" and m.root_warn>0 and m.root_warn<0.5:
+			incoming=g.chapter.patches(m).any(func(point):return s.p.pos.distance_to(point)<=g.chapter.ROOT_RADIUS)
+		if incoming or (m.rush>0 and d<5 and absf((s.p.pos-m.pos).cross(m.aim))<1.0 and m.aim.dot(s.p.pos-m.pos)>=0):
 			s.p.protected_until=s.clock+0.65
 			a.cast=0.4
 			a.cd=1.5
@@ -186,7 +241,9 @@ func support(g,id,dt):
 			return true
 	if _dodge(g,m,a,dt): return true
 	if m.get("roar",0)>0: return true
-	if stance=="screen" and a.pos.distance_to(s.p.pos)>2.3: return false
+	if stance=="screen" and a.pos.distance_to(s.p.pos)>2.3:
+		g.move(a,g.map.step_to(a.pos,s.p.pos),dt*4.8)
+		return true
 	var range_=4.7 if id in ["mi","wu"] or stance=="screen" else 2.0
 	if not g.clear(a.pos,m.pos) or a.pos.distance_to(m.pos)>range_:
 		if g.near(m.pos,5.2) and stance!="screen":
@@ -224,14 +281,17 @@ func hud(ui):
 	elif m.get("root_warn",0)>0: hint="冰刺   躲过再烧"
 	elif m.warn>0 or m.rush>0: hint="侧移躲开扇刺" if m.thorn else "冲撞   向侧面躲"
 	elif open(m):
-		hint="破甲   趁机反击！"
+		hint="反击   %.1f 秒"%maxf(m.frozen,m.get("opening",0.0))
 		accent=ui.JADE
 	if m.get("roar",0)>0 or m.get("echo",0)>0 or m.get("stomp",0)>0 or m.get("root_warn",0)>0 or m.warn>0 or m.rush>0:
 		accent=Color("ffae8a")
 	var start=Vector2(ui.center.x-234,106)
 	ui.box(Rect2(start,Vector2(468,62)),ui.PANEL,15,Color("f8c56e88"))
-	ui.text(start+Vector2(18,21),title(m)+("  ·  二阶" if furious(m) else "  ·  一阶"),21,ui.GOLD)
-	ui.text(start+Vector2(322,21),hint,21,accent,true,false,236)
+	var label=title(m)+(" · 二阶" if furious(m) else " · 一阶")
+	if (m.warn>0 or m.get("root_warn",0)>0 or m.rush>0 or (m.thorn and m.get("echo",0)>0)) and m.get("focus","")!="":
+		hint=("你" if m.focus=="player" else ui.g.guild.tag(m.focus))+" · "+hint
+	ui.text(start+Vector2(18,21),label,20,ui.GOLD)
+	ui.text(start+Vector2(317,21),hint,20,accent,true,false,258)
 	ui.box(Rect2(start+Vector2(18,40),Vector2(432,10)),Color("091824"),4)
 	ui.box(Rect2(start+Vector2(18,40),Vector2(432.0*m.hp/m.get("max_hp",145),10)),ui.JADE if open(m) else ui.RUST,4)
 	ui.draw_line(start+Vector2(234,39),start+Vector2(234,51),ui.PAPER,2)

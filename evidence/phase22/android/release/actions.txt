@@ -1,0 +1,92 @@
+2026-12-20T11:24:27.256+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-20T11:24:28.009+08:00 exit 0
+2026-12-20T11:24:28.009+08:00 shell getprop sys.boot_completed
+2026-12-20T11:24:28.543+08:00 exit 0 1
+2026-12-20T11:24:28.543+08:00 shell getprop ro.build.version.sdk
+2026-12-20T11:24:29.050+08:00 exit 0 24
+2026-12-20T11:24:29.122+08:00 MountainTraveler-Phase2.2.apk 94907414 cf3daa73a331f546d07a968888c6ba90270c1f42099ab98dcd1fb9676f4065d8
+2026-12-20T11:24:30.148+08:00 push [repo]\dist\Phase2.2\MountainTraveler-Phase2.2.apk /data/local/tmp/sorrel.apk
+2026-12-20T11:24:40.757+08:00 exit 0 [repo]\dist\Phase2.2\MountainTraveler-Phase2.2.apk: 1 file pushed, 0 skipped. 8.6 MB/s (94907414 bytes in 10.511s)
+2026-12-20T11:24:40.780+08:00 shell pm install -r /data/local/tmp/sorrel.apk
+2026-12-20T11:26:20.290+08:00 exit 0 Success
+2026-12-20T11:26:20.290+08:00 shell pm path org.mountaintraveler.snowgarden.phase2
+2026-12-20T11:26:25.011+08:00 exit 0 package:/data/app/org.mountaintraveler.snowgarden.phase2-2/base.apk
+2026-12-20T11:26:25.011+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-20T11:26:25.429+08:00 exit 0
+2026-12-20T11:26:25.429+08:00 versionCode=5 minSdk=24 targetSdk=35
+2026-12-20T11:26:25.429+08:00 versionName=0.2.2
+2026-12-20T11:26:25.429+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-20T11:26:25.429+08:00 lastUpdateTime=2026-12-20 03:26:18
+2026-12-20T11:26:25.429+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T11:26:33.334+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 4571
+
+TotalTime: 4571
+
+WaitTime: 4703
+
+Complete
+2026-12-20T11:26:42.336+08:00 exec-out screencap -p 01-launch.png
+2026-12-20T11:26:43.941+08:00 image 01-launch.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T11:26:46.943+08:00 exec-out screencap -p 01-launch-2.png
+2026-12-20T11:26:49.103+08:00 image 01-launch-2.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T11:26:52.104+08:00 exec-out screencap -p 01-launch-3.png
+2026-12-20T11:26:53.637+08:00 image 01-launch-3.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T11:26:56.638+08:00 exec-out screencap -p 01-launch-4.png
+2026-12-20T11:26:57.583+08:00 image 01-launch-4.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T11:27:00.583+08:00 exec-out screencap -p 01-launch-5.png
+2026-12-20T11:27:03.399+08:00 image 01-launch-5.png (768, 432) 67246 e7286067dbedfe819216305f781355efebb5e33b64ac39d394447284c8fb1fd3
+2026-12-20T11:27:03.399+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T11:27:03.991+08:00 exit 0 2748
+2026-12-20T11:27:03.991+08:00 logcat -d -t 250 -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-20T11:27:05.078+08:00 exit 0
+2026-12-20T11:27:05.078+08:00 12-20 03:26:31.557  2748  2767 I godot   : Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+2026-12-20T11:29:37.776+08:00 Android console touch slot 0 landscape 563 348 05-resume
+2026-12-20T11:29:37.776+08:00 emu event send 3:47:0 3:57:1 3:53:6310 3:54:24052 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:29:37.790+08:00 exit 0 OK
+2026-12-20T11:29:38.241+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:29:38.256+08:00 exit 0 OK
+2026-12-20T11:29:39.456+08:00 exec-out screencap -p 05-resume.png
+2026-12-20T11:29:41.494+08:00 image 05-resume.png (768, 432) 98506 652fe9164a09e016702fbe2aff1e66b4361e78102131d62adb0e420bff7bb288
+2026-12-20T11:29:41.539+08:00 Batched left swipe from (96,334) to (20,334)
+2026-12-20T11:29:41.539+08:00 emu event send 3:47:0 3:57:1 3:53:7374 3:54:4101 3:58:600 3:48:4 3:49:4 0:0:0 3:47:0 3:53:7374 3:54:854 3:58:600 0:0:0 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:29:41.555+08:00 exit 0 OK
+2026-12-20T11:29:43.556+08:00 exec-out screencap -p 08-quick.png
+2026-12-20T11:29:46.004+08:00 image 08-quick.png (768, 432) 98137 c8129d3eef1e57811504d9cdd5530e3260173458062d0cfe14b76f0ee5d3893d
+2026-12-20T11:29:46.004+08:00 emu event send 3:47:0 3:57:1 3:53:7374 3:54:4101 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:29:46.019+08:00 exit 0 OK
+2026-12-20T11:29:46.619+08:00 emu event send 3:47:0 3:53:13457 3:54:4827 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:29:46.634+08:00 exit 0 OK
+2026-12-20T11:29:47.034+08:00 emu event send 3:47:0 3:53:17790 3:54:5340 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:29:47.049+08:00 exit 0 OK
+2026-12-20T11:29:49.750+08:00 emu event send 3:47:1 3:57:2 3:53:11252 3:54:29392 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T11:29:49.766+08:00 exit 0 OK
+2026-12-20T11:29:50.418+08:00 emu screenrecord screenshot [repo]\tmp\mobile22b\release\held
+2026-12-20T11:29:50.565+08:00 exit 0 OK
+2026-12-20T11:29:50.566+08:00 exec-out screencap -p 07-held.png
+2026-12-20T11:29:52.691+08:00 image 07-held.png (768, 432) 106964 c3f178daa98dcc789060762a20eb4c25a4ab6fe9aba2bef2227620e91edded9f
+2026-12-20T11:29:52.691+08:00 emu event send 3:47:1 3:57:-1 0:0:0
+2026-12-20T11:29:52.707+08:00 exit 0 OK
+2026-12-20T11:29:52.707+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T11:29:52.724+08:00 exit 0 OK
+2026-12-20T11:29:54.240+08:00 emu screenrecord screenshot [repo]\tmp\mobile22b\release\released
+2026-12-20T11:29:54.332+08:00 exit 0 OK
+2026-12-20T11:29:54.333+08:00 exec-out screencap -p 07-console-release.png
+2026-12-20T11:29:56.155+08:00 image 07-console-release.png (768, 432) 104810 943291e8e93adc6c1fc8c12b062779c68e22bc3bc4a62f0b56a7a55c88d20b7b
+2026-12-20T11:29:58.157+08:00 exec-out screencap -p 09-still.png
+2026-12-20T11:29:59.964+08:00 image 09-still.png (768, 432) 104557 7f9ebcac07c3a95616036cae7bf5565aebb1f371409f81f460f8083a45922c31
+2026-12-20T11:30:00.017+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T11:30:00.710+08:00 exit 0 2967
+2026-12-20T11:30:00.710+08:00 logcat -d -t 250 -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-20T11:30:05.242+08:00 exit 0
+2026-12-20T11:30:05.243+08:00 Local mock status200 2 plan200 1
+2026-12-20T11:30:18.975+08:00 emu kill
+2026-12-20T11:30:18.992+08:00 exit 0 OK: killing emulator, bye bye
+
+
+OK

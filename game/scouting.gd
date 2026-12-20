@@ -79,7 +79,7 @@ func think(g):
 	elif data.cover_target!="" and data.cover_target!=last_covered and s.p.pos.y<109 and s.x.hp>22 and (s.p.hp<64 or s.x.pos.distance_to(s.p.pos)<3.0):
 		intent="cover"
 		reason="有敌人靠近，选择如何保护旅人。"
-	elif data.gather_target!="" and (s.food<=2 or data.scout_target==""):
+	elif data.gather_target!="" and s.food<=2:
 		intent="gather"
 		reason="附近有补给，考虑是否采集。"
 	elif data.scout_target!="":

@@ -82,7 +82,7 @@ func _lightning(g,target):
 			_interrupt(target,0.65 if wet else 0.24)
 		if target.get("elite",false) and wet and boss.conductive(g,target):
 			target.charged_until=s.clock+5.0
-			boss.expose(g,target,1.2)
+			boss.expose(g,target,1.65)
 		if wet: target.wet=0.0
 		harm(g,target,43+4*s.power-6*(hit.size()-1)+(22 if wet else 0),true,"bolt")
 		start=end
@@ -119,7 +119,7 @@ func _gust(g,blade):
 		if frozen:
 			m.frozen=0.0
 			_effect(s,"shatter",m.pos,0.40)
-			if m.get("elite",false): boss.expose(g,m,1.0)
+			if m.get("elite",false): boss.expose(g,m,1.65)
 		if not m.get("elite",false) or boss.open(m): _interrupt(m,0.24)
 		if not m.thorn and not m.get("elite",false):
 			# Sweep in small increments; a shove must never bypass a barrier.
@@ -235,12 +235,12 @@ func harm(g,a,n,is_player=true,kind="melee"):
 func _stomp(g,m):
 	_effect(g.s,"quake",m.pos,0.4)
 	if g.near(m.pos,10): g.sound.emit("spell_burst")
-	boss.area(g,m,STOMP_RADIUS,0,24)
+	boss.area(g,m,STOMP_RADIUS,0,18)
 	boss.recover(g,m)
 
 func bolt_shot(g,m,angle,elite):
 	g.s.shots.append({"pos":m.pos,"v":m.aim.rotated(angle)*(8.0 if elite else 6.7),
-		"life":1.70,"damage":17 if elite else (9 if m.get("starter",false) else 13)})
+		"life":1.70,"elite":elite,"damage":13 if elite else (9 if m.get("starter",false) else 13)})
 
 func _launch(g,m,elite):
 	var fan=m.get("fan",false)
@@ -275,8 +275,7 @@ func hostile(g,m,dt):
 		m.stomp-=dt
 		if m.stomp<=0: _stomp(g,m)
 		return
-	var a=s.p
-	if s.joined and s.x.hp>0 and m.pos.distance_to(s.x.pos)<m.pos.distance_to(a.pos): a=s.x
+	var a=boss.pick(g,m)
 	if not elite and not starter and m.id!="briar":
 		for person in g.guild.contacts(g):
 			if person.hp<=0 or person.pos.y>106: continue
@@ -287,9 +286,9 @@ func hostile(g,m,dt):
 		if not g.move(m,m.aim,(12.0 if elite else 10.0)*dt): m.rush=0.0
 		for who in boss.targets(g) if elite else g.guild.contacts(g):
 			if m.pos.distance_to(who.pos)<0.95 and g.clear(m.pos,who.pos):
-				harm(g,who,24 if elite else (11 if starter else 19))
+				harm(g,who,18 if elite else (11 if starter else 19))
 		if m.rush<=0 and elite:
-			m.stomp=0.68
+			m.stomp=boss.STOMP
 			if g.near(m.pos,8): g.sound.emit("alert")
 		return
 	if m.warn>0:
@@ -310,12 +309,13 @@ func hostile(g,m,dt):
 	m.look=m.pos.direction_to(a.pos)
 	if m.look.is_zero_approx(): m.look=Vector2.UP
 	var engage=(9.2 if elite else 7.7) if m.thorn else 5.7
-	if m.cd<=0 and dist<engage and g.clear(m.pos,a.pos):
+	if m.cd<=0 and dist<engage and g.clear(m.pos,a.pos) and not (elite and m.get("root_warn",0)>0):
 		m.aim=m.look
+		if elite: boss.lock_target(g,m,a)
 		# The king commits to this particular impact point during the warning.
 		# Ordinary chargers overshoot; the king stops by its prey and stomps.
 		m.reach=(13.6 if elite else 11.4) if m.thorn else (clampf(dist+0.42,1.0,6.0) if elite else 6.0)
-		m.tell=0.68 if enraged else (0.94 if starter else 0.78)
+		m.tell=(0.88 if enraged else 1.02) if elite else (0.94 if starter else 0.78)
 		m.warn=m.tell
 		m.volley=m.get("volley",0)+1
 		m.fan=m.thorn and (elite or (not starter and m.volley%2==0))

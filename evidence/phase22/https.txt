@@ -1,0 +1,17 @@
+Phase 2.2 / gateway.serve_https / offline TLS smoke test
+2026-12-19T13:11:02.587230+00:00
+Python 3.13.13 | OpenSSL 3.5.6 7 Apr 2026
+Only IPv4 loopback. Temporary self-signed IP SAN certificate, client-process-only trust. Mode mock. No real credentials, DNS or upstream service.
+0c079dd7ec39cc02957cfa1cf6451c67d5b230392b4d377befe3c114fa323eb8  gateway/serve_https.py
+3af5b0e8472bde857af22d299b5b14ed559b74083f3b0e661612c9ec3452c007  gateway/app.py
+f96220c4c72d8bc06541b88a1c4c3471aac14d688840e47f740bdf3bae37c10a  gateway/ledger.py
+a1ff5a91abae508e79473355c58f6428cdc60183dfa80240a04207e8e2a65acf  gateway/requirements.txt
+PASS python -m gateway.serve_https starts on ephemeral loopback port
+PASS untrusted chain rejected by client
+PASS certificate trust and IP SAN check, TLSv1.3
+PASS GET /v1/status HTTP 401 valid_token=False valid_nonce=True
+PASS GET /v1/status HTTP 422 valid_token=True valid_nonce=False
+PASS GET /v1/status HTTP 200 valid_token=True valid_nonce=True
+PASS nonce matched, protocol 2, mock, xia,mi,wu,shi,tao / plan,field,chat
+PASS calls table remains empty after handshake checks
+Local process stopped and temporary certificate, private key and ledger removed.

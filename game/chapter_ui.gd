@@ -145,7 +145,7 @@ static func paint(l):
 				var size=16*ch.ROOT_RADIUS
 				l.draw_circle(z,size,Color("ff543055"))
 				l.draw_arc(z,size,0,TAU,36,ALARM,2)
-				l.draw_arc(z,size*minf(m.root_warn/1.2,1.0),0,TAU,36,GILT,1.8)
+				l.draw_arc(z,size*minf(m.root_warn/l.g.combat.boss.ROOT,1.0),0,TAU,36,GILT,1.8)
 				for j in 8:
 					var a=Vector2.RIGHT.rotated(j*TAU/8)
 					l.draw_line(z+a*(size-5),z+a*(size+4),Color.WHITE,2)

@@ -197,6 +197,10 @@ func _boss(l,m,p):
 				var u=Vector2.RIGHT.rotated(k*TAU/8+0.4)
 				_diamond(l,p+u*(inner+7),u,4,2,CORE)
 	if b.open(m):
+		var window=maxf(m.frozen,m.get("opening",0.0))
+		var ratio=clampf(window/maxf(m.get("counter_span",2.0),0.1),0,1)
+		l.draw_arc(p,19,-PI/2,-PI/2+TAU*ratio,36,SEA,2.6)
+		l.draw_arc(p,19,-PI/2,-PI/2+TAU*ratio,36,MINT,1.0)
 		# Distinct mint chevrons frame the counter window, independent of the bar.
 		for side in [-1,1]:
 			var z=p+Vector2(side*(19+sin(l.t*18)*2),-9)
@@ -245,7 +249,7 @@ func paint(land):
 			land.draw_circle(p,r,Color("e6383766"))
 			_ring(land,p,r,Color("ab152d"),3)
 			_ring(land,p,r,Color("ffe274"),1)
-			_ring(land,p,r*(1.01-m.stomp/0.68),CORE,1.6)
+			_ring(land,p,r*clampf(1.01-m.stomp/land.g.combat.boss.STOMP,0.02,1),CORE,1.6)
 	for b in s.missiles:
 		if b.kind=="fire": _fire(land,b,s.clock)
 		else: _swirl(land,b,s.clock)

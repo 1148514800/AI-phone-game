@@ -7,13 +7,13 @@ const PEOPLE={
 	"wu":["乌澈","寻种人","赶在别人之前拿到霜籽","抢先发现，也接受有利交换","猎弓",Vector2(29,120),11.0],
 	"xia":["夏芒","勘察学徒","亲自查证回水停滞的原因","重证据与署名，优先恢复山泉","勘察刀",Vector2(42,118),28.0],
 	"tao":["陶茵","驿站主人","保证驿站的饮水和药品","公平换粮，余粮不足就去井边备餐","汤锅",Vector2(34,118),7.0]}
-const LOC={"remedy":Vector2(35,118),"supply":Vector2(44,53),"aid":Vector2(35,118),"forage":Vector2(20,95),"survey":Vector2(36,110),"seed":Vector2(52,11),"pipe":Vector2(60,87),
+const LOC={"meet":Vector2(35,118),"remedy":Vector2(35,118),"supply":Vector2(44,53),"aid":Vector2(35,118),"forage":Vector2(20,95),"survey":Vector2(36,110),"seed":Vector2(52,11),"pipe":Vector2(60,87),
 	"note":Vector2(19,49),"botany":Vector2(44,53),"supplies":Vector2(46,120),"cook":Vector2(35,118),
 	"buy":Vector2(35,118),"report":Vector2(35,118),"sleep":Vector2(35,118),"pair":Vector2(27,111),
 	"watch":Vector2(36,110),"garden":Vector2(52,15),"bridge":Vector2(54,69)}
 const ROUTES={"remedy":"用两株药草制成两份疗伤药","supply":"把口粮送去山上火塘","forage":"过西桥采药","survey":"勘查北门水槽","seed":"争取首枚霜籽","pipe":"查回水铜管","note":"查旧维护簿",
 	"bridge":"复查新开的浮桥","botany":"去火塘采寒苔","supplies":"汲水做饭","watch":"巡查北门","garden":"记录活株","sleep":"回驿疗伤"}
-const LABEL={"remedy":"驿站制药","supply":"火塘送粮","aid":"给旅人送粮","forage":"西桥药圃","survey":"北门浅槽","seed":"霜籽花台","pipe":"回水铜管","note":"旧维护簿","botany":"火塘寒苔",
+const LABEL={"meet":"与你会合","remedy":"驿站制药","supply":"火塘送粮","aid":"给旅人送粮","forage":"西桥药圃","survey":"北门浅槽","seed":"霜籽花台","pipe":"回水铜管","note":"旧维护簿","botany":"火塘寒苔",
 	"bridge":"东桥北岸","supplies":"应急井","watch":"北门","garden":"种园","buy":"柜台备粮","pair":"西口结伴","report":"返驿交付","cook":"柜台烹煮","sleep":"回驿歇脚"}
 const GOODS={"herb":"药草","seed":"霜籽","moss":"寒苔","water":"井水","cutting":"枝条"}
 const PLOT=Vector2(20,95)
@@ -90,6 +90,7 @@ func remember(g,id,key,words,peer="",delta=0,source="亲历",where=null):
 			if f.mem[j].weight<f.mem[idx].weight: idx=j
 		f.mem.remove_at(idx)
 	f.last=key
+	if key in ["share","invite","supply","donate","cancel_aid","remedy"]: g.radio.update(g,id,key)
 
 func recall(g,id,topic,peer="",limit=4):
 	var rows=[]
@@ -216,7 +217,7 @@ func choose(g,id):
 			f.at=s.clock+9.0
 			return
 		if g.plan_request.is_valid() and g.plan_request.call(id):
-			pending[id]=s.clock+9.0
+			pending[id]=s.clock+11.0
 			return
 	var opts=options(g,id)
 	if opts.is_empty(): return
@@ -272,7 +273,7 @@ func fail(g,id,reason):
 func route(g,id):
 	var f=g.s.folk[id]
 	var at=LOC[f.jobs[0]]
-	if f.jobs[0]=="aid": return g.s.p.pos
+	if f.jobs[0] in ["meet","aid"]: return g.s.p.pos
 	if f.jobs[0]=="sleep": at=PEOPLE[id][5]
 	elif f.jobs[0] in ["buy","report","cook"]:
 		at+=Vector2(0.48*(IDS.find(id)-2),0.55)
@@ -284,13 +285,16 @@ func run_job(g,id,dt):
 	var a=actor(s,id)
 	var job=f.jobs[0]
 	var market=s.market
+	if job=="meet" and (s.clock>=f.meet_deadline or market.team!="" or s.joined):
+		advance(g,f)
+		return
 	if job=="aid" and (s.clock>=f.aid_deadline or f.rations<1 or (s.food>=2 and s.p.hp>=55)):
 		remember(g,id,"cancel_aid","送粮条件改变，继续原计划")
 		advance(g,f)
 		return
 	var loc=route(g,id)
 	var dist=a.pos.distance_to(loc)
-	if dist>0.82 or not g.clear(a.pos,loc):
+	if dist>(1.85 if job=="meet" else 0.82) or not g.clear(a.pos,loc):
 		if market.team==id and s.p.pos.distance_to(a.pos)>4.2 and job not in ["sleep","aid"]:
 			# Wait for a straggler, never freeze behind a faster player.
 			if s.p.pos.distance_to(loc)>dist+0.8: return
@@ -302,6 +306,14 @@ func run_job(g,id,dt):
 		else:
 			f.stuck+=dt
 			if f.stuck>4: fail(g,id,"道路不通，改走回程")
+		return
+	if job=="meet":
+		if f.work<=0:
+			remember(g,id,"invite","当面邀请旅人一起行动","player")
+			g.save_next=true
+		f.work+=dt
+		a.look=a.pos.direction_to(s.p.pos)
+		if f.work>=6: advance(g,f)
 		return
 	a.cast=0.18
 	f.work+=dt
@@ -455,13 +467,18 @@ func guard(g,id,dt):
 	if s.market.team==id and g.combat.boss.support(g,id,dt): return true
 	if a.pos.y>106 and s.market.team!=id: return false
 	var foe=null
-	var best=5.0 if s.market.team==id or f.stance=="cautious" else 4.1
+	var team=s.market.team==id
+	var best=6.0 if team else 5.0 if f.stance=="cautious" else 4.1
+	var score=best
 	for mob in s.monsters:
 		if mob.hp<=0 or mob.get("elite",false) or mob.get("starter",false) or mob.id=="briar": continue
 		var d=mob.pos.distance_to(a.pos)
-		if d<best and g.clear(a.pos,mob.pos):
+		var threat=team and mob.pos.distance_to(s.p.pos)<3.2 and g.clear(s.p.pos,mob.pos)
+		var priority=d-(2.2 if threat else 0.0)-(0.7 if team and mob.warn>0 else 0.0)
+		if priority<score and d<(6.6 if team else best) and g.clear(a.pos,mob.pos):
 			foe=mob
 			best=d
+			score=priority
 	if foe==null: return false
 	var ranged=id in ["mi","wu"]
 	if best>(4.0 if ranged else 1.9):
@@ -479,8 +496,8 @@ func guard(g,id,dt):
 		foe.guard=5.2
 		foe.warn=0.0
 		foe.rush=0.0
-	g.fighter=id
-	g.combat.harm(g,foe,(19 if ranged else 24)+(4 if f.xp>=2 else 0),false)
+	g.fighter="" if team else id
+	g.combat.harm(g,foe,(19 if ranged else 24)+(4 if f.xp>=2 else 0),team)
 	g.fighter=""
 	return true
 
@@ -522,10 +539,13 @@ func join(g,id):
 	var old=s.duplicate(true)
 	s.navigation="auto"
 	s.market.team=id
+	if f.jobs[0]=="meet": advance(g,f)
 	f.agenda+=1
 	s.market.track=id
 	remember(g,id,"join","旅人加入，约好一起回驿","player")
-	return g.commit(old,"","与"+tag(id)+"结伴 · 跟上队伍，一起回驿")
+	var ok=g.commit(old,"","与"+tag(id)+"结伴 · 跟上队伍，一起回驿")
+	if ok: g.radio.update(g,id,"join")
+	return ok
 
 func disband(g):
 	var s=g.s

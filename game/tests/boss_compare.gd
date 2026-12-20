@@ -25,7 +25,14 @@ func trial(id,style,offset):
 	var dodges=0
 	var old_hp=s.p.hp
 	var phase=false
-	for i in 750:
+	var phase_at=-1.0
+	var waves=0
+	var volleys=0
+	var broken=0
+	var previous_open=false
+	var previous_wave=false
+	var previous_volley=false
+	for i in 2500:
 		var dir=g.map.step_to(s.p.pos,m.pos)
 		var danger=m.warn>0 or m.get("root_warn",0)>0 or m.get("roar",0)>0 or m.get("stomp",0)>0
 		if style=="react":
@@ -54,12 +61,20 @@ func trial(id,style,offset):
 			if attack!="" and g.spell(attack): costs+=1
 		g.tick(0.02,dir,true)
 		spent+=1
-		if m.hp*2<=m.max_hp: phase=true
+		if not phase and m.hp*2<=m.max_hp:
+			phase=true
+			phase_at=spent*0.02
+		if not previous_open and g.combat.boss.open(m): broken+=1
+		previous_open=g.combat.boss.open(m)
+		if not previous_wave and m.get("echo",0)>0: waves+=1
+		previous_wave=m.get("echo",0)>0
+		if not previous_volley and m.warn>0: volleys+=1
+		previous_volley=m.warn>0
 		if s.p.hp<old_hp: hits+=1
 		old_hp=s.p.hp
 		if s.p.pos.distance_to(start)>25: lost=true; break
 		if m.hp<=0: break
-	print("SIM ",JSON.stringify({"boss":id,"offset":offset,"style":style,"cleared":m.hp==0,"seconds":spent*0.02,"lost":lost,"hp":s.p.hp,"ally_hp":s.x.hp if s.joined else 0,"boss_hp":m.hp,"casts":costs,"hits":hits,"dodges":dodges,"energy":roundi(s.energy),"phase2":phase}))
+	print("SIM ",JSON.stringify({"boss":id,"max_hp":m.max_hp,"offset":offset,"style":style,"cleared":m.hp==0,"seconds":spent*0.02,"lost":lost,"hp":s.p.hp,"ally_hp":s.x.hp if s.joined else 0,"boss_hp":m.hp,"casts":costs,"hits":hits,"dodges":dodges,"energy":roundi(s.energy),"phase2":phase,"phase_s":phase_at,"attacks":volleys,"echo":waves,"openings":broken}))
 
 func _init():
 	for id in ["watcher","briar"]:

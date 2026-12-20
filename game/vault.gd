@@ -66,6 +66,7 @@ func validate_rules(d):
 		for k in ["turn","refuse","until","agenda","clouds","delivery","aid_deadline"]:
 			if typeof(f.get(k)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(f[k]): return false
 		if f.dialog.size()>6: return false
+		if "meet" in f.jobs and (not f.has("meet_deadline") or not f.meet_deadline is float): return false
 		for item in f.dialog:
 			if not item is Dictionary or not item.has_all(["text","time","who","action"]) or not item.text is String or not item.time is int: return false
 		for n in f.rounds.values():
@@ -92,7 +93,7 @@ func validate_people(d):
 		for k in ["mem","known","bag","jobs"]:
 			if not f[k] is Array: return false
 		for j in f.jobs:
-			if j not in ["aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
+			if j not in ["meet","aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		for e in f.mem:
 			if not e is Dictionary or not e.has_all(["place","serial","key","peer","time","result","source","weight"]) or not e.place is Vector2: return false
 		for key in ["work","stuck","at","coin","xp","rations","revision","trips","harvest"]:

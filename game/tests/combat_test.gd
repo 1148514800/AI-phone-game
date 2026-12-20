@@ -166,14 +166,16 @@ func _init():
 	a.elite=true
 	run(0.1)
 	check(a.warn>0 and s.p.hp==100,"elite telegraphs before charging")
-	run(1.16)
-	check(a.get("stomp",0)>0 and s.p.hp==76,"elite rush prepares second strike")
+	run(1.44)
+	check(a.get("stomp",0)>0 and s.p.hp==82,"elite rush prepares second strike")
 	check(a.pos.distance_to(s.p.pos)<1.0,"king stops at the warned strike point")
 	s.p.hurt=0
-	for i in 22: g.tick(0.02,Vector2.ZERO,false)
+	for tick in 48:
+		if a.get("stomp",0)<=0.13: break
+		g.tick(0.02,Vector2.ZERO,false)
 	g.dodge(Vector2.UP)
 	for i in 10: g.tick(0.02,Vector2.UP,false)
-	check(s.p.hp==76 and a.stomp<=0,"dodge avoids stomp")
+	check(s.p.hp==82 and a.stomp<=0,"dodge avoids stomp")
 	reset_field()
 	s.p.pos=Vector2(39,116)
 	a=g.by_id("gate")

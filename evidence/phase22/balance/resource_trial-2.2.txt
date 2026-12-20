@@ -1,0 +1,9 @@
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --headless --path game --script tests/resource_trial.gd
+Exit 0
+SHA-256 script 42dcfb3ee4c3f83496675cb8b899e47b3512afb0499a530bf54fcc24956065e5
+Baseline source archive 38bf9bade39747261304f0b43755af3fc0958f94919c76d6d4dbb5e3bb9f917a
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+SAMPLE {"casts":4,"damage":232,"dodges":0,"energy_5":26,"energy_end":13,"energy_min":0,"hp":100,"meal_used":0,"policy":"spam","seconds":12}
+SAMPLE {"casts":6,"damage":323,"dodges":0,"energy_5":12,"energy_end":0,"energy_min":0,"hp":100,"meal_used":1,"policy":"meal","seconds":12}
+SAMPLE {"casts":0,"damage":0,"dodges":7,"energy_5":23,"energy_end":2,"energy_min":0,"hp":100,"meal_used":0,"policy":"dodge","seconds":12}

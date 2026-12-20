@@ -1,0 +1,10 @@
+02-inn.png -> 03-walk.png background drift px -20 14 normalized correlation 0.7922 zero-offset 0.0174 overlap pixels 107019
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.69 -0.49
+03-walk.png -> 05-resume.png background drift px 0 0 normalized correlation 0.7484 zero-offset 0.7484 overlap pixels 123125
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+ec213d5705e696fe4a7c47b869c92add2b056cbd0999a311f190ade6af8316a4  01-launch-4.png
+4f90176cc437b588a333ebdd6d2d2657a393c67c06f5cc1da54b6886274bb13f  02-inn.png
+e1cd72b892eaee91ed1470fcb0f8622c0187a8aa899b84de37ff58bdda25f6d8  03-walk.png
+c7cb419177abf36e931fa3f9a2105eba199b021fcb82a411934d0d4aa2552ed3  04-back.png
+be4862f6124039710e3ffe741cf541ee440610f2e7e5cb5f6440728488588429  05-resume.png
+51c95231fa4db15c1a61c6ead718709e37b8226fccf4dc5c2590babcc091373a  06-return.png

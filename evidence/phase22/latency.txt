@@ -1,0 +1,6 @@
+Local transport only. No provider, no credentials, no model decisions. Delay seconds [7.722, 11.5]. APK assets cf3daa73a331f546d07a968888c6ba90270c1f42099ab98dcd1fb9676f4065d8
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+HTTP 204 elapsed_ms=7775 ttl=10 active_frames=469 accepted=false
+HTTP 0 elapsed_ms=9497 ttl=10 active_frames=570 accepted=false
+PASS delayed transport and timeout

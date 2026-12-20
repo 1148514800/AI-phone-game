@@ -150,7 +150,7 @@ func repair():
 	check(g.target()[1]==POS.garden_shop[0],"maker location pinned")
 	walk("shop")
 	var boss=g.by_id("briar")
-	for j in 120:
+	for j in 1200:
 		if boss.hp<=0: break
 		if g.s.p.hp<50: g.eat()
 		g.spell("fire")
@@ -214,7 +214,7 @@ func security():
 	check(g.s.garden.mode=="" and not g.chapter._craft(g) and not g.chapter._grow(g),"remote actions rejected")
 	g.s.p.pos=POS.garden_shop[0]
 	check(not g.chapter._craft(g),"no stealing guarded material")
-	stand(54)
+	stand(108)
 	var boss=g.by_id("briar")
 	check(boss.root_warn>0 and boss.patch==g.s.p.pos,"briar marks current ground before impact")
 	g.save()

@@ -1,0 +1,30 @@
+﻿Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+Signer #1 certificate SHA-1 digest: 848ae09bf9a7120dc0d22687bb2827a73697bd03
+Signer #1 certificate MD5 digest: fa7dfd2d4cab0a6fba6c577be57a8717
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 8ed462a29cec3c645a90a8eb1fa73e3c0f614bde760cdd078a770167c37a8e0c
+Signer #1 public key SHA-1 digest: 2e0febc159a6b3654cc52b674cbf056ed2f955ba
+Signer #1 public key MD5 digest: 6d48ca1af815ad32ee8d9a7c3e4b32f6
+package: name='org.mountaintraveler.snowgarden.phase2' versionCode='5' versionName='0.2.2' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'24'
+targetSdkVersion:'35'
+launchable-activity: name='com.godot.game.GodotApp'  label='山外旅人 2' icon=''
+uses-permission: name='android.permission.INTERNET'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+      A: android:glEsVersion(0x01010281)=(type 0x11)0x30000
+      A: android:allowBackup(0x01010280)=(type 0x12)0x0
+        A: android:screenOrientation(0x0101001e)=(type 0x10)0x0
+
+
+Algorithm : SHA256
+Hash      : CF3DAA73A331F546D07A968888C6BA90270C1F42099AB98DCD1FB9676F4065D8

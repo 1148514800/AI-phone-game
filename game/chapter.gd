@@ -21,6 +21,7 @@ func setup(g):
 		boss.root_warn=0.0
 		boss.patch=BRIAR
 		s.monsters.append(boss)
+	for m in s.monsters: g.combat.boss.prepare(m)
 
 func tick(g,dt):
 	var s=g.s
@@ -51,20 +52,24 @@ func _briar(g,m,dt):
 			g.combat._effect(g.s,"shatter",v,0.45)
 			for a in g.combat.boss.targets(g):
 				if v.distance_to(a.pos)<=ROOT_RADIUS and g.clear(v,a.pos):
-					if is_same(a,g.s.p) and g.s.roll<=0: hit=true
-					g.harm(a,21)
-		m.root_cd=2.8
+					var prev=a.hp
+					g.harm(a,17)
+					if a.hp<prev: hit=true
+		m.root_cd=3.0
 		if not hit:
-			g.combat.boss.expose(g,m,1.55)
-			m.cd=maxf(1.55,m.cd)
-	elif m.get("echo",0)<=0 and g.clear(m.pos,g.s.p.pos):
+			g.combat.boss.expose(g,m,g.combat.boss.COUNTER)
+			m.cd=maxf(g.combat.boss.COUNTER,m.cd)
+	elif m.get("echo",0)<=0 and m.warn<=0:
 		m.root_cd-=dt
 		if m.root_cd<=0:
-			m.patch=g.s.p.pos
+			var a=g.combat.boss.pick(g,m)
+			if not g.clear(m.pos,a.pos): return
+			g.combat.boss.lock_target(g,m,a)
+			m.patch=a.pos
 			m.flank=g.combat.boss.furious(m)
 			m.root_axis=m.pos.direction_to(m.patch).orthogonal()
 			if m.root_axis.is_zero_approx(): m.root_axis=Vector2.RIGHT
-			m.root_warn=1.2
+			m.root_warn=g.combat.boss.ROOT
 			g.sound.emit("alert")
 
 # Two rewards, one familiar gesture. No extra combat button.

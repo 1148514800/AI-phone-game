@@ -154,9 +154,11 @@ func _draw():
 	if game.page=="title":
 		title_screen()
 		return
-	if game.page=="": overlay()
+	if game.page=="":
+		overlay()
+		g.radio.draw(self)
 	else: dialog()
-	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["network","pause","desk","invite","exchange"]):
+	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["pause","desk","invite","exchange"]):
 		var width=minf(size.x-60,minf(820,maxf(300,font.get_string_size(game.message,0,-1,22).x+64)))
 		var z=Vector2(center.x,134) if game.page=="" else Vector2(center.x,39)
 		if game.page=="" and g.combat.boss.nearby(g)!=null: z.y=210
@@ -265,7 +267,7 @@ func overlay():
 			text(Vector2(center.x,133),hint,21,PAPER,true)
 	if s.joined:
 		text(Vector2(safe+98,192),game.ai.status_text(),17,JADE,true,true,205)
-		if g.combat.boss.nearby(g)==null and time<g.scout.speech_until and g.scout.last_phrase!="" and s.x.hp>0 and game.remaining<=0:
+		if not g.radio.active(g) and g.combat.boss.nearby(g)==null and time<g.scout.speech_until and g.scout.last_phrase!="" and s.x.hp>0 and game.remaining<=0:
 			var bubble=Vector2(center.x,202)
 			var w=font.get_string_size(g.scout.last_phrase,0,-1,20).x+144
 			box(Rect2(bubble-Vector2(w/2,23),Vector2(w,46)),Color("102e37ed"),19,JADE)
@@ -340,13 +342,16 @@ func title_screen():
 	var shade=Color(0.008,0.084,0.125,0.7)
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	var at=Vector2(maxf(264,size.x*0.2),center.y)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     2 . 1",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     2 . 2",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"你是会用火的旅人。找回消失的山泉。",20,PAPER,true,true)
 	button(at+Vector2(0,172),286,"走进折枝驿","begin",true,72)
 
 func dialog():
+	if game.page=="network":
+		game.link.draw(self)
+		return
 	if game.page in ["exchange","reports"]:
 		game.conversation.draw(self)
 		return
@@ -361,7 +366,7 @@ func dialog():
 	var w=870
 	var content=copy(id)
 	var height=578
-	if not id in ["network","chat","pause"]:
+	if not id in ["chat","pause"]:
 		height=clampi(157+43*content[1].size()+79*ceili(content[2].size()/3.0),338,578)
 	var origin=(center-Vector2(w/2,height/2.0)).round()
 	box(Rect2(origin,Vector2(w,height)),PANEL,22,Color("e7cb9166"),2)
@@ -386,7 +391,7 @@ func dialog():
 	for word in content[1]:
 		text(origin+Vector2(48,y),word,23,PAPER,false,false,w-96)
 		y+=37 if id.begins_with("folk_") else 43
-	if id in ["chat","network"]:
+	if id=="chat":
 		for i in game.fields.size():
 			game.fields[i].position=origin+Vector2(45,193+i*68)
 			game.fields[i].size=Vector2(780,55)
@@ -411,8 +416,6 @@ func copy(id):
 				["切换旅程","book"],["保存并退出","quit"],["继续旅途","close",1]]]
 		"book":
 			return ["切换旅程",["当前记录会保留。两段旅程的收获与约定相互独立。","切换到空记录会从折枝驿重新开始。","下次启动会记住你的选择。"],[["返回","pause"],["前往旅程一" if game.second else "前往旅程二","switch",1]]]
-		"network":
-			return ["人物规划   /   "+game.ai.status_text(),[game.ai.plan_label()+"   ·   仅填游戏令牌，勿填供应商密钥"],[["离线玩","local"],["本机 / USB","usb"],["连接并验证","connect",1]]]
 		"chat":
 			return ["和夏芒商量   /   "+game.ai.status_text(),["可以说「去调查」「掩护我」「守住这里」或「跟我走」。"],[["返回","team"],["发送","send",1]]]
 		"invite":

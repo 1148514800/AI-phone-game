@@ -120,12 +120,7 @@ func scenario():
 	g.unseal("plume")
 	check(not s.field_kit,"guardian protects rare accessory")
 	var foe=g.by_id("watcher")
-	for i in 1050:
-		if foe.hp==0: break
-		if s.p.hp<55 or s.energy<18: g.eat()
-		if s.energy>=48 and s.spell_cd<=0: g.spell("fire" if foe.get("last_spell","")!="fire" else "gale")
-		if foe.warn>0 and foe.warn<0.22: g.dodge(foe.aim.orthogonal())
-		g.tick(.02,g.map.step_to(s.p.pos,foe.pos),true)
+	duel(foe)
 	check(foe.hp==0,"fought and defeated elite")
 	walk(g.Valley.POINTS.plume[0])
 	g.unseal("plume")
@@ -139,6 +134,28 @@ func scenario():
 	check(not g.vault.write(invalid),"invalid logical snapshot rejected")
 	s=reload()
 	check(s.field_kit,"retains last valid after bad snapshot")
+
+func duel(m):
+	var s=g.s
+	for i in 3250:
+		if m.hp<=0 or s.p.pos.distance_to(m.home)>25: break
+		var d=g.map.step_to(s.p.pos,m.pos)
+		var out=m.pos.direction_to(s.p.pos)
+		var dist=m.pos.distance_to(s.p.pos)
+		if out.is_zero_approx(): out=Vector2.DOWN
+		if m.get("roar",0)>0 or m.get("stomp",0)>0:
+			d=out if dist<3.6 else Vector2.ZERO
+		elif m.warn>0 and m.warn<0.45:
+			d=m.aim.orthogonal()
+			if not g.clear(s.p.pos,s.p.pos+2.3*d): d=-d
+		if m.get("echo",0)>0: d=-out
+		if s.p.hp<52 or (s.energy<22 and s.food>1): g.eat()
+		if m.warn>0 and m.warn<0.24 and s.energy>=20: g.dodge(d)
+		if s.p.cast<=0 and s.spell_cd<=0:
+			if m.wet>0: g.spell("bolt")
+			elif m.warn>0 and s.energy>=50: g.cast(false)
+			elif m.get("opening",0)>0 and "gale" in s.skills: g.spell("gale")
+		g.tick(0.02,d,true)
 
 func repeated():
 	var s=setup("bounty")
@@ -161,12 +178,7 @@ func repeated():
 	g.interact("storm")
 	var foe=g.by_id(first)
 	check(walk(foe.home),"second adventure reaches bounty")
-	for i in 1200:
-		if foe.hp==0: break
-		if s.p.hp<56: g.eat()
-		if s.spell_cd<=0 and s.energy>=48: g.spell("fire" if i%2==0 else "bolt")
-		if foe.warn>0 and foe.warn<0.22: g.dodge(foe.aim.orthogonal())
-		g.tick(.02,g.map.step_to(s.p.pos,foe.pos),true)
+	duel(foe)
 	check(s.hunt_state=="won" and not g.bounty(),"elite killed, remote redemption refused")
 	if s.loot.has(first):
 		walk(s.loot[first])

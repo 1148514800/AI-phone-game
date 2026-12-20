@@ -1,0 +1,17 @@
+05-resume.png -> 08-quick.png background drift px 10 0 normalized correlation 0.7952 zero-offset 0.0692 overlap pixels 119825
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -0.35 0.0
+08-quick.png -> 07-console-release.png background drift px -24 113 normalized correlation 0.6214 zero-offset 0.015 overlap pixels 48486
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.83 -3.92
+07-console-release.png -> 09-still.png background drift px 0 0 normalized correlation 0.8752 zero-offset 0.8752 overlap pixels 123125
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+After HOME and reopen under v0.2.1 e7286067dbedfe819216305f781355efebb5e33b64ac39d394447284c8fb1fd3
+Fresh launch after in-place upgrade to v0.2.2 01-launch-5.png e7286067dbedfe819216305f781355efebb5e33b64ac39d394447284c8fb1fd3
+Byte identical True
+e7286067dbedfe819216305f781355efebb5e33b64ac39d394447284c8fb1fd3  01-launch-5.png
+652fe9164a09e016702fbe2aff1e66b4361e78102131d62adb0e420bff7bb288  05-resume.png
+943291e8e93adc6c1fc8c12b062779c68e22bc3bc4a62f0b56a7a55c88d20b7b  07-console-release.png
+c3f178daa98dcc789060762a20eb4c25a4ab6fe9aba2bef2227620e91edded9f  07-held.png
+c8129d3eef1e57811504d9cdd5530e3260173458062d0cfe14b76f0ee5d3893d  08-quick.png
+7f9ebcac07c3a95616036cae7bf5565aebb1f371409f81f460f8083a45922c31  09-still.png
+b200f2e9f32702936e3ab9e9a9968437c5d15e7769975f8ba80cf43812a860c5  held-Screenshot_1797737390.png
+1f5085e1ddf71e1aa5275ba88b39248add6436733762c284fae5da3bcd38e61c  released-Screenshot_1797737394.png
