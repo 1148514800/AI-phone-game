@@ -343,7 +343,7 @@ func title_screen():
 	var shade=Color(0.008,0.084,0.125,0.7)
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	var at=Vector2(maxf(264,size.x*0.2),center.y)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     2 . 3",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     2 . 3 . 1",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"你是会用火的旅人。找回消失的山泉。",20,PAPER,true,true)

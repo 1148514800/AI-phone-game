@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-20T06:28:44.151246+00:00",
+  "endpoint": "https://api.deepseek.com/models",
+  "status": 200,
+  "elapsed_ms": 115,
+  "models": [
+    "deepseek-flash",
+    "deepseek-v4-pro"
+  ]
+}

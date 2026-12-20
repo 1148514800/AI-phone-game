@@ -1,0 +1,107 @@
+Windows graphics release smoke --verbose --quit-after 180. Exit 0.
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Unrecognized output string "misc2" in mapping:
+030000000d0f00000202000000000000,Horipad O Nintendo Switch 2 Controller,a:b1,b:b0,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,misc1:b13,misc2:b14,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b3,y:b2,platform:Windows,
+Unrecognized output string "misc2" in mapping:
+030000000d0f00009601000000000000,Horipad Steam,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:b8,leftx:a0,lefty:a1,misc2:b2,paddle1:b5,paddle2:b15,paddle3:b18,paddle4:b19,rightshoulder:b7,rightstick:b14,righttrigger:b9,rightx:a3,righty:a4,start:b11,x:b3,y:b4,platform:Windows,
+Unrecognized output string "misc2" in mapping:
+030000007e0500006920000000000000,Nintendo Switch 2 Pro Controller,a:b0,b:b1,back:b14,dpdown:b8,dpleft:b10,dpright:b9,dpup:b11,guide:b16,leftshoulder:b12,leftstick:b15,lefttrigger:b13,leftx:a0,lefty:a1~,misc1:b17,misc2:b20,paddle1:b18,paddle2:b19,rightshoulder:b4,rightstick:b7,righttrigger:b5,rightx:a2,righty:a3~,start:b6,x:b2,y:b3,platform:Windows,
+Native OpenGL API detected: 3.3: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+NVAPI: Init OK!
+NVAPI: Profile not found, creating...
+NVAPI: Application not found in profile, creating...
+NVAPI: Error creating application: NVAPI_EXECUTABLE_ALREADY_IN_USE(code -167)
+SDL: Init OK!
+Using "winink" pen tablet driver...
+Shader 'CanvasSdfShaderGLES3' SHA256: 658592d45cbe95639dd9482b69d31e752605a83a1b148e22c9cc56391c26dd83
+Shader 'SkeletonShaderGLES3' SHA256: e272ec892f175c1747fafbcf9ff934935413f92e0c8f57e4476dcf4bcc3640db
+Shader 'ParticlesShaderGLES3' SHA256: 737e30a315322bf93e182340c6173429a76ab5702e1d87328868392fecaee0a3
+Shader 'ParticlesCopyShaderGLES3' SHA256: 349362736b19655c5fa208c139a19aa7500b51e2cab041e8c2d478acbf5e0035
+Shader 'CopyShaderGLES3' SHA256: de3e422eacbc6cecdc6d3c30d723e80d6ea95cf1f485939e5cdf15f8569bfa0f
+Shader 'CubemapFilterShaderGLES3' SHA256: eb44a2334ff52d608ab661ffce5e1ce2d88f46587638058d169541f986dacac4
+Shader 'GlowShaderGLES3' SHA256: e72d1d445007970b67caabc49ecc8c378e928c8cd77299b9dd001bd53662abf6
+Shader 'PostShaderGLES3' SHA256: a8a078f27001384ccab934efa015f51e376e06032bcf69e4a27e924264de6afd
+Shader 'FeedShaderGLES3' SHA256: 023985b7b69af8f000a286e189441a5f1b0fefc1b563ef729bfec5392ceb5ce9
+Shader 'CanvasShaderGLES3' SHA256: a588b32db0c6a3520cb022ed6feb0cf4cb18d34da60e083bf75206b853a02b52
+Shader 'CanvasOcclusionShaderGLES3' SHA256: 41cd9ef2e0586aa69c4916870bc0a28954fd0470a5ec9727a41ad8bbc1a1a51d
+Shader 'SceneShaderGLES3' SHA256: fde56d23fbdddbf35ee226874cb04a31087de63f7045d89bc9de3b4055c8e681
+Shader 'SkyShaderGLES3' SHA256: d3c9c759154cd07cecddaa3019ebedf3a0914b3267dfada520c6e8268ecee9db
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+WASAPI: Activated output_device using IAudioClient3 interface
+WASAPI: wFormatTag = 65534
+WASAPI: nChannels = 2
+WASAPI: nSamplesPerSec = 48000
+WASAPI: nAvgBytesPerSec = 384000
+WASAPI: nBlockAlign = 8
+WASAPI: wBitsPerSample = 32
+WASAPI: cbSize = 22
+WASAPI: mix_rate = 48000
+WASAPI: fundamental_period_frames = 480
+WASAPI: min_period_frames = 480
+WASAPI: max_period_frames = 480
+WASAPI: selected a period frame size of 480
+WASAPI: detected 2 channels
+WASAPI: audio buffer frames: 480 calculated latency: 10ms
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 0
+EDITOR API HASH: 0
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://.godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn
+Loading resource: res://main.gdc
+Loading resource: res://tiles/TilesetNature.png
+Loading resource: res://.godot/imported/TilesetNature.png-0c1130449d1846526da325a2f1b2a6d1.ctex
+Loading resource: res://tiles/TilesetHouse.png
+Loading resource: res://.godot/imported/TilesetHouse.png-aca14e421a4a78ba61b3c652099e362b.ctex
+Loading resource: res://tiles/TilesetElement.png
+Loading resource: res://.godot/imported/TilesetElement.png-3c40e507d25da488b32781f8318f8e27.ctex
+Loading resource: res://tiles/Pipes.png
+Loading resource: res://.godot/imported/Pipes.png-ea2e89d9281c3001f10f8250b48b30c0.ctex
+Loading resource: res://tiles/TilesetFloor.png
+Loading resource: res://.godot/imported/TilesetFloor.png-07e353d5450359ef296d2ef91a422e17.ctex
+Loading resource: res://tiles/TilesetWater.png
+Loading resource: res://.godot/imported/TilesetWater.png-530aeda7e156edcc3ac748631aad3c7a.ctex
+Loading resource: res://actors/mi.png
+Loading resource: res://.godot/imported/mi.png-e2967178fbfa9f2ea82cef5961c0e4b5.ctex
+Loading resource: res://actors/wu.png
+Loading resource: res://.godot/imported/wu.png-e4981c6b6b08496944657451c2b07968.ctex
+Loading resource: res://actors/tao.png
+Loading resource: res://.godot/imported/tao.png-719f2a8d46524305fcb3cec5772def59.ctex
+Loading resource: res://actors/shi.png
+Loading resource: res://.godot/imported/shi.png-356c58439fd0f4c7fbe09cfe94927670.ctex
+Loading resource: res://actors/hero.png
+Loading resource: res://.godot/imported/hero.png-e63d83e4a743e30e23bf6fa28e2fd792.ctex
+Loading resource: res://actors/xia.png
+Loading resource: res://.godot/imported/xia.png-aa1842beaf9513180fe95a3375a2d6c0.ctex
+Loading resource: res://actors/boar.png
+Loading resource: res://.godot/imported/boar.png-5ec3326da32f1371dc46d2d1901eebf1.ctex
+Loading resource: res://actors/thorn.png
+Loading resource: res://.godot/imported/thorn.png-551d2b2c8e6e33186cc10b3e528623b7.ctex
+Loading resource: res://tiles/Chest.png
+Loading resource: res://.godot/imported/Chest.png-dea73cea732a33d31aa08db741934a42.ctex
+Loading resource: res://actors/hero_face.png
+Loading resource: res://.godot/imported/hero_face.png-a16b453c6d54aaa845507c44b2f70088.ctex
+Loading resource: res://actors/xia_face.png
+Loading resource: res://.godot/imported/xia_face.png-1315099c5188cd0d2e5d824c36f0ccd1.ctex
+Loading resource: res://NotoSansSC.ttf
+Loading resource: res://.godot/imported/NotoSansSC.ttf-2b5488dab88333384b5d3721ce81be3e.fontdata
+Loading resource: res://summit.png
+Loading resource: res://.godot/imported/summit.png-37be87ade8af6a2166f68fcfdef32724.ctex
+Loading resource: res://actors/shi_face.png
+Loading resource: res://.godot/imported/shi_face.png-2b49ad6823fd279541061dc60ef574a0.ctex
+Loading resource: res://actors/mi_face.png
+Loading resource: res://.godot/imported/mi_face.png-3e33d0508da3c37dc93afa73e8277775.ctex
+Loading resource: res://actors/wu_face.png
+Loading resource: res://.godot/imported/wu_face.png-de49dd020cc3543ab907fd0076d6c95b.ctex
+Loading resource: res://actors/tao_face.png
+Loading resource: res://.godot/imported/tao_face.png-e21be9f98001e47d1d081f9d0d8cec37.ctex
+Loading resource: res://audio/village.ogg
+Loading resource: res://.godot/imported/village.ogg-be2e63a38270fb01f250caee41021322.oggvorbisstr
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+
+0606d988ca77506aeb9b447d839648287b9b4ff27cbd2856032cc15299a33298

@@ -61,11 +61,14 @@ func council(url):
 		return
 	var callback=func(id,kind,ok):world.council.resolved(world,id,kind,ok)
 	ai.plan_resolved.connect(callback)
+	# Bind the same departure hook as main.gd. Otherwise world.tick() always
+	# chooses locally, leaving only mid-trip field interventions under test.
+	world.plan_request=func(id):return world.council.dispatch(world,ai,id)
 	var selected=[]
 	for i in 10:
 		ai.next_auto=0
 		for j in 250:
-			if world.council.dispatch(world,ai): break
+			if not ai.pending.is_empty() or world.council.dispatch(world,ai): break
 			world.tick(0.04,Vector2.ZERO,false)
 		if ai.pending.is_empty():
 			for j in 150: world.tick(0.04,Vector2.ZERO,false)
@@ -78,6 +81,7 @@ func council(url):
 			selected.append(id)
 		for j in 100: world.tick(0.04,Vector2.ZERO,false)
 		if AI.CAST.keys().all(func(actor):return actor in selected): break
+	world.plan_request=Callable()
 	print("Accelerated Mock council turns=",selected)
 	check(AI.CAST.keys().all(func(id):return id in selected),"Each traveller gets a successful automatic turn in the real council")
 	for id in AI.CAST:

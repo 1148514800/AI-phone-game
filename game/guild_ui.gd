@@ -39,6 +39,7 @@ func action(app,id):
 			if id=="pass_meet":
 				if not b.pass_offer(g,current,bound): app.toast("邀请已经结束","")
 			elif id=="accept_meet" and bound<=0: app.toast("邀请已经结束","")
+			elif id=="escort" and (bound>0 or b.offered(g,current)): app.toast("请查看当前邀请","")
 			elif not b.join(g,current,bound): app.toast("暂时无法结伴，检查距离和行程","")
 		"separate":
 			b.disband(g)
@@ -147,13 +148,14 @@ func panel(ui):
 		var c=o+Vector2(127+j*201,258)
 		var tint=ACCENT[id]
 		var rect=Rect2(c-Vector2(92,134),Vector2(184,268))
-		ui.box(rect,Color("1c424a"),17,Color(tint,0.5 if m.team==id else 0.18))
+		var companion=g.party.id(g)==id
+		ui.box(rect,Color("1c424a"),17,Color(tint,0.5 if companion else 0.18))
 		ui.hits.append([rect,"folk_"+id])
 		portrait(ui,id,c-Vector2(0,71),42)
 		ui.text(c,b.tag(id),26,tint,true)
 		ui.text(c+Vector2(0,34),b.state(g,id),20,ui.PAPER,true,false,161)
 		ui.text(c+Vector2(0,69),g.map.area(b.actor(s,id).pos.y),18,ui.PALE,true)
-		ui.text(c+Vector2(0,104),("与你同行" if m.team==id else "云端 · %d 次"%f.clouds if f.clouds else "传话  ›"),19,tint,true)
+		ui.text(c+Vector2(0,104),("与你同行" if companion else "云端 · %d 次"%f.clouds if f.clouds else "传话  ›"),19,tint,true)
 	ui.button(o+Vector2(899,447),218,"行程动态  "+str(s.dispatch_log.size()),"reports",false,60)
 	var label="暂无委托"
 	if m.commission=="herb": label="陶茵等你送药草" if "herb" in m.pocket else "去西桥采药"
@@ -201,8 +203,10 @@ func copy(g,id):
 	var pack=[]
 	for item in f.bag: pack.append(b.GOODS.get(item,"矿石"))
 	var plan="  ›  ".join(steps) if steps.size() and a.hp>0 else b.state(g,who)
-	if f.stance!="" and f.until>s.clock: plan=g.council.TITLES[f.stance]+"  ·  "+plan
-	var buddy=f.mate if f.mate!="" else ("mi" if who=="shi" else "shi" if who in ["mi","tao"] else "tao")
+	if f.stance!="" and f.until>s.clock and a.hp>0: plan=g.council.TITLES[f.stance]+"  ·  "+plan
+	var partner=b.partner(g,who)
+	if partner!="" and f.jobs and a.hp>0: plan=("与你同行" if partner=="player" else "与"+b.tag(partner)+"同行")+"  ·  "+plan
+	var buddy=partner if partner!="" and partner!="player" else ("mi" if who=="shi" else "shi" if who in ["mi","tao"] else "tao")
 	var lines=[d[2]+"   ·   "+d[3],plan,
 		"%s   生命 %d   口粮 %d   铜钱 %d   历练 %d   %s"%[f.tool,a.hp,f.rations,f.coin,f.xp,"、".join(pack.slice(-3))],
 		"对你 %+d    对%s %+d    已归来 %d 次   ·   %s"%[f.trust.get("player",0)+(s.trust if who=="xia" else 0),b.tag(buddy),f.trust.get(buddy,0),f.trips,f.origin]]
@@ -214,8 +218,8 @@ func copy(g,id):
 		lines.append("记得   "+row)
 	if who=="wu" and "seed" in f.bag: lines.append("我愿意拿霜籽换两块矿石。")
 	elif who=="mi" and "seed" in m.pocket: lines.append("把霜籽留给我，我教你延长霜结。")
-	elif who=="mi" and not f.jobs.is_empty(): lines.append("带好%d份干粮再同行吧。"%[2 if f.trust.get("player",0)<0 else 1])
-	elif not near: lines.append("离你 %d 步。追上后可参与行程。"%a.pos.distance_to(s.p.pos))
+	elif partner=="" and g.party.id(g)=="" and a.hp>0 and s.food<b.food_needed(g,who): lines.append("带好%d份干粮再同行吧。"%b.food_needed(g,who))
+	elif not near: lines.append("离你 %d 步。"%a.pos.distance_to(s.p.pos))
 	opts=[["传话","exchange",1],["旁观行程","observe"],["返回公会","guild"]]
 	if m.team=="" and not (who=="xia" and s.joined): opts.append(["取消追踪" if m.track==who else "追踪位置","track"])
 	if m.team==who: opts.append(["离开队伍","separate"])
@@ -223,11 +227,11 @@ func copy(g,id):
 		lines.append("暂不接受新安排 · 还需 %d 秒"%ceili(maxf(f.refuse,s.get("decline_until",0) if who=="xia" else 0)-s.clock))
 	elif b.offered(g,who):
 		opts=[["传话","exchange"],["这次不去","pass_meet"],["接受邀请","accept_meet",1]]
-		if not b.can_join(g,who): opts.pop_back()
-		return [d[0]+"   /   邀你同行",[plan,"“一起去"+b.LABEL.get(f.mission,"冒险")+"吗？”","邀请还剩 %d 秒，查看时暂停计时。"%ceili(f.invite_until-s.clock)],opts]
+		var route=f.jobs.filter(func(job):return job not in ["meet","pair"]).map(func(job):return b.LABEL[job])
+		return [d[0]+"   /   邀你同行",["  ›  ".join(route),"“一起去"+b.invitation_target(f)+"吗？”","邀请还剩 %d 秒，查看时暂停计时。"%ceili(f.invite_until-s.clock)],opts]
 	elif b.can_join(g,who):
 		opts.append(["加入行程" if f.jobs else "邀约同行","escort",1])
-	if who=="xia" and near and m.team=="" and not s.joined and not g.council.blocked(g,who) and not f.jobs.has("meet") and not (s.sample and not s.paid) and a.pos.distance_to(s.p.pos)<=2.4: opts.append(["邀她同行","invite"])
+	if who=="xia" and b.can_pact(g): opts.append(["邀她同行","invite"])
 	if near and ((who=="wu" and "seed" in f.bag) or (who=="mi" and "seed" in m.pocket) or (who=="xia" and "pipe" in f.known and not s.done.has("pipe"))): opts.append(["换霜籽" if who=="wu" else "分享霜籽" if who=="mi" else "共享笔记","swap",1])
 	if opts.size()>6: opts.remove_at(2)
 	return [d[0]+"   /   "+d[1],lines,opts]

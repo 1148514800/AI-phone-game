@@ -1,0 +1,124 @@
+extends RefCounted
+# The server admits two people at once per world. Both use the same
+# validation code, but have independent HTTP lifetimes and request IDs.
+const COOLDOWN=60000
+const MAX_PLANS=5
+const MAX_QUEUE=3
+var second
+var queue=[]
+var plan_times=[]
+var quiet_until=0
+
+func setup(primary):
+	second=primary.get_script().new()
+	primary.add_child(second)
+	second.outcomes=primary.outcomes
+	second.reply.connect(func(line): primary.reply.emit(line))
+	second.plan_resolved.connect(func(id,kind,ok):
+		if ok:
+			primary.source=second.source
+			primary.failure=""
+			primary.last_request_id=second.last_request_id
+			primary.last_action=second.last_action
+			primary.last_kind=second.last_kind
+			primary.last_actor=second.last_actor
+			primary.last_say=second.last_say
+			primary.last_receipt=second.last_receipt.duplicate()
+		primary.plan_resolved.emit(id,kind,ok))
+
+func reset(reason):
+	queue.clear()
+	second.invalidate(reason)
+	second.url=""
+	second.token=""
+	second.mode=""
+	second.trouble=0
+	second.next_auto=0
+	second.last_receipt={}
+	second.last_say=""
+	second.last_request_id=""
+
+func prepare(primary):
+	if second.pending.is_empty():
+		for key in ["url","token","mode","model_name","supports_plans","supports_dialog","source"]:
+			second.set(key,primary.get(key))
+
+func active(primary,id):
+	for lane in [primary,second]:
+		if lane.pending.get("actor_id","")==id: return true
+	return false
+
+func queued(id):
+	return queue.any(func(row):return row.actor==id)
+
+func available(primary,manual):
+	if primary.mode=="": return null
+	prepare(primary)
+	for lane in [primary,second]:
+		if lane.pending.is_empty() and (manual or lane.ready_for_plan()): return lane
+	return null
+
+func planning(primary):
+	var now=Time.get_ticks_msec()
+	if now<quiet_until or queue.any(func(row):return not active(primary,row.actor)): return null
+	while plan_times and now-plan_times[0]>=COOLDOWN: plan_times.pop_front()
+	if plan_times.size()>=MAX_PLANS: return null
+	return available(primary,false)
+
+func dispatched():
+	var now=Time.get_ticks_msec()
+	plan_times.append(now)
+	quiet_until=now+1450
+
+func launch(lane,g,id,line):
+	if not lane.request_plan(id,g,line,"chat"): return false
+	if g.s.folk[id].jobs.is_empty() and g.party.id(g)!=id:
+		g.guild.pending[id]=g.s.clock+9.0
+	return true
+
+func team_snapshot(g,id):
+	return [g.party.id(g),g.guild.partner(g,id),g.s.market.commission]
+
+func ask(primary,g,id,line):
+	if queued(id): return "busy"
+	var lane=available(primary,true)
+	if lane!=null and not active(primary,id) and queue.is_empty():
+		return "sent" if launch(lane,g,id,line) else "invalid"
+	if queue.size()>=MAX_QUEUE: return "busy"
+	queue.append({"actor":id,"line":line,"world":g.s.world,"team":team_snapshot(g,id),"until":Time.get_ticks_msec()+6000})
+	return "queued"
+
+func failure(primary,lane,reason):
+	if reason in ["quota","auth","upstream_auth","bad_source"]:
+		var message=lane.failure
+		primary.invalidate()
+		primary.offline(message if message!="" else "请重新验证")
+	elif reason=="upstream_rate":
+		quiet_until=maxi(quiet_until,Time.get_ticks_msec()+30000)
+	elif lane.source=="fallback" and primary.mode!="":
+		primary.failure=lane.failure
+		primary.source="fallback"
+
+func poll(primary,g):
+	for lane in [primary,second]:
+		if lane.pending.is_empty(): continue
+		var request=lane.pending.request_id
+		lane.poll(g)
+		if lane.pending.is_empty() and primary.outcomes and primary.outcomes.back().id==request:
+			var result=primary.outcomes.back()
+			if result.reason!="ok": failure(primary,lane,result.reason)
+	if primary.mode=="":
+		queue.clear()
+		return
+	for entry in queue.duplicate():
+		if entry.world!=g.s.world or entry.until<=Time.get_ticks_msec():
+			queue.erase(entry)
+			primary.reply.emit("未发出 · "+g.guild.tag(entry.actor)+"还在忙，请稍后再试")
+		elif entry.team!=team_snapshot(g,entry.actor):
+			queue.erase(entry)
+			primary.reply.emit(g.guild.tag(entry.actor)+" · 同行或委托有变，消息未发出")
+		elif not active(primary,entry.actor):
+			var lane=available(primary,true)
+			if lane==null: continue
+			queue.erase(entry)
+			if not launch(lane,g,entry.actor,entry.line): primary.reply.emit("情形已变，消息未发出")

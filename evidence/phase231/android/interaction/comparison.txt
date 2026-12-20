@@ -1,0 +1,40 @@
+07-ready.png -> 08-quick.png background drift px 11 0 normalized correlation 0.8043 zero-offset 0.0795 overlap pixels 91521
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -0.38 0.0
+08-quick.png -> 09-walk.png background drift px -11 1 normalized correlation 0.7021 zero-offset 0.0761 overlap pixels 90919
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.38 -0.03
+09-walk.png -> 10-two-held.png background drift px -21 2 normalized correlation 0.836 zero-offset 0.0342 overlap pixels 86387
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.73 -0.07
+10-two-held.png -> 11-release.png background drift px -77 8 normalized correlation 0.8205 zero-offset 0.025 overlap pixels 62351
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 2.67 -0.28
+08-quick.png -> 11-release.png background drift px -109 11 normalized correlation 0.6898 zero-offset 0.0037 overlap pixels 51193
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 3.78 -0.38
+11-release.png -> 12-still.png background drift px 0 0 normalized correlation 0.8931 zero-offset 0.8931 overlap pixels 95932
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+13-return.png -> 14-west.png background drift px 41 -5 normalized correlation 0.8043 zero-offset 0.0214 overlap pixels 77081
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -1.42 0.17
+14-west.png -> 15-double.png background drift px 104 -11 normalized correlation 0.7861 zero-offset 0.0171 overlap pixels 52578
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -3.61 0.38
+15-double.png -> 16-hold.png background drift px 21 -2 normalized correlation 0.7819 zero-offset 0.0351 overlap pixels 86387
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -0.73 0.07
+16-hold.png -> 17-up.png background drift px 21 -2 normalized correlation 0.7775 zero-offset 0.0155 overlap pixels 86387
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -0.73 0.07
+17-up.png -> 18-stop.png background drift px 0 0 normalized correlation 0.8648 zero-offset 0.8648 overlap pixels 95932
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+c829f82d765ea82a302236f72098df6ad7337563a73afeb7c37141483ee875f1  07-ready.png
+932183317bd82ef5e54d88834171c74cbae8d79567b341a2b012fb25ddbba0c6  08-quick.png
+57f8dc88a4bb10de64b7c8b44c0f37ad5c864dbdbdd789bf86528db035cb7241  09-walk.png
+d755a539cd65fdac1da7a27644014736d4703dae836efeea6c2e4847cdb44a5e  10-two-held.png
+77f083c4e268e3f0a39dd88897c1e97bfadd16c099491d0a32c220897570a0c0  11-release.png
+b2ad515a76ce4eb8f245d9119268ae2a15b2990675e4b4ca3e8e95a16a28255f  12-still.png
+4dc3dfa954acfabb9cd87ff63bfee3cc8d936e0440a1a698af8e439b3c6d8ec5  13-return.png
+dd4b216cf20678c1b4ba2e4296eac02fd664e3203a7604fe42e25133701266b5  14-west.png
+86b2e67794fba691f03a71589e3faf6b8eb73bec6e1a312aaf16f7629f4979b6  15-double.png
+2fc4c003265d8dfcacee61ca979b012bf6c22a6294bb26c38bdee4a24d2cbcdd  16-hold.png
+2d0f4372aa6020af31d9672291252bf722ba166b846d60134e9e25e1dd15839b  17-up.png
+f6c571465099b050ba78c0584cb74e0295cfe7e2d6108f87436912e9b886c35d  18-stop.png
+42ce8421386163caa1fb6c1730057256ffa6539aed06f0f9f68bd8ebeca3d1d2  48-board.png
+799c278b6e8e06189b768442f72af34674b79ea18b445940ca18beabb7d229e0  49-shi.png
+4280b5704404144b267e66b466d64fa79793ed3c976bd702c4aa132b2d9b27c7  50-guild.png
+777bcb5dbb909e9541079ad729c5565853797b6ed87a025c2f043102a64ddc1e  51-xia.png
+4280b5704404144b267e66b466d64fa79793ed3c976bd702c4aa132b2d9b27c7  52-guild.png
+31ac86614012559cad514b491f93af66a6714a8e78c80c2ad6f04218ce89f744  53-tao.png

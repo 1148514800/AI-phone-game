@@ -69,12 +69,39 @@ func actor(s,id):
 func tag(id):
 	return PEOPLE[id][0] if id in PEOPLE else "旅人"
 
+func partner(g,id):
+	if g.party.id(g)==id: return "player"
+	var s=g.s
+	var mate=s.folk[id].mate
+	if id not in ["shi","mi"] or mate!=("mi" if id=="shi" else "shi"): return ""
+	if s.folk[mate].mate!=id or g.party.id(g)==mate: return ""
+	for who in [id,mate]:
+		var f=s.folk[who]
+		if actor(s,who).hp<=0 or f.lost or not f.jobs or f.jobs[0] not in ["forage","report"]: return ""
+	return mate
+
+func food_needed(g,id):
+	if id!="mi": return 0
+	return 2 if g.s.folk.mi.trust.get("player",0)<0 else 1
+
+func can_pact(g):
+	var s=g.s
+	return _available(g,"xia") and not (s.sample and not s.paid) and not s.folk.xia.jobs.has("meet") and g.in_reach(s.x.pos,2.5)
+
+func _available(g,id):
+	var s=g.s
+	if id not in IDS or s.p.hp<=0 or g.party.id(g)!="" or g.council.blocked(g,id): return false
+	var f=s.folk[id]
+	return actor(s,id).hp>0 and not f.lost and f.mate=="" and not pending.has(id) and s.food>=food_needed(g,id)
+
 func state(g,id):
 	var f=g.s.folk[id]
-	if actor(g.s,id).hp<=0: return "负伤求援"
+	if actor(g.s,id).hp<=0: return "负伤求援" if g.party.id(g)==id else "负伤包扎"
 	if id=="xia" and g.s.joined: return "和你同行"
 	if g.s.market.team==id and f.stance=="wait" and g.s.clock<f.until: return "等你会合"
 	if g.s.market.team==id and f.jobs.is_empty(): return "和你同行"
+	if f.mate!="" and partner(g,id)==f.mate: return "与"+tag(f.mate)+"同行"
+	if offered(g,id): return "邀你同行"
 	if g.council.blocked(g,id) and f.jobs.is_empty(): return "暂不出发"
 	if pending.has(id): return "考虑路线"
 	if f.jobs.is_empty(): return "暂不出发" if f.last=="decline" else "驿站休整"
@@ -242,10 +269,13 @@ func reset_xia(g):
 	f.revision+=1
 	f.agenda+=1
 	f.jobs=[]
+	f.stance=""
+	f.until=0.0
 	f.meet_deadline=0.0
 	f.invite_until=0.0
 	f.at=maxf(f.at,g.s.clock+12)
 	f.work=0.0
+	if g.s.joined: _cancel_meetings(g)
 	refresh(g)
 
 func advance(g,f):
@@ -262,8 +292,33 @@ func advance(g,f):
 func close_pair(g,id):
 	var f=g.s.folk[id]
 	if f.mate!="":
-		g.s.folk[f.mate].mate=""
+		var mate=g.s.folk.get(f.mate,{})
 		f.mate=""
+		f.agenda+=1
+		if mate.get("mate","")==id:
+			mate.mate=""
+			mate.agenda+=1
+		g.save_next=true
+
+func _skip_pair(g,f):
+	if f.jobs and f.jobs[0]=="pair": advance(g,f)
+	else: f.jobs.erase("pair")
+
+func _cancel_meetings(g):
+	for other in IDS:
+		var f=g.s.folk[other]
+		if f.jobs and f.jobs[0]=="meet": advance(g,f)
+
+# Older saves can contain both a player escort and an AI pair. Keep the
+# player's agreement and each traveller's actual route, without a new reward.
+func restore_relations(g):
+	for id in IDS:
+		var f=g.s.folk[id]
+		if f.mate!="" and partner(g,id)!=f.mate: close_pair(g,id)
+		if id==g.s.market.team: _skip_pair(g,f)
+		if not f.jobs or f.jobs[0]!="meet": continue
+		if not meeting(g,id): advance(g,f)
+		elif offered(g,id): g.radio.update(g,id,"invite")
 
 func stop_team(g,id):
 	if g.s.market.team==id:
@@ -272,6 +327,7 @@ func stop_team(g,id):
 		g.s.market.track=""
 		var f=g.s.folk[id]
 		f.stance=""
+		f.until=0.0
 		if f.jobs.is_empty() or actor(g.s,id).hp<=0:
 			f.jobs=["sleep"]
 			f.work=0.0
@@ -309,6 +365,9 @@ func run_job(g,id,dt):
 	var a=actor(s,id)
 	var job=f.jobs[0]
 	var market=s.market
+	if job=="pair" and market.team==id:
+		advance(g,f)
+		return
 	if job=="meet" and not meeting(g,id):
 		advance(g,f)
 		return
@@ -346,9 +405,11 @@ func run_job(g,id,dt):
 	if job=="pair":
 		var other="mi" if id=="shi" else "shi"
 		var h=s.folk[other]
-		if not h.jobs.is_empty() and h.jobs[0]=="pair" and h.work>0 and a.pos.distance_to(actor(s,other).pos)<2:
+		if market.team!=other and h.jobs and h.jobs[0]=="pair" and h.work>0 and actor(s,other).hp>0 and not h.lost and a.pos.distance_to(actor(s,other).pos)<2:
 			f.mate=other
 			h.mate=id
+			f.agenda+=1
+			h.agenda+=1
 			remember(g,id,"pair","和"+tag(other)+"组队去西桥",other)
 			remember(g,other,"pair","和"+tag(id)+"组队去西桥",id)
 			announce(g,"mi","你开路，我冻住拦路的兽。")
@@ -396,6 +457,7 @@ func run_job(g,id,dt):
 		stop_team(g,id)
 		close_pair(g,id)
 	elif job=="report":
+		close_pair(g,id)
 		if id!="tao" and (a.pos.distance_to(actor(s,"tao").pos)>3.3 or not g.clear(a.pos,actor(s,"tao").pos) or s.folk.tao.coin<1):
 			if f.work<18: return
 			return fail(g,id,"陶茵不在，物资留在身上")
@@ -455,11 +517,11 @@ func run_job(g,id,dt):
 			market.patch-=1
 			f.harvest=market.season
 			f.bag.append("herb")
-			if f.mate!="" and actor(s,f.mate).pos.distance_to(a.pos)<=3 and "herb" in s.folk[f.mate].bag:
+			if f.mate!="" and partner(g,id)==f.mate and actor(s,f.mate).pos.distance_to(a.pos)<=3 and "herb" in s.folk[f.mate].bag:
 				var mate=f.mate
+				close_pair(g,id)
 				remember(g,id,"share","与"+tag(mate)+"分采药草，记下西桥路线",mate,2)
 				remember(g,mate,"share","与"+tag(id)+"分采药草，记下西桥路线",id,2)
-				close_pair(g,id)
 		if job=="garden":
 			if s.garden.lost: return fail(g,id,"失冷后无活株，另找寒苔")
 			if not "cutting" in f.bag: f.bag.append("cutting")
@@ -543,6 +605,7 @@ func tick(g,dt):
 		var f=s.folk[id]
 		var a=actor(s,id)
 		a.walk=false
+		if f.mate!="" and partner(g,id)!=f.mate: close_pair(g,id)
 		if id!="xia":
 			for k in ["cd","swing","cast","hurt"]: a[k]=maxf(0,a[k]-dt)
 		if not f.jobs.is_empty() and f.jobs[0]=="meet" and not meeting(g,id):
@@ -568,13 +631,42 @@ func tick(g,dt):
 		watch=""
 		g.notice.emit("身边有危险，已回到旅人身边","alert")
 
+# A detour may precede the original mission. The offer describes the actual
+# first destination after provisioning, excluding the solo AI rendezvous.
+func affordable(f,mission):
+	var need=2 if mission=="seed" else 1
+	return f.coin>=maxi(0,need-f.rations)
+
+func viable(g,f):
+	# Check the actual stops, including detours, immediately before joining.
+	for job in f.jobs:
+		match job:
+			"forage":
+				if g.s.market.patch<=0: return false
+			"seed":
+				if g.s.market.owner!="": return false
+			"garden":
+				if g.s.garden.lost: return false
+			"supply":
+				if g.s.camp_stock>=3 or (f.rations<1 and not "buy" in f.jobs): return false
+			"buy":
+				if not affordable(f,f.mission): return false
+	return true
+
+func invitation_target(f):
+	for i in range(1,f.jobs.size()):
+		var job=f.jobs[i]
+		if job in ["buy","pair"]: continue
+		return LABEL[job] if job in ROUTES and job not in ["sleep","remedy"] else ""
+	return ""
+
 # The travel timeout stops on arrival. An offer then has a separate,
 # absolute game-time deadline, including combat and time spent out of reach.
 func meeting(g,id):
 	var s=g.s
-	if s.p.hp<=0 or s.joined or s.market.team!="" or g.council.blocked(g,id): return false
+	if not _available(g,id): return false
 	var f=s.folk[id]
-	if f.lost or f.jobs.size()<2 or f.jobs[0]!="meet" or actor(s,id).hp<=0: return false
+	if not f.jobs or f.jobs[0]!="meet" or invitation_target(f)=="" or not viable(g,f): return false
 	if f.invite_until>0: return s.clock<f.invite_until and g.in_reach(actor(s,id).pos,3.2)
 	return s.clock<f.meet_deadline
 
@@ -583,11 +675,10 @@ func offered(g,id):
 
 func can_join(g,id):
 	var s=g.s
-	if id not in IDS or s.p.hp<=0 or s.joined or s.market.team!="" or g.council.blocked(g,id): return false
-	if not g.in_reach(actor(s,id).pos,3.2) or actor(s,id).hp<=0: return false
+	if not _available(g,id) or not g.in_reach(actor(s,id).pos,3.2): return false
 	var f=s.folk[id]
-	if f.lost or pending.has(id) or (id=="mi" and s.food<(2 if f.trust.get("player",0)<0 else 1)): return false
 	if f.jobs.is_empty(): return id!="xia"
+	if not viable(g,f): return false
 	if f.jobs[0]=="meet": return offered(g,id)
 	return f.jobs[0] not in ["sleep","report","aid","cook","remedy"]
 
@@ -604,11 +695,12 @@ func join(g,id,offer=0.0):
 	if not can_join(g,id): return false
 	var s=g.s
 	var f=s.folk[id]
-	if offer>0 and (not offered(g,id) or f.invite_until!=offer): return false
+	if offer!=0.0 and (not offered(g,id) or f.invite_until!=offer): return false
 	var old=s.duplicate(true)
 	s.navigation="auto"
 	s.market.team=id
-	if not f.jobs.is_empty() and f.jobs[0]=="meet": advance(g,f)
+	_cancel_meetings(g)
+	_skip_pair(g,f)
 	f.agenda+=1
 	f.revision+=1
 	var follow=f.jobs.is_empty()
@@ -617,7 +709,7 @@ func join(g,id,offer=0.0):
 	var ok=g.commit(old,"","与"+tag(id)+"结伴 · "+("一起出发" if follow else "跟上队伍，一起回驿"))
 	refresh(g)
 	if ok:
-		g.radio.dismiss_invite(id)
+		g.radio.dismiss_invite()
 		g.radio.update(g,id,"join")
 	return ok
 
@@ -628,7 +720,9 @@ func disband(g):
 	var old=s.duplicate(true)
 	stop_team(g,id)
 	remember(g,id,"leave","旅人提前离开队伍","player")
-	g.commit(old,"","已分开行动")
+	var ok=g.commit(old,"","已分开行动")
+	refresh(g)
+	return ok
 
 func goal(g):
 	var s=g.s

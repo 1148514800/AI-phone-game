@@ -1,4 +1,4 @@
-"""Windows desktop tests for Phase 2.3. No accounts, device or external network needed."""
+"""Windows desktop tests for Phase 2.3.1. No accounts, device or external network needed."""
 from pathlib import Path
 import hashlib
 import datetime
@@ -11,11 +11,11 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-output = Path('evidence/phase23')
+output = Path('evidence/phase231')
 output.mkdir(exist_ok=True,parents=True)
 engine = Path('tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe')
 python = Path('tmp/gateway/.venv/Scripts/python.exe')
-apk = Path('dist/Phase2.3/MountainTraveler-Phase2.3.apk')
+apk = Path('dist/Phase2.3.1/MountainTraveler-Phase2.3.1.apk')
 session = [datetime.datetime.now().astimezone().isoformat(), platform.platform()]
 failures = []
 
@@ -43,7 +43,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-for script, marker in [('party23_test','PARTY23 pass=92 fail=0'), ('phase23_test','PHASE23 pass=69 fail=0'), ('long_walk','PASS long route with supply stops'), ('phase22_test','PHASE22 pass=36 fail=0'), ('vault_test', 'PASS recovery'), ('expedition_test', 'TOTAL pass=97 fail=0'),
+for script, marker in [('relations231_test','RELATIONS231 pass=38 fail=0'), ('dispatch231_test','DISPATCH231 pass=27 fail=0'), ('party23_test','PARTY23 pass=92 fail=0'), ('phase23_test','PHASE23 pass=69 fail=0'), ('long_walk','PASS long route with supply stops'), ('phase22_test','PHASE22 pass=36 fail=0'), ('vault_test', 'PASS recovery'), ('expedition_test', 'TOTAL pass=97 fail=0'),
                        ('combat_test', 'COMBAT pass=37 fail=0'),
                        ('experience_test','EXPERIENCE pass=44 fail=0'),
                        ('slot_test','SLOT failures=0'),
@@ -51,6 +51,8 @@ for script, marker in [('party23_test','PARTY23 pass=92 fail=0'), ('phase23_test
     test(script, [engine,'--path','game','--headless','--script',f'tests/{script}.gd'], marker)
 test('storage', [engine,'--path','game','--headless','--script','../tools/android_link/fallback.gd'],'PASS session-only fallback')
 test('gateway', [python,'-m','unittest','discover','-s','gateway','-v'], 'Ran 16 tests')
+test('pool231',[sys.executable,'tools/pool231.py'],'PASS independent loopback requests')
+test('gateway231',[python,'-m','unittest','gateway.check_phase231','-v'],'Ran 4 tests')
 test('gateway23',[python,'-m','unittest','gateway.check_phase23','-v'],'Ran 5 tests')
 test('cloud20', [sys.executable,'tools/cloud20.py'],'PASS Cloud20 offline')
 test('cloud21',[sys.executable,'tools/cloud21_guard.py'],'PASS Cloud21 offline')

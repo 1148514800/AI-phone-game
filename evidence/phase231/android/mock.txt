@@ -1,0 +1,10 @@
+2026-12-20T14:44:05.371+08:00 Listening on loopback. Mock only.
+2026-12-20T14:44:05.377+08:00 app.py sha256 31f8a4cb69bb1f0bd93be9c98993d9a6cceb9663d3bccd314b7f4d08fd575a04
+2026-12-20T14:44:05.379+08:00 ledger.py sha256 f96220c4c72d8bc06541b88a1c4c3471aac14d688840e47f740bdf3bae37c10a
+2026-12-20T14:45:22.132+08:00 MOCK GET /v1/status 200
+2026-12-20T14:46:17.790+08:00 MOCK GET /v1/status 200
+2026-12-20T14:46:45.595+08:00 MOCK POST /v1/plan 200
+2026-12-20T14:46:45.600+08:00 MOCK shi chat with_player True actual_partner_is_player True consistent True
+2026-12-20T14:46:50.207+08:00 MOCK POST /v1/plan 200
+2026-12-20T14:46:50.218+08:00 MOCK tao plan with_player False actual_partner_is_player False consistent True
+2026-12-20T14:50:14.871+08:00 Stopped

@@ -24,51 +24,90 @@ func remember(id,question,answer,origin):
 func context(id):
 	return threads.get(id,[]).duplicate(true)
 
-func show(g,id,source,say,verb,seconds=7.0,reply=false):
+func dismiss_message():
+	if not card.get("invite",false): card.clear()
+
+func dismiss_invite(id=""):
+	if card.get("invite",false) and (id=="" or card.id==id): card.clear()
+
+func _valid(g,item):
+	var id=item.id
+	if item.get("invite",false):
+		return g.guild.offered(g,id) and item.until==g.s.folk[id].invite_until
+	if item.get("join",false) and (g.party.id(g)!=id or g.guild.actor(g.s,id).hp<=0): return false
+	return item.get("agenda",-1) in [-1,g.s.folk[id].agenda]
+
+func _queue(g,item):
+	var id=item.id
+	waiting=waiting.filter(func(other):return other.id!=id or (other.reply and not item.reply))
+	item.expires=g.s.clock+12.0
+	waiting.append(item)
+
+# Only the live meeting owns an acceptance button. Ordinary replies can wait
+# behind it, but they must never reset the absolute arrival deadline.
+func _invite(g,id):
+	if not g.guild.offered(g,id): return
+	var f=g.s.folk[id]
+	if card.get("reply",false) and not card.get("invite",false) and card.until>g.s.clock and card.id!=id:
+		_queue(g,card)
+	waiting=waiting.filter(func(item):return item.id!=id or item.reply)
+	card={"id":id,"source":"现场","line":"一起去吗？我会在这里等你。","verb":"邀你去"+g.guild.invitation_target(f),
+		"until":f.invite_until,"invite":true,"reply":true}
+
+func show(g,id,source,say,verb,seconds=7.0,reply=false,joining=false):
 	var s=g.s
 	if say.is_empty(): return
 	if not reply and previous.get(id,"")==say and next_signal>s.clock: return
+	if not card.is_empty() and not _valid(g,card): card.clear()
+	var item={"id":id,"source":source,"line":say,"verb":verb,"reply":reply,"until":s.clock+seconds,"join":joining,
+		"agenda":-1 if reply and verb=="交谈" else s.folk[id].agenda}
+	if card.get("invite",false):
+		if reply or source in ["云端","模拟"]: _queue(g,item)
+		return
 	# A slow planning response can land while the player is reading a letter.
 	# Keep one current decision per person, without overwriting a direct reply.
 	waiting=waiting.filter(func(item): return item.id!=id or (reply and verb=="交谈"))
+	if reply and card.get("reply",false) and card.id!=id and card.until>s.clock and source in ["云端","模拟"]:
+		_queue(g,item)
+		card.until=minf(card.until,s.clock+2.5)
+		return
 	if not reply and card.get("reply",false) and card.until>s.clock:
 		if source in ["云端","模拟"]:
-			waiting.append({"id":id,"source":source,"line":say,"verb":verb,"expires":s.clock+12})
-			if not card.get("invite",false): card.until=minf(card.until,s.clock+2.25)
+			_queue(g,item)
+			card.until=minf(card.until,s.clock+2.25)
 		return
-	card={"id":id,"source":source,"line":say,"verb":verb,"until":s.clock+seconds,"reply":reply}
+	card=item
 	previous[id]=say
 	next_signal=s.clock+8
 
-func dismiss_invite(id):
-	if card.get("invite",false) and card.id==id: card.clear()
-
 func tick(g):
-	if card.get("invite",false) and not g.guild.offered(g,card.id): card.clear()
+	if not card.is_empty() and (not _valid(g,card) or card.until<=g.s.clock): card.clear()
+	if not card.get("invite",false):
+		for id in g.guild.IDS:
+			if g.s.folk[id].invite_until>g.s.clock and g.guild.offered(g,id):
+				_invite(g,id)
+				break
 	if waiting.is_empty() or card.get("until",0)>g.s.clock: return
 	while not waiting.is_empty():
 		var item=waiting.pop_front()
-		if item.expires<g.s.clock: continue
-		show(g,item.id,item.source,item.line,item.verb,5.0)
+		if item.expires<=g.s.clock or not _valid(g,item): continue
+		show(g,item.id,item.source,item.line,item.verb,5.0,item.reply,item.get("join",false))
 		break
 
 func update(g,id,verb):
 	var s=g.s
-	var f=s.folk[id]
 	var b=g.guild
+	if verb=="invite":
+		_invite(g,id)
+		return
 	var close=g.in_reach(b.actor(s,id).pos,7) or b.watch==id or s.market.team==id
 	if not close and verb not in ["cancel_aid","donate"]: return
-	var cases={"pair":"西口碰头了。你开路，我盯住桥边。","share":"药草分好了，回柜台去。","donate":"拿着，留点力气应付下一波。","cancel_aid":"咱们错过了，我先回原路。","invite":"我到了。要和我一起走一段吗？","supply":"火塘添了一份干粮，路上记得取。","join":"路上互相照应，走散了我会等你。","remedy":"我把采回的药草做成了药，受伤了就回驿。"}
+	var cases={"pair":"西口碰头了。你开路，我盯住桥边。","share":"药草分好了，回柜台去。","donate":"拿着，留点力气应付下一波。","cancel_aid":"咱们错过了，我先回原路。","supply":"火塘添了一份干粮，路上记得取。","join":"路上互相照应，走散了我会等你。","remedy":"我把采回的药草做成了药，受伤了就回驿。"}
 	if verb in cases:
-		show(g,id,"现场",cases[verb],b.state(g,id),5.2,verb in ["invite","donate"])
-		if verb=="invite":
-			card.invite=true
-			card.until=f.invite_until
-			card.verb="邀你去"+b.LABEL.get(f.mission,"冒险")
-			card.line="一起去吗？我会在这里等你。"
+		show(g,id,"现场",cases[verb],b.state(g,id),5.2,verb=="donate",verb=="join")
 
 func active(g):
-	return not card.is_empty() and card.until>g.s.clock and (g.guild.watch=="" or g.guild.watch==card.id) and (not card.get("invite",false) or (g.guild.offered(g,card.id) and card.until==g.s.folk[card.id].invite_until))
+	return not card.is_empty() and card.until>g.s.clock and (g.guild.watch=="" or g.guild.watch==card.id) and _valid(g,card)
 
 func draw(ui):
 	var g=ui.g

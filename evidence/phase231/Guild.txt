@@ -1,0 +1,41 @@
+Godot desktop movie. Scripted touch input and local rules.
+Test driver SHA256 36e168202de3ae81c42a5836892fb5962ec395db0df5e3798a6d8b39d70b3d96
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --script tests/letters_run.gd --resolution 1280x720 --disable-vsync --fixed-fps 30 --quit-after 9500 --write-movie tmp\ph231\Guild.avi
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+supplies c01-route hp=100 xia=82 food=3 energy=100
+scene c01-route t=3.6 p=(39.0, 120.0) x=(42.0, 118.0) page=map
+supplies c02-orders hp=100 xia=82 food=3 energy=100
+scene c02-orders t=3.7 p=(39.0, 120.0) x=(42.0, 118.0) page=map
+supplies c03-find hp=100 xia=82 food=3 energy=100
+scene c03-find t=3.7 p=(39.0, 120.0) x=(42.0, 118.0) page=map
+supplies c04-faces hp=100 xia=82 food=3 energy=100
+scene c04-faces t=3.8 p=(39.0, 120.0) x=(42.0, 118.0) page=guild
+supplies c05-send hp=100 xia=82 food=3 energy=100
+scene c05-send t=3.8 p=(39.0, 120.0) x=(42.0, 118.0) page=exchange
+supplies c09-road hp=100 xia=82 food=3 energy=100
+scene c09-road t=5.3 p=(39.0, 120.0) x=(42.0, 118.0) page=
+supplies c06-observe hp=100 xia=82 food=3 energy=100
+scene c06-observe t=11.4 p=(39.0, 120.0) x=(42.0, 118.0) page=
+supplies c07-letters hp=100 xia=82 food=3 energy=100
+scene c07-letters t=21.2 p=(39.0, 120.0) x=(42.0, 118.0) page=reports
+supplies c08-reply hp=100 xia=82 food=3 energy=100
+scene c08-reply t=21.2 p=(39.0, 120.0) x=(42.0, 118.0) page=exchange
+supplies c10-link hp=100 xia=82 food=3 energy=100
+scene c10-link t=21.3 p=(39.0, 120.0) x=(42.0, 118.0) page=network
+PASS local guild interaction, five speakers, tracking and physical pace. frames=1181
+--------------------------------------------------------------------------------
+Done recording movie at path: tmp\ph231\Guild.avi
+1182 frames at 30 FPS (movie length: 00:00:39:12), recorded in 00:00:20 (195% of real-time speed).
+CPU render time: 0.97 seconds (average: 0.82 ms/frame)
+GPU render time: 0.29 seconds (average: 0.25 ms/frame)
+Encoding time: 9.87 seconds (average: 8.35 ms/frame)
+--------------------------------------------------------------------------------
+
+ffmpeg -hide_banner -loglevel error -xerror -y -threads 3 -i tmp\ph231\Guild.avi -vcodec libx264 -threads 5 -preset veryfast -crf 20 -pix_fmt yuv420p -acodec aac -b:a 144k -movflags +faststart dist\Phase2.3.1\Guild.mp4
+ffmpeg -hide_banner -loglevel error -xerror -threads 5 -i dist\Phase2.3.1\Guild.mp4 -f null -
+PASS MP4 decode, A/V length, frame count, 10 PNGs.
+SHA256 0c870377a2fb0ba1eb07c07911e99aaae91eab639d1d0a641762fd7fe6bc031e  Guild.mp4

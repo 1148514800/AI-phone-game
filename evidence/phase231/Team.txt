@@ -1,0 +1,33 @@
+Godot desktop movie. Scripted touch input and local rules.
+Test driver SHA256 6fe61bb4cf4d66d71ef4ad937bfaf0d5b11c8a38f396d055d6e1bf168edfc1bc
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --script tests/team23_run.gd --resolution 1280x720 --disable-vsync --fixed-fps 30 --quit-after 9500 --write-movie tmp\ph231\Team.avi
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+supplies d01-hire hp=100 xia=82 food=3 energy=100
+scene d01-hire t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=folk_shi
+supplies d02-follow hp=100 xia=82 food=3 energy=100
+scene d02-follow t=2.9 p=(36.21228, 116.7189) x=(42.0, 118.0) page=
+supplies d03-ask hp=100 xia=82 food=3 energy=100
+scene d03-ask t=14.8 p=(36.11283, 117.319) x=(42.0, 118.0) page=exchange
+supplies d04-arrival hp=100 xia=82 food=3 energy=100
+scene d04-arrival t=16.4 p=(36.11283, 117.319) x=(42.0, 118.0) page=
+supplies d05-offer hp=100 xia=82 food=3 energy=100
+scene d05-offer t=16.5 p=(36.11283, 117.319) x=(42.0, 118.0) page=folk_wu
+supplies d06-escort hp=100 xia=82 food=3 energy=100
+scene d06-escort t=22.9 p=(23.01577, 104.6954) x=(42.0, 118.0) page=
+PASS touch follow, disband, local meeting, confirmation and persisted escort. frames=862 shots=6
+--------------------------------------------------------------------------------
+Done recording movie at path: tmp\ph231\Team.avi
+863 frames at 30 FPS (movie length: 00:00:28:23), recorded in 00:00:19 (147% of real-time speed).
+CPU render time: 1.15 seconds (average: 1.33 ms/frame)
+GPU render time: 0.24 seconds (average: 0.27 ms/frame)
+Encoding time: 8.33 seconds (average: 9.65 ms/frame)
+--------------------------------------------------------------------------------
+
+ffmpeg -hide_banner -loglevel error -xerror -y -threads 3 -i tmp\ph231\Team.avi -vcodec libx264 -threads 5 -preset veryfast -crf 20 -pix_fmt yuv420p -acodec aac -b:a 144k -movflags +faststart dist\Phase2.3.1\Team.mp4
+ffmpeg -hide_banner -loglevel error -xerror -threads 5 -i dist\Phase2.3.1\Team.mp4 -f null -
+PASS MP4 decode, A/V length, frame count, 6 PNGs.
+SHA256 e0fcd6965c777e68f08bd962017dface552efd14ba280db3a01705650a3ddd1c  Team.mp4

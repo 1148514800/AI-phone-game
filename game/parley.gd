@@ -15,16 +15,15 @@ func action(app,id):
 			if line.is_empty() or line.to_lower().contains("sk-") or (ai.token!="" and line.contains(ai.token)):
 				app.toast("请填写给人物的话，勿输入密钥或令牌。","")
 				return true
-			if not ai.pending.is_empty() and (ai.pending.context.get("kind")=="chat" or ai.pending.context.trigger=="chat"):
-				app.toast("上一封还没回，稍等片刻。","")
+			var state=ai.pool.ask(ai,g,who,line) if ai.supports_dialog else "local"
+			if state in ["busy","invalid"]:
+				app.toast("还有消息在等候，请稍后再发。" if state=="busy" else "暂时无法发送。","")
 				return true
 			app.show_page("")
-			g.radio.card.clear()
-			if ai.supports_dialog and ai.request_plan(who,g,line,"chat"):
-				if g.s.folk[who].jobs.is_empty() and not (who=="xia" and s.joined) and s.market.team!=who: g.guild.pending[who]=g.s.clock+14.0
-				app.toast("已传给"+g.guild.tag(who)+"，可以继续走。","click")
-			else:
-				g.council.local_chat(g,who,line)
+			g.radio.dismiss_message()
+			if state=="local": g.council.local_chat(g,who,line)
+			elif state=="queued": app.toast("已排队 · "+g.guild.tag(who)+"稍后答复","click")
+			else: app.toast("已传给"+g.guild.tag(who)+"，可以继续走。","click")
 	return true
 
 func draw(ui):

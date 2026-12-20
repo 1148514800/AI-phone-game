@@ -52,6 +52,7 @@ func _ready():
 	second=FileAccess.file_exists(last) and FileAccess.get_file_as_string(last)=="2"
 	g=Game.new(snapshot_path+("-second" if second else ""))
 	add_child(ai)
+	ai.start_pool()
 	add_child(land)
 	add_child(hud)
 	add_child(music)
@@ -90,6 +91,8 @@ func on_resolved(id,kind,ok):
 	g.council.resolved(g,id,kind,ok)
 
 func on_event(prompt):
+	# Immediate threats and nearby interactions are handled by scouting locally.
+	if ai.supports_dialog: return
 	if ai.ready_for_plan() and ai.pending.is_empty() and g.together(8):
 		g.brain_busy=ai.request(g,prompt,true)
 
@@ -225,9 +228,8 @@ func _process(delta):
 	if paused: return
 	link.tick(ai,Time.get_ticks_msec())
 	remaining=maxf(0,remaining-delta)
-	if page=="exchange" and not ai.pending.is_empty() and ai.pending.context.get("kind")=="chat": ai.poll(g)
+	if page in ["","exchange","guild","reports"] or page.begins_with("folk_"): ai.pool.poll(ai,g)
 	if page=="":
-		ai.poll(g)
 		g.council.tick(g,ai)
 		g.brain_busy=ai.party_busy()
 		facing=direction()
@@ -285,6 +287,9 @@ func _input(e):
 
 func action(id):
 	var s=g.s
+	if id=="invite" and not g.guild.can_pact(g):
+		show_page("folk_xia")
+		return
 	if id=="chat":
 		board.current="xia"
 		show_page("exchange")
@@ -293,7 +298,7 @@ func action(id):
 		if g.radio.active(g):
 			board.current=g.radio.card.id
 			var invite=g.radio.card.get("invite",false)
-			g.radio.card.clear()
+			g.radio.dismiss_message()
 			show_page("folk_"+board.current if invite else "exchange")
 		return
 	if g.guild.watch!="" and not id in ["guild","watch_end","close"]: return
@@ -334,6 +339,10 @@ func action(id):
 		"pledge": share=not share
 		"limit": limit=20 if limit==35 else 35
 		"join":
+			if not g.guild.can_pact(g):
+				show_page("folk_xia")
+				toast("夏芒目前无法组队，请查看行程。","")
+				return
 			if g.meet(true if s.paid else share,limit):
 				show_page("")
 				remaining=0.0
@@ -344,14 +353,14 @@ func action(id):
 		"team":
 			if s.joined: show_page("team")
 			elif s.market.team!="" or not s.folk.xia.jobs.is_empty(): show_page("folk_"+(s.market.team if s.market.team!="" else "xia"))
-			elif g.in_reach(s.x.pos,2.4) and not g.council.blocked(g,"xia"): show_page("invite")
+			elif g.guild.can_pact(g): show_page("invite")
 			else: show_page("folk_xia")
 		"leave":
-			ai.invalidate()
+			ai.cancel_actor("xia")
 			g.leave()
 			show_page("")
 		"follow","hold","assist","retreat","cover","scout","gather":
-			ai.invalidate()
+			ai.cancel_actor("xia")
 			g.order(id)
 			show_page("")
 		"withdraw":
@@ -359,7 +368,7 @@ func action(id):
 			show_page("")
 			g.retreat(false)
 		"handle":
-			ai.invalidate()
+			ai.cancel_actor("xia")
 			show_page("")
 			g.turn_handle("p")
 			if s.mode=="assist": s.mode="follow"
@@ -384,7 +393,7 @@ func action(id):
 			ai.request(g,text)
 			if not ai.pending.is_empty(): toast("夏芒正在考虑，行动照常","")
 		"cancel":
-			ai.invalidate()
+			ai.cancel_actor("xia")
 			s.ai_cool=s.clock+6.0
 			toast("已取消协商","")
 		"mute":

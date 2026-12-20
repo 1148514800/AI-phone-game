@@ -1,0 +1,4 @@
+Last pause before in-place update 50c9b6fecdf672b27c3ef0a6ea4b531d62b9b357853fe03fe86687b0cdf1bdc5
+First pause after in-place update 50c9b6fecdf672b27c3ef0a6ea4b531d62b9b357853fe03fe86687b0cdf1bdc5 01-launch-4.png
+Byte identical True
+50c9b6fecdf672b27c3ef0a6ea4b531d62b9b357853fe03fe86687b0cdf1bdc5  01-launch-4.png

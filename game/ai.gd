@@ -1,5 +1,5 @@
 extends Node
-# One shared, nonblocking channel. HTTP callbacks cannot mutate gameplay.
+# One nonblocking channel per in-flight actor. Only the main loop applies replies.
 const ACTIONS=["decline","follow","hold","retreat","rescue","assist","scout","gather","cover"]
 const CAST={"xia":"夏芒","mi":"弥朔","wu":"乌澈","shi":"石遥","tao":"陶茵"}
 const TARGETED=["scout","gather","cover"]
@@ -54,6 +54,25 @@ func summary():
 signal reply(text)
 signal plan_resolved(actor,kind,ok)
 
+var pool
+
+func start_pool():
+	if pool==null:
+		pool=preload("res://request_pool.gd").new()
+		pool.setup(self)
+
+func flights():
+	var items=[]
+	if not pending.is_empty(): items.append(pending)
+	if pool!=null and not pool.second.pending.is_empty(): items.append(pool.second.pending)
+	return items
+
+func cancel_actor(id):
+	if pending.get("actor_id","")==id: cancel_current("cancelled")
+	if pool!=null:
+		if pool.second.pending.get("actor_id","")==id: pool.second.invalidate()
+		pool.queue=pool.queue.filter(func(e):return e.actor!=id)
+
 func status_text():
 	match source:
 		"checking": return "正在验证网关"
@@ -67,7 +86,7 @@ func ready_for_plan():
 	return pending.is_empty() and not mode.is_empty() and Time.get_ticks_msec()>=next_auto
 
 func party_busy():
-	return not pending.is_empty() and (pending.context.trigger!="journey" or (pending.actor_id=="xia" and pending.context.get("kind","")=="chat"))
+	return flights().any(func(q):return q.context.trigger!="journey" or (q.actor_id=="xia" and q.context.get("kind","")=="chat"))
 
 func plan_label():
 	if mode=="": return "填域名和令牌，或在下栏粘贴连接码"
@@ -76,6 +95,10 @@ func plan_label():
 	return scope+(" · "+provider.left(28) if provider!="" else "")
 
 func invalidate(reason="cancelled"):
+	if pool!=null: pool.reset(reason)
+	cancel_current(reason)
+
+func cancel_current(reason):
 	var abandoned=pending
 	if not abandoned.is_empty(): note_result(abandoned,reason)
 	clear_channel()
@@ -270,14 +293,14 @@ func request(g,message,automatic=false):
 	return dispatch(g,"xia",str(s.plan),s.events.size(),context)
 
 func dispatch(g,id,plan,version,context):
-	invalidate("replaced")
+	cancel_current("replaced")
 	server_reason=""
 	chat_serial=g.s.folk[id].get("dialog_version",0) if context.get("kind","")=="chat" and g.s.has("folk") else -1
 	started=Time.get_ticks_msec()
 	if context.trigger!="chat" and context.get("kind")!="chat": next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
-	# The gateway may spend eleven seconds on a decision. Leave room for
-	# transport on mobile. Combat events still use the original deadline.
-	var ttl=13 if context.trigger=="journey" and mode=="cloud" else 8
+	# Bound slow decisions. Tactical choices have the shortest useful life.
+	var ttl=8
+	if context.trigger=="journey" and mode=="cloud": ttl=6 if context.get("kind")=="field" else 9
 	pending={"world_id":g.s.world,"actor_id":id,"request_id":Crypto.new().generate_random_bytes(12).hex_encode(),
 		"plan_id":plan,"save_epoch":epoch,"version":version,"ttl":ttl,"context":context.duplicate(true)}
 	deadline=Time.get_ticks_msec()+ttl*1000
@@ -357,12 +380,17 @@ func invalid_reason(g,r):
 		# Ordinary speech has no authority over the route. The same conversation
 		# can survive a task completing, but never a newer reply or another world.
 		if kind=="chat" and r.action=="talk" and chat_serial>=0:
+			if live.status.get("actual_partner","")!=pending.context.status.get("actual_partner",""): return "plan_changed"
+			if (live.status.get("life",1)<=0)!=(pending.context.status.get("life",1)<=0): return "plan_changed"
 			if g.s.folk[who].dialog_version!=chat_serial: return "plan_changed"
 		elif live.revision!=pending.version: return "plan_changed"
 		if r.action=="decline":
 			if g.s.has("folk") and g.council.blocked(g,who): return "refused"
 			return ""
 		if not live.options.has(r.action) or live.options[r.action]!=pending.context.options[r.action]: return "action_changed"
+		if r.action.begins_with("invite_") or r.action=="meet_up":
+			if live.status.traveller.task!=pending.context.status.traveller.task: return "action_changed"
+		if kind=="field" and r.action in ["screen","break"] and live.status.get("engagement",{}).get("enemy","")!=pending.context.status.get("engagement",{}).get("enemy",""): return "action_changed"
 		return ""
 	if not g.s.joined or g.s.x.hp<=0 or str(g.s.plan)!=pending.plan_id: return "plan_changed"
 	if g.s.events.size()!=pending.version and g.s.events.slice(pending.version).any(func(e):return e.xia):

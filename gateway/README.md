@@ -1,4 +1,4 @@
-# 山外旅人的规划网关 · Phase 2.3
+# 山外旅人的规划网关 · Phase 2.3.1
 
 游戏默认离线。连接后，石遥、弥朔、乌澈、夏芒和陶茵可以轮流请求模型选择路线、途中调整、向玩家提议或回答问题。人物会带上自己的目标、性格、物资、附近危险、同伴能力、关系与相关记忆。即使没和玩家组队也能主动发起。寻路、战斗、实际交易、发现归属和保存均在本地执行。
 
@@ -96,7 +96,7 @@ $py = 'tmp/gateway/.venv/Scripts/python.exe'
 & $py -m pip install -r gateway/requirements.txt
 $env:MT_MODE = 'mock'
 & $py -m unittest discover -s gateway -v
-& $py -m unittest gateway.check_phase20 gateway.check_phase21 gateway.check_phase23 -v
+& $py -m unittest gateway.check_phase20 gateway.check_phase21 gateway.check_phase23 gateway.check_phase231 -v
 & $py -m uvicorn app:app --app-dir gateway --host 127.0.0.1 --port 8787 --workers 1
 ```
 
@@ -113,6 +113,19 @@ $env:MT_MODE = 'mock'
 
 兼容 Chat Completions 接口的不同模型可在服务端切换。模型需能按提示输出 JSON 对象并返回非流式 usage。切换时同时调整服务地址、模型、计价和下列兼容参数，重新启动后在游戏内重新验证。客户端不能指定上游地址、模型或费率。
 
+2.3.1 使用 DeepSeek 官方端点时，在服务端的 `cloud.json` 中设置以下四项。其余必填项沿用模板，按实际账户填写凭据和价格。
+
+```json
+{
+  "MT_CHAT_URL": "https://api.deepseek.com/chat/completions",
+  "MT_MODEL": "deepseek-flash",
+  "MT_THINKING": "disabled",
+  "MT_REASONING_EFFORT": "low"
+}
+```
+
+在 `api.deepseek.com` 上，后两项也是网关默认值。网关会在同一个请求中传入 `"thinking":{"type":"disabled"}` 和 `"reasoning_effort":"low"`。这说明网关发出了哪些参数。供应商是否接受该型号、如何处理推理设置，需结合实际响应与用量核对。握手、账本和回执中的型号均取自服务端请求配置，供应商可能回传不同的型号名。
+
 | 环境变量 | 设置 |
 | --- | --- |
 | MT_MODE | `cloud`。默认 `mock` 不访问供应商 |
@@ -121,7 +134,7 @@ $env:MT_MODE = 'mock'
 | MT_PROVIDER_KEY | 仅由服务端进程读取的供应商密钥 |
 | MT_OUTPUT_FIELD | 默认 `max_tokens`，也可用 `max_completion_tokens`，二者都限制为 240 |
 | MT_JSON_OBJECT | 默认 `1` 传入 JSON 对象输出约束。兼容端点不支持此参数时填 `0`，仍会严格校验返回的 JSON |
-| MT_REASONING_EFFORT | 可选 `none`、`minimal` 或 `low`。仅当兼容端点支持此参数时设置。设置后取代 thinking.type，模型端可忽略或拒绝此字段。默认留空。分发前用低额度账户检查响应和真实用量 |
+| MT_REASONING_EFFORT | 可选 `none`、`minimal` 或 `low`。在 api.deepseek.com 上关闭思考时默认传 `low`。其他域名默认不传，显式设置后仅发送该参数，省略 thinking.type |
 | MT_THINKING | 可选 `enabled` 或 `disabled`，仅限认识 thinking.type 的端点。api.deepseek.com 默认 disabled，其他域名默认不传 |
 | MT_INPUT_USD、MT_OUTPUT_USD | 每百万输入和输出 token 的美元数，按实际费率填写。若仅有示例费率，账本金额只能作为估算 |
 | MT_CACHED_USD | 每百万命中缓存 token 的美元数，默认使用输入价 |
@@ -196,8 +209,9 @@ $godot = '.\tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe'
 - 同行协商使用 trigger=event 或 chat。允许 scout 勘察、gather 采集、cover 掩护、assist 操作绞盘、rescue 救援、follow 跟随、hold 守位、retreat 先行返驿和 decline 保持当前计划。勘察、采集和掩护还需匹配在场对象 ID。
 - v2 云响应带 receipt，记录 request_id、模型、输入、输出、缓存、推理 token 与估算纳美元。来自供应商 usage 与服务端账本，模型文本不提供这些计量字段。客户端只在已通过 cloud 握手、收到有效回执、提议通过本地检查后显示真实云端。Mock 不返回云用量。
 - 中文对白允许提问、数字和回忆。网关筛除明显伪造的交接、奖励与代码式内容。此类筛查不能理解所有自然语言，文本不直接写入事实或人物背包。
-- 2.3 云端五人请求 ttl=13 时，网关最多等待 11 秒，留出传输时间。2.2 的 ttl=10 请求仍最多等待 8 秒。模拟请求和夏芒即时事件仍最多 8 秒。网关将可复用连接保留 30 秒，精简提示和空字段，保留目标、记忆、对话和全部合法选项。出现 `invite_路线` 或 `meet_up` 选项时，模型可决定邀约、独行或拒绝。实际组队仍需玩家同意。
-- 每人最多一个高层请求，同账户同一世界最多两个并发。手动商量优先，可能取消尚未执行的自动提议。已送达上游的请求即使取消也可能计费。五人规划明确拒绝后保留 35 秒游戏时间，旧夏芒协商入口保留 32 秒。救援等即时应对照常执行。
+- 云端五人请求 ttl=13 时，网关最多等待 11 秒，留出传输时间。2.2 的 ttl=10 请求仍最多等待 8 秒。模拟请求和夏芒即时事件仍最多 8 秒。网关将可复用连接保留 30 秒。
+- 网关精简空字段和标准邀约中重复的说明，保留目标、记忆、对话、全部合法选项和额外条件。`status.traveller.task` 表示旅人的委托，人物可以参考它判断是否同路。出现 `invite_路线` 或 `meet_up` 选项时，模型可决定邀约、独行或拒绝。实际组队仍需玩家同意。
+- 每人最多一个高层请求，同账户同一世界最多两个并发。2.3.1 优先调度待发对话。两位人物可并行，同一人物保持先后顺序。自动提议每滚动 60 秒最多五次，手动消息也计入服务端限额。已送达上游的请求即使取消也可能计费。五人规划明确拒绝后保留 35 秒游戏时间，旧夏芒协商入口保留 32 秒。救援等即时应对照常执行。
 - SQLite 按账户和请求 ID 防重，发送上游前预留次数与额度，成功收到 usage 后依据设置的单价结算。提议被拒时仍按实际用量结算。无 usage 的超时和异常保留原预留，需对照供应商账单。角色存档无法重置账本。费用按整数纳美元计算，推理 token 应包含在输出并按同价收费。预留输入取提示词 UTF-8 字节数加 512，输出限制 240。估算无法代替供应商账单与硬上限。
 - 账本不保存正文或密钥。可在受控服务端用以下只读查询核对。charge 为空表示尚无有效用量回执。
 

@@ -60,7 +60,7 @@ func play():
 	await tap("watch_end")
 	await tick(29)
 	var stored=g.vault.restore()
-	if not stored.market.elixir or stored.folk.shi.trust.get("player",0)<1 or stored.folk.shi.trust.get("mi",0)<1: fail("no lasting influence")
+	if not stored.market.elixir or stored.folk.shi.trust.get("player",0)<1 or stored.folk.shi.trust.get("mi",0)!=0 or stored.folk.mi.trust.get("shi",0)!=0: fail("escort must credit the real teammate only")
 	print("PASS field co-op: followed active expedition, met and worked with companion, completed real supply order, watched third traveller. ",g.s.folk.shi.trust," herbs=",g.s.market.herbs," frames=",frames)
 	app.queue_free()
 	await process_frame

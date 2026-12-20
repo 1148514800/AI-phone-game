@@ -1,0 +1,831 @@
+[
+  {
+    "version": "2.3",
+    "assets": 139,
+    "requests": 18,
+    "adopted": 17,
+    "accepted_by_actor": {
+      "mi": 4,
+      "shi": 6,
+      "tao": 1,
+      "wu": 2,
+      "xia": 4
+    },
+    "attempts": {
+      "plan": 1,
+      "field": 11,
+      "chat": 6
+    },
+    "reasons": {
+      "ok": 17,
+      "action_changed": 1
+    },
+    "auto_peak_per_min": 5,
+    "autonomous": {
+      "shi": 4,
+      "mi": 3,
+      "wu": 1,
+      "xia": 3
+    },
+    "gateway_ms": {
+      "p50": 485.5,
+      "p90": 648,
+      "maximum": 796
+    },
+    "client_ms": {
+      "p50": 597.0,
+      "p90": 770,
+      "maximum": 919
+    },
+    "upstream_ms": {
+      "p50": 477.09,
+      "p90": 639.83,
+      "maximum": 787.64
+    },
+    "header_ms": {
+      "p50": 102.04499999999999,
+      "p90": 185.84,
+      "maximum": 210.88
+    },
+    "chat_ms": {
+      "p50": 603.5,
+      "p90": 770,
+      "maximum": 770
+    },
+    "usage": {
+      "prompt": 10117,
+      "completion": 392,
+      "reasoning": 0,
+      "cached": 0,
+      "charge_nusd": 3505500
+    },
+    "saved": true,
+    "journeys": [
+      {
+        "actor": "shi",
+        "id": "e738ccf219f095982bd2f672",
+        "choice": "invite_forage",
+        "text": "旅人同去西桥采药，分担风险？",
+        "task": "forage",
+        "decided": 2.9,
+        "join": 3.33,
+        "returned": 26.21,
+        "food": [
+          3,
+          4
+        ]
+      },
+      {
+        "actor": "xia",
+        "id": "ee6a0caa53d55764095cc660",
+        "choice": "meet_up",
+        "text": "同路去回水铜管查证，可愿同行？",
+        "task": "pipe",
+        "decided": 38.48,
+        "join": 43.58,
+        "returned": 88.01,
+        "food": [
+          4,
+          5
+        ]
+      }
+    ],
+    "observed": [
+      {
+        "id": "e738ccf219f095982bd2f672",
+        "s": 2.0,
+        "actor": "shi",
+        "kind": "plan",
+        "options": [
+          "forage",
+          "survey",
+          "botany",
+          "invite_forage",
+          "invite_survey",
+          "invite_botany",
+          "decline"
+        ],
+        "gateway_ms": 796,
+        "client_ms": 919,
+        "reason": "ok",
+        "choice": "invite_forage",
+        "text": "旅人同去西桥采药，分担风险？",
+        "prior_turns": 0
+      },
+      {
+        "id": "969097df11fcaf389f051fee",
+        "s": 14.0,
+        "actor": "mi",
+        "kind": "field",
+        "options": [
+          "push",
+          "cautious",
+          "decline"
+        ],
+        "gateway_ms": 479,
+        "client_ms": 591,
+        "reason": "ok",
+        "choice": "cautious",
+        "text": "先吃粮，再慢行戒备去药圃。",
+        "prior_turns": 0
+      },
+      {
+        "id": "a12dec43220133389054cb8b",
+        "s": 26.01,
+        "actor": "wu",
+        "kind": "field",
+        "options": [
+          "push",
+          "cautious",
+          "survey_stop",
+          "gather_stop",
+          "decline"
+        ],
+        "gateway_ms": 626,
+        "client_ms": 741,
+        "reason": "ok",
+        "choice": "push",
+        "text": "先到花台，抢先取籽。",
+        "prior_turns": 0
+      },
+      {
+        "id": "a2698f2cb2d3509123cb1bb2",
+        "s": 34.01,
+        "actor": "shi",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "survey",
+          "botany",
+          "decline"
+        ],
+        "gateway_ms": 492,
+        "client_ms": 603,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "刚跟弥朔去了西桥药圃，路熟，暂无险。",
+        "prior_turns": 0
+      },
+      {
+        "id": "c03b8bc5db31892b9819e541",
+        "s": 35.21,
+        "actor": "mi",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "garden",
+          "botany",
+          "decline"
+        ],
+        "gateway_ms": 495,
+        "client_ms": 604,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "先保育种庭，山下靠霜结省水。",
+        "prior_turns": 0
+      },
+      {
+        "id": "ee6a0caa53d55764095cc660",
+        "s": 38.03,
+        "actor": "xia",
+        "kind": "field",
+        "options": [
+          "meet_up",
+          "push",
+          "cautious",
+          "survey_stop",
+          "gather_stop",
+          "decline"
+        ],
+        "gateway_ms": 341,
+        "client_ms": 473,
+        "reason": "ok",
+        "choice": "meet_up",
+        "text": "同路去回水铜管查证，可愿同行？",
+        "prior_turns": 0
+      },
+      {
+        "id": "140db7a0f0921a2d8772411f",
+        "s": 50.03,
+        "actor": "shi",
+        "kind": "field",
+        "options": [
+          "survey",
+          "botany",
+          "decline"
+        ],
+        "gateway_ms": 395,
+        "client_ms": 508,
+        "reason": "ok",
+        "choice": "survey",
+        "text": "先查北门水槽，稳当些。",
+        "prior_turns": 0
+      },
+      {
+        "id": "943ddd408f23e0a9b2daec3a",
+        "s": 54.01,
+        "actor": "wu",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "push",
+          "cautious",
+          "turn_back",
+          "decline"
+        ],
+        "gateway_ms": 428,
+        "client_ms": 505,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "目标是抢先拿到霜籽，刚打退棘藤，正赶去花台。",
+        "prior_turns": 0
+      },
+      {
+        "id": "389618b8013985eb8975ae41",
+        "s": 62.05,
+        "actor": "mi",
+        "kind": "field",
+        "options": [
+          "push",
+          "cautious",
+          "survey_stop",
+          "decline"
+        ],
+        "gateway_ms": 534,
+        "client_ms": 637,
+        "reason": "ok",
+        "choice": "cautious",
+        "text": "先吃粮再慢行，籽要紧。",
+        "prior_turns": 0
+      },
+      {
+        "id": "d7acfffecec49e079cf2bd54",
+        "s": 68.01,
+        "actor": "xia",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "break",
+          "screen",
+          "push",
+          "cautious",
+          "wait",
+          "decline"
+        ],
+        "gateway_ms": 648,
+        "client_ms": 770,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "只查过回水铜管，接下来返驿交付。",
+        "prior_turns": 0
+      },
+      {
+        "id": "2ffa5f40c4032495acb2364f",
+        "s": 74.06,
+        "actor": "xia",
+        "kind": "field",
+        "options": [
+          "push",
+          "cautious",
+          "wait",
+          "decline"
+        ],
+        "gateway_ms": 585,
+        "client_ms": 719,
+        "reason": "ok",
+        "choice": "cautious",
+        "text": "溪谷路淡，慢行返驿交付为要。",
+        "prior_turns": 0
+      },
+      {
+        "id": "93a79a720af6068e4016c15c",
+        "s": 84.01,
+        "actor": "tao",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "watch",
+          "decline"
+        ],
+        "gateway_ms": 424,
+        "client_ms": 538,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "干粮有，最缺药草和补水。",
+        "prior_turns": 0
+      },
+      {
+        "id": "5a6f77ba2ab370e918a6b584",
+        "s": 86.08,
+        "actor": "shi",
+        "kind": "field",
+        "options": [
+          "botany",
+          "decline"
+        ],
+        "gateway_ms": 600,
+        "client_ms": 735,
+        "reason": "ok",
+        "choice": "botany",
+        "text": "火塘近，采寒苔最稳妥。",
+        "prior_turns": 0
+      },
+      {
+        "id": "9c7b797a15a3ae474aea30cf",
+        "s": 98.09,
+        "actor": "tao",
+        "kind": "field",
+        "options": [
+          "push",
+          "cautious",
+          "decline"
+        ],
+        "gateway_ms": 431,
+        "client_ms": 541,
+        "reason": "action_changed",
+        "choice": "",
+        "text": "",
+        "prior_turns": 0
+      },
+      {
+        "id": "e35da338854a3c6906a36b3a",
+        "s": 102.01,
+        "actor": "shi",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "push",
+          "cautious",
+          "decline"
+        ],
+        "gateway_ms": 533,
+        "client_ms": 635,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "路熟才敢去，火塘寒苔得先探明。",
+        "prior_turns": 1
+      },
+      {
+        "id": "9ccffb86e503969d31eca32f",
+        "s": 110.09,
+        "actor": "mi",
+        "kind": "field",
+        "options": [
+          "push",
+          "cautious",
+          "decline"
+        ],
+        "gateway_ms": 340,
+        "client_ms": 467,
+        "reason": "ok",
+        "choice": "cautious",
+        "text": "先吃口粮，慢行返驿交付种子",
+        "prior_turns": 0
+      },
+      {
+        "id": "ed273ea00efbef32880f7af0",
+        "s": 122.11,
+        "actor": "xia",
+        "kind": "field",
+        "options": [
+          "push",
+          "cautious",
+          "survey_stop",
+          "gather_stop",
+          "decline"
+        ],
+        "gateway_ms": 452,
+        "client_ms": 572,
+        "reason": "ok",
+        "choice": "cautious",
+        "text": "先吃粮，再慢行去旧维护簿。",
+        "prior_turns": 0
+      },
+      {
+        "id": "dec422cd65d4e02aaf849054",
+        "s": 134.11,
+        "actor": "shi",
+        "kind": "field",
+        "options": [
+          "push",
+          "cautious",
+          "decline"
+        ],
+        "gateway_ms": 408,
+        "client_ms": 529,
+        "reason": "ok",
+        "choice": "cautious",
+        "text": "慢些走，收好药草，留神西桥方向。",
+        "prior_turns": 0
+      }
+    ]
+  },
+  {
+    "version": "2.3.1",
+    "assets": 141,
+    "requests": 17,
+    "adopted": 17,
+    "accepted_by_actor": {
+      "mi": 3,
+      "shi": 4,
+      "tao": 4,
+      "wu": 3,
+      "xia": 3
+    },
+    "attempts": {
+      "plan": 6,
+      "field": 5,
+      "chat": 6
+    },
+    "reasons": {
+      "ok": 17
+    },
+    "auto_peak_per_min": 5,
+    "autonomous": {
+      "shi": 2,
+      "mi": 2,
+      "wu": 2,
+      "xia": 2,
+      "tao": 3
+    },
+    "gateway_ms": {
+      "p50": 472,
+      "p90": 706,
+      "maximum": 996
+    },
+    "client_ms": {
+      "p50": 596,
+      "p90": 847,
+      "maximum": 1119
+    },
+    "upstream_ms": {
+      "p50": 462.8,
+      "p90": 697.57,
+      "maximum": 968.36
+    },
+    "header_ms": {
+      "p50": 88.75,
+      "p90": 138.85,
+      "maximum": 330.33
+    },
+    "chat_ms": {
+      "p50": 494.5,
+      "p90": 736,
+      "maximum": 736
+    },
+    "usage": {
+      "prompt": 9628,
+      "completion": 378,
+      "reasoning": 0,
+      "cached": 768,
+      "charge_nusd": 3116208
+    },
+    "saved": true,
+    "journeys": [
+      {
+        "actor": "xia",
+        "id": "e13308d76799fe975ed3dcef",
+        "choice": "invite_note",
+        "text": "旅人去西桥，可同去查旧维护簿",
+        "task": "note",
+        "decided": 28.62,
+        "join": 29.23,
+        "returned": 86.17,
+        "food": [
+          3,
+          4
+        ]
+      },
+      {
+        "actor": "tao",
+        "id": "d4667a1d8faf4da616a35ea7",
+        "choice": "invite_watch",
+        "text": "井水紧张，北门浅槽需巡查，同行可好？",
+        "task": "watch",
+        "decided": 92.03,
+        "join": 92.05,
+        "returned": 99.18,
+        "food": [
+          4,
+          5
+        ]
+      }
+    ],
+    "observed": [
+      {
+        "id": "a569f3af9d670647485c6ee2",
+        "s": 2.02,
+        "actor": "shi",
+        "kind": "plan",
+        "options": [
+          "forage",
+          "survey",
+          "botany",
+          "invite_forage",
+          "invite_survey",
+          "invite_botany",
+          "decline"
+        ],
+        "gateway_ms": 996,
+        "client_ms": 1119,
+        "reason": "ok",
+        "choice": "forage",
+        "text": "西桥近，先采药探路，独行稳妥。",
+        "prior_turns": 0
+      },
+      {
+        "id": "8b72712a08e23d02ba248150",
+        "s": 4.02,
+        "actor": "mi",
+        "kind": "plan",
+        "options": [
+          "forage",
+          "garden",
+          "botany",
+          "invite_forage",
+          "invite_garden",
+          "invite_botany",
+          "decline"
+        ],
+        "gateway_ms": 693,
+        "client_ms": 819,
+        "reason": "ok",
+        "choice": "forage",
+        "text": "我过西桥采药，顺路备粮后再动身。",
+        "prior_turns": 0
+      },
+      {
+        "id": "a88fe8985894caf06013ef03",
+        "s": 15.09,
+        "actor": "wu",
+        "kind": "field",
+        "options": [
+          "meet_up",
+          "push",
+          "cautious",
+          "survey_stop",
+          "gather_stop",
+          "decline"
+        ],
+        "gateway_ms": 576,
+        "client_ms": 697,
+        "reason": "ok",
+        "choice": "push",
+        "text": "霜籽要紧，我加速先到花台。",
+        "prior_turns": 0
+      },
+      {
+        "id": "e13308d76799fe975ed3dcef",
+        "s": 28.02,
+        "actor": "xia",
+        "kind": "plan",
+        "options": [
+          "pipe",
+          "note",
+          "invite_pipe",
+          "invite_note",
+          "decline"
+        ],
+        "gateway_ms": 487,
+        "client_ms": 609,
+        "reason": "ok",
+        "choice": "invite_note",
+        "text": "旅人去西桥，可同去查旧维护簿",
+        "prior_turns": 0
+      },
+      {
+        "id": "006d7ee3f4f9bccf523036c8",
+        "s": 34.02,
+        "actor": "shi",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "survey",
+          "botany",
+          "decline"
+        ],
+        "gateway_ms": 372,
+        "client_ms": 489,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "和弥朔去的西桥，路线记下了，还顺当。",
+        "prior_turns": 0
+      },
+      {
+        "id": "0dee656deb47c3ecf394782e",
+        "s": 35.22,
+        "actor": "mi",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "garden",
+          "botany",
+          "decline"
+        ],
+        "gateway_ms": 639,
+        "client_ms": 736,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "先保育种庭，山下活水我陪你去争。",
+        "prior_turns": 0
+      },
+      {
+        "id": "25cf90c03a7c09193da8963a",
+        "s": 38.22,
+        "actor": "tao",
+        "kind": "plan",
+        "options": [
+          "supplies",
+          "remedy",
+          "watch",
+          "decline"
+        ],
+        "gateway_ms": 551,
+        "client_ms": 666,
+        "reason": "ok",
+        "choice": "remedy",
+        "text": "药草已收齐，先熬药再议行路",
+        "prior_turns": 0
+      },
+      {
+        "id": "a414fd037bcb82ad1ec92aa3",
+        "s": 54.02,
+        "actor": "wu",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "push",
+          "cautious",
+          "turn_back",
+          "decline"
+        ],
+        "gateway_ms": 402,
+        "client_ms": 500,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "赶去霜籽花台抢霜籽，路上棘藤岩兽挡道。",
+        "prior_turns": 0
+      },
+      {
+        "id": "d56f4259cb20f67db92f951f",
+        "s": 62.03,
+        "actor": "mi",
+        "kind": "field",
+        "options": [
+          "push",
+          "cautious",
+          "survey_stop",
+          "decline"
+        ],
+        "gateway_ms": 706,
+        "client_ms": 847,
+        "reason": "ok",
+        "choice": "cautious",
+        "text": "粮少路静，我慢行戒备去种园。",
+        "prior_turns": 0
+      },
+      {
+        "id": "bc06e0b4f710b86f16da5983",
+        "s": 68.02,
+        "actor": "xia",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "break",
+          "screen",
+          "push",
+          "cautious",
+          "wait",
+          "decline"
+        ],
+        "gateway_ms": 351,
+        "client_ms": 470,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "只查过旧维护簿，回驿后再说水路证据。",
+        "prior_turns": 0
+      },
+      {
+        "id": "a6e6d982142af3a025b6d6f1",
+        "s": 84.0,
+        "actor": "tao",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "watch",
+          "decline"
+        ],
+        "gateway_ms": 350,
+        "client_ms": 437,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "干粮还有九份，最缺药草。",
+        "prior_turns": 0
+      },
+      {
+        "id": "d4667a1d8faf4da616a35ea7",
+        "s": 91.47,
+        "actor": "tao",
+        "kind": "plan",
+        "options": [
+          "watch",
+          "invite_watch",
+          "decline"
+        ],
+        "gateway_ms": 452,
+        "client_ms": 580,
+        "reason": "ok",
+        "choice": "invite_watch",
+        "text": "井水紧张，北门浅槽需巡查，同行可好？",
+        "prior_turns": 0
+      },
+      {
+        "id": "ea26ef53034032705bb2f3f3",
+        "s": 95.13,
+        "actor": "shi",
+        "kind": "field",
+        "options": [
+          "botany",
+          "decline"
+        ],
+        "gateway_ms": 430,
+        "client_ms": 555,
+        "reason": "ok",
+        "choice": "botany",
+        "text": "去火塘采寒苔，顺路探采药道。",
+        "prior_turns": 0
+      },
+      {
+        "id": "c998d370af88fb8de321e51c",
+        "s": 102.02,
+        "actor": "shi",
+        "kind": "chat",
+        "options": [
+          "talk",
+          "push",
+          "cautious",
+          "decline"
+        ],
+        "gateway_ms": 472,
+        "client_ms": 596,
+        "reason": "ok",
+        "choice": "talk",
+        "text": "西桥路线我趟过，回来告诉你实情。",
+        "prior_turns": 1
+      },
+      {
+        "id": "b01a5f9ccf1a0ec762110aa1",
+        "s": 114.48,
+        "actor": "xia",
+        "kind": "field",
+        "options": [
+          "pipe",
+          "decline"
+        ],
+        "gateway_ms": 331,
+        "client_ms": 439,
+        "reason": "ok",
+        "choice": "pipe",
+        "text": "我这就去查回水铜管，得亲自看",
+        "prior_turns": 0
+      },
+      {
+        "id": "77dbc257a15f358e9292c6e8",
+        "s": 133.55,
+        "actor": "wu",
+        "kind": "plan",
+        "options": [
+          "seed",
+          "botany",
+          "survey",
+          "invite_seed",
+          "invite_botany",
+          "invite_survey",
+          "decline"
+        ],
+        "gateway_ms": 621,
+        "client_ms": 726,
+        "reason": "ok",
+        "choice": "seed",
+        "text": "霜籽花台最近，先赶去抢先拿到。",
+        "prior_turns": 0
+      },
+      {
+        "id": "68d4adbf0ef7b7a7696eaae5",
+        "s": 137.47,
+        "actor": "tao",
+        "kind": "field",
+        "options": [
+          "supplies",
+          "decline"
+        ],
+        "gateway_ms": 372,
+        "client_ms": 492,
+        "reason": "ok",
+        "choice": "supplies",
+        "text": "余粮只够五份，我先去井边备水。",
+        "prior_turns": 0
+      }
+    ]
+  }
+]

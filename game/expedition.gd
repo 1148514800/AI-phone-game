@@ -14,6 +14,10 @@ var guild=preload("res://guild.gd").new()
 var party=preload("res://party.gd").new()
 var plan_request:Callable
 
+func meet(share: bool,limit: int):
+	if not guild.can_pact(self): return false
+	return super.meet(share,limit)
+
 func cancel_solo():
 	guild.reset_xia(self)
 
@@ -295,7 +299,7 @@ func interact(key):
 		return
 	match key:
 		"xia":
-			if s.x.hp>0: panel.emit("folk_xia" if s.market.team!="" or not s.folk.xia.jobs.is_empty() else "invite")
+			if s.x.hp>0: panel.emit("invite" if guild.can_pact(self) and s.folk.xia.jobs.is_empty() else "folk_xia")
 			else: return party.aid(self,"xia")
 		"desk": panel.emit("desk")
 		"well","camp","spring","leak":
