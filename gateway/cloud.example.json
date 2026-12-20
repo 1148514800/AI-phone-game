@@ -1,0 +1,10 @@
+{
+  "MT_CHAT_URL": "https://example.invalid/v1/chat/completions",
+  "MT_MODEL": "replace-model",
+  "MT_PROVIDER_KEY": "",
+  "MT_INPUT_USD": "",
+  "MT_OUTPUT_USD": "",
+  "MT_ACCOUNTS": {
+    "tester01": {"token": "", "calls": 20, "budget_micro_usd": 50000}
+  }
+}

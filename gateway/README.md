@@ -1,4 +1,4 @@
-# 山外旅人的规划网关 · Phase 2.2
+# 山外旅人的规划网关 · Phase 2.3
 
 游戏默认离线。连接后，石遥、弥朔、乌澈、夏芒和陶茵可以轮流请求模型选择路线、途中调整、向玩家提议或回答问题。人物会带上自己的目标、性格、物资、附近危险、同伴能力、关系与相关记忆。即使没和玩家组队也能主动发起。寻路、战斗、实际交易、发现归属和保存均在本地执行。
 
@@ -33,6 +33,35 @@
 - 一个获授权的兼容模型端点、模型名、真实计价、供应商密钥与费用上限。为每位玩家生成独立的游戏令牌，配置累计次数、预算和长期保留的 SQLite 账本。下文「服务端接入」列明变量与示例。
 - Python 3.11 或更新版本。解压后在包含 `gateway/` 的目录运行。服务管理器使用受限账户、固定工作目录、单进程并配置开机启动和异常重启。只通过服务管理器的受控环境注入密钥与账户配置。将 TLS 私钥、证书和账本存放在源码目录以外，限制读取权限，确保服务账户可写账本目录。不把密钥放进命令行、客户端或分发包。
 
+### 用 systemd 保持服务运行
+
+这套模板使用单个 Python 进程直接提供 HTTPS，适用于支持 `LoadCredential` 和 `%d` 的 Linux 主机。以下为新装步骤。升级时保留现有账户、令牌和账本，不要重新复制配置样例。迁移旧服务时先停服，备份并迁移 SQLite 账本，确认新服务能读写原账本再开放端口。
+
+1. 将发行包里的 `gateway` 放在 `/srv/travellers/gateway`。代码和虚拟环境由管理员维护，服务账户只能读取。以管理员身份运行以下命令。
+
+```sh
+cd /srv/travellers
+python3 -m venv venv
+venv/bin/python -m pip install -r gateway/requirements.txt
+install -d -m 0700 /etc/travellers
+test -e /etc/travellers/cloud.json || install -m 0600 gateway/cloud.example.json /etc/travellers/cloud.json
+install -m 0644 gateway/travellers.service /etc/systemd/system/travellers.service
+```
+
+2. 用私密编辑器填写 `/etc/travellers/cloud.json`。按下文费率表设置实际地址、型号、供应商密钥、价格字符串及每位玩家独立的随机令牌和两项上限。文件中的 `MT_ACCOUNTS`、可选的 `MT_PROFILES` 直接写 JSON 对象。模板预留 20 次和 0.05 美元，空值会阻止启动。将签发给该域名的完整证书链和无交互读取的私钥放在同目录的 `fullchain.pem`、`privkey.pem`，仅管理员可读。不要把这些文件放入发布包。
+3. 启用服务，允许手机访问 TCP 8443，在可信终端执行最后一行并按提示输入游戏令牌。域名须替换为自己的域名。探测只发一次 `GET /v1/status`，使用系统信任的证书并禁止重定向，验证五人协议，不触发计费。它无法确认模型可用性或实际手机网络。
+
+```sh
+systemctl daemon-reload
+systemctl enable --now travellers.service
+systemctl is-active travellers.service
+venv/bin/python -m gateway.probe_https https://travellers.example.org:8443
+```
+
+4. 向对应玩家私下提供一行 `域名:8443 游戏令牌`。只在可信设备与可信域名上使用。服务自动重启，账本位于 `/var/lib/travellers/ledger.sqlite3`。更新证书或轮换凭据后执行 `systemctl restart travellers.service`，再做探测。排查错误可用 `journalctl -u travellers.service -n 30`。停用时执行 `systemctl disable --now travellers.service` 并关闭入站端口。
+
+### 手动启动或使用已有服务管理器
+
 下例在已设置模型、密钥、计价、测试账户和 `MT_DB` 的 Linux 服务器上执行。替换本例的证书路径，在防火墙中只开放需要的 TLS 端口。服务端 TLS 入口拒绝将 Mock 绑定到公网。
 
 ```sh
@@ -46,7 +75,7 @@ export MT_TLS_KEY_FILE=/etc/travellers/privkey.pem
 /srv/travellers/venv/bin/python -m gateway.serve_https
 ```
 
-证书续期后重启服务。已有 HTTPS 反向代理时，也可以用 `python -m uvicorn gateway.app:app --host 127.0.0.1 --port 8787 --workers 1 --no-access-log` 作为内部入口。代理对外只开放 TLS，保留 `Authorization` 和 `X-Mountain-Nonce`，不要重定向 API 请求，不记录请求正文和认证头。代理超时时间应长于网关的 8 秒上游时限。
+证书续期后重启服务。已有 HTTPS 反向代理时，也可以用 `python -m uvicorn gateway.app:app --host 127.0.0.1 --port 8787 --workers 1 --no-access-log` 作为内部入口。此入口使用环境变量，不读取 `MT_CLOUD_FILE`。代理对外只开放 TLS，保留 `Authorization` 和 `X-Mountain-Nonce`，不要重定向 API 请求，不记录请求正文和认证头。代理超时时间应长于网关的 11 秒上游时限。
 
 **上线验收**
 
@@ -67,6 +96,7 @@ $py = 'tmp/gateway/.venv/Scripts/python.exe'
 & $py -m pip install -r gateway/requirements.txt
 $env:MT_MODE = 'mock'
 & $py -m unittest discover -s gateway -v
+& $py -m unittest gateway.check_phase20 gateway.check_phase21 gateway.check_phase23 -v
 & $py -m uvicorn app:app --app-dir gateway --host 127.0.0.1 --port 8787 --workers 1
 ```
 
@@ -91,6 +121,7 @@ $env:MT_MODE = 'mock'
 | MT_PROVIDER_KEY | 仅由服务端进程读取的供应商密钥 |
 | MT_OUTPUT_FIELD | 默认 `max_tokens`，也可用 `max_completion_tokens`，二者都限制为 240 |
 | MT_JSON_OBJECT | 默认 `1` 传入 JSON 对象输出约束。兼容端点不支持此参数时填 `0`，仍会严格校验返回的 JSON |
+| MT_REASONING_EFFORT | 可选 `none`、`minimal` 或 `low`。仅当兼容端点支持此参数时设置。设置后取代 thinking.type，模型端可忽略或拒绝此字段。默认留空。分发前用低额度账户检查响应和真实用量 |
 | MT_THINKING | 可选 `enabled` 或 `disabled`，仅限认识 thinking.type 的端点。api.deepseek.com 默认 disabled，其他域名默认不传 |
 | MT_INPUT_USD、MT_OUTPUT_USD | 每百万输入和输出 token 的美元数，按实际费率填写。若仅有示例费率，账本金额只能作为估算 |
 | MT_CACHED_USD | 每百万命中缓存 token 的美元数，默认使用输入价 |
@@ -165,7 +196,8 @@ $godot = '.\tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe'
 - 同行协商使用 trigger=event 或 chat。允许 scout 勘察、gather 采集、cover 掩护、assist 操作绞盘、rescue 救援、follow 跟随、hold 守位、retreat 先行返驿和 decline 保持当前计划。勘察、采集和掩护还需匹配在场对象 ID。
 - v2 云响应带 receipt，记录 request_id、模型、输入、输出、缓存、推理 token 与估算纳美元。来自供应商 usage 与服务端账本，模型文本不提供这些计量字段。客户端只在已通过 cloud 握手、收到有效回执、提议通过本地检查后显示真实云端。Mock 不返回云用量。
 - 中文对白允许提问、数字和回忆。网关筛除明显伪造的交接、奖励与代码式内容。此类筛查不能理解所有自然语言，文本不直接写入事实或人物背包。
-- 鉴权、并发、格式、预算、上游或账本异常、超时分别可返回 401、409、413/422、429、502/503、504。网关上游调用最长 8 秒。五人云端规划和传话在客户端等候约 9.5 秒，给移动网络传输留出时间，模拟请求和夏芒即时事件仍等候约 7.5 秒。每人最多一个高层请求，同账户同一世界最多两个并发。五人共享一个自动请求通道，发起间隔至少 12 秒。手动商量优先，可能取消尚未执行的自动提议。已送达上游的请求即使取消也可能计费。五人规划明确拒绝后保留 35 秒游戏时间，旧夏芒协商入口保留 32 秒。救援等即时应对照常执行。
+- 2.3 云端五人请求 ttl=13 时，网关最多等待 11 秒，留出传输时间。2.2 的 ttl=10 请求仍最多等待 8 秒。模拟请求和夏芒即时事件仍最多 8 秒。网关将可复用连接保留 30 秒，精简提示和空字段，保留目标、记忆、对话和全部合法选项。出现 `invite_路线` 或 `meet_up` 选项时，模型可决定邀约、独行或拒绝。实际组队仍需玩家同意。
+- 每人最多一个高层请求，同账户同一世界最多两个并发。手动商量优先，可能取消尚未执行的自动提议。已送达上游的请求即使取消也可能计费。五人规划明确拒绝后保留 35 秒游戏时间，旧夏芒协商入口保留 32 秒。救援等即时应对照常执行。
 - SQLite 按账户和请求 ID 防重，发送上游前预留次数与额度，成功收到 usage 后依据设置的单价结算。提议被拒时仍按实际用量结算。无 usage 的超时和异常保留原预留，需对照供应商账单。角色存档无法重置账本。费用按整数纳美元计算，推理 token 应包含在输出并按同价收费。预留输入取提示词 UTF-8 字节数加 512，输出限制 240。估算无法代替供应商账单与硬上限。
 - 账本不保存正文或密钥。可在受控服务端用以下只读查询核对。charge 为空表示尚无有效用量回执。
 
@@ -175,5 +207,19 @@ SELECT account, request_id, created_utc, model, status, elapsed_ms, prompt,
        charge_nusd / 1e9 AS estimated_usd
 FROM calls ORDER BY rowid DESC LIMIT 30;
 ```
+
+## 失败排查
+
+网关错误响应保留原有 `detail`，另带固定值 `code`。网关的失败日志只输出状态、代码和耗时。客户端应只识别白名单代码，不显示任意服务端文本。成功响应不增加字段。单次请求不会自动重试。
+
+| HTTP | code | 含义 |
+| --- | --- | --- |
+| 401 / 429 | `auth` / `quota` | 游戏令牌或账户配额问题 |
+| 409 | `busy`、`duplicate` | 角色或世界忙，或请求重复 |
+| 413 / 422 | `too_large` / `bad_request` | 超出大小限制或协议校验失败 |
+| 503 / 504 | `ledger` / `expired`、`upstream_timeout` | 账本不可用、发出前已过期或上游超时 |
+| 502 | `upstream_auth`、`upstream_rate`、`upstream_http`、`upstream_network` | 上游凭据、限流、其他 HTTP 错误或传输失败 |
+| 502 | `bad_response`、`bad_usage` | 上游响应无法解析或用量缺失、异常 |
+| 502 | `model_truncated`、`model_format`、`model_action`、`model_text` | 输出截断、格式有误、行动越界或对白未通过校验 |
 
 服务端回归测试使用 httpx.MockTransport 模拟供应商响应。它们不产生真实推理费用。每轮真实模型证据与客户端游戏测试记录在完整源码包的 `evidence/` 下独立保存。

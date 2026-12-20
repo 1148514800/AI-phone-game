@@ -1,0 +1,14 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+TRACE {"enemies":22,"game_s":0.0,"kind":"start","mode":"mock","model":"mock","tls":true,"wall_ms":499}
+TRACE {"actor":"shi","allowed":["forage","survey","botany","invite_forage","invite_survey","invite_botany","decline"],"commission":"herb","game_s":2.02,"id":"3912674d207036d397752fb5","kind":"request","wall_ms":2513}
+TRACE {"actor":"shi","game_s":2.15,"http":200,"id":"3912674d207036d397752fb5","kind":"outcome","mode":"mock","ms":136,"reason":"ok","wall_ms":2646}
+TRACE {"actor":"shi","choice":"invite_survey","display":"我去北门查水槽，一起吗？","game_s":2.15,"id":"3912674d207036d397752fb5","jobs":["meet","buy","survey","report","sleep"],"kind":"decision","receipt":{},"say":"我去北门查水槽，一起吗？","source":"mock","wall_ms":2646}
+TRACE {"actor":"shi","card":{"id":"shi","invite":true,"line":"一起去吗？我会在这里等你。","reply":true,"source":"现场","until":10.5666666666667,"verb":"邀你去北门浅槽"},"distance":1.79152143001556,"game_s":2.57,"kind":"invitation","objective":"survey","wall_ms":2796}
+TRACE {"actor":"shi","before_food":3,"game_s":2.57,"jobs":["buy","survey","report","sleep"],"kind":"join","trip":0,"wall_ms":2798}
+TRACE {"actor":"shi","bag":[],"game_s":2.57,"jobs":["buy","survey","report","sleep"],"kind":"route_step","nearby":true,"player":[39.0,120.0],"wall_ms":2798,"xp":0}
+TRACE {"actor":"shi","bag":[],"game_s":4.87,"jobs":["survey","report","sleep"],"kind":"route_step","nearby":true,"player":[35.9843673706055,119.213088989258],"wall_ms":3563,"xp":0}
+TRACE {"actor":"shi","bag":[],"game_s":9.27,"jobs":["report","sleep"],"kind":"route_step","nearby":true,"player":[36.6262588500977,111.881408691406],"wall_ms":5029,"xp":0}
+TRACE {"actor":"shi","after_food":4,"delivered":true,"game_s":14.92,"kind":"return","last":"team","trip":1,"wall_ms":6913}
+TRACE {"actor":"shi","finished":true,"game_s":14.92,"history":[[2,"route","决定勘查北门水槽"],[2,"detour","前往旅人身旁，邀请同行"],[2,"invite","当面邀请旅人一起行动"],[2,"join","旅人加入，约好一起回驿"],[4,"buy","用1枚铜钱向陶茵买粮"],[9,"survey","勘查北门水槽"],[14,"report","完成勘查北门水槽，领酬并打磨工具"],[14,"team","旅人护送我归来，分给旅人一份口粮"]],"joins":1,"kind":"end","max_distance":10.2810544967651,"saved":true,"shared_reports":1,"trips":1,"wall_ms":6915,"xp":2}
+TRIAL 0 Shared return

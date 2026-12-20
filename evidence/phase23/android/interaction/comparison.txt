@@ -1,0 +1,28 @@
+45-team.png -> 08-quick.png background drift px 11 0 normalized correlation 0.8909 zero-offset 0.0745 overlap pixels 91521
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles -0.38 0.0
+08-quick.png -> 07-held.png background drift px -22 103 normalized correlation 0.7012 zero-offset 0.0108 overlap pixels 31086
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.76 -3.58
+07-held.png -> 07-console-release.png background drift px -4 21 normalized correlation 0.797 zero-offset 0.0128 overlap pixels 81098
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.14 -0.73
+08-quick.png -> 07-console-release.png background drift px -26 124 normalized correlation 0.4825 zero-offset 0.0329 overlap pixels 20109
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.9 -4.31
+07-console-release.png -> 09-still.png background drift px 0 0 normalized correlation 0.8913 zero-offset 0.8913 overlap pixels 95932
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+d567c7d55f85f390a743fd14e7743c74599b7d3b27226897d8d58c6cca497f3b  07-console-release.png
+22a926c4e929511f97c7cf518f710c69b1b43bcd25458b3378cbe50689e85b6b  07-held.png
+71e5a030ea001c3c4081018b53be4eff3754ff353a4f3dde14ee8e194b8460b5  08-quick.png
+eae59404ecb42842b846a922203113141f2c5606335b1f873f67af22ea929631  09-still.png
+55e5ae5ba732d0ca3fc22a3b85c58396ffd1461f4b754cd5d269f5f2b96f30d3  25-reopen-4.png
+55e5ae5ba732d0ca3fc22a3b85c58396ffd1461f4b754cd5d269f5f2b96f30d3  26-restored.png
+777814dcd437b3d8a2fa3ed0b60c991e2a0626032c4063590ba806ed09c29073  40-book.png
+777814dcd437b3d8a2fa3ed0b60c991e2a0626032c4063590ba806ed09c29073  41-other.png
+72c19c0c50140e5f9380139b8cff9c159bbda0e1a7d6c495609aa867aa431774  41-title.png
+1ab88756c41b74b260f608b9c3113247404c81d8eb63a29d0c23ff9b6f294ef3  43-guild.png
+81fab0237331540fa4383b373330a75d94c0e59048b3930bef6379b6c088ee3d  44-shi.png
+954babc819276906acc2f3499fb50878f6f7f89b6fc60c93f63873672ab26404  45-invite.png
+e6c775c7d11a14946d0f9573c806cf98fe204a3011fbffffeed8a2150beb4288  45-team.png
+1aa5ce2fd40faeb12b0b2bb8d2262598a8db41f0023ffe3a4cf7d0bb994e7aed  48-board.png
+d098d0b88e0241e4ffe7f1bfe2677c3f83a1076dbb5b8b365a29b048898040a2  49-shi.png
+6b6334b2038eb296d52fe406e5758fd30868c88c021ab361f39a6d619db5ca31  52-resume.png
+64510614e33000727150206348776c92302bf9b9cb57a3018ffe7142b2b401c3  53-board.png
+015a8666a27eb20dfc798496df209e928713913247e75aacf05968437e094b23  54-shi.png

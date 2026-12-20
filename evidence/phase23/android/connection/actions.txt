@@ -1,0 +1,230 @@
+2026-12-20T13:52:40.767+08:00 emu avd name
+2026-12-20T13:52:40.786+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T13:52:40.786+08:00 shell getprop ro.kernel.qemu
+2026-12-20T13:52:41.065+08:00 exit 0 1
+2026-12-20T13:52:41.065+08:00 shell getprop ro.build.version.sdk
+2026-12-20T13:52:41.330+08:00 exit 0 24
+2026-12-20T13:52:41.333+08:00 reverse --no-rebind tcp:8787 tcp:19823
+2026-12-20T13:52:41.357+08:00 exit 0
+2026-12-20T13:52:41.357+08:00 reverse --list
+2026-12-20T13:52:41.375+08:00 exit 0 host-9 tcp:8787 tcp:19823
+2026-12-20T13:52:41.376+08:00 Local mock status200 0 plan200 0
+2026-12-20T13:53:34.171+08:00 emu avd name
+2026-12-20T13:53:34.191+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T13:53:34.191+08:00 shell getprop ro.kernel.qemu
+2026-12-20T13:53:34.583+08:00 exit 0 1
+2026-12-20T13:53:34.583+08:00 shell getprop ro.build.version.sdk
+2026-12-20T13:53:34.967+08:00 exit 0 24
+2026-12-20T13:53:34.969+08:00 Android console touch slot 0 landscape 384 302 20-connection
+2026-12-20T13:53:34.969+08:00 emu event send 3:47:0 3:57:1 3:53:9807 3:54:16405 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T13:53:34.989+08:00 exit 0 OK
+2026-12-20T13:53:35.440+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T13:53:35.458+08:00 exit 0 OK
+2026-12-20T13:53:36.658+08:00 exec-out screencap -p 20-connection.png
+2026-12-20T13:53:38.408+08:00 image 20-connection.png (768, 432) 85984 230853962050a04264b869a33f18cb6497f54b53b38c9dd1c015d9f4d6f9dd43
+2026-12-20T13:53:38.408+08:00 Android console touch slot 0 landscape 227 191 21-remember
+2026-12-20T13:53:38.408+08:00 emu event send 3:47:0 3:57:1 3:53:18246 3:54:9698 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T13:53:38.423+08:00 exit 0 OK
+2026-12-20T13:53:38.874+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T13:53:38.890+08:00 exit 0 OK
+2026-12-20T13:53:40.091+08:00 exec-out screencap -p 21-remember.png
+2026-12-20T13:53:41.962+08:00 image 21-remember.png (768, 432) 85757 80478a952435fbfa637bcf18125f5971adb3f516018a1f6b09f84ddcb79cf0d0
+2026-12-20T13:53:41.962+08:00 Android console touch slot 0 landscape 573 191 22-mock
+2026-12-20T13:53:41.962+08:00 emu event send 3:47:0 3:57:1 3:53:18246 3:54:24479 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T13:53:41.979+08:00 exit 0 OK
+2026-12-20T13:53:42.430+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T13:53:42.446+08:00 exit 0 OK
+2026-12-20T13:53:43.647+08:00 exec-out screencap -p 22-mock.png
+2026-12-20T13:53:45.500+08:00 image 22-mock.png (768, 432) 81660 eb50b937c8b73fa3c145b6399c5ec9784e69b9308e813f6986a01c78191d7b78
+2026-12-20T13:53:45.500+08:00 Android console touch slot 0 landscape 580 140 23-checking
+2026-12-20T13:53:45.500+08:00 emu event send 3:47:0 3:57:1 3:53:22123 3:54:24778 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T13:53:45.518+08:00 exit 0 OK
+2026-12-20T13:53:45.968+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T13:53:45.985+08:00 exit 0 OK
+2026-12-20T13:53:47.186+08:00 exec-out screencap -p 23-checking.png
+2026-12-20T13:53:48.925+08:00 image 23-checking.png (768, 432) 84958 2c0706bf5e6dbdd25f54a301aa3fd8999162e2b69194eee7b9eefbba50ba0c32
+2026-12-20T13:53:51.925+08:00 exec-out screencap -p 24-connected.png
+2026-12-20T13:53:53.751+08:00 image 24-connected.png (768, 432) 84958 2c0706bf5e6dbdd25f54a301aa3fd8999162e2b69194eee7b9eefbba50ba0c32
+2026-12-20T13:53:53.752+08:00 Local mock status200 1 plan200 0
+2026-12-20T13:53:53.752+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T13:53:54.211+08:00 exit 0 2763
+2026-12-20T13:53:54.211+08:00 logcat -d -t 250 -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-20T13:53:55.162+08:00 exit 0
+2026-12-20T13:54:03.737+08:00 emu avd name
+2026-12-20T13:54:03.755+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T13:54:03.755+08:00 shell getprop ro.kernel.qemu
+2026-12-20T13:54:04.248+08:00 exit 0 1
+2026-12-20T13:54:04.248+08:00 shell getprop ro.build.version.sdk
+2026-12-20T13:54:04.654+08:00 exit 0 24
+2026-12-20T13:54:04.655+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T13:54:05.188+08:00 exit 0 2763
+2026-12-20T13:54:05.189+08:00 shell am force-stop org.mountaintraveler.snowgarden.phase2
+2026-12-20T13:54:14.412+08:00 exit 0
+2026-12-20T13:54:16.413+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T13:54:23.174+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 4046
+
+TotalTime: 4046
+
+WaitTime: 4134
+
+Complete
+2026-12-20T13:54:32.175+08:00 exec-out screencap -p 25-reopen.png
+2026-12-20T13:54:33.612+08:00 image 25-reopen.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T13:54:36.613+08:00 exec-out screencap -p 25-reopen-2.png
+2026-12-20T13:54:37.825+08:00 image 25-reopen-2.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T13:54:40.826+08:00 exec-out screencap -p 25-reopen-3.png
+2026-12-20T13:54:42.490+08:00 image 25-reopen-3.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T13:54:45.491+08:00 exec-out screencap -p 25-reopen-4.png
+2026-12-20T13:54:47.315+08:00 image 25-reopen-4.png (768, 432) 69329 7f10741fedaae292ee3e3379ff29e215b7f0011bd1e74627ba8e32ea5aba2f52
+2026-12-20T13:54:50.315+08:00 exec-out screencap -p 26-restored.png
+2026-12-20T13:54:52.468+08:00 image 26-restored.png (768, 432) 69329 7f10741fedaae292ee3e3379ff29e215b7f0011bd1e74627ba8e32ea5aba2f52
+2026-12-20T13:54:52.468+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T13:54:52.974+08:00 exit 0 2876
+2026-12-20T13:54:52.974+08:00 Local mock status200 2 plan200 0
+2026-12-20T13:54:52.974+08:00 Android console touch slot 0 landscape 384 302 20-connection
+2026-12-20T13:54:52.974+08:00 emu event send 3:47:0 3:57:1 3:53:9807 3:54:16405 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T13:54:52.991+08:00 exit 0 OK
+2026-12-20T13:54:53.442+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T13:54:53.460+08:00 exit 0 OK
+2026-12-20T13:54:54.661+08:00 exec-out screencap -p 20-connection-2.png
+2026-12-20T13:54:56.447+08:00 image 20-connection-2.png (768, 432) 82442 c35bfba11eaddd9e2d57c56fe87f3a18b6baf992bdbd68fd2f8b20744f218667
+2026-12-20T13:55:04.275+08:00 emu avd name
+2026-12-20T13:55:04.293+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T13:55:04.293+08:00 shell getprop ro.kernel.qemu
+2026-12-20T13:55:04.669+08:00 exit 0 1
+2026-12-20T13:55:04.670+08:00 shell getprop ro.build.version.sdk
+2026-12-20T13:55:05.092+08:00 exit 0 24
+2026-12-20T13:55:05.093+08:00 Android console touch slot 0 landscape 563 348 29-leave
+2026-12-20T13:55:05.093+08:00 emu event send 3:47:0 3:57:1 3:53:6310 3:54:24052 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T13:55:05.112+08:00 exit 0 OK
+2026-12-20T13:55:05.563+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T13:55:05.579+08:00 exit 0 OK
+2026-12-20T13:55:06.780+08:00 exec-out screencap -p 29-leave.png
+2026-12-20T13:55:08.459+08:00 image 29-leave.png (768, 432) 97387 028be76f95e0b39fd1cbac166dbc0bfa8984d296c9b2108dfbebdde58b7769c0
+2026-12-20T13:55:12.460+08:00 exec-out screencap -p 31-final.png
+2026-12-20T13:55:14.201+08:00 image 31-final.png (768, 432) 106638 e46a25654c3574fe2f711527e70c182429d18f79fb581bd93c6fc7264b201632
+2026-12-20T13:55:14.202+08:00 Local mock status200 2 plan200 1
+2026-12-20T13:55:14.202+08:00 Android console touch slot 0 landscape 722 33 30-pause
+2026-12-20T13:55:14.202+08:00 emu event send 3:47:0 3:57:1 3:53:30258 3:54:30845 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T13:55:14.218+08:00 exit 0 OK
+2026-12-20T13:55:14.669+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T13:55:14.685+08:00 exit 0 OK
+2026-12-20T13:55:15.885+08:00 exec-out screencap -p 30-pause.png
+2026-12-20T13:55:17.745+08:00 image 30-pause.png (768, 432) 69155 9c8acbc28a91b34d3ac95cede2e6932f0b0f70d501f5a20f1f71cdb69203749a
+2026-12-20T13:55:17.745+08:00 Android console touch slot 0 landscape 384 302 20-connection
+2026-12-20T13:55:17.745+08:00 emu event send 3:47:0 3:57:1 3:53:9807 3:54:16405 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T13:55:17.762+08:00 exit 0 OK
+2026-12-20T13:55:18.213+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T13:55:18.230+08:00 exit 0 OK
+2026-12-20T13:55:19.431+08:00 exec-out screencap -p 20-connection-3.png
+2026-12-20T13:55:21.165+08:00 image 20-connection-3.png (768, 432) 83459 b253eaaedf293bbb124dc53eb5ccdeee83733d1ee4556c9d1b2a13cf2f8715cc
+2026-12-20T13:55:21.165+08:00 Local mock status200 2 plan200 1
+2026-12-20T13:55:29.463+08:00 emu avd name
+2026-12-20T13:55:29.478+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T13:55:29.479+08:00 shell getprop ro.kernel.qemu
+2026-12-20T13:55:29.993+08:00 exit 0 1
+2026-12-20T13:55:29.993+08:00 shell getprop ro.build.version.sdk
+2026-12-20T13:55:30.566+08:00 exit 0 24
+2026-12-20T13:55:30.568+08:00 Android console touch slot 0 landscape 384 348 27-forget
+2026-12-20T13:55:30.568+08:00 emu event send 3:47:0 3:57:1 3:53:6310 3:54:16405 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T13:55:30.584+08:00 exit 0 OK
+2026-12-20T13:55:31.035+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T13:55:31.061+08:00 exit 0 OK
+2026-12-20T13:55:32.261+08:00 exec-out screencap -p 27-forget.png
+2026-12-20T13:55:34.055+08:00 image 27-forget.png (768, 432) 83468 10cf6ffb6b4beb5a032f91884c3575df5ef59a07dafd625e5f5be09a83c2b4e5
+2026-12-20T13:55:36.056+08:00 exec-out screencap -p 28-forgot.png
+2026-12-20T13:55:37.763+08:00 image 28-forgot.png (768, 432) 83468 10cf6ffb6b4beb5a032f91884c3575df5ef59a07dafd625e5f5be09a83c2b4e5
+2026-12-20T13:55:37.764+08:00 Local mock status200 2 plan200 1
+2026-12-20T13:55:37.764+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T13:55:38.267+08:00 exit 0 2876
+2026-12-20T13:55:38.267+08:00 shell am force-stop org.mountaintraveler.snowgarden.phase2
+2026-12-20T13:55:46.629+08:00 exit 0
+2026-12-20T13:55:48.630+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T13:55:56.389+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 4408
+
+TotalTime: 4408
+
+WaitTime: 4576
+
+Complete
+2026-12-20T13:56:05.391+08:00 exec-out screencap -p 25-reopen-5.png
+2026-12-20T13:56:06.827+08:00 image 25-reopen-5.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T13:56:09.828+08:00 exec-out screencap -p 25-reopen-6.png
+2026-12-20T13:56:11.177+08:00 image 25-reopen-6.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T13:56:14.178+08:00 exec-out screencap -p 25-reopen-7.png
+2026-12-20T13:56:15.741+08:00 image 25-reopen-7.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T13:56:18.742+08:00 exec-out screencap -p 25-reopen-8.png
+2026-12-20T13:56:20.275+08:00 image 25-reopen-8.png (768, 432) 69077 c57a1e1562897267bcf0f4c1246130f889b81d3c0f4c64cb6ab38ec15127a269
+2026-12-20T13:56:23.276+08:00 exec-out screencap -p 26-restored-2.png
+2026-12-20T13:56:24.965+08:00 image 26-restored-2.png (768, 432) 69077 c57a1e1562897267bcf0f4c1246130f889b81d3c0f4c64cb6ab38ec15127a269
+2026-12-20T13:56:24.965+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T13:56:25.417+08:00 exit 0 2996
+2026-12-20T13:56:25.417+08:00 Local mock status200 2 plan200 1
+2026-12-20T13:56:25.417+08:00 Android console touch slot 0 landscape 384 302 20-connection
+2026-12-20T13:56:25.417+08:00 emu event send 3:47:0 3:57:1 3:53:9807 3:54:16405 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T13:56:25.433+08:00 exit 0 OK
+2026-12-20T13:56:25.883+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T13:56:25.898+08:00 exit 0 OK
+2026-12-20T13:56:27.100+08:00 exec-out screencap -p 20-connection-4.png
+2026-12-20T13:56:28.757+08:00 image 20-connection-4.png (768, 432) 85878 5a486555fbbd2ed086eccd5334bdedd7c6cdf1664d73338d2834b1131a552096
+2026-12-20T13:56:28.757+08:00 Local mock status200 2 plan200 1
+2026-12-20T13:56:28.757+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T13:56:29.181+08:00 exit 0 2996
+2026-12-20T13:56:29.181+08:00 logcat -d -t 250 -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-20T13:56:29.929+08:00 exit 0
+2026-12-20T13:56:29.929+08:00 12-20 05:55:54.753  2996  3015 I godot   : Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+2026-12-20T13:56:47.867+08:00 emu avd name
+2026-12-20T13:56:47.882+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T13:56:47.882+08:00 shell getprop ro.kernel.qemu
+2026-12-20T13:56:48.323+08:00 exit 0 1
+2026-12-20T13:56:48.323+08:00 shell getprop ro.build.version.sdk
+2026-12-20T13:56:48.725+08:00 exit 0 24
+2026-12-20T13:56:48.726+08:00 Android console touch slot 0 landscape 204 348 32-once
+2026-12-20T13:56:48.726+08:00 emu event send 3:47:0 3:57:1 3:53:6310 3:54:8715 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T13:56:48.740+08:00 exit 0 OK
+2026-12-20T13:56:49.190+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T13:56:49.207+08:00 exit 0 OK
+2026-12-20T13:56:50.407+08:00 exec-out screencap -p 32-once.png
+2026-12-20T13:56:51.750+08:00 image 32-once.png (768, 432) 69077 c57a1e1562897267bcf0f4c1246130f889b81d3c0f4c64cb6ab38ec15127a269
+2026-12-20T14:00:22.350+08:00 emu avd name
+2026-12-20T14:00:22.364+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T14:00:22.364+08:00 shell getprop ro.kernel.qemu
+2026-12-20T14:00:22.812+08:00 exit 0 1
+2026-12-20T14:00:22.812+08:00 shell getprop ro.build.version.sdk
+2026-12-20T14:00:23.293+08:00 exit 0 24
+2026-12-20T14:00:23.295+08:00 Local mock status200 2 plan200 1
+2026-12-20T14:00:23.295+08:00 reverse --remove tcp:8787
+2026-12-20T14:00:23.316+08:00 exit 0

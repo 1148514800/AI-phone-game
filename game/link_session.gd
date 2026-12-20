@@ -172,7 +172,10 @@ func draw(ui):
 	ui.button(o+Vector2(512,254),224,"重新连接","retry_link",false,60)
 	ui.button(o+Vector2(790,254),232,"本机模拟","test_link",false,60)
 	ui.box(Rect2(o+Vector2(44,309),Vector2(862,132)),Color("1a4048"),15)
-	ui.text(o+Vector2(64,337),info if info!="" else "连接码由网关提供。不要填供应商密钥。",21,ui.JADE,false,false,813)
+	var explain=info if info!="" else "连接码由网关提供。不要填供应商密钥。"
+	if not ai.outcomes.is_empty() and not attempt and ai.mode!="" and f.text=="" and info in ["本次验证通过","已恢复设备连接","已验证并在此设备保存，下次自动连接"]:
+		explain=ai.summary()
+	ui.text(o+Vector2(64,337),explain,21,ui.JADE,false,false,813)
 	ui.text(o+Vector2(64,376),ai.plan_label() if ai.mode!="" else "格式    网关域名  空格  游戏令牌",19,ui.PAPER,false,false,803)
 	ui.text(o+Vector2(64,413),"验证不调用模型。联网后会发送现场与对话，规划和交谈可能计费。",18,ui.PALE)
 	ui.button(o+Vector2(175,515),262,"本次离线","local")

@@ -1,0 +1,96 @@
+APK resource replay on desktop, no Android VM. 7d97c28a3a9e6409bbf9b94b1354df06a07e92c1bdf314c00dd75f28e6cd4e47
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --main-pack tmp\ph23\verify-pack.zip --script tests/touch_run.gd --fixed-fps 30 --resolution 1600x720 --disable-vsync --quit-after 9000 -- fast
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+
+
+supplies 01-title hp=100 xia=82 food=3 energy=100
+
+scene 01-title t=0.0 p=(39.0, 120.0) x=(42.0, 118.0) page=title
+
+supplies 02-inn hp=100 xia=82 food=3 energy=100
+
+scene 02-inn t=3.4 p=(39.0, 120.0) x=(42.0, 118.0) page=
+
+supplies 03-pact hp=100 xia=82 food=3 energy=100
+
+scene 03-pact t=4.3 p=(41.36185, 118.1985) x=(42.0, 118.0) page=invite
+
+supplies 04-fire hp=100 xia=82 food=3 energy=74
+
+scene 04-fire t=6.2 p=(39.50739, 116.4609) x=(40.68241, 117.1675) page=
+
+supplies 05-ford hp=100 xia=82 food=3 energy=61
+
+scene 05-ford t=10.7 p=(39.00137, 107.7495) x=(39.00356, 109.1283) page=
+
+supplies 06-learn hp=100 xia=82 food=3 energy=75
+
+scene 06-learn t=13.9 p=(40.83987, 98.6545) x=(40.59734, 100.0252) page=storm
+
+supplies 07-bolt hp=100 xia=82 food=3 energy=52
+
+scene 07-bolt t=15.6 p=(43.57053, 94.58289) x=(42.90133, 95.77236) page=
+
+supplies 08-wind hp=100 xia=82 food=3 energy=100
+
+scene 08-wind t=29.7 p=(9.446868, 88.45657) x=(10.41377, 89.39961) page=wind
+
+Wind target within range: true
+
+supplies 09-gale hp=100 xia=82 food=3 energy=80
+
+scene 09-gale t=35.2 p=(26.31157, 91.99949) x=(26.09446, 91.7383) page=
+
+supplies 10-map hp=100 xia=82 food=3 energy=80
+
+scene 10-map t=35.7 p=(26.31157, 91.99949) x=(26.09446, 91.7383) page=map
+
+supplies 11-scout hp=100 xia=82 food=3 energy=100
+
+scene 11-scout t=44.7 p=(53.41319, 88.44158) x=(58.08236, 87.68146) page=
+
+supplies 12-winch hp=62 xia=82 food=3 energy=100
+
+scene 12-winch t=52.0 p=(57.81604, 78.82829) x=(55.07448, 78.13857) page=
+
+supplies 13-vent hp=62 xia=43 food=3 energy=56
+
+scene 13-vent t=84.1 p=(32.83009, 22.71801) x=(34.12889, 22.65462) page=
+
+supplies 14-sample hp=62 xia=43 food=3 energy=63
+
+scene 14-sample t=87.4 p=(40.77806, 14.64446) x=(39.78778, 15.70089) page=frost
+
+supplies 15-gate hp=62 xia=43 food=4 energy=67
+
+scene 15-gate t=89.0 p=(35.70504, 14.14652) x=(38.67267, 12.71162) page=garden_gate
+
+supplies 16-keep hp=62 xia=43 food=4 energy=67
+
+scene 16-keep t=89.0 p=(35.70504, 14.14652) x=(38.67267, 12.71162) page=garden_after
+
+supplies 17-garden hp=49 xia=30 food=4 energy=98
+
+scene 17-garden t=95.4 p=(51.28046, 14.84788) x=(49.91616, 14.66982) page=
+
+supplies 18-roof hp=49 xia=30 food=4 energy=100
+
+scene 18-roof t=97.1 p=(47.30923, 10.68296) x=(47.99756, 11.88308) page=garden_roof
+
+supplies 19-settlement hp=49 xia=30 food=6 energy=100
+
+scene 19-settlement t=137.1 p=(34.30125, 117.8509) x=(32.9625, 117.6467) page=end
+
+supplies 20-journal hp=49 xia=30 food=6 energy=100
+
+scene 20-journal t=137.3 p=(34.30125, 117.8509) x=(32.9625, 117.6467) page=journal
+
+supplies 21-bounty hp=49 xia=30 food=6 energy=100
+
+scene 21-bounty t=138.1 p=(34.30125, 117.8509) x=(32.9625, 117.6467) page=
+
+PASS live route, onscreen controls, multi-touch, combat, partner, handoff, study, forced lifecycle notifications, restore. frames=5160 shots=0

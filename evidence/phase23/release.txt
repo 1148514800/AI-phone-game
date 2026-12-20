@@ -1,0 +1,7 @@
+MountainTraveler-Phase2.2.apk cf3daa73a331f546d07a968888c6ba90270c1f42099ab98dcd1fb9676f4065d8
+Signer certificate SHA-256 eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+MountainTraveler-Phase2.3.apk 7d97c28a3a9e6409bbf9b94b1354df06a07e92c1bdf314c00dd75f28e6cd4e47
+Signer certificate SHA-256 eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+PASS zipalign -c -P 16 4
+PASS CRC, 139 assets, bridge DEX, no test entrypoints
+PASS same signer for 2.2 and 2.3

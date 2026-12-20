@@ -27,6 +27,30 @@ var last_request_id=""
 var supports_plans=false
 var supports_dialog=false
 var model_name=""
+# In-memory only. No URL, token, prompt, response body or server-provided prose.
+const CAUSES={"ok":"已采纳","cancelled":"取消请求","replaced":"改为新请求","world_changed":"旅程切换","action_changed":"现场目标改变","plan_changed":"人物计划已变","invalid_action":"动作无效","invalid_text":"回复不合规","bad_envelope":"回执不符","bad_receipt":"用量不符","bad_source":"来源不符","timeout":"等待超时","network":"连接中断","save_failed":"存档失败","commit_failed":"现场未执行","auth":"令牌无效","busy":"网关繁忙","duplicate":"重复请求","too_large":"消息过长","bad_request":"请求格式错误","quota":"额度用尽","ledger":"账本不可用","expired":"提议过期","upstream_timeout":"模型超时","upstream_auth":"模型授权失败","upstream_rate":"模型限流","upstream_http":"模型服务异常","upstream_network":"模型连接中断","bad_usage":"用量异常","bad_response":"响应格式异常","model_truncated":"回复截断","model_format":"模型格式错误","model_action":"模型动作无效","model_text":"模型文本不合规","gateway":"网关异常","refused":"人物暂不接受"}
+var outcomes=[]
+var started=0
+var server_reason=""
+var trouble=0
+var chat_serial=-1
+
+func note_result(q,reason):
+	var now=Time.get_ticks_msec()
+	outcomes.append({"id":q.request_id,"actor":q.actor_id,"kind":q.context.get("kind","plan" if q.context.trigger=="journey" else q.context.trigger),"http":code,"ms":maxi(0,now-started),"reason":reason,"mode":mode})
+	if outcomes.size()>24: outcomes.pop_front()
+
+func summary():
+	if outcomes.is_empty(): return ""
+	var e=outcomes.back()
+	var ok=outcomes.filter(func(item):return item.reason=="ok").size()
+	var issue=""
+	for i in range(outcomes.size()-1,-1,-1):
+		if outcomes[i].reason!="ok":
+			issue="    上次未采纳 · "+CAUSES[outcomes[i].reason]
+			break
+	return "近 %d 次采纳 %d 次    最近 · %s  %.1f 秒"%[outcomes.size(),ok,CAST.get(e.actor,""),e.ms/1000.0]+issue
+
 signal reply(text)
 signal plan_resolved(actor,kind,ok)
 
@@ -51,8 +75,9 @@ func plan_label():
 	var provider="模拟 Mock" if mode=="mock" else model_name
 	return scope+(" · "+provider.left(28) if provider!="" else "")
 
-func invalidate():
+func invalidate(reason="cancelled"):
 	var abandoned=pending
+	if not abandoned.is_empty(): note_result(abandoned,reason)
 	clear_channel()
 	if not abandoned.is_empty() and abandoned.context.trigger=="journey":
 		plan_resolved.emit(abandoned.actor_id,abandoned.context.get("kind","plan"),false)
@@ -117,6 +142,8 @@ func configure(endpoint,key):
 		for c in key.to_utf32_buffer().to_int32_array():
 			if c<33 or c>126: return false
 	invalidate()
+	outcomes.clear()
+	trouble=0
 	url=endpoint
 	token=key if url!="" else ""
 	mode=""
@@ -227,6 +254,7 @@ func companion_memories(g,message,sensed):
 
 func request(g,message,automatic=false):
 	if not g.s.joined or g.s.x.hp<=0: return false
+	if automatic and g.s.has("folk") and g.council.blocked(g,"xia"): return false
 	if not automatic and token!="" and token in message: return false
 	if automatic and (not pending.is_empty() or not ready_for_plan()): return false
 	if mode=="":
@@ -242,11 +270,14 @@ func request(g,message,automatic=false):
 	return dispatch(g,"xia",str(s.plan),s.events.size(),context)
 
 func dispatch(g,id,plan,version,context):
-	invalidate()
+	invalidate("replaced")
+	server_reason=""
+	chat_serial=g.s.folk[id].get("dialog_version",0) if context.get("kind","")=="chat" and g.s.has("folk") else -1
+	started=Time.get_ticks_msec()
 	if context.trigger!="chat" and context.get("kind")!="chat": next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
-	# The gateway may spend eight seconds on a decision. Leave room for
+	# The gateway may spend eleven seconds on a decision. Leave room for
 	# transport on mobile. Combat events still use the original deadline.
-	var ttl=10 if context.trigger=="journey" and mode=="cloud" else 8
+	var ttl=13 if context.trigger=="journey" and mode=="cloud" else 8
 	pending={"world_id":g.s.world,"actor_id":id,"request_id":Crypto.new().generate_random_bytes(12).hex_encode(),
 		"plan_id":plan,"save_epoch":epoch,"version":version,"ttl":ttl,"context":context.duplicate(true)}
 	deadline=Time.get_ticks_msec()+ttl*1000
@@ -260,6 +291,12 @@ func dispatch(g,id,plan,version,context):
 func receive(result,status,_headers,body,rid):
 	if pending.get("request_id")!=rid: return
 	code=status
+	if status!=200:
+		var parsed=decoded(result,200,body)
+		var why=parsed.get("code","")
+		if why is String and why in ["auth","busy","duplicate","too_large","bad_request","quota","ledger","expired","upstream_timeout","upstream_auth","upstream_rate","upstream_http","upstream_network","bad_usage","bad_response","model_truncated","model_format","model_action","model_text"]:
+			server_reason=why
+		if result==HTTPRequest.RESULT_TIMEOUT: server_reason="timeout"
 	candidate=decoded(result,status,body)
 
 func valid_receipt(receipt):
@@ -295,34 +332,47 @@ func safe_line(line):
 	return rx.search(compact)==null
 
 func valid(g,r):
-	if not r is Dictionary or pending.is_empty() or Time.get_ticks_msec()>=deadline: return false
-	if g.s.world!=pending.world_id or epoch!=pending.save_epoch: return false
+	return invalid_reason(g,r)==""
+
+func invalid_reason(g,r):
+	if pending.is_empty() or Time.get_ticks_msec()>=deadline: return "expired"
+	if not r is Dictionary: return "bad_envelope"
+	if g.s.world!=pending.world_id or epoch!=pending.save_epoch: return "world_changed"
 	for k in pending:
 		if k=="context": continue
 		if k in ["ttl","version"]:
-			if not typeof(r.get(k)) in [TYPE_FLOAT,TYPE_INT]: return false
-		elif not r.get(k) is String: return false
-		if r[k]!=pending[k]: return false
-	if not r.get("source") is String or not r.get("action") is String or not r.get("say") is String: return false
-	if r.source!=mode or not mode in ["mock","cloud"]: return false
-	if mode=="mock" and r.size()!=10: return false
-	if mode=="cloud" and (r.size()!=11 or not valid_receipt(r.get("receipt"))): return false
-	if not safe_line(r.say) or "sk-" in r.say.to_lower() or (token.length()>=8 and token in r.say) or not r.action in pending.context.allowed: return false
+			if not typeof(r.get(k)) in [TYPE_FLOAT,TYPE_INT]: return "bad_envelope"
+		elif not r.get(k) is String: return "bad_envelope"
+		if r[k]!=pending[k]: return "bad_envelope"
+	if not r.get("source") is String or r.source!=mode or not mode in ["mock","cloud"]: return "bad_source"
+	if mode=="mock" and r.size()!=10: return "bad_envelope"
+	if mode=="cloud" and (r.size()!=11 or not valid_receipt(r.get("receipt"))): return "bad_receipt"
+	if not r.get("action") is String or r.action not in pending.context.allowed: return "invalid_action"
+	if not r.get("say") is String or not safe_line(r.say) or "sk-" in r.say.to_lower() or (token.length()>=8 and token in r.say): return "invalid_text"
 	if pending.context.trigger=="journey":
-		# Other travellers may have advanced while this character was deciding.
-		# Recheck only this traveller's revision and the selected destination.
-		var live=g.plan_context(pending.actor_id,pending.context.get("kind","plan"),pending.context.get("message",""))
-		if live.is_empty() or live.revision!=pending.version or live.name!=pending.context.name: return false
-		return r.action=="decline" or (live.options.has(r.action) and live.options[r.action]==pending.context.options[r.action])
-	if not g.s.joined or g.s.x.hp<=0 or str(g.s.plan)!=pending.plan_id: return false
+		var who=pending.actor_id
+		var kind=pending.context.get("kind","plan")
+		var live=g.plan_context(who,kind,pending.context.get("message",""))
+		if live.is_empty() or live.name!=pending.context.name: return "action_changed"
+		# Ordinary speech has no authority over the route. The same conversation
+		# can survive a task completing, but never a newer reply or another world.
+		if kind=="chat" and r.action=="talk" and chat_serial>=0:
+			if g.s.folk[who].dialog_version!=chat_serial: return "plan_changed"
+		elif live.revision!=pending.version: return "plan_changed"
+		if r.action=="decline":
+			if g.s.has("folk") and g.council.blocked(g,who): return "refused"
+			return ""
+		if not live.options.has(r.action) or live.options[r.action]!=pending.context.options[r.action]: return "action_changed"
+		return ""
+	if not g.s.joined or g.s.x.hp<=0 or str(g.s.plan)!=pending.plan_id: return "plan_changed"
 	if g.s.events.size()!=pending.version and g.s.events.slice(pending.version).any(func(e):return e.xia):
-		return false
-	if not r.action in ACTIONS or not r.action in g.allowed(): return false
+		return "plan_changed"
+	if not r.action in ACTIONS or not r.action in g.allowed(): return "action_changed"
 	if r.action in TARGETED:
 		var key=r.action+"_target"
 		var target=pending.context.perception.get(key,"")
-		if not target is String or target=="" or g.perception().get(key)!=target: return false
-	return true
+		if not target is String or target=="" or g.perception().get(key)!=target: return "action_changed"
+	return ""
 
 func poll(g):
 	if get_tree().paused or pending.is_empty() or (candidate==null and Time.get_ticks_msec()<deadline): return
@@ -333,11 +383,22 @@ func poll(g):
 	var question=pending.context.get("message","")
 	var rid=pending.request_id
 	var r=candidate
-	var accept=valid(g,r)
+	var q=pending
+	var reason=invalid_reason(g,r)
+	if code!=200 and (not candidate is Dictionary or candidate.is_empty()):
+		reason=server_reason if server_reason!="" else {0:"timeout" if candidate==null else "network",401:"auth",403:"auth",429:"quota",504:"upstream_timeout"}.get(code,"gateway")
+	var accept=reason==""
 	clear_channel()
 	if accept and journey:
 		accept=g.accept_plan(actor,r.action,r.say,"模拟" if r.source=="mock" else "云端",kind)
+		if not accept:
+			reason="save_failed" if g.s.has("folk") and g.vault.failed else "commit_failed"
+	if accept and not journey and r.action!="decline" and not g.order(r.action):
+		accept=false
+		reason="commit_failed"
+	note_result(q,"ok" if accept else reason)
 	if accept:
+		trouble=0
 		if automatic and not journey: next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
 		source=r.source
 		failure=""
@@ -352,12 +413,10 @@ func poll(g):
 				g.remember_turn(actor,question,g.s.folk[actor].dialog.back().text,"模拟" if source=="mock" else "云端")
 			plan_resolved.emit(actor,kind,true)
 			return
-		if r.action!="decline":
-			g.order(r.action)
-		else:
-			# Both manual refusals and autonomous decisions outlast the offer window.
-			g.s.decline_until=g.s.clock+32.0
-			g.s.ai_cool=maxf(g.s.ai_cool,g.s.decline_until)
+		if r.action=="decline":
+			# An automatic pass defers the event, an explicit refusal also blocks orders.
+			if not automatic: g.s.decline_until=maxf(g.s.get("decline_until",0.0),g.s.clock+32.0)
+			g.s.ai_cool=maxf(g.s.ai_cool,g.s.clock+32.0)
 			g.scout.offer_until=g.s.clock
 			g.save_next=true
 		reply.emit(("模拟提议" if source=="mock" else "云端提议")+" · "+r.say)
@@ -366,8 +425,10 @@ func poll(g):
 	elif code==429: offline("额度用尽")
 	elif code==0 or code>=500:
 		source="fallback"
-		failure="连接超时" if code==0 or code==504 else "网关异常"
-		next_auto=Time.get_ticks_msec()+30000
+		failure=CAUSES.get(reason,"网关异常")
+		trouble=mini(trouble+1,4)
+		next_auto=Time.get_ticks_msec()+[0,12000,24000,48000,60000][trouble]
+		if reason=="upstream_auth": offline(failure)
 	elif code==200 and r is Dictionary and (not r.get("source") is String or r.source!=mode):
 		offline("请重新验证")
 	elif code!=200:
@@ -375,4 +436,4 @@ func poll(g):
 		failure="网关拒绝请求"
 		next_auto=Time.get_ticks_msec()+30000
 	if journey: plan_resolved.emit(actor,kind,false)
-	if not automatic: reply.emit("请求失效 · 继续本地行动")
+	if not automatic: reply.emit("请求失效 · "+CAUSES.get(reason,"未执行")+"，继续本地行动")

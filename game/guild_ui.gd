@@ -2,6 +2,7 @@ extends RefCounted
 const FACES={"shi":preload("res://actors/shi_face.png"),"mi":preload("res://actors/mi_face.png"),"wu":preload("res://actors/wu_face.png"),"tao":preload("res://actors/tao_face.png"),"xia":preload("res://actors/xia_face.png")}
 const ACCENT={"shi":Color("aee3a0"),"mi":Color("ffc0a2"),"wu":Color("a5cfff"),"tao":Color("ffc977"),"xia":Color("72e8c9")}
 var current="shi"
+var offer=0.0
 
 func action(app,id):
 	var g=app.g
@@ -31,9 +32,14 @@ func action(app,id):
 			m.track="" if m.track==current else current
 			app.show_page("")
 			g.save()
-		"escort":
+		"escort","accept_meet","pass_meet":
+			if app.page!="folk_"+current: return true
+			var bound=offer
 			app.show_page("")
-			if not b.join(g,current): app.toast("先靠近，空出队伍位置再加入","")
+			if id=="pass_meet":
+				if not b.pass_offer(g,current,bound): app.toast("邀请已经结束","")
+			elif id=="accept_meet" and bound<=0: app.toast("邀请已经结束","")
+			elif not b.join(g,current,bound): app.toast("暂时无法结伴，检查距离和行程","")
 		"separate":
 			b.disband(g)
 			app.show_page("")
@@ -107,7 +113,7 @@ func overlay(ui):
 		ui.box(Rect2(o-Vector2(410,42),Vector2(820,84)),ui.PANEL,18)
 		var steps=[]
 		for item in f.jobs: steps.append(b.LABEL[item])
-		ui.text(o-Vector2(0,15),"  ›  ".join(steps) if steps else "休整，等待下一次出发",21,ACCENT[id],true,false,770)
+		ui.text(o-Vector2(0,15),"  ›  ".join(steps) if steps and b.actor(s,id).hp>0 else b.state(g,id),21,ACCENT[id],true,false,770)
 		var last=f.mem.back().result if f.mem.size() else b.PEOPLE[id][2]
 		ui.text(o+Vector2(0,16),"最近  ·  "+last,19,ui.PAPER,true,false,760)
 		ui.button(Vector2(ui.size.x-ui.safe-88,ui.low-34),172,"公会","guild")
@@ -194,7 +200,7 @@ func copy(g,id):
 	for item in f.jobs: steps.append(b.LABEL[item])
 	var pack=[]
 	for item in f.bag: pack.append(b.GOODS.get(item,"矿石"))
-	var plan="  ›  ".join(steps) if steps.size() else b.state(g,who)
+	var plan="  ›  ".join(steps) if steps.size() and a.hp>0 else b.state(g,who)
 	if f.stance!="" and f.until>s.clock: plan=g.council.TITLES[f.stance]+"  ·  "+plan
 	var buddy=f.mate if f.mate!="" else ("mi" if who=="shi" else "shi" if who in ["mi","tao"] else "tao")
 	var lines=[d[2]+"   ·   "+d[3],plan,
@@ -213,9 +219,15 @@ func copy(g,id):
 	opts=[["传话","exchange",1],["旁观行程","observe"],["返回公会","guild"]]
 	if m.team=="" and not (who=="xia" and s.joined): opts.append(["取消追踪" if m.track==who else "追踪位置","track"])
 	if m.team==who: opts.append(["离开队伍","separate"])
-	elif near and who!="tao" and m.team=="" and not s.joined and f.jobs and not f.jobs[0] in ["sleep","report"]:
-		opts.append(["加入行程","escort",1])
-	if who=="xia" and near and m.team=="" and not s.joined and not (s.sample and not s.paid) and a.pos.distance_to(s.p.pos)<=2.4: opts.append(["邀她同行","invite"])
+	elif g.council.blocked(g,who):
+		lines.append("暂不接受新安排 · 还需 %d 秒"%ceili(maxf(f.refuse,s.get("decline_until",0) if who=="xia" else 0)-s.clock))
+	elif b.offered(g,who):
+		opts=[["传话","exchange"],["这次不去","pass_meet"],["接受邀请","accept_meet",1]]
+		if not b.can_join(g,who): opts.pop_back()
+		return [d[0]+"   /   邀你同行",[plan,"“一起去"+b.LABEL.get(f.mission,"冒险")+"吗？”","邀请还剩 %d 秒，查看时暂停计时。"%ceili(f.invite_until-s.clock)],opts]
+	elif b.can_join(g,who):
+		opts.append(["加入行程" if f.jobs else "邀约同行","escort",1])
+	if who=="xia" and near and m.team=="" and not s.joined and not g.council.blocked(g,who) and not f.jobs.has("meet") and not (s.sample and not s.paid) and a.pos.distance_to(s.p.pos)<=2.4: opts.append(["邀她同行","invite"])
 	if near and ((who=="wu" and "seed" in f.bag) or (who=="mi" and "seed" in m.pocket) or (who=="xia" and "pipe" in f.known and not s.done.has("pipe"))): opts.append(["换霜籽" if who=="wu" else "分享霜籽" if who=="mi" else "共享笔记","swap",1])
 	if opts.size()>6: opts.remove_at(2)
 	return [d[0]+"   /   "+d[1],lines,opts]

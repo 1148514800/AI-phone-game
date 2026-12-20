@@ -65,8 +65,12 @@ func validate_rules(d):
 		if not f.has_all(["decision","brief","last_plan","stance","agenda","clouds"]): return false
 		for k in ["turn","refuse","until","agenda","clouds","delivery","aid_deadline"]:
 			if typeof(f.get(k)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(f[k]): return false
+		if "invite_until" in f and (not f.invite_until is float or not is_finite(f.invite_until)): return false
+		if "retry_route" in f and not f.retry_route is bool: return false
+		if "dialog_version" in f and not f.dialog_version is int: return false
+		if "met" in f and not f.met is int: return false
 		if f.dialog.size()>6: return false
-		if "meet" in f.jobs and (not f.has("meet_deadline") or not f.meet_deadline is float): return false
+		if "meet" in f.jobs and (not f.get("meet_deadline") is float or not is_finite(f.meet_deadline) or f.jobs.count("meet")>1): return false
 		for item in f.dialog:
 			if not item is Dictionary or not item.has_all(["text","time","who","action"]) or not item.text is String or not item.time is int: return false
 		for n in f.rounds.values():
@@ -83,7 +87,7 @@ func validate_people(d):
 		if mob.id=="briar" and (not mob.has_all(["root_cd","root_warn","patch"]) or not mob.patch is Vector2 or not mob.root_cd is float or not mob.root_warn is float): return false
 	var m=d.market
 	if not m.has_all(["herbs","patch","owner","orders","commission","pocket","elixir","team","track","seq","season","due"]): return false
-	if m.team!="" and (not m.team in ["shi","mi","wu","xia"] or d.joined): return false
+	if m.team!="" and (not m.team in ["shi","mi","wu","xia","tao"] or d.joined): return false
 	if not m.pocket is Array or not m.patch is int or m.patch<0 or not m.herbs is int: return false
 	for id in ["shi","mi","wu","xia","tao"]:
 		var f=d.folk.get(id)

@@ -11,6 +11,7 @@ var chapter=preload("res://chapter.gd").new()
 var radio=preload("res://road_call.gd").new()
 var council=preload("res://council.gd").new()
 var guild=preload("res://guild.gd").new()
+var party=preload("res://party.gd").new()
 var plan_request:Callable
 
 func cancel_solo():
@@ -80,7 +81,7 @@ func story_target():
 		if s.upgrade=="": return ["回柜台研习魔法",DESK]
 		return ["回驿站整理补给" if s.hunt_state!="" else "柜台有新悬赏",DESK]
 	if s.sample: return ["带霜晶回驿站",DESK]
-	if p.y>115 and not (s.folk.xia.mission=="decline" and s.clock<s.folk.xia.at) and near(s.x.pos,9) and not s.joined and not s.get("solo") and s.expedition==0: return ["靠近橙衣的夏芒",s.x.pos]
+	if p.y>115 and not (s.folk.xia.mission=="decline" and s.clock<s.folk.xia.at) and near(s.x.pos,9) and party.id(self)=="" and not s.get("solo") and s.expedition==0: return ["靠近橙衣的夏芒",s.x.pos]
 	if p.y>=106:
 		var gate=by_id("gate")
 		if gate!=null and gate.hp>0 and p.y>=109 and near(gate.pos,10): return ["火球击退北门兽",gate.pos]
@@ -162,7 +163,11 @@ func on_kill(m,is_player):
 		save_next=true
 		return
 	if not s.loot.has(m.id) and not m.id in s.pack: s.loot[m.id]=map.safe(m.pos)
-	if not is_player: record("guard","夏芒击退了"+("棘藤" if m.thorn else "岩背兽"),true,m.pos)
+	if not is_player and party.id(self)!="":
+		var who=party.id(self)
+		var foe=combat.boss.title(m) if m.get("elite",false) else ("棘藤" if m.thorn else "岩背兽")
+		record("guard",guild.tag(who)+"击退了"+foe,who=="xia",m.pos)
+		guild.remember(self,who,"battle","与旅人击退"+foe,"player",0,"亲历",m.pos)
 	if m.id==s.hunt_target and s.hunt_state=="active":
 		s.hunt_state="won"
 		record("won%d"%s.hunt,"击退兽王，回驿领赏",together(),m.pos)
@@ -214,6 +219,7 @@ func allowed():
 		if s.p.hp<=0:
 			if s.food>0 and together(6): actions.append("rescue")
 			return actions
+		if council.blocked(self,"xia"): return actions
 		actions.append_array(["hold","follow","retreat"])
 		if can_assist(): actions.append("assist")
 		if together(8):
@@ -229,7 +235,6 @@ func order(action):
 	if s.lever!="p":
 		s.channel=0.0
 		s.lever=""
-	s.decline_until=0.0
 	scout.begin(self,action)
 	if action in ["follow","hold","retreat","rescue"]:
 		notice.emit({"hold":"夏芒就地守卫","follow":"夏芒前来会合","retreat":"夏芒先行返驿","rescue":"夏芒赶来救援"}[action],"click")
@@ -255,12 +260,17 @@ func nearby():
 	for k in Valley.POINTS:
 		if k in Valley.CHESTS and s.done.has(k): continue
 		if in_reach(Valley.POINTS[k][0],2.4): list.append([k,Valley.POINTS[k][1],Valley.POINTS[k][0]])
-	if (not s.joined or s.x.hp<=0) and in_reach(s.x.pos,2.4):
+	if ((not s.joined and s.x.hp>0) or (s.x.hp<=0 and party.id(self)=="xia")) and in_reach(s.x.pos,2.4):
 		list.append(["xia","救援夏芒" if s.x.hp<=0 else "夏芒",s.x.pos])
 	for k in s.loot:
 		if in_reach(s.loot[k],1.8): list.append([k,"拾取矿石",s.loot[k]])
 	guild.nearby(self,list)
+	var who=party.id(self)
+	var aid_key=""
+	if who!="" and party.member(self).hp<=0:
+		aid_key="xia" if who=="xia" else "folk_"+who
 	list.sort_custom(func(a,b):
+		if a[0]==aid_key or b[0]==aid_key: return a[0]!=b[0] and a[0]==aid_key
 		var excess=2.5 if a[0].begins_with("folk_") else 0.0
 		var other=2.5 if b[0].begins_with("folk_") else 0.0
 		return a[2].distance_to(s.p.pos)+excess<b[2].distance_to(s.p.pos)+other)
@@ -270,6 +280,8 @@ func interact(key):
 	if s.p.hp<=0 or not nearby().any(func(a):return a[0]==key): return
 	if key.begins_with("garden_"): return chapter.interact(self,key)
 	if key.begins_with("folk_"):
+		var who=key.trim_prefix("folk_")
+		if party.id(self)==who and party.member(self).hp<=0: return party.aid(self,who)
 		panel.emit(key)
 		return
 	if key.begins_with("guild_"): return guild.collect(self,key)
@@ -284,16 +296,7 @@ func interact(key):
 	match key:
 		"xia":
 			if s.x.hp>0: panel.emit("folk_xia" if s.market.team!="" or not s.folk.xia.jobs.is_empty() else "invite")
-			elif s.food>0:
-				var prev=s.duplicate(true)
-				s.food-=1
-				s.x.hp=50
-				s.task_id=""
-				s.mode="follow"
-				s.plan+=1
-				record("aid","我用干粮救起夏芒",true)
-				commit(prev,"","救起夏芒 · 干粮 -1")
-			else: notice.emit("没有干粮，打开手记可以全队撤回","")
+			else: return party.aid(self,"xia")
 		"desk": panel.emit("desk")
 		"well","camp","spring","leak":
 			if key=="camp" and enemy(s.p.pos,7)!=null: return tell("先把敌人引开再休息","")
@@ -307,7 +310,7 @@ func interact(key):
 				s.energy=100.0
 				s.recover_delay=0.0
 				s.p.hp=maxi(s.p.hp,62)
-				if together(): s.x.hp=maxi(s.x.hp,55)
+				party.rest(self,true)
 				msg="火塘休整 · 恢复精力，生命至少 62"
 				if s.food<2 and s.camp_stock>0:
 					s.food+=1
@@ -356,14 +359,19 @@ func sample():
 
 func retreat(dead):
 	guild.watch=""
-	if s.market.team!="": guild.stop_team(self,s.market.team)
+	party.rescue_start=-1.0
+	if s.market.team!="":
+		var who=s.market.team
+		guild.fail(self,who,"随旅人失利返驿" if dead else "随旅人撤回驿站")
+		var a=guild.actor(s,who)
+		a.merge(body(map.safe(guild.PEOPLE[who][5]),party.max_hp(who)),true)
 	var origin=s.p.pos
 	if dead:
 		for k in s.pack.duplicate():
 			if k!="frost":
 				s.loot[k]=map.safe(s.p.pos)
 				s.pack.erase(k)
-	s.folk.xia.agenda+=1
+	if s.joined: s.folk.xia.agenda+=1
 	var msg="全队失利，普通矿石留在原地" if dead else "撤回驿站，保留随身物品"
 	close_trip(dead)
 	s.p=body(HOME,100)
@@ -520,7 +528,7 @@ func replenish():
 	s.recover_delay=0.0
 	s.water=3
 	s.food=maxi(s.food,chapter.rations(self))
-	if together(): s.x.hp=82
+	party.rest(self)
 
 func resources(dt,dir):
 	s.meal_cd=maxf(0.0,s.meal_cd-dt)
@@ -565,36 +573,10 @@ func handle(dt):
 func companion(dt):
 	var a=s.x
 	a.walk=false
-	if a.hp<=0:
-		s.readings.clear()
-		s.task_id=""
-		return
-	if a.hp<=26 and s.food>=2 and together(5.0) and s.clock>=s.get("ally_meal",0.0):
-		s.food-=1
-		s.ally_meal=s.clock+28
-		a.hp=mini(82,a.hp+36)
-		record("ally_meal","夏芒用了干粮疗伤，留下一份应急",true,a.pos)
-		notice.emit("夏芒疗伤 · 干粮 −1","heal")
-		save_next=true
-	scout.think(self)
+	if party.guard(self,"xia",dt): return
 	if scout.work(self,dt): return
-	if s.mode=="follow" and combat.boss.support(self,"xia",dt): return
 	var dest=s.p.pos
 	var radius=1.4
-	if s.mode=="follow" and a.hurt<=0 and a.get("evade_cd",0.0)<s.clock:
-		for m in s.monsters:
-			if m.hp<=0 or m.warn<=0 or m.warn>0.28: continue
-			var offset=a.pos-m.pos
-			if offset.length()<6 and absf(offset.cross(m.aim))<1.05 and offset.dot(m.aim)>=0:
-				a.evade_cd=s.clock+1.55
-				a.evade_end=s.clock+0.24
-				a.evade=m.aim.orthogonal()
-				if not map.open(a.pos+1.7*a.evade): a.evade*=-1
-				break
-	if s.mode=="follow" and a.get("evade_end",0.0)>s.clock:
-		move(a,a.evade,8*dt)
-		a.cast=0.09
-		return
 	match s.mode:
 		"idle": return
 		"home","retreat":
@@ -669,6 +651,7 @@ func tick(dt,dir,attack):
 		if attack and s.roll<=0: slash(s.p,true)
 	chapter.tick(self,dt)
 	guild.tick(self,dt)
+	if s.joined and s.p.hp>0: companion(dt)
 	combat.tick(self,dt)
 	for m in s.monsters: hostile(m,dt)
 	for shot in s.shots.duplicate():
@@ -677,30 +660,13 @@ func tick(dt,dir,attack):
 		if not map.open(shot.pos): shot.life=0.0
 		if shot.life>0:
 			for who in combat.boss.targets(self) if shot.get("elite",false) else guild.bodies:
-				if shot.pos.distance_to(who.pos)<0.59:
+				if who.hp>0 and shot.pos.distance_to(who.pos)<0.59:
 					harm(who,shot.get("damage",13))
 					shot.life=0.0
 					break
 		if shot.life<=0: s.shots.erase(shot)
 	if s.p.hp<=0:
-		if not together(6) or s.food==0:
-			retreat(true)
-			return
-		if s.mode!="rescue":
-			s.plan+=1
-			s.readings.clear()
-			s.task_id=""
-		s.mode="rescue"
-		s.lever=""
-		if together(1.1):
-			s.food-=1
-			s.p.hp=45
-			s.p.hurt=3.0
-			s.mode="follow"
-			s.plan+=1
-			record("rescue","夏芒赶来救起我",true)
-			notice.emit("夏芒用一份干粮救起了你","heal")
-			save()
+		party.rescue(self,dt)
 	elif s.in_field and together(7) and not s.warned and (s.p.hp<=s.limit or s.x.hp<=s.limit):
 		s.warned=true
 		s.warned_outside=s.retreat_armed
@@ -708,7 +674,6 @@ func tick(dt,dir,attack):
 		scout.speak(self,"上次说好的，该撤了。")
 		notice.emit("夏芒：到撤退线了，去火塘或回驿吧！","alert")
 		decision.emit("队伍有人受伤，请根据约定建议下一步。")
-	if s.joined: companion(dt)
 	handle(dt)
 	checkpoint+=dt
 	if checkpoint>=10 or save_next:

@@ -1,0 +1,30 @@
+{
+  "apk": "7d97c28a3a9e6409bbf9b94b1354df06a07e92c1bdf314c00dd75f28e6cd4e47",
+  "assets": 139,
+  "temporary_loopback_tls": true,
+  "mode": "mock",
+  "attempts": [
+    {
+      "index": 1,
+      "exit": 0,
+      "reason": "ok",
+      "action": "survey",
+      "ended": "end",
+      "shared": 0,
+      "finished": true
+    }
+  ],
+  "usage": [
+    {
+      "request_id": "b68c189d6759e05321fbb6f8",
+      "created_utc": "2026-12-20 06:01:42",
+      "model": "mock",
+      "status": "ok",
+      "prompt": 0,
+      "completion": 0,
+      "reasoning": 0,
+      "cached": 0,
+      "elapsed_ms": 8
+    }
+  ]
+}

@@ -159,7 +159,10 @@ func hide_keyboard():
 func show_page(id):
 	if g.vault.damaged: id="damaged"
 	page=id
-	if id.begins_with("folk_"): board.current=id.trim_prefix("folk_")
+	board.offer=0.0
+	if id.begins_with("folk_"):
+		board.current=id.trim_prefix("folk_")
+		if g.guild.offered(g,board.current): board.offer=g.s.folk[board.current].invite_until
 	pulse_left=0.0
 	dragged=false
 	if id!="": g.guild.watch=""
@@ -341,7 +344,7 @@ func action(id):
 		"team":
 			if s.joined: show_page("team")
 			elif s.market.team!="" or not s.folk.xia.jobs.is_empty(): show_page("folk_"+(s.market.team if s.market.team!="" else "xia"))
-			elif g.in_reach(s.x.pos,2.4): show_page("invite")
+			elif g.in_reach(s.x.pos,2.4) and not g.council.blocked(g,"xia"): show_page("invite")
 			else: show_page("folk_xia")
 		"leave":
 			ai.invalidate()

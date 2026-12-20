@@ -54,7 +54,7 @@ func run():
 	g.s.folk.shi.revision+=1
 	expect(not ai.valid(g,reply),"Reject replanned actor")
 	g.s.folk.shi.revision-=1
-	g.s.folk.shi.known.append(reply.action)
+	g.s.folk.shi.known.append(reply.action.trim_prefix("invite_"))
 	expect(not ai.valid(g,reply),"Reject option when objective no longer available")
 	g.s.folk.shi.known.clear()
 	g.s.folk.mi.revision+=1

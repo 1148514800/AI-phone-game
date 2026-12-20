@@ -170,15 +170,16 @@ func _draw():
 func guidance():
 	if s.meal_cd<=0 and s.food>0 and (s.energy<24 or s.p.hp<47): return "点干粮同时恢复生命和精力"
 	var mode=game.atlas.kind(g)
-	if mode=="team": return "跟上队友，协助清敌，回到柜台领口粮"
+	if s.market.team!="" and g.guild.actor(s,s.market.team).hp<=0: return "靠近"+g.guild.tag(s.market.team)+"救援，或在手记中撤回"
+	if mode=="team": return "跟上队友，协助清敌，回到柜台领口粮" if s.folk[s.market.team].jobs else "同行中 · 可在行旅图选择目的地"
 	if mode=="person": return "靠近后互动，查看对方的行程"
 	if mode=="quest": return "公会委托 · "+g.target()[0]
-	if not s.joined and s.folk.xia.mission=="decline" and s.clock<s.folk.xia.at: return "夏芒要歇一会儿，你可以先去北门"
-	if not s.joined and not g.near(s.x.pos,9) and p.y>115: return "夏芒已动身，点公会可追踪或旁观"
+	if not s.joined and s.market.team=="" and g.council.blocked(g,"xia"): return "夏芒要歇一会儿，你可以先去北门"
+	if not s.joined and s.market.team=="" and not g.near(s.x.pos,9) and p.y>115: return "夏芒已动身，点公会可追踪或旁观"
 	var gate=g.by_id("gate")
-	if not s.get("moved") and not s.joined and not s.paid and p.distance_to(g.HOME)<0.8:
+	if not s.get("moved") and not s.joined and s.market.team=="" and not s.paid and p.distance_to(g.HOME)<0.8:
 		return "左手拖动，向右上走到夏芒身边"
-	if not s.joined and not s.get("solo",false) and not s.sample and g.in_reach(s.x.pos,2.4):
+	if not s.joined and s.market.team=="" and not s.get("solo",false) and not s.sample and g.in_reach(s.x.pos,2.4):
 		return "点金色的「夏芒」，也可以独自北行"
 	if gate!=null and gate.hp>0 and p.y>=109 and g.in_reach(gate.pos,7.8):
 		return "点火球自动瞄准，亮红线时向侧面闪避"
@@ -236,7 +237,7 @@ func overlay():
 	if s.market.team!="":
 		var name_=s.market.team
 		var leader=g.guild.actor(s,name_)
-		avatar(Vector2(safe+35,144),game.board.FACES[name_],leader.hp,108 if name_=="shi" else 82 if name_=="xia" else 90,g.guild.tag(name_)+" · 领路",true)
+		avatar(Vector2(safe+35,144),game.board.FACES[name_],leader.hp,108 if name_=="shi" else 82 if name_=="xia" else 90,g.guild.tag(name_)+(" · 领路" if s.folk[name_].jobs else " · 同行"),true)
 	else: avatar(Vector2(safe+35,144),XIA,s.x.hp,82,"夏芒 · "+(MODES.get(s.mode,"同行") if s.joined else "在外" if s.folk.xia.jobs.size() else "邀约"),true)
 	if game.ai.party_busy(): button(Vector2(safe+102,242),201,"取消协商","cancel",false,57)
 	var top=Vector2(center.x,54)
@@ -265,9 +266,9 @@ func overlay():
 			var w=font.get_string_size(hint,0,-1,21).x+52
 			box(Rect2(center.x-w/2,111,w,45),PANEL,17,Color("ffcf7760"))
 			text(Vector2(center.x,133),hint,21,PAPER,true)
-	if s.joined:
+	if s.joined or s.market.team!="":
 		text(Vector2(safe+98,192),game.ai.status_text(),17,JADE,true,true,205)
-		if not g.radio.active(g) and g.combat.boss.nearby(g)==null and time<g.scout.speech_until and g.scout.last_phrase!="" and s.x.hp>0 and game.remaining<=0:
+		if s.joined and not g.radio.active(g) and g.combat.boss.nearby(g)==null and time<g.scout.speech_until and g.scout.last_phrase!="" and s.x.hp>0 and game.remaining<=0:
 			var bubble=Vector2(center.x,202)
 			var w=font.get_string_size(g.scout.last_phrase,0,-1,20).x+144
 			box(Rect2(bubble-Vector2(w/2,23),Vector2(w,46)),Color("102e37ed"),19,JADE)
@@ -342,7 +343,7 @@ func title_screen():
 	var shade=Color(0.008,0.084,0.125,0.7)
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	var at=Vector2(maxf(264,size.x*0.2),center.y)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     2 . 2",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     2 . 3",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"你是会用火的旅人。找回消失的山泉。",20,PAPER,true,true)
@@ -419,6 +420,7 @@ func copy(id):
 		"chat":
 			return ["和夏芒商量   /   "+game.ai.status_text(),["可以说「去调查」「掩护我」「守住这里」或「跟我走」。"],[["返回","team"],["发送","send",1]]]
 		"invite":
+			if g.council.blocked(g,"xia"): return ["夏芒",["现在先让我歇会儿，稍后再商量吧。"],[["好","close",1]]]
 			if s.paid: return ["夏芒",["新悬赏贴出来了。要不要再走一趟？"],[["独行","close"],["结伴探索","join",1]]]
 			if s.sample: return ["夏芒",["先去柜台交接霜晶吧，下趟记得叫上我。"],[["好","close",1]]]
 			return ["夏芒   /   勘察学徒",["“泉水断了，我想顺着水管去找原因。”","“你会用火吧？帮我赶走北门那头兽！”","",("约好一起署名" if game.share else "约好把样本交给驿站")+"   ·   生命 %d 时提醒撤退"%game.limit],[["调整约定","pact"],["独自出发","solo"],["一起出发","join",1]]]

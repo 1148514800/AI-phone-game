@@ -227,10 +227,8 @@ func harm(g,a,n,is_player=true,kind="melee"):
 	if a.has("id"):
 		_effect(s,"fall",a.pos,0.41)
 		g.on_kill(a,is_player)
-	elif is_same(a,s.x) and s.joined:
-		s.plan+=1
-		s.mode="down"
-		g.notice.emit("夏芒倒地！靠近救援，或在手记中撤回。","alert")
+	elif not is_same(a,s.p):
+		g.party.down(g,a)
 
 func _stomp(g,m):
 	_effect(g.s,"quake",m.pos,0.4)

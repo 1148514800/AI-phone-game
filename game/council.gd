@@ -2,7 +2,7 @@ extends RefCounted
 # Wall-clock rate limits belong to Advisor. This queue only picks the traveller.
 const ORDERS={"assist":"转动绞盘","hold":"原地守位","follow":"回到身边","cover":"攻击威胁","scout":"检查线索","gather":"搜集补给","retreat":"先回驿站","rescue":"救援"}
 const TITLES={"meet_up":"前来会合","push":"赶路","cautious":"谨慎行进","share":"送出干粮","supply":"送粮到火塘","break":"协助破防","screen":"贴身掩护",
-	"survey_stop":"顺道查水槽","gather_stop":"顺道采药","turn_back":"折返休养","decline":"暂缓","talk":"交谈","wait":"原地等候"}
+	"survey_stop":"顺道查水槽","gather_stop":"顺道采药","turn_back":"折返休养","decline":"暂缓","talk":"交谈","wait":"原地等候","resume":"继续同行"}
 var scan=0.0
 var current=""
 var field_backoff={}
@@ -14,7 +14,10 @@ func setup(g):
 	s.rules21=true
 	for id in g.guild.IDS:
 		var f=s.folk[id]
-		f.merge({"turn":0,"refuse":0.0,"stance":"","until":0.0,"dialog":[],"agenda":1,"last_plan":"","clouds":0,"brief":"","decision":"","delivery":-1,"rounds":{},"aid_deadline":0.0,"meet_deadline":0.0,"met":-1})
+		f.merge({"turn":0,"refuse":0.0,"stance":"","until":0.0,"dialog":[],"agenda":1,"last_plan":"","clouds":0,"brief":"","decision":"","delivery":-1,"rounds":{},"aid_deadline":0.0,"meet_deadline":0.0,"met":-1,"invite_until":0.0,"dialog_version":0,"retry_route":false})
+		if f.jobs and f.jobs[0]=="meet" and f.invite_until==0 and f.work>0:
+			f.invite_until=s.clock+maxf(0,6.0-f.work)
+		if g.guild.offered(g,id): g.radio.update(g,id,"invite")
 
 func turn(g,id):
 	g.s.round_turn+=1
@@ -33,14 +36,14 @@ func dispatch(g,ai,start=""):
 		var f=g.s.folk[id]
 		if blocked(g,id) or g.guild.pending.has(id) or g.s.clock<field_backoff.get(id,0): continue
 		var mode="plan"
-		if not f.jobs.is_empty() or g.s.clock<f.at or (id=="xia" and g.s.joined):
-			if not ai.supports_dialog or (f.jobs.is_empty() and f.mem.size()==0 and not (id=="xia" and g.s.joined)): continue
+		if not f.jobs.is_empty() or g.s.clock<f.at or g.s.market.team==id or (id=="xia" and g.s.joined):
+			if not ai.supports_dialog or (f.jobs.is_empty() and f.mem.size()==0 and g.s.market.team!=id and not (id=="xia" and g.s.joined)): continue
 			mode="field"
 		if start!="" and (start!=id or mode!="plan"): continue
 		if ai.request_plan(id,g,"",mode):
 			turn(g,id)
 			current=id
-			if f.jobs.is_empty() and not (id=="xia" and g.s.joined): g.guild.pending[id]=g.s.clock+11.0
+			if f.jobs.is_empty() and g.s.market.team!=id and not (id=="xia" and g.s.joined): g.guild.pending[id]=g.s.clock+14.0
 			field_backoff[id]=g.s.clock+21.0
 			return true
 	return false
@@ -48,13 +51,44 @@ func dispatch(g,ai,start=""):
 func resolved(g,id,kind,ok):
 	current=""
 	if not ok and g.guild.pending.has(id):
-		g.guild.pending[id]=g.s.clock
+		if g.s.clock<g.s.folk[id].at or g.s.folk[id].jobs or g.council.blocked(g,id): g.guild.pending.erase(id)
+		else: g.guild.pending[id]=g.s.clock
 
 func tick(g,ai):
 	dispatch(g,ai)
 	for id in g.guild.IDS:
 		var f=g.s.folk[id]
 		if f.stance!="" and f.until<=g.s.clock: f.stance=""
+
+func can_invite(g,id):
+	var s=g.s
+	var f=s.folk[id]
+	var a=g.guild.actor(s,id)
+	if s.p.hp<=0 or s.joined or s.market.team!="" or f.lost or f.mate!="" or blocked(g,id): return false
+	if f.met>=s.market.season or a.hp<45 or a.pos.distance_to(s.p.pos)>=18: return false
+	if id=="mi" and s.food<(2 if f.trust.get("player",0)<0 else 1): return false
+	if g.enemy(s.p.pos,6)!=null: return false
+	for other in g.guild.IDS:
+		if "meet" in s.folk[other].jobs: return false
+	return true
+
+func routes(g,id,opts):
+	# Both solo and shared variants must still be possible on arrival of the reply.
+	if not can_invite(g,id): return
+	for key in opts.keys():
+		if key not in ["forage","survey","seed","pipe","note","botany","garden","bridge","watch","supply"]: continue
+		if opts.size()>=10: break
+		opts["invite_"+key]="先当面邀旅人，再"+g.guild.ROUTES[key]+"；被拒仍可独行"
+
+func start_meet(g,id):
+	var f=g.s.folk[id]
+	f.met=g.s.market.season
+	f.invite_until=0.0
+	f.meet_deadline=g.s.clock+22.0
+	f.jobs.push_front("meet")
+	f.work=0.0
+	f.stuck=0.0
+	g.guild.remember(g,id,"detour","前往旅人身旁，邀请同行")
 
 func detail(g,id,kind,message):
 	var b=g.guild
@@ -64,6 +98,7 @@ func detail(g,id,kind,message):
 		if blocked(g,id): return {}
 		var base=b.context(g,id)
 		if base.is_empty(): return {}
+		routes(g,id,base.options)
 		base.status.merge(situation(g,id))
 		return base
 	var f=s.folk[id]
@@ -76,9 +111,13 @@ func detail(g,id,kind,message):
 	var ready=not blocked(g,id) and not f.lost and a.hp>0
 	if ready and idle and (s.clock>=f.at or (f.trips>0 and s.clock+14>f.at) or kind=="chat"):
 		opts.merge(b.options(g,id))
+		if kind=="field": routes(g,id,opts)
 	if ready and party and (kind=="chat" or g.combat.boss.nearby(g)!=null):
 		opts["break"]="主动瞄准首领破绽，优先破甲"
 		opts.screen="贴身拦截飞刺，保护旅人"
+	if ready and s.market.team==id and f.jobs.is_empty() and kind=="chat":
+		if f.stance!="wait": opts.wait="停步等待旅人"
+		else: opts.resume="恢复跟随旅人"
 	if ready and id=="xia" and s.joined and kind=="chat":
 		var data=g.perception()
 		for order in g.allowed():
@@ -86,7 +125,7 @@ func detail(g,id,kind,message):
 			opts["party_"+order]=ORDERS[order]+str(data.get(order+"_target",""))
 	if ready and not f.jobs.is_empty() and f.jobs[0] not in ["sleep","cook"]:
 		var job=f.jobs[0]
-		if job not in ["report","buy","pair","aid","meet","remedy"] and not s.joined and s.market.team=="" and id!="tao" and f.mate=="" and f.met<s.market.season and a.pos.distance_to(s.p.pos)<18 and not f.jobs.has("meet") and a.hp>=45:
+		if job not in ["report","buy","pair","aid","meet","remedy"] and f.work==0.0 and can_invite(g,id):
 			opts.meet_up="暂时绕到旅人身旁，邀请加入前往"+b.LABEL[job]+"的行程；只有旅人能确认"
 		if f.stance!="push": opts.push="加速走向"+b.LABEL[job]+"，先抵达再整备"
 		if f.stance!="cautious": opts.cautious="慢行至"+b.LABEL[job]+"，提前吃粮并扩大戒备范围"
@@ -97,7 +136,7 @@ func detail(g,id,kind,message):
 				opts.survey_stop="先探查浅槽，再去"+b.LABEL[job]
 			if s.market.patch>0 and s.market.herbs<3 and f.harvest<s.market.season and not f.jobs.has("forage") and a.pos.distance_to(b.PLOT)<30:
 				opts.gather_stop="绕到西桥带草药，再去"+b.LABEL[job]
-	if ready and f.rations>0 and not f.jobs.has("aid") and not (id=="xia" and s.joined):
+	if ready and f.rations>0 and not f.jobs.has("aid") and not f.jobs.has("meet") and not party:
 		if (s.food<2 or s.p.hp<55) and a.pos.distance_to(s.p.pos)<36 and a.hp>42:
 			opts.share="赶到旅人身边，交出自己的一份干粮"
 	if opts.is_empty(): return {}
@@ -129,7 +168,7 @@ func situation(g,id):
 		engagement={"enemy":g.combat.boss.title(boss),"target":boss.get("focus",""),"phase":2 if g.combat.boss.furious(boss) else 1,"opening":g.combat.boss.open(boss),"ally_hp":a.hp}
 	return {"engagement":engagement,"recent_outcomes":f.mem.slice(-3).map(func(e):return e.result),"nearby_people":allies,"actual_partner":b.tag(f.mate) if f.mate!="" else "无","last_team":team_fact(g,id),"stock_personal":f.rations,"threat":"无" if foe==null else "首领" if foe.get("elite",false) else "棘藤" if foe.thorn else "冲撞兽",
 		"current":b.state(g,id) if not b.pending.has(id) else "准备路线","route":f.jobs.map(func(job):return b.LABEL[job]),
-		"with_player":s.market.team==id or (id=="xia" and s.joined),"traveller":{"health":s.p.hp,"energy":int(s.energy),"meals":s.food,"distance":int(a.pos.distance_to(s.p.pos))},
+		"with_player":s.market.team==id or (id=="xia" and s.joined),"traveller":{"task":{"herb":"西桥采药","map":"查回水铜管或旧维护簿"}.get(s.market.commission,""),"unaccompanied":not s.joined and s.market.team=="","health":s.p.hp,"energy":int(s.energy),"meals":s.food,"distance":int(a.pos.distance_to(s.p.pos))},
 		"medicine":s.market.medicine,"stock":s.camp_stock,"herbs":s.market.herbs,"water":s.garden.mode,"recent":f.brief}
 
 func team_fact(g,id):
@@ -166,6 +205,7 @@ func log_choice(g,id,kind,choice,source,say):
 	var b=g.guild
 	var f=s.folk[id]
 	var name_=ORDERS.get(choice.trim_prefix("party_"),TITLES.get(choice,b.ROUTES.get(choice,choice)))
+	if choice.begins_with("invite_"): name_="邀你去"+b.LABEL[choice.trim_prefix("invite_")]
 	var text=say.left(64)
 	f.brief=name_
 	if source=="云端": f.clouds+=1
@@ -173,6 +213,7 @@ func log_choice(g,id,kind,choice,source,say):
 		f.origin=source
 		f.decision=choice
 	f.phrase=text
+	f.dialog_version+=1
 	f.dialog.append({"time":int(s.clock),"who":source,"text":text,"action":name_})
 	if f.dialog.size()>6: f.dialog.pop_front()
 	s.dispatch_log.append({"who":id,"when":int(s.clock),"action":name_,"line":text,"source":source})
@@ -198,7 +239,12 @@ func apply(g,id,choice,say,source,kind):
 	var before=s.duplicate(true)
 	var c=detail(g,id,kind,"")
 	if c.is_empty() or (choice!="decline" and not c.options.has(choice)): return false
+	var cancelling=false
 	if choice=="decline":
+		if blocked(g,id): return false
+		if f.jobs and f.jobs[0]=="meet":
+			b.advance(g,f)
+			cancelling=true
 		f.refuse=maxf(f.refuse,s.clock+35)
 		if id=="xia": s.decline_until=maxf(s.get("decline_until",0.0),f.refuse)
 		if f.jobs.is_empty() and not (id=="xia" and s.joined):
@@ -206,34 +252,47 @@ func apply(g,id,choice,say,source,kind):
 			f.mission="decline"
 		b.remember(g,id,"decline","决定暂不接受新安排")
 	elif choice=="talk": pass
+	elif choice.begins_with("invite_"):
+		if kind!="plan": f.at=s.clock
+		if not b.accept(g,id,choice.trim_prefix("invite_"),say,source,false):
+			g.s=before
+			b.refresh(g)
+			return false
+		start_meet(g,id)
+	elif choice=="meet_up": start_meet(g,id)
+	elif choice=="resume":
+		f.stance=""
+		f.until=0.0
 	elif choice.begins_with("party_"):
 		if id!="xia" or not s.joined or not g.order(choice.trim_prefix("party_")): return false
 	elif choice in ["break","screen","push","cautious","wait"]:
 		f.stance=choice
 		f.until=s.clock+(8 if choice=="wait" else 20)
 		b.remember(g,id,"tactic",TITLES[choice]+" · "+b.state(g,id))
-	elif choice in ["meet_up","share","survey_stop","gather_stop"]:
+	elif choice in ["share","survey_stop","gather_stop"]:
 		if f.jobs.is_empty(): f.jobs.append("sleep")
 		if choice=="share": f.aid_deadline=s.clock+24.0
-		if choice=="meet_up":
-			f.meet_deadline=s.clock+22.0
-			f.met=s.market.season
-		f.jobs.push_front({"meet_up":"meet","share":"aid","survey_stop":"survey","gather_stop":"forage"}[choice])
+		f.jobs.push_front({"share":"aid","survey_stop":"survey","gather_stop":"forage"}[choice])
 		f.work=0.0
 		f.stuck=0.0
 		b.remember(g,id,"detour",TITLES[choice])
 	elif choice=="turn_back": b.fail(g,id,"中途决定带伤撤回")
 	else:
 		if kind!="plan": f.at=s.clock
-		if not b.accept(g,id,choice,say,source,false): return false
+		if not b.accept(g,id,choice,say,source,false):
+			g.s=before
+			b.refresh(g)
+			return false
 	b.pending.erase(id)
-	f.agenda+=1
-	f.revision+=1
+	if choice!="talk":
+		f.agenda+=1
+		f.revision+=1
 	log_choice(g,id,kind,choice,source,say)
 	if not g.save():
 		g.s=before
 		b.refresh(g)
 		return false
+	if cancelling: g.radio.dismiss_invite(id)
 	broadcast(g,id,kind,choice,source,say)
 	return true
 
@@ -252,7 +311,10 @@ func local_chat(g,id,line):
 			var phrase=ORDERS[action_id]
 			commands[phrase]="party_"+action_id
 		commands.merge({"跟我走":"party_follow","守住这里":"party_hold","去调查":"party_scout","去采集":"party_gather","帮我开绞盘":"party_assist","你先回驿站":"party_retreat"})
-	if commands.has(clean):
+	if s.market.team==id and clean=="跟我走": commands[clean]="resume"
+	if b.actor(s,id).hp<=0:
+		text="我倒下了，靠近后用干粮帮我一把。" if g.party.id(g)==id else "我得先包扎伤口。"
+	elif commands.has(clean):
 		if opts.has(commands[clean]):
 			action=commands[clean]
 			text="好，我来"+ORDERS.get(action.trim_prefix("party_"),TITLES.get(action,b.ROUTES.get(action,action)))+"。"
@@ -264,6 +326,7 @@ func local_chat(g,id,line):
 		text="我记得，"+memories[0] if memories else "我们还没一起出过门呢。"
 	elif "哪" in clean or "在做" in clean:
 		if id=="xia" and s.joined: text=g.partner_goal()
+		elif s.market.team==id and f.jobs.is_empty(): text="我在这里等你。" if f.stance=="wait" and s.clock<f.until else "我跟你走，路上互相照应。"
 		elif not f.jobs.is_empty():
 			var stage=f.jobs[0]
 			var next_stop=b.LABEL[stage]

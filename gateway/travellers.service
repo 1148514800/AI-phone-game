@@ -1,0 +1,28 @@
+[Unit]
+Description=Mountain Traveler HTTPS gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/travellers
+ExecStart=/srv/travellers/venv/bin/python -B -m gateway.serve_https
+Restart=on-failure
+RestartSec=10
+DynamicUser=yes
+StateDirectory=travellers
+StateDirectoryMode=0700
+UMask=0077
+Environment=MT_BIND=0.0.0.0 MT_PORT=8443 MT_DB=/var/lib/travellers/ledger.sqlite3
+LoadCredential=cloud.json:/etc/travellers/cloud.json
+LoadCredential=chain.pem:/etc/travellers/fullchain.pem
+LoadCredential=key.pem:/etc/travellers/privkey.pem
+Environment=MT_CLOUD_FILE=%d/cloud.json MT_TLS_CERT_FILE=%d/chain.pem MT_TLS_KEY_FILE=%d/key.pem
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

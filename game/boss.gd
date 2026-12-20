@@ -97,12 +97,9 @@ func scale_hit(g,m,n,kind):
 	return n
 
 func targets(g):
-	var s=g.s
-	var party=[s.p]
-	if s.joined and s.x.hp>0: party.append(s.x)
-	if s.market.team!="":
-		var member=g.guild.actor(s,s.market.team)
-		if member.hp>0: party.append(member)
+	var party=[g.s.p]
+	var member=g.party.member(g)
+	if member!=null and member.hp>0: party.append(member)
 	return party
 
 # A telegraph commits to a point. Resolve the new target only when an
@@ -117,7 +114,7 @@ func pick(g,m):
 		var ally=not is_same(a,s.p)
 		if ally:
 			if a.pos.distance_squared_to(s.p.pos)>64.0: continue
-			var id="xia" if s.joined else s.market.team
+			var id=g.party.id(g)
 			if s.folk[id].get("stance","")=="screen": d-=0.9
 		if d<10 and not g.clear(m.pos,a.pos): d+=12
 		if d<best:
@@ -126,7 +123,7 @@ func pick(g,m):
 	return chosen
 
 func lock_target(g,m,a):
-	m.focus="player" if is_same(a,g.s.p) else ("xia" if g.s.joined else g.s.market.team)
+	m.focus="player" if is_same(a,g.s.p) else g.party.id(g)
 
 func area(g,m,radius,inner,damage):
 	for a in targets(g):
@@ -209,11 +206,11 @@ func _record(g,m,id,what):
 func support(g,id,dt):
 	var s=g.s
 	if s.p.hp<=0 or not id in g.guild.IDS: return false
-	if (not s.joined and s.market.team!=id) or (s.joined and id!="xia"): return false
+	if g.party.id(g)!=id: return false
 	var a=g.guild.actor(s,id)
 	if a.hp<=0 or a.pos.distance_squared_to(s.p.pos)>36: return false
 	var m=nearby(g)
-	if m==null or not g.near(m.pos,7.0) or not g.clear(a.pos,s.p.pos): return false
+	if not g.clear(a.pos,s.p.pos): return false
 	var stance=s.folk[id].get("stance","")
 	# Shielding is deliberately a choice against attacking. Only consume
 	# a counter on a real incoming shot or an announced area attack.
@@ -224,8 +221,10 @@ func support(g,id,dt):
 				s.shots.erase(shot)
 				a.cast=0.32
 				a.cd=0.95
-				_record(g,m,id,"替旅人挡住飞刺")
+				if m!=null: _record(g,m,id,"替旅人挡住飞刺")
 				return true
+	if m==null or not g.near(m.pos,7.0): return false
+	if stance=="screen" and a.pos.distance_to(s.p.pos)<3 and a.cd<=0:
 		var d=s.p.pos.distance_to(m.pos)
 		var incoming=(m.get("roar",0)>0 and m.roar<0.5 and d<SPREAD) or (m.get("stomp",0)>0 and m.stomp<0.5 and d<=g.combat.STOMP_RADIUS)
 		if m.get("echo",0)>0 and m.echo<0.5 and not m.thorn and d>=SAFE and d<=RIM:
@@ -266,7 +265,7 @@ func support(g,id,dt):
 	_record(g,m,id,"击碎护甲" if breaking else "协力迎战")
 	# Expedition handles the kill and drop as a team action. The guild
 	# member's solo kill ledger must never swallow a bounty reward.
-	g.combat.harm(g,m,12 if stance!="screen" else 6,id!="xia","ally")
+	g.combat.harm(g,m,12 if stance!="screen" else 6,false,"ally")
 	return true
 
 func hud(ui):

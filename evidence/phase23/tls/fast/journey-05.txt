@@ -1,0 +1,6 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+TRACE {"enemies":22,"game_s":0.0,"kind":"start","mode":"cloud","model":"deepseek-v4.1-flash","tls":true,"wall_ms":502}
+TRACE {"actor":"shi","allowed":["forage","survey","botany","invite_forage","invite_survey","invite_botany","decline"],"commission":"herb","game_s":2.02,"id":"dc783cc0668307bf7f5686f5","kind":"request","wall_ms":2515}
+TRACE {"actor":"shi","game_s":13.15,"http":504,"id":"dc783cc0668307bf7f5686f5","kind":"outcome","mode":"cloud","ms":11132,"reason":"upstream_timeout","wall_ms":13658}
+TRIAL 1 upstream_timeout

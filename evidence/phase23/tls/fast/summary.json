@@ -1,0 +1,111 @@
+{
+  "apk": "7d97c28a3a9e6409bbf9b94b1354df06a07e92c1bdf314c00dd75f28e6cd4e47",
+  "assets": 139,
+  "temporary_loopback_tls": true,
+  "mode": "cloud",
+  "effort": "none",
+  "attempts": [
+    {
+      "index": 1,
+      "exit": 1,
+      "reason": "upstream_timeout",
+      "action": null,
+      "ended": "outcome",
+      "shared": 0,
+      "finished": false
+    },
+    {
+      "index": 2,
+      "exit": 1,
+      "reason": "upstream_timeout",
+      "action": null,
+      "ended": "outcome",
+      "shared": 0,
+      "finished": false
+    },
+    {
+      "index": 3,
+      "exit": 1,
+      "reason": "upstream_timeout",
+      "action": null,
+      "ended": "outcome",
+      "shared": 0,
+      "finished": false
+    },
+    {
+      "index": 4,
+      "exit": 1,
+      "reason": "upstream_timeout",
+      "action": null,
+      "ended": "outcome",
+      "shared": 0,
+      "finished": false
+    },
+    {
+      "index": 5,
+      "exit": 1,
+      "reason": "upstream_timeout",
+      "action": null,
+      "ended": "outcome",
+      "shared": 0,
+      "finished": false
+    }
+  ],
+  "usage": [
+    {
+      "request_id": "590ba628702ac28322688dff",
+      "created_utc": "2026-12-20 06:05:23",
+      "model": "deepseek-v4.1-flash",
+      "status": "timeout",
+      "prompt": null,
+      "completion": null,
+      "reasoning": null,
+      "cached": null,
+      "elapsed_ms": 11003
+    },
+    {
+      "request_id": "28b2d8bc153a6d971ea012a9",
+      "created_utc": "2026-12-20 06:05:37",
+      "model": "deepseek-v4.1-flash",
+      "status": "timeout",
+      "prompt": null,
+      "completion": null,
+      "reasoning": null,
+      "cached": null,
+      "elapsed_ms": 11015
+    },
+    {
+      "request_id": "9ff2539a6495adef779023cc",
+      "created_utc": "2026-12-20 06:05:51",
+      "model": "deepseek-v4.1-flash",
+      "status": "timeout",
+      "prompt": null,
+      "completion": null,
+      "reasoning": null,
+      "cached": null,
+      "elapsed_ms": 11015
+    },
+    {
+      "request_id": "a6870795474639d26de754ce",
+      "created_utc": "2026-12-20 06:06:05",
+      "model": "deepseek-v4.1-flash",
+      "status": "timeout",
+      "prompt": null,
+      "completion": null,
+      "reasoning": null,
+      "cached": null,
+      "elapsed_ms": 11017
+    },
+    {
+      "request_id": "dc783cc0668307bf7f5686f5",
+      "created_utc": "2026-12-20 06:06:19",
+      "model": "deepseek-v4.1-flash",
+      "status": "timeout",
+      "prompt": null,
+      "completion": null,
+      "reasoning": null,
+      "cached": null,
+      "elapsed_ms": 11016
+    }
+  ]
+}

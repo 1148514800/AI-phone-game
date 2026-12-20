@@ -1,0 +1,37 @@
+test_auth_and_validation_before_charge (gateway.test_app.GatewayTests.test_auth_and_validation_before_charge) ... ok
+test_budget_reserved_before_simultaneous_dispatch (gateway.test_app.GatewayTests.test_budget_reserved_before_simultaneous_dispatch) ... ok
+test_cloud_contract_and_usage (gateway.test_app.GatewayTests.test_cloud_contract_and_usage) ... ok
+test_cloud_disabled_without_config (gateway.test_app.GatewayTests.test_cloud_disabled_without_config) ... ok
+test_cloud_v2_receipt_is_bound_and_bill_matches_ledger (gateway.test_app.GatewayTests.test_cloud_v2_receipt_is_bound_and_bill_matches_ledger) ... ok
+test_duplicate_account_limit_and_restart (gateway.test_app.GatewayTests.test_duplicate_account_limit_and_restart) ... ok
+test_handshake_auth_integrity_no_bill (gateway.test_app.GatewayTests.test_handshake_auth_integrity_no_bill) ... ok
+test_invalid_model_output_is_charged_but_never_executed (gateway.test_app.GatewayTests.test_invalid_model_output_is_charged_but_never_executed) ... ok
+test_mock_actions_and_binding (gateway.test_app.GatewayTests.test_mock_actions_and_binding) ... ok
+test_mock_explicit_orders_and_autonomy_are_distinct (gateway.test_app.GatewayTests.test_mock_explicit_orders_and_autonomy_are_distinct) ... ok
+test_mock_timeout_and_recovery (gateway.test_app.GatewayTests.test_mock_timeout_and_recovery) ... ok
+test_normal_chinese_dialog_and_rejected_fabrications (gateway.test_app.GatewayTests.test_normal_chinese_dialog_and_rejected_fabrications) ... ok
+test_progress_questions_cannot_smuggle_settlement_claims (gateway.test_app.GatewayTests.test_progress_questions_cannot_smuggle_settlement_claims) ... ok
+test_timeout_and_unknown_usage_preserve_budget (gateway.test_app.GatewayTests.test_timeout_and_unknown_usage_preserve_budget) ... ok
+test_uvicorn_loopback_mock (gateway.test_app.GatewayTests.test_uvicorn_loopback_mock) ... ok
+test_world_actor_and_account_concurrency (gateway.test_app.GatewayTests.test_world_actor_and_account_concurrency) ... ok
+test_forged_actor_or_plan_never_billed (gateway.check_phase20.Journeys.test_forged_actor_or_plan_never_billed) ... ok
+test_mock_public_bind_refused (gateway.check_phase20.Journeys.test_mock_public_bind_refused) ... ok
+test_no_secrets_or_config_injection (gateway.check_phase20.Journeys.test_no_secrets_or_config_injection) ... ok
+test_provider_fields_context_and_binding (gateway.check_phase20.Journeys.test_provider_fields_context_and_binding) ... ok
+test_tls_authenticated_loopback (gateway.check_phase20.Journeys.test_tls_authenticated_loopback) ... ok
+test_unavailable_response_and_refusal (gateway.check_phase20.Journeys.test_unavailable_response_and_refusal) ... ok
+test_field_selection_or_decline (gateway.check_phase21.Decisions.test_field_selection_or_decline) ... ok
+test_game_token_binds_model_and_ledger_rate (gateway.check_phase21.Decisions.test_game_token_binds_model_and_ledger_rate) ... ok
+test_invalid_model_profiles (gateway.check_phase21.Decisions.test_invalid_model_profiles) ... ok
+test_invalid_options_and_inputs_never_billed (gateway.check_phase21.Decisions.test_invalid_options_and_inputs_never_billed) ... ok
+test_personal_dialogue_and_compatibility (gateway.check_phase21.Decisions.test_personal_dialogue_and_compatibility) ... ok
+test_timeout_not_mistaken_for_accepted_choice (gateway.check_phase21.Decisions.test_timeout_not_mistaken_for_accepted_choice) ... ok
+test_invite_choice_and_refusal_are_preserved (gateway.check_phase23.Phase23.test_invite_choice_and_refusal_are_preserved) ... ok
+test_redacted_failures_preserve_accounting (gateway.check_phase23.Phase23.test_redacted_failures_preserve_accounting) ... ok
+test_reject_service_overrides (gateway.check_phase23.Phase23.test_reject_service_overrides) ... ok
+test_standalone_tls_service (gateway.check_phase23.Phase23.test_standalone_tls_service) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 4.504s
+
+OK

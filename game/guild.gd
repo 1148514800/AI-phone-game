@@ -45,6 +45,10 @@ func setup(g):
 	for id in IDS:
 		var a=actor(s,id)
 		if not g.map.open(a.pos): a.pos=g.map.safe(a.pos)
+		var f=s.folk[id]
+		if f.lost and not f.jobs and a.hp>=60:
+			f.retry_route=true
+			f.lost=false
 	refresh(g)
 
 func refresh(g):
@@ -53,7 +57,7 @@ func refresh(g):
 	if s.joined: bodies.append(s.x)
 	for id in IDS:
 		if id=="xia" and s.joined: continue
-		if s.folk[id].jobs.size()>0: bodies.append(actor(s,id))
+		if s.market.team==id or s.folk[id].jobs.size()>0: bodies.append(actor(s,id))
 
 func contacts(g):
 	if bodies.is_empty() or not is_same(bodies[0],g.s.p): refresh(g)
@@ -67,8 +71,11 @@ func tag(id):
 
 func state(g,id):
 	var f=g.s.folk[id]
-	if id=="xia" and g.s.joined: return "和你同行"
 	if actor(g.s,id).hp<=0: return "负伤求援"
+	if id=="xia" and g.s.joined: return "和你同行"
+	if g.s.market.team==id and f.stance=="wait" and g.s.clock<f.until: return "等你会合"
+	if g.s.market.team==id and f.jobs.is_empty(): return "和你同行"
+	if g.council.blocked(g,id) and f.jobs.is_empty(): return "暂不出发"
 	if pending.has(id): return "考虑路线"
 	if f.jobs.is_empty(): return "暂不出发" if f.last=="decline" else "驿站休整"
 	var task=f.jobs[0]
@@ -149,7 +156,7 @@ func options(g,id):
 
 func context(g,id):
 	var s=g.s
-	if id not in IDS or (id=="xia" and s.joined): return {}
+	if id not in IDS or (id=="xia" and s.joined) or s.market.team==id or g.council.blocked(g,id): return {}
 	var f=s.folk[id]
 	if f.jobs.size() or s.clock<f.at: return {}
 	var actions=options(g,id)
@@ -183,8 +190,10 @@ func accept(g,id,choice,say,source,save_now=true):
 	f.work=0.0
 	f.stuck=0.0
 	f.lost=false
+	f.retry_route=false
 	if choice=="decline":
 		f.at=s.clock+35
+		f.refuse=f.at
 		remember(g,id,"decline","决定留在驿站，稍后再议")
 	else:
 		if choice=="sleep": f.jobs=["sleep"]
@@ -201,7 +210,7 @@ func accept(g,id,choice,say,source,save_now=true):
 			refresh(g)
 			return false
 	else: g.save_next=true
-	if g.s.clock>7 or watch==id or source!="本地": announce(g,id,say if say!="" else "我先去"+LABEL[choice]+"。" if choice!="decline" else "我再等等。")
+	if save_now and (g.s.clock>7 or watch==id or source!="本地"): announce(g,id,say if say!="" else "我先去"+LABEL[choice]+"。" if choice!="decline" else "我再等等。")
 	return true
 
 func choose(g,id):
@@ -217,12 +226,12 @@ func choose(g,id):
 			f.at=s.clock+9.0
 			return
 		if g.plan_request.is_valid() and g.plan_request.call(id):
-			pending[id]=s.clock+11.0
+			pending[id]=s.clock+14.0
 			return
 	var opts=options(g,id)
 	if opts.is_empty(): return
 	var choice=opts.keys()[0]
-	if f.lost and opts.size()>1: choice=opts.keys()[1]
+	if (f.lost or f.get("retry_route",false)) and opts.size()>1: choice=opts.keys()[1]
 	if f.trust.get("mi",0)>0 and opts.has("forage") and g.s.folk.mi.mission=="forage" and g.s.folk.mi.jobs.size(): choice="forage"
 	accept(g,id,choice,"","本地")
 
@@ -233,11 +242,17 @@ func reset_xia(g):
 	f.revision+=1
 	f.agenda+=1
 	f.jobs=[]
+	f.meet_deadline=0.0
+	f.invite_until=0.0
 	f.at=maxf(f.at,g.s.clock+12)
 	f.work=0.0
 	refresh(g)
 
 func advance(g,f):
+	if f.jobs[0]=="meet":
+		f.invite_until=0.0
+		f.meet_deadline=0.0
+		f.agenda+=1
 	f.jobs.pop_front()
 	f.work=0.0
 	f.stuck=0.0
@@ -255,6 +270,13 @@ func stop_team(g,id):
 		g.s.market.team=""
 		g.s.folk[id].agenda+=1
 		g.s.market.track=""
+		var f=g.s.folk[id]
+		f.stance=""
+		if f.jobs.is_empty() or actor(g.s,id).hp<=0:
+			f.jobs=["sleep"]
+			f.work=0.0
+			f.stuck=0.0
+			f.revision+=1
 
 func fail(g,id,reason):
 	var s=g.s
@@ -262,6 +284,8 @@ func fail(g,id,reason):
 	close_pair(g,id)
 	remember(g,id,"lost",reason)
 	f.lost=true
+	f.invite_until=0.0
+	f.meet_deadline=0.0
 	f.agenda+=1
 	f.jobs=["sleep"]
 	f.work=0.0
@@ -285,7 +309,7 @@ func run_job(g,id,dt):
 	var a=actor(s,id)
 	var job=f.jobs[0]
 	var market=s.market
-	if job=="meet" and (s.clock>=f.meet_deadline or market.team!="" or s.joined):
+	if job=="meet" and not meeting(g,id):
 		advance(g,f)
 		return
 	if job=="aid" and (s.clock>=f.aid_deadline or f.rations<1 or (s.food>=2 and s.p.hp>=55)):
@@ -305,15 +329,17 @@ func run_job(g,id,dt):
 		if g.move(a,g.map.step_to(a.pos,loc),speed(s,id)*dt): f.stuck=0.0
 		else:
 			f.stuck+=dt
-			if f.stuck>4: fail(g,id,"道路不通，改走回程")
+			if f.stuck>4:
+				if job=="meet": advance(g,f)
+				else: fail(g,id,"道路不通，改走回程")
 		return
 	if job=="meet":
-		if f.work<=0:
+		if f.invite_until<=0.0:
+			f.invite_until=s.clock+8.0
 			remember(g,id,"invite","当面邀请旅人一起行动","player")
 			g.save_next=true
 		f.work+=dt
 		a.look=a.pos.direction_to(s.p.pos)
-		if f.work>=6: advance(g,f)
 		return
 	a.cast=0.18
 	f.work+=dt
@@ -365,6 +391,8 @@ func run_job(g,id,dt):
 			f.lost=false
 		a.hp=82 if id=="xia" else (108 if id=="shi" else 90)
 		f.at=s.clock+(10 if f.lost else 18 if id=="tao" else 26)
+		f.retry_route=f.lost
+		f.lost=false
 		stop_team(g,id)
 		close_pair(g,id)
 	elif job=="report":
@@ -450,6 +478,7 @@ func speed(s,id):
 	return (3.35 if id=="shi" else 3.05)+(0.32 if f.xp>=2 else 0.0)
 
 func guard(g,id,dt):
+	if g.party.id(g)==id: return g.party.guard(g,id,dt)
 	var s=g.s
 	var a=actor(s,id)
 	var f=s.folk[id]
@@ -464,14 +493,19 @@ func guard(g,id,dt):
 		remember(g,id,"heal","用掉行粮疗伤")
 	if a.hp<24 and not f.lost: fail(g,id,"伤势太重，放弃任务撤退")
 	if f.lost: return false
-	if s.market.team==id and g.combat.boss.support(g,id,dt): return true
-	if a.pos.y>106 and s.market.team!=id: return false
+	return battle(g,id,dt)
+
+func battle(g,id,dt):
+	var s=g.s
+	var f=s.folk[id]
+	var a=actor(s,id)
+	var team=g.party.id(g)==id
+	if a.pos.y>106 and not team: return false
 	var foe=null
-	var team=s.market.team==id
 	var best=6.0 if team else 5.0 if f.stance=="cautious" else 4.1
 	var score=best
 	for mob in s.monsters:
-		if mob.hp<=0 or mob.get("elite",false) or mob.get("starter",false) or mob.id=="briar": continue
+		if mob.hp<=0 or mob.get("elite",false) or (mob.get("starter",false) and not team) or mob.id=="briar": continue
 		var d=mob.pos.distance_to(a.pos)
 		var threat=team and mob.pos.distance_to(s.p.pos)<3.2 and g.clear(s.p.pos,mob.pos)
 		var priority=d-(2.2 if threat else 0.0)-(0.7 if team and mob.warn>0 else 0.0)
@@ -497,7 +531,7 @@ func guard(g,id,dt):
 		foe.warn=0.0
 		foe.rush=0.0
 	g.fighter="" if team else id
-	g.combat.harm(g,foe,(19 if ranged else 24)+(4 if f.xp>=2 else 0),team)
+	g.combat.harm(g,foe,(19 if ranged else 24)+(4 if f.xp>=2 else 0),false)
 	g.fighter=""
 	return true
 
@@ -511,8 +545,12 @@ func tick(g,dt):
 		a.walk=false
 		if id!="xia":
 			for k in ["cd","swing","cast","hurt"]: a[k]=maxf(0,a[k]-dt)
+		if not f.jobs.is_empty() and f.jobs[0]=="meet" and not meeting(g,id):
+			advance(g,f)
+			g.radio.dismiss_invite(id)
 		if f.jobs.is_empty():
-			choose(g,id)
+			if m.team==id: guard(g,id,dt)
+			else: choose(g,id)
 			continue
 		if not guard(g,id,dt) and not (f.stance=="wait" and f.until>s.clock): run_job(g,id,dt)
 	refresh(g)
@@ -530,21 +568,57 @@ func tick(g,dt):
 		watch=""
 		g.notice.emit("身边有危险，已回到旅人身边","alert")
 
-func join(g,id):
+# The travel timeout stops on arrival. An offer then has a separate,
+# absolute game-time deadline, including combat and time spent out of reach.
+func meeting(g,id):
 	var s=g.s
-	if id not in IDS or id=="tao" or s.joined or s.market.team!="" or not g.in_reach(actor(s,id).pos,3.2): return false
+	if s.p.hp<=0 or s.joined or s.market.team!="" or g.council.blocked(g,id): return false
 	var f=s.folk[id]
-	if f.jobs.is_empty() or f.jobs[0] in ["sleep","report"] or actor(s,id).hp<=0: return false
-	if id=="mi" and (s.food<1 or f.trust.get("player",0)<0 and s.food<2): return false
+	if f.lost or f.jobs.size()<2 or f.jobs[0]!="meet" or actor(s,id).hp<=0: return false
+	if f.invite_until>0: return s.clock<f.invite_until and g.in_reach(actor(s,id).pos,3.2)
+	return s.clock<f.meet_deadline
+
+func offered(g,id):
+	return meeting(g,id) and g.s.folk[id].invite_until>0
+
+func can_join(g,id):
+	var s=g.s
+	if id not in IDS or s.p.hp<=0 or s.joined or s.market.team!="" or g.council.blocked(g,id): return false
+	if not g.in_reach(actor(s,id).pos,3.2) or actor(s,id).hp<=0: return false
+	var f=s.folk[id]
+	if f.lost or pending.has(id) or (id=="mi" and s.food<(2 if f.trust.get("player",0)<0 else 1)): return false
+	if f.jobs.is_empty(): return id!="xia"
+	if f.jobs[0]=="meet": return offered(g,id)
+	return f.jobs[0] not in ["sleep","report","aid","cook","remedy"]
+
+func pass_offer(g,id,offer):
+	if not offered(g,id) or offer!=g.s.folk[id].invite_until: return false
+	var before=g.s.duplicate(true)
+	advance(g,g.s.folk[id])
+	remember(g,id,"passed","旅人不同行，我继续原路","player")
+	var ok=g.commit(before,"",tag(id)+"继续原路")
+	if ok: g.radio.dismiss_invite(id)
+	return ok
+
+func join(g,id,offer=0.0):
+	if not can_join(g,id): return false
+	var s=g.s
+	var f=s.folk[id]
+	if offer>0 and (not offered(g,id) or f.invite_until!=offer): return false
 	var old=s.duplicate(true)
 	s.navigation="auto"
 	s.market.team=id
-	if f.jobs[0]=="meet": advance(g,f)
+	if not f.jobs.is_empty() and f.jobs[0]=="meet": advance(g,f)
 	f.agenda+=1
-	s.market.track=id
-	remember(g,id,"join","旅人加入，约好一起回驿","player")
-	var ok=g.commit(old,"","与"+tag(id)+"结伴 · 跟上队伍，一起回驿")
-	if ok: g.radio.update(g,id,"join")
+	f.revision+=1
+	var follow=f.jobs.is_empty()
+	s.market.track="" if follow else id
+	remember(g,id,"join","应邀和旅人同行" if follow else "旅人加入，约好一起回驿","player")
+	var ok=g.commit(old,"","与"+tag(id)+"结伴 · "+("一起出发" if follow else "跟上队伍，一起回驿"))
+	refresh(g)
+	if ok:
+		g.radio.dismiss_invite(id)
+		g.radio.update(g,id,"join")
 	return ok
 
 func disband(g):
@@ -562,7 +636,9 @@ func goal(g):
 	if m.team!="":
 		var a=actor(s,m.team)
 		var f=s.folk[m.team]
-		if s.p.pos.distance_to(a.pos)>3 or f.jobs.is_empty(): return ["跟上"+tag(m.team),a.pos]
+		if a.hp<=0: return ["救援"+tag(m.team),a.pos]
+		if f.jobs.is_empty(): return ["与"+tag(m.team)+"会合",a.pos]
+		if s.p.pos.distance_to(a.pos)>3: return ["跟上"+tag(m.team),a.pos]
 		return [tag(m.team)+" · "+state(g,m.team),route(g,m.team)]
 	if m.track in IDS: return ["去找"+tag(m.track),actor(s,m.track).pos]
 	if m.commission=="herb":
@@ -578,7 +654,7 @@ func nearby(g,list):
 	for id in IDS:
 		if id=="xia": continue
 		var pos=actor(s,id).pos
-		if g.in_reach(pos,2.4): list.append(["folk_"+id,tag(id),pos])
+		if g.in_reach(pos,2.4): list.append(["folk_"+id,("救援" if s.market.team==id and actor(s,id).hp<=0 else "")+tag(id),pos])
 	if s.market.owner=="" and g.in_reach(SEED,2.4): list.append(["guild_seed","采霜籽",SEED])
 	if s.market.patch>0 and not "herb" in s.market.pocket and g.in_reach(PLOT,2.4): list.append(["guild_herb","采药",PLOT])
 

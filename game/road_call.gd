@@ -34,13 +34,17 @@ func show(g,id,source,say,verb,seconds=7.0,reply=false):
 	if not reply and card.get("reply",false) and card.until>s.clock:
 		if source in ["云端","模拟"]:
 			waiting.append({"id":id,"source":source,"line":say,"verb":verb,"expires":s.clock+12})
-			card.until=minf(card.until,s.clock+2.25)
+			if not card.get("invite",false): card.until=minf(card.until,s.clock+2.25)
 		return
 	card={"id":id,"source":source,"line":say,"verb":verb,"until":s.clock+seconds,"reply":reply}
 	previous[id]=say
 	next_signal=s.clock+8
 
+func dismiss_invite(id):
+	if card.get("invite",false) and card.id==id: card.clear()
+
 func tick(g):
+	if card.get("invite",false) and not g.guild.offered(g,card.id): card.clear()
 	if waiting.is_empty() or card.get("until",0)>g.s.clock: return
 	while not waiting.is_empty():
 		var item=waiting.pop_front()
@@ -57,10 +61,14 @@ func update(g,id,verb):
 	var cases={"pair":"西口碰头了。你开路，我盯住桥边。","share":"药草分好了，回柜台去。","donate":"拿着，留点力气应付下一波。","cancel_aid":"咱们错过了，我先回原路。","invite":"我到了。要和我一起走一段吗？","supply":"火塘添了一份干粮，路上记得取。","join":"路上互相照应，走散了我会等你。","remedy":"我把采回的药草做成了药，受伤了就回驿。"}
 	if verb in cases:
 		show(g,id,"现场",cases[verb],b.state(g,id),5.2,verb in ["invite","donate"])
-		if verb=="invite": card.invite=true
+		if verb=="invite":
+			card.invite=true
+			card.until=f.invite_until
+			card.verb="邀你去"+b.LABEL.get(f.mission,"冒险")
+			card.line="一起去吗？我会在这里等你。"
 
 func active(g):
-	return not card.is_empty() and card.until>g.s.clock and (g.guild.watch=="" or g.guild.watch==card.id)
+	return not card.is_empty() and card.until>g.s.clock and (g.guild.watch=="" or g.guild.watch==card.id) and (not card.get("invite",false) or (g.guild.offered(g,card.id) and card.until==g.s.folk[card.id].invite_until))
 
 func draw(ui):
 	var g=ui.g
@@ -86,5 +94,5 @@ func draw(ui):
 	var start=Vector2(x-185,y-20)
 	ui.text(start,who+"   ·   "+card.source+"   /   "+card.verb,19,color,false,false,343)
 	ui.text(start+Vector2(0,38),speech.left(19)+("…" if speech.length()>19 else ""),20,ui.PAPER,false,false,367)
-	ui.button(Vector2(x+235,y),92,"同行" if card.get("invite",false) else "回话","road_reply",true,59)
+	ui.button(Vector2(x+235,y),92,"同行 %d"%ceili(card.until-g.s.clock) if card.get("invite",false) else "回话","road_reply",true,59)
 	ui.hits.append([rect,"road_reply"])

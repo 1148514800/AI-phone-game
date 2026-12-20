@@ -21,7 +21,7 @@ func action(app,id):
 			app.show_page("")
 			g.radio.card.clear()
 			if ai.supports_dialog and ai.request_plan(who,g,line,"chat"):
-				if g.s.folk[who].jobs.is_empty() and not (who=="xia" and s.joined): g.guild.pending[who]=g.s.clock+11.0
+				if g.s.folk[who].jobs.is_empty() and not (who=="xia" and s.joined) and s.market.team!=who: g.guild.pending[who]=g.s.clock+14.0
 				app.toast("已传给"+g.guild.tag(who)+"，可以继续走。","click")
 			else:
 				g.council.local_chat(g,who,line)

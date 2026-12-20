@@ -1,0 +1,90 @@
+{
+  "apk": "7d97c28a3a9e6409bbf9b94b1354df06a07e92c1bdf314c00dd75f28e6cd4e47",
+  "assets": 139,
+  "temporary_loopback_tls": true,
+  "mode": "cloud",
+  "attempts": [
+    {
+      "index": 1,
+      "exit": 1,
+      "reason": "upstream_timeout",
+      "action": null,
+      "ended": "outcome",
+      "shared": 0,
+      "finished": false
+    },
+    {
+      "index": 2,
+      "exit": 1,
+      "reason": "upstream_timeout",
+      "action": null,
+      "ended": "outcome",
+      "shared": 0,
+      "finished": false
+    },
+    {
+      "index": 3,
+      "exit": 1,
+      "reason": "upstream_timeout",
+      "action": null,
+      "ended": "outcome",
+      "shared": 0,
+      "finished": false
+    },
+    {
+      "index": 4,
+      "exit": 1,
+      "reason": "upstream_timeout",
+      "action": null,
+      "ended": "outcome",
+      "shared": 0,
+      "finished": false
+    }
+  ],
+  "usage": [
+    {
+      "request_id": "ad98d75eec4685478a48c8b1",
+      "created_utc": "2026-12-20 06:02:40",
+      "model": "deepseek-v4.1-flash",
+      "status": "timeout",
+      "prompt": null,
+      "completion": null,
+      "reasoning": null,
+      "cached": null,
+      "elapsed_ms": 11009
+    },
+    {
+      "request_id": "3ff2b6a062cce1cad9e5400f",
+      "created_utc": "2026-12-20 06:02:53",
+      "model": "deepseek-v4.1-flash",
+      "status": "timeout",
+      "prompt": null,
+      "completion": null,
+      "reasoning": null,
+      "cached": null,
+      "elapsed_ms": 11016
+    },
+    {
+      "request_id": "abb4ad44eb1720b700137ac5",
+      "created_utc": "2026-12-20 06:03:08",
+      "model": "deepseek-v4.1-flash",
+      "status": "timeout",
+      "prompt": null,
+      "completion": null,
+      "reasoning": null,
+      "cached": null,
+      "elapsed_ms": 11009
+    },
+    {
+      "request_id": "6eb2472f89fc622e5161c02f",
+      "created_utc": "2026-12-20 06:03:22",
+      "model": "deepseek-v4.1-flash",
+      "status": "timeout",
+      "prompt": null,
+      "completion": null,
+      "reasoning": null,
+      "cached": null,
+      "elapsed_ms": 11004
+    }
+  ]
+}

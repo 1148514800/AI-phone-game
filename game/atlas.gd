@@ -35,7 +35,7 @@ static func kind(g):
 	if explicit=="quest" and m.commission!="": return "quest"
 	if explicit=="person" and m.track in g.guild.IDS: return "person"
 	if explicit=="hunt" and g.s.hunt_state!="": return "hunt"
-	if m.team!="": return "team"
+	if m.team!="" and (explicit=="team" or not g.s.folk[m.team].jobs.is_empty() or g.guild.actor(g.s,m.team).hp<=0): return "team"
 	if m.track in g.guild.IDS: return "person"
 	if m.commission!="": return "quest"
 	if g.s.hunt_state!="": return "hunt"
