@@ -34,5 +34,8 @@
     "shi",
     "tao",
     "wu"
-  ]
+  ],
+  "accepted_chat": 9,
+  "accepted_autonomous": 4,
+  "visible_cards": null
 }

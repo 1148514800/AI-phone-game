@@ -45,4 +45,4 @@ ffmpeg -i tmp/outing.avi -vcodec libx264 -threads 6 -preset veryfast -crf 19 -pi
 
 重录两场受控首领战使用 `tests/boss_run.gd`，输出名为 `Bosses.mp4`。重录地图与公会传话使用 `tests/letters_run.gd`，输出名为 `Guild.mp4`。请先创建目标目录。独立 Windows 预览与 APK 资源回放通过 `python evidence/phase22/preview.py` 和 `python evidence/phase22/replay.py` 生成。资源与首领对照命令为 `python evidence/phase22/compare.py`，依赖归档的 2.1 源码压缩包。
 
-`tools/verify.py` 的回归仅用本机服务。首轮测试包的真实联调记录位于 `evidence/phase22/first/model/`，最终包回归与离线复现见 `evidence/phase22/`。可离线运行 `python evidence/phase22/model/review.py` 重新核对日志并生成交互回看。真实联调脚本 `tools/valley22.py` 的 --live 选项会产生模型费用，只在有授权和限额时用网关虚拟环境运行，详见开发报告。
+`tools/verify.py` 的回归仅用本机服务。最终包的真实联调记录位于 `evidence/phase22/model/`，首轮对照见 `evidence/phase22/first/model/`。可离线运行 `python evidence/phase22/model/review.py` 重新核对日志并生成交互回看。真实联调脚本 `tools/valley22.py` 的 --live 选项会产生模型费用，只在有授权和限额时用网关虚拟环境运行，详见开发报告。

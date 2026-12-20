@@ -9,7 +9,10 @@ ledger=json.loads((folder/"ledger.json").read_text(encoding="utf8"))
 usage={r['request_id']:r for r in ledger["usage"]}
 requests={e['id']:e for e in trace if e['kind']=='request'}
 decisions={e['id']:e for e in trace if e['kind']=='accepted'}
-assert len(usage)<=ledger['limit'] and set(usage)==set(requests)
+assert len(requests)<=ledger['limit'] and set(usage)<=set(requests)
+assert len(requests)==sum(r["kind"]=="request" for r in trace)
+assert len(decisions)==sum(r["kind"]=="accepted" for r in trace)
+assert len(usage)==len(ledger["usage"])
 assert ledger['mode']=='cloud' and trace[-1]['saved'] and decisions
 for i,e in decisions.items():
     r=e['receipt']
@@ -34,10 +37,27 @@ for event in trace:
 events=[]
 for i,e in requests.items():
     d=decisions.get(i,{})
-    x=usage[i]
+    x=usage.get(i,{"status":"not_recorded","elapsed_ms":None})
     events.append(dict(actor=e["actor"],time=e["game_s"],kind=e["mode"],status=x["status"],action=d.get("choice"),say=d.get("say",""),end=d.get("game_s"),wait=x["elapsed_ms"],question=asked.get(i,""),prior=e["prior_turns"],display=d.get("shown_text","")))
 good=[x for x in usage.values() if x["status"]=="ok"]
 totals={"build":tag,"apk":ledger["files"][apk],"model":trace[0]["provider"],"seconds":trace[-1]["game_s"],"requested":len(requests),"gateway_ok":len(good),"median_ok_ms":statistics.median(x["elapsed_ms"] for x in good),"accepted":len(decisions),"chat_actors":sorted(set(e["actor"] for e in decisions.values() if e["mode"]=="chat")),"automatic_actors":sorted(set(e["actor"] for e in decisions.values() if e["mode"]!="chat")),"accepted_by_actor":trace[-1]["decisions"],"saved":trace[-1]["saved"],"prompt":sum(x["prompt"] or 0 for x in usage.values()),"completion":sum(x["completion"] or 0 for x in usage.values()),"followup_actors":sorted(set(e["actor"] for i,e in decisions.items() if requests[i]["prior_turns"]>0))}
+if not first:
+    assert all(hashlib.sha256(Path(k).read_bytes()).hexdigest()==h for k,h in ledger["files"].items() if Path(k).is_file())
+assert trace[-1]["received"]==len(decisions)
+assert all(trace[-1]["history"][a]["world"]["actions"]==sum(d["actor"]==a for d in decisions.values()) for a in trace[0]["participants"])
+fields=[e for e in trace if e["kind"]=="field_message" and e["source"]=="云端"]
+matched=[]
+for i,e in requests.items():
+    d=decisions.get(i,{})
+    x=usage.get(i,{})
+    shown=next((m["game_s"] for m in fields if m["id"]==e["actor"] and m["line"]==d.get("shown_text") and m["game_s"]>=d.get("game_s",float("inf")) and m["game_s"]-d["game_s"]<=13),None)
+    matched.append(dict(request_id=i,actor=e["actor"],kind=e["mode"],start=e["game_s"],prior_turns=e["prior_turns"],
+        status=x.get("status","not_recorded"),ms=x.get("elapsed_ms"),accepted=d.get("game_s"),choice=d.get("choice"),
+        wait_frames=None if first else d.get("wait_frames"),message=asked.get(i),reply=d.get("say"),display=d.get("shown_text"),field_at=shown,
+        jobs=d.get("jobs"),local_jobs=d.get("local_jobs")))
+    events[len(matched)-1]["visible"]=shown
+totals.update(accepted_chat=sum(e["mode"]=="chat" for e in decisions.values()),accepted_autonomous=sum(e["mode"]!="chat" for e in decisions.values()),visible_cards=None if first else sum(r["field_at"] is not None for r in matched))
+(folder/"by-request.json").write_text(json.dumps(matched,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 (folder/"review.json").write_text(json.dumps(totals,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 print(json.dumps(totals,ensure_ascii=False))
 roads=json.loads(re.search(r"const TRAILS=(\[.*?\n\])",Path("game/valley.gd").read_text(encoding="utf8"),re.S)[1])
@@ -46,11 +66,12 @@ page="""<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>山外旅人 · 两个世界的行程对照</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:1040px;background:#0c222c;color:#f8ecd4;font:16px/1.55 "Microsoft YaHei",sans-serif}h1{font-size:clamp(23px,4vw,34px);margin:6px 0}p{margin:8px 0 18px;color:#c0d7d6}small{color:#f9c778}nav{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;background:#23515a;color:white;border:0;border-radius:10px;padding:8px 18px;cursor:pointer}button.sel{background:#ffd28c;color:#152d34}section{display:grid;grid-template-columns:minmax(210px,36%) 1fr;gap:18px}article,svg{width:100%;background:#143440;border-radius:16px}article{padding:16px 20px;margin-bottom:12px}b{font-size:20px}#time{float:right;color:#ffd28c;font-variant-numeric:tabular-nums}input{width:100%;margin:16px 0 22px;accent-color:#ffc76a}#rows button{display:block;width:100%;text-align:left;background:#1e424e;margin:8px 0;font-size:15px;padding:9px 14px}#rows button.sel{border-left:5px solid #ffc76a;background:#284e58;color:white}#rows button span{display:block;color:#cae4e2;margin-top:3px}#rows strong{color:#ffd18d}#cloud b{color:#ffcc74}#local b{color:#7de1cf}#rows{overflow:auto;max-height:345px}footer{font-size:14px;color:#a3c5c6;margin-top:15px}svg{max-height:570px}
+*{box-sizing:border-box}.score{color:#ffd28c;font-size:17px;font-weight:600}body{margin:auto;padding:24px;max-width:1040px;background:#0c222c;color:#f8ecd4;font:16px/1.55 "Microsoft YaHei",sans-serif}h1{font-size:clamp(23px,4vw,34px);margin:6px 0}p{margin:8px 0 18px;color:#c0d7d6}small{color:#f9c778}nav{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;background:#23515a;color:white;border:0;border-radius:10px;padding:8px 18px;cursor:pointer}button.sel{background:#ffd28c;color:#152d34}section{display:grid;grid-template-columns:minmax(210px,36%) 1fr;gap:18px}article,svg{width:100%;background:#143440;border-radius:16px}article{padding:16px 20px;margin-bottom:12px}b{font-size:20px}#time{float:right;color:#ffd28c;font-variant-numeric:tabular-nums}input{width:100%;margin:16px 0 22px;accent-color:#ffc76a}#rows button{display:block;width:100%;text-align:left;background:#1e424e;margin:8px 0;font-size:15px;padding:9px 14px}#rows button.sel{border-left:5px solid #ffc76a;background:#284e58;color:white}#rows button span{display:block;color:#cae4e2;margin-top:3px}#rows strong{color:#ffd18d}#cloud b{color:#ffcc74}#local b{color:#7de1cf}#rows{overflow:auto;max-height:345px}footer{font-size:14px;color:#a3c5c6;margin-top:15px}svg{max-height:570px}
 @media(max-width:600px){body{padding:16px}section{grid-template-columns:38% 1fr;gap:10px}article{padding:11px;font-size:13px}button{padding:8px 10px}b{font-size:16px}#rows{grid-column:span 2}#rows button{font-size:14px}#stats{display:contents}svg{grid-row:span 2}}
 </style>
 <small>山外旅人　 /　 2.2　 ·　 BUILD　 ·　 云端实测回看</small>
 <h1>同一片山谷，两种决定</h1>
+<div class="score">COUNT 次请求　·　OK 次有效返回　·　USED 次游戏采纳</div>
 <p>五个人，22 个敌人。两次新旅程同时运行，玩家留在驿站。拖动时间或点一条记录，比较模型参与后和本地规则下的实际位置。</p>
 <div id="time"></div><nav id="cast"></nav>
 <input type="range" id="at" aria-label="游戏时间">
@@ -60,7 +81,7 @@ page="""<!doctype html>
 <script>
 const [S,E,R]=DATA;
 const el=id=>document.getElementById(id), slider=el('at'), names={mi:'弥朔',shi:'石遥',wu:'乌澈',xia:'夏芒',tao:'陶茵'};
-const words={meet:'会合',meet_up:'前来会合',survey_stop:'查浅槽',gather_stop:'顺道采药',forage:'西桥药圃',push:'加快脚步',cautious:'谨慎慢行',garden:'屋顶种园',seed:'霜籽花台',survey:'浅槽',pipe:'查铜管',note:'旧维护簿',watch:'巡查',talk:'交谈',botany:'火塘寒苔',cook:'烹煮',sleep:'歇脚',rest:'休整',supplies:'汲水',buy:'买粮',pair:'等候队友',report:'返驿交付',decline:'暂缓',bridge:'查验浮桥',supply:'送粮',remedy:'制药',herb:'药草',moss:'寒苔',cutting:'枝条',water:'井水'};
+const words={turn_back:'折返',share:'送出干粮',break:'协助破防',screen:'贴身掩护',wait:'等待',aid:'当面送粮',meet:'会合',meet_up:'前来会合',survey_stop:'查浅槽',gather_stop:'顺道采药',forage:'西桥药圃',push:'加快脚步',cautious:'谨慎慢行',garden:'屋顶种园',seed:'霜籽花台',survey:'浅槽',pipe:'查铜管',note:'旧维护簿',watch:'巡查',talk:'交谈',botany:'火塘寒苔',cook:'烹煮',sleep:'歇脚',rest:'休整',supplies:'汲水',buy:'买粮',pair:'等候队友',report:'返驿交付',decline:'暂缓',bridge:'查验浮桥',supply:'送粮',remedy:'制药',herb:'药草',moss:'寒苔',cutting:'枝条',water:'井水'};
 let who='tao';
 slider.max=S.length-1;slider.value=Math.max(0,S.findIndex(x=>x.game_s>=100));
 function point(p){return p.map(x=>4*x).join(',')}
@@ -82,12 +103,13 @@ chart+='<g transform="translate('+point(a.pos)+')" fill="'+color+'" stroke="#0a2
 el('map').innerHTML=chart;
 const entries=E.filter(r=>r.actor===who),at=entries.filter(o=>(o.end||o.time)<=t).at(-1);
 el('rows').replaceChildren(...entries.map(r=>{let b=document.createElement('button'),h=document.createElement('strong'),note=document.createElement('span');b.className=r===at?'sel':'';
-h.textContent=(r.end||r.time).toFixed(1)+' 秒 · '+(words[r.action]||r.action|| (r.status==='ok'?'未采纳':r.status==='timeout'?'超时':'用量未确认'))+'  /  '+r.wait+' ms';
-note.textContent=(r.question?('你问　'+r.question+'　'):'主动决定　')+(r.say||'无生效的回复')+(r.prior?'　· 带上文':'');b.append(h,note);b.onclick=()=>{slider.value=S.findIndex(x=>x.game_s>=(r.end||r.time));draw()};return b}));
+h.textContent=(r.end||r.time).toFixed(1)+' 秒 · '+(words[r.action]||r.action|| (r.status==='ok'?'未采纳':r.status==='timeout'?'超时':'用量未确认'))+(r.wait===null?'':'  /  '+r.wait+' ms');
+note.textContent=(r.question?('你问　'+r.question+'　'):'主动决定　')+(r.say||'无生效的回复')+(r.prior?'　· 带上文':'')+(r.display&&r.display!==r.say?'　游戏内修正为「'+r.display+'」':'')+(r.visible!=null?'　· '+r.visible.toFixed(1)+' 秒显示':'');b.append(h,note);b.onclick=()=>{slider.value=S.findIndex(x=>x.game_s>=(r.end||r.time));draw()};return b}));
 }
 slider.oninput=draw;draw()
 </script></html>"""
 page=page.replace("BUILD",tag).replace("COUNT",str(len(requests))).replace("OK",str(len(good))).replace("USED",str(len(decisions)))
+if not first: page=page.replace("let who='tao';","let who='wu';").replace("x.game_s>=100","x.game_s>=54.6")
 out=Path("dist/Phase2.2")
 out.mkdir(exist_ok=True, parents=True)
 (out/("AI-First.html" if "--first" in sys.argv else "AI-Comparison.html")).write_text(page.replace("=DATA;","="+payload+";"),encoding="utf8")

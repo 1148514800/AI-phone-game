@@ -1,0 +1,40 @@
+{
+  "build": "最终试玩包",
+  "apk": "cf3daa73a331f546d07a968888c6ba90270c1f42099ab98dcd1fb9676f4065d8",
+  "model": "deepseek-v4.1-flash",
+  "seconds": 214.71,
+  "requested": 20,
+  "gateway_ok": 16,
+  "median_ok_ms": 5689.0,
+  "accepted": 14,
+  "chat_actors": [
+    "mi",
+    "shi",
+    "tao",
+    "wu",
+    "xia"
+  ],
+  "automatic_actors": [
+    "mi",
+    "wu",
+    "xia"
+  ],
+  "accepted_by_actor": {
+    "mi": 4,
+    "shi": 2,
+    "tao": 2,
+    "wu": 4,
+    "xia": 2
+  },
+  "saved": true,
+  "prompt": 11514,
+  "completion": 1756,
+  "followup_actors": [
+    "mi",
+    "shi",
+    "tao"
+  ],
+  "accepted_chat": 8,
+  "accepted_autonomous": 6,
+  "visible_cards": 14
+}

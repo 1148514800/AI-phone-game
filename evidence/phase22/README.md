@@ -14,6 +14,12 @@
 | [mock](mock/) | 最终包游戏资源加载到桌面后的五人模拟验收。合成决策，不计为真实模型 |
 | [cards.txt](cards.txt)、[outcomes.txt](outcomes.txt)、[latency.txt](latency.txt) | 原始时间点的卡片展示、预置条件下的动作复现、只回 HTTP 204 的延迟测试。全部离线 |
 
+## 最终包真实请求
+
+- `model/ledger.json` 记录授权追加测试的临时网关账本，`model/engine.txt` 记录最终包导出资源在桌面 Godot 的同时两局实测。云端组走测试网关和真实供应商。对照组完全本地。Android 系统输入与安全存储由另一组模拟器用例检查。
+- `model/by-request.json` 按请求编号对应上游回执、实际采纳、可见卡片、原始答复与两组任务队列。field_at 指游戏内的消息状态满足显示条件的最早采样时刻。无头运行没有渲染手机画面。显示状态与玩家实际看完消息是两个指标。
+- `model/review.json` 保存逐项校验后的汇总。执行 `python evidence/phase22/model/review.py` 重新生成最终对照页。加 `--first` 生成首轮对照页。两者都无需联网。
+
 ## 首轮真实请求
 
 - `first/model/ledger.json` 记录临时网关的上游结果、用量和文件摘要。对应 APK 的 SHA-256 以 `10bd6ab9` 开头。仅供核对，发行目录只放修正后的 APK。
