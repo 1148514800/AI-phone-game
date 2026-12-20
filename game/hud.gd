@@ -158,7 +158,7 @@ func _draw():
 		overlay()
 		g.radio.draw(self)
 	else: dialog()
-	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["pause","desk","invite","exchange"]):
+	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["pause","desk","invite","exchange"] or game.page.begins_with("way_")):
 		var width=minf(size.x-60,minf(820,maxf(300,font.get_string_size(game.message,0,-1,22).x+64)))
 		var z=Vector2(center.x,134) if game.page=="" else Vector2(center.x,39)
 		if game.page=="" and g.combat.boss.nearby(g)!=null: z.y=210
@@ -170,6 +170,7 @@ func _draw():
 func guidance():
 	if s.meal_cd<=0 and s.food>0 and (s.energy<24 or s.p.hp<47): return "点干粮同时恢复生命和精力"
 	var mode=game.atlas.kind(g)
+	if mode=="east": return g.reach.hint(g)
 	if s.market.team!="" and g.guild.actor(s,s.market.team).hp<=0: return "靠近"+g.guild.tag(s.market.team)+"救援，或在手记中撤回"
 	if mode=="team": return "跟上队友，协助清敌，回到柜台领口粮" if s.folk[s.market.team].jobs else "同行中 · 可在行旅图选择目的地"
 	if mode=="person": return "靠近后互动，查看对方的行程"
@@ -204,14 +205,14 @@ func route(goal):
 
 func spell_key(at,id):
 	var data=MAGIC[id]
-	var ready=s.spell_cd<=0.01 and s.energy>=g.combat.COST[id]
+	var ready=s.spell_cd<=0.01 and s.energy>=g.combat.cost(g,id)
 	var r=53 if id=="fire" else 46
 	if ready and id=="fire" and p.y>=109 and g.enemy(p,8)!=null:
 		draw_arc(at,r+6+sin(time*5)*3,0,TAU,42,GOLD,4,true)
 	round_btn(at,r,id,data[1],1.08,not ready)
 	if s.spell_cd>0:
 		draw_arc(at,r-1,-PI/2,-PI/2+TAU*(1-s.spell_cd/s.spell_total),40,GOLD,5)
-	text(at+Vector2(0,r-15),data[0]+" "+str(g.combat.COST[id]),16,PAPER,true,true)
+	text(at+Vector2(0,r-15),data[0]+" "+str(g.combat.cost(g,id)),16,PAPER,true,true)
 
 func vitals():
 	var o=Vector2(safe,16)
@@ -243,7 +244,7 @@ func overlay():
 	var top=Vector2(center.x,54)
 	box(Rect2(top-Vector2(202,38),Vector2(404,78)),Color("102a35e8"),20,Color("fcdb904d"))
 	var label=game.atlas.kind(g)
-	text(top-Vector2(0,16),game.atlas.KIND[label]+"   /   "+g.map.area(p.y),20,game.atlas.TINT[label],true)
+	text(top-Vector2(0,16),game.atlas.KIND[label]+"   /   "+g.map.area(p),20,game.atlas.TINT[label],true)
 	var goal=g.target()
 	var guide=route(goal[1])
 	var dir=p.direction_to(guide)
@@ -343,11 +344,12 @@ func title_screen():
 	var shade=Color(0.008,0.084,0.125,0.7)
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	var at=Vector2(maxf(264,size.x*0.2),center.y)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     2 . 3 . 1",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     3 . 0",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
-	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
-	text(at+Vector2(0,78),"你是会用火的旅人。找回消失的山泉。",20,PAPER,true,true)
-	button(at+Vector2(0,172),286,"走进折枝驿","begin",true,72)
+	text(at+Vector2(0,12),"—   灯 河 与 沉 钟   —",27,GOLD,true,true)
+	text(at+Vector2(0,78),"北上寻找山泉，或向东探访灯河镇。",20,PAPER,true,true)
+	button(at+Vector2(0,151),320,"北上  ·  盛夏的雪园","begin",true,72)
+	button(at+Vector2(0,235),320,"东行  ·  灯河镇","begin_east",false,69)
 
 func dialog():
 	if game.page=="network":
@@ -404,6 +406,7 @@ func dialog():
 		button(origin+Vector2(40+width*(0.5+i%3),height-67-(rows-1-int(i/3))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
+	if id.begins_with("way_"): return g.reach.book.copy(g,id)
 	if id.begins_with("garden_"): return g.chapter.copy(g,id)
 	if id.begins_with("folk_") or id=="quests": return game.board.copy(g,id)
 	var opts=[]
@@ -412,7 +415,7 @@ func copy(id):
 		"pause":
 			var slot="旅程二" if game.second else "旅程一"
 			var hint="新版本保留了你的旧进度。可切到另一段旅程从头试玩。" if s.save_hint else game.ai.status_text()
-			return ["旅途暂停",["%s    %s    %d 分 %02d 秒    存档 %d"%[slot,g.map.area(p.y),int(time/60),int(time)%60,g.vault.seq],"下一步    "+g.target()[0],hint],[
+			return ["旅途暂停",["%s    %s    %d 分 %02d 秒    存档 %d"%[slot,g.map.area(p),int(time/60),int(time)%60,g.vault.seq],"下一步    "+g.target()[0],hint],[
 				["操作说明","help"],["伙伴连接","network"],["开启声音" if game.muted else "静音","mute"],
 				["切换旅程","book"],["保存并退出","quit"],["继续旅途","close",1]]]
 		"book":
@@ -446,7 +449,7 @@ func copy(id):
 			for i in range(game.scroll,mini(game.scroll+5,s.events.size())):
 				var e=s.events[-1-i]
 				lines.append("%02d:%02d   %s   %s"%[int(e.time/60),e.time%60,"同行" if e.xia else "独行",e.text])
-			opts=[["行旅图","map"],["操作说明","help"],["全队撤回","check"]]
+			opts=[["行旅图","map"],["操作说明","help"],["全队撤回","check"],["远行手册","way_index"]]
 			if game.scroll>0: opts.append(["更近","newer"])
 			if s.events.size()>game.scroll+5: opts.append(["更早","older"])
 			return ["手记   /   "+g.target()[0],lines,opts]

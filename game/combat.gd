@@ -29,12 +29,15 @@ func _target(g, at, reach, skip=[], favor_wet=false):
 			best=score
 	return pick
 
+func cost(g,id):
+	return COST[id]-(5 if g.s.get("reach",{}).get("worn","")=="lens" else 0)
+
 func cast(g,id):
 	var s=g.s
 	var a=s.p
 	if not COST.has(id) or id not in s.skills or a.hp<=0: return false
 	if s.spell_cd>0 or a.cast>0 or s.roll>0: return false
-	if s.energy<COST[id]:
+	if s.energy<cost(g,id):
 		g.notice.emit("精力不足，歇一会儿。","")
 		return false
 	var target=_target(g,a.pos,REACH[id],[],id=="bolt")
@@ -54,7 +57,7 @@ func cast(g,id):
 	if dir.is_zero_approx(): dir=Vector2.UP
 	a.look=dir
 	a.cast=0.31
-	s.energy-=COST[id]
+	s.energy-=cost(g,id)
 	s.recover_delay=1.35
 	s.spell_cd=COOL[id]
 	s.spell_total=COOL[id]
@@ -94,12 +97,16 @@ func _burst(g,orb):
 	var center=orb.pos
 	_effect(s,"burst",center,0.52)
 	g.sound.emit("spell_burst")
+	var echo=s.get("reach",{}).get("book",false)
 	for m in s.monsters:
 		if m.hp<=0 or m.pos.distance_to(center)>FIRE_RADIUS or not g.clear(center,m.pos): continue
 		var close=m.pos.distance_to(center)<=1.2
 		m.burn=3
 		m.ember=0.53
 		m.wet=0.0
+		if echo and close:
+			s.energy=minf(100.0,s.energy+8.0)
+			echo=false
 		harm(g,m,(48 if close else 27)+5*orb.power,true,"fire")
 
 func _gust(g,blade):
@@ -187,6 +194,7 @@ func slash(g,a,is_player):
 	if is_player and s.clock<a.get("next_cut",0.0):
 		combo=(a.get("combo",0)+1)%3
 	var finisher=combo==2
+	var gauntlet=finisher and s.get("reach",{}).get("worn","")=="blade"
 	a.cd=(0.66 if finisher else 0.40) if is_player else 0.82
 	a.swing=0.24
 	var reach=2.36 if finisher else 2.05
@@ -194,6 +202,7 @@ func slash(g,a,is_player):
 	if hit!=null:
 		var v=a.pos.direction_to(hit.pos)
 		if not v.is_zero_approx(): a.look=v
+		if gauntlet: s.energy=minf(100.0,s.energy+6.0)
 		a.next_cut=s.clock+1.02
 		a.combo=combo
 	if finisher: _effect(s,"sweep",a.pos,0.31,a.look)
@@ -201,8 +210,8 @@ func slash(g,a,is_player):
 	for m in s.monsters:
 		if m.hp<=0 or m.pos.distance_to(a.pos)>reach or not g.clear(a.pos,m.pos): continue
 		if not finisher and a.look.dot(a.pos.direction_to(m.pos))<0.15 and a.pos.distance_to(m.pos)>0.7: continue
-		var damage=([19,23,34][combo]+s.power*2) if is_player else 14
-		if not finisher and armored(m) and m.aim.dot(m.pos.direction_to(a.pos))>0.42:
+		var damage=([19,23,34][combo]+s.power*2+(14 if gauntlet else 0)) if is_player else 14
+		if not finisher and (armored(m) or m.get("breed","")=="warden" and m.wet<=0 and m.frozen<=0) and m.aim.dot(m.pos.direction_to(a.pos))>0.42:
 			damage=ceili(damage*0.4)
 			_effect(s,"block",m.pos,0.23,m.aim)
 		if finisher and not m.get("elite",false):
@@ -214,6 +223,7 @@ func harm(g,a,n,is_player=true,kind="melee"):
 	if a.hp<=0 or n<=0: return
 	if not a.has("id"):
 		if a.hurt>0 or (is_same(a,s.p) and (s.roll>0 or a.get("protected_until",0)>s.clock)): return
+		if is_same(a,s.p) and s.get("reach",{}).get("worn","")=="guard": n=maxi(1,n-4)
 		a.hurt=0.78
 		if g.near(a.pos,12): g.sound.emit("hit")
 	else:
@@ -316,7 +326,7 @@ func hostile(g,m,dt):
 		m.tell=(0.88 if enraged else 1.02) if elite else (0.94 if starter else 0.78)
 		m.warn=m.tell
 		m.volley=m.get("volley",0)+1
-		m.fan=m.thorn and (elite or (not starter and m.volley%2==0))
+		m.fan=m.thorn and (m.get("breed","")=="moth" or elite or (not starter and m.volley%2==0))
 		if g.near(m.pos,8): g.sound.emit("alert")
 	elif not m.thorn and dist>1.5:
 		var dir=m.look if g.clear(m.pos,a.pos) else g.map.step_to(m.pos,a.pos)

@@ -1,0 +1,134 @@
+2026-12-20T16:06:36.543+08:00 emu avd name
+2026-12-20T16:06:36.560+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:06:36.560+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:06:37.264+08:00 exit 0 1
+2026-12-20T16:06:37.264+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:06:38.329+08:00 exit 0 24
+2026-12-20T16:06:38.329+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-20T16:06:39.162+08:00 exit 0
+2026-12-20T16:06:39.163+08:00 versionCode=7 minSdk=24 targetSdk=35
+2026-12-20T16:06:39.163+08:00 versionName=0.2.3.1
+2026-12-20T16:06:39.163+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-20T16:06:39.163+08:00 lastUpdateTime=2026-12-20 06:44:12
+2026-12-20T16:06:39.163+08:00 emu avd name
+2026-12-20T16:06:39.180+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:06:39.180+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:06:39.580+08:00 exit 0 1
+2026-12-20T16:06:39.581+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:06:40.048+08:00 exit 0 24
+2026-12-20T16:06:40.048+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-20T16:06:40.695+08:00 exit 0
+2026-12-20T16:06:40.695+08:00 versionCode=7 minSdk=24 targetSdk=35
+2026-12-20T16:06:40.695+08:00 versionName=0.2.3.1
+2026-12-20T16:06:40.695+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-20T16:06:40.695+08:00 lastUpdateTime=2026-12-20 06:44:12
+2026-12-20T16:06:40.695+08:00 shell getprop sys.boot_completed
+2026-12-20T16:06:41.322+08:00 exit 0 1
+2026-12-20T16:06:41.322+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:06:41.743+08:00 exit 0 24
+2026-12-20T16:06:41.800+08:00 MountainTraveler-Phase3.0.apk 95015139 87d38b951048bba1829eb416aa36a8a3e7a3587b9330993f49541c740d5a7df2
+2026-12-20T16:06:42.550+08:00 push [repo]\dist\Phase3.0\MountainTraveler-Phase3.0.apk /data/local/tmp/sorrel30.apk
+2026-12-20T16:06:51.280+08:00 exit 0 [repo]\dist\Phase3.0\MountainTraveler-Phase3.0.apk: 1 file pushed, 0 skipped. 10.6 MB/s (95015139 bytes in 8.574s)
+2026-12-20T16:06:51.281+08:00 shell pm install -r /data/local/tmp/sorrel30.apk
+2026-12-20T16:08:21.456+08:00 emu avd name
+2026-12-20T16:08:21.473+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:08:21.474+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:08:21.741+08:00 exit 0 1
+2026-12-20T16:08:21.741+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:08:21.908+08:00 exit 0 24
+2026-12-20T16:08:21.908+08:00 shell ps
+2026-12-20T16:08:22.172+08:00 exit 0
+2026-12-20T16:08:22.173+08:00 shell df /data
+2026-12-20T16:08:22.365+08:00 exit 0
+2026-12-20T16:08:26.734+08:00 exit 0 Success
+2026-12-20T16:08:26.737+08:00 shell pm path org.mountaintraveler.snowgarden.phase2
+2026-12-20T16:08:29.634+08:00 exit 0 package:/data/app/org.mountaintraveler.snowgarden.phase2-1/base.apk
+2026-12-20T16:08:29.634+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-20T16:08:29.853+08:00 exit 0
+2026-12-20T16:08:29.853+08:00 versionCode=8 minSdk=24 targetSdk=35
+2026-12-20T16:08:29.853+08:00 versionName=0.3.0
+2026-12-20T16:08:29.853+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-20T16:08:29.853+08:00 lastUpdateTime=2026-12-20 08:08:24
+2026-12-20T16:08:29.853+08:00 emu avd name
+2026-12-20T16:08:29.870+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:08:29.870+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:08:30.020+08:00 exit 0 1
+2026-12-20T16:08:30.020+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:08:30.166+08:00 exit 0 24
+2026-12-20T16:08:30.166+08:00 shell pm path org.mountaintraveler.snowgarden.phase2
+2026-12-20T16:08:32.796+08:00 exit 0 package:/data/app/org.mountaintraveler.snowgarden.phase2-1/base.apk
+2026-12-20T16:08:32.891+08:00 MountainTraveler-Phase3.0.apk 95015139 87d38b951048bba1829eb416aa36a8a3e7a3587b9330993f49541c740d5a7df2
+2026-12-20T16:08:32.891+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-20T16:08:33.436+08:00 exit 0
+2026-12-20T16:08:33.437+08:00 versionCode=8 minSdk=24 targetSdk=35
+2026-12-20T16:08:33.437+08:00 versionName=0.3.0
+2026-12-20T16:08:33.437+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-20T16:08:33.437+08:00 lastUpdateTime=2026-12-20 08:08:24
+2026-12-20T16:08:42.389+08:00 exec-out cat base.apk SHA256 87d38b951048bba1829eb416aa36a8a3e7a3587b9330993f49541c740d5a7df2
+2026-12-20T16:08:42.433+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-20T16:08:42.636+08:00 exit 0
+2026-12-20T16:08:42.637+08:00 versionCode=8 minSdk=24 targetSdk=35
+2026-12-20T16:08:42.637+08:00 versionName=0.3.0
+2026-12-20T16:08:42.637+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-20T16:08:42.637+08:00 lastUpdateTime=2026-12-20 08:08:24
+2026-12-20T16:08:42.637+08:00 Confirmed in-place upgrade, first installation preserved 2026-12-20 03:22:55
+2026-12-20T16:08:42.637+08:00 emu avd name
+2026-12-20T16:08:42.653+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:08:42.653+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:08:42.831+08:00 exit 0 1
+2026-12-20T16:08:42.831+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:08:42.972+08:00 exit 0 24
+2026-12-20T16:08:42.972+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T16:08:50.454+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 4580
+
+TotalTime: 4580
+
+WaitTime: 4717
+
+Complete
+2026-12-20T16:08:59.456+08:00 exec-out screencap -p 01-launch.png
+2026-12-20T16:09:01.345+08:00 image 01-launch.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:09:04.351+08:00 exec-out screencap -p 01-launch-2.png
+2026-12-20T16:09:06.140+08:00 image 01-launch-2.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:09:09.140+08:00 exec-out screencap -p 01-launch-3.png
+2026-12-20T16:09:10.420+08:00 image 01-launch-3.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:09:13.421+08:00 exec-out screencap -p 01-launch-4.png
+2026-12-20T16:09:14.914+08:00 image 01-launch-4.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:09:17.916+08:00 exec-out screencap -p 01-launch-5.png
+2026-12-20T16:09:18.791+08:00 image 01-launch-5.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:09:21.792+08:00 exec-out screencap -p 01-launch-6.png
+2026-12-20T16:09:23.407+08:00 image 01-launch-6.png (768, 432) 67994 8282b5620013c2aac09b28196245b60b7c8c7575f8c345832c8f7e5aaeb50a63
+2026-12-20T16:09:23.407+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T16:09:23.999+08:00 exit 0 2665
+2026-12-20T16:09:24.000+08:00 logcat -d -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-20T16:09:41.834+08:00 exit 0
+2026-12-20T16:09:41.834+08:00 Error marker detected, review required
+2026-12-20T16:09:41.834+08:00 Error marker detected, review required
+2026-12-20T16:09:41.834+08:00 Error marker detected, review required
+2026-12-20T16:09:41.834+08:00 Error marker detected, review required
+2026-12-20T16:09:41.834+08:00 Error marker detected, review required
+2026-12-20T16:09:41.834+08:00 Error marker detected, review required
+2026-12-20T16:09:41.834+08:00 12-20 08:05:09.122  2214  2237 I godot   : Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+2026-12-20T16:09:41.834+08:00 12-20 08:08:48.739  2665  2683 I godot   : Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+2026-12-20T16:09:41.835+08:00 Byte-identical to the previous pause screen 01-launch-6.png False

@@ -1,0 +1,82 @@
+2026-12-20T16:17:21.653+08:00 emu avd name
+2026-12-20T16:17:21.671+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:17:21.671+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:17:22.063+08:00 exit 0 1
+2026-12-20T16:17:22.063+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:17:22.548+08:00 exit 0 24
+2026-12-20T16:17:22.548+08:00 shell am force-stop org.mountaintraveler.snowgarden.phase2
+2026-12-20T16:17:31.132+08:00 exit 0
+2026-12-20T16:17:31.132+08:00 emu avd name
+2026-12-20T16:17:31.148+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:17:31.148+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:17:32.045+08:00 exit 0 1
+2026-12-20T16:17:32.045+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:17:32.308+08:00 exit 0 24
+2026-12-20T16:17:32.309+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T16:17:39.004+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 3682
+
+TotalTime: 3682
+
+WaitTime: 3793
+
+Complete
+2026-12-20T16:17:48.005+08:00 exec-out screencap -p 01-launch.png
+2026-12-20T16:17:49.452+08:00 image 01-launch.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:17:52.454+08:00 exec-out screencap -p 01-launch-2.png
+2026-12-20T16:17:53.852+08:00 image 01-launch-2.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:17:56.853+08:00 exec-out screencap -p 01-launch-3.png
+2026-12-20T16:17:59.100+08:00 image 01-launch-3.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:18:02.115+08:00 exec-out screencap -p 01-launch-4.png
+2026-12-20T16:18:03.557+08:00 image 01-launch-4.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:18:06.558+08:00 exec-out screencap -p 01-launch-5.png
+2026-12-20T16:18:08.325+08:00 image 01-launch-5.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:18:11.326+08:00 exec-out screencap -p 01-launch-6.png
+2026-12-20T16:18:13.030+08:00 image 01-launch-6.png (768, 432) 68873 bb6f8cd047303f7224ac218b5d8329486bc6e32eef63e7ad22c3c73f44f23eff
+2026-12-20T16:18:13.031+08:00 exec-out screencap -p 42-pause.png
+2026-12-20T16:18:14.745+08:00 image 42-pause.png (768, 432) 68873 bb6f8cd047303f7224ac218b5d8329486bc6e32eef63e7ad22c3c73f44f23eff
+2026-12-20T16:18:14.823+08:00 emu avd name
+2026-12-20T16:18:14.878+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:18:14.878+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:18:15.408+08:00 exit 0 1
+2026-12-20T16:18:15.408+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:18:15.972+08:00 exit 0 24
+2026-12-20T16:18:16.032+08:00 Android console touch slot 0 landscape 542 349 43-guild
+2026-12-20T16:18:16.032+08:00 emu event send 3:47:0 3:57:1 3:53:6234 3:54:23155 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T16:18:16.047+08:00 exit 0 OK
+2026-12-20T16:18:16.498+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T16:18:16.514+08:00 exit 0 OK
+2026-12-20T16:18:17.714+08:00 exec-out screencap -p 43-guild.png
+2026-12-20T16:18:19.377+08:00 image 43-guild.png (768, 432) 105288 db8ac3bb6fdf9b13bc226188a2015a009e479015b2a46cd1e05fbf556ac7796c
+2026-12-20T16:18:20.378+08:00 exec-out screencap -p 44-resumed.png
+2026-12-20T16:18:22.055+08:00 image 44-resumed.png (768, 432) 105212 49d1a21f103a049e5927072ac54841bdf559ad5cd014a99283313ef0022db9f1
+2026-12-20T16:18:22.192+08:00 emu avd name
+2026-12-20T16:18:22.208+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:18:22.208+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:18:22.644+08:00 exit 0 1
+2026-12-20T16:18:22.644+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:18:23.120+08:00 exit 0 24
+2026-12-20T16:18:23.120+08:00 logcat -d -v threadtime -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-20T16:18:33.802+08:00 exit 0
+2026-12-20T16:18:33.803+08:00 Game process IDs by engine startup ['2214', '2665', '3070', '3221', '3469']
+2026-12-20T16:18:33.804+08:00 Android crash tags by process [('com.android.inputmethod.latin', '1699')]
+2026-12-20T16:18:33.804+08:00 Engine error markers 0
+2026-12-20T16:18:33.804+08:00 Game ANR markers 0
+2026-12-20T16:18:33.804+08:00 Game crash markers 0

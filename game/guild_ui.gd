@@ -77,8 +77,9 @@ func names(ui):
 		if b.watch!="" and b.watch!=id and a.pos.distance_to(ui.game.land.camera)<0.65: continue
 		if b.watch=="" and pos.x<ui.safe+284 and pos.y<210: continue
 		if b.watch=="":
-			for place in g.Valley.POINTS:
-				var pt=g.Valley.POINTS[place][0]
+			var sites=g.reach.SITES if s.has("reach") and s.p.pos.x>=54 else g.Valley.POINTS
+			for place in sites:
+				var pt=sites[place][0]
 				if pt.distance_to(s.p.pos)>=6: continue
 				var label=ui.center+(pt-s.p.pos)*48-Vector2(0,86)
 				if absf(label.x-pos.x)<88 and absf(label.y-pos.y)<29:
@@ -96,6 +97,17 @@ func names(ui):
 		for pair in [[b.PLOT,s.market.patch>0,"药圃"],[b.SEED,s.market.owner=="","霜籽"]]:
 			if pair[1] and g.near(pair[0],6): ui.text(ui.center+(pair[0]-s.p.pos)*48-Vector2(0,95),pair[2],19,ui.GOLD,true,true)
 
+func itinerary(b,f):
+	var steps=[]
+	for item in f.jobs:
+		if item=="meet": continue
+		if f.mission in b.roam.MISSIONS:
+			if item=="supplies": continue
+			if item=="cook": steps.append("备粮"); continue
+			if item=="sleep": steps.append("歇脚"); continue
+		steps.append(b.LABEL[item])
+	return steps
+
 func overlay(ui):
 	var g=ui.g
 	var b=g.guild
@@ -112,8 +124,8 @@ func overlay(ui):
 		ui.button(Vector2(ui.size.x-ui.safe-95,62),190,"回到旅人","watch_end",true)
 		var o=Vector2(ui.center.x,ui.low-34)
 		ui.box(Rect2(o-Vector2(410,42),Vector2(820,84)),ui.PANEL,18)
-		var steps=[]
-		for item in f.jobs: steps.append(b.LABEL[item])
+		var steps=itinerary(b,f)
+		if f.jobs and f.jobs[0]=="meet": steps.push_front(b.LABEL.meet)
 		ui.text(o-Vector2(0,15),"  ›  ".join(steps) if steps and b.actor(s,id).hp>0 else b.state(g,id),21,ACCENT[id],true,false,770)
 		var last=f.mem.back().result if f.mem.size() else b.PEOPLE[id][2]
 		ui.text(o+Vector2(0,16),"最近  ·  "+last,19,ui.PAPER,true,false,760)
@@ -141,7 +153,7 @@ func panel(ui):
 	ui.text(o+Vector2(42,49),"折枝驿   /   冒险者公会",30,ui.GOLD)
 	ui.text(o+Vector2(776,49),ui.game.ai.status_text(),18,ui.JADE,true,false,320)
 	ui.round_btn(o+Vector2(1003,50),31,"close",ui.TEAL,0.92)
-	ui.text(o+Vector2(43,98),"点头像可传话、加入行程，或切到他们身边旁观。",19,ui.PALE)
+	ui.text(o+Vector2(43,98),"点头像可追踪、旁观或传话。走近后可加入行程，问问他们上次远行的收获。",19,ui.PALE)
 	for j in b.IDS.size():
 		var id=b.IDS[j]
 		var f=s.folk[id]
@@ -154,7 +166,7 @@ func panel(ui):
 		portrait(ui,id,c-Vector2(0,71),42)
 		ui.text(c,b.tag(id),26,tint,true)
 		ui.text(c+Vector2(0,34),b.state(g,id),20,ui.PAPER,true,false,161)
-		ui.text(c+Vector2(0,69),g.map.area(b.actor(s,id).pos.y),18,ui.PALE,true)
+		ui.text(c+Vector2(0,69),g.map.area(b.actor(s,id).pos),18,ui.PALE,true)
 		ui.text(c+Vector2(0,104),("与你同行" if companion else "云端 · %d 次"%f.clouds if f.clouds else "传话  ›"),19,tint,true)
 	ui.button(o+Vector2(899,447),218,"行程动态  "+str(s.dispatch_log.size()),"reports",false,60)
 	var label="暂无委托"
@@ -198,22 +210,29 @@ func copy(g,id):
 	var a=b.actor(s,who)
 	var d=b.PEOPLE[who]
 	var near=g.in_reach(a.pos,3.2)
-	var steps=[]
-	for item in f.jobs: steps.append(b.LABEL[item])
+	var steps=itinerary(b,f)
+	if f.jobs and f.jobs[0]=="meet": steps.push_front(b.LABEL.meet)
 	var pack=[]
 	for item in f.bag: pack.append(b.GOODS.get(item,"矿石"))
-	var plan="  ›  ".join(steps) if steps.size() and a.hp>0 else b.state(g,who)
+	var plan=" › ".join(steps) if steps.size() and a.hp>0 else b.state(g,who)
 	if f.stance!="" and f.until>s.clock and a.hp>0: plan=g.council.TITLES[f.stance]+"  ·  "+plan
 	var partner=b.partner(g,who)
 	if partner!="" and f.jobs and a.hp>0: plan=("与你同行" if partner=="player" else "与"+b.tag(partner)+"同行")+"  ·  "+plan
 	var buddy=partner if partner!="" and partner!="player" else ("mi" if who=="shi" else "shi" if who in ["mi","tao"] else "tao")
-	var lines=[d[2]+"   ·   "+d[3],plan,
+	if partner in ["","player"] and f.trust.has("smith"): buddy="smith"
+	var journey=b.roam.destination(f)
+	var goal=d[2]+"   ·   "+d[3] if journey=="" else b.ROUTES[journey]+"  ·  "+b.roam.PROFILES[who][journey]
+	var lines=[goal,plan,
 		"%s   生命 %d   口粮 %d   铜钱 %d   历练 %d   %s"%[f.tool,a.hp,f.rations,f.coin,f.xp,"、".join(pack.slice(-3))],
 		"对你 %+d    对%s %+d    已归来 %d 次   ·   %s"%[f.trust.get("player",0)+(s.trust if who=="xia" else 0),b.tag(buddy),f.trust.get(buddy,0),f.trips,f.origin]]
 	var memo=b.recall(g,who,f.mission,"player",2)
-	if f.phrase!="": lines.append("“"+f.phrase.left(32)+("…" if f.phrase.length()>32 else "")+"”")
+	var last=b.roam.account(f)
+	if last!="": lines.append(("“我"+last+"。”") if near else "远行见闻   "+last)
+	elif f.phrase!="": lines.append("“"+f.phrase.left(32)+("…" if f.phrase.length()>32 else "")+"”")
 	elif f.mem.size(): lines.append("刚才   "+f.mem.back().result)
-	if memo and f.mem.size()>1:
+	if last!="" and f.mem.back().result!=last:
+		lines.append("最近   "+f.mem.back().result)
+	elif memo and f.mem.size()>1:
 		var row=memo[1] if memo.size()>1 and f.mem.back().result in memo[0] else memo[0]
 		lines.append("记得   "+row)
 	if who=="wu" and "seed" in f.bag: lines.append("我愿意拿霜籽换两块矿石。")
@@ -227,12 +246,14 @@ func copy(g,id):
 		lines.append("暂不接受新安排 · 还需 %d 秒"%ceili(maxf(f.refuse,s.get("decline_until",0) if who=="xia" else 0)-s.clock))
 	elif b.offered(g,who):
 		opts=[["传话","exchange"],["这次不去","pass_meet"],["接受邀请","accept_meet",1]]
-		var route=f.jobs.filter(func(job):return job not in ["meet","pair"]).map(func(job):return b.LABEL[job])
-		return [d[0]+"   /   邀你同行",["  ›  ".join(route),"“一起去"+b.invitation_target(f)+"吗？”","邀请还剩 %d 秒，查看时暂停计时。"%ceili(f.invite_until-s.clock)],opts]
+		var route=itinerary(b,f)
+		route.erase(b.LABEL.pair)
+		return [d[0]+"   /   邀你同行",[" › ".join(route),"“一起去"+b.invitation_target(f)+"吗？”","邀请还剩 %d 秒，查看时暂停计时。"%ceili(f.invite_until-s.clock)],opts]
 	elif b.can_join(g,who):
 		opts.append(["加入行程" if f.jobs else "邀约同行","escort",1])
 	if who=="xia" and b.can_pact(g): opts.append(["邀她同行","invite"])
 	if near and ((who=="wu" and "seed" in f.bag) or (who=="mi" and "seed" in m.pocket) or (who=="xia" and "pipe" in f.known and not s.done.has("pipe"))): opts.append(["换霜籽" if who=="wu" else "分享霜籽" if who=="mi" else "共享笔记","swap",1])
 	if opts.size()>6: opts.remove_at(2)
-	return [d[0]+"   /   "+d[1],lines,opts]
+	if lines.size()>7: lines.remove_at(5)
+	return [d[0]+"   /   "+d[1]+"   ·   "+g.map.area(a.pos),lines,opts]
 

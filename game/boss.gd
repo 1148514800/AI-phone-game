@@ -38,6 +38,7 @@ func nearby(g):
 	return foe
 
 func title(m):
+	if m.id=="deep_bell": return "守钟兽"
 	if m.id=="briar": return "霜冠藤"
 	if m.id=="watcher": return "霜羽守卫"
 	return "荆棘之王" if m.thorn else "岩背兽王"

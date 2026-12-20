@@ -1,0 +1,403 @@
+{
+  "original_requests": 15,
+  "adopted": 14,
+  "cutoff": 152.01,
+  "late_reunions": {
+    "tao": {
+      "actor": "tao",
+      "experience": "在灯岸客栈学做了麦饼",
+      "game_s": 64.97,
+      "kind": "reunion",
+      "known": [
+        "east_inn"
+      ],
+      "state": {
+        "actions": 1,
+        "bag": [],
+        "coins": 18,
+        "food": 6,
+        "hp": 90,
+        "last": "east_home",
+        "mission": "east_inn",
+        "pos": [
+          34.8,
+          118.1
+        ],
+        "relations": {
+          "smith": 1
+        },
+        "stance": "",
+        "task": "sleep",
+        "tool": "厚底铜锅",
+        "trip": 1,
+        "xp": 3
+      },
+      "wall_ms": 65613
+    },
+    "mi": {
+      "actor": "mi",
+      "experience": "在林中蜂巢采到了蜜蜡",
+      "game_s": 93.34,
+      "kind": "reunion",
+      "known": [
+        "east_wax"
+      ],
+      "state": {
+        "actions": 1,
+        "bag": [],
+        "coins": 2,
+        "food": 2,
+        "hp": 90,
+        "last": "east_home",
+        "mission": "east_wax",
+        "pos": [
+          35.8,
+          117.8
+        ],
+        "relations": {
+          "smith": 1,
+          "tao": 1
+        },
+        "stance": "",
+        "task": "sleep",
+        "tool": "鸣铃霜杖",
+        "trip": 1,
+        "xp": 4
+      },
+      "wall_ms": 93977
+    },
+    "xia": {
+      "actor": "xia",
+      "experience": "在风轮泵画下了水路图",
+      "game_s": 115.62,
+      "kind": "reunion",
+      "known": [
+        "east_pump"
+      ],
+      "state": {
+        "actions": 2,
+        "bag": [],
+        "coins": 2,
+        "food": 2,
+        "hp": 82,
+        "last": "east_home",
+        "mission": "east_pump",
+        "pos": [
+          35.8,
+          117.8
+        ],
+        "relations": {
+          "smith": 1,
+          "tao": 1
+        },
+        "stance": "",
+        "task": "sleep",
+        "tool": "刻度勘察刀",
+        "trip": 1,
+        "xp": 4
+      },
+      "wall_ms": 116259
+    },
+    "wu": {
+      "actor": "wu",
+      "experience": "跟岚铎打铁，锻出了铜钉",
+      "game_s": 179.45,
+      "kind": "reunion",
+      "known": [
+        "east_forge"
+      ],
+      "state": {
+        "actions": 1,
+        "bag": [
+          "root",
+          "ore3",
+          "ore4",
+          "ore9"
+        ],
+        "coins": 4,
+        "food": 2,
+        "hp": 90,
+        "last": "east_home",
+        "mission": "east_forge",
+        "pos": [
+          35.5,
+          118.0
+        ],
+        "relations": {
+          "smith": 1
+        },
+        "stance": "",
+        "task": "sleep",
+        "tool": "角背猎弓",
+        "trip": 1,
+        "xp": 9
+      },
+      "wall_ms": 152973
+    },
+    "shi": {
+      "actor": "shi",
+      "experience": "在风轮泵画下了水路图",
+      "game_s": 187.45,
+      "kind": "reunion",
+      "known": [
+        "forage",
+        "east_pump"
+      ],
+      "state": {
+        "actions": 3,
+        "bag": [],
+        "coins": 3,
+        "food": 2,
+        "hp": 108,
+        "last": "east_home",
+        "mission": "east_pump",
+        "pos": [
+          35.9,
+          118.4
+        ],
+        "relations": {
+          "player": 0,
+          "smith": 1,
+          "tao": 1
+        },
+        "stance": "",
+        "task": "sleep",
+        "tool": "嵌铜短斧",
+        "trip": 2,
+        "xp": 6
+      },
+      "wall_ms": 153063
+    }
+  },
+  "gateway_ms_p50": 430,
+  "client_ms_p50": 551.0,
+  "provider_charge_nusd_estimate": 4328640,
+  "trips": [
+    {
+      "actor": "tao",
+      "selected": 7.55,
+      "choice": "east_inn",
+      "id": "e4f432fb15eb4ae07be68389",
+      "words": "去灯河镇学烤麦饼，备足干粮再回驿。",
+      "stops": [
+        [
+          26.34,
+          "在灯河车站吃了一份干粮，接着到灯河镇学烤麦饼",
+          [
+            87.0,
+            118.0
+          ]
+        ],
+        [
+          32.91,
+          "在灯岸客栈学做了麦饼",
+          [
+            101.0,
+            123.0
+          ]
+        ],
+        [
+          38.32,
+          "用麦饼向岚铎换了口粮，换上厚底铜锅",
+          [
+            112.0,
+            119.0
+          ]
+        ],
+        [
+          64.64,
+          "从灯岸客栈回驿休整",
+          [
+            36.0,
+            118.0
+          ]
+        ]
+      ],
+      "tool": "厚底铜锅",
+      "xp": 3,
+      "completed_online": true
+    },
+    {
+      "actor": "xia",
+      "selected": 28.54,
+      "choice": "east_pump",
+      "id": "edf3e2c09aaee2bf574a8bc3",
+      "words": "先去鸣铃林测绘风轮泵，核对回水走向。",
+      "stops": [
+        [
+          54.44,
+          "在灯河车站吃了一份干粮，接着去鸣铃林测绘风轮泵",
+          [
+            87.0,
+            118.0
+          ]
+        ],
+        [
+          74.49,
+          "在风轮泵画下了水路图",
+          [
+            110.0,
+            71.0
+          ]
+        ],
+        [
+          91.61,
+          "用水路图向岚铎换了口粮，换上刻度勘察刀",
+          [
+            112.0,
+            117.0
+          ]
+        ],
+        [
+          115.62,
+          "从风轮泵回驿，跟陶茵说了沿路见闻",
+          [
+            36.0,
+            118.0
+          ]
+        ]
+      ],
+      "tool": "刻度勘察刀",
+      "xp": 4,
+      "completed_online": true
+    },
+    {
+      "actor": "tao",
+      "selected": 110.06,
+      "choice": "invite_east_wax",
+      "id": "0b3a756cb51d39917dae10c2",
+      "words": "我要进林采蜜蜡，旅人可愿同去？",
+      "stops": [
+        [
+          135.17,
+          "在灯河车站吃了一份干粮，接着进鸣铃林采蜜蜡",
+          [
+            87.0,
+            118.0
+          ]
+        ],
+        [
+          152.85,
+          "在林中蜂巢采到了蜜蜡",
+          [
+            120.0,
+            82.0
+          ]
+        ],
+        [
+          168.85,
+          "用蜜蜡向岚铎换了口粮，修好厚底铜锅",
+          [
+            112.0,
+            117.0
+          ]
+        ],
+        [
+          192.85,
+          "从蜜蜡巢回驿休整",
+          [
+            36.0,
+            118.0
+          ]
+        ]
+      ],
+      "tool": "厚底铜锅",
+      "xp": 8,
+      "completed_online": false
+    },
+    {
+      "actor": "shi",
+      "selected": 116.99,
+      "choice": "east_pump",
+      "id": "8840ee0ce568f98dfd059705",
+      "words": "随旅人探泵，顺路看采药道。",
+      "stops": [
+        [
+          132.92,
+          "在灯河车站吃了一份干粮，接着去鸣铃林测绘风轮泵",
+          [
+            87.0,
+            118.0
+          ]
+        ],
+        [
+          149.61,
+          "在风轮泵画下了水路图",
+          [
+            110.0,
+            71.0
+          ]
+        ],
+        [
+          165.25,
+          "用水路图向岚铎换了口粮，换上嵌铜短斧",
+          [
+            112.0,
+            118.0
+          ]
+        ],
+        [
+          187.45,
+          "从风轮泵回驿休整",
+          [
+            36.0,
+            118.0
+          ]
+        ]
+      ],
+      "tool": "嵌铜短斧",
+      "xp": 6,
+      "completed_online": false
+    },
+    {
+      "actor": "mi",
+      "selected": 121.96,
+      "choice": "east_reed",
+      "id": "e0417e8324c9a6da4eaa5a06",
+      "words": "先去鸣铃林割荧穗试试种。",
+      "stops": [
+        [
+          139.57,
+          "在灯河车站吃了一份干粮，接着去鸣铃林割荧穗",
+          [
+            88.0,
+            118.0
+          ]
+        ],
+        [
+          157.05,
+          "在鸣铃林割了一束荧穗",
+          [
+            87.0,
+            82.0
+          ]
+        ],
+        [
+          172.05,
+          "用荧穗向岚铎换了口粮，修好鸣铃霜杖",
+          [
+            112.0,
+            118.0
+          ]
+        ],
+        [
+          196.05,
+          "从荧穗滩回驿，跟陶茵说了沿路见闻",
+          [
+            36.0,
+            118.0
+          ]
+        ]
+      ],
+      "tool": "鸣铃霜杖",
+      "xp": 8,
+      "completed_online": false
+    }
+  ],
+  "missing_old_context": [
+    "mi",
+    "shi"
+  ],
+  "final_input_matches": 5,
+  "final_provider_answers": null
+}

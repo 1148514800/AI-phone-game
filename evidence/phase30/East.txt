@@ -1,0 +1,47 @@
+Godot desktop movie. Scripted touch input and local rules.
+Test driver SHA256 37f48fbf4bf42febe12bb8a7a6c51d9a45cf3335be16b61bb99d482dadac7615
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --script tests/east30_run.gd --resolution 1280x720 --disable-vsync --fixed-fps 30 --quit-after 9500 --write-movie tmp\ph30\East.avi
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+supplies e01-world hp=100 xia=82 food=3 energy=100
+scene e01-world t=1.4 p=(39.0, 120.0) x=(42.0, 118.0) page=map
+supplies e02-town hp=100 xia=82 food=3 energy=100
+scene e02-town t=8.9 p=(88.0, 118.0) x=(42.0, 118.0) page=
+supplies e03-guild hp=100 xia=82 food=3 energy=100
+scene e03-guild t=13.1 p=(98.40234, 111.1397) x=(42.0, 118.0) page=way_hall
+supplies e04-gate hp=100 xia=82 food=3 energy=100
+scene e04-gate t=26.2 p=(100.6693, 102.1665) x=(42.0, 118.0) page=
+supplies e05-woods hp=100 xia=82 food=3 energy=50
+scene e05-woods t=34.1 p=(109.5497, 79.45087) x=(35.70639, 119.1525) page=
+supplies e06-power hp=100 xia=82 food=3 energy=61
+scene e06-power t=36.4 p=(109.9999, 71.71762) x=(37.66509, 119.0127) page=way_mill
+supplies e07-wheel hp=81 xia=82 food=3 energy=68
+scene e07-wheel t=39.2 p=(109.9999, 71.71762) x=(46.2728, 119.0) page=
+supplies e08-hollow hp=68 xia=82 food=3 energy=71
+scene e08-hollow t=58.2 p=(127.3809, 59.86752) x=(91.97697, 107.7665) page=
+supplies e09-stairs hp=68 xia=82 food=3 energy=100
+scene e09-stairs t=68.2 p=(108.1664, 42.67044) x=(104.9273, 83.15397) page=
+supplies e10-inscription hp=68 xia=82 food=3 energy=86
+scene e10-inscription t=78.9 p=(87.14196, 12.59932) x=(108.0511, 87.69878) page=way_rift
+supplies e11-bell hp=91 xia=82 food=2 energy=100
+scene e11-bell t=109.7 p=(107.3658, 20.18443) x=(48.40961, 117.0) page=
+supplies e12-grimoire hp=91 xia=82 food=2 energy=100
+scene e12-grimoire t=116.5 p=(128.3461, 11.16047) x=(39.88654, 117.9996) page=way_vault
+supplies e13-receipts hp=91 xia=82 food=2 energy=100
+scene e13-receipts t=137.6 p=(111.8169, 117.3263) x=(41.34687, 117.9999) page=way_index
+PASS eastern touch journey, all four regions, tuition, pump, secret, two chimes, vault, smith, both settlements, return and reload. seed=385447 frames=5200 shots=13
+--------------------------------------------------------------------------------
+Done recording movie at path: tmp\ph30\East.avi
+5201 frames at 30 FPS (movie length: 00:02:53:11), recorded in 00:02:17 (126% of real-time speed).
+CPU render time: 8.67 seconds (average: 1.67 ms/frame)
+GPU render time: 2.01 seconds (average: 0.39 ms/frame)
+Encoding time: 55.78 seconds (average: 10.73 ms/frame)
+--------------------------------------------------------------------------------
+
+ffmpeg -hide_banner -loglevel error -xerror -y -threads 3 -i tmp\ph30\East.avi -vcodec libx264 -threads 5 -preset veryfast -crf 20 -pix_fmt yuv420p -acodec aac -b:a 144k -movflags +faststart dist\Phase3.0\East.mp4
+ffmpeg -hide_banner -loglevel error -xerror -threads 5 -i dist\Phase3.0\East.mp4 -f null -
+PASS MP4 decode, A/V length, frame count, 13 PNGs.
+SHA256 c93d299fd154e3e44b10909611b9eb650296a7a175ab68ef5b2f522cd4ae9c0c  East.mp4

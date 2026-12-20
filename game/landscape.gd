@@ -18,6 +18,7 @@ var scenery_rows={}
 var font:Font
 var t=0.0
 var spell_art=preload("res://spell_art.gd").new()
+var east=preload("res://reach_art.gd").new()
 const CHEST=preload("res://tiles/Chest.png")
 const GOLD=Color("ffdc81")
 const INK=Color("142934")
@@ -52,6 +53,12 @@ func setup(world,face):
 			var q=Vector2i(x,y)
 			var snow=y<29+sin(x*0.3)*2
 			var r=rng.randf()
+			# Advance the old detail stream for exactly the same cells. Its
+			# original off-map fringe has been replaced by the east.
+			var flower=-1
+			if r<0.15 and x>=45 and map.legacy_detail.has(q):
+				flower=rng.randi_range(0,5)
+			if x>=Valley.SIZE.x: continue
 			if map.water.has(q):
 				ground.set_cell(q,1,edge(q,map.water)+Vector2i(0,6))
 				if map.bridges.has(q):
@@ -63,9 +70,11 @@ func setup(world,face):
 				ground.set_cell(q,0,edge(q,map.roads)+Vector2i(0,21 if snow else 7))
 			else:
 				ground.set_cell(q,0,Vector2i(1,15) if snow else Vector2i(0 if r<0.7 else (1 if r<0.89 else 3),12))
-				if r<0.15 and not map.grove.has(q):
+				if r<0.15 and not map.grove.has(q) and (x<45 or flower>=0):
 					var v=[Vector2i(4,11),Vector2i(1,11),Vector2i(0,11),Vector2i(5,11),Vector2i(2,11),Vector2i(1,10)]
-					details.set_cell(q,2,Vector2i(rng.randi_range(4,9),12) if snow else v[rng.randi_range(0,5)])
+					if x<45: flower=rng.randi_range(0,5)
+					details.set_cell(q,2,Vector2i(flower+4,12) if snow else v[flower])
+	preload("res://reach_tiles.gd").new().install(self,tiles)
 	update_camera()
 
 func edge(q,data):
@@ -125,6 +134,8 @@ func _draw():
 			if absf(p.x-ford.x*16)>30 and not map.bridges.has(Vector2i((p/16).round())):
 				draw_line(p,p+Vector2(4,0),Color(1,1,1,0.38+0.26*sin(t*2+j)),1)
 	scenery(s)
+	east.paint(self)
+	east.titles()
 	g.chapter.paint(self)
 	garden_items(s)
 	if s.done.has("valve"):
@@ -185,6 +196,7 @@ func _draw():
 			var pos=z+Vector2(-8+sin(z.y)*4,-42+e[1]*29)
 			draw_string_outline(font,pos,e[2],0,-1,11,3,INK)
 			draw_string(font,pos,e[2],0,-1,11,Color("ffe7a6"))
+	if camera.x>=Valley.SIZE.x and camera.y<100: return
 	var snow=camera.y<32 and s.garden.mode!="flow"
 	for j in (96 if snow else 27):
 		var v=Vector2(fposmod(j*61+sin(t+j)*7+t*4,640)-320,fposmod(j*73+t*(15+j%7),300)-150)
@@ -218,7 +230,8 @@ func actor(a,key):
 	draw_circle(Vector2.ZERO,9,Color("18243469"))
 	draw_set_transform(Vector2.ZERO)
 	var dest=Rect2(p-Vector2(width/2.0,width-7+(1 if not a.walk and sin(t*3)>0 else 0)),Vector2(width,width))
-	draw_texture_rect_region(TEX[key],dest,Rect2(col*16,row*16,16,16),c)
+	if mob and a.get("breed","") in ["moth","bell","warden"]: east.monster(a,p,c)
+	else: draw_texture_rect_region(TEX[key],dest,Rect2(col*16,row*16,16,16),c)
 	if a.swing>0 and not mob:
 		var angle=a.look.angle()
 		var end=angle+1.25-a.swing*10
@@ -229,8 +242,10 @@ func actor(a,key):
 		if a.wet>0 or a.frozen>0:
 			color=Color("81f3ff")
 			draw_arc(p,13,0,TAU,6 if a.frozen>0 else 32,color,1.4)
-		draw_rect(Rect2(p-Vector2(10,22),Vector2(20,3)),INK)
-		draw_rect(Rect2(p-Vector2(9,21),Vector2(18.0*a.hp/a.get("max_hp",52 if a.thorn else 70),1)),color)
+		var height=27 if a.get("breed","")=="bell" else 22
+		if a.get("breed","")=="bell" and g.s.reach.tuned.size()==2: color=Color("75f7da")
+		draw_rect(Rect2(p-Vector2(10,height),Vector2(20,3)),INK)
+		draw_rect(Rect2(p-Vector2(9,height-1),Vector2(18.0*a.hp/a.get("max_hp",52 if a.thorn else 70),1)),color)
 	if friend:
 		if a.hp<(82 if key=="xia" else 108 if key=="shi" else 90):
 			draw_rect(Rect2(p-Vector2(10,19),Vector2(20,2)),INK)
@@ -256,6 +271,7 @@ func scenery_row(props,s):
 	for prop in props:
 		var at=prop[0]
 		if not bounds.has_point(at): continue
+		if camera.x>=Valley.SIZE.x and at.x<Valley.SIZE.x and at.y<48: continue
 		var tex=prop[1]
 		var src=prop[2]
 		var pos=Vector2(at.x*16-src.size.x/2,at.y*16-src.size.y+9)
@@ -263,6 +279,8 @@ func scenery_row(props,s):
 		var shade=Color.WHITE
 		if tex=="Nature":
 			shade=Color("eaf4f4") if at.y<30 else Color(0.95,1,0.98)
+			if (at.x>=Valley.SIZE.x or (camera.x>=Valley.SIZE.x and at.y>=48)) and at.y<100:
+				shade=Color("71dacb") if at.y>=51 else Color("62a9b2")
 			if (dst.has_point(camera*16) or dst.has_point(s.x.pos*16)) and at.y>camera.y: shade.a=0.52
 		if tex=="House" and src.size.y>=64 and dst.has_point(camera*16): shade.a=0.6
 		draw_texture_rect_region(TEX[tex],dst,src,shade)

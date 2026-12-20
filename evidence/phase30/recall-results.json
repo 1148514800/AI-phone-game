@@ -1,0 +1,125 @@
+{
+  "utc": "2026-12-20T08:09:53.501138+00:00",
+  "gateway": "471ff6cbc9c6a0c5ed74922c5c8561b9f7455b3432c202e924c54179c6d05b12",
+  "kind": "saved engine dialogue contexts, real HTTPS upstream, no gameplay writes",
+  "inputs": "24768d8471075b52ffc8906e44779659947786cc3fb1a0a18c6411be97bef025",
+  "transport": [
+    {
+      "thinking": "disabled",
+      "reasoning_effort": "low",
+      "model": "deepseek-flash"
+    },
+    {
+      "thinking": "disabled",
+      "reasoning_effort": "low",
+      "model": "deepseek-flash"
+    },
+    {
+      "thinking": "disabled",
+      "reasoning_effort": "low",
+      "model": "deepseek-flash"
+    },
+    {
+      "thinking": "disabled",
+      "reasoning_effort": "low",
+      "model": "deepseek-flash"
+    },
+    {
+      "thinking": "disabled",
+      "reasoning_effort": "low",
+      "model": "deepseek-flash"
+    }
+  ],
+  "responses": [
+    {
+      "actor": "tao",
+      "elapsed_ms": 300,
+      "status": 200,
+      "fact_not_sent": "用铜钉向岚铎换了口粮，修好厚底铜锅",
+      "action": "talk",
+      "say": "用铜钉换了口粮，还修好了锅。",
+      "receipt": {
+        "request_id": "d560edd11b792413c939495c",
+        "model": "deepseek-flash",
+        "prompt": 778,
+        "completion": 20,
+        "cached": 0,
+        "reasoning": 0,
+        "charge_nusd": 257400
+      },
+      "error": null
+    },
+    {
+      "actor": "xia",
+      "elapsed_ms": 441,
+      "status": 200,
+      "fact_not_sent": "用水路图向岚铎换了口粮，换上刻度勘察刀",
+      "action": "talk",
+      "say": "用水路图换了口粮，还换上这把刀。",
+      "receipt": {
+        "request_id": "fd9fdb4d73085752380712a8",
+        "model": "deepseek-flash",
+        "prompt": 747,
+        "completion": 20,
+        "cached": 128,
+        "reasoning": 0,
+        "charge_nusd": 210468
+      },
+      "error": null
+    },
+    {
+      "actor": "mi",
+      "elapsed_ms": 411,
+      "status": 200,
+      "fact_not_sent": "用荧穗向岚铎换了口粮，修好鸣铃霜杖",
+      "action": "talk",
+      "say": "我没跟岚铎换过东西，记不清有这回事。",
+      "receipt": {
+        "request_id": "4132cbbd7e3600428bb49d1f",
+        "model": "deepseek-flash",
+        "prompt": 804,
+        "completion": 22,
+        "cached": 128,
+        "reasoning": 0,
+        "charge_nusd": 229968
+      },
+      "error": null
+    },
+    {
+      "actor": "shi",
+      "elapsed_ms": 604,
+      "status": 200,
+      "fact_not_sent": "用水路图向岚铎换了口粮，换上嵌铜短斧",
+      "action": "talk",
+      "say": "这事我记不清了，只记得西桥采过药。",
+      "receipt": {
+        "request_id": "c24331748abc1a63a43f02e6",
+        "model": "deepseek-flash",
+        "prompt": 773,
+        "completion": 22,
+        "cached": 128,
+        "reasoning": 0,
+        "charge_nusd": 220668
+      },
+      "error": null
+    },
+    {
+      "actor": "wu",
+      "elapsed_ms": 530,
+      "status": 200,
+      "fact_not_sent": "用铜钉向岚铎换了口粮，换上角背猎弓",
+      "action": "talk",
+      "say": "用铜钉换了口粮，弓是换上的。",
+      "receipt": {
+        "request_id": "ab8dbdf5ed4338bd45ef55e8",
+        "model": "deepseek-flash",
+        "prompt": 706,
+        "completion": 20,
+        "cached": 128,
+        "reasoning": 0,
+        "charge_nusd": 198168
+      },
+      "error": null
+    }
+  ]
+}

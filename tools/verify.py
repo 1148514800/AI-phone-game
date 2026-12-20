@@ -1,4 +1,4 @@
-"""Windows desktop tests for Phase 2.3.1. No accounts, device or external network needed."""
+"""Windows desktop tests for Phase 3.0. No accounts, device or external network needed."""
 from pathlib import Path
 import hashlib
 import datetime
@@ -11,11 +11,11 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-output = Path('evidence/phase231')
+output = Path('evidence/phase30')
 output.mkdir(exist_ok=True,parents=True)
 engine = Path('tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe')
 python = Path('tmp/gateway/.venv/Scripts/python.exe')
-apk = Path('dist/Phase2.3.1/MountainTraveler-Phase2.3.1.apk')
+apk = Path('dist/Phase3.0/MountainTraveler-Phase3.0.apk')
 session = [datetime.datetime.now().astimezone().isoformat(), platform.platform()]
 failures = []
 
@@ -43,7 +43,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-for script, marker in [('relations231_test','RELATIONS231 pass=38 fail=0'), ('dispatch231_test','DISPATCH231 pass=27 fail=0'), ('party23_test','PARTY23 pass=92 fail=0'), ('phase23_test','PHASE23 pass=69 fail=0'), ('long_walk','PASS long route with supply stops'), ('phase22_test','PHASE22 pass=36 fail=0'), ('vault_test', 'PASS recovery'), ('expedition_test', 'TOTAL pass=97 fail=0'),
+for script, marker in [('terrain30','23 legacy points · 0 failures'), ('reach30_test','REACH30 pass=65 fail=0'), ('roam30_test','ROAM30 pass=42 fail=0'), ('relations231_test','RELATIONS231 pass=38 fail=0'), ('dispatch231_test','DISPATCH231 pass=27 fail=0'), ('party23_test','PARTY23 pass=92 fail=0'), ('phase23_test','PHASE23 pass=69 fail=0'), ('long_walk','PASS long route with supply stops'), ('phase22_test','PHASE22 pass=36 fail=0'), ('vault_test', 'PASS recovery'), ('expedition_test', 'TOTAL pass=97 fail=0'),
                        ('combat_test', 'COMBAT pass=37 fail=0'),
                        ('experience_test','EXPERIENCE pass=44 fail=0'),
                        ('slot_test','SLOT failures=0'),
@@ -51,6 +51,7 @@ for script, marker in [('relations231_test','RELATIONS231 pass=38 fail=0'), ('di
     test(script, [engine,'--path','game','--headless','--script',f'tests/{script}.gd'], marker)
 test('storage', [engine,'--path','game','--headless','--script','../tools/android_link/fallback.gd'],'PASS session-only fallback')
 test('gateway', [python,'-m','unittest','discover','-s','gateway','-v'], 'Ran 16 tests')
+test('budget30',[python,'-B','tools/budget30.py'],'PASS Budget30 loopback only')
 test('pool231',[sys.executable,'tools/pool231.py'],'PASS independent loopback requests')
 test('gateway231',[python,'-m','unittest','gateway.check_phase231','-v'],'Ran 4 tests')
 test('gateway23',[python,'-m','unittest','gateway.check_phase23','-v'],'Ran 5 tests')
@@ -60,6 +61,9 @@ test('interruption', [sys.executable,'tools/interruption.py'], 'PASS restart')
 test('touch_run', [engine,'--path','game','--script','tests/touch_run.gd','--fixed-fps','30',
                    '--resolution','1280x720','--disable-vsync','--quit-after','9000','--','fast'],
      'PASS live route')
+test('east30_run', [engine,'--path','game','--script','tests/east30_run.gd','--fixed-fps','30',
+                   '--resolution','1280x720','--disable-vsync','--quit-after','9000','--','fast'],
+     'PASS eastern touch journey')
 test('watch_run', [engine,'--path','game','--script','tests/watch_run.gd','--fixed-fps','30',
                    '--resolution','1600x720','--disable-vsync','--quit-after','4400','--','fast'],
      'PASS field co-op')
@@ -73,6 +77,9 @@ for script,marker in [('team23_run','PASS touch follow'),('boss_run','PASS two b
 test('performance', [engine,'--path','game','--script','tests/profile.gd',
                      '--resolution','1280x720','--disable-vsync','--quit-after','1500'],
      'PASS desktop frame sample')
+test('eastern_profile', [engine,'--path','game','--script','tests/eastern_profile.gd',
+                     '--resolution','1280x720','--disable-vsync','--quit-after','1800'],
+     'PASS eastern frame sample')
 if apk.exists():
     session.append('APK SHA-256 '+digest(apk))
     with zipfile.ZipFile(apk) as archive:

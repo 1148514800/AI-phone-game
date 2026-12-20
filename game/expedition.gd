@@ -1,6 +1,7 @@
 extends "res://travel.gd"
 const Valley=preload("res://valley.gd")
 var map=Valley.new()
+var reach=preload("res://reach.gd").new()
 var combat=preload("res://combat.gd").new()
 var scout=preload("res://scouting.gd").new()
 var brain_busy=false
@@ -57,6 +58,7 @@ func _init(path="user://journey"):
 	for m in s.monsters:
 		if not m.has("max_hp"): m.max_hp=52 if m.thorn else 70
 	s.merge({"task_start":s.clock,"navigation":"auto","meal_cd":0.0,"recover_delay":0.0,"camp_stock":2})
+	reach.setup(self)
 	chapter.setup(self)
 	guild.setup(self)
 	council.setup(self)
@@ -78,6 +80,7 @@ func target():
 	return preload("res://atlas.gd").target(self)
 
 func story_target():
+	if s.p.pos.x>=80 or s.p.pos.x>=56 and s.p.pos.y>=108: return ["回折枝驿寻山泉",DESK]
 	var trail=chapter.target(self)
 	if trail!=null: return trail
 	var p=s.p.pos
@@ -151,8 +154,10 @@ func unseal(key):
 		return
 	var prev=s.duplicate(true)
 	match key:
-		"storm": s.skills.append("bolt")
-		"wind": s.skills.append("gale")
+		"storm":
+			if "bolt" not in s.skills: s.skills.append("bolt")
+		"wind":
+			if "gale" not in s.skills: s.skills.append("gale")
 		"plume": s.field_kit=true
 	var msg={"storm":"学会连雷 · 近敌之间跳跃","wind":"学会风刃 · 贯穿敌群，吹散飞刺","plume":"佩戴霜羽 · 闪避耗能减半，冷却缩短"}
 	if commit(prev,key,msg[key],together()):
@@ -163,13 +168,13 @@ func on_kill(m,is_player):
 		var f=s.folk[fighter]
 		f.xp+=1
 		f.bag.append(m.id)
-		guild.remember(self,fighter,"battle","击退"+("棘藤" if m.thorn else "岩背兽")+"，获得矿石","",0,"亲历",m.pos)
+		guild.remember(self,fighter,"battle","击退"+guild.enemy_name(m)+"，获得矿石","",0,"亲历",m.pos)
 		save_next=true
 		return
 	if not s.loot.has(m.id) and not m.id in s.pack: s.loot[m.id]=map.safe(m.pos)
 	if not is_player and party.id(self)!="":
 		var who=party.id(self)
-		var foe=combat.boss.title(m) if m.get("elite",false) else ("棘藤" if m.thorn else "岩背兽")
+		var foe=combat.boss.title(m) if m.get("elite",false) else guild.enemy_name(m)
 		record("guard",guild.tag(who)+"击退了"+foe,who=="xia",m.pos)
 		guild.remember(self,who,"battle","与旅人击退"+foe,"player",0,"亲历",m.pos)
 	if m.id==s.hunt_target and s.hunt_state=="active":
@@ -180,6 +185,8 @@ func on_kill(m,is_player):
 		record("first","北门的兽倒下了",together(),m.pos)
 		notice.emit("走近捡矿石，两块可在柜台强化","collect")
 		if s.joined: scout.speak(self,"河对岸有光，我想去看看。")
+	elif m.id=="deep_bell":
+		notice.emit("守钟兽已倒下 · 去敲响沉钟","success")
 	elif m.id=="watcher":
 		notice.emit("霜羽宝箱的封印解开了！","success")
 	else: sound.emit("collect")
@@ -269,6 +276,7 @@ func nearby():
 	for k in s.loot:
 		if in_reach(s.loot[k],1.8): list.append([k,"拾取矿石",s.loot[k]])
 	guild.nearby(self,list)
+	reach.nearby(self,list)
 	var who=party.id(self)
 	var aid_key=""
 	if who!="" and party.member(self).hp<=0:
@@ -282,6 +290,7 @@ func nearby():
 
 func interact(key):
 	if s.p.hp<=0 or not nearby().any(func(a):return a[0]==key): return
+	if key.begins_with("far_") or key.begins_with("herb_"): return reach.interact(self,key)
 	if key.begins_with("garden_"): return chapter.interact(self,key)
 	if key.begins_with("folk_"):
 		var who=key.trim_prefix("folk_")
@@ -612,8 +621,9 @@ func companion(dt):
 		move(a,dir,dt*(5.75 if s.mode=="follow" and not together(3) else 4.5))
 
 func hostile(m,dt):
+	if m.has("breed"): return reach.fight(self,m,dt)
 	if m.get("starter",false) and not m.get("awake",false):
-		if s.p.pos.y>115 and m.hp==m.max_hp and m.wet<=0 and m.frozen<=0: return
+		if (s.p.pos.y>115 or s.p.pos.x>=55) and m.hp==m.max_hp and m.wet<=0 and m.frozen<=0: return
 		m.awake=true
 	combat.hostile(self,m,dt)
 
@@ -646,13 +656,14 @@ func tick(dt,dir,attack):
 	if s.p.hp>0:
 		move(s.p,s.dash if s.roll>0 else dir,dt*(11 if s.roll>0 else 3.65))
 		if s.p.walk: s.moved=true
-		if s.p.pos.y<111: s.in_field=true
-		elif s.in_field and s.p.pos.y>116 and (not s.joined or together(5)):
+		if s.p.pos.y<111 or s.p.pos.x>=54: s.in_field=true
+		elif s.in_field and s.p.pos.x<54 and s.p.pos.y>116 and (not s.joined or together(5)):
 			close_trip()
 			save_next=true
 		for key in Valley.CHESTS:
 			if not s.seen_sites.has(key) and in_reach(Valley.POINTS[key][0],6): s.seen_sites[key]=true
 		if attack and s.roll<=0: slash(s.p,true)
+	reach.pulse(self)
 	chapter.tick(self,dt)
 	guild.tick(self,dt)
 	if s.joined and s.p.hp>0: companion(dt)

@@ -4,6 +4,8 @@ const ACTIONS=["decline","follow","hold","retreat","rescue","assist","scout","ga
 const CAST={"xia":"夏芒","mi":"弥朔","wu":"乌澈","shi":"石遥","tao":"陶茵"}
 const TARGETED=["scout","gather","cover"]
 const EVENT_COOLDOWN=12000 # Wall time in ms, unaffected by accelerated game clocks.
+const HTTP_GRACE_MS=500 # Time reserved for final main-loop validation.
+const RATE_COOLDOWN=30000
 var url=""
 var token=""
 var source="local"
@@ -55,6 +57,17 @@ signal reply(text)
 signal plan_resolved(actor,kind,ok)
 
 var pool
+var peer
+var rate_until=0
+
+func rate_left():
+	return maxi(rate_until,peer.rate_until if peer!=null else 0)-Time.get_ticks_msec()
+
+func account_error():
+	return not pending.is_empty() and server_reason in ["quota","auth","upstream_auth"]
+
+func blocked():
+	return rate_left()>0 or account_error() or (peer!=null and peer.account_error())
 
 func start_pool():
 	if pool==null:
@@ -74,6 +87,9 @@ func cancel_actor(id):
 		pool.queue=pool.queue.filter(func(e):return e.actor!=id)
 
 func status_text():
+	var wait=rate_left()
+	if mode!="" and wait>0: return "模型限流 %d秒"%ceili(wait/1000.0)
+	if mode!="" and source=="fallback" and failure==CAUSES.upstream_rate: return "限流结束，可重试"
 	match source:
 		"checking": return "正在验证网关"
 		"mock": return "模拟 Mock"
@@ -83,7 +99,7 @@ func status_text():
 	return "本地规则"
 
 func ready_for_plan():
-	return pending.is_empty() and not mode.is_empty() and Time.get_ticks_msec()>=next_auto
+	return pending.is_empty() and not mode.is_empty() and not blocked() and Time.get_ticks_msec()>=next_auto
 
 func party_busy():
 	return flights().any(func(q):return q.context.trigger!="journey" or (q.actor_id=="xia" and q.context.get("kind","")=="chat"))
@@ -167,6 +183,9 @@ func configure(endpoint,key):
 	invalidate()
 	outcomes.clear()
 	trouble=0
+	if url!=endpoint:
+		rate_until=0
+		if peer!=null: peer.rate_until=0
 	url=endpoint
 	token=key if url!="" else ""
 	mode=""
@@ -284,15 +303,22 @@ func request(g,message,automatic=false):
 		if not automatic:
 			reply.emit("基础对话 · "+g.local_answer(message))
 		return false
+	if pool!=null and (blocked() or not pending.is_empty() or pool.active(self,"xia") or pool.queued("xia")):
+		if not automatic: reply.emit("未发出 · "+(status_text() if rate_left()>0 else "还有协商在等候"))
+		return false
 	var s=g.s
 	var sensed=g.perception().duplicate(true)
 	var context={"message":message.left(512),"goal":sensed.get("goal","查清山泉减水，验证后署名"),"memories":companion_memories(g,message,sensed),
-		"agreement":s.pledge+"，低于%d提醒撤退"%s.limit,"status":{"area":g.map.area(s.x.pos.y),"hp":s.x.hp,
+		"agreement":s.pledge+"，低于%d提醒撤退"%s.limit,"status":{"area":g.map.area(s.x.pos),"hp":s.x.hp,
 		"trust":s.trust,"conflict":s.conflict,"mode":s.mode},"allowed":g.allowed().duplicate(),
 		"trigger":"event" if automatic else "chat","protocol":2,"perception":sensed}
 	return dispatch(g,"xia",str(s.plan),s.events.size(),context)
 
 func dispatch(g,id,plan,version,context):
+	if blocked(): return false
+	# Standalone legacy clients can supersede an automatic request. Pooled
+	# requests must never replace another actor or overlap their other lane.
+	if peer!=null and (not pending.is_empty() or peer.pending.get("actor_id","")==id): return false
 	cancel_current("replaced")
 	server_reason=""
 	chat_serial=g.s.folk[id].get("dialog_version",0) if context.get("kind","")=="chat" and g.s.has("folk") else -1
@@ -303,23 +329,30 @@ func dispatch(g,id,plan,version,context):
 	if context.trigger=="journey" and mode=="cloud": ttl=6 if context.get("kind")=="field" else 9
 	pending={"world_id":g.s.world,"actor_id":id,"request_id":Crypto.new().generate_random_bytes(12).hex_encode(),
 		"plan_id":plan,"save_epoch":epoch,"version":version,"ttl":ttl,"context":context.duplicate(true)}
-	deadline=Time.get_ticks_msec()+ttl*1000
+	deadline=started+ttl*1000
 	code=0
-	http=make_http(ttl-0.5)
+	http=make_http(ttl-HTTP_GRACE_MS/1000.0)
 	http.request_completed.connect(receive.bind(pending.request_id))
 	var err=http.request(url+"/v1/plan",["Authorization: Bearer "+token,"Content-Type: application/json"],HTTPClient.METHOD_POST,JSON.stringify(pending))
 	if err!=OK: candidate={}
 	return true
 
 func receive(result,status,_headers,body,rid):
-	if pending.get("request_id")!=rid: return
+	if pending.get("request_id")!=rid or candidate!=null: return
+	if result==HTTPRequest.RESULT_TIMEOUT or (status==200 and Time.get_ticks_msec()>=deadline-HTTP_GRACE_MS):
+		code=0
+		server_reason="timeout"
+		candidate={}
+		return
 	code=status
 	if status!=200:
 		var parsed=decoded(result,200,body)
 		var why=parsed.get("code","")
 		if why is String and why in ["auth","busy","duplicate","too_large","bad_request","quota","ledger","expired","upstream_timeout","upstream_auth","upstream_rate","upstream_http","upstream_network","bad_usage","bad_response","model_truncated","model_format","model_action","model_text"]:
 			server_reason=why
-		if result==HTTPRequest.RESULT_TIMEOUT: server_reason="timeout"
+		if status in [401,403]: server_reason="auth"
+		if status==429 and server_reason!="upstream_rate": server_reason="quota"
+		if server_reason=="upstream_rate": rate_until=Time.get_ticks_msec()+RATE_COOLDOWN
 	candidate=decoded(result,status,body)
 
 func valid_receipt(receipt):
@@ -379,18 +412,21 @@ func invalid_reason(g,r):
 		if live.is_empty() or live.name!=pending.context.name: return "action_changed"
 		# Ordinary speech has no authority over the route. The same conversation
 		# can survive a task completing, but never a newer reply or another world.
-		if kind=="chat" and r.action=="talk" and chat_serial>=0:
-			if live.status.get("actual_partner","")!=pending.context.status.get("actual_partner",""): return "plan_changed"
-			if (live.status.get("life",1)<=0)!=(pending.context.status.get("life",1)<=0): return "plan_changed"
-			if g.s.folk[who].dialog_version!=chat_serial: return "plan_changed"
-		elif live.revision!=pending.version: return "plan_changed"
+		var prior=pending.context.status
+		if live.status.get("actual_partner","")!=prior.get("actual_partner",""): return "plan_changed"
+		if (live.status.get("life",1)<=0)!=(prior.get("life",1)<=0): return "plan_changed"
+		if chat_serial>=0 and g.s.folk[who].dialog_version!=chat_serial: return "plan_changed"
+		if not (kind=="chat" and r.action=="talk" and chat_serial>=0):
+			if live.revision!=pending.version: return "plan_changed"
+			if live.status.get("destination","")!=prior.get("destination",""): return "plan_changed"
+			if live.status.get("route",[]).slice(0,1)!=prior.get("route",[]).slice(0,1): return "plan_changed"
 		if r.action=="decline":
 			if g.s.has("folk") and g.council.blocked(g,who): return "refused"
 			return ""
 		if not live.options.has(r.action) or live.options[r.action]!=pending.context.options[r.action]: return "action_changed"
 		if r.action.begins_with("invite_") or r.action=="meet_up":
 			if live.status.traveller.task!=pending.context.status.traveller.task: return "action_changed"
-		if kind=="field" and r.action in ["screen","break"] and live.status.get("engagement",{}).get("enemy","")!=pending.context.status.get("engagement",{}).get("enemy",""): return "action_changed"
+		if r.action in ["screen","break"] and live.status.get("engagement",{}).get("enemy","")!=prior.get("engagement",{}).get("enemy",""): return "action_changed"
 		return ""
 	if not g.s.joined or g.s.x.hp<=0 or str(g.s.plan)!=pending.plan_id: return "plan_changed"
 	if g.s.events.size()!=pending.version and g.s.events.slice(pending.version).any(func(e):return e.xia):
@@ -403,7 +439,7 @@ func invalid_reason(g,r):
 	return ""
 
 func poll(g):
-	if get_tree().paused or pending.is_empty() or (candidate==null and Time.get_ticks_msec()<deadline): return
+	if get_tree().paused or pending.is_empty() or (candidate==null and Time.get_ticks_msec()<deadline-HTTP_GRACE_MS): return
 	var journey=pending.context.trigger=="journey"
 	var kind=pending.context.get("kind","plan") if journey else pending.context.trigger
 	var automatic=kind!="chat"
@@ -449,8 +485,12 @@ func poll(g):
 			g.save_next=true
 		reply.emit(("模拟提议" if source=="mock" else "云端提议")+" · "+r.say)
 		return
-	if code==401 or code==403: offline("令牌失效")
-	elif code==429: offline("额度用尽")
+	if reason=="auth": offline("令牌失效")
+	elif reason=="quota": offline("额度用尽")
+	elif reason=="upstream_rate":
+		source="fallback"
+		failure=CAUSES[reason]
+		next_auto=maxi(next_auto,rate_until)
 	elif code==0 or code>=500:
 		source="fallback"
 		failure=CAUSES.get(reason,"网关异常")
@@ -465,3 +505,4 @@ func poll(g):
 		next_auto=Time.get_ticks_msec()+30000
 	if journey: plan_resolved.emit(actor,kind,false)
 	if not automatic: reply.emit("请求失效 · "+CAUSES.get(reason,"未执行")+"，继续本地行动")
+	return reason

@@ -302,12 +302,19 @@ func action(id):
 			show_page("folk_"+board.current if invite else "exchange")
 		return
 	if g.guild.watch!="" and not id in ["guild","watch_end","close"]: return
+	if g.reach.book.action(self,id): return
 	if id.begins_with("garden_"): return g.chapter.action(self,id)
 	if link.action(self,id): return
 	if atlas.action(self,id): return
 	if conversation.action(self,id): return
 	if board.action(self,id): return
 	match id:
+		"begin_east":
+			s.begun=true
+			g.reach.set_east(g,"post")
+			show_page("")
+			g.save()
+			toast("你是会用火的旅人。向右走，到路牌搭车。","click")
 		"begin":
 			s.begun=true
 			show_page("")
@@ -390,8 +397,7 @@ func action(id):
 			var text=fields[0].text
 			if text.strip_edges()=="" or text.to_lower().contains("sk-") or (ai.token!="" and text.contains(ai.token)): return
 			show_page("")
-			ai.request(g,text)
-			if not ai.pending.is_empty(): toast("夏芒正在考虑，行动照常","")
+			if ai.request(g,text): toast("夏芒正在考虑，行动照常","")
 		"cancel":
 			ai.cancel_actor("xia")
 			s.ai_cool=s.clock+6.0

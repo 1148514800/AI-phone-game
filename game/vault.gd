@@ -1,5 +1,7 @@
 extends RefCounted
 # A generation is visible only after readback and rename. No object decoding.
+const East=preload("res://roaming.gd")
+const Reach=preload("res://reach.gd")
 var folder: String
 var seq = 0
 var recovered = false
@@ -37,6 +39,7 @@ func read(path):
 		if not e is Dictionary or not e.has_all(["id","pos","time","text","xia"]): return {}
 	for shot in data.shots:
 		if not shot is Dictionary or not shot.has_all(["pos","v","life"]): return {}
+	if not Reach.valid(data): return {}
 	if data.schema==3 and not validate_people(data): return {}
 	if data.schema==3 and data.has("rules21") and not validate_rules(data): return {}
 	if data.schema>=2:
@@ -53,7 +56,7 @@ func read(path):
 	return data
 
 func validate_rules(d):
-	if d.get("navigation") not in ["auto","story","person","team","hunt","quest"]: return false
+	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east"]: return false
 	for k in ["meal_cd","recover_delay","round_turn","camp_stock"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[k]) or d[k]<0: return false
 	if not d.market.get("medicine") is int or not d.get("dispatch_log") is Array or d.dispatch_log.size()>18: return false
@@ -92,12 +95,13 @@ func validate_people(d):
 	for id in ["shi","mi","wu","xia","tao"]:
 		var f=d.folk.get(id)
 		if not f is Dictionary or not f.has_all(["actor","jobs","mission","at","revision","mem","known","bag","trust","trips","xp","tool","rations","coin","last","origin","phrase","mate","work","stuck","lost"]): return false
-		if f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
+		if f.mission not in East.MISSIONS and f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		if not f.trust is Dictionary or not f.mate in ["","shi","mi"]: return false
 		for k in ["mem","known","bag","jobs"]:
 			if not f[k] is Array: return false
+		if not East.valid(id,f,d.has("reach")): return false
 		for j in f.jobs:
-			if j not in ["meet","aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
+			if j not in East.MISSIONS and j not in East.JOBS and j not in ["meet","aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		for e in f.mem:
 			if not e is Dictionary or not e.has_all(["place","serial","key","peer","time","result","source","weight"]) or not e.place is Vector2: return false
 		for key in ["work","stuck","at","coin","xp","rations","revision","trips","harvest"]:

@@ -42,6 +42,9 @@ func priority(g,id):
 		return 0
 	if party and g.combat.boss.nearby(g)!=null and g.party.together(g,6):
 		return 5 if f.stance not in ["break","screen"] else 0
+	# Make a high-level choice at departure. A long road and its intermediate
+	# stops do not generate extra automatic requests off screen.
+	if b.distant(g,id) or (f.mission in b.roam.MISSIONS and not party): return 0
 	if not f.jobs or f.work>0 or f.stance!="" or f.jobs[0] in ["pair","meet","aid","cook","sleep","buy","remedy","supplies","report"]: return 0
 	var far=a.pos.distance_to(b.route(g,id))
 	if far<15: return 0
@@ -114,11 +117,16 @@ func can_invite(g,id):
 func routes(g,id,opts):
 	# Both solo and shared variants must still be possible on arrival of the reply.
 	if not can_invite(g,id): return
-	for key in opts.keys():
-		if key not in ["forage","survey","seed","pipe","note","botany","garden","bridge","watch","supply"]: continue
+	var choices=opts.keys()
+	var eastern=choices.filter(func(k):return k in g.guild.roam.MISSIONS)
+	if eastern and choices.size()>5:
+		choices.erase(eastern.front())
+		choices.push_front(eastern.front())
+	for key in choices:
+		if key not in ["forage","survey","seed","pipe","note","botany","garden","bridge","watch","supply"] and key not in g.guild.roam.MISSIONS: continue
 		if id!="tao" and not g.guild.affordable(g.s.folk[id],key): continue
 		if opts.size()>=10: break
-		opts["invite_"+key]="先当面邀旅人，再"+g.guild.ROUTES[key]+"；被拒仍可独行"
+		opts["invite_"+key]="先当面邀旅人，再"+g.guild.ROUTES[key]+"。被拒仍可独行"
 
 func start_meet(g,id):
 	var f=g.s.folk[id]
@@ -129,6 +137,14 @@ func start_meet(g,id):
 	f.work=0.0
 	f.stuck=0.0
 	g.guild.remember(g,id,"detour","前往旅人身旁，邀请同行")
+
+func ask_trade(line):
+	return "岚铎" in line or "铁匠" in line or "交易" in line or "换了" in line or "铁铺" in line
+
+func last_trade(f):
+	for i in range(f.mem.size()-1,-1,-1):
+		if f.mem[i].key=="east_market": return f.mem[i].result
+	return ""
 
 func detail(g,id,kind,message):
 	var b=g.guild
@@ -165,7 +181,7 @@ func detail(g,id,kind,message):
 			opts["party_"+order]=ORDERS[order]+str(data.get(order+"_target",""))
 	if ready and not f.jobs.is_empty() and f.jobs[0] not in ["sleep","cook"] and b.viable(g,f):
 		var job=f.jobs[0]
-		if job not in ["report","buy","pair","aid","meet","remedy"] and f.work==0.0 and can_invite(g,id):
+		if job not in ["report","buy","pair","aid","meet","remedy","east_home","east_market"] and f.work==0.0 and can_invite(g,id):
 			opts.meet_up="暂时绕到旅人身旁，邀请加入前往"+b.LABEL[job]+"的行程；只有旅人能确认"
 		if f.stance!="push": opts.push="加速走向"+b.LABEL[job]+"，先抵达再整备"
 		if f.stance!="cautious": opts.cautious="慢行至"+b.LABEL[job]+"，提前吃粮并扩大戒备范围"
@@ -187,12 +203,17 @@ func detail(g,id,kind,message):
 	var status=situation(g,id)
 	if kind=="chat": status.conversation=g.radio.context(id)
 	status.merge({"life":a.hp,"food":f.rations,"gear":f.tool,"xp":f.xp,"inventory":f.bag.slice(-6),"bonds":f.trust.duplicate(),
-		"place":g.map.area(a.pos.y),"checked_sites":f.known.duplicate()})
+		"place":g.map.area(a.pos),"checked_sites":f.known.duplicate()})
 	var recalled=b.recall(g,id,f.mission,"player",5)
 	if message!="":
 		for e in f.mem:
 			if e.key in b.LABEL and b.LABEL[e.key].right(2) in message:
 				recalled.push_front(e.result)
+		if ask_trade(message):
+			var fact=last_trade(f)
+			if fact!="":
+				status.last_trade=fact
+				recalled.push_front("最近一次铁铺交易 · "+fact)
 	return {"name":d[0],"revision":f.agenda,"traits":d[1]+"，"+d[3],"goal":d[2],"options":opts,"memories":recalled.slice(0,6),"status":status}
 
 func situation(g,id):
@@ -207,11 +228,17 @@ func situation(g,id):
 	var foe=g.enemy(a.pos,9)
 	var boss=g.combat.boss.nearby(g)
 	var engagement={}
+	var tasks=[]
+	if s.market.commission!="":
+		tasks.append("西桥采药" if s.market.commission=="herb" else "查回水铜管或旧维护簿")
+	var task=s.get("reach",{}).get("task","")
+	if task!="": tasks.append("重启风轮泵" if task=="pump" else "敲响沉钟")
 	if boss!=null and a.pos.distance_to(boss.pos)<12:
 		engagement={"enemy":g.combat.boss.title(boss),"target":boss.get("focus",""),"phase":2 if g.combat.boss.furious(boss) else 1,"opening":g.combat.boss.open(boss),"ally_hp":a.hp}
-	return {"engagement":engagement,"recent_outcomes":f.mem.slice(-3).map(func(e):return e.result),"nearby_people":allies,"actual_partner":b.tag(b.partner(g,id)) if b.partner(g,id)!="" else "无","last_team":team_fact(g,id),"stock_personal":f.rations,"threat":"无" if foe==null else "首领" if foe.get("elite",false) else "棘藤" if foe.thorn else "冲撞兽",
+	return {"journey":b.roam.describe(f,id),"destination":b.roam.destination(f),
+		"engagement":engagement,"recent_outcomes":f.mem.slice(-3).map(func(e):return e.result),"nearby_people":allies,"actual_partner":b.tag(b.partner(g,id)) if b.partner(g,id)!="" else "无","last_team":team_fact(g,id),"stock_personal":f.rations,"threat":"无" if foe==null else g.combat.boss.title(foe) if foe.get("elite",false) else b.enemy_name(foe),
 		"current":b.state(g,id) if not b.pending.has(id) else "准备路线","route":f.jobs.map(func(job):return b.LABEL[job]),
-		"with_player":s.market.team==id or (id=="xia" and s.joined),"traveller":{"task":{"herb":"西桥采药","map":"查回水铜管或旧维护簿"}.get(s.market.commission,""),"unaccompanied":not s.joined and s.market.team=="","health":s.p.hp,"energy":int(s.energy),"meals":s.food,"distance":int(a.pos.distance_to(s.p.pos))},
+		"with_player":s.market.team==id or (id=="xia" and s.joined),"traveller":{"task":"、".join(tasks),"unaccompanied":not s.joined and s.market.team=="","health":s.p.hp,"energy":int(s.energy),"meals":s.food,"distance":int(a.pos.distance_to(s.p.pos))},
 		"medicine":s.market.medicine,"stock":s.camp_stock,"herbs":s.market.herbs,"water":s.garden.mode,"recent":f.brief}
 
 func team_fact(g,id):
@@ -352,6 +379,11 @@ func local_chat(g,id,line):
 	var text={"shi":"西桥北面有药圃。你别冲太快，我开路。","mi":"我能冻住冲过来的兽。请留些水给种园。","wu":"霜籽谁先找到就归谁。带两块矿石来谈吧。","tao":"没粮了就来柜台。上山之前别把精力用光。","xia":"我想再看看回水铜管，光听说可不算数。"}[id]
 	var commands={"来找我":"meet_up","一起走":"meet_up","给我送干粮":"share","帮我破防":"break","掩护我":"screen","慢一点":"cautious","快一点":"push","等我":"wait","先去采药":"gather_stop","去采药":"forage","去巡查":"watch"}
 	var clean=line.strip_edges().trim_suffix("。").trim_prefix("请")
+	var experience=b.roam.account(f)
+	for key in opts:
+		if key in b.roam.MISSIONS:
+			commands[b.ROUTES[key]]=key
+			commands["去"+b.LABEL[key]]=key
 	if id=="xia" and s.joined:
 		for action_id in ORDERS:
 			var phrase=ORDERS[action_id]
@@ -365,6 +397,13 @@ func local_chat(g,id,line):
 			action=commands[clean]
 			text="好，我来"+ORDERS.get(action.trim_prefix("party_"),TITLES.get(action,b.ROUTES.get(action,action)))+"。"
 		else: text="现在办不到。"+("我得先休息。" if blocked(g,id) else "我眼下在"+b.state(g,id)+"。")
+	elif ask_trade(clean):
+		var fact=last_trade(f)
+		text="上次我"+fact+"。" if fact!="" else "我还没有在灯河铁铺换过东西。"
+	elif experience!="" and ("上次" in clean or "远行" in clean or "去过" in clean or "有什么收获" in clean):
+		text="我"+experience+"。"+("岚铎还帮我修过"+f.tool+"。" if f.rounds.has("east_market") else "")
+	elif b.roam.destination(f)!="" and ("为什么" in clean or "打算" in clean or "想去" in clean):
+		text="我想"+b.roam.PROFILES[id][f.mission]+"。这趟要"+b.ROUTES[f.mission]+"。"
 	elif clean in ["为什么","为什么？","然后呢","然后呢？","接着呢","接着呢？"] and not g.radio.context(id).is_empty():
 		text="刚才说的是"+f.brief+"。"+b.PEOPLE[id][2]+"，所以我得留心物资和路况。"
 	elif "记得" in clean or "上次" in clean:
@@ -382,6 +421,8 @@ func local_chat(g,id,line):
 			if stage=="report": text="我要回柜台交差，折枝驿见。"
 			if stage=="buy": text="先买好干粮，再"+b.ROUTES.get(f.mission,"出发")+"。"
 			if stage=="cook": text="刚打了井水，我在给大家做饭。"
+			if stage in ["supplies","cook","east_pier"] and f.mission in b.roam.MISSIONS:
+				text="先到"+next_stop+"，然后"+b.ROUTES[f.mission]+"。"
 		elif blocked(g,id): text="刚才说好了，我要再歇一会儿。"
 		else: text="我在折枝驿歇脚。"+text
 	var ok=apply(g,id,action,text,"本地","chat")

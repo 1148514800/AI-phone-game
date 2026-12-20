@@ -1,0 +1,345 @@
+Gateway after dialogue instruction refinement SHA256 471ff6cbc9c6a0c5ed74922c5c8561b9f7455b3432c202e924c54179c6d05b12
+python -m unittest gateway.test_app gateway.check_phase20 gateway.check_phase21 gateway.check_phase23 gateway.check_phase231 -v
+exit=0
+test_auth_and_validation_before_charge (gateway.test_app.GatewayTests.test_auth_and_validation_before_charge) ... gateway status=401 code=auth elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=3
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=413 code=too_large elapsed_ms=0
+ok
+test_budget_reserved_before_simultaneous_dispatch (gateway.test_app.GatewayTests.test_budget_reserved_before_simultaneous_dispatch) ... gateway status=429 code=quota elapsed_ms=0
+ok
+test_cloud_contract_and_usage (gateway.test_app.GatewayTests.test_cloud_contract_and_usage) ... ok
+test_cloud_disabled_without_config (gateway.test_app.GatewayTests.test_cloud_disabled_without_config) ... ok
+test_cloud_v2_receipt_is_bound_and_bill_matches_ledger (gateway.test_app.GatewayTests.test_cloud_v2_receipt_is_bound_and_bill_matches_ledger) ... ok
+test_duplicate_account_limit_and_restart (gateway.test_app.GatewayTests.test_duplicate_account_limit_and_restart) ... gateway status=409 code=duplicate elapsed_ms=0
+gateway status=429 code=quota elapsed_ms=0
+ok
+test_handshake_auth_integrity_no_bill (gateway.test_app.GatewayTests.test_handshake_auth_integrity_no_bill) ... gateway status=401 code=auth elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+ok
+test_invalid_model_output_is_charged_but_never_executed (gateway.test_app.GatewayTests.test_invalid_model_output_is_charged_but_never_executed) ... gateway status=502 code=model_action elapsed_ms=14
+gateway status=502 code=model_action elapsed_ms=15
+gateway status=502 code=model_text elapsed_ms=15
+gateway status=502 code=model_format elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=15
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_format elapsed_ms=14
+gateway status=502 code=model_format elapsed_ms=17
+ok
+test_mock_actions_and_binding (gateway.test_app.GatewayTests.test_mock_actions_and_binding) ... ok
+test_mock_explicit_orders_and_autonomy_are_distinct (gateway.test_app.GatewayTests.test_mock_explicit_orders_and_autonomy_are_distinct) ... ok
+test_mock_timeout_and_recovery (gateway.test_app.GatewayTests.test_mock_timeout_and_recovery) ... gateway status=504 code=upstream_timeout elapsed_ms=1019
+ok
+test_normal_chinese_dialog_and_rejected_fabrications (gateway.test_app.GatewayTests.test_normal_chinese_dialog_and_rejected_fabrications) ... gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=18
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=15
+gateway status=502 code=model_text elapsed_ms=15
+gateway status=502 code=model_text elapsed_ms=15
+ok
+test_progress_questions_cannot_smuggle_settlement_claims (gateway.test_app.GatewayTests.test_progress_questions_cannot_smuggle_settlement_claims) ... gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=15
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=15
+gateway status=502 code=model_text elapsed_ms=15
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=15
+ok
+test_timeout_and_unknown_usage_preserve_budget (gateway.test_app.GatewayTests.test_timeout_and_unknown_usage_preserve_budget) ... gateway status=504 code=upstream_timeout elapsed_ms=14
+gateway status=502 code=upstream_http elapsed_ms=13
+gateway status=502 code=bad_usage elapsed_ms=14
+gateway status=502 code=bad_usage elapsed_ms=13
+gateway status=429 code=quota elapsed_ms=0
+ok
+test_uvicorn_loopback_mock (gateway.test_app.GatewayTests.test_uvicorn_loopback_mock) ... ok
+test_world_actor_and_account_concurrency (gateway.test_app.GatewayTests.test_world_actor_and_account_concurrency) ... ok
+test_forged_actor_or_plan_never_billed (gateway.check_phase20.Journeys.test_forged_actor_or_plan_never_billed) ... ok
+test_mock_public_bind_refused (gateway.check_phase20.Journeys.test_mock_public_bind_refused) ... ok
+test_no_secrets_or_config_injection (gateway.check_phase20.Journeys.test_no_secrets_or_config_injection) ... ok
+test_provider_fields_context_and_binding (gateway.check_phase20.Journeys.test_provider_fields_context_and_binding) ... ok
+test_tls_authenticated_loopback (gateway.check_phase20.Journeys.test_tls_authenticated_loopback) ... INFO:     Started server process [60828]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  gateway status=401 code=auth elapsed_ms=0
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [60828]
+ok
+test_unavailable_response_and_refusal (gateway.check_phase20.Journeys.test_unavailable_response_and_refusal) ... WARNING:  gateway status=502 code=model_action elapsed_ms=13
+ok
+test_field_selection_or_decline (gateway.check_phase21.Decisions.test_field_selection_or_decline) ... WARNING:  gateway status=502 code=model_action elapsed_ms=15
+ok
+test_game_token_binds_model_and_ledger_rate (gateway.check_phase21.Decisions.test_game_token_binds_model_and_ledger_rate) ... ok
+test_invalid_model_profiles (gateway.check_phase21.Decisions.test_invalid_model_profiles) ... ok
+test_invalid_options_and_inputs_never_billed (gateway.check_phase21.Decisions.test_invalid_options_and_inputs_never_billed) ... WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+ok
+test_personal_dialogue_and_compatibility (gateway.check_phase21.Decisions.test_personal_dialogue_and_compatibility) ... ok
+test_timeout_not_mistaken_for_accepted_choice (gateway.check_phase21.Decisions.test_timeout_not_mistaken_for_accepted_choice) ... WARNING:  gateway status=504 code=upstream_timeout elapsed_ms=16
+ok
+test_invite_choice_and_refusal_are_preserved (gateway.check_phase23.Phase23.test_invite_choice_and_refusal_are_preserved) ... ok
+test_optional_fast_profile (gateway.check_phase23.Phase23.test_optional_fast_profile) ... ok
+test_redacted_failures_preserve_accounting (gateway.check_phase23.Phase23.test_redacted_failures_preserve_accounting) ... ok
+test_reject_service_overrides (gateway.check_phase23.Phase23.test_reject_service_overrides) ... ok
+test_standalone_tls_service (gateway.check_phase23.Phase23.test_standalone_tls_service) ... ok
+test_compatible_host_keeps_effort_precedence (gateway.check_phase231.Phase231.test_compatible_host_keeps_effort_precedence) ... ok
+test_official_default_and_explicit_dual_controls (gateway.check_phase231.Phase231.test_official_default_and_explicit_dual_controls) ... ok
+test_shared_task_preserves_choices_and_conditions (gateway.check_phase231.Phase231.test_shared_task_preserves_choices_and_conditions) ... WARNING:  gateway status=502 code=model_action elapsed_ms=13
+ok
+test_two_distinct_journeys_busy_before_charge (gateway.check_phase231.Phase231.test_two_distinct_journeys_busy_before_charge) ... WARNING:  gateway status=409 code=busy elapsed_ms=0
+WARNING:  gateway status=409 code=busy elapsed_ms=0
+ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 5.604s
+
+OK
+python tools/budget30.py
+exit=0
+PASS Cloud budgets for field, legacy, chat, planning and earlier clients
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Loopback gateway authenticated
+PASS Field TTL and HTTP cutoff
+PASS Chat TTL on the other lane
+PASS Legacy chat cannot replace a planner or duplicate Xia
+PASS Fast dialogue arrived
+PASS Chat committed while planner still waiting
+PASS Rate-limit sample with queued message
+PASS Upstream 429 classified by gateway
+PASS Rate limit effective before next poll
+PASS Temporary limit clears unsent messages and keeps session
+PASS Shared cooldown blocks both kinds of dispatch
+PASS Planner completed without blocking frames
+PASS Gateway timeout arrives before field HTTP cutoff at 4100ms
+PASS Other lane timeout does not clear shared cooldown
+PASS Planning budget after cooldown
+PASS Remote invitation is a valid option
+PASS Duplicate completion cannot replace a response
+PASS New destination invalidates delayed action
+PASS Same destination but new route leg invalidates delayed action
+PASS Downed actor cannot act on earlier invitation
+PASS Changed commission invalidates invitation
+PASS Late HTTP success cannot consume validation grace
+PASS Paused polling cannot commit a choice
+PASS Invitation accepted exactly once
+PASS Queued messages detect changed eastern commission
+PASS Real journey options and acceptance xia east_pump (1813 bytes)
+PASS Real journey options and acceptance mi east_reed (1937 bytes)
+PASS Real journey options and acceptance wu east_forge (1923 bytes)
+PASS Real journey options and acceptance shi east_pump (1955 bytes)
+PASS Real journey options and acceptance tao east_inn (1671 bytes)
+PASS Final response held for same-frame race
+PASS Quota sample on second lane
+PASS Account quota is distinct from provider rate limit
+PASS Account failure invalidates both lanes before any same-frame commit
+BUDGET30 failures=0
+
+Simulated ledger (status, elapsed_ms, charge_nusd) [('ok', 6, 270000), ('timeout', 4011, None), ('unconfirmed', 4, None), ('ok', 4, 270000), ('ok', 4, 270000), ('ok', 4, 270000), ('ok', 4, 270000), ('ok', 12, 270000), ('ok', 4, 270000), ('ok', 5, 270000)]
+PASS Budget30 loopback only, 10 simulated ledger rows, no external requests
+python tools/cloud20.py
+exit=0
+cc93b76275a88271f1576745a4df720654748bf5015e3cc3cc13497fdd7e5c00 game/ai.gd
+ec16aeae45bfed99bab7f914a44bdd00a83d035ce230b4b44816ebb790a476ce game/guild.gd
+d1aa0680845c9766b72591410357365d408d9aa8b0de79d77a71f7fd772f103f game/tests/cloud20_field.gd
+471ff6cbc9c6a0c5ed74922c5c8561b9f7455b3432c202e924c54179c6d05b12 gateway/app.py
+Offline testing only. No live provider.
+test_forged_actor_or_plan_never_billed (gateway.check_phase20.Journeys.test_forged_actor_or_plan_never_billed) ... gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+ok
+test_mock_public_bind_refused (gateway.check_phase20.Journeys.test_mock_public_bind_refused) ... ok
+test_no_secrets_or_config_injection (gateway.check_phase20.Journeys.test_no_secrets_or_config_injection) ... ok
+test_provider_fields_context_and_binding (gateway.check_phase20.Journeys.test_provider_fields_context_and_binding) ... ok
+test_tls_authenticated_loopback (gateway.check_phase20.Journeys.test_tls_authenticated_loopback) ... INFO:     Started server process [71964]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  gateway status=401 code=auth elapsed_ms=0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Godot HTTPS handshake and plan 模拟 Mock
+
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [71964]
+ok
+test_unavailable_response_and_refusal (gateway.check_phase20.Journeys.test_unavailable_response_and_refusal) ... WARNING:  gateway status=502 code=model_action elapsed_ms=15
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.033s
+
+OK
+2026-12-20T16:09:42.002694+08:00 cloud20_field mock exit=0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+Start 五人交谈与规划 · 模拟 Mock mode=mock participants=["shi", "mi", "wu", "xia", "tao"] hostiles=22 party=false
+t=2.0 request=d35c1e3df9a313b2035c43e0 actor=shi legal=["forage", "survey", "botany", "east_reed", "east_pump", "invite_forage", "invite_survey", "invite_botany", "invite_east_reed", "invite_east_pump", "decline"] position=(36.0, 121.0)
+accepted actor=shi plan=survey steps=["buy", "survey", "report", "sleep"] simulation frames waiting=28 game seconds=0.467
+source=mock actor origin=模拟 usage={}
+t=2.5 shi job=buy pos=(35.9, 120.9) coins=2 rations=0 bag=[] history=route
+t=4.5 shi job=survey pos=(34.4, 119.3) coins=1 rations=1 bag=[] history=buy
+t=8.6 shi job=report pos=(35.8, 110.8) coins=1 rations=1 bag=[] history=survey
+t=15.0 shi job=sleep pos=(34.3, 117.9) coins=2 rations=1 bag=[] history=report
+Reloaded shi max displacement=10.3 history=["route", "buy", "survey", "report"] known=["survey"] tool=短斧·精制 xp=2 trips=1
+PASS Unprompted Mock choice -> route -> reward -> restored
+
+2026-12-20T16:09:43.380631+08:00 cloud20_guard mock exit=0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Loopback Mock initialized
+PASS Mock advertises five travellers
+PASS Ignore plan before scheduled start
+PASS Independent plan uses no companion lock
+PASS No concurrent automatic dispatch
+PASS HTTP receipt itself changes no state
+PASS Authenticated envelopes reject actor, world, request, source, action, timing and revision mismatch
+PASS Reject world changes after request
+PASS Reject replanned actor
+PASS Reject option when objective no longer available
+PASS Other actors remain free to replan
+PASS Discard expired proposal
+PASS No expired effects applied
+PASS Companion fixture available
+PASS Nearby evidence exists to exercise local takeover
+PASS Manual message has priority
+PASS Retrieve older related fact beyond recent events
+PASS A separate traveller does not stale valid refusal
+PASS Finishing an earlier task cannot erase a refusal
+PASS Local scouting respects manual decline
+PASS Decline survives reload
+PASS Disconnect releases account and capabilities
+Offline guard failures=0
+
+Server usage [{"request_id": "d35c1e3df9a313b2035c43e0", "model": "mock", "created_utc": "2026-12-20 08:09:37", "status": "ok", "prompt": 0, "cached": 0, "completion": 0, "reasoning": 0, "elapsed_ms": 364}, {"request_id": "9a8453bad47af65f277a6c20", "model": "mock", "created_utc": "2026-12-20 08:09:42", "status": "ok", "prompt": 0, "cached": 0, "completion": 0, "reasoning": 0, "elapsed_ms": 362}, {"request_id": "110ecbcd4e0a2d929082ff1e", "model": "mock", "created_utc": "2026-12-20 08:09:42", "status": "ok", "prompt": 0, "cached": 0, "completion": 0, "reasoning": 0, "elapsed_ms": 365}]
+2026-12-20T16:09:55.466927+08:00 cloud20_field decline exit=0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+Start 五人交谈与规划 · 模拟 Mock mode=mock participants=["shi", "mi", "wu", "xia", "tao"] hostiles=22 party=false
+t=2.0 request=1255e57d14ebca945039c63d actor=shi legal=["forage", "survey", "botany", "east_reed", "east_pump", "invite_forage", "invite_survey", "invite_botany", "invite_east_reed", "invite_east_pump", "decline"] position=(36.0, 121.0)
+accepted actor=shi plan=decline steps=[] simulation frames waiting=28 game seconds=0.467
+source=mock actor origin=模拟 usage={}
+t=2.5 shi job=rest pos=(36.0, 121.0) coins=2 rations=0 bag=[] history=decline
+Persisted 25s refusal=true. No completed travel claimed.
+PASS Mock refusal held across simulation and save
+
+Server usage [{"request_id": "1255e57d14ebca945039c63d", "model": "mock", "created_utc": "2026-12-20 08:09:46", "status": "ok", "prompt": 0, "cached": 0, "completion": 0, "reasoning": 0, "elapsed_ms": 370}]
+PASS Cloud20 offline
+python tools/cloud21_guard.py
+exit=0
+Offline API interception and loopback Mock only. No real model.
+test_field_selection_or_decline (gateway.check_phase21.Decisions.test_field_selection_or_decline) ... gateway status=502 code=model_action elapsed_ms=15
+ok
+test_game_token_binds_model_and_ledger_rate (gateway.check_phase21.Decisions.test_game_token_binds_model_and_ledger_rate) ... ok
+test_invalid_model_profiles (gateway.check_phase21.Decisions.test_invalid_model_profiles) ... ok
+test_invalid_options_and_inputs_never_billed (gateway.check_phase21.Decisions.test_invalid_options_and_inputs_never_billed) ... gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+ok
+test_personal_dialogue_and_compatibility (gateway.check_phase21.Decisions.test_personal_dialogue_and_compatibility) ... ok
+test_timeout_not_mistaken_for_accepted_choice (gateway.check_phase21.Decisions.test_timeout_not_mistaken_for_accepted_choice) ... gateway status=504 code=upstream_timeout elapsed_ms=14
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.275s
+
+OK
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS A token alone cannot choose a destination
+PASS No token in query string
+PASS Refuse provider-like keys
+PASS Cleartext is restricted to loopback
+PASS One-paste mobile setup and capability discovery
+PASS Start natural-language request for xia
+PASS No local or cloud messages leaked to mock
+PASS Binding dialogue kind and message
+PASS No concurrent conversation
+PASS No action before main-loop poll
+PASS Mock speech-only answer delivered once to xia
+PASS Start natural-language request for mi
+PASS No local or cloud messages leaked to mock
+PASS Binding dialogue kind and message
+PASS No concurrent conversation
+PASS No action before main-loop poll
+PASS Mock speech-only answer delivered once to mi
+PASS Start natural-language request for wu
+PASS No local or cloud messages leaked to mock
+PASS Binding dialogue kind and message
+PASS No concurrent conversation
+PASS No action before main-loop poll
+PASS Mock speech-only answer delivered once to wu
+PASS Start natural-language request for shi
+PASS No local or cloud messages leaked to mock
+PASS Binding dialogue kind and message
+PASS No concurrent conversation
+PASS No action before main-loop poll
+PASS Mock speech-only answer delivered once to shi
+PASS Start natural-language request for tao
+PASS No local or cloud messages leaked to mock
+PASS Binding dialogue kind and message
+PASS No concurrent conversation
+PASS No action before main-loop poll
+PASS Mock speech-only answer delivered once to tao
+PASS Journey success belongs to the speaking actor
+PASS Never transmit the game token as dialogue
+PASS Field choice starts a global throttle
+PASS Player dialogue supersedes automatic request
+PASS Cancelled field request releases exactly one actor
+PASS Late reply cannot replace chat
+PASS Manual dialogue did not erase throttle
+PASS Dispatch an interruption for Wu
+PASS Field response and result routed together
+PASS Original field offer valid
+PASS Second legal action still available
+PASS Different ally invalidates old coordination
+PASS Actor revision mismatch has no side effects
+PASS Player enquiry during cooldown
+PASS Dialogue target gone before response
+PASS A failed local transaction never confirms the choice
+PASS Transport interruption preserves configured mode, not an accepted plan
+PASS Manual retry after link interruption
+PASS Service recovery after failed response
+PASS Old gateways never receive unsupported kinds
+PASS Legacy journey request shape preserved
+PASS Disconnect forgets transient credential and releases wait
+Accelerated Mock council turns=["shi", "tao", "wu", "mi", "xia"]
+PASS Each traveller gets a successful automatic turn in the real council
+PASS Real world retains xia's plan and saves the simulated answer
+PASS Real world retains mi's plan and saves the simulated answer
+PASS Real world retains wu's plan and saves the simulated answer
+PASS Real world retains shi's plan and saves the simulated answer
+PASS Real world retains tao's plan and saves the simulated answer
+Cloud21 guard failures=0
+
+PASS Cloud21 offline

@@ -116,9 +116,15 @@ def messages(ctx):
         system = JOURNEY_SYSTEM + "\n" + JOURNEY_TASK[ctx.kind]
         if ctx.status.get("nearby_people") or ctx.kind == "chat":
             system += "\n附近人物只是路人，结伴看actual_partner、with_player和last_team。"
+        if ctx.kind == "chat" and ("journey" in ctx.status or "destination" in ctx.status):
+            system += ("\n回答亲历先查recent_outcomes和memories。多条交易取时间最新的一条，"
+                       "区分取得、交出、换回和已装备。库存以status.food、inventory和gear为准，"
+                       "不要虚构数量或承诺交换。查不到具体交易就坦率说记不清，别猜。")
         traveller = ctx.status.get("traveller")
         if isinstance(traveller, dict) and traveller.get("task"):
             system += "\ntraveller.task是旅人的委托，可参考是否同路。"
+        if ctx.status.get("journey") or ctx.status.get("destination"):
+            system += "\nstatus.journey记录远行动机或往事，status.destination是当前目的地。仅按可选路线行动，抵达前勿宣称收获。"
         if any(key.startswith("invite_") or key == "meet_up" for key in ctx.options):
             system += "\n" + INVITATION
             # Factor out only the game's exact repeated wording. A custom option
@@ -126,7 +132,8 @@ def messages(ctx):
             options = ctx.options.copy()
             for key, route in ctx.options.items():
                 invite = "invite_" + key
-                if options.get(invite) == f"先当面邀旅人，再{route}；被拒仍可独行":
+                if options.get(invite) in (f"先当面邀旅人，再{route}；被拒仍可独行",
+                                           f"先当面邀旅人，再{route}。被拒仍可独行"):
                     options[invite] = "当面邀旅人" + route
             ctx = ctx.model_copy(update={"options": options})
         # Keep zeros, explicit negatives, memory sources, outcomes and dialogue.
@@ -314,10 +321,12 @@ class GatewayFailure(HTTPException):
 
 
 def timeout_seconds(q, cloud):
-    # Keep the original 8 s ceiling for v2.2 (TTL 10) and short events.
-    if cloud and isinstance(q.context, JourneyContext) and q.ttl > 10:
-        return min(11, q.ttl - 2)
-    return min(8, q.ttl)
+    # The client stops HTTP at TTL - 0.5 s. Leave another 1.5 s for transit
+    # and ledger settlement. Tiny legacy probes and mock delays stay unchanged.
+    if not cloud or q.ttl <= 2:
+        return min(8, q.ttl)
+    ceiling = 11 if isinstance(q.context, JourneyContext) else 8
+    return min(ceiling, q.ttl - 2)
 
 
 async def run_plan(cfg, db, client, name, limits, q, start):

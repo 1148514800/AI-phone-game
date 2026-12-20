@@ -16,6 +16,9 @@ func action(app,id):
 				app.toast("请填写给人物的话，勿输入密钥或令牌。","")
 				return true
 			var state=ai.pool.ask(ai,g,who,line) if ai.supports_dialog else "local"
+			if state=="limited":
+				app.toast(ai.status_text()+"，请稍后再发。","")
+				return true
 			if state in ["busy","invalid"]:
 				app.toast("还有消息在等候，请稍后再发。" if state=="busy" else "暂时无法发送。","")
 				return true

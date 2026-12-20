@@ -1,5 +1,7 @@
 extends RefCounted
 const SIZE=Vector2i(80,132)
+const EXTENT=Vector2i(140,132)
+const ReachLand=preload("res://reach_land.gd")
 const FORDS=[Vector2(39,103.5),Vector2(36,72),Vector2(30,33)]
 const GATE=Vector2(54,72)
 const POINTS={
@@ -51,8 +53,17 @@ var rng=RandomNumberGenerator.new()
 var flags=[]
 var spans={}
 var cache={}
+var legacy_detail={}
 
-func area(y):
+func area(pos):
+	var y=pos
+	if pos is Vector2 or pos is Vector2i:
+		y=pos.y
+		if pos.x>=ReachLand.EAST:
+			if y>=ReachLand.FOREST: return "灯河镇"
+			if y>=ReachLand.RUIN: return "鸣铃林"
+			return "沉钟地宫"
+		if pos.x>=54 and y>107: return "东行山道"
 	if y>106: return "折枝驿"
 	if y>83: return "垂藤溪谷"
 	if y>58: return "响石支渠"
@@ -61,7 +72,7 @@ func area(y):
 
 func _init():
 	rng.seed=7791
-	nav.region=Rect2i(Vector2i.ZERO,SIZE)
+	nav.region=Rect2i(Vector2i.ZERO,EXTENT)
 	nav.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	nav.update()
 	var clear={}
@@ -193,9 +204,16 @@ func _init():
 	prop(35,14,"House",0,19,3,3)
 	prop(26,14,"House",0,15,3,3)
 	prop(47,10,"House",31,15,2,1)
+	# Keep the old grass decoration RNG sequence, including off-map tiles.
+	for y in range(-11,145):
+		for x in range(45,102):
+			var q=Vector2i(x,y)
+			if not (water.has(q) or roads.has(q) or grove.has(q)): legacy_detail[q]=true
+	# Preserve ties in the western canopy draw order before adding new props.
+	props.sort_custom(func(a,b):return a[0].y<b[0].y)
+	ReachLand.new().install(self)
 	for q in walls:
 		if nav.is_in_boundsv(q): nav.set_point_solid(q,true)
-	props.sort_custom(func(a,b):return a[0].y<b[0].y)
 
 func tree(x,y):
 	var variant
@@ -246,7 +264,11 @@ func step_to(pos,target):
 	if not cache.has([a,b]):
 		var route=nav.get_id_path(a,b)
 		if cache.size()>500: cache.clear()
-		cache[[a,b]]=Vector2(route[1]) if route.size()>1 else pos
+		if route.size()<2: return Vector2.ZERO
+		# Reuse the long cross-region path for following offscreen parties.
+		var count=route.size()-1 if a.x>=ReachLand.EAST or b.x>=ReachLand.EAST else 1
+		for i in count:
+			cache[[route[i],b]]=Vector2(route[i+1])
 	return pos.direction_to(cache[[a,b]])
 
 func safe(pos):

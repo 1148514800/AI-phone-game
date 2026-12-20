@@ -1,0 +1,33 @@
+APK resource replay on desktop, no Android VM. 87d38b951048bba1829eb416aa36a8a3e7a3587b9330993f49541c740d5a7df2
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --main-pack tmp\ph30\verify-pack.zip --script tests/east30_run.gd --fixed-fps 30 --resolution 1600x720 --disable-vsync --quit-after 9000 -- fast
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+supplies e01-world hp=100 xia=82 food=3 energy=100
+scene e01-world t=1.4 p=(39.0, 120.0) x=(42.0, 118.0) page=map
+supplies e02-town hp=100 xia=82 food=3 energy=100
+scene e02-town t=8.9 p=(88.0, 118.0) x=(42.0, 118.0) page=
+supplies e03-guild hp=100 xia=82 food=3 energy=100
+scene e03-guild t=13.1 p=(98.40234, 111.1397) x=(42.0, 118.0) page=way_hall
+supplies e04-gate hp=100 xia=82 food=3 energy=100
+scene e04-gate t=26.2 p=(100.6693, 102.1665) x=(42.0, 118.0) page=
+supplies e05-woods hp=100 xia=82 food=3 energy=50
+scene e05-woods t=34.1 p=(109.5497, 79.45087) x=(35.70639, 119.1525) page=
+supplies e06-power hp=100 xia=82 food=3 energy=61
+scene e06-power t=36.4 p=(109.9999, 71.71762) x=(37.66509, 119.0127) page=way_mill
+supplies e07-wheel hp=81 xia=82 food=3 energy=67
+scene e07-wheel t=39.1 p=(109.9999, 71.71762) x=(46.2728, 119.0) page=
+supplies e08-hollow hp=68 xia=82 food=3 energy=71
+scene e08-hollow t=58.1 p=(127.3809, 59.86752) x=(91.97697, 107.7665) page=
+supplies e09-stairs hp=68 xia=82 food=3 energy=100
+scene e09-stairs t=68.1 p=(108.1664, 42.67044) x=(104.9277, 82.67204) page=
+supplies e10-inscription hp=68 xia=82 food=3 energy=88
+scene e10-inscription t=79.0 p=(87.00006, 12.67364) x=(108.0255, 87.53989) page=way_rift
+supplies e11-bell hp=91 xia=82 food=2 energy=100
+scene e11-bell t=109.8 p=(107.3279, 20.20437) x=(48.39743, 117.0) page=
+supplies e12-grimoire hp=91 xia=82 food=2 energy=100
+scene e12-grimoire t=116.6 p=(128.3416, 11.16221) x=(39.87398, 117.9998) page=way_vault
+supplies e13-receipts hp=91 xia=82 food=2 energy=100
+scene e13-receipts t=137.7 p=(111.8169, 117.3263) x=(41.33431, 118.0) page=way_index
+PASS eastern touch journey, all four regions, tuition, pump, secret, two chimes, vault, smith, both settlements, return and reload. seed=459522 frames=5200 shots=0

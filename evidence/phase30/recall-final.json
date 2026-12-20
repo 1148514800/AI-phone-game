@@ -1,0 +1,917 @@
+{
+ "apk": "ddc145ac2a2bcd00df494e17f8bfcd4ddad6892d8feb2e655026144e1ac9b336",
+ "previous": "87d38b951048bba1829eb416aa36a8a3e7a3587b9330993f49541c740d5a7df2",
+ "snapshot": "41c97c97d56181fedeba699ef31738c298c8f815258a2f5c34d1e414cd42f379",
+ "changed": [
+  "assets/council.gdc",
+  "assets/guild.gdc",
+  "assets/assets.sparsepck"
+ ],
+ "mode": "Offline final APK resources. Same saved world. No provider call.",
+ "rows": [
+  {
+   "actor": "tao",
+   "context": {
+    "allowed": [
+     "talk",
+     "push",
+     "cautious",
+     "decline"
+    ],
+    "goal": "保证驿站的饮水和药品",
+    "kind": "chat",
+    "memories": [
+     "最近一次铁铺交易 · 用铜钉向岚铎换了口粮，修好厚底铜锅",
+     "268s 亲历 · 跟岚铎打铁，锻出了铜钉",
+     "110s 亲历 · 当面邀请旅人一起行动",
+     "269s 亲历 · 用铜钉向岚铎换了口粮，修好厚底铜锅",
+     "168s 亲历 · 用蜜蜡向岚铎换了口粮，修好厚底铜锅",
+     "38s 亲历 · 用麦饼向岚铎换了口粮，换上厚底铜锅"
+    ],
+    "message": "这趟远行拿什么和岚铎换了东西？",
+    "name": "陶茵",
+    "options": {
+     "cautious": "慢行至返驿报信，提前吃粮并扩大戒备范围",
+     "push": "加速走向返驿报信，先抵达再整备",
+     "talk": "只回应，不改变已经答应的安排"
+    },
+    "protocol": 2,
+    "status": {
+     "actual_partner": "无",
+     "bonds": {
+      "mi": 2,
+      "player": 0,
+      "shi": 2,
+      "smith": 3,
+      "xia": 2
+     },
+     "checked_sites": [
+      "east_inn",
+      "watch",
+      "east_wax",
+      "pipe",
+      "east_forge"
+     ],
+     "conversation": [],
+     "current": "返驿报信",
+     "destination": "east_forge",
+     "engagement": {},
+     "food": 6,
+     "gear": "厚底铜锅",
+     "herbs": 1,
+     "inventory": [
+      "herb"
+     ],
+     "journey": "此行想找铁匠学修汤锅。跟岚铎打铁，锻出了铜钉",
+     "last_team": "无结伴记录",
+     "last_trade": "用铜钉向岚铎换了口粮，修好厚底铜锅",
+     "life": 90,
+     "medicine": 0,
+     "nearby_people": [],
+     "place": "灯河镇",
+     "recent": "邀你去蜜蜡巢",
+     "recent_outcomes": [
+      "在灯河车站吃了一份干粮，接着到灯河镇学锻造",
+      "跟岚铎打铁，锻出了铜钉",
+      "用铜钉向岚铎换了口粮，修好厚底铜锅"
+     ],
+     "route": [
+      "返驿报信",
+      "回驿歇脚"
+     ],
+     "stock": 1,
+     "stock_personal": 6,
+     "threat": "无",
+     "traveller": {
+      "distance": 74,
+      "energy": 100,
+      "health": 100,
+      "meals": 3,
+      "task": "重启风轮泵",
+      "unaccompanied": true
+     },
+     "water": "",
+     "with_player": false,
+     "xp": 11
+    },
+    "traits": "驿站主人，公平换粮，余粮不足就去井边备餐",
+    "trigger": "journey"
+   },
+   "fact": "用铜钉向岚铎换了口粮，修好厚底铜锅",
+   "seed": 971528,
+   "version": 14
+  },
+  {
+   "actor": "tao",
+   "context": {
+    "allowed": [
+     "talk",
+     "push",
+     "cautious",
+     "decline"
+    ],
+    "goal": "保证驿站的饮水和药品",
+    "kind": "chat",
+    "memories": [
+     "268s 亲历 · 跟岚铎打铁，锻出了铜钉",
+     "110s 亲历 · 当面邀请旅人一起行动",
+     "269s 亲历 · 用铜钉向岚铎换了口粮，修好厚底铜锅",
+     "168s 亲历 · 用蜜蜡向岚铎换了口粮，修好厚底铜锅",
+     "38s 亲历 · 用麦饼向岚铎换了口粮，换上厚底铜锅"
+    ],
+    "message": "你现在有几份口粮，带了什么工具？",
+    "name": "陶茵",
+    "options": {
+     "cautious": "慢行至返驿报信，提前吃粮并扩大戒备范围",
+     "push": "加速走向返驿报信，先抵达再整备",
+     "talk": "只回应，不改变已经答应的安排"
+    },
+    "protocol": 2,
+    "status": {
+     "actual_partner": "无",
+     "bonds": {
+      "mi": 2,
+      "player": 0,
+      "shi": 2,
+      "smith": 3,
+      "xia": 2
+     },
+     "checked_sites": [
+      "east_inn",
+      "watch",
+      "east_wax",
+      "pipe",
+      "east_forge"
+     ],
+     "conversation": [],
+     "current": "返驿报信",
+     "destination": "east_forge",
+     "engagement": {},
+     "food": 6,
+     "gear": "厚底铜锅",
+     "herbs": 1,
+     "inventory": [
+      "herb"
+     ],
+     "journey": "此行想找铁匠学修汤锅。跟岚铎打铁，锻出了铜钉",
+     "last_team": "无结伴记录",
+     "life": 90,
+     "medicine": 0,
+     "nearby_people": [],
+     "place": "灯河镇",
+     "recent": "邀你去蜜蜡巢",
+     "recent_outcomes": [
+      "在灯河车站吃了一份干粮，接着到灯河镇学锻造",
+      "跟岚铎打铁，锻出了铜钉",
+      "用铜钉向岚铎换了口粮，修好厚底铜锅"
+     ],
+     "route": [
+      "返驿报信",
+      "回驿歇脚"
+     ],
+     "stock": 1,
+     "stock_personal": 6,
+     "threat": "无",
+     "traveller": {
+      "distance": 74,
+      "energy": 100,
+      "health": 100,
+      "meals": 3,
+      "task": "重启风轮泵",
+      "unaccompanied": true
+     },
+     "water": "",
+     "with_player": false,
+     "xp": 11
+    },
+    "traits": "驿站主人，公平换粮，余粮不足就去井边备餐",
+    "trigger": "journey"
+   },
+   "fact": "用铜钉向岚铎换了口粮，修好厚底铜锅",
+   "seed": 971528,
+   "version": 14
+  },
+  {
+   "actor": "xia",
+   "context": {
+    "allowed": [
+     "talk",
+     "push",
+     "cautious",
+     "decline"
+    ],
+    "goal": "亲自查证回水停滞的原因",
+    "kind": "chat",
+    "memories": [
+     "最近一次铁铺交易 · 用水路图向岚铎换了口粮，换上刻度勘察刀",
+     "145s 亲历 · 当面邀请旅人一起行动",
+     "74s 亲历 · 在风轮泵画下了水路图",
+     "200s 亲历 · 完成查回水铜管，领酬并打磨工具",
+     "115s 亲历 · 从风轮泵回驿，跟陶茵说了沿路见闻",
+     "91s 亲历 · 用水路图向岚铎换了口粮，换上刻度勘察刀"
+    ],
+    "message": "这趟远行拿什么和岚铎换了东西？",
+    "name": "夏芒",
+    "options": {
+     "cautious": "慢行至回声碑，提前吃粮并扩大戒备范围",
+     "push": "加速走向回声碑，先抵达再整备",
+     "talk": "只回应，不改变已经答应的安排"
+    },
+    "protocol": 2,
+    "status": {
+     "actual_partner": "无",
+     "bonds": {
+      "player": 0,
+      "smith": 1,
+      "tao": 1
+     },
+     "checked_sites": [
+      "east_pump",
+      "pipe"
+     ],
+     "conversation": [],
+     "current": "回声碑",
+     "destination": "east_echo",
+     "engagement": {},
+     "food": 1,
+     "gear": "刻度勘察刀",
+     "herbs": 1,
+     "inventory": [
+      "ore0",
+      "ore1",
+      "ore2",
+      "wild_2"
+     ],
+     "journey": "此行想亲手拓下回声碑。在风轮泵画下了水路图",
+     "last_team": "无结伴记录",
+     "last_trade": "用水路图向岚铎换了口粮，换上刻度勘察刀",
+     "life": 82,
+     "medicine": 0,
+     "nearby_people": [],
+     "place": "鸣铃林",
+     "recent": "邀你去回水铜管",
+     "recent_outcomes": [
+      "决定下沉钟地宫查回声碑",
+      "在灯河车站吃了一份干粮，接着下沉钟地宫查回声碑",
+      "击退铁甲卫，获得矿石"
+     ],
+     "route": [
+      "回声碑",
+      "铁铺交易",
+      "返驿报信",
+      "回驿歇脚"
+     ],
+     "stock": 1,
+     "stock_personal": 1,
+     "threat": "无",
+     "traveller": {
+      "distance": 93,
+      "energy": 100,
+      "health": 100,
+      "meals": 3,
+      "task": "重启风轮泵",
+      "unaccompanied": true
+     },
+     "water": "",
+     "with_player": false,
+     "xp": 10
+    },
+    "traits": "勘察学徒，重证据与署名，优先恢复山泉",
+    "trigger": "journey"
+   },
+   "fact": "用水路图向岚铎换了口粮，换上刻度勘察刀",
+   "seed": 971528,
+   "version": 9
+  },
+  {
+   "actor": "xia",
+   "context": {
+    "allowed": [
+     "talk",
+     "push",
+     "cautious",
+     "decline"
+    ],
+    "goal": "亲自查证回水停滞的原因",
+    "kind": "chat",
+    "memories": [
+     "145s 亲历 · 当面邀请旅人一起行动",
+     "74s 亲历 · 在风轮泵画下了水路图",
+     "200s 亲历 · 完成查回水铜管，领酬并打磨工具",
+     "115s 亲历 · 从风轮泵回驿，跟陶茵说了沿路见闻",
+     "91s 亲历 · 用水路图向岚铎换了口粮，换上刻度勘察刀"
+    ],
+    "message": "你现在有几份口粮，带了什么工具？",
+    "name": "夏芒",
+    "options": {
+     "cautious": "慢行至回声碑，提前吃粮并扩大戒备范围",
+     "push": "加速走向回声碑，先抵达再整备",
+     "talk": "只回应，不改变已经答应的安排"
+    },
+    "protocol": 2,
+    "status": {
+     "actual_partner": "无",
+     "bonds": {
+      "player": 0,
+      "smith": 1,
+      "tao": 1
+     },
+     "checked_sites": [
+      "east_pump",
+      "pipe"
+     ],
+     "conversation": [],
+     "current": "回声碑",
+     "destination": "east_echo",
+     "engagement": {},
+     "food": 1,
+     "gear": "刻度勘察刀",
+     "herbs": 1,
+     "inventory": [
+      "ore0",
+      "ore1",
+      "ore2",
+      "wild_2"
+     ],
+     "journey": "此行想亲手拓下回声碑。在风轮泵画下了水路图",
+     "last_team": "无结伴记录",
+     "life": 82,
+     "medicine": 0,
+     "nearby_people": [],
+     "place": "鸣铃林",
+     "recent": "邀你去回水铜管",
+     "recent_outcomes": [
+      "决定下沉钟地宫查回声碑",
+      "在灯河车站吃了一份干粮，接着下沉钟地宫查回声碑",
+      "击退铁甲卫，获得矿石"
+     ],
+     "route": [
+      "回声碑",
+      "铁铺交易",
+      "返驿报信",
+      "回驿歇脚"
+     ],
+     "stock": 1,
+     "stock_personal": 1,
+     "threat": "无",
+     "traveller": {
+      "distance": 93,
+      "energy": 100,
+      "health": 100,
+      "meals": 3,
+      "task": "重启风轮泵",
+      "unaccompanied": true
+     },
+     "water": "",
+     "with_player": false,
+     "xp": 10
+    },
+    "traits": "勘察学徒，重证据与署名，优先恢复山泉",
+    "trigger": "journey"
+   },
+   "fact": "用水路图向岚铎换了口粮，换上刻度勘察刀",
+   "seed": 971528,
+   "version": 9
+  },
+  {
+   "actor": "mi",
+   "context": {
+    "allowed": [
+     "talk",
+     "garden",
+     "botany",
+     "supply",
+     "east_echo",
+     "east_wax",
+     "decline"
+    ],
+    "goal": "保护育种庭，收集能在雪中萌芽的种子",
+    "kind": "chat",
+    "memories": [
+     "最近一次铁铺交易 · 用荧穗向岚铎换了口粮，修好鸣铃霜杖",
+     "242s 亲历 · 过西桥采药",
+     "252s 亲历 · 陶茵在外，西桥药圃的收获先随身带着",
+     "195s 亲历 · 从荧穗滩回驿，跟陶茵说了沿路见闻",
+     "93s 亲历 · 从蜜蜡巢回驿，跟陶茵说了沿路见闻",
+     "225s 亲历 · 决定过西桥采药"
+    ],
+    "message": "这趟远行拿什么和岚铎换了东西？",
+    "name": "弥朔",
+    "options": {
+     "botany": "去火塘采寒苔",
+     "east_echo": "下沉钟地宫查回声碑，找出地底育苗的旧刻纹。备粮经灯河镇，回镇交换后返驿",
+     "east_wax": "进鸣铃林采蜜蜡，给种匣封蜡。备粮经灯河镇，回镇交换后返驿",
+     "garden": "记录活株",
+     "supply": "把口粮送去山上火塘",
+     "talk": "只回应，不改变已经答应的安排"
+    },
+    "protocol": 2,
+    "status": {
+     "actual_partner": "无",
+     "bonds": {
+      "smith": 2,
+      "tao": 2
+     },
+     "checked_sites": [
+      "east_wax",
+      "east_reed",
+      "forage"
+     ],
+     "conversation": [],
+     "current": "驿站休整",
+     "destination": "",
+     "engagement": {},
+     "food": 2,
+     "gear": "鸣铃霜杖",
+     "herbs": 1,
+     "inventory": [
+      "tide",
+      "herb"
+     ],
+     "journey": "在鸣铃林割了一束荧穗",
+     "last_team": "无结伴记录",
+     "last_trade": "用荧穗向岚铎换了口粮，修好鸣铃霜杖",
+     "life": 90,
+     "medicine": 0,
+     "nearby_people": [
+      "石遥·嵌铜短斧·驿站休整"
+     ],
+     "place": "折枝驿",
+     "recent": "去鸣铃林割荧穗",
+     "recent_outcomes": [
+      "决定过西桥采药",
+      "过西桥采药",
+      "陶茵在外，西桥药圃的收获先随身带着"
+     ],
+     "route": [],
+     "stock": 1,
+     "stock_personal": 2,
+     "threat": "无",
+     "traveller": {
+      "distance": 2,
+      "energy": 100,
+      "health": 100,
+      "meals": 3,
+      "task": "重启风轮泵",
+      "unaccompanied": true
+     },
+     "water": "",
+     "with_player": false,
+     "xp": 10
+    },
+    "traits": "园艺师，先备粮再动身，善用霜结",
+    "trigger": "journey"
+   },
+   "fact": "用荧穗向岚铎换了口粮，修好鸣铃霜杖",
+   "seed": 971528,
+   "version": 8
+  },
+  {
+   "actor": "mi",
+   "context": {
+    "allowed": [
+     "talk",
+     "garden",
+     "botany",
+     "supply",
+     "east_echo",
+     "east_wax",
+     "decline"
+    ],
+    "goal": "保护育种庭，收集能在雪中萌芽的种子",
+    "kind": "chat",
+    "memories": [
+     "242s 亲历 · 过西桥采药",
+     "252s 亲历 · 陶茵在外，西桥药圃的收获先随身带着",
+     "195s 亲历 · 从荧穗滩回驿，跟陶茵说了沿路见闻",
+     "93s 亲历 · 从蜜蜡巢回驿，跟陶茵说了沿路见闻",
+     "225s 亲历 · 决定过西桥采药"
+    ],
+    "message": "你现在有几份口粮，带了什么工具？",
+    "name": "弥朔",
+    "options": {
+     "botany": "去火塘采寒苔",
+     "east_echo": "下沉钟地宫查回声碑，找出地底育苗的旧刻纹。备粮经灯河镇，回镇交换后返驿",
+     "east_wax": "进鸣铃林采蜜蜡，给种匣封蜡。备粮经灯河镇，回镇交换后返驿",
+     "garden": "记录活株",
+     "supply": "把口粮送去山上火塘",
+     "talk": "只回应，不改变已经答应的安排"
+    },
+    "protocol": 2,
+    "status": {
+     "actual_partner": "无",
+     "bonds": {
+      "smith": 2,
+      "tao": 2
+     },
+     "checked_sites": [
+      "east_wax",
+      "east_reed",
+      "forage"
+     ],
+     "conversation": [],
+     "current": "驿站休整",
+     "destination": "",
+     "engagement": {},
+     "food": 2,
+     "gear": "鸣铃霜杖",
+     "herbs": 1,
+     "inventory": [
+      "tide",
+      "herb"
+     ],
+     "journey": "在鸣铃林割了一束荧穗",
+     "last_team": "无结伴记录",
+     "life": 90,
+     "medicine": 0,
+     "nearby_people": [
+      "石遥·嵌铜短斧·驿站休整"
+     ],
+     "place": "折枝驿",
+     "recent": "去鸣铃林割荧穗",
+     "recent_outcomes": [
+      "决定过西桥采药",
+      "过西桥采药",
+      "陶茵在外，西桥药圃的收获先随身带着"
+     ],
+     "route": [],
+     "stock": 1,
+     "stock_personal": 2,
+     "threat": "无",
+     "traveller": {
+      "distance": 2,
+      "energy": 100,
+      "health": 100,
+      "meals": 3,
+      "task": "重启风轮泵",
+      "unaccompanied": true
+     },
+     "water": "",
+     "with_player": false,
+     "xp": 10
+    },
+    "traits": "园艺师，先备粮再动身，善用霜结",
+    "trigger": "journey"
+   },
+   "fact": "用荧穗向岚铎换了口粮，修好鸣铃霜杖",
+   "seed": 971528,
+   "version": 8
+  },
+  {
+   "actor": "shi",
+   "context": {
+    "allowed": [
+     "talk",
+     "survey",
+     "botany",
+     "supply",
+     "east_cache",
+     "east_reed",
+     "decline"
+    ],
+    "goal": "探明安全的采药路，给驿站带药",
+    "kind": "chat",
+    "memories": [
+     "最近一次铁铺交易 · 用水路图向岚铎换了口粮，换上嵌铜短斧",
+     "233s 亲历 · 过西桥采药",
+     "77s 亲历 · 过西桥采药",
+     "21s 亲历 · 当面邀请旅人一起行动",
+     "242s 亲历 · 完成过西桥采药，领酬并打磨工具",
+     "89s 亲历 · 完成过西桥采药，领酬并打磨工具"
+    ],
+    "message": "这趟远行拿什么和岚铎换了东西？",
+    "name": "石遥",
+    "options": {
+     "botany": "去火塘采寒苔",
+     "east_cache": "在鸣铃林树洞寻宝，沿着旧树根找药引。备粮经灯河镇，回镇交换后返驿",
+     "east_reed": "去鸣铃林割荧穗，给药箱添一味药。备粮经灯河镇，回镇交换后返驿",
+     "supply": "把口粮送去山上火塘",
+     "survey": "勘查北门水槽",
+     "talk": "只回应，不改变已经答应的安排"
+    },
+    "protocol": 2,
+    "status": {
+     "actual_partner": "无",
+     "bonds": {
+      "player": 0,
+      "smith": 1,
+      "tao": 2
+     },
+     "checked_sites": [
+      "forage",
+      "east_pump"
+     ],
+     "conversation": [],
+     "current": "驿站休整",
+     "destination": "",
+     "engagement": {},
+     "food": 2,
+     "gear": "嵌铜短斧",
+     "herbs": 1,
+     "inventory": [],
+     "journey": "在风轮泵画下了水路图",
+     "last_team": "无结伴记录",
+     "last_trade": "用水路图向岚铎换了口粮，换上嵌铜短斧",
+     "life": 108,
+     "medicine": 0,
+     "nearby_people": [
+      "弥朔·鸣铃霜杖·驿站休整"
+     ],
+     "place": "折枝驿",
+     "recent": "去鸣铃林测绘风轮泵",
+     "recent_outcomes": [
+      "决定过西桥采药",
+      "过西桥采药",
+      "完成过西桥采药，领酬并打磨工具"
+     ],
+     "route": [],
+     "stock": 1,
+     "stock_personal": 2,
+     "threat": "无",
+     "traveller": {
+      "distance": 2,
+      "energy": 100,
+      "health": 100,
+      "meals": 3,
+      "task": "重启风轮泵",
+      "unaccompanied": true
+     },
+     "water": "",
+     "with_player": false,
+     "xp": 8
+    },
+    "traits": "采集者，熟路，愿意和园艺师分担风险",
+    "trigger": "journey"
+   },
+   "fact": "用水路图向岚铎换了口粮，换上嵌铜短斧",
+   "seed": 971528,
+   "version": 10
+  },
+  {
+   "actor": "shi",
+   "context": {
+    "allowed": [
+     "talk",
+     "survey",
+     "botany",
+     "supply",
+     "east_cache",
+     "east_reed",
+     "decline"
+    ],
+    "goal": "探明安全的采药路，给驿站带药",
+    "kind": "chat",
+    "memories": [
+     "233s 亲历 · 过西桥采药",
+     "77s 亲历 · 过西桥采药",
+     "21s 亲历 · 当面邀请旅人一起行动",
+     "242s 亲历 · 完成过西桥采药，领酬并打磨工具",
+     "89s 亲历 · 完成过西桥采药，领酬并打磨工具"
+    ],
+    "message": "你现在有几份口粮，带了什么工具？",
+    "name": "石遥",
+    "options": {
+     "botany": "去火塘采寒苔",
+     "east_cache": "在鸣铃林树洞寻宝，沿着旧树根找药引。备粮经灯河镇，回镇交换后返驿",
+     "east_reed": "去鸣铃林割荧穗，给药箱添一味药。备粮经灯河镇，回镇交换后返驿",
+     "supply": "把口粮送去山上火塘",
+     "survey": "勘查北门水槽",
+     "talk": "只回应，不改变已经答应的安排"
+    },
+    "protocol": 2,
+    "status": {
+     "actual_partner": "无",
+     "bonds": {
+      "player": 0,
+      "smith": 1,
+      "tao": 2
+     },
+     "checked_sites": [
+      "forage",
+      "east_pump"
+     ],
+     "conversation": [],
+     "current": "驿站休整",
+     "destination": "",
+     "engagement": {},
+     "food": 2,
+     "gear": "嵌铜短斧",
+     "herbs": 1,
+     "inventory": [],
+     "journey": "在风轮泵画下了水路图",
+     "last_team": "无结伴记录",
+     "life": 108,
+     "medicine": 0,
+     "nearby_people": [
+      "弥朔·鸣铃霜杖·驿站休整"
+     ],
+     "place": "折枝驿",
+     "recent": "去鸣铃林测绘风轮泵",
+     "recent_outcomes": [
+      "决定过西桥采药",
+      "过西桥采药",
+      "完成过西桥采药，领酬并打磨工具"
+     ],
+     "route": [],
+     "stock": 1,
+     "stock_personal": 2,
+     "threat": "无",
+     "traveller": {
+      "distance": 2,
+      "energy": 100,
+      "health": 100,
+      "meals": 3,
+      "task": "重启风轮泵",
+      "unaccompanied": true
+     },
+     "water": "",
+     "with_player": false,
+     "xp": 8
+    },
+    "traits": "采集者，熟路，愿意和园艺师分担风险",
+    "trigger": "journey"
+   },
+   "fact": "用水路图向岚铎换了口粮，换上嵌铜短斧",
+   "seed": 971528,
+   "version": 10
+  },
+  {
+   "actor": "wu",
+   "context": {
+    "allowed": [
+     "talk",
+     "push",
+     "cautious",
+     "decline"
+    ],
+    "goal": "赶在别人之前拿到霜籽",
+    "kind": "chat",
+    "memories": [
+     "最近一次铁铺交易 · 用铜钉向岚铎换了口粮，换上角背猎弓",
+     "256s 亲历 · 取得首枚霜籽，愿意换两块矿石",
+     "154s 亲历 · 跟岚铎打铁，锻出了铜钉",
+     "155s 亲历 · 用铜钉向岚铎换了口粮，换上角背猎弓",
+     "74s 亲历 · 伤势太重，放弃任务撤退",
+     "253s 亲历 · 击退岩背兽，获得矿石"
+    ],
+    "message": "这趟远行拿什么和岚铎换了东西？",
+    "name": "乌澈",
+    "options": {
+     "cautious": "慢行至返驿交付，提前吃粮并扩大戒备范围",
+     "push": "加速走向返驿交付，先抵达再整备",
+     "talk": "只回应，不改变已经答应的安排"
+    },
+    "protocol": 2,
+    "status": {
+     "actual_partner": "无",
+     "bonds": {
+      "smith": 1
+     },
+     "checked_sites": [
+      "east_forge",
+      "seed"
+     ],
+     "conversation": [],
+     "current": "返驿交付",
+     "destination": "",
+     "engagement": {},
+     "food": 2,
+     "gear": "角背猎弓",
+     "herbs": 1,
+     "inventory": [
+      "ore4",
+      "ore9",
+      "ore12",
+      "ore13",
+      "ore15",
+      "seed"
+     ],
+     "journey": "跟岚铎打铁，锻出了铜钉",
+     "last_team": "无结伴记录",
+     "last_trade": "用铜钉向岚铎换了口粮，换上角背猎弓",
+     "life": 58,
+     "medicine": 0,
+     "nearby_people": [],
+     "place": "松风台地",
+     "recent": "交谈",
+     "recent_outcomes": [
+      "击退棘藤，获得矿石",
+      "击退岩背兽，获得矿石",
+      "取得首枚霜籽，愿意换两块矿石"
+     ],
+     "route": [
+      "返驿交付",
+      "回驿歇脚"
+     ],
+     "stock": 1,
+     "stock_personal": 2,
+     "threat": "无",
+     "traveller": {
+      "distance": 69,
+      "energy": 100,
+      "health": 100,
+      "meals": 3,
+      "task": "重启风轮泵",
+      "unaccompanied": true
+     },
+     "water": "",
+     "with_player": false,
+     "xp": 12
+    },
+    "traits": "寻种人，抢先发现，也接受有利交换",
+    "trigger": "journey"
+   },
+   "fact": "用铜钉向岚铎换了口粮，换上角背猎弓",
+   "seed": 971528,
+   "version": 7
+  },
+  {
+   "actor": "wu",
+   "context": {
+    "allowed": [
+     "talk",
+     "push",
+     "cautious",
+     "decline"
+    ],
+    "goal": "赶在别人之前拿到霜籽",
+    "kind": "chat",
+    "memories": [
+     "256s 亲历 · 取得首枚霜籽，愿意换两块矿石",
+     "154s 亲历 · 跟岚铎打铁，锻出了铜钉",
+     "155s 亲历 · 用铜钉向岚铎换了口粮，换上角背猎弓",
+     "74s 亲历 · 伤势太重，放弃任务撤退",
+     "253s 亲历 · 击退岩背兽，获得矿石"
+    ],
+    "message": "你现在有几份口粮，带了什么工具？",
+    "name": "乌澈",
+    "options": {
+     "cautious": "慢行至返驿交付，提前吃粮并扩大戒备范围",
+     "push": "加速走向返驿交付，先抵达再整备",
+     "talk": "只回应，不改变已经答应的安排"
+    },
+    "protocol": 2,
+    "status": {
+     "actual_partner": "无",
+     "bonds": {
+      "smith": 1
+     },
+     "checked_sites": [
+      "east_forge",
+      "seed"
+     ],
+     "conversation": [],
+     "current": "返驿交付",
+     "destination": "",
+     "engagement": {},
+     "food": 2,
+     "gear": "角背猎弓",
+     "herbs": 1,
+     "inventory": [
+      "ore4",
+      "ore9",
+      "ore12",
+      "ore13",
+      "ore15",
+      "seed"
+     ],
+     "journey": "跟岚铎打铁，锻出了铜钉",
+     "last_team": "无结伴记录",
+     "life": 58,
+     "medicine": 0,
+     "nearby_people": [],
+     "place": "松风台地",
+     "recent": "交谈",
+     "recent_outcomes": [
+      "击退棘藤，获得矿石",
+      "击退岩背兽，获得矿石",
+      "取得首枚霜籽，愿意换两块矿石"
+     ],
+     "route": [
+      "返驿交付",
+      "回驿歇脚"
+     ],
+     "stock": 1,
+     "stock_personal": 2,
+     "threat": "无",
+     "traveller": {
+      "distance": 69,
+      "energy": 100,
+      "health": 100,
+      "meals": 3,
+      "task": "重启风轮泵",
+      "unaccompanied": true
+     },
+     "water": "",
+     "with_player": false,
+     "xp": 12
+    },
+    "traits": "寻种人，抢先发现，也接受有利交换",
+    "trigger": "journey"
+   },
+   "fact": "用铜钉向岚铎换了口粮，换上角背猎弓",
+   "seed": 971528,
+   "version": 7
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 extends RefCounted
 # Navigation is shared by the HUD and the paused map. Selection never signs
 # a contract, teleports anyone, or ends a party just to view a different route.
-const TINT={"story":Color("ffcf67"),"quest":Color("75eac9"),"hunt":Color("ff9280"),"person":Color("d9baff"),"team":Color("8bddff")}
-const KIND={"story":"主线","quest":"委托","hunt":"悬赏","person":"追踪","team":"同行"}
+const TINT={"east":Color("ffad77"),"story":Color("ffcf67"),"quest":Color("75eac9"),"hunt":Color("ff9280"),"person":Color("d9baff"),"team":Color("8bddff")}
+const KIND={"east":"远行","story":"主线","quest":"委托","hunt":"悬赏","person":"追踪","team":"同行"}
 const PLAYER=Color("76ecff")
 const PAPER=Color("fff4d7")
 const NAVY=Color("0d2633")
@@ -31,6 +31,7 @@ var last_walk=0
 static func kind(g):
 	var m=g.s.market
 	var explicit=g.s.get("navigation","auto")
+	if explicit=="east": return "east"
 	if explicit=="story": return "story"
 	if explicit=="quest" and m.commission!="": return "quest"
 	if explicit=="person" and m.track in g.guild.IDS: return "person"
@@ -45,6 +46,7 @@ static func goal(g,key):
 	var s=g.s
 	var m=s.market
 	match key:
+		"east": return g.reach.goal(g)
 		"team": return g.guild.goal(g)
 		"person": return ["去找"+g.guild.tag(m.track),g.guild.actor(s,m.track).pos]
 		"quest":
@@ -102,6 +104,7 @@ func action(app,id):
 	return true
 
 func destination(g,k,p):
+	if k=="east": return g.reach.SITES[g.reach.next_site(g)][1]
 	if k=="person": return g.guild.tag(g.s.market.track)
 	if k=="hunt" and g.s.hunt_state=="active": return g.NAMES[(g.s.hunt-1)%3]+"兽王"
 	if k=="team" and p==g.guild.actor(g.s,g.s.market.team).pos: return g.guild.tag(g.s.market.team)
@@ -117,13 +120,13 @@ func destination(g,k,p):
 	if p.y in [101.0,69.0]: return "北岸"
 	var gate=g.by_id("gate")
 	if gate!=null and gate.pos==p: return "北门兽"
-	return g.map.area(p.y)
+	return g.map.area(p)
 
 # A cached pixel map of this world's real terrain. Temporary ice and opened
 # bridges are drawn separately so they follow the same state as pathfinding.
 func build(g):
 	map_id=g.map.get_instance_id()
-	var world=g.Valley.SIZE
+	var world=Vector2i(140,132)
 	var img=Image.create((world.x+2*PAD)*PIX,(world.y+2*PAD)*PIX,false,Image.FORMAT_RGBA8)
 	img.fill(Color("184247"))
 	var rng=RandomNumberGenerator.new()
@@ -137,8 +140,13 @@ func build(g):
 			var px=(q+Vector2i.ONE*PAD)*PIX
 			var water=g.map.water.has(q)
 			var c=floor_[zone]
+			if x>=80:
+				c=Color("c49663") if y>=100 else Color("39846c") if y>=48 else Color("746492")
+				if g.map.walls.has(q): c=Color("443655") if y<48 else Color("13474a")
+				if g.map.roads.has(q): c=Color("e5b374") if y>=100 else Color("b4b878") if y>=48 else Color("a69bb9")
 			if water: c=Color("2f92ab") if not g.map.bridges.has(q) else Color("d5aa69")
-			elif g.map.grove.has(q) or x<5 or x>=75 or y<6 or y>=126: c=forest[zone]
+			elif x>=80: pass
+			elif g.map.grove.has(q) or x<5 or y<6 or y>=126: c=forest[zone]
 			elif g.map.walls.has(q): c=Color("43574b")
 			elif g.map.roads.has(q): c=Color("c7b587") if y>30 else Color("e4e5ca")
 			var shade=rng.randf_range(-0.05,0.05)
@@ -180,12 +188,13 @@ func position_map(g,p,dest):
 	var scale_y=clampf(max_height/maxf(1,limits.size.y),3.75,11.5)
 	if wide: scale_y=3.85
 	var scale_x=minf(max_width/maxf(1,limits.size.x),maxf(scale_y,6.15))
+	if wide: scale_x=minf(scale_y,(field.size.x-80)/140.0)
 	scale=Vector2(scale_x,scale_y)
 	var center=limits.get_center()
-	if wide: center=Vector2(40,66)
+	if wide: center=Vector2(70,66)
 	var span=field.size/scale/2
 	if not wide:
-		center.x=clampf(center.x,minf(40,span.x-6),maxf(40,80-span.x+6))
+		center.x=clampf(center.x,minf(70,span.x-6),maxf(70,140-span.x+6))
 		center.y=clampf(center.y,minf(66,span.y-7),maxf(66,132-span.y+7))
 	origin=field.get_center()-center*scale
 	roadmap=[]
@@ -275,7 +284,7 @@ func paint_labels(ui,k,hue,name_):
 	var start=point(g.s.p.pos)
 	var end=point(target(g)[1])
 	blocks=[Rect2(start-Vector2.ONE*14,Vector2.ONE*28),Rect2(end-Vector2(19,56),Vector2(50,73)),
-			Rect2(field.position,Vector2(248,72)),Rect2(field.end-Vector2(184,82),Vector2(184,82)),
+			Rect2(field.position,Vector2(248,72)),Rect2(field.position+Vector2(0,field.size.y-82),Vector2(field.size.x,82)),
 			Rect2(field.position+Vector2(field.size.x-88,0),Vector2(88,96))]
 	pins=[]
 	dest_label=mark(ui,end,name_,hue,"goal")
@@ -285,6 +294,17 @@ func paint_labels(ui,k,hue,name_):
 		var at=point(g.guild.actor(g.s,id).pos)
 		if not field.grow(-9).has_point(at): continue
 		mark(ui,at,g.guild.tag(id),ui.game.board.ACCENT[id],"person")
+	for key in ["hall","mill","bell","post","campfire","pier","mouth","smith","tutor","inn","reed","hive","pond","steps","rift","vault","west","east"]:
+		var site=g.reach.SITES[key]
+		var at=point(Vector2(110,105) if wide and key=="hall" else site[0])
+		if name_==site[1] or not field.grow(-20).has_point(at): continue
+		var label={"hall":"灯河镇","mill":"鸣铃林","bell":"沉钟地宫"}.get(key,site[1]) if wide else site[1]
+		if wide and key not in ["hall","mill","bell","post"]: continue
+		var mark_rect=Rect2(at-Vector2(57,18),Vector2(114,36))
+		if not spot(mark_rect) or roadmap.any(func(v): return mark_rect.grow(7).has_point(v)): continue
+		blocks.append(mark_rect)
+		ui.box(mark_rect,Color("192f38dd"),9)
+		ui.text(at,label,19,Color("ffcf8a"),true,false,108)
 	for id in ["desk","camp","pipe","note","frost","valve","garden_gate","storm","vent","garden_shop"]:
 		var site=g.Valley.POINTS[id]
 		var at=point(site[0])
@@ -378,12 +398,13 @@ func draw(ui):
 	compass(ui)
 	ui.box(Rect2(field.position+Vector2(10,10),Vector2(231,54)),Color("102a35ee"),12)
 	ui.icon(field.position+Vector2(42,36),"map",0.78,ui.GOLD)
-	ui.text(field.position+Vector2(70,36),"行旅图  ·  "+g.map.area(ui.p.y),20,PAPER,false,false,159)
-	ui.button(field.end-Vector2(91,44),154,"沿途放大" if wide else "全谷总览","atlas_zoom",false,62)
+	ui.text(field.position+Vector2(70,36),"行旅图  ·  "+g.map.area(ui.p),20,PAPER,false,false,159)
+	ui.button(field.end-Vector2(91,44),154,"沿途放大" if wide else "世界全图","atlas_zoom",false,62)
+	ui.button(Vector2(field.position.x+108,field.end.y-44),188,"远行手册","way_index",true,62)
 	var right=Vector2(x,o.y)
 	ui.box(Rect2(right+Vector2(0,24),Vector2(89,39)),hue,10)
 	ui.text(right+Vector2(44,43),KIND[k],22,NAVY,true)
-	ui.text(right+Vector2(109,44),g.map.area(task[1].y)+"   /   "+("路线暂不通" if path.is_empty() else "就在附近" if last_walk<=2 else "约 %d 步"%last_walk),22,ui.PALE,false,false,cw-114)
+	ui.text(right+Vector2(109,44),g.map.area(task[1])+"   /   "+("路线暂不通" if path.is_empty() else "就在附近" if last_walk<=2 else "约 %d 步"%last_walk),22,ui.PALE,false,false,cw-114)
 	ui.text(right+Vector2(0,100),name_,38,hue,false,false,cw)
 	ui.text(right+Vector2(0,145),hint(g,k),23,PAPER,false,false,cw)
 	var cards=["story","quest"]

@@ -1,0 +1,122 @@
+2026-12-20T16:11:42.578+08:00 emu avd name
+2026-12-20T16:11:42.593+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:11:42.593+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:11:43.050+08:00 exit 0 1
+2026-12-20T16:11:43.051+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:11:43.443+08:00 exit 0 24
+2026-12-20T16:11:43.444+08:00 Stick displacement 77 13 hold 6.5 second finger dash False
+2026-12-20T16:11:43.444+08:00 emu event send 3:47:0 3:57:1 3:53:7374 3:54:4101 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T16:11:43.459+08:00 exit 0 OK
+2026-12-20T16:11:43.960+08:00 emu event send 3:47:0 3:53:6386 3:54:7391 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T16:11:43.976+08:00 exit 0 OK
+2026-12-20T16:11:50.476+08:00 exec-out screencap -p 15-post-moving.png
+2026-12-20T16:11:52.345+08:00 image 15-post-moving.png (768, 432) 100654 4baf553d6da36076cc8bdb2d9402db4518ab149094f14218e2a4eb948a3f93b7
+2026-12-20T16:11:52.345+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T16:11:52.363+08:00 exit 0 OK
+2026-12-20T16:11:54.364+08:00 exec-out screencap -p 15-post-up.png
+2026-12-20T16:11:56.035+08:00 image 15-post-up.png (768, 432) 100501 b27b5d90172223b13c2b504db969b9c1dc9ed70b88d0950659ca49d659eed590
+2026-12-20T16:11:57.036+08:00 exec-out screencap -p 16-sign.png
+2026-12-20T16:11:58.694+08:00 image 16-sign.png (768, 432) 100585 d9fd7d778cb2ed0e0edcce4ec3dd46af99bf674f352f02c19821f9b851a24432
+2026-12-20T16:12:04.873+08:00 emu avd name
+2026-12-20T16:12:04.889+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:12:04.889+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:12:05.365+08:00 exit 0 1
+2026-12-20T16:12:05.365+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:12:05.820+08:00 exit 0 24
+2026-12-20T16:12:05.820+08:00 Android console touch slot 0 landscape 505 381 17-ticket
+2026-12-20T16:12:05.820+08:00 emu event send 3:47:0 3:57:1 3:53:3801 3:54:21574 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T16:12:05.836+08:00 exit 0 OK
+2026-12-20T16:12:06.286+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T16:12:06.304+08:00 exit 0 OK
+2026-12-20T16:12:07.504+08:00 exec-out screencap -p 17-ticket.png
+2026-12-20T16:12:09.096+08:00 image 17-ticket.png (768, 432) 61543 ca9b44a7c290fe7d1b9483f9675d08f427fa5021d5c93b01def57741665424ce
+2026-12-20T16:12:09.096+08:00 Android console touch slot 0 landscape 265 278 18-arrival
+2026-12-20T16:12:09.096+08:00 emu event send 3:47:0 3:57:1 3:53:11632 3:54:11321 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T16:12:09.114+08:00 exit 0 OK
+2026-12-20T16:12:09.565+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T16:12:09.582+08:00 exit 0 OK
+2026-12-20T16:12:10.782+08:00 exec-out screencap -p 18-arrival.png
+2026-12-20T16:12:12.476+08:00 image 18-arrival.png (768, 432) 97713 cbd2cd8ab3200f8e41538ef008e3055c0aa9cca60d41fd7e62bbc6ee13e01e4b
+2026-12-20T16:12:14.476+08:00 exec-out screencap -p 19-town.png
+2026-12-20T16:12:16.031+08:00 image 19-town.png (768, 432) 97558 3784dd8606b8c3e6026abd9f3bc47752253ad2b0eea5e5f88eaabaa9652986b5
+2026-12-20T16:12:23.983+08:00 emu avd name
+2026-12-20T16:12:24.002+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:12:24.002+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:12:24.491+08:00 exit 0 1
+2026-12-20T16:12:24.491+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:12:24.919+08:00 exit 0 24
+2026-12-20T16:12:24.919+08:00 Android console touch slot 0 landscape 720 33 20-pause
+2026-12-20T16:12:24.919+08:00 emu event send 3:47:0 3:57:1 3:53:30258 3:54:30759 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T16:12:24.936+08:00 exit 0 OK
+2026-12-20T16:12:25.386+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T16:12:25.404+08:00 exit 0 OK
+2026-12-20T16:12:26.604+08:00 exec-out screencap -p 20-pause.png
+2026-12-20T16:12:28.103+08:00 image 20-pause.png (768, 432) 65602 65a30e654aae8f9c3d7ac740386c57d4d095acc21a88ce18fa0c0680d9502313
+2026-12-20T16:12:28.152+08:00 emu avd name
+2026-12-20T16:12:28.168+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:12:28.168+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:12:28.634+08:00 exit 0 1
+2026-12-20T16:12:28.634+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:12:29.030+08:00 exit 0 24
+2026-12-20T16:12:29.030+08:00 shell am force-stop org.mountaintraveler.snowgarden.phase2
+2026-12-20T16:12:38.041+08:00 exit 0
+2026-12-20T16:12:38.042+08:00 emu avd name
+2026-12-20T16:12:38.058+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:12:38.058+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:12:38.866+08:00 exit 0 1
+2026-12-20T16:12:38.866+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:12:39.311+08:00 exit 0 24
+2026-12-20T16:12:39.312+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T16:12:46.144+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 3702
+
+TotalTime: 3702
+
+WaitTime: 3790
+
+Complete
+2026-12-20T16:12:55.145+08:00 exec-out screencap -p 01-launch.png
+2026-12-20T16:12:56.578+08:00 image 01-launch.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:12:59.579+08:00 exec-out screencap -p 01-launch-2.png
+2026-12-20T16:13:01.830+08:00 image 01-launch-2.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:13:04.831+08:00 exec-out screencap -p 01-launch-3.png
+2026-12-20T16:13:06.287+08:00 image 01-launch-3.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:13:09.288+08:00 exec-out screencap -p 01-launch-4.png
+2026-12-20T16:13:10.864+08:00 image 01-launch-4.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:13:13.865+08:00 exec-out screencap -p 01-launch-5.png
+2026-12-20T16:13:15.038+08:00 image 01-launch-5.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T16:13:18.039+08:00 exec-out screencap -p 01-launch-6.png
+2026-12-20T16:13:19.677+08:00 image 01-launch-6.png (768, 432) 65756 b0b858fbb1eb99ec90d3746aceb2b26569d972eec9fef7b9a56a0d66be43f392
+2026-12-20T16:13:19.677+08:00 exec-out screencap -p 21-pause.png
+2026-12-20T16:13:21.245+08:00 image 21-pause.png (768, 432) 65756 b0b858fbb1eb99ec90d3746aceb2b26569d972eec9fef7b9a56a0d66be43f392
+2026-12-20T16:13:29.701+08:00 emu avd name
+2026-12-20T16:13:29.717+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T16:13:29.717+08:00 shell getprop ro.kernel.qemu
+2026-12-20T16:13:30.217+08:00 exit 0 1
+2026-12-20T16:13:30.217+08:00 shell getprop ro.build.version.sdk
+2026-12-20T16:13:31.017+08:00 exit 0 24
+2026-12-20T16:13:31.018+08:00 shell am force-stop org.mountaintraveler.snowgarden.phase2
+2026-12-20T16:13:39.375+08:00 exit 0

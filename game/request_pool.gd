@@ -12,6 +12,8 @@ var quiet_until=0
 func setup(primary):
 	second=primary.get_script().new()
 	primary.add_child(second)
+	primary.peer=second
+	second.peer=primary
 	second.outcomes=primary.outcomes
 	second.reply.connect(func(line): primary.reply.emit(line))
 	second.plan_resolved.connect(func(id,kind,ok):
@@ -40,7 +42,7 @@ func reset(reason):
 
 func prepare(primary):
 	if second.pending.is_empty():
-		for key in ["url","token","mode","model_name","supports_plans","supports_dialog","source"]:
+		for key in ["url","token","mode","model_name","supports_plans","supports_dialog","source","failure"]:
 			second.set(key,primary.get(key))
 
 func active(primary,id):
@@ -52,7 +54,7 @@ func queued(id):
 	return queue.any(func(row):return row.actor==id)
 
 func available(primary,manual):
-	if primary.mode=="": return null
+	if primary.mode=="" or primary.blocked(): return null
 	prepare(primary)
 	for lane in [primary,second]:
 		if lane.pending.is_empty() and (manual or lane.ready_for_plan()): return lane
@@ -77,9 +79,11 @@ func launch(lane,g,id,line):
 	return true
 
 func team_snapshot(g,id):
-	return [g.party.id(g),g.guild.partner(g,id),g.s.market.commission]
+	return [g.party.id(g),g.guild.partner(g,id),g.s.market.commission,g.s.get("reach",{}).get("task","")]
 
 func ask(primary,g,id,line):
+	if primary.rate_left()>0: return "limited"
+	if primary.mode=="" or not primary.supports_dialog or primary.blocked(): return "invalid"
 	if queued(id): return "busy"
 	var lane=available(primary,true)
 	if lane!=null and not active(primary,id) and queue.is_empty():
@@ -89,24 +93,27 @@ func ask(primary,g,id,line):
 	return "queued"
 
 func failure(primary,lane,reason):
-	if reason in ["quota","auth","upstream_auth","bad_source"]:
+	if lane.mode=="" or reason in ["quota","auth","upstream_auth","bad_source"]:
 		var message=lane.failure
 		primary.invalidate()
 		primary.offline(message if message!="" else "请重新验证")
-	elif reason=="upstream_rate":
-		quiet_until=maxi(quiet_until,Time.get_ticks_msec()+30000)
-	elif lane.source=="fallback" and primary.mode!="":
+	elif lane.code!=200 and lane.source=="fallback" and primary.mode!="":
 		primary.failure=lane.failure
 		primary.source="fallback"
+		# Automatic retries share backoff. Only a provider rate limit also
+		# suppresses manual retries and invalidates messages waiting to send.
+		quiet_until=maxi(quiet_until,lane.next_auto)
+		if reason=="upstream_rate" and not queue.is_empty():
+			queue.clear()
+			primary.reply.emit("模型限流，排队消息未发出，请稍后再试")
 
 func poll(primary,g):
-	for lane in [primary,second]:
+	if primary.get_tree().paused: return
+	# Process an account rejection before any same-frame success on its peer.
+	for lane in ([second,primary] if second.account_error() else [primary,second]):
 		if lane.pending.is_empty(): continue
-		var request=lane.pending.request_id
-		lane.poll(g)
-		if lane.pending.is_empty() and primary.outcomes and primary.outcomes.back().id==request:
-			var result=primary.outcomes.back()
-			if result.reason!="ok": failure(primary,lane,result.reason)
+		var reason=lane.poll(g)
+		if reason!=null: failure(primary,lane,reason)
 	if primary.mode=="":
 		queue.clear()
 		return
