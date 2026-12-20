@@ -136,6 +136,7 @@ func copy(g,page):
 	return [title,lines,opts]
 
 func travel(g,where):
+	if g.tales.member(g,"player"): return "小队正同行，走完委托或从公会离队再坐车"
 	var s=g.s
 	if g.enemy(s.p.pos,9)!=null or s.p.hp<=0 or s.roll>0 or s.lever!="" or s.p.hurt>0: return "先脱离战斗，站稳后再出发"
 	var who=g.party.id(g)

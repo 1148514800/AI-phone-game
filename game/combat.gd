@@ -77,9 +77,14 @@ func npc_cast(g,who,skill,foe):
 	if who not in g.guild.IDS or skill not in COST or foe==null: return false
 	if skill not in g.study.skills(g,who): return false
 	var a=g.guild.actor(g.s,who)
-	var solo=g.party.id(g)!=who
-	if a.hp<=0 or not _eligible(foe,solo): return false
+	var solo=not g.party.allied(g,who) or not g.in_reach(a.pos,8)
+	var price=cost(g,skill,who)
+	if a.hp<=0 or not _eligible(foe,solo) or a.get("focus31",100.0)<price: return false
+	if a.cast>0 or g.s.clock<a.get("spell_ready31",0.0) or g.s.clock<a.get("evade_end",0.0): return false
 	if a.pos.distance_to(foe.pos)>REACH[skill] or not g.clear(a.pos,foe.pos): return false
+	a.focus31=a.get("focus31",100.0)-price
+	a.spell_ready31=g.s.clock+COOL[skill]
+	a.recover32=g.s.clock+1.35
 	_launch_spell(g,who,a,skill,foe,foe.pos,solo)
 	return true
 
@@ -405,8 +410,8 @@ func npc_strike(g,who,m,damage):
 			a.focus31=minf(100.0,a.get("focus31",100.0)+6.0)
 			_effect(g.s,"sweep",a.pos,0.31,a.look)
 		if g.study.equipped(g,who,"arc"):
-			_sword_wave(g,who,a,g.party.id(g)!=who)
-	harm(g,m,damage,false)
+			_sword_wave(g,who,a,not g.party.allied(g,who) or not g.in_reach(a.pos,8))
+	harm(g,m,damage,false,"melee",who)
 
 func slash(g,a,is_player):
 	var s=g.s
@@ -472,7 +477,7 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 	var s=g.s
 	if a.hp<=0 or n<=0: return
 	if not a.has("id"):
-		if a.hurt>0 or (is_same(a,s.p) and (s.roll>0 or a.get("protected_until",0)>s.clock)): return
+		if a.hurt>0 or a.get("evade_end",0.0)>s.clock or (is_same(a,s.p) and (s.roll>0 or a.get("protected_until",0)>s.clock)): return
 		var who=_wearer(g,a)
 		if who!="" and (kind=="shot" or n>=17) and s.clock>=a.get("shell_ready",0.0) and g.study.equipped(g,who,"shell"):
 			a.shell_ready=s.clock+10.0
@@ -487,6 +492,8 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 			n=boss.scale_hit(g,a,n,kind)
 		elif a.get("breed","")=="prism":
 			n=_prism_hit(g,a,n,kind)
+		if s.get("saga",{}).get("team",{}):
+			g.band.hit(g,a,"player" if is_player else caster)
 		a.hurt=0.16
 		if n>6: _effect(s,"strike",a.pos,0.22,a.look)
 	a.hp=maxi(0,a.hp-n)

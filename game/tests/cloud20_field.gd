@@ -1,5 +1,5 @@
 extends SceneTree
-# Natural startup. No fixtures, spawning, health overrides, enemy removal or actor orders.
+# Isolate the pre-company solo proposal. No orders or edits to actor, enemy or inventory state.
 var app
 var route={}
 var max_distance=0.0
@@ -42,6 +42,7 @@ func run():
 	root.add_child(app)
 	var ai=app.ai
 	var g=app.g
+	g.s.saga.next=220.0 # This legacy test models a day before the first group contract.
 	if not ai.configure(OS.get_environment("MT_TEST_URL"),OS.get_environment("MT_TEST_TOKEN")):
 		return await finish(false,"Test gateway unavailable")
 	var timeout=Time.get_ticks_msec()+6000

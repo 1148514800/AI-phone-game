@@ -3,8 +3,10 @@ const FACES={"shi":preload("res://actors/shi_face.png"),"mi":preload("res://acto
 const ACCENT={"shi":Color("aee3a0"),"mi":Color("ffc0a2"),"wu":Color("a5cfff"),"tao":Color("ffc977"),"xia":Color("72e8c9")}
 var current="shi"
 var offer=0.0
+var chronicle=preload("res://chronicle.gd").new()
 
 func action(app,id):
+	if id=="saga" or id.begins_with("saga_"): return chronicle.action(app,id)
 	var g=app.g
 	var s=g.s
 	var b=g.guild
@@ -69,6 +71,14 @@ func names(ui):
 	var b=g.guild
 	var s=g.s
 	var used=[]
+	var sites=[]
+	var team=s.get("saga",{}).get("team",{})
+	# Build nearby label positions once for the whole crowd.
+	if b.watch=="":
+		var points=g.reach.SITES if s.has("reach") and s.p.pos.x>=54 else g.Valley.POINTS
+		for place in points:
+			var pt=points[place][0]
+			if pt.distance_squared_to(s.p.pos)<36: sites.append(ui.center+(pt-s.p.pos)*48-Vector2(0,86))
 	for id in b.IDS:
 		if id=="xia" and s.joined: continue
 		var a=b.actor(s,id)
@@ -76,21 +86,17 @@ func names(ui):
 		if pos.y<111 or pos.y>ui.size.y-58 or pos.x<ui.safe+55 or pos.x>ui.size.x-ui.safe-55: continue
 		if b.watch!="" and b.watch!=id and a.pos.distance_to(ui.game.land.camera)<0.65: continue
 		if b.watch=="" and pos.x<ui.safe+284 and pos.y<210: continue
-		if b.watch=="":
-			var sites=g.reach.SITES if s.has("reach") and s.p.pos.x>=54 else g.Valley.POINTS
-			for place in sites:
-				var pt=sites[place][0]
-				if pt.distance_to(s.p.pos)>=6: continue
-				var label=ui.center+(pt-s.p.pos)*48-Vector2(0,86)
-				if absf(label.x-pos.x)<88 and absf(label.y-pos.y)<29:
-					pos.x=label.x+(91 if pos.x>label.x else -91)
+		for label in sites:
+			if absf(label.x-pos.x)<88 and absf(label.y-pos.y)<29:
+				pos.x=label.x+(91 if pos.x>label.x else -91)
 		for pass_ in 3:
 			if not used.any(func(v):return absf(v.x-pos.x)<76 and absf(v.y-pos.y)<29): break
 			pos.y-=32
 		if pos.y<111: continue
 		used.append(pos)
 		var text=b.tag(id)
-		if s.market.team==id: text="◆ "+text
+		if team.get("lead")==id: text="领·"+text
+		elif s.market.team==id or (team and id in team.ids): text="◆ "+text
 		ui.box(Rect2(pos-Vector2(36,14),Vector2(72,28)),Color("112e38dc"),9)
 		ui.text(pos,text,18,ACCENT[id],true)
 	if b.watch=="":
@@ -126,12 +132,23 @@ func overlay(ui):
 		ui.box(Rect2(o-Vector2(410,42),Vector2(820,84)),ui.PANEL,18)
 		var steps=itinerary(b,f)
 		if f.jobs and f.jobs[0]=="meet": steps.push_front(b.LABEL.meet)
-		ui.text(o-Vector2(0,15),"  ›  ".join(steps) if steps and b.actor(s,id).hp>0 else b.state(g,id),21,ACCENT[id],true,false,770)
+		var route="  ›  ".join(steps) if steps and a.hp>0 else b.state(g,id)
+		var team=s.get("saga",{}).get("team",{})
+		if team and id in team.ids: route=chronicle.watch_line(g,team)
+		ui.text(o-Vector2(0,15),route,21,ACCENT[id],true,false,770)
 		var last=f.mem.back().result if f.mem.size() else b.PEOPLE[id][2]
 		ui.text(o+Vector2(0,16),"最近  ·  "+last,19,ui.PAPER,true,false,760)
 		ui.button(Vector2(ui.size.x-ui.safe-88,ui.low-34),172,"公会","guild")
 	else:
-		ui.button(Vector2(ui.size.x-ui.safe-95,143),185,"冒险者公会","guild",false,56)
+		var inviting=chronicle.inviting(g)
+		ui.button(Vector2(ui.size.x-ui.safe-95,143),185,"公会 · 邀你加入" if inviting else "冒险者公会","guild",inviting,56)
+		var talk=s.get("saga",{}).get("dialog",{})
+		if talk and not g.radio.active(g) and g.enemy(s.p.pos,8)==null and g.combat.boss.nearby(g)==null:
+			var at=Vector2(ui.size.x-ui.safe-110,217)
+			ui.box(Rect2(at-Vector2(110,33),Vector2(220,66)),ui.PANEL,14,Color("88c7b49a"))
+			ui.text(at-Vector2(0,13),b.tag(talk.a)+"  ·  "+b.tag(talk.b),18,ui.JADE,true)
+			ui.text(at+Vector2(0,13),"碰面商议  ›" if talk.step=="open" else "查看协商  ›",20,ui.GOLD,true)
+			ui.hits.append([Rect2(at-Vector2(110,33),Vector2(220,66)),"saga_story_open"])
 	if not g.radio.active(g) and g.combat.boss.nearby(g)==null and b.until>s.clock and ui.game.remaining<=0 and (id!="" or not s.joined):
 		var o=Vector2(ui.center.x,197)
 		var w=minf(620,ui.font.get_string_size(b.spoken,0,-1,20).x+52)
@@ -153,30 +170,35 @@ func panel(ui):
 	ui.text(o+Vector2(42,49),"折枝驿   /   冒险者公会",30,ui.GOLD)
 	ui.text(o+Vector2(776,49),ui.game.ai.status_text(),18,ui.JADE,true,false,320)
 	ui.round_btn(o+Vector2(1003,50),31,"close",ui.TEAL,0.92)
-	ui.text(o+Vector2(43,98),"点头像追踪、旁观或传话。走近后可以传授法术，也能应邀同行，一起寻找稀有法书。",19,ui.PALE)
+	ui.text(o+Vector2(43,98),"点头像传话或旁观。打开「小队委托」，邀人出发、加入队伍或查看协商记录。",20,ui.PALE)
+	var team=s.get("saga",{}).get("team",{})
 	for j in b.IDS.size():
 		var id=b.IDS[j]
 		var f=s.folk[id]
 		var c=o+Vector2(127+j*201,258)
 		var tint=ACCENT[id]
 		var rect=Rect2(c-Vector2(92,134),Vector2(184,268))
-		var companion=g.party.id(g)==id
+		var grouped=team and id in team.ids
+		var companion=g.party.id(g)==id or (grouped and team.player)
 		ui.box(rect,Color("1c424a"),17,Color(tint,0.5 if companion else 0.18))
 		ui.hits.append([rect,"folk_"+id])
 		portrait(ui,id,c-Vector2(0,71),42)
 		ui.text(c,b.tag(id),26,tint,true)
 		ui.text(c+Vector2(0,34),b.state(g,id),20,ui.PAPER,true,false,161)
 		ui.text(c+Vector2(0,69),g.map.area(b.actor(s,id).pos),18,ui.PALE,true)
-		ui.text(c+Vector2(0,104),("与你同行" if companion else "云端 · %d 次"%f.clouds if f.clouds else "传话  ›"),19,tint,true)
+		var detail="与你同行" if companion else "云端 · %d 次"%f.clouds if f.clouds else "传话  ›"
+		if grouped: detail="小队领队" if team.lead==id else "小队队员"
+		ui.text(c+Vector2(0,104),detail,19,tint,true)
+	ui.button(o+Vector2(641,447),252,"小队委托 · 邀请" if chronicle.inviting(g) else "小队委托  ›","saga",true,60)
 	ui.button(o+Vector2(899,447),218,"行程动态  "+str(s.dispatch_log.size()),"reports",false,60)
 	var label="暂无委托"
 	if m.commission=="herb": label="陶茵等你送药草" if "herb" in m.pocket else "去西桥采药"
 	elif m.commission=="map": label="为陶茵核实水路"
 	elif not s.done.has("quest_herb") and (m.herbs<3 or "herb" in m.pocket): label="陶茵需要药草"
 	elif not s.done.has("quest_map") and s.garden.mode=="": label="陶茵想知道断水原因"
-	ui.text(o+Vector2(43,438),"驿站药草  %d 份     ·     %s"%[m.herbs,label],23,ui.GOLD)
+	ui.text(o+Vector2(43,438),"驿站药草  %d 份     ·     %s"%[m.herbs,label],23,ui.GOLD,false,false,453)
 	var seed="首枚霜籽还在屋顶" if m.owner=="" else "首发现归"+b.tag(m.owner)
-	ui.text(o+Vector2(43,478),seed+"    ·    委托已完成 %d 份"%m.orders,19,ui.PALE)
+	ui.text(o+Vector2(43,478),seed+"    ·    委托已完成 %d 份"%m.orders,19,ui.PALE,false,false,453)
 	ui.button(o+Vector2(171,544),267,"委托板","quests",true)
 	ui.button(o+Vector2(458,544),264,"伙伴连接","network")
 	if m.team!="": ui.button(o+Vector2(764,544),306,"离开"+b.tag(m.team)+"的队伍","separate")
@@ -271,6 +293,13 @@ func copy(g,id):
 	if who=="xia" and b.can_pact(g): opts.append(["邀她同行","invite"])
 	if near and ((who=="wu" and "seed" in f.bag) or (who=="mi" and "seed" in m.pocket) or (who=="xia" and "pipe" in f.known and not s.done.has("pipe"))): opts.append(["换霜籽" if who=="wu" else "分享霜籽" if who=="mi" else "共享笔记","swap",1])
 	if near and a.hp>0: opts.append(["互学法术","study_peer_"+who])
+	var team=s.get("saga",{}).get("team",{})
+	if team and who in team.ids:
+		lines[1]=chronicle.watch_line(g,team)
+		opts.insert(1,["小队委托","saga",1])
+	if s.has("saga"):
+		var history=g.tales.history(g,who)
+		if history!="": lines.insert(5,history.left(37))
 	if opts.size()>6: opts.erase(["返回公会","guild"])
 	if opts.size()>6: opts.erase(["旁观行程","observe"])
 	while lines.size()>7: lines.remove_at(6)

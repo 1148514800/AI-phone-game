@@ -105,6 +105,7 @@ func social():
 	run_for(p,25)
 	check(not "aid" in p.s.folk.shi.jobs and p.s.food==0,"abort unreachable delivery after 24s")
 	var q=fresh()
+	q.s.saga.next=15.0 # Wu must be on the individual seed route.
 	run_for(q,12)
 	var f=q.s.folk.wu
 	var orig=f.jobs.duplicate()

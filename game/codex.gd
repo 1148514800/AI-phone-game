@@ -26,7 +26,7 @@ func can_talk(g,who):
 
 func lesson(g,teacher,student,key):
 	var b=g.study
-	if key not in b.skills(g,teacher): return ""
+	if key not in b.skills(g,teacher) or not g.tales.willing(g,teacher,student,key): return ""
 	if key not in b.skills(g,student): return "learn"
 	if key in b.profile(g,teacher).notes and key not in b.profile(g,student).notes: return "note"
 	return ""
@@ -49,8 +49,8 @@ func copy(g,page):
 		var actions=v if exchange else a
 		var titles=[]
 		for k in b.skills(g,peer): titles.append(b.NAMES[k])
-		var lines=["对方掌握    "+"、".join(titles),"传授不消耗已学法术。双方掌握基础后还可以交换心得。"]
-		if not actions: lines.append("没有可教给对方的新法术。" if exchange else "对方的知识你都掌握了。")
+		var lines=["对方掌握    "+"、".join(titles),"传授不消耗已学法术。熟悉后可传进阶心得。"]
+		if not actions: lines.append("没有可教给对方的新法术。" if exchange else "暂无可请教内容，可先同行增进信任。")
 		actions.append(["向对方请教" if exchange else "教给对方","study_exchange",1])
 		actions.append(["打开术典",MAGIC])
 		return [g.guild.tag(peer)+("   /   教给对方" if exchange else "   /   当面请教"),lines,actions]
@@ -125,6 +125,7 @@ func action(app,id):
 		f.agenda+=1
 		f.revision+=1
 		if exchange: f.focus_skill=key
+		if bits[3]=="learn": g.tales.taught(g,teacher,student,key)
 		g.guild.remember(g,peer,"lesson",line,"player",1)
 		var msg="教会"+g.guild.tag(peer)+topic if exchange else "跟"+g.guild.tag(peer)+"学会"+topic
 		g.record("lesson_"+peer+"_"+key,msg,peer=="xia")

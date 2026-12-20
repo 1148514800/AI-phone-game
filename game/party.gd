@@ -1,10 +1,16 @@
 extends RefCounted
-# The story pact and guild routes have different lifetimes, but only one
-# companion can occupy the party slot. Never infer membership from proximity.
+# A story pact / guild escort has one dedicated slot. An event band may have
+# several allies without taking that slot or changing the expedition pact.
 var rescue_start=-1.0
 
 func id(g):
 	return "xia" if g.s.joined else g.s.market.team
+
+func allied(g,who):
+	if who=="": return false
+	if id(g)==who: return true
+	var t=g.s.get("saga",{}).get("team",{})
+	return t.get("player",false) and who in t.ids
 
 func member(g):
 	var who=id(g)
@@ -18,12 +24,23 @@ func max_hp(who):
 	return 82 if who=="xia" else (108 if who=="shi" else 90)
 
 func rest(g,camp=false):
-	if not together(g): return
-	var a=member(g)
-	a.hp=maxi(a.hp,55) if camp else max_hp(id(g))
+	for who in g.guild.IDS:
+		if not allied(g,who): continue
+		var a=g.guild.actor(g.s,who)
+		if a.hp<=0 or not g.in_reach(a.pos,5.0): continue
+		a.hp=maxi(a.hp,55) if camp else max_hp(who)
+		a.focus31=100.0
+		a.recover32=0.0
+		if not camp: a.meal32=0.0
 
 func down(g,a):
-	if not is_same(a,member(g)): return
+	if not is_same(a,member(g)):
+		var who=g.combat._wearer(g,a)
+		if who!="" and allied(g,who):
+			a.walk=false
+			g.notice.emit(g.guild.tag(who)+"倒地 · 靠近用干粮救援","alert")
+			g.save_next=true
+		return
 	var s=g.s
 	var who=id(g)
 	a.walk=false
@@ -39,12 +56,13 @@ func down(g,a):
 
 func aid(g,who):
 	var s=g.s
-	if who!=id(g) or who=="" or s.p.hp<=0: return false
-	var a=member(g)
+	if not allied(g,who) or s.p.hp<=0: return false
+	var a=g.guild.actor(s,who)
 	if a.hp>0 or not g.in_reach(a.pos,2.4): return false
 	if s.food<1: return g.tell("没有干粮，打开手记可以全队撤回","")
 	var prev=s.duplicate(true)
 	s.food-=1
+	if g.tales.member(g,who) and g.s.saga.team.phase=="out": g.s.saga.team.present=true
 	a.hp=50
 	a.hurt=3.0
 	if s.joined: s.mode="follow"
@@ -88,9 +106,28 @@ func rescue(g,dt):
 	g.notice.emit(g.guild.tag(who)+"用一份干粮救起了你","heal")
 	g.save_next=true
 
+# NPCs use the traveller's 100 point pool, spell cost, post-action delay
+# and rates. Stagger the danger probe instead of testing visibility per frame.
+var threats={}
+
+func recover(g,who,a,dt):
+	if a.hp<=0 or a.get("focus31",100.0)>=100 or a.get("recover32",0.0)>g.s.clock: return
+	if not threats.has(who) or threats[who].until<=g.s.clock:
+		threats[who]={"until":g.s.clock+0.22,"danger":g.enemy(a.pos,8.5)!=null}
+	var rate=2.4 if threats[who].danger else (5.0 if a.walk else 7.0)
+	a.focus31=minf(100.0,a.focus31+dt*rate)
+
+func meal(g,a):
+	a.focus31=minf(100.0,a.get("focus31",100.0)+42.0)
+	a.meal32=g.s.clock+5.0
+
+func can_eat(g,a):
+	return g.s.clock>=a.get("meal32",0.0)
+
 func _heal(g,who,a):
 	var s=g.s
 	var f=s.folk[who]
+	if not can_eat(g,a): return
 	if a.hp<=(62 if f.stance=="cautious" else 44) and f.rations>0:
 		f.rations-=1
 		g.guild.remember(g,who,"heal","用掉自己的行粮疗伤")
@@ -100,8 +137,20 @@ func _heal(g,who,a):
 		g.record("ally_meal",g.guild.tag(who)+"用了干粮疗伤，留下一份应急",who=="xia",a.pos)
 		g.notice.emit(g.guild.tag(who)+"疗伤 · 干粮 −1","heal")
 	else: return
+	meal(g,a)
 	a.hp=mini(max_hp(who),a.hp+36)
 	g.save_next=true
+
+func dodge(g,a,dir):
+	if dir.is_zero_approx() or g.s.clock<a.get("evade_cd",0.0) or a.get("focus31",100.0)<16 or a.hp<=0: return false
+	if not g.map.open(a.pos+dir*1.7): dir*=-1
+	if not g.map.open(a.pos+dir*1.7): return false
+	a.evade_cd=g.s.clock+1.2
+	a.evade_end=g.s.clock+0.26
+	a.recover32=maxf(g.s.clock+0.90,a.get("recover32",0.0))
+	a.evade=dir
+	a.focus31=a.get("focus31",100.0)-16.0
+	return true
 
 func _evade(g,a,dt):
 	var s=g.s
@@ -110,13 +159,21 @@ func _evade(g,a,dt):
 			if m.hp<=0 or m.warn<=0 or m.warn>0.28: continue
 			var offset=a.pos-m.pos
 			if offset.length()<6 and absf(offset.cross(m.aim))<1.05 and offset.dot(m.aim)>=0:
-				a.evade_cd=s.clock+1.55
-				a.evade_end=s.clock+0.24
-				a.evade=m.aim.orthogonal()
-				if not g.map.open(a.pos+1.7*a.evade): a.evade*=-1
+				dodge(g,a,m.aim.orthogonal())
 				break
 	if a.get("evade_end",0.0)<=s.clock: return false
-	g.move(a,a.evade,8*dt)
+	# A distant party may be updating several physics frames together.
+	# Keep the complete visible segment within one unobstructed tile.
+	var origin=a.pos
+	var left=minf(1.0,11.0*minf(dt,a.evade_end-s.clock))
+	while left>0.001:
+		var step=minf(0.25,left)
+		var prev=a.pos
+		if not g.move(a,a.evade,step): break
+		if not g.clear(origin,a.pos):
+			a.pos=prev
+			break
+		left-=step
 	a.cast=0.09
 	return true
 

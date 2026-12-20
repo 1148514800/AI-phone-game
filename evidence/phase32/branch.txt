@@ -1,0 +1,9 @@
+Desktop Godot, APK SHA256 8b3afee5d2ae5529bb91999b533b75d5ef8471cf0ac2125b10c98fe700e3a9f5
+Driver SHA256 e4ce83fc128337b9c4b0d2340b9c61587b89ca64b83bc1a44f4f7d052da8e626
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --headless --main-pack tmp\ph32\branch.zip --script tests/branch.gd
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+Stocked and no discovery. Event {  }
+With glade discovery {"at":74.0000000000004,"awards":{"mi":3,"tao":3,"xia":2},"hits":{"mi":4,"tao":6,"xia":3},"kills":{"mi":1,"tao":1,"xia":1},"lead":"tao","result":"击杀者各得一块矿石","serial":1,"split":"equal","title":"石滩清障"}
+PASS controlled discovery and ore

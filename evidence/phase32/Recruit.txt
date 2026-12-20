@@ -1,0 +1,34 @@
+Godot desktop movie. Scripted touch input and local rules.
+Test driver SHA256 99a9eff6dc4ecafd63b7f2dff2c38fd78d12572dab9ddb910887434a12452b09
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --script tests/chronicle32_test.gd --resolution 1280x720 --disable-vsync --fixed-fps 30 --quit-after 9500 --write-movie tmp\ph32\Recruit.avi
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+World seed 510874 clock 0.63333333333333
+supplies 01-commissions hp=100 xia=82 food=3 energy=100
+scene 01-commissions t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=guild
+supplies 02-recruit hp=100 xia=82 food=3 energy=100
+scene 02-recruit t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=saga
+supplies 03-formed hp=100 xia=82 food=3 energy=100
+scene 03-formed t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=saga
+supplies 04-diary hp=100 xia=82 food=3 energy=100
+scene 04-diary t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=saga
+supplies 05-group hp=100 xia=82 food=3 energy=100
+scene 05-group t=3.7 p=(39.0, 120.0) x=(40.96997, 119.03) page=
+supplies 06-party hp=100 xia=82 food=3 energy=100
+scene 06-party t=3.8 p=(39.0, 120.0) x=(40.96997, 119.03) page=saga
+PASS chronicle32 touch; guild, recruitment, log, navigation, party and disband. Frames=179
+--------------------------------------------------------------------------------
+Done recording movie at path: tmp\ph32\Recruit.avi
+180 frames at 30 FPS (movie length: 00:00:06:00), recorded in 00:00:13 (46% of real-time speed).
+CPU render time: 0.33 seconds (average: 1.83 ms/frame)
+GPU render time: 0.13 seconds (average: 0.73 ms/frame)
+Encoding time: 3.47 seconds (average: 19.28 ms/frame)
+--------------------------------------------------------------------------------
+
+ffmpeg -hide_banner -loglevel error -xerror -y -threads 3 -i tmp\ph32\Recruit.avi -vcodec libx264 -threads 5 -preset veryfast -crf 20 -pix_fmt yuv420p -acodec aac -b:a 144k -movflags +faststart dist\Phase3.2\Recruit.mp4
+ffmpeg -hide_banner -loglevel error -xerror -threads 5 -i dist\Phase3.2\Recruit.mp4 -f null -
+PASS MP4 decode, A/V length, frame count, 6 PNGs.
+SHA256 aab5fe21e14f6805a57c3885320a23fe7239067c9efbd2b9a51acc696ecf2eb7  Recruit.mp4

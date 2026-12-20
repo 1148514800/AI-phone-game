@@ -24,6 +24,16 @@ func play():
 	await tap("quests")
 	await tick(55)
 	await tap("quest_herb")
+	# The innkeeper may be away with a band. Follow Shi to the well if
+	# needed, using the same joystick as when following a leader.
+	var route=g.s.folk.shi
+	for step in 1100:
+		if not route.jobs or route.jobs[0] not in ["buy","supplies","cook"]: break
+		var toward=route.actor.pos
+		steer(g.map.step_to(g.s.p.pos,toward) if not g.in_reach(toward,1.65) else Vector2.ZERO)
+		await tick()
+	stop()
+	print("Provisioned ",route.rations," next ",route.jobs)
 	await travel(Vector2(27,111))
 	await tick(70)
 	await shot("a04-pair")

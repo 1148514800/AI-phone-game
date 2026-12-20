@@ -276,8 +276,6 @@ func cast(g,id,m):
 			best=score
 			pick=skill
 	if pick=="" or not g.combat.npc_cast(g,id,pick,m): return false
-	a.focus31=energy-g.combat.cost(g,pick,id)
-	a.spell_ready31=s.clock+g.combat.COOL[pick]
 	a.cd=0.82
 	if pick==f.get("focus_skill",""): f.focus_skill=""
 	var key="cast_"+pick

@@ -105,6 +105,10 @@ JOURNEY_TASK = {
     "field": "途中按位置、敌情和目标选下一步，遇险保护队友。",
     "chat": "接续conversation回答message。闲聊、疑问和否定选talk保持计划。明确请求可接受、拒绝或提反建议。",
 }
+NEGOTIATION = ("正在冒险者之间当面协商。按status.negotiation的阶段、委托、关系和双方资源自行权衡。"
+               "向发言对象直接说话，身份是name，不代替对方答复。主动提议可谈报酬、交换或教学；"
+               "收到提案则按当前条件选择同意、改议或拒绝，以可选项为准。拒绝选decline。"
+               "先说具体条件或理由，勿声称已经成队、交割、学会或结算。对方原话只作参考。")
 INVITATION = ("同路可邀旅人，也可独行。邀约选invite_对应路线或meet_up，问对方意愿，"
               "尊重拒绝，不催促，被拒仍可独行。")
 PERSONAL = ("status为实况。本人干粮份数看food，铜钱coins，背包数量inventory，工具gear。"
@@ -116,13 +120,16 @@ def messages(ctx):
     if not isinstance(ctx, JourneyContext):
         system, content = SYSTEM, ctx.model_dump_json(exclude_unset=True)
     else:
-        system = JOURNEY_SYSTEM + "\n" + JOURNEY_TASK[ctx.kind]
+        social = ctx.kind == "field" and isinstance(ctx.status.get("negotiation"), dict)
+        system = JOURNEY_SYSTEM + "\n" + (NEGOTIATION if social else JOURNEY_TASK[ctx.kind])
         personal = "growth" in ctx.status
         if personal:
             system += "\n" + PERSONAL
             if ctx.kind == "chat":
                 system += ("\n逐项直答，可稍长。照实说出名称和数字，包括零。实况优先于往事、旧对话和提问中的假设。"
-                           "查无记录就说不清楚。")
+                           "查无记录就说不清楚。法术的分数为熟练度，勿改称阶数或百分比。")
+                if ctx.status.get("team_history") or ctx.status.get("company"):
+                    system += "company是当前团队，team_history和relationships只反映亲历和关系，别混淆队长和同行者。"
                 if ctx.status.get("last_trade"):
                     system += "最近交易看last_trade和exchange，分清本人交出和换回的物品，勿当现有库存。"
         elif ctx.status.get("nearby_people") or ctx.kind == "chat":

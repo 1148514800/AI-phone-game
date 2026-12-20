@@ -5,6 +5,7 @@ func play():
 	app.snapshot_path="user://team23-"+script_id
 	root.add_child(app)
 	g=app.g
+	g.s.saga.next=100.0 # Isolate the original solo summon before group departures.
 	await tick(20)
 	await tap("begin")
 	await tick(14)

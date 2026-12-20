@@ -283,6 +283,8 @@ func pulse(g):
 	if r.flow=="" and r.alarm==1 and s.clock>=r.matures:
 		r.alarm=2
 		var pt=Vector2(91,85) if r.seed%2==0 else Vector2(114,80)
+		# Renew the same night encounter after temporary protection expires.
+		s.monsters=s.monsters.filter(func(old):return old.id!="tide")
 		var m=g.make_enemy("tide",pt,true,76)
 		m.breed="moth"
 		s.monsters.append(m)

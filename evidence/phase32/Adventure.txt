@@ -1,0 +1,56 @@
+Godot desktop movie. Scripted touch input and local rules.
+Test driver SHA256 99a9eff6dc4ecafd63b7f2dff2c38fd78d12572dab9ddb910887434a12452b09
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --script tests/chronicle32_test.gd --resolution 1280x720 --disable-vsync --fixed-fps 30 --quit-after 9500 --write-movie tmp\ph32\Adventure.avi -- demo
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+World seed 71 clock 0.63333333333333
+supplies d00-negotiation hp=100 xia=82 food=3 energy=100
+scene d00-negotiation t=6.2 p=(39.0, 120.0) x=(42.0, 118.0) page=saga
+AUTONOMOUS wu crew=["wu", "tao"] terms=equal target=山道运粮 (48.0, 83.0)
+supplies d01-invitation hp=100 xia=82 food=3 energy=100
+scene d01-invitation t=10.3 p=(39.0, 120.0) x=(42.0, 118.0) page=guild
+supplies d02-offer hp=100 xia=82 food=3 energy=100
+scene d02-offer t=10.3 p=(39.0, 120.0) x=(42.0, 118.0) page=saga
+supplies d03-terms hp=100 xia=82 food=3 energy=100
+scene d03-terms t=10.3 p=(39.0, 120.0) x=(42.0, 118.0) page=saga
+supplies d04-joined hp=100 xia=82 food=3 energy=100
+scene d04-joined t=11.5 p=(39.0, 120.0) x=(42.0, 118.0) page=saga
+MARCH prep at 11.5 party=["wu", "tao"] hits={  } here=(39.0, 120.0)
+supplies d05-prep hp=100 xia=82 food=3 energy=100
+scene d05-prep t=11.5 p=(39.0, 120.0) x=(42.0, 118.0) page=
+supplies d07-path-210 hp=100 xia=82 food=3 energy=100
+scene d07-path-210 t=18.5 p=(38.34937, 119.1092) x=(42.0, 118.0) page=
+MARCH out at 21.7 party=["wu", "tao"] hits={  } here=(38.34937, 119.1092)
+supplies d05-out hp=100 xia=82 food=3 energy=100
+scene d05-out t=21.7 p=(38.34937, 119.1092) x=(42.0, 118.0) page=
+supplies d07-path-570 hp=100 xia=82 food=3 energy=100
+scene d07-path-570 t=30.6 p=(23.01021, 102.7821) x=(45.20714, 119.7969) page=
+supplies d06-skirmish hp=100 xia=82 food=3 energy=94
+scene d06-skirmish t=39.3 p=(39.63312, 84.05351) x=(27.3575, 113.3636) page=
+MARCH return at 41.1 party=["wu", "tao"] hits={ "wu": 5, "tao": 1, "player": 2 } here=(45.05136, 83.03062)
+supplies d05-return hp=100 xia=82 food=3 energy=70
+scene d05-return t=41.1 p=(45.05136, 83.03062) x=(24.38405, 108.4903) page=
+supplies d07-path-930 hp=100 xia=82 food=3 energy=75
+scene d07-path-930 t=42.8 p=(42.88086, 83.92068) x=(23.01053, 103.5259) page=
+supplies d07-path-1290 hp=100 xia=69 food=3 energy=100
+scene d07-path-1290 t=54.8 p=(25.54483, 108.3438) x=(54.31474, 89.49844) page=
+supplies d08-reward hp=100 xia=69 food=3 energy=100
+scene d08-reward t=59.8 p=(31.98187, 117.0406) x=(59.45713, 87.51145) page=saga
+supplies d09-earlier hp=100 xia=69 food=3 energy=100
+scene d09-earlier t=59.8 p=(31.98187, 117.0406) x=(59.45713, 87.51145) page=saga
+PASS chronicle32 local team journey. Leader=wu hit counts={ "wu": 5, "tao": 1, "player": 2 } player spell=true credits=3->5 frames=2254 shots=15
+--------------------------------------------------------------------------------
+Done recording movie at path: tmp\ph32\Adventure.avi
+2255 frames at 30 FPS (movie length: 00:01:15:05), recorded in 00:01:30 (83% of real-time speed).
+CPU render time: 4.55 seconds (average: 2.02 ms/frame)
+GPU render time: 1.70 seconds (average: 0.75 ms/frame)
+Encoding time: 35.77 seconds (average: 15.86 ms/frame)
+--------------------------------------------------------------------------------
+
+ffmpeg -hide_banner -loglevel error -xerror -y -threads 3 -i tmp\ph32\Adventure.avi -vcodec libx264 -threads 5 -preset veryfast -crf 20 -pix_fmt yuv420p -acodec aac -b:a 144k -movflags +faststart dist\Phase3.2\Adventure.mp4
+ffmpeg -hide_banner -loglevel error -xerror -threads 5 -i dist\Phase3.2\Adventure.mp4 -f null -
+PASS MP4 decode, A/V length, frame count, 15 PNGs.
+SHA256 bf8c2c9c9ccfa8e31c5d217330545aeda507cdb67afa3360e6979985bfcce01e  Adventure.mp4

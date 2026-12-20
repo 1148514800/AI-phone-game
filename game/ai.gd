@@ -406,6 +406,9 @@ const TOPICS={
 
 func facts_changed(g,prior,live,text):
 	var c=g.council
+	if c.mentions(text,["队友","师徒","领队","结伴","团队","队长","合作","竞争","传授","同行"]):
+		for field in ["team_history","company","relationships"]:
+			if prior.get(field)!=live.get(field): return true
 	if prior.get("last_trade")!=live.get("last_trade") or prior.get("exchange")!=live.get("exchange"): return true
 	for key in TOPICS:
 		if prior[key]!=live[key] and c.mentions(text,TOPICS[key]): return true
@@ -433,7 +436,7 @@ func contradicts(g,status,question,line):
 	var pair=rx.search(line)
 	if pair:
 		var name_=pair.get_string(1)
-		return status.actual_partner!=("旅人" if name_=="你" else name_)
+		return ("旅人" if name_=="你" else name_) not in status.actual_partner.split("、")
 	rx.compile("^我(?:现在|目前|眼下|手上|手里|身上)?(?:还|只)?(?:有|剩下?|带着)([0-9]+|[零一二两三四五六七八九十])份(?:干粮|口粮|行粮)(?:[，。！]|$)")
 	var count=rx.search(line.replace(" ",""))
 	if count:
@@ -473,6 +476,10 @@ func invalid_reason(g,r):
 		# Ordinary speech has no authority over the route. The same conversation
 		# can survive a task completing, but never a newer reply or another world.
 		var prior=pending.context.status
+		if prior.has("negotiation") or live.status.has("negotiation"):
+			# Bind even a decline to both people, incident, split, original words and assets.
+			for key in ["negotiation","life","growth","coins","food"]:
+				if live.status.get(key)!=prior.get(key): return "facts_changed"
 		if live.status.get("actual_partner","")!=prior.get("actual_partner",""): return "plan_changed"
 		if (live.status.get("life",1)<=0)!=(prior.get("life",1)<=0): return "plan_changed"
 		if chat_serial>=0 and g.s.folk[who].dialog_version!=chat_serial: return "plan_changed"

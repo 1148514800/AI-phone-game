@@ -57,7 +57,7 @@ func image(name_):
 	expect(ok,name_+" touch size")
 	if not capture: return
 	await RenderingServer.frame_post_draw
-	var dir=ProjectSettings.globalize_path("res://../evidence/phase31/atlas/")
+	var dir=ProjectSettings.globalize_path("res://../evidence/phase32/atlas/")
 	DirAccess.make_dir_recursive_absolute(dir)
 	var file=dir+name_+"-"+str(root.size.x)+".png"
 	root.get_texture().get_image().save_png(file)

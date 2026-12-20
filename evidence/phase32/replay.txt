@@ -1,0 +1,42 @@
+APK resource replay on desktop, no Android VM. 8b3afee5d2ae5529bb91999b533b75d5ef8471cf0ac2125b10c98fe700e3a9f5
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --main-pack tmp\ph32\verify-pack.zip --script tests/chronicle32_test.gd --fixed-fps 30 --resolution 1600x720 --disable-vsync --quit-after 9000 -- fast demo
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+World seed 71 clock 0.63333333333333
+supplies d00-negotiation hp=100 xia=82 food=3 energy=100
+scene d00-negotiation t=6.2 p=(39.0, 120.0) x=(42.0, 118.0) page=saga
+AUTONOMOUS wu crew=["wu", "tao"] terms=equal target=山道运粮 (48.0, 83.0)
+supplies d01-invitation hp=100 xia=82 food=3 energy=100
+scene d01-invitation t=10.3 p=(39.0, 120.0) x=(42.0, 118.0) page=guild
+supplies d02-offer hp=100 xia=82 food=3 energy=100
+scene d02-offer t=10.3 p=(39.0, 120.0) x=(42.0, 118.0) page=saga
+supplies d03-terms hp=100 xia=82 food=3 energy=100
+scene d03-terms t=10.3 p=(39.0, 120.0) x=(42.0, 118.0) page=saga
+supplies d04-joined hp=100 xia=82 food=3 energy=100
+scene d04-joined t=11.5 p=(39.0, 120.0) x=(42.0, 118.0) page=saga
+MARCH prep at 11.6 party=["wu", "tao"] hits={  } here=(39.0, 120.0)
+supplies d05-prep hp=100 xia=82 food=3 energy=100
+scene d05-prep t=11.6 p=(39.0, 120.0) x=(42.0, 118.0) page=
+supplies d07-path-210 hp=100 xia=82 food=3 energy=100
+scene d07-path-210 t=18.6 p=(38.34937, 119.1092) x=(42.0, 118.0) page=
+MARCH out at 21.7 party=["wu", "tao"] hits={  } here=(38.34937, 119.1092)
+supplies d05-out hp=100 xia=82 food=3 energy=100
+scene d05-out t=21.7 p=(38.34937, 119.1092) x=(42.0, 118.0) page=
+supplies d07-path-570 hp=100 xia=82 food=3 energy=100
+scene d07-path-570 t=30.7 p=(23.01021, 102.7821) x=(45.20714, 119.7969) page=
+supplies d06-skirmish hp=100 xia=82 food=3 energy=94
+scene d06-skirmish t=39.3 p=(39.63312, 84.05351) x=(27.3575, 113.3636) page=
+MARCH return at 41.1 party=["wu", "tao"] hits={ "wu": 5, "tao": 1, "player": 2 } here=(45.05136, 83.03062)
+supplies d05-return hp=100 xia=82 food=3 energy=70
+scene d05-return t=41.1 p=(45.05136, 83.03062) x=(24.38405, 108.4903) page=
+supplies d07-path-930 hp=100 xia=82 food=3 energy=76
+scene d07-path-930 t=42.9 p=(42.88086, 83.92068) x=(23.01053, 103.5259) page=
+supplies d07-path-1290 hp=100 xia=69 food=3 energy=100
+scene d07-path-1290 t=54.9 p=(25.65574, 108.3938) x=(54.31474, 89.49844) page=
+supplies d08-reward hp=100 xia=69 food=3 energy=100
+scene d08-reward t=59.8 p=(31.96427, 117.0291) x=(59.45713, 87.51145) page=saga
+supplies d09-earlier hp=100 xia=69 food=3 energy=100
+scene d09-earlier t=59.8 p=(31.96427, 117.0291) x=(59.45713, 87.51145) page=saga
+PASS chronicle32 local team journey. Leader=wu hit counts={ "wu": 5, "tao": 1, "player": 2 } player spell=true credits=3->5 frames=2252 shots=0

@@ -1,0 +1,51 @@
+Pause screens byte identical baseline\04-pause.png release\02-pause.png True
+Different pixels 0 of 331776
+Pause panel rectangle (124,44)-(643,386) pixels identical True
+Maximum channel difference inside pause panel 0
+Save text rectangle (148,115)-(399,191) bright pixels identical True
+Pause screens byte identical route\33-pause.png return\34-pause.png False
+Different pixels 3604 of 331776
+Pause panel rectangle (124,44)-(643,386) pixels identical False
+Bounds x 26 767 y 76 423
+Maximum channel difference inside pause panel 3
+Save text rectangle (148,115)-(399,191) bright pixels identical True
+Reviewed landscape screens 39
+4eaebeceb0cc7a283d515f8516622a4a3046ddd7071df58536026c1c382a786f  baseline/02-pause.png
+7e79f9f07ed373b69a6d3e0cd9ebb164de18f2ac66e49c022b20e15b2a1bde8f  baseline/04-pause.png
+7e79f9f07ed373b69a6d3e0cd9ebb164de18f2ac66e49c022b20e15b2a1bde8f  release/02-pause.png
+6287127b307770b2bc04e4877fc8b0072f1a71b161e96a0aa7425bb3aa2856c1  guild/03-resume.png
+4c5805c13589ca5042f474a12e6b876b1357adc97d62633362992bbceecace2c  guild/04-guild.png
+8cffdb811750b1fc76d7d397659d64e855695571307a76a719b16c04286859bf  guild/05-roster.png
+7a2c2aa2fdd3372e78728654741ad6152d97c5752a4c305831e849be5c740040  guild/06-rumors.png
+0c1034d9bab65e15252a11f367d24b21fcb332e5e4d2e5cc46e0f068da28b93a  team/07-field.png
+0bf3c70740ce928f204b021d6e8efb04da522eef128581618fe2fd937e522dc9  team/08-activity.png
+f90d46181c433ecf3ad15f10ced947546c0354696532381ad3d45a3d634f6ec0  team/09-invite.png
+d04c11cb89f829c4159297003361d37114c405d3deaf412089ca664d25eeddcd  team/10-guild.png
+75839477d737c961d6138af3b45341e3ddde343b2d1a20b8ff20afe7ce3e8e16  team/11-squad.png
+068d3dfdc668264052de3a2e39890d059f6cbf87665435bcd1e14754f0bb4c3f  team/12-story.png
+fa4c619fb9c6adac45907cbab89ae570fdd76dea513328de302eda5ee32e1c07  rumors/13-older.png
+068d3dfdc668264052de3a2e39890d059f6cbf87665435bcd1e14754f0bb4c3f  rumors/14-newer.png
+75839477d737c961d6138af3b45341e3ddde343b2d1a20b8ff20afe7ce3e8e16  rumors/15-roster.png
+22c0236acc0c9efe1baa852232beb550f1228638134875d2e062cd2b41fab923  rumors/16-watch.png
+8656ecaac82fb3cbfacc47fe52cdd43856cd36d1ffad569d0f5c790cbe9cdc0c  route/18-road.png
+b3133357b88ff84a3aa3ef5e4b7fc415e87a2109262ba63031991603e01cd7d3  route/19-advance.png
+bade4fcbf240393cfc86aecd190684c96408c629ba08bdc7f8ccb421de488719  route/20-approach.png
+8b262fce0555996c17707d8d14574a59640189cb7bcd04a3021cd92d59cf0dbc  route/21-combat.png
+a32ce04cbc03512592e1bb83f01be37a5231f610851aea0c7995bf735ccdbf94  route/22-battle.png
+b80997919e0cf36298f7099cbbbe19af3d268423fe27faba1f0f361365df0643  route/23-watch.png
+550849c71f4ecfa2ce4700e66ecc49c9c0ed58d6f317b251ec31bb86a12d570b  route/24-crossing.png
+4a5cd4fb476ca9f6d49538eff5e35488a5dd85c87500af7c341b15d2e040fd66  route/25-home.png
+ebd02b872f2c98583b9a956843de42d16cd80c795f59d18bce904b507ce32780  route/26-guild.png
+5ac91295eca0d4f2f6ebc70b5582d21a243fac1b30d0b5684973a830675bc5b6  route/27-result.png
+fcf05f948d4fd5236bade72f93e9211219071492f66287b5a4bad0a29820f0ec  route/28-record.png
+26b773bccf66702fc78f8e98128530b53acce39363645fd5b9b7bfa381ceff1c  route/29-combat-log.png
+157a26de453497ab069749fd8b97b4ab3a9c5cd510629b588840cd2c3395d2fd  route/31-mi.png
+3f66c459569c0b257676031a2813fa75c6d9b195bb146ed033fc66415f9af3c9  route/32-town.png
+799bf0e795728a5461bcaf572ec40cfb4c043228a1373a4a5ef0c10739fef261  route/33-pause.png
+b43d1b5ece0fcf11505b598bec6799be6313f97c5d64de8713dcaa9897cab541  return/34-pause.png
+26f21b8f8a1288e717e76a3b2d666434d15cc1744c735099f72a558d986c06f7  return/35-resume.png
+28d4fddf9094d257cf99c909a61b89ea31143303a1ff931caacfe595eb15dc48  return/36-guild.png
+6911a250d00bec831d068555e485c3e068a4b2f0d0f6831a5662a4503a2174e1  return/37-result.png
+2e6dcbd21e2bfd96c9c48f45021f593bd51177074acc2fb5b75ecaa8b3b59417  return/38-story.png
+9f8b7f4b4174515a78b184792fcf2c5f0cb3d5e6a5c5b8b2ff6842fe1ecf65ae  return/40-mi.png
+7b9769e5dc36a6552a962bccc08f48e6901ce447d358d2a3b3f314890e031b3c  return/42-shi.png

@@ -179,6 +179,8 @@ func wardrobe():
 
 func autonomous():
 	var g=fresh()
+	# Compare the five solo learning routes with the 3.1 calendar and purses.
+	g.s.saga.next=531.0
 	var s=g.s
 	var b=g.guild
 	var seen={}

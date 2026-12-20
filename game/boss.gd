@@ -101,6 +101,11 @@ func targets(g):
 	var party=[g.s.p]
 	var member=g.party.member(g)
 	if member!=null and member.hp>0: party.append(member)
+	var t=g.s.get("saga",{}).get("team",{})
+	if t.get("player",false):
+		for who in t.ids:
+			var a=g.guild.actor(g.s,who)
+			if a.hp>0 and a.pos.distance_squared_to(g.s.p.pos)<=64: party.append(a)
 	return party
 
 # A telegraph commits to a point. Resolve the new target only when an
@@ -115,7 +120,7 @@ func pick(g,m):
 		var ally=not is_same(a,s.p)
 		if ally:
 			if a.pos.distance_squared_to(s.p.pos)>64.0: continue
-			var id=g.party.id(g)
+			var id=g.combat._wearer(g,a)
 			if s.folk[id].get("stance","")=="screen": d-=0.9
 		if d<10 and not g.clear(m.pos,a.pos): d+=12
 		if d<best:
@@ -124,7 +129,7 @@ func pick(g,m):
 	return chosen
 
 func lock_target(g,m,a):
-	m.focus="player" if is_same(a,g.s.p) else g.party.id(g)
+	m.focus=g.combat._wearer(g,a)
 
 func area(g,m,radius,inner,damage):
 	for a in targets(g):
@@ -207,7 +212,7 @@ func _record(g,m,id,what):
 func support(g,id,dt):
 	var s=g.s
 	if s.p.hp<=0 or not id in g.guild.IDS: return false
-	if g.party.id(g)!=id: return false
+	if not g.party.allied(g,id): return false
 	var a=g.guild.actor(s,id)
 	if a.hp<=0 or a.pos.distance_squared_to(s.p.pos)>36: return false
 	var m=nearby(g)
@@ -267,7 +272,7 @@ func support(g,id,dt):
 	_record(g,m,id,"击碎护甲" if breaking else "协力迎战")
 	# Expedition handles the kill and drop as a team action. The guild
 	# member's solo kill ledger must never swallow a bounty reward.
-	g.combat.harm(g,m,12 if stance!="screen" else 6,false,"ally")
+	g.combat.harm(g,m,12 if stance!="screen" else 6,false,"ally",id)
 	return true
 
 func hud(ui):

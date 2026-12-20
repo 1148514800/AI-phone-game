@@ -56,6 +56,9 @@ func council(url):
 	# Exercise the actual council separately. This regression advances game time and
 	# skips the wall-clock wait between Mock requests. It is not a live comparison.
 	var world=preload("res://expedition.gd").new("user://mock21-"+Crypto.new().generate_random_bytes(8).hex_encode())
+	# This fixture fast-forwards four game seconds between HTTP results.
+	# Keep its ten individual planning turns separate from time-limited group replies.
+	world.s.saga.next=250.0
 	if not ai.configure(url,"mountain-local") or not await verify_connection():
 		check(false,"Council cannot connect to loopback")
 		return

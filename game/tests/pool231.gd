@@ -29,6 +29,7 @@ func run():
 	root.add_child(app)
 	ai=app.ai
 	g=app.g
+	g.s.saga.next=20.0 # Reserve both lanes for the original slow Shi / fast chat fixture.
 	ai.configure("http://127.0.0.1:"+OS.get_cmdline_user_args()[0],"mountain-local")
 	check(await until(func():return ai.supports_dialog,3500),"Mock connected")
 	app.action("begin")

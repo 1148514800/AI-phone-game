@@ -1,0 +1,9 @@
+2026-12-20T19:23:54.5266632+08:00
+adb listens on 127.0.0.1 port 5071
+qemu-system-x86_64-headless listens on ::1 port 5600
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5600
+qemu-system-x86_64-headless listens on ::1 port 5601
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5601
+-avd Sorrel -network-user-mode-options restrict=on -dns-server 127.0.0.1 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -feature -Vulkan -feature GLESDynamicVersion -accel off -cores 1 -port 5600
+2026-12-20T19:40:18.3691277+08:00
+TCP listeners closed on 5071, 5600, 5601

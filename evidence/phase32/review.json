@@ -1,0 +1,578 @@
+{
+  "apk": "8b3afee5d2ae5529bb91999b533b75d5ef8471cf0ac2125b10c98fe700e3a9f5",
+  "stats": {
+    "prompt": 12586,
+    "completion": 352,
+    "cached": 2304,
+    "reasoning": 0,
+    "charge_nusd": 3520824,
+    "gateway_ms": 501.0,
+    "client_ms": 636.5,
+    "worst_ms": 3119,
+    "min_frames": 27
+  },
+  "cases": [
+    {
+      "seed": 71,
+      "live": {
+        "at": 65.3726273333324,
+        "awards": {
+          "tao": 2,
+          "wu": 4
+        },
+        "hits": {
+          "tao": 2,
+          "wu": 5
+        },
+        "kills": {
+          "wu": 2
+        },
+        "lead": "wu",
+        "result": "火塘补满，陶茵得两份行粮",
+        "serial": 1,
+        "split": "lead",
+        "title": "山道运粮"
+      },
+      "local": {
+        "at": 58.5333333333324,
+        "awards": {
+          "tao": 3,
+          "wu": 3
+        },
+        "hits": {
+          "tao": 2,
+          "wu": 5
+        },
+        "kills": {
+          "wu": 2
+        },
+        "lead": "wu",
+        "result": "火塘补满，陶茵得两份行粮",
+        "serial": 1,
+        "split": "equal",
+        "title": "山道运粮"
+      },
+      "receipts": [
+        {
+          "id": "1e1001d949f3b5e519a75c5d",
+          "actor": "wu",
+          "choice": "teach_gale",
+          "words": "我领队，全队平分，路上教你风刃。",
+          "ms": 3119,
+          "frames": 186,
+          "choices": [
+            "rally",
+            "claim",
+            "teach_gale",
+            "decline"
+          ],
+          "at": 4.95,
+          "kind": "主动提议",
+          "question": ""
+        },
+        {
+          "id": "0c42befff4d540f92393bb9f",
+          "actor": "mi",
+          "choice": "invite_east_reed",
+          "words": "鸣铃林有隔年萌发的荧穗，愿同去吗？",
+          "ms": 2652,
+          "frames": 158,
+          "choices": [
+            "forage",
+            "garden",
+            "botany",
+            "east_reed",
+            "east_echo",
+            "book_reed",
+            "study_quake",
+            "invite_book_reed",
+            "invite_east_reed",
+            "invite_forage",
+            "decline"
+          ],
+          "at": 6.65,
+          "kind": "plan",
+          "question": ""
+        },
+        {
+          "id": "50604a8cbd565ea92b2c00bc",
+          "actor": "tao",
+          "choice": "counter",
+          "words": "风刃我领情，但领队该分两份，其余不变。",
+          "ms": 620,
+          "frames": 36,
+          "choices": [
+            "agree",
+            "counter",
+            "decline"
+          ],
+          "at": 14.44,
+          "kind": "应邀表态",
+          "question": ""
+        },
+        {
+          "id": "1ea2b16408a86258eca868f3",
+          "actor": "wu",
+          "choice": "agree",
+          "words": "成，我领队拿两份，结伴时教你风刃。",
+          "ms": 479,
+          "frames": 28,
+          "choices": [
+            "agree",
+            "decline"
+          ],
+          "at": 16.47,
+          "kind": "考虑还价",
+          "question": ""
+        },
+        {
+          "id": "40028fd6a7ea09dbe4a24d8d",
+          "actor": "xia",
+          "choice": "note",
+          "words": "先查旧维护簿，核对回水停滞的记载。",
+          "ms": 522,
+          "frames": 30,
+          "choices": [
+            "pipe",
+            "note",
+            "east_echo",
+            "east_pump",
+            "book_spark",
+            "study_bolt",
+            "research_spike",
+            "invite_book_spark",
+            "invite_east_echo",
+            "invite_pipe",
+            "decline"
+          ],
+          "at": 28.52,
+          "kind": "plan",
+          "question": ""
+        },
+        {
+          "id": "88295e26c2baa0ce3c83a2ff",
+          "actor": "wu",
+          "choice": "talk",
+          "words": "上次与陶茵同行，山道运粮办成，我分得4灯铢。",
+          "ms": 632,
+          "frames": 37,
+          "choices": [
+            "talk",
+            "seed",
+            "botany",
+            "survey",
+            "east_vault",
+            "east_forge",
+            "book_frost",
+            "research_gale",
+            "invite_book_frost",
+            "invite_east_vault",
+            "decline"
+          ],
+          "at": 65.37,
+          "kind": "chat",
+          "question": "上一次小队委托你跟谁同行？办成了什么，自己分到几枚灯铢？",
+          "history": "陶茵 一同完成1单。最近完成山道运粮，分得4灯铢"
+        },
+        {
+          "id": "0e3c47062810cb3296529e6c",
+          "actor": "tao",
+          "choice": "talk",
+          "words": "跟乌澈，山道运粮成了，分2灯铢。",
+          "ms": 555,
+          "frames": 33,
+          "choices": [
+            "talk",
+            "watch",
+            "east_wax",
+            "east_inn",
+            "book_frost",
+            "research_gale",
+            "equip_guard",
+            "invite_book_frost",
+            "invite_east_wax",
+            "invite_watch",
+            "decline"
+          ],
+          "at": 65.37,
+          "kind": "chat",
+          "question": "上一次小队委托你跟谁同行？办成了什么，自己分到几枚灯铢？",
+          "history": "乌澈 向其学过风刃，一同完成1单。最近完成山道运粮，分得2灯铢"
+        }
+      ],
+      "events": [
+        {
+          "at": 0.416649666666667,
+          "source": "公会",
+          "text": "山道运粮 · 火塘存粮2份，护送驿站补给",
+          "who": ""
+        },
+        {
+          "at": 1.633267,
+          "source": "现场",
+          "text": "乌澈找到陶茵商议山道运粮",
+          "who": "wu"
+        },
+        {
+          "at": 4.94980199999999,
+          "source": "云端",
+          "text": "乌澈 → 陶茵 · 我领队，全队平分，路上教你风刃。",
+          "who": "wu"
+        },
+        {
+          "at": 14.4412466666669,
+          "source": "云端",
+          "text": "陶茵 → 乌澈 · 风刃我领情，但领队该分两份，其余不变。",
+          "who": "tao"
+        },
+        {
+          "at": 16.4745800000003,
+          "source": "云端",
+          "text": "乌澈 → 陶茵 · 成，我领队拿两份，结伴时教你风刃。",
+          "who": "wu"
+        },
+        {
+          "at": 16.4745800000003,
+          "source": "现场",
+          "text": "陶茵向乌澈学会风刃",
+          "who": "wu"
+        },
+        {
+          "at": 16.4745800000003,
+          "source": "公会",
+          "text": "乌澈、陶茵结伴 · 乌澈带队 · 领队两份，其他人各一份",
+          "who": "wu"
+        },
+        {
+          "at": 28.482627333333,
+          "source": "现场",
+          "text": "行粮备齐，出发前往山道运粮",
+          "who": "wu"
+        },
+        {
+          "at": 46.9726273333326,
+          "source": "现场",
+          "text": "乌澈击退荧刺蛾 · 山道运粮",
+          "who": "wu"
+        },
+        {
+          "at": 47.5726273333326,
+          "source": "现场",
+          "text": "乌澈击退岩背兽 · 山道运粮",
+          "who": "wu"
+        },
+        {
+          "at": 47.7326273333326,
+          "source": "现场",
+          "text": "现场已安全，队伍返回折枝驿",
+          "who": "wu"
+        },
+        {
+          "at": 65.3726273333324,
+          "source": "公会",
+          "text": "山道运粮 · 火塘补满，陶茵得两份行粮",
+          "who": ""
+        },
+        {
+          "at": 65.3726273333324,
+          "source": "公会",
+          "text": "分配灯铢 · 乌澈4、陶茵2",
+          "who": ""
+        }
+      ],
+      "switched": 28.53,
+      "saved": true
+    },
+    {
+      "seed": 819957,
+      "live": {
+        "at": 111.798774000008,
+        "awards": {
+          "mi": 3,
+          "shi": 3
+        },
+        "hits": {
+          "mi": 3,
+          "shi": 4
+        },
+        "kills": {
+          "mi": 1,
+          "shi": 1
+        },
+        "lead": "shi",
+        "result": "火塘补满，陶茵得两份行粮",
+        "serial": 1,
+        "split": "equal",
+        "title": "山道运粮"
+      },
+      "local": {
+        "at": 58.0566666666656,
+        "awards": {
+          "tao": 3,
+          "wu": 3
+        },
+        "hits": {
+          "tao": 3,
+          "wu": 3
+        },
+        "kills": {
+          "tao": 2
+        },
+        "lead": "tao",
+        "result": "火塘补满，陶茵得两份行粮",
+        "serial": 1,
+        "split": "equal",
+        "title": "山道运粮"
+      },
+      "receipts": [
+        {
+          "id": "1f6a1cf77b29135ff2246eed",
+          "actor": "tao",
+          "choice": "barter",
+          "words": "我领队送粮，路上给你一份干粮，你付一枚铜钱。",
+          "ms": 552,
+          "frames": 32,
+          "choices": [
+            "rally",
+            "claim",
+            "barter",
+            "teach_fire",
+            "decline"
+          ],
+          "at": 2.38,
+          "kind": "主动提议",
+          "question": ""
+        },
+        {
+          "id": "bb2b0b1fc8c7ca6ab0b2dd76",
+          "actor": "wu",
+          "choice": "counter",
+          "words": "我领队要两份，其余各一份，粮钱照旧。",
+          "ms": 469,
+          "frames": 27,
+          "choices": [
+            "agree",
+            "counter",
+            "decline"
+          ],
+          "at": 3.77,
+          "kind": "应邀表态",
+          "question": ""
+        },
+        {
+          "id": "03727a29ef4a576cbee57e10",
+          "actor": "tao",
+          "choice": "decline",
+          "words": "两份太多，只给领队三份，你钱照付。",
+          "ms": 2017,
+          "frames": 120,
+          "choices": [
+            "agree",
+            "decline"
+          ],
+          "at": 15.85,
+          "kind": "考虑还价",
+          "question": ""
+        },
+        {
+          "id": "4e21f585c9ae18f5dbc3f4a3",
+          "actor": "wu",
+          "choice": "seed",
+          "words": "霜籽要紧，我沿北路先走一步。",
+          "ms": 1949,
+          "frames": 116,
+          "choices": [
+            "seed",
+            "botany",
+            "survey",
+            "east_cache",
+            "east_forge",
+            "book_spark",
+            "study_bolt",
+            "research_gale",
+            "invite_book_spark",
+            "invite_east_cache",
+            "decline"
+          ],
+          "at": 17.8,
+          "kind": "plan",
+          "question": ""
+        },
+        {
+          "id": "ab1994461b00e85bbc907599",
+          "actor": "xia",
+          "choice": "invite_east_pump",
+          "words": "去鸣铃林测风轮泵，查回水走向，同去吗？",
+          "ms": 2578,
+          "frames": 154,
+          "choices": [
+            "pipe",
+            "note",
+            "east_pump",
+            "east_echo",
+            "book_spark",
+            "study_bolt",
+            "research_spike",
+            "invite_book_spark",
+            "invite_east_pump",
+            "invite_pipe",
+            "decline"
+          ],
+          "at": 30.58,
+          "kind": "plan",
+          "question": ""
+        },
+        {
+          "id": "ec5032918552b8c48771bf31",
+          "actor": "shi",
+          "choice": "talk",
+          "words": "上次与弥朔同行，山道运粮完成，我分得3灯铢。",
+          "ms": 1161,
+          "frames": 69,
+          "choices": [
+            "talk",
+            "survey",
+            "botany",
+            "east_reed",
+            "east_pump",
+            "book_reed",
+            "research_quake",
+            "equip_blade",
+            "invite_book_reed",
+            "invite_east_reed",
+            "decline"
+          ],
+          "at": 111.8,
+          "kind": "chat",
+          "question": "上一次小队委托你跟谁同行？办成了什么，自己分到几枚灯铢？",
+          "history": "弥朔 一同完成1单。最近完成山道运粮，分得3灯铢"
+        },
+        {
+          "id": "a592e2a2bc4da73cc621e09b",
+          "actor": "mi",
+          "choice": "talk",
+          "words": "上次跟石遥一同，山道运粮，分得3灯铢。",
+          "ms": 641,
+          "frames": 38,
+          "choices": [
+            "talk",
+            "garden",
+            "botany",
+            "east_reed",
+            "east_echo",
+            "book_spark",
+            "equip_lens",
+            "research_quake",
+            "invite_book_spark",
+            "invite_east_reed",
+            "decline"
+          ],
+          "at": 111.8,
+          "kind": "chat",
+          "question": "上一次小队委托你跟谁同行？办成了什么，自己分到几枚灯铢？",
+          "history": "石遥 向其学过地脉，一同完成1单。最近完成山道运粮，分得3灯铢"
+        }
+      ],
+      "events": [
+        {
+          "at": 0.416649666666667,
+          "source": "公会",
+          "text": "山道运粮 · 火塘存粮2份，护送驿站补给",
+          "who": ""
+        },
+        {
+          "at": 1.633267,
+          "source": "现场",
+          "text": "陶茵找到乌澈商议山道运粮",
+          "who": "tao"
+        },
+        {
+          "at": 2.383236,
+          "source": "云端",
+          "text": "陶茵 → 乌澈 · 我领队送粮，路上给你一份干粮，你付一枚铜钱。",
+          "who": "tao"
+        },
+        {
+          "at": 3.766515,
+          "source": "云端",
+          "text": "乌澈 → 陶茵 · 我领队要两份，其余各一份，粮钱照旧。",
+          "who": "wu"
+        },
+        {
+          "at": 15.8493640000003,
+          "source": "云端",
+          "text": "陶茵 → 乌澈 · 两份太多，只给领队三份，你钱照付。",
+          "who": "tao"
+        },
+        {
+          "at": 41.1987740000007,
+          "source": "现场",
+          "text": "石遥找到弥朔商议山道运粮",
+          "who": "shi"
+        },
+        {
+          "at": 54.7187740000004,
+          "source": "本地",
+          "text": "石遥 → 弥朔 · 石遥领队，全队平分。结伴时石遥教弥朔地脉",
+          "who": "shi"
+        },
+        {
+          "at": 68.2387740000009,
+          "source": "本地",
+          "text": "弥朔 → 石遥 · 同意石遥领队，全队平分。结伴时石遥教弥朔地脉",
+          "who": "mi"
+        },
+        {
+          "at": 68.2387740000009,
+          "source": "现场",
+          "text": "弥朔向石遥学会地脉",
+          "who": "shi"
+        },
+        {
+          "at": 68.2387740000009,
+          "source": "公会",
+          "text": "石遥、弥朔结伴 · 石遥带队 · 全队平分",
+          "who": "shi"
+        },
+        {
+          "at": 80.2387740000028,
+          "source": "现场",
+          "text": "行粮备齐，出发前往山道运粮",
+          "who": "shi"
+        },
+        {
+          "at": 95.9187740000052,
+          "source": "现场",
+          "text": "弥朔击退岩背兽 · 山道运粮",
+          "who": "mi"
+        },
+        {
+          "at": 96.3987740000053,
+          "source": "现场",
+          "text": "石遥击退荧刺蛾 · 山道运粮",
+          "who": "shi"
+        },
+        {
+          "at": 96.5587740000053,
+          "source": "现场",
+          "text": "现场已安全，队伍返回折枝驿",
+          "who": "shi"
+        },
+        {
+          "at": 111.798774000008,
+          "source": "公会",
+          "text": "山道运粮 · 火塘补满，陶茵得两份行粮",
+          "who": ""
+        },
+        {
+          "at": 111.798774000008,
+          "source": "公会",
+          "text": "分配灯铢 · 石遥3、弥朔3",
+          "who": ""
+        }
+      ],
+      "switched": 30.6,
+      "saved": true
+    }
+  ]
+}

@@ -13,6 +13,8 @@ var chapter=preload("res://chapter.gd").new()
 var radio=preload("res://road_call.gd").new()
 var council=preload("res://council.gd").new()
 var guild=preload("res://guild.gd").new()
+var tales=preload("res://tales.gd").new()
+var band=preload("res://band.gd").new()
 var party=preload("res://party.gd").new()
 var plan_request:Callable
 
@@ -64,6 +66,7 @@ func _init(path="user://journey"):
 	guild.setup(self)
 	study.setup(self)
 	council.setup(self)
+	tales.setup(self)
 
 func make_enemy(id,pos,thorn,hp=0,elite=false):
 	var at=map.safe(pos) if not map.open(pos) else pos
@@ -90,7 +93,7 @@ func story_target():
 		if s.upgrade=="": return ["回柜台研习魔法",DESK]
 		return ["回驿站整理补给" if s.hunt_state!="" else "柜台有新悬赏",DESK]
 	if s.sample: return ["带霜晶回驿站",DESK]
-	if p.y>115 and not (s.folk.xia.mission=="decline" and s.clock<s.folk.xia.at) and near(s.x.pos,9) and party.id(self)=="" and not s.get("solo") and s.expedition==0: return ["靠近橙衣的夏芒",s.x.pos]
+	if p.y>115 and not (s.folk.xia.mission=="decline" and s.clock<s.folk.xia.at) and near(s.x.pos,9) and party.id(self)=="" and not tales.held(self,"xia") and not tales.member(self,"player") and not s.get("solo") and s.expedition==0: return ["靠近橙衣的夏芒",s.x.pos]
 	if p.y>=106:
 		var gate=by_id("gate")
 		if gate!=null and gate.hp>0 and p.y>=109 and near(gate.pos,10): return ["火球击退北门兽",gate.pos]
@@ -166,6 +169,7 @@ func unseal(key):
 		panel.emit(key)
 
 func on_kill(m,is_player,caster=""):
+	if tales.fell(self,m,"player" if is_player else (fighter if fighter!="" else caster)): return
 	if fighter!="":
 		var f=s.folk[fighter]
 		f.xp+=1
@@ -275,7 +279,7 @@ func nearby():
 	for k in Valley.POINTS:
 		if k in Valley.CHESTS and s.done.has(k): continue
 		if in_reach(Valley.POINTS[k][0],2.4): list.append([k,Valley.POINTS[k][1],Valley.POINTS[k][0]])
-	if ((not s.joined and s.x.hp>0) or (s.x.hp<=0 and party.id(self)=="xia")) and in_reach(s.x.pos,2.4):
+	if ((not s.joined and s.x.hp>0) or (s.x.hp<=0 and party.allied(self,"xia"))) and in_reach(s.x.pos,2.4):
 		list.append(["xia","救援夏芒" if s.x.hp<=0 else "夏芒",s.x.pos])
 	for k in s.loot:
 		if in_reach(s.loot[k],1.8): list.append([k,"拾取矿石",s.loot[k]])
@@ -286,6 +290,9 @@ func nearby():
 	var aid_key=""
 	if who!="" and party.member(self).hp<=0:
 		aid_key="xia" if who=="xia" else "folk_"+who
+	if tales.member(self,"player"):
+		for id in s.saga.team.ids:
+			if guild.actor(s,id).hp<=0 and in_reach(guild.actor(s,id).pos,2.4): aid_key="xia" if id=="xia" else "folk_"+id
 	list.sort_custom(func(a,b):
 		if a[0]==aid_key or b[0]==aid_key: return a[0]!=b[0] and a[0]==aid_key
 		var excess=site_weight(a[0])
@@ -308,7 +315,7 @@ func interact(key):
 	if key.begins_with("garden_"): return chapter.interact(self,key)
 	if key.begins_with("folk_"):
 		var who=key.trim_prefix("folk_")
-		if party.id(self)==who and party.member(self).hp<=0: return party.aid(self,who)
+		if party.allied(self,who) and guild.actor(s,who).hp<=0: return party.aid(self,who)
 		panel.emit(key)
 		return
 	if key.begins_with("guild_"): return guild.collect(self,key)
@@ -385,6 +392,7 @@ func sample():
 	if commit(before,"sample",s.route+"，取下霜晶，证实回水停滞",together()): panel.emit("result")
 
 func retreat(dead):
+	if tales.member(self,"player"): tales.abandon(self)
 	guild.watch=""
 	party.rescue_start=-1.0
 	if s.market.team!="":
@@ -681,6 +689,7 @@ func tick(dt,dir,attack):
 	study.tick(self)
 	reach.pulse(self)
 	chapter.tick(self,dt)
+	tales.tick(self,dt)
 	guild.tick(self,dt)
 	if s.joined and s.p.hp>0: companion(dt)
 	combat.tick(self,dt)
@@ -697,7 +706,7 @@ func tick(dt,dir,attack):
 					break
 		if shot.life<=0: s.shots.erase(shot)
 	if s.p.hp<=0:
-		party.rescue(self,dt)
+		if not band.rescue(self,dt): party.rescue(self,dt)
 	elif s.in_field and together(7) and not s.warned and (s.p.hp<=s.limit or s.x.hp<=s.limit):
 		s.warned=true
 		s.warned_outside=s.retreat_armed

@@ -79,7 +79,14 @@ func launch(lane,g,id,line):
 	return true
 
 func team_snapshot(g,id):
-	return [g.party.id(g),g.guild.partner(g,id),g.s.market.commission,g.s.get("reach",{}).get("task","")]
+	var q=g.s.get("saga",{})
+	var d=q.get("dialog",{})
+	var t=q.get("team",{})
+	var social=[]
+	if id in t.get("ids",[]) or t.get("player",false):
+		social=[q.serial,t.lead,t.ids.duplicate(),t.player,t.phase]
+	elif id in [d.get("a"),d.get("b")]: social=[d.seq,d.step]
+	return [g.party.id(g),g.guild.partner(g,id),g.s.market.commission,g.s.get("reach",{}).get("task",""),social]
 
 func ask(primary,g,id,line):
 	if primary.rate_left()>0: return "limited"

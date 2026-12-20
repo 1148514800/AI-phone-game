@@ -43,6 +43,7 @@ func read(path):
 		if not e is Dictionary or not e.has_all(["id","pos","time","text","xia"]): return {}
 	for shot in data.shots:
 		if not shot is Dictionary or not shot.has_all(["pos","v","life"]): return {}
+	if not preload("res://tales.gd").valid(data): return {}
 	if not preload("res://study.gd").valid(data): return {}
 	if not Reach.valid(data): return {}
 	if data.schema==3 and not validate_people(data): return {}
@@ -62,7 +63,8 @@ func read(path):
 
 const OWNERS=["player","shi","mi","wu","tao","xia"]
 func valid_focus(a):
-	for key in ["focus31","spell_ready31","shell_ready"]:
+	if a.has("evade_end") and (not a.get("evade") is Vector2 or not a.evade.is_finite() or a.evade.length_squared()>1.01): return false
+	for key in ["focus31","spell_ready31","shell_ready","recover32","meal32","evade_cd","evade_end"]:
 		if a.has(key) and (typeof(a[key]) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(a[key]) or a[key]<0 or (key=="focus31" and a[key]>100.0)): return false
 	return true
 
@@ -88,7 +90,7 @@ func valid_orb(orb):
 	return true
 
 func validate_rules(d):
-	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east","study"]: return false
+	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east","study","saga"]: return false
 	for k in ["meal_cd","recover_delay","round_turn","camp_stock"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[k]) or d[k]<0: return false
 	if not d.market.get("medicine") is int or not d.get("dispatch_log") is Array or d.dispatch_log.size()>18: return false

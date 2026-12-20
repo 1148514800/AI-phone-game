@@ -27,6 +27,7 @@ var center
 var safe=32.0
 var low=0.0
 var time=0.0
+var boxes={}
 
 func setup(root):
 	game=root
@@ -47,13 +48,18 @@ func text(at,word,n=22,c=PAPER,centered=false,shadow=false,limit=0):
 	draw_string(font,pos,word,0,-1,n,c)
 
 func box(r,color,rad=15,stroke=Color.TRANSPARENT,w=2):
-	var style=StyleBoxFlat.new()
-	style.bg_color=color
-	style.set_corner_radius_all(rad)
-	if stroke.a>0:
-		style.border_color=stroke
-		style.set_border_width_all(w)
-	style.anti_aliasing=true
+	# Shared immutable styles. The destination rectangle is per draw, not per style.
+	var key=Vector4i(color.to_rgba32(),stroke.to_rgba32(),rad,int(w))
+	var style=boxes.get(key)
+	if style==null:
+		style=StyleBoxFlat.new()
+		style.bg_color=color
+		style.set_corner_radius_all(rad)
+		if stroke.a>0:
+			style.border_color=stroke
+			style.set_border_width_all(w)
+		if boxes.size()>=128: boxes.clear()
+		boxes[key]=style
 	draw_style_box(style,r)
 
 func line(points,c,w=4):
@@ -182,6 +188,7 @@ func _draw():
 func guidance():
 	if s.meal_cd<=0 and s.food>0 and (s.energy<24 or s.p.hp<47): return "点干粮同时恢复生命和精力"
 	var mode=game.atlas.kind(g)
+	if mode=="saga": return game.board.chronicle.guide(g)
 	if mode=="study": return "到达后点金色按钮 · 多个目标可切换"
 	if mode=="east": return g.reach.hint(g)
 	if s.market.team!="" and g.guild.actor(s,s.market.team).hp<=0: return "靠近"+g.guild.tag(s.market.team)+"救援，或在手记中撤回"
@@ -249,7 +256,9 @@ func overlay():
 	game.board.overlay(self)
 	if g.guild.watch!="": return
 	vitals()
-	if s.market.team!="":
+	if s.has("saga") and s.saga.team.get("player",false):
+		game.board.chronicle.squad(self)
+	elif s.market.team!="":
 		var name_=s.market.team
 		var leader=g.guild.actor(s,name_)
 		avatar(Vector2(safe+35,144),game.board.FACES[name_],leader.hp,108 if name_=="shi" else 82 if name_=="xia" else 90,g.guild.tag(name_)+(" · 领路" if s.folk[name_].jobs else " · 同行"),true)
@@ -369,6 +378,9 @@ func title_screen():
 	button(at+Vector2(0,235),320,"东行  ·  灯河镇","begin_east",false,69)
 
 func dialog():
+	if game.page=="saga":
+		game.board.chronicle.draw(self)
+		return
 	if game.page in ["study_magic","study_gear"]:
 		game.tome.draw(self)
 		return

@@ -103,6 +103,9 @@ func scenery(s):
 func _draw():
 	if g==null: return
 	var s=g.s
+	var story=s.get("saga",{})
+	var team=story.get("team",{})
+	var event=story.get("event",{})
 	for q in map.spans:
 		if not bounds.has_point(q): continue
 		var i=map.spans[q]
@@ -138,7 +141,7 @@ func _draw():
 	east.titles()
 	g.chapter.paint(self)
 	garden_items(s)
-	if s.done.has("valve"):
+	if s.done.has("valve") and bounds.grow(4).has_point(Vector2(36,117)):
 		for j in 7:
 			var z=Vector2(33+j,117)*16
 			draw_rect(Rect2(z,Vector2(16,5)),Color("60d6ec"))
@@ -162,7 +165,15 @@ func _draw():
 			draw_arc(p*16,14,0,TAU,6,Color.WHITE,1.4)
 		if not done: mark(p*16+Vector2(0,-19+sin(t*3)*2),Color("81ffff") if key in Valley.SPRINGS else GOLD)
 	for pos in s.loot.values():
+		if not bounds.has_point(pos): continue
 		draw_texture_rect_region(TEX.Nature,Rect2(pos*16-Vector2(8,9+sin(t*3)),Vector2(16,16)),Rect2(32,224,16,16))
+	if event and bounds.has_point(event.at):
+		var spot=event.at*16
+		var tint=Color("70f7d4") if team and team.phase=="return" else Color("ffbf73")
+		# Four short dashes leave the centre and combat warnings unobstructed.
+		for k in 4:
+			var start=k*PI/2+0.2
+			draw_arc(spot,21+sin(t*3),start,start+0.78,8,Color(tint,0.8),1.4)
 	for m in s.monsters:
 		if m.hp<=0 or not bounds.has_point(m.pos): continue
 		if m.warn>0:
@@ -172,11 +183,19 @@ func _draw():
 			draw_line(start,end,Color("fff0b2"),1.0)
 			draw_arc(start,13,0,TAU*(1-m.warn/(m.get("tell",0.8)+0.01)),24,Color("ffcf55"),2)
 		actor(m,"thorn" if m.thorn else "boar")
+		if event and m.id in event.foes:
+			mark(m.pos*16-Vector2(0,29),Color("ffbf73"))
 	for shot in s.shots:
+		if not bounds.has_point(shot.pos): continue
 		draw_line(shot.pos*16,shot.pos*16-shot.v*1.7,Color("7b2438"),4)
 		draw_circle(shot.pos*16,3,Color("ffd644"))
 	for id in g.guild.IDS:
-		actor(g.guild.actor(s,id),id)
+		var a=g.guild.actor(s,id)
+		if team and id in team.ids and bounds.has_point(a.pos):
+			var tint=GOLD if team.lead==id else Color("7ff4d3")
+			draw_arc(a.pos*16+Vector2(0,3),10,0.3,PI-0.3,12,INK,2.8)
+			draw_arc(a.pos*16+Vector2(0,3),10,0.3,PI-0.3,12,tint,1.5)
+		actor(a,id)
 	actor(s.p,"hero")
 	if s.lever!="":
 		var z=Valley.POINTS.valve[0]*16-Vector2(16,28)

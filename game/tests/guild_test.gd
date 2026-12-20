@@ -22,6 +22,8 @@ func autonomy():
 	var g=game("free")
 	var s=g.s
 	var b=g.guild
+	# Reproduce the original single-route market without competing group contracts.
+	s.saga.next=800.0
 	var coins=0
 	for id in b.IDS: coins+=s.folk[id].coin
 	expect(s.folk.size()==5 and not s.joined and s.monsters.size()==22,"fresh world, five people, all encounters")
@@ -77,6 +79,7 @@ func autonomy():
 func reroute():
 	var g=game("rival")
 	var s=g.s
+	s.saga.next=300.0
 	run(g,23)
 	expect(s.folk.wu.mission=="seed","seed seeker already on his way")
 	s.p.pos=g.guild.SEED

@@ -67,7 +67,7 @@ func refresh(g):
 	if s.joined: bodies.append(s.x)
 	for id in IDS:
 		if id=="xia" and s.joined: continue
-		if s.market.team==id or s.folk[id].jobs.size()>0: bodies.append(actor(s,id))
+		if s.market.team==id or s.folk[id].jobs.size()>0 or g.tales.held(g,id): bodies.append(actor(s,id))
 
 func contacts(g):
 	if bodies.is_empty() or not is_same(bodies[0],g.s.p): refresh(g)
@@ -109,12 +109,15 @@ func can_pact(g):
 	return _available(g,"xia") and not (s.sample and not s.paid) and not s.folk.xia.jobs.has("meet") and g.in_reach(s.x.pos,2.5)
 
 func _available(g,id):
+	if g.tales.held(g,id) or g.tales.member(g,"player"): return false
 	var s=g.s
 	if id not in IDS or s.p.hp<=0 or g.party.id(g)!="" or g.council.blocked(g,id): return false
 	var f=s.folk[id]
 	return actor(s,id).hp>0 and not f.lost and f.mate=="" and not pending.has(id) and s.food>=food_needed(g,id)
 
 func state(g,id):
+	if g.tales.member(g,id): return {"prep":"小队备战","out":"小队出征","return":"小队返驿"}[g.s.saga.team.phase]
+	if g.tales.held(g,id): return "当面商议"
 	var f=g.s.folk[id]
 	if actor(g.s,id).hp<=0: return "负伤求援" if g.party.id(g)==id else "负伤包扎"
 	if id=="xia" and g.s.joined: return "和你同行"
@@ -214,6 +217,7 @@ func options(g,id):
 	return out
 
 func context(g,id):
+	if g.tales.held(g,id): return {}
 	var s=g.s
 	if id not in IDS or (id=="xia" and s.joined) or s.market.team==id or g.council.blocked(g,id): return {}
 	var f=s.folk[id]
@@ -307,7 +311,7 @@ func choose(g,id):
 			g.council.start_meet(g,id)
 
 func host_away(s):
-	return roam.destination(s.folk.tao)!="" or apprentice.away(s.folk.tao)
+	return "tao" in s.get("saga",{}).get("team",{}).get("ids",[]) or roam.destination(s.folk.tao)!="" or apprentice.away(s.folk.tao)
 
 func reset_xia(g):
 	if g.s.market.track=="xia": g.s.market.track=""
@@ -496,6 +500,10 @@ func run_job(g,id,dt):
 	elif job in roam.MISSIONS or job in roam.JOBS: return roam.complete(g,id,job)
 	elif job in apprentice.ACTIONS: return apprentice.complete(g,id,job)
 	elif job=="buy":
+		# Avoid changing the host’s purse half way through a two-party offer.
+		if g.tales.held(g,"tao") and not g.tales.member(g,"tao"):
+			f.work=maxf(0.0,f.work-dt)
+			return
 		var host=s.folk.tao
 		if host_away(s):
 			advance(g,f)
@@ -643,7 +651,8 @@ func guard(g,id,dt):
 		f.work+=dt
 		if f.work>6: a.hp=42; f.work=0
 		return true
-	if a.hp<=(62 if f.stance=="cautious" else 44) and f.rations>0:
+	if a.hp<=(62 if f.stance=="cautious" else 44) and f.rations>0 and g.party.can_eat(g,a):
+		g.party.meal(g,a)
 		f.rations-=1
 		a.hp=mini(82 if id=="xia" else 108 if id=="shi" else 90,a.hp+36)
 		remember(g,id,"heal","用掉行粮疗伤")
@@ -655,17 +664,19 @@ func battle(g,id,dt):
 	var s=g.s
 	var f=s.folk[id]
 	var a=actor(s,id)
-	var team=g.party.id(g)==id
+	var team=g.party.id(g)==id or (g.party.allied(g,id) and g.in_reach(a.pos,8))
 	if a.pos.y>106 and not team: return false
 	var foe=null
-	var best=6.0 if team else 5.0 if f.stance=="cautious" else 4.1
+	var band_member=g.tales.member(g,id)
+	var best=6.0 if team or band_member else 5.0 if f.stance=="cautious" else 4.1
 	var score=best
 	for mob in s.monsters:
 		if mob.hp<=0 or mob.get("elite",false) or (not team and (mob.get("starter",false) or mob.id=="spectrum")) or mob.id=="briar": continue
 		var d=mob.pos.distance_to(a.pos)
 		var threat=team and mob.pos.distance_to(s.p.pos)<3.2 and g.clear(s.p.pos,mob.pos)
-		var priority=d-(2.2 if threat else 0.0)-(0.7 if team and mob.warn>0 else 0.0)
-		if priority<score and d<(6.6 if team else best) and g.clear(a.pos,mob.pos):
+		var task=band_member and mob.id in s.saga.event.foes
+		var priority=d-(2.2 if threat else 0.0)-(0.7 if team and mob.warn>0 else 0.0)-(1.5 if task else 0.0)
+		if priority<score and d<(6.6 if team or band_member else best) and g.clear(a.pos,mob.pos):
 			foe=mob
 			best=d
 			score=priority
@@ -692,7 +703,7 @@ func battle(g,id,dt):
 		foe.rush=0.0
 	g.fighter="" if team else id
 	var bonus=7 if f.rounds.has("east_market") else 4 if f.xp>=2 else 0
-	if ranged: g.combat.harm(g,foe,19+bonus,false)
+	if ranged: g.combat.harm(g,foe,19+bonus,false,"ally",id)
 	else: g.combat.npc_strike(g,id,foe,24+bonus)
 	g.fighter=""
 	return true
@@ -709,14 +720,16 @@ func tick(g,dt):
 	var m=s.market
 	for id in IDS:
 		var a=actor(s,id)
-		if a.get("focus31",100.0)<100 and s.clock>=a.get("spell_ready31",0):
-			a.focus31=minf(100,a.focus31+dt*12)
+		g.party.recover(g,id,a,dt)
 		if id=="xia" and s.joined: continue
 		var f=s.folk[id]
 		a.walk=false
 		if f.mate!="" and partner(g,id)!=f.mate: close_pair(g,id)
 		if id!="xia":
 			for k in ["cd","swing","cast","hurt"]: a[k]=maxf(0,a[k]-dt)
+		if g.tales.held(g,id):
+			elapsed.erase(id)
+			continue
 		if not f.jobs.is_empty() and f.jobs[0]=="meet" and not meeting(g,id):
 			advance(g,f)
 			g.radio.dismiss_invite(id)
@@ -730,6 +743,7 @@ func tick(g,dt):
 			continue
 		elapsed.erase(id)
 		if not guard(g,id,span) and not (f.stance=="wait" and f.until>s.clock): run_job(g,id,span)
+	g.band.tick(g,dt)
 	refresh(g)
 	if s.clock>=m.due:
 		m.due=s.clock+155
@@ -866,7 +880,7 @@ func nearby(g,list):
 	for id in IDS:
 		if id=="xia": continue
 		var pos=actor(s,id).pos
-		if g.in_reach(pos,2.4): list.append(["folk_"+id,("救援" if s.market.team==id and actor(s,id).hp<=0 else "")+tag(id),pos])
+		if g.in_reach(pos,2.4): list.append(["folk_"+id,("救援" if g.party.allied(g,id) and actor(s,id).hp<=0 else "")+tag(id),pos])
 	if s.market.owner=="" and g.in_reach(SEED,2.4): list.append(["guild_seed","采霜籽",SEED])
 	if s.market.patch>0 and not "herb" in s.market.pocket and g.in_reach(PLOT,2.4): list.append(["guild_herb","采药",PLOT])
 

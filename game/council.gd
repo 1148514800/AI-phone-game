@@ -3,6 +3,7 @@ extends RefCounted
 const ORDERS={"assist":"转动绞盘","hold":"原地守位","follow":"回到身边","cover":"攻击威胁","scout":"检查线索","gather":"搜集补给","retreat":"先回驿站","rescue":"救援"}
 const TITLES={"meet_up":"前来会合","push":"赶路","cautious":"谨慎行进","share":"送出干粮","supply":"送粮到火塘","break":"协助破防","screen":"贴身掩护",
 	"survey_stop":"顺道查水槽","gather_stop":"顺道采药","turn_back":"折返休养","decline":"暂缓","talk":"交谈","wait":"原地等候","resume":"继续同行"}
+var parley=preload("res://parley32.gd").new()
 var scan=0.0
 var current=""
 var field_backoff={}
@@ -34,6 +35,7 @@ func priority(g,id):
 	var f=s.folk[id]
 	var a=b.actor(s,id)
 	if a.hp<=0 or f.lost or blocked(g,id) or b.pending.has(id) or not b.viable(g,f): return 0
+	if parley.held(g,id): return parley.rank(g,id)
 	var party=g.party.id(g)==id
 	if not party and f.jobs.is_empty():
 		if s.clock>=f.at and a.hp>=35: return 4
@@ -69,7 +71,7 @@ func dispatch(g,ai,start=""):
 		var f=g.s.folk[id]
 		var rank=priority(g,id)
 		if rank<=0: continue
-		if rank!=4 and g.s.clock<field_backoff.get(id,0): continue
+		if rank not in [4,parley.RANK] and g.s.clock<field_backoff.get(id,0): continue
 		if rank==1 and considered.get(id,[])==[f.trips,f.mission,f.jobs[0]]: continue
 		ranks[id]=rank
 		order.append(id)
@@ -84,7 +86,10 @@ func dispatch(g,ai,start=""):
 			if pool!=null: pool.dispatched()
 			turn(g,id)
 			current=id
-			if f.jobs.is_empty() and g.party.id(g)!=id: g.guild.pending[id]=g.s.clock+10.0
+			if ranks[id]==parley.RANK:
+				parley.mark_sent(g,id)
+				g.guild.pending[id]=g.s.clock+10.0
+			elif f.jobs.is_empty() and g.party.id(g)!=id: g.guild.pending[id]=g.s.clock+10.0
 			if ranks[id]==1: considered[id]=[f.trips,f.mission,f.jobs[0]]
 			field_backoff[id]=g.s.clock+(8.0 if ranks[id]==5 else 18.0)
 			return true
@@ -93,10 +98,11 @@ func dispatch(g,ai,start=""):
 func resolved(g,id,kind,ok):
 	current=""
 	if not ok and g.guild.pending.has(id):
-		if g.s.clock<g.s.folk[id].at or g.s.folk[id].jobs or g.council.blocked(g,id): g.guild.pending.erase(id)
+		if parley.held(g,id) or g.s.clock<g.s.folk[id].at or g.s.folk[id].jobs or g.council.blocked(g,id): g.guild.pending.erase(id)
 		else: g.guild.pending[id]=g.s.clock
 
 func tick(g,ai):
+	if g.s.get("saga",{}).get("dialog",{}): parley.observe(ai)
 	dispatch(g,ai)
 	for id in g.guild.IDS:
 		var f=g.s.folk[id]
@@ -107,6 +113,7 @@ func can_invite(g,id):
 	var f=s.folk[id]
 	var a=g.guild.actor(s,id)
 	if s.p.hp<=0 or s.joined or s.market.team!="" or f.lost or f.mate!="" or blocked(g,id): return false
+	if parley.held(g,id) or s.get("saga",{}).get("team",{}).get("player",false): return false
 	if not g.guild.viable(g,f) or f.met>=s.market.season or a.hp<45 or a.pos.distance_to(s.p.pos)>=18: return false
 	if s.food<g.guild.food_needed(g,id): return false
 	if g.enemy(s.p.pos,6)!=null: return false
@@ -192,7 +199,7 @@ func exchange(g,id,line):
 		if not swap is Dictionary: continue
 		var other=swap.get("对方",b.tag(e.peer))
 		if peer!="" and peer!=other: continue
-		if meals and e.key not in ["east_market","buy","sell"]: continue
+		if meals and e.key not in ["east_market","buy","sell","barter"] and not mentions(e.result,["干粮","行粮","口粮"]): continue
 		return e
 	return {}
 
@@ -247,6 +254,9 @@ func detail(g,id,kind,message):
 	var b=g.guild
 	var s=g.s
 	if id not in b.IDS: return {}
+	var occupied=parley.held(g,id)
+	if occupied and kind!="chat":
+		return parley.context(g,id) if kind=="field" else {}
 	if kind=="plan":
 		if blocked(g,id): return {}
 		var base=b.context(g,id)
@@ -263,7 +273,7 @@ func detail(g,id,kind,message):
 	if kind=="chat": opts.talk="只回应，不改变已经答应的安排"
 	var party=(s.joined and id=="xia") or s.market.team==id
 	var idle=f.jobs.is_empty() and not party
-	var ready=not blocked(g,id) and not f.lost and a.hp>0
+	var ready=not occupied and not blocked(g,id) and not f.lost and a.hp>0
 	if ready and idle and (s.clock>=f.at or (f.trips>0 and s.clock+14>f.at) or kind=="chat"):
 		opts.merge(b.options(g,id))
 	if ready and party and (kind=="chat" or (g.combat.boss.nearby(g)!=null and g.party.together(g,6))):
@@ -341,22 +351,24 @@ func situation(g,id,chat=false):
 	if boss!=null and a.pos.distance_to(boss.pos)<12:
 		engagement={"enemy":g.combat.boss.title(boss),"target":boss.get("focus",""),"phase":2 if g.combat.boss.furious(boss) else 1,"opening":g.combat.boss.open(boss),"ally_hp":a.hp}
 	var destination=f.mission if b.apprentice.away(f) else b.roam.destination(f)
-	return {"life":a.hp,"food":f.rations,"coins":f.coin,"gear":f.tool,"xp":f.xp,"inventory":inventory,"bonds":bonds,
+	var status={"life":a.hp,"food":f.rations,"coins":f.coin,"gear":f.tool,"xp":f.xp,"inventory":inventory,"bonds":bonds,
 		"place":g.map.area(a.pos),"checked_sites":sites,"growth":b.apprentice.facts(g,id),
 		"journey":b.ROUTES[destination] if destination in b.apprentice.ACTIONS else b.roam.describe(f,id),"destination":destination,
 		"engagement":engagement,"recent_outcomes":f.mem.slice(-3).map(event_line),"nearby_people":allies,"actual_partner":b.tag(b.partner(g,id)) if b.partner(g,id)!="" else "无","last_team":team_fact(g,id),"threat":"无" if foe==null else g.combat.boss.title(foe) if foe.get("elite",false) else b.enemy_name(foe),
 		"current":b.state(g,id) if not b.pending.has(id) else "准备路线","route":f.jobs.map(func(job):return b.LABEL[job]),
 		"with_player":s.market.team==id or (id=="xia" and s.joined),"traveller":{"task":"、".join(tasks),"unaccompanied":not s.joined and s.market.team=="","health":s.p.hp,"energy":int(s.energy),"meals":s.food,"distance":int(a.pos.distance_to(s.p.pos))},
 		"medicine":s.market.medicine,"stock":s.camp_stock,"herbs":s.market.herbs,"water":s.garden.mode,"recent":f.brief}
+	return parley.annotate(g,id,status,chat)
 
 func team_fact(g,id):
 	var f=g.s.folk[id]
 	for i in range(f.mem.size()-1,-1,-1):
 		var entry=f.mem[i]
-		if entry.key in ["pair","join","team"]: return entry.result
+		if entry.key in ["pair","join","team","band","rally","split"]: return entry.result
 	return "无结伴记录"
 
 func ground(g,id,choice,line):
+	if choice=="talk" and parley.held(g,id): return line
 	# A seller, neighbour or witness does not become a party member.
 	var b=g.guild
 	var f=g.s.folk[id]
@@ -386,6 +398,11 @@ func log_choice(g,id,kind,choice,source,say):
 	var b=g.guild
 	var f=s.folk[id]
 	var name_=ORDERS.get(choice.trim_prefix("party_"),TITLES.get(choice,b.ROUTES.get(choice,choice)))
+	var social=parley.title(g,choice)
+	if social!="": name_=social
+	if kind=="field" and parley.held(g,id) and s.saga.dialog:
+		var d=s.saga.dialog
+		name_="对"+b.tag(d.b if id==d.a else d.a)+" · "+name_
 	if choice.begins_with("invite_"): name_="邀你去"+b.LABEL[choice.trim_prefix("invite_")]
 	var text=say.left(80)
 	f.brief=name_
@@ -416,6 +433,12 @@ func apply(g,id,choice,say,source,kind):
 	var b=g.guild
 	if id not in b.IDS: return false
 	var f=s.folk[id]
+	if kind=="field" and parley.held(g,id):
+		if not parley.options(g,id).has(choice): return false
+		if not g.tales.answer(g,id,choice,say,source): return false
+		b.pending.erase(id)
+		broadcast(g,id,kind,choice,source,say)
+		return true
 	# A model's own words must reach the dialogue history unchanged.
 	# Conflicting proposals are rejected at validation, never rewritten.
 	if source=="本地": say=ground(g,id,choice,say)
@@ -423,7 +446,8 @@ func apply(g,id,choice,say,source,kind):
 	var c=detail(g,id,kind,"")
 	if c.is_empty() or (choice!="decline" and not c.options.has(choice)): return false
 	var cancelling=false
-	if choice=="decline":
+	if choice=="decline" and kind=="chat" and parley.held(g,id): pass # Player speech cannot answer another traveller.
+	elif choice=="decline":
 		if blocked(g,id): return false
 		if f.jobs and f.jobs[0]=="meet":
 			b.advance(g,f)
@@ -513,6 +537,10 @@ func local_chat(g,id,line):
 	elif ask_trade(clean):
 		var fact=ctx.status.get("last_trade","")
 		text="我记得，"+fact+"。" if fact!="" else "记不清这笔交易了。"
+	elif ctx.status.has("company") and mentions(clean,["跟谁","同行","同伴","队友","带队","领队","组队","队长","你在哪"]):
+		text="这趟由"+ctx.status.company["领队"]+"领队，和我同行的是"+ctx.status.actual_partner+"。"
+	elif ctx.status.get("team_history","")!="" and mentions(clean,["上次","同伴","队友","搭伙","组队","领队","师徒","同行","师傅","跟谁学","谁教"]):
+		text=ctx.status.team_history.left(80)
 	elif experience!="" and ("上次" in clean or "远行" in clean or "去过" in clean or "有什么收获" in clean):
 		text="我"+experience+"。"
 	elif b.roam.destination(f)!="" and ("为什么" in clean or "打算" in clean or "想去" in clean):
