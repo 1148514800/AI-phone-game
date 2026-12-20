@@ -1,0 +1,25 @@
+Desktop Godot, APK SHA256 47320187a3b79e28e8c0ff4f648296fc648991aa34e6d60d24e9980eff97e25d
+Driver SHA256 f47c17594ec9c87d757adf2f9a0aa0664755ff3f8f7c470bd898a279152eb69d
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --headless --main-pack tmp\ph41\branch.zip --script tests/branch.gd
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS No organisation for observer
+PASS Save in idle
+PASS Restored idle
+PASS Save in idle
+PASS Restored idle
+PASS Save in idle
+PASS Restored idle
+BRANCH {"balance":3,"choice":"idle","dividend":17,"groups":[{"done":14,"formed":108.080000000006,"fund":3,"goal":"传书研习","id":1,"last":820.319999999834,"level":5,"members":["shi","mi","xia"],"name":"石径社","paid":9,"reform":363.440000000038},{"done":14,"formed":123.080000000008,"fund":4,"goal":"传书研习","id":2,"last":844.679999999812,"level":5,"members":["tao","wu"],"name":"暖炉团","paid":8,"reform":844.319999999812}],"life":{"contests":3,"departures":0,"people":{"mi":{"apart":859.359999999798,"clue":"","previous":0,"reason":"给种匣封蜡"},"shi":{"apart":0.0,"clue":"","previous":0,"reason":"地脉已练熟，还缺进阶笔记"},"tao":{"apart":0.0,"clue":"","previous":0,"reason":"风刃已练熟，还缺进阶笔记"},"wu":{"apart":0.0,"clue":"","previous":0,"reason":"风刃已练熟，还缺进阶笔记"},"xia":{"apart":0.0,"clue":"","previous":0,"reason":"弄清水闸和地底刻纹的联系"}},"reforms":4,"reports":{},"workshops":1},"orders":{"mi":6,"player":0,"shi":6,"tao":7,"wu":6,"xia":5},"public":394,"seed":71,"shipments":{"book":10,"meal":16,"ore":18,"type":10},"wealth":2622}
+PASS Open player charter with Shi using normal commands
+PASS Save in found
+PASS Restored found
+PASS Save in found
+PASS Restored found
+PASS Save in found
+PASS Restored found
+BRANCH {"balance":3,"choice":"found","dividend":10,"groups":[{"done":5,"formed":0.0,"fund":3,"goal":"通商备粮","id":1,"last":513.440000000113,"level":3,"members":["player"],"name":"旅人团","paid":2},{"done":13,"formed":123.080000000008,"fund":2,"goal":"传书研习","id":2,"last":881.759999999778,"level":5,"members":["tao","wu"],"name":"暖炉团","paid":8,"reform":844.319999999812}],"life":{"contests":3,"departures":1,"people":{"mi":{"apart":0.0,"clue":"","previous":0,"reason":"冰锥已练熟，还缺进阶笔记"},"shi":{"apart":0.0,"clue":"","previous":1,"reason":"地脉已练熟，还缺进阶笔记"},"tao":{"apart":0.0,"clue":"","previous":0,"reason":"风刃已练熟，还缺进阶笔记"},"wu":{"apart":0.0,"clue":"","previous":0,"reason":"风刃已练熟，还缺进阶笔记"},"xia":{"apart":0.0,"clue":"","previous":0,"reason":"弄清水闸和地底刻纹的联系"}},"reforms":3,"reports":{},"workshops":1},"orders":{"mi":5,"player":0,"shi":6,"tao":7,"wu":6,"xia":5},"public":390,"seed":71,"shipments":{"book":8,"meal":20,"ore":16,"type":8},"wealth":2622}
+PASS Same seed, different actual membership
+PASS Founder role never counts as personal delivery
+PASS branching worlds

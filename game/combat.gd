@@ -25,7 +25,7 @@ func _effect(s, kind, pos, span, ray=Vector2.ZERO):
 # NPCs on their own may fight ordinary enemies, never finish a bounty or
 # steal the first encounter. Apply the same filter to every collateral hit.
 func _eligible(m,solo):
-	return m.hp>0 and not (solo and (m.get("elite",false) or m.get("starter",false) or m.id in ["briar","spectrum"]))
+	return m.hp>0 and not (solo and (m.get("elite",false) or m.get("starter",false) or m.id in ["briar","spectrum","nightglass"]))
 
 func _target(g, at, reach, skip=[], favor_wet=false, solo=false):
 	var pick=null
@@ -549,7 +549,7 @@ func hostile(g,m,dt):
 		if m.stomp<=0: _stomp(g,m)
 		return
 	var a=boss.pick(g,m)
-	if not elite and not starter and m.id!="briar":
+	if not elite and not starter and m.id not in ["briar","nightglass"]:
 		for person in g.guild.contacts(g):
 			if person.hp<=0 or person.pos.y>106: continue
 			if m.pos.distance_squared_to(person.pos)<minf(40.0,m.pos.distance_squared_to(a.pos)): a=person

@@ -1,0 +1,23 @@
+Desktop fixture using positioning. APK SHA-256 47320187a3b79e28e8c0ff4f648296fc648991aa34e6d60d24e9980eff97e25d
+Driver SHA-256 db689a7c3697939f1f1a6aa6f3b0c76f2b58d5a9d7c27b101a1d021167423d42
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --headless --main-pack tmp\ph41\alternate.zip --script tests/alternate.gd --quit-after 200
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Available tree
+PASS Alternate tree
+PASS Available mirror
+PASS Alternate mirror
+PASS Available choir
+PASS Alternate choir
+PASS Available lamp
+PASS Alternate lamp
+PASS No enemy, actual payments
+PASS Entrust letter to merchants
+PASS Choice is final
+PASS Water restored at lamp
+PASS Water restored at mirror
+PASS Water restored at tree
+PASS Water restored at choir
+PASS Letter and trade effects restored
+ALTERNATE checks=16 failed=0

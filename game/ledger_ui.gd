@@ -310,7 +310,7 @@ func order_detail(ui,o,job):
 	ui.icon(o+Vector2(316,229),"dash",0.64,JADE)
 	ui.draw_line(o+Vector2(24,296),o+Vector2(616,296),RULE,2)
 	var desc="货值 %d 灯铢由商号支付，交货后领运费。"%job.price
-	var tip="到发货处取货，再沿路线送达。"
+	var tip="取货限 150 秒，送货限 240 秒，超时自动退单。"
 	var member=g.society.org(g,"player")
 	var active=g.society.assignment(g,"player")
 	var primary=["承接并追踪  ›","take_"+str(job.id)]
@@ -340,7 +340,9 @@ func order_detail(ui,o,job):
 		primary=other
 		other=["我的运单","row_"+str(active.id)] if active else ["小队委托","saga"]
 	elif member and job.fee>=2:
-		tip="本单运费将拨 1 灯铢给"+member.name+"，你得 %d 灯铢。"%(job.fee-1)
+		tip=member.name+"留1铢，你得%d铢 · 取货150秒，送货240秒"%(job.fee-1)
+	if own:
+		desc+="   %d 秒后自动退单"%b.left(g,job)
 	ui.text(o+Vector2(29,335),desc,23,ui.PAPER,false,false,584)
 	ui.text(o+Vector2(29,382),hint if hint else tip,21,JADE,false,false,584)
 	ui.button(o+Vector2(136,452),222,other[0],"ledger_"+other[1] if other[1]!="saga" else "saga",false,68)
@@ -546,14 +548,15 @@ func careers(ui,o):
 	for j in target:
 		var width=520.0/target
 		ui.box(Rect2(x+Vector2(162+width*j,135),Vector2(width-7,8)),JADE if j<v.progress(g,who) else ui.INK,4)
-	ui.text(x+Vector2(30,193),"所属行会    "+(org.name if org else "尚未入会"),23,GOLD)
-	ui.text(x+Vector2(393,193),"累计运费收入  %d 灯铢"%g.s.society.earned.get(who,0),21,GOLD,false,false,284)
-	ui.text(x+Vector2(30,241),"行程 %d 次     交付 %d 单     法术 %d 种     灯铢 %d"%[f.trips,g.s.society.trips.get(who,0),f.study.skills.size(),f.study.credit],22,ui.PAPER,false,false,660)
-	ui.draw_line(x+Vector2(30,277),x+Vector2(684,277),RULE,2)
+	ui.text(x+Vector2(30,183),org.name+"  ·  "+org.goal if org else "尚未入会",23,GOLD,false,false,345)
+	ui.text(x+Vector2(393,183),"累计运费收入  %d 灯铢"%g.s.society.earned.get(who,0),21,GOLD,false,false,284)
+	ui.text(x+Vector2(30,225),"行程 %d 次     交付 %d 单     法术 %d 种     灯铢 %d"%[f.trips,g.s.society.trips.get(who,0),f.study.skills.size(),f.study.credit],22,ui.PAPER,false,false,660)
+	ui.draw_line(x+Vector2(30,257),x+Vector2(684,257),RULE,2)
 	var p=g.guild.actor(g.s,who).pos
-	ui.text(x+Vector2(30,319),g.map.area(p)+"    /    "+g.guild.state(g,who)+"    ·    离你 %d 步"%ceili(ui.p.distance_to(p)),22,JADE)
-	var goal=f.mem.back().result if f.mem else g.guild.PEOPLE[who][2]
-	ui.text(x+Vector2(30,371),route_line(g,job) if job else goal,22,ui.PAPER,false,false,657)
+	ui.text(x+Vector2(30,290),g.map.area(p)+"    /    "+g.guild.state(g,who)+"    ·    离你 %d 步"%ceili(ui.p.distance_to(p)),22,JADE)
+	ui.text(x+Vector2(30,331),"心念  ·  "+g.society.life.line(g,who),22,GOLD,false,false,657)
+	var latest=f.mem.back().result if f.mem else "在驿站歇脚，准备动身"
+	ui.text(x+Vector2(30,372),route_line(g,job) if job else latest.left(41),21,ui.PAPER,false,false,657)
 	ui.button(x+Vector2(175,451),298,"人物详情  ›","folk_"+who,false,66)
 	if job: ui.button(x+Vector2(515,451),344,"查看承运单  ›","ledger_row_"+str(job.id),true,66)
 	else: ui.button(x+Vector2(515,451),344,"查看行会纪事  ›","ledger_news",true,66)

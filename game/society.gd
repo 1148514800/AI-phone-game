@@ -5,6 +5,7 @@ const NPC=["shi","mi","wu","xia","tao"]
 const WHO=["shi","mi","wu","xia","tao","player"]
 const BANNER={"shi":"石径社","mi":"青芽团","wu":"远羽团","xia":"星尺社","tao":"暖炉团","player":"旅人团"}
 const AIM={"venture":"护路清障","trade":"通商备粮","research":"传书研习"}
+var life=preload("res://life41.gd").new()
 var elapsed={}
 var next_scan=0.0
 var who_to_order={}
@@ -23,6 +24,7 @@ func setup(g):
 			q.solo[id]=-1
 		s.society=q
 		q.base=wealth(g)
+	life.setup(g)
 	refresh(g)
 
 func refresh(g):
@@ -118,11 +120,16 @@ func enroll(g,c,id):
 	if id!="player": g.guild.remember(g,id,"charter","接受邀请加入"+c.name,leader)
 	if leader!="player": g.guild.remember(g,leader,"charter",g.guild.tag(id)+"加入"+c.name,id)
 
-func exit_org(g,c,id):
+func exit_org(g,c,id,reason=""):
 	var q=g.s.society
 	c.members.erase(id)
 	q.joined[id]=g.s.clock+65.0
-	entry(g,g.guild.tag(id)+"离开"+c.name)
+	entry(g,g.guild.tag(id)+"离开"+c.name+(" · "+reason if reason else ""))
+	if id!="player":
+		q.life.departures+=1
+		q.life.people[id].apart=0.0
+		q.life.people[id].previous=c.id
+		g.guild.remember(g,id,"leave","离开"+c.name+" · "+reason)
 	if not c.members:
 		purse(g,id).credit+=c.fund
 		q.groups.erase(c)
@@ -157,12 +164,21 @@ func on_party(g,ids):
 				award(g,c)
 				credited.append(c.id)
 		elif id!="player" and g.s.clock>=g.s.society.joined[id]: solo.append(id)
-	if solo.size()<2: return
-	var a=solo[0]
-	var b=solo[1]
-	if g.s.folk[a].trust.get(b,0)<1 or g.s.folk[b].trust.get(a,0)<1: return
-	var c=create(g,a)
-	if welcome(g,c,b): enroll(g,c,b)
+	for id in solo.duplicate():
+		var chosen={}
+		var top=5
+		for peer in ids:
+			var c=org(g,peer)
+			if peer=="player" or not c or c.members[0]=="player" or c.members.size()>=3 or not welcome(g,c,id): continue
+			if c.id==g.s.society.life.people[id].previous and c.goal!=AIM[g.s.careers[id].focus]: continue
+			var score=life.affinity(g,id,peer)+int(c.goal==AIM[g.s.careers[id].focus])*2
+			if score>top:
+				top=score
+				chosen=c
+		if chosen:
+			enroll(g,chosen,id)
+			solo.erase(id)
+	if solo.size()>=2: life.found_pair(g,solo)
 
 func accept(g,id):
 	if id not in NPC: return false
@@ -206,8 +222,7 @@ func helper(g,id):
 			peer=x
 	return peer
 
-func bid(g,id):
-	if not eligible(g,id): return false
+func preferred(g,id):
 	var s=g.s
 	var pick={}
 	var top=-10000
@@ -215,12 +230,20 @@ func bid(g,id):
 	for o in s.econ.orders:
 		if o.stage!="open": continue
 		var n=o.fee*3-unit.pos.distance_to(g.supply.SITES[o.src])*.18+clampf((s.clock-o.since)*0.12,0,40)
-		if g.council.vocation.focus(g,id)=="research" and o.good=="book": n+=8
+		if g.council.vocation.focus(g,id)=="research" and o.good=="book": n+=14
+		if o.good==life.SPECIAL[id]: n+=5
+		if s.econ.shops[o.dst].stock[o.good]==0: n+=4
 		if org(g,id).get("goal","")=="传书研习" and o.good in ["type","book"]: n+=6
 		if id=="tao" and o.good=="meal": n+=8
 		if n>top:
 			top=n
 			pick=o
+	return pick
+
+func bid(g,id):
+	if not eligible(g,id): return false
+	var s=g.s
+	var pick=preferred(g,id)
 	if not pick: return false
 	var group_ids=[id]
 	var second=helper(g,id)
@@ -269,6 +292,7 @@ func pay(g,o):
 			g.guild.remember(g,id,"convoy","与"+g.guild.tag(other)+"合运"+g.supply.GOODS[o.good],other,1)
 		g.guild.remember(g,id,"shipping","送达"+g.supply.NAMES[o.dst]+"，实收%d灯铢"%value)
 	if c: award(g,c)
+	life.unpack(g,o)
 	var receipt={"id":o.id,"at":s.clock,"crew":o.crew.duplicate(),"src":o.src,"dst":o.dst,"qty":o.qty,"good":o.good,
 		"price":o.price,"fee":o.fee,"cut":cut,"payout":rewards,"group":c.get("name","")}
 	q.contracts.push_front(receipt)
@@ -380,44 +404,40 @@ func _join_at_inn(g):
 	var s=g.s
 	var q=s.society
 	for c in q.groups.duplicate():
+		life.review(g,c)
 		for id in c.members.duplicate():
 			if id=="player" or g.tales.held(g,id) or s.clock<q.joined[id]+120 or not g.tales.at_rest(g,id): continue
 			var f=s.folk[id]
-			var at_odds=c.members.any(func(peer):return peer!=id and f.trust.get(peer,0)<=-2)
-			var inactive=s.clock-c.last>310 and c.goal!=AIM.get(g.council.vocation.focus(g,id))
-			if at_odds or inactive:
-				exit_org(g,c,id)
+			var reason=life.parting(g,c,id)
+			if reason:
+				exit_org(g,c,id,reason)
 				continue
 			if f.study.credit>=6 and c.fund<c.members.size() and c.done>0:
 				f.study.credit-=1
 				c.fund+=1
 				entry(g,g.guild.tag(id)+"缴 1 灯铢入"+c.name)
-		if not c.members or c.members[0]=="player" or c.members.size()>=3: continue
-		var lead=c.members[0]
-		if not g.tales.at_rest(g,lead) or busy(g,lead): continue
-		for id in NPC:
-			if s.clock<q.joined[id] or not g.tales.at_rest(g,id) or not welcome(g,c,id): continue
+	# Resting visitors compare *all* accessible charters before joining.
+	var free_ids=NPC.filter(func(id):return not org(g,id) and q.joined[id]<=s.clock and not g.tales.held(g,id) and g.tales.at_rest(g,id))
+	for id in free_ids.duplicate():
+		var best=4
+		var chosen={}
+		for c in q.groups:
+			var lead=c.members[0]
+			if lead=="player" or c.members.size()>=3 or not welcome(g,c,id): continue
+			if not g.tales.at_rest(g,lead) or g.tales.held(g,lead): continue
 			var a=g.guild.actor(s,id)
 			var b=g.guild.actor(s,lead)
 			if a.pos.distance_to(b.pos)>6 or not g.clear(a.pos,b.pos): continue
-			if c.goal==AIM.get(g.council.vocation.focus(g,id)) or s.folk[id].trust.get(lead,0)>0:
-				enroll(g,c,id)
-				break
-	# Adventurers who keep meeting while pursuing compatible goals may
-	# establish a second, independent company even without an expedition.
-	var free_ids=NPC.filter(func(id):return g.tales.at_rest(g,id) and not org(g,id) and q.joined[id]<=s.clock)
-	for a in free_ids:
-		for b in free_ids:
-			if a==b: continue
-			var x=g.guild.actor(s,a)
-			var y=g.guild.actor(s,b)
-			if x.pos.distance_to(y.pos)>6 or not g.clear(x.pos,y.pos): continue
-			var affinity=s.folk[a].trust.get(b,0)+s.folk[b].trust.get(a,0)
-			if affinity<=0 and g.council.vocation.focus(g,a)!=g.council.vocation.focus(g,b): continue
-			if s.folk[a].trust.get(b,0)<0 or s.folk[b].trust.get(a,0)<0: continue
-			var c=create(g,a)
-			if welcome(g,c,b): enroll(g,c,b)
-			return
+			var same=c.goal==AIM[s.careers[id].focus]
+			if c.id==q.life.people[id].previous and not same: continue
+			var score=life.affinity(g,id,lead)+int(same)*2
+			if score<=best: continue
+			chosen=c
+			best=score
+		if chosen:
+			enroll(g,chosen,id)
+			free_ids.erase(id)
+	if free_ids.size()>=2: life.found_pair(g,free_ids)
 
 func _upkeep(g):
 	var s=g.s
@@ -444,14 +464,24 @@ func _dispatch(g):
 		if not eligible(g,id): continue
 		var c=org(g,id)
 		var f=s.folk[id]
-		var priority=4 if g.council.vocation.focus(g,id)=="trade" else 0
+		var priority=5 if g.council.vocation.focus(g,id)=="trade" else 0
 		if c and c.goal==AIM.trade: priority+=2
 		if f.study.credit<3: priority+=2
-		priority-=s.society.trips[id]
-		ready.append([id,priority])
+		var offer=preferred(g,id)
+		if offer.good=="book" and s.careers[id].focus=="research": priority+=6
+		if offer.good==life.SPECIAL[id]: priority+=2
+		priority+=minf(4,(s.clock-s.society.next[id])/45.0)
+		ready.append([id,priority,offer.id])
 	if not ready: return
 	ready.sort_custom(func(a,b):return a[1]>b[1])
-	bid(g,ready[0][0])
+	var winner=ready[0][0]
+	if not bid(g,winner): return
+	var order=assignment(g,winner)
+	for row in ready.slice(1):
+		if row[2]!=order.id or row[0] in order.crew: continue
+		if org(g,winner) and row[0] in org(g,winner).members: continue
+		life.contest(g,order,winner,row[0])
+		break
 
 func _settle(g,o,success):
 	var s=g.s
@@ -626,7 +656,7 @@ static func valid(s):
 			if not s.get("market") is Dictionary or not s.get("folk") is Dictionary or s.market.get("team")==id or id=="xia" and s.joined: return false
 			var f=s.folk.get(id)
 			if not f is Dictionary or f.get("jobs")!=[] or f.get("mate")!="": return false
-	return true
+	return preload("res://life41.gd").valid(s)
 
 static func stamp(n):
 	return typeof(n) in [TYPE_FLOAT,TYPE_INT] and is_finite(n) and n>=0

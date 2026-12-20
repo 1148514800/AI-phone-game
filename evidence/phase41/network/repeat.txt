@@ -1,0 +1,463 @@
+Parallel runs (4 workers, local Mock only)
+5b0daae054ba1fdf3d53f2ec5ca4322c7b20ae8d76096876bfb3a2e10e05881a  game/ai.gd
+4e88f50402faf57430447b506132fbdb749b250045021408964f9d545687250f  game/request_pool.gd
+91e2aac5d1b9912744b1e01f1dff5657278aaa98a520d27ad6e33d31111356b2  game/tests/network_test.gd
+ac68f8c53ea548011b9a695cc4f752b937f6bc3578f8580d000e99d36e822629  game/tests/race41_test.gd
+b1b48c714414e5dad59d4e1eab711c49d9e97399d8b84a02b5c08e728e9fb810  tools/race41.py
+5a246f8c7e98694acc6c274923ba9a29a61d5b7bba69e18ee11f00b598142c82  gateway/app.py
+
+normal  start=2026-12-20T21:10:33.494598+08:00  finish=2026-12-20T21:10:53.738006+08:00  exit=0
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --headless --path game --script tests/network_test.gd
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS real party formed using isolated save
+Normal Mock delay_ms=350
+PASS four Uvicorn Mock endpoints listening on loopback
+PASS reject URL credentials, plain HTTP, provider key and header injection
+PASS bad account rejected before plan
+PASS authenticated mock handshake
+PASS invalid replacement preserves last connection
+PASS cancel pending handshake
+PASS HTTP response cached while paused, world untouched
+PASS wrong JSON types rejected in all ten response fields
+PASS mock cannot self-label as cloud
+PASS isolated usage validator binds typed counters to exact request
+PASS normal Chinese allowed, fabricated handoff blocked
+PASS genuine questions about progress pass local filtering
+PASS counterfeit settlement and markup cannot piggyback on questions
+PASS resume consumes exactly one intent
+PASS companion reached valve, turned handle and opened bridge
+PASS arm cancellation probe
+PASS automatic event cannot preempt explicit chat
+PASS request still pending before cancellation
+PASS HTTP 409 busy while cancelled actor still running, no order applied
+PASS gateway completed cancelled work and released actor (388 ms)
+PASS in-flight cancellation
+PASS reload drops queued intent
+PASS revalidation preserves newer local order
+PASS illegal action
+PASS wrong version
+PASS timeout with active movement and save (7534 ms)
+PASS connection refused, current plan preserved
+PASS offline questions and negations never issue orders
+PASS offline local rule action
+PASS automatic decline retains plan for eight game seconds
+PASS real-time event cooldown prevents repeated requests
+PASS manual chat bypasses event cooldown
+PASS manual command accepted during cooldown
+PASS stale scout target is rejected
+PASS Mock scout proposal triggers plan but not receipt
+PASS Mock scout real path, evidence and restart
+PASS stale gather target is rejected
+PASS Mock gather proposal triggers plan but not receipt
+PASS Mock gather real path, evidence and restart
+PASS cover plan does not inflict damage before local execution
+PASS Mock cover inflicts real damage and records event
+PASS request goal changes from water investigation to active bounty
+PASS Mock subprocesses closed
+Mock only, no live model. Failures: 0
+
+slow  start=2026-12-20T21:10:33.494874+08:00  finish=2026-12-20T21:11:00.551604+08:00  exit=0
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --headless --path game --script tests/network_test.gd -- slow
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS real party formed using isolated save
+Normal Mock delay_ms=1040
+PASS four Uvicorn Mock endpoints listening on loopback
+PASS reject URL credentials, plain HTTP, provider key and header injection
+PASS bad account rejected before plan
+PASS authenticated mock handshake
+PASS invalid replacement preserves last connection
+PASS cancel pending handshake
+PASS HTTP response cached while paused, world untouched
+PASS wrong JSON types rejected in all ten response fields
+PASS mock cannot self-label as cloud
+PASS isolated usage validator binds typed counters to exact request
+PASS normal Chinese allowed, fabricated handoff blocked
+PASS genuine questions about progress pass local filtering
+PASS counterfeit settlement and markup cannot piggyback on questions
+PASS resume consumes exactly one intent
+PASS companion reached valve, turned handle and opened bridge
+PASS arm cancellation probe
+PASS automatic event cannot preempt explicit chat
+PASS request still pending before cancellation
+PASS HTTP 409 busy while cancelled actor still running, no order applied
+PASS gateway completed cancelled work and released actor (1097 ms)
+PASS in-flight cancellation
+PASS reload drops queued intent
+PASS revalidation preserves newer local order
+PASS illegal action
+PASS wrong version
+PASS timeout with active movement and save (7534 ms)
+PASS connection refused, current plan preserved
+PASS offline questions and negations never issue orders
+PASS offline local rule action
+PASS automatic decline retains plan for eight game seconds
+PASS real-time event cooldown prevents repeated requests
+PASS manual chat bypasses event cooldown
+PASS manual command accepted during cooldown
+PASS stale scout target is rejected
+PASS Mock scout proposal triggers plan but not receipt
+PASS Mock scout real path, evidence and restart
+PASS stale gather target is rejected
+PASS Mock gather proposal triggers plan but not receipt
+PASS Mock gather real path, evidence and restart
+PASS cover plan does not inflict damage before local execution
+PASS Mock cover inflicts real damage and records event
+PASS request goal changes from water investigation to active bounty
+PASS Mock subprocesses closed
+Mock only, no live model. Failures: 0
+
+race0  start=2026-12-20T21:10:33.495056+08:00  finish=2026-12-20T21:10:39.655412+08:00  exit=0
+python -B tools/race41.py
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Isolated paired journey persisted
+PASS Loopback mock handshake
+PASS Legacy reply valid before reload
+PASS Identical slot and plan cannot inherit a cached order
+PASS Two HTTP flights and a waiting message
+PASS Both original dialogue offers valid
+PASS Reload drops both replies and queued text without signalling the new council
+PASS Round 0 old order arrived
+PASS Round 0 switch away, reload and send
+PASS Round 0 stale callback cannot claim the new flight
+PASS Round 0 new HTTP order wins
+PASS Round 0 exactly one resolution
+PASS Round 1 old order arrived
+PASS Round 1 switch away, reload and send
+PASS Round 1 stale callback cannot claim the new flight
+PASS Round 1 newer local order wins
+PASS Round 1 exactly one resolution
+PASS Round 2 old order arrived
+PASS Round 2 switch away, reload and send
+PASS Round 2 stale callback cannot claim the new flight
+PASS Round 2 new HTTP order wins
+PASS Round 2 exactly one resolution
+PASS Round 3 old order arrived
+PASS Round 3 switch away, reload and send
+PASS Round 3 stale callback cannot claim the new flight
+PASS Round 3 newer local order wins
+PASS Round 3 exactly one resolution
+PASS Round 4 old order arrived
+PASS Round 4 switch away, reload and send
+PASS Round 4 stale callback cannot claim the new flight
+PASS Round 4 new HTTP order wins
+PASS Round 4 exactly one resolution
+PASS Round 5 old order arrived
+PASS Round 5 switch away, reload and send
+PASS Round 5 stale callback cannot claim the new flight
+PASS Round 5 newer local order wins
+PASS Round 5 exactly one resolution
+PASS background both lanes received by server and three queued
+PASS Background releases each lane once and drops queued messages
+PASS Both cancelled server handlers finished during pause
+PASS Foreground retains the paused save and no late delivery
+PASS load both lanes received by server and three queued
+PASS 5000 excess requests bounded while both actors held
+PASS Five travellers answered once each after saturation
+PASS Slow request dispatched
+PASS Local order persists during slow transfer
+PASS Slow reply cannot roll back save (1101 ms, 67 frames)
+PASS Socket closed after POST preserves the current order
+PASS Explicit retry reaches recovered service
+PASS Recovered service applies only the new order
+RACE41 failures=0
+
+Mock POST counts {'order': 14, 'orphan': 2, 'background': 2, 'load': 5, 'slow': 1, 'drop': 1} unique 25 errors []
+PASS Race41 loopback only
+
+race1  start=2026-12-20T21:10:33.495177+08:00  finish=2026-12-20T21:10:39.420411+08:00  exit=0
+python -B tools/race41.py
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Isolated paired journey persisted
+PASS Loopback mock handshake
+PASS Legacy reply valid before reload
+PASS Identical slot and plan cannot inherit a cached order
+PASS Two HTTP flights and a waiting message
+PASS Both original dialogue offers valid
+PASS Reload drops both replies and queued text without signalling the new council
+PASS Round 0 old order arrived
+PASS Round 0 switch away, reload and send
+PASS Round 0 stale callback cannot claim the new flight
+PASS Round 0 new HTTP order wins
+PASS Round 0 exactly one resolution
+PASS Round 1 old order arrived
+PASS Round 1 switch away, reload and send
+PASS Round 1 stale callback cannot claim the new flight
+PASS Round 1 newer local order wins
+PASS Round 1 exactly one resolution
+PASS Round 2 old order arrived
+PASS Round 2 switch away, reload and send
+PASS Round 2 stale callback cannot claim the new flight
+PASS Round 2 new HTTP order wins
+PASS Round 2 exactly one resolution
+PASS Round 3 old order arrived
+PASS Round 3 switch away, reload and send
+PASS Round 3 stale callback cannot claim the new flight
+PASS Round 3 newer local order wins
+PASS Round 3 exactly one resolution
+PASS Round 4 old order arrived
+PASS Round 4 switch away, reload and send
+PASS Round 4 stale callback cannot claim the new flight
+PASS Round 4 new HTTP order wins
+PASS Round 4 exactly one resolution
+PASS Round 5 old order arrived
+PASS Round 5 switch away, reload and send
+PASS Round 5 stale callback cannot claim the new flight
+PASS Round 5 newer local order wins
+PASS Round 5 exactly one resolution
+PASS background both lanes received by server and three queued
+PASS Background releases each lane once and drops queued messages
+PASS Both cancelled server handlers finished during pause
+PASS Foreground retains the paused save and no late delivery
+PASS load both lanes received by server and three queued
+PASS 5000 excess requests bounded while both actors held
+PASS Five travellers answered once each after saturation
+PASS Slow request dispatched
+PASS Local order persists during slow transfer
+PASS Slow reply cannot roll back save (1108 ms, 63 frames)
+PASS Socket closed after POST preserves the current order
+PASS Explicit retry reaches recovered service
+PASS Recovered service applies only the new order
+RACE41 failures=0
+
+Mock POST counts {'order': 14, 'orphan': 2, 'background': 2, 'load': 5, 'slow': 1, 'drop': 1} unique 25 errors []
+PASS Race41 loopback only
+
+race2  start=2026-12-20T21:10:39.421522+08:00  finish=2026-12-20T21:10:45.042005+08:00  exit=0
+python -B tools/race41.py
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Isolated paired journey persisted
+PASS Loopback mock handshake
+PASS Legacy reply valid before reload
+PASS Identical slot and plan cannot inherit a cached order
+PASS Two HTTP flights and a waiting message
+PASS Both original dialogue offers valid
+PASS Reload drops both replies and queued text without signalling the new council
+PASS Round 0 old order arrived
+PASS Round 0 switch away, reload and send
+PASS Round 0 stale callback cannot claim the new flight
+PASS Round 0 new HTTP order wins
+PASS Round 0 exactly one resolution
+PASS Round 1 old order arrived
+PASS Round 1 switch away, reload and send
+PASS Round 1 stale callback cannot claim the new flight
+PASS Round 1 newer local order wins
+PASS Round 1 exactly one resolution
+PASS Round 2 old order arrived
+PASS Round 2 switch away, reload and send
+PASS Round 2 stale callback cannot claim the new flight
+PASS Round 2 new HTTP order wins
+PASS Round 2 exactly one resolution
+PASS Round 3 old order arrived
+PASS Round 3 switch away, reload and send
+PASS Round 3 stale callback cannot claim the new flight
+PASS Round 3 newer local order wins
+PASS Round 3 exactly one resolution
+PASS Round 4 old order arrived
+PASS Round 4 switch away, reload and send
+PASS Round 4 stale callback cannot claim the new flight
+PASS Round 4 new HTTP order wins
+PASS Round 4 exactly one resolution
+PASS Round 5 old order arrived
+PASS Round 5 switch away, reload and send
+PASS Round 5 stale callback cannot claim the new flight
+PASS Round 5 newer local order wins
+PASS Round 5 exactly one resolution
+PASS background both lanes received by server and three queued
+PASS Background releases each lane once and drops queued messages
+PASS Both cancelled server handlers finished during pause
+PASS Foreground retains the paused save and no late delivery
+PASS load both lanes received by server and three queued
+PASS 5000 excess requests bounded while both actors held
+PASS Five travellers answered once each after saturation
+PASS Slow request dispatched
+PASS Local order persists during slow transfer
+PASS Slow reply cannot roll back save (1112 ms, 67 frames)
+PASS Socket closed after POST preserves the current order
+PASS Explicit retry reaches recovered service
+PASS Recovered service applies only the new order
+RACE41 failures=0
+
+Mock POST counts {'order': 14, 'orphan': 2, 'background': 2, 'load': 5, 'slow': 1, 'drop': 1} unique 25 errors []
+PASS Race41 loopback only
+
+race3  start=2026-12-20T21:10:39.658106+08:00  finish=2026-12-20T21:10:45.244711+08:00  exit=0
+python -B tools/race41.py
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Isolated paired journey persisted
+PASS Loopback mock handshake
+PASS Legacy reply valid before reload
+PASS Identical slot and plan cannot inherit a cached order
+PASS Two HTTP flights and a waiting message
+PASS Both original dialogue offers valid
+PASS Reload drops both replies and queued text without signalling the new council
+PASS Round 0 old order arrived
+PASS Round 0 switch away, reload and send
+PASS Round 0 stale callback cannot claim the new flight
+PASS Round 0 new HTTP order wins
+PASS Round 0 exactly one resolution
+PASS Round 1 old order arrived
+PASS Round 1 switch away, reload and send
+PASS Round 1 stale callback cannot claim the new flight
+PASS Round 1 newer local order wins
+PASS Round 1 exactly one resolution
+PASS Round 2 old order arrived
+PASS Round 2 switch away, reload and send
+PASS Round 2 stale callback cannot claim the new flight
+PASS Round 2 new HTTP order wins
+PASS Round 2 exactly one resolution
+PASS Round 3 old order arrived
+PASS Round 3 switch away, reload and send
+PASS Round 3 stale callback cannot claim the new flight
+PASS Round 3 newer local order wins
+PASS Round 3 exactly one resolution
+PASS Round 4 old order arrived
+PASS Round 4 switch away, reload and send
+PASS Round 4 stale callback cannot claim the new flight
+PASS Round 4 new HTTP order wins
+PASS Round 4 exactly one resolution
+PASS Round 5 old order arrived
+PASS Round 5 switch away, reload and send
+PASS Round 5 stale callback cannot claim the new flight
+PASS Round 5 newer local order wins
+PASS Round 5 exactly one resolution
+PASS background both lanes received by server and three queued
+PASS Background releases each lane once and drops queued messages
+PASS Both cancelled server handlers finished during pause
+PASS Foreground retains the paused save and no late delivery
+PASS load both lanes received by server and three queued
+PASS 5000 excess requests bounded while both actors held
+PASS Five travellers answered once each after saturation
+PASS Slow request dispatched
+PASS Local order persists during slow transfer
+PASS Slow reply cannot roll back save (1112 ms, 67 frames)
+PASS Socket closed after POST preserves the current order
+PASS Explicit retry reaches recovered service
+PASS Recovered service applies only the new order
+RACE41 failures=0
+
+Mock POST counts {'order': 14, 'orphan': 2, 'background': 2, 'load': 5, 'slow': 1, 'drop': 1} unique 25 errors []
+PASS Race41 loopback only
+
+race4  start=2026-12-20T21:10:45.051624+08:00  finish=2026-12-20T21:10:50.356872+08:00  exit=0
+python -B tools/race41.py
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Isolated paired journey persisted
+PASS Loopback mock handshake
+PASS Legacy reply valid before reload
+PASS Identical slot and plan cannot inherit a cached order
+PASS Two HTTP flights and a waiting message
+PASS Both original dialogue offers valid
+PASS Reload drops both replies and queued text without signalling the new council
+PASS Round 0 old order arrived
+PASS Round 0 switch away, reload and send
+PASS Round 0 stale callback cannot claim the new flight
+PASS Round 0 new HTTP order wins
+PASS Round 0 exactly one resolution
+PASS Round 1 old order arrived
+PASS Round 1 switch away, reload and send
+PASS Round 1 stale callback cannot claim the new flight
+PASS Round 1 newer local order wins
+PASS Round 1 exactly one resolution
+PASS Round 2 old order arrived
+PASS Round 2 switch away, reload and send
+PASS Round 2 stale callback cannot claim the new flight
+PASS Round 2 new HTTP order wins
+PASS Round 2 exactly one resolution
+PASS Round 3 old order arrived
+PASS Round 3 switch away, reload and send
+PASS Round 3 stale callback cannot claim the new flight
+PASS Round 3 newer local order wins
+PASS Round 3 exactly one resolution
+PASS Round 4 old order arrived
+PASS Round 4 switch away, reload and send
+PASS Round 4 stale callback cannot claim the new flight
+PASS Round 4 new HTTP order wins
+PASS Round 4 exactly one resolution
+PASS Round 5 old order arrived
+PASS Round 5 switch away, reload and send
+PASS Round 5 stale callback cannot claim the new flight
+PASS Round 5 newer local order wins
+PASS Round 5 exactly one resolution
+PASS background both lanes received by server and three queued
+PASS Background releases each lane once and drops queued messages
+PASS Both cancelled server handlers finished during pause
+PASS Foreground retains the paused save and no late delivery
+PASS load both lanes received by server and three queued
+PASS 5000 excess requests bounded while both actors held
+PASS Five travellers answered once each after saturation
+PASS Slow request dispatched
+PASS Local order persists during slow transfer
+PASS Slow reply cannot roll back save (1105 ms, 67 frames)
+PASS Socket closed after POST preserves the current order
+PASS Explicit retry reaches recovered service
+PASS Recovered service applies only the new order
+RACE41 failures=0
+
+Mock POST counts {'order': 14, 'orphan': 2, 'background': 2, 'load': 5, 'slow': 1, 'drop': 1} unique 25 errors []
+PASS Race41 loopback only
+
+race5  start=2026-12-20T21:10:45.256815+08:00  finish=2026-12-20T21:10:50.541935+08:00  exit=0
+python -B tools/race41.py
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Isolated paired journey persisted
+PASS Loopback mock handshake
+PASS Legacy reply valid before reload
+PASS Identical slot and plan cannot inherit a cached order
+PASS Two HTTP flights and a waiting message
+PASS Both original dialogue offers valid
+PASS Reload drops both replies and queued text without signalling the new council
+PASS Round 0 old order arrived
+PASS Round 0 switch away, reload and send
+PASS Round 0 stale callback cannot claim the new flight
+PASS Round 0 new HTTP order wins
+PASS Round 0 exactly one resolution
+PASS Round 1 old order arrived
+PASS Round 1 switch away, reload and send
+PASS Round 1 stale callback cannot claim the new flight
+PASS Round 1 newer local order wins
+PASS Round 1 exactly one resolution
+PASS Round 2 old order arrived
+PASS Round 2 switch away, reload and send
+PASS Round 2 stale callback cannot claim the new flight
+PASS Round 2 new HTTP order wins
+PASS Round 2 exactly one resolution
+PASS Round 3 old order arrived
+PASS Round 3 switch away, reload and send
+PASS Round 3 stale callback cannot claim the new flight
+PASS Round 3 newer local order wins
+PASS Round 3 exactly one resolution
+PASS Round 4 old order arrived
+PASS Round 4 switch away, reload and send
+PASS Round 4 stale callback cannot claim the new flight
+PASS Round 4 new HTTP order wins
+PASS Round 4 exactly one resolution
+PASS Round 5 old order arrived
+PASS Round 5 switch away, reload and send
+PASS Round 5 stale callback cannot claim the new flight
+PASS Round 5 newer local order wins
+PASS Round 5 exactly one resolution
+PASS background both lanes received by server and three queued
+PASS Background releases each lane once and drops queued messages
+PASS Both cancelled server handlers finished during pause
+PASS Foreground retains the paused save and no late delivery
+PASS load both lanes received by server and three queued
+PASS 5000 excess requests bounded while both actors held
+PASS Five travellers answered once each after saturation
+PASS Slow request dispatched
+PASS Local order persists during slow transfer
+PASS Slow reply cannot roll back save (1103 ms, 67 frames)
+PASS Socket closed after POST preserves the current order
+PASS Explicit retry reaches recovered service
+PASS Recovered service applies only the new order
+RACE41 failures=0
+
+Mock POST counts {'order': 14, 'orphan': 2, 'background': 2, 'load': 5, 'slow': 1, 'drop': 1} unique 25 errors []
+PASS Race41 loopback only

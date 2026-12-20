@@ -83,6 +83,7 @@ func tag(id):
 	return PEOPLE[id][0] if id in PEOPLE else "旅人"
 
 func enemy_name(m):
+	if m.id=="nightglass": return "镜魇"
 	match m.get("breed",""):
 		"prism": return "折光兽"
 		"bell": return "守钟兽"
@@ -674,7 +675,7 @@ func battle(g,id,dt):
 	var best=6.0 if team or band_member else 5.0 if f.stance=="cautious" else 4.1
 	var score=best
 	for mob in s.monsters:
-		if mob.hp<=0 or mob.get("elite",false) or (not team and (mob.get("starter",false) or mob.id=="spectrum")) or mob.id=="briar": continue
+		if mob.hp<=0 or mob.get("elite",false) or (not team and (mob.get("starter",false) or mob.id in ["spectrum","nightglass"])) or mob.id=="briar": continue
 		var d=mob.pos.distance_to(a.pos)
 		var threat=team and mob.pos.distance_to(s.p.pos)<3.2 and g.clear(s.p.pos,mob.pos)
 		var task=band_member and mob.id in s.saga.event.foes

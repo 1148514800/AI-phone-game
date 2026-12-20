@@ -74,6 +74,7 @@ func names(ui):
 	var s=g.s
 	var used=[]
 	var sites=[]
+	var captions=[]
 	var team=s.get("saga",{}).get("team",{})
 	var badge=ui.game.land.freight_badge
 	# Build nearby label positions once for the whole crowd.
@@ -88,7 +89,7 @@ func names(ui):
 		var pos=ui.center+(a.pos-ui.game.land.camera)*48-Vector2(0,91)
 		if pos.y<111 or pos.y>ui.size.y-58 or pos.x<ui.safe+55 or pos.x>ui.size.x-ui.safe-55: continue
 		if b.watch!="" and b.watch!=id and a.pos.distance_to(ui.game.land.camera)<0.65: continue
-		if b.watch=="" and pos.x<ui.safe+284 and pos.y<210: continue
+		if b.watch=="" and pos.x<ui.safe+284 and pos.y<282: continue
 		for label in sites:
 			if absf(label.x-pos.x)<88 and absf(label.y-pos.y)<29:
 				pos.x=label.x+(91 if pos.x>label.x else -91)
@@ -104,6 +105,15 @@ func names(ui):
 		elif s.market.team==id or (team and id in team.ids): text="◆ "+text
 		ui.box(Rect2(pos-Vector2(36,14),Vector2(72,28)),Color("112e38dc"),9)
 		ui.text(pos,text,18,ACCENT[id],true)
+		if a.hp>0 and (id==b.watch or (b.watch=="" and fmod(s.clock,8.0)<3.7 and pos.y>207 and pos.y<478 and pos.x>ui.safe+330 and pos.x<ui.size.x-ui.safe-250)):
+			var line=g.society.life.talk(g,id)
+			if line!="": captions.append([pos-Vector2(0,34),line,id])
+	for note in captions:
+		var place=note[0]
+		if place.y<155 or (sites+used).any(func(v):return absf(v.x-place.x)<150 and absf(v.y-place.y)<32): continue
+		ui.box(Rect2(place-Vector2(110,16),Vector2(220,32)),Color("102f39ee"),11,ACCENT[note[2]],1)
+		ui.text(place,note[1],18,ui.PAPER,true,false,208)
+		break
 	if b.watch=="":
 		for pair in [[b.PLOT,s.market.patch>0,"药圃"],[b.SEED,s.market.owner=="","霜籽"]]:
 			if pair[1] and g.near(pair[0],6): ui.text(ui.center+(pair[0]-s.p.pos)*48-Vector2(0,95),pair[2],19,ui.GOLD,true,true)
@@ -255,6 +265,9 @@ func copy(g,id):
 	var journey=b.roam.destination(f)
 	var goal=d[2]+"   ·   "+d[3] if journey=="" else b.ROUTES[journey]+"  ·  "+b.roam.PROFILES[who][journey]
 	if b.apprentice.away(f): goal=b.ROUTES[f.mission]
+	var life=s.society.life.people[who]
+	if life.clue!="" or life.reason!="" or life.apart>0:
+		goal=g.council.vocation.NAMES[s.careers[who].focus]+"  ·  "+g.society.life.line(g,who)
 	var p=g.study.profile(g,who)
 	var learned=[]
 	for skill in p.skills:
@@ -310,8 +323,12 @@ func copy(g,id):
 	if s.has("saga"):
 		var history=g.tales.history(g,who)
 		if history!="": lines.insert(5,history.left(37))
+	if g.echo.meeting(g,who) and s.food>0:
+		lines[0]=g.society.shipment(g,g.society.assignment(g,who))+" · 分粮结缘，附近相遇时月返快两秒"
+		opts.insert(1,["分干粮 · 1 份","provisions_"+who,1])
 	if opts.size()>6: opts.erase(["返回公会","guild"])
 	if opts.size()>6: opts.erase(["旁观行程","observe"])
+	if opts.size()>6: opts.erase(["取消追踪" if m.track==who else "追踪位置","track"])
 	while lines.size()>7: lines.remove_at(6)
 	return [d[0]+"   /   "+d[1]+"   ·   "+g.map.area(a.pos),lines,opts]
 

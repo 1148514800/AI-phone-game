@@ -14,6 +14,9 @@ var failure=""
 var next_auto=0
 var pending={}
 var candidate=null
+# A reload of the same slot can have the same world, agenda and event count.
+# Bind the flight to its live Expedition too. Never send this ID to the gateway.
+var origin_id=0
 var epoch=Crypto.new().generate_random_bytes(10).hex_encode()
 var deadline=0
 var http:HTTPRequest
@@ -137,6 +140,7 @@ func clear_channel():
 		offline("验证已取消")
 	pending={}
 	candidate=null
+	origin_id=0
 
 func offline(reason):
 	mode=""
@@ -330,6 +334,7 @@ func dispatch(g,id,plan,version,context):
 	if context.trigger=="journey" and mode=="cloud": ttl=6 if context.get("kind")=="field" else 9
 	pending={"world_id":g.s.world,"actor_id":id,"request_id":Crypto.new().generate_random_bytes(12).hex_encode(),
 		"plan_id":plan,"save_epoch":epoch,"version":version,"ttl":ttl,"context":context.duplicate(true)}
+	origin_id=g.get_instance_id()
 	deadline=started+ttl*1000
 	code=0
 	http=make_http(ttl-HTTP_GRACE_MS/1000.0)
@@ -407,6 +412,7 @@ const TOPICS={
 func facts_changed(g,prior,live,text):
 	var c=g.council
 	if prior.get("shipment")!=live.get("shipment"): return true
+	if prior.get("motive")!=live.get("motive") and c.mentions(text,["志向","目标","心念","打算","计划","生涯","职业","长期","传闻","听说","发现","遗物","归灯台","逆水镜","风弦树","合唱席"]): return true
 	if prior.get("career")!=live.get("career") and c.mentions(text,["志向","生涯","职业","长期","商贸","冒险","研究"]): return true
 	if prior.get("society")!=live.get("society") and c.mentions(text,["货运","运单","行会","佣金","运费","交货"]): return true
 	if c.mentions(text,["队友","师徒","领队","结伴","团队","队长","合作","竞争","传授","同行"]):
@@ -456,10 +462,13 @@ func contradicts(g,status,question,line):
 		return title!=status.growth[slot]
 	return false
 
+func same_world(g):
+	return g.s.world==pending.world_id and (origin_id==0 or origin_id==g.get_instance_id())
+
 func invalid_reason(g,r):
 	if pending.is_empty() or Time.get_ticks_msec()>=deadline: return "expired"
 	if not r is Dictionary: return "bad_envelope"
-	if g.s.world!=pending.world_id or epoch!=pending.save_epoch: return "world_changed"
+	if not same_world(g) or epoch!=pending.save_epoch: return "world_changed"
 	for k in pending:
 		if k=="context": continue
 		if k in ["ttl","version"]:
@@ -519,7 +528,13 @@ func invalid_reason(g,r):
 	return ""
 
 func poll(g):
-	if get_tree().paused or pending.is_empty() or (candidate==null and Time.get_ticks_msec()<deadline-HTTP_GRACE_MS): return
+	if get_tree().paused or pending.is_empty(): return
+	if not same_world(g):
+		# Do not deliver even a failure or a release signal to the new council.
+		note_result(pending,"world_changed")
+		clear_channel()
+		return "world_changed"
+	if candidate==null and Time.get_ticks_msec()<deadline-HTTP_GRACE_MS: return
 	var journey=pending.context.trigger=="journey"
 	var kind=pending.context.get("kind","plan") if journey else pending.context.trigger
 	var automatic=kind!="chat"
@@ -581,7 +596,7 @@ func poll(g):
 		offline("请重新验证")
 	elif code!=200:
 		source="fallback"
-		failure="网关拒绝请求"
+		failure=CAUSES.busy if reason=="busy" else "网关拒绝请求"
 		next_auto=Time.get_ticks_msec()+30000
 	if journey: plan_resolved.emit(actor,kind,false)
 	if not automatic: reply.emit("请求失效 · "+CAUSES.get(reason,"未执行")+"，继续本地行动")

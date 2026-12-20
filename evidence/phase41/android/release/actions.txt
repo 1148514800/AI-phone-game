@@ -1,0 +1,140 @@
+2026-12-20T21:21:38.313+08:00 emu avd name
+2026-12-20T21:21:38.337+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T21:21:38.337+08:00 shell getprop ro.kernel.qemu
+2026-12-20T21:21:39.820+08:00 exit 0 1
+2026-12-20T21:21:39.820+08:00 shell getprop ro.build.version.sdk
+2026-12-20T21:21:41.470+08:00 exit 0 24
+2026-12-20T21:21:41.538+08:00 MountainTraveler-Phase4.1.apk 95300140 47320187a3b79e28e8c0ff4f648296fc648991aa34e6d60d24e9980eff97e25d
+2026-12-20T21:21:41.550+08:00 aapt dump badging package: name='org.mountaintraveler.snowgarden.phase2' versionCode='12' versionName='0.4.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename
+2026-12-20T21:21:42.028+08:00 apksigner verify --verbose --print-certs MountainTraveler-Phase4.0.apk exit 0
+2026-12-20T21:21:42.029+08:00 Verified using v1 scheme (JAR signing): false
+2026-12-20T21:21:42.029+08:00 Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-20T21:21:42.029+08:00 Number of signers: 1
+2026-12-20T21:21:42.030+08:00 Signing certificate SHA-256 eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+2026-12-20T21:21:42.496+08:00 apksigner verify --verbose --print-certs MountainTraveler-Phase4.1.apk exit 0
+2026-12-20T21:21:42.496+08:00 Verified using v1 scheme (JAR signing): false
+2026-12-20T21:21:42.496+08:00 Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-20T21:21:42.496+08:00 Number of signers: 1
+2026-12-20T21:21:42.496+08:00 Signing certificate SHA-256 eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+2026-12-20T21:21:42.496+08:00 Both APKs have the same verified signing certificate
+2026-12-20T21:23:52.230+08:00 emu avd name
+2026-12-20T21:23:52.274+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T21:23:52.274+08:00 shell getprop ro.kernel.qemu
+2026-12-20T21:23:52.513+08:00 exit 0 1
+2026-12-20T21:23:52.513+08:00 shell getprop ro.build.version.sdk
+2026-12-20T21:23:52.789+08:00 exit 0 24
+2026-12-20T21:23:52.789+08:00 emu avd name
+2026-12-20T21:23:52.827+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T21:23:52.827+08:00 shell getprop ro.kernel.qemu
+2026-12-20T21:23:53.091+08:00 exit 0 1
+2026-12-20T21:23:53.091+08:00 shell getprop ro.build.version.sdk
+2026-12-20T21:23:53.435+08:00 exit 0 24
+2026-12-20T21:23:53.516+08:00 MountainTraveler-Phase4.1.apk 95300140 47320187a3b79e28e8c0ff4f648296fc648991aa34e6d60d24e9980eff97e25d
+2026-12-20T21:23:53.574+08:00 aapt dump badging package: name='org.mountaintraveler.snowgarden.phase2' versionCode='12' versionName='0.4.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename
+2026-12-20T21:23:57.129+08:00 apksigner verify --verbose --print-certs MountainTraveler-Phase4.0.apk exit 0
+2026-12-20T21:23:57.129+08:00 Verified using v1 scheme (JAR signing): false
+2026-12-20T21:23:57.129+08:00 Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-20T21:23:57.129+08:00 Number of signers: 1
+2026-12-20T21:23:57.130+08:00 Signing certificate SHA-256 eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+2026-12-20T21:23:57.689+08:00 apksigner verify --verbose --print-certs MountainTraveler-Phase4.1.apk exit 0
+2026-12-20T21:23:57.689+08:00 Verified using v1 scheme (JAR signing): false
+2026-12-20T21:23:57.689+08:00 Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-20T21:23:57.689+08:00 Number of signers: 1
+2026-12-20T21:23:57.690+08:00 Signing certificate SHA-256 eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+2026-12-20T21:23:57.690+08:00 Both APKs have the same verified signing certificate
+2026-12-20T21:23:57.690+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-20T21:23:58.016+08:00 exit 0
+2026-12-20T21:23:58.016+08:00 versionCode=11 minSdk=24 targetSdk=35
+2026-12-20T21:23:58.016+08:00 versionName=0.4.0
+2026-12-20T21:23:58.016+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-20T21:23:58.016+08:00 lastUpdateTime=2026-12-20 12:43:06
+2026-12-20T21:23:58.016+08:00 shell getprop sys.boot_completed
+2026-12-20T21:23:58.239+08:00 exit 0 1
+2026-12-20T21:23:58.239+08:00 shell getprop ro.build.version.sdk
+2026-12-20T21:23:58.467+08:00 exit 0 24
+2026-12-20T21:23:58.551+08:00 MountainTraveler-Phase4.1.apk 95300140 47320187a3b79e28e8c0ff4f648296fc648991aa34e6d60d24e9980eff97e25d
+2026-12-20T21:23:59.576+08:00 push [repo]\dist\Phase4.1\MountainTraveler-Phase4.1.apk /data/local/tmp/sorrel41.apk
+2026-12-20T21:24:05.764+08:00 exit 0 [repo]\dist\Phase4.1\MountainTraveler-Phase4.1.apk: 1 file pushed, 0 skipped. 15.0 MB/s (95300140 bytes in 6.046s)
+2026-12-20T21:24:05.764+08:00 shell pm install -r /data/local/tmp/sorrel41.apk
+2026-12-20T21:25:28.644+08:00 exit 0 Success
+2026-12-20T21:25:28.644+08:00 shell pm path org.mountaintraveler.snowgarden.phase2
+2026-12-20T21:25:33.244+08:00 exit 0 package:/data/app/org.mountaintraveler.snowgarden.phase2-2/base.apk
+2026-12-20T21:25:33.244+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-20T21:25:33.537+08:00 exit 0
+2026-12-20T21:25:33.537+08:00 versionCode=12 minSdk=24 targetSdk=35
+2026-12-20T21:25:33.537+08:00 versionName=0.4.1
+2026-12-20T21:25:33.538+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-20T21:25:33.538+08:00 lastUpdateTime=2026-12-20 13:25:27
+2026-12-20T21:25:33.538+08:00 Original package first install timestamp retained firstInstallTime=2026-12-20 03:22:55
+2026-12-20T21:25:33.538+08:00 emu avd name
+2026-12-20T21:25:33.564+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T21:25:33.564+08:00 shell getprop ro.kernel.qemu
+2026-12-20T21:25:33.772+08:00 exit 0 1
+2026-12-20T21:25:33.772+08:00 shell getprop ro.build.version.sdk
+2026-12-20T21:25:33.991+08:00 exit 0 24
+2026-12-20T21:25:33.992+08:00 shell pm path org.mountaintraveler.snowgarden.phase2
+2026-12-20T21:25:37.263+08:00 exit 0 package:/data/app/org.mountaintraveler.snowgarden.phase2-2/base.apk
+2026-12-20T21:25:37.349+08:00 MountainTraveler-Phase4.1.apk 95300140 47320187a3b79e28e8c0ff4f648296fc648991aa34e6d60d24e9980eff97e25d
+2026-12-20T21:25:37.927+08:00 apksigner verify --verbose --print-certs MountainTraveler-Phase4.1.apk exit 0
+2026-12-20T21:25:37.927+08:00 Verified using v1 scheme (JAR signing): false
+2026-12-20T21:25:37.927+08:00 Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-20T21:25:37.927+08:00 Number of signers: 1
+2026-12-20T21:25:37.928+08:00 Signing certificate SHA-256 eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+2026-12-20T21:25:37.928+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-20T21:25:38.148+08:00 exit 0
+2026-12-20T21:25:38.148+08:00 versionCode=12 minSdk=24 targetSdk=35
+2026-12-20T21:25:38.148+08:00 versionName=0.4.1
+2026-12-20T21:25:38.149+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-20T21:25:38.149+08:00 lastUpdateTime=2026-12-20 13:25:27
+2026-12-20T21:25:47.515+08:00 exec-out cat base.apk SHA256 47320187a3b79e28e8c0ff4f648296fc648991aa34e6d60d24e9980eff97e25d
+2026-12-20T21:25:47.566+08:00 emu avd name
+2026-12-20T21:25:47.592+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T21:25:47.592+08:00 shell getprop ro.kernel.qemu
+2026-12-20T21:25:47.778+08:00 exit 0 1
+2026-12-20T21:25:47.778+08:00 shell getprop ro.build.version.sdk
+2026-12-20T21:25:47.949+08:00 exit 0 24
+2026-12-20T21:25:47.949+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T21:25:58.055+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 6861
+
+TotalTime: 6861
+
+WaitTime: 7083
+
+Complete
+2026-12-20T21:25:58.055+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T21:25:58.496+08:00 exit 0 2810
+2026-12-20T21:26:16.497+08:00 exec-out screencap -p 01-launch.png
+2026-12-20T21:26:17.991+08:00 image 01-launch.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T21:26:20.992+08:00 exec-out screencap -p 01-launch-2.png
+2026-12-20T21:26:22.471+08:00 image 01-launch-2.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T21:26:25.471+08:00 exec-out screencap -p 01-launch-3.png
+2026-12-20T21:26:26.993+08:00 image 01-launch-3.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T21:26:29.994+08:00 exec-out screencap -p 01-launch-4.png
+2026-12-20T21:26:31.335+08:00 image 01-launch-4.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T21:26:34.336+08:00 exec-out screencap -p 01-launch-5.png
+2026-12-20T21:26:35.426+08:00 image 01-launch-5.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T21:26:38.426+08:00 exec-out screencap -p 01-launch-6.png
+2026-12-20T21:26:40.739+08:00 image 01-launch-6.png (768, 432) 73230 1cb2764b45d9bf8db2125c70559dc637b09e202e4462671e07dd855cbe135c67
+2026-12-20T21:26:46.740+08:00 exec-out screencap -p 05-pause.png
+2026-12-20T21:26:49.230+08:00 image 05-pause.png (768, 432) 73230 1cb2764b45d9bf8db2125c70559dc637b09e202e4462671e07dd855cbe135c67

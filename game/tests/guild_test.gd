@@ -24,6 +24,11 @@ func autonomy():
 	var b=g.guild
 	# Reproduce the original single-route market without competing group contracts.
 	s.saga.next=800.0
+	# This legacy exercise assumes an innkeeper on site and a free surveyor.
+	# A separate 4.1 test covers an actual shipment blocking the report.
+	for who in b.IDS:
+		s.society.next[who]=520.0
+		s.careers[who].due=520.0
 	var coins=0
 	for id in b.IDS: coins+=s.folk[id].coin
 	expect(s.folk.size()==5 and not s.joined and s.monsters.size()==22,"fresh world, five people, all encounters")

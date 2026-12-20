@@ -188,6 +188,7 @@ func _draw():
 func guidance():
 	if s.meal_cd<=0 and s.food>0 and (s.energy<24 or s.p.hp<47): return "点干粮同时恢复生命和精力"
 	var mode=game.atlas.kind(g)
+	if mode=="echo": return "循铃前行 · 靠近后点金色按钮"
 	if mode=="freight": return game.board.ledger.guide(g)
 	if mode=="saga": return game.board.chronicle.guide(g)
 	if mode=="study": return "到达后点金色按钮 · 多个目标可切换"
@@ -269,6 +270,14 @@ func overlay():
 		button(Vector2(safe+64,241),128,"术典","study_magic",false,58)
 		if s.has("econ") and (s.navigation=="freight" or g.society.busy(g,"player")):
 			button(Vector2(safe+218,241),152,"运单  ›","ledger",false,58)
+			button(Vector2(safe+215,319),138,"传闻","rumors",false,58)
+		else: button(Vector2(safe+210,241),132,"传闻","rumors",false,58)
+	if s.echo.solved:
+		var r=g.echo
+		var active=r.until>time
+		var cd=ceili(maxf(0,(r.until if active else r.ready)-time))
+		var target=Vector2(safe+64,321)
+		button(target,128,("折返 " if active else "月返 ")+(str(cd) if cd else ""), "echo_cast",active,62)
 	var top=Vector2(center.x,54)
 	box(Rect2(top-Vector2(202,38),Vector2(404,78)),Color("102a35e8"),20,Color("fcdb904d"))
 	var label=game.atlas.kind(g)
@@ -304,6 +313,12 @@ func overlay():
 			text(bubble,"夏芒   "+g.scout.last_phrase,20,JADE,true)
 	for i in 3: round_btn(Vector2(size.x-safe-35-i*80,55),33,["pause","journal","map"][i],PANEL,0.85)
 	if g.vault.failed: text(Vector2(center.x,190),"未能保存，请检查存储空间",20,GOLD,true,true)
+	for k in g.echo.pos:
+		var place=g.echo.pos[k]
+		if place.distance_squared_to(p)>38: continue
+		var z=center+(place-p)*48-Vector2(0,157)
+		if z.y>166 and z.x>safe+280 and z.x<size.x-safe-170:
+			text(z,g.echo.SITES[k][1],20,JADE if k in s.echo.solved else GOLD,true,true)
 	for id in Valley.POINTS:
 		var pt=Valley.POINTS[id][0]
 		if pt.distance_to(p)<6 and not (id in Valley.CHESTS and s.done.has(id)):
@@ -374,10 +389,10 @@ func title_screen():
 	var shade=Color(0.008,0.084,0.125,0.7)
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	var at=Vector2(maxf(264,size.x*0.2),center.y)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     4 . 0",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     4 . 1",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
-	text(at+Vector2(0,12),"—   行 会 商 路   —",27,GOLD,true,true)
-	text(at+Vector2(0,78),"在冒险者公会接单，送货赚灯铢。",20,PAPER,true,true)
+	text(at+Vector2(0,12),"—   月 弦 遗 歌   —",27,GOLD,true,true)
+	text(at+Vector2(0,78),"驿站东边，有盏等了很久的灯。",20,PAPER,true,true)
 	button(at+Vector2(0,151),320,"北上  ·  盛夏的雪园","begin",true,72)
 	button(at+Vector2(0,235),320,"东行  ·  灯河镇","begin_east",false,69)
 
@@ -445,6 +460,7 @@ func dialog():
 		button(origin+Vector2(40+width*(0.5+i%3),height-67-(rows-1-int(i/3))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
+	if id=="rumors" or id.begins_with("echo_"): return g.echo.copy(g,id)
 	if id=="study_lessons" or id.begins_with("rune_"): return game.tome.copy(g,id)
 	if id.begins_with("way_"): return g.reach.book.copy(g,id)
 	if id.begins_with("garden_"): return g.chapter.copy(g,id)
@@ -493,7 +509,7 @@ func copy(id):
 			if game.scroll>0: opts.append(["更近","newer"])
 			if s.events.size()>game.scroll+5: opts.append(["更早","older"])
 			return ["手记   /   "+g.target()[0],lines,opts]
-		"help": return ["行路指南",["左手拖动走，右手按住剑连斩，双箭头闪避。","火球会爆燃，连雷打成群敌人，风刃能吹散飞刺。","施法和闪避消耗精力。干粮补 36 生命和 42 精力。","点目标栏切换路线。公会里点头像可传话或旁观。","柜台和井可休整。火塘只补部分生命，干粮有限。","桌面   WASD 走   J 剑   空格闪避   E 互动","F 火球   K 连雷   L 风刃   Q 引水   R 霜结"],[["明白了","close",1]]]
+		"help": return ["行路指南",["左手拖动走，右手按住剑连斩，双箭头闪避。","火球会爆燃，连雷打成群敌人，风刃能吹散飞刺。","施法和闪避消耗精力。干粮补 36 生命和 42 精力。","点目标栏切换路线。公会里点头像可传话或旁观。","柜台和井可休整。火塘只补部分生命，干粮有限。","桌面   WASD 走   J 剑   空格闪避   E 互动","F 火球   K 连雷   L 风刃   Q 引水   R 霜结   N 传闻   V 月返"],[["明白了","close",1]]]
 		"desk":
 			if s.market.commission!="" and ("herb" in s.market.pocket if s.market.commission=="herb" else clues>0): return ["公会委托",["陶茵正在等这份交付。"],[["交付委托","deliver",1],["普通柜台","desk_only"]]]
 			return copy("desk_only")
@@ -506,6 +522,7 @@ func copy(id):
 			opts=[["休整","rest"],["行旅图","map"]]
 			if g.ore()>=2 and s.power<3: opts.append(["强化 · 2 矿石","forge",1])
 			if s.paid and s.hunt_state!="active": opts.append(["领取赏金" if s.hunt_state=="won" else "接下悬赏","bounty",1])
+			if s.food<=5 and s.reach.credit>0 and g.supply.available(g,"home","meal")>=2: opts.append(["添粮 2 份 · 1 铢","ration_sale"])
 			var task="查一处断水线索，再去水尺取霜晶。"
 			if s.paid:
 				task="下张悬赏  ·  "+g.NAMES[s.hunt%3]+"兽王" if s.hunt_state=="" else g.target()[0]

@@ -1,0 +1,284 @@
+Godot desktop movie. Scripted touch input and local rules.
+Test driver SHA256 3d3b76fb80af0b638a1c4d03073539a07f8bbc290e186e6ec6968cbcd8122fd7
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --script tests/journey41_run.gd --resolution 1024x576 --disable-vsync --fixed-fps 10 --quit-after 29200 --write-movie tmp\ph41\Journey.avi -- demo
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Movie Maker mode enabled, recording movie at 10 FPS...
+START engine=4.5.1-stable (official) seed=71 viewport=(1280.0, 720.0) fast=false
+CHECKPOINT t=0.0 frame=1 chapter= pos=(39.0, 120.0) distance=0 hp=100 skills=["fire"] credit=3 freight=0 saga=0
+scene 00-title t=0.0 frame=14 p=(39.0, 120.0) page=title hp=100
+scene 01-inn t=1.1 frame=37 p=(39.0, 120.0) page= hp=100
+scene 02-guild t=1.8 frame=57 p=(39.0, 120.0) page=guild hp=100
+scene 03-contracts t=1.8 frame=79 p=(39.0, 120.0) page=ledger hp=100
+scene 04-found t=1.8 frame=127 p=(39.0, 120.0) page=ledger hp=100
+scene 05-peer t=3.3 frame=167 p=(41.59416, 118.1262) page=study_lessons hp=100
+scene 06-spike t=3.3 frame=189 p=(41.59416, 118.1262) page=study_lessons hp=100
+scene 07-share t=3.3 frame=224 p=(41.59416, 118.1262) page=study_lessons hp=100
+scene 08-pact t=3.6 frame=252 p=(41.59416, 118.1262) page=pact hp=100
+scene 09-herbs t=3.9 frame=303 p=(41.59416, 118.1262) page=quests hp=100
+scene trail-lamp t=4.2 frame=332 p=(41.59416, 118.1262) page=rumors hp=100
+scene echo-lamp-0 t=8.9 frame=409 p=(48.35952, 117.1372) page=echo_lamp hp=100
+scene echo-lamp-solved t=10.0 frame=433 p=(48.35952, 117.1372) page= hp=100
+scene echo-leave t=12.5 frame=458 p=(45.36715, 119.6637) page= hp=100
+scene echo-cast t=12.8 frame=461 p=(48.35952, 117.1372) page= hp=100
+scene magic-fire t=17.2 frame=505 p=(42.57948, 115.4659) page= hp=100
+scene 10-sign t=24.4 frame=591 p=(36.64822, 110.1623) page=sign hp=100
+scene 11-ford t=28.7 frame=643 p=(38.82602, 107.5304) page= hp=100
+scene 12-storm t=34.8 frame=718 p=(40.87653, 98.51022) page=storm hp=100
+scene 13-herbs t=50.5 frame=884 p=(20.58425, 94.88493) page= hp=100
+scene 14-cache t=55.4 frame=947 p=(14.59221, 94.10477) page=cache hp=100
+CHECKPOINT t=60.0 frame=1002 chapter=双人寻泉 pos=(9.310206, 88.4689) distance=82 hp=100 skills=["fire", "spike", "bolt"] credit=3 freight=0 saga=1
+scene 15-wind t=60.6 frame=1022 p=(9.310206, 88.4689) page=wind hp=100
+scene 16-loadout t=60.9 frame=1060 p=(9.310206, 88.4689) page=study_magic hp=100
+scene trail-mirror t=61.2 frame=1102 p=(9.310206, 88.4689) page=rumors hp=100
+scene echo-mirror-0 t=71.0 frame=1230 p=(23.3765, 96.86868) page=echo_mirror hp=100
+scene echo-nightglass t=72.3 frame=1256 p=(23.3765, 96.86868) page= hp=100
+scene magic-gale t=73.3 frame=1266 p=(23.07346, 94.80045) page= hp=100
+scene victory-nightglass t=74.4 frame=1277 p=(23.62454, 95.66201) page= hp=100
+scene echo-mirror-1 t=75.9 frame=1311 p=(23.83526, 96.41293) page=echo_mirror hp=100
+scene echo-mirror-solved t=77.0 frame=1335 p=(23.83526, 96.41293) page= hp=100
+scene 17-west-bridge t=80.4 frame=1369 p=(22.13726, 99.39328) page= hp=100
+scene 18-delivery t=94.6 frame=1525 p=(34.36562, 117.8622) page=desk hp=100
+scene 20-cross t=112.9 frame=1760 p=(39.13876, 107.6417) page= hp=100
+CHECKPOINT t=120.0 frame=1831 chapter=铜管与绞盘 pos=(44.66751, 97.09181) distance=169 hp=100 skills=["fire", "spike", "bolt", "gale"] credit=3 freight=0 saga=1
+scene magic-bolt t=120.5 frame=1836 p=(45.42162, 96.47389) page= hp=100
+scene 21-scout t=129.8 frame=1929 p=(53.47889, 88.39462) page= hp=87
+scene 22-clue t=134.8 frame=1993 p=(59.51035, 87.10774) page=pipe hp=87
+scene 24-bridge t=155.3 frame=2207 p=(53.89019, 69.49592) page= hp=74
+scene 25-camp t=168.0 frame=2334 p=(44.12909, 53.52284) page= hp=74
+CHECKPOINT t=180.1 frame=2455 chapter=铜管与绞盘 pos=(27.7607, 55.71435) distance=260 hp=74 skills=["fire", "spike", "bolt", "gale"] credit=3 freight=0 saga=2
+scene 26-log t=186.4 frame=2532 p=(19.52625, 49.1841) page=note hp=74
+scene 27-roads t=218.6 frame=2877 p=(38.45819, 79.86402) page=sign2 hp=74
+scene 28-homeward t=231.6 frame=3016 p=(38.85236, 99.32647) page= hp=74
+CHECKPOINT t=240.1 frame=3101 chapter=铜管与绞盘 pos=(36.47465, 114.3848) distance=364 hp=74 skills=["fire", "spike", "bolt", "gale"] credit=3 freight=0 saga=2
+scene 29-evidence t=242.6 frame=3140 p=(35.15801, 117.3413) page=desk hp=74
+scene 30-atlas t=245.1 frame=3221 p=(35.15801, 117.3413) page=map hp=100
+scene 31-ice t=253.2 frame=3311 p=(38.88238, 107.4832) page= hp=100
+scene 32-ice t=272.1 frame=3500 p=(36.00001, 76.58237) page= hp=100
+CHECKPOINT t=300.0 frame=3779 chapter=盛夏雪园 pos=(64.39421, 44.12438) distance=458 hp=100 skills=["fire", "spike", "bolt", "gale"] credit=3 freight=0 saga=2
+scene 33-berry t=300.2 frame=3795 p=(64.39421, 44.12438) page=berry hp=100
+scene 34-spring t=323.8 frame=4040 p=(25.49841, 38.11031) page= hp=100
+scene 35-glacier t=329.2 frame=4094 p=(29.39525, 36.12394) page= hp=100
+scene 36-pressure t=338.2 frame=4198 p=(32.7414, 22.59955) page=vent hp=100
+scene 37-vent t=340.4 frame=4229 p=(32.7414, 22.59955) page= hp=100
+scene 38-sample t=347.7 frame=4316 p=(40.84375, 14.47629) page=frost hp=100
+scene 39-sample t=347.7 frame=4339 p=(40.84375, 14.47629) page=result hp=100
+scene 40-split t=351.5 frame=4400 p=(35.66532, 14.00065) page=garden_gate hp=100
+scene 41-repair t=351.5 frame=4422 p=(35.66532, 14.00065) page=garden_split hp=100
+scene duel-briar t=359.0 frame=4506 p=(24.71067, 22.57989) page= hp=100
+CHECKPOINT t=360.0 frame=4516 chapter=盛夏雪园 pos=(22.30603, 21.23732) distance=554 hp=100 skills=["fire", "spike", "bolt", "gale"] credit=4 freight=0 saga=3
+scene victory-briar t=376.6 frame=4682 p=(18.14945, 20.95536) page= hp=65
+scene 42-mirror t=380.5 frame=4735 p=(19.67216, 21.5108) page=garden_shop hp=65
+scene 43-clamp t=386.4 frame=4817 p=(25.81437, 14.65097) page=garden_nut hp=65
+scene 44-fix t=388.5 frame=4847 p=(25.81437, 14.65097) page= hp=65
+scene rune-frost t=391.1 frame=4889 p=(25.81437, 14.65097) page=rune_frost hp=65
+scene 45-restore t=398.4 frame=5002 p=(34.50598, 14.10904) page=garden_split hp=65
+scene 46-results t=398.4 frame=5024 p=(34.50598, 14.10904) page=garden_after hp=65
+scene 47-flowers t=409.6 frame=5162 p=(51.41581, 14.89746) page= hp=65
+scene 48-summit t=414.5 frame=5247 p=(47.26117, 10.55425) page=garden_roof hp=65
+scene duel-watcher t=417.5 frame=5290 p=(53.49947, 14.88814) page= hp=65
+CHECKPOINT t=420.0 frame=5315 chapter=盛夏雪园 pos=(55.61395, 14.05318) distance=629 hp=65 skills=["fire", "spike", "bolt", "gale"] credit=4 freight=0 saga=3
+scene victory-watcher t=430.8 frame=5423 p=(55.56176, 15.23136) page= hp=99
+scene 49-snow t=440.9 frame=5538 p=(58.59597, 17.53513) page=view hp=99
+scene rune-moon t=442.3 frame=5577 p=(58.59597, 17.53513) page=rune_moon hp=99
+scene 50-plume t=447.7 frame=5655 p=(63.36069, 16.14703) page=plume hp=99
+scene 51-arc t=448.0 frame=5706 p=(63.36069, 16.14703) page=study_gear hp=99
+CHECKPOINT t=480.0 frame=6035 chapter=盛夏雪园 pos=(53.99884, 70.20437) distance=713 hp=99 skills=["fire", "spike", "bolt", "gale"] credit=4 freight=0 saga=4
+scene 52-thaw t=501.7 frame=6252 p=(39.39154, 99.54684) page= hp=99
+scene 53-return t=512.9 frame=6364 p=(35.16005, 117.3362) page= hp=99
+scene 54-settlement t=514.4 frame=6416 p=(35.16005, 117.3362) page=end hp=99
+scene 55-journal t=515.8 frame=6474 p=(35.16005, 117.3362) page=journal hp=99
+scene bounty-1 t=518.0 frame=6536 p=(35.16005, 117.3362) page=desk hp=100
+scene duel-chief1 t=535.0 frame=6715 p=(24.05055, 93.99928) page= hp=100
+CHECKPOINT t=540.0 frame=6765 chapter=悬赏1 pos=(24.12046, 95.13128) distance=806 hp=82 skills=["fire", "spike", "bolt", "gale"] credit=4 freight=0 saga=4
+scene victory-chief1 t=545.6 frame=6821 p=(24.2424, 96.99459) page= hp=100
+scene home-1 t=557.6 frame=6941 p=(38.4487, 99.8679) page= hp=100
+scene reward-1 t=568.2 frame=7061 p=(35.16188, 117.3317) page=desk hp=100
+scene 56-partner t=569.6 frame=7114 p=(35.16188, 117.3317) page=team hp=100
+scene 57-market t=569.9 frame=7178 p=(35.16188, 117.3317) page=ledger hp=100
+scene 58-group t=569.9 frame=7200 p=(35.16188, 117.3317) page=ledger hp=100
+scene 59-invest t=569.9 frame=7222 p=(35.16188, 117.3317) page=ledger hp=100
+scene 60-clubs t=569.9 frame=7257 p=(35.16188, 117.3317) page=ledger hp=100
+STOCK [] saga {  }
+No open order for ["ore", "meal"] at 570.200000000184
+scene 61-caravan t=589.2 frame=7475 p=(70.36029, 116.137) page=way_caravan hp=100
+scene type-order t=589.5 frame=7528 p=(70.36029, 116.137) page=ledger hp=100
+CHECKPOINT t=600.0 frame=7642 chapter=灯河行商 pos=(90.24127, 116.0) distance=901 hp=100 skills=["fire", "spike", "bolt", "gale"] credit=5 freight=0 saga=5
+scene type-load t=612.5 frame=7767 p=(111.4594, 118.0) page= hp=100
+DELIVERED { "id": 18, "at": 621.200000000195, "crew": ["player"], "src": "smith", "dst": "tutor", "qty": 2, "good": "type", "price": 4, "fee": 2, "cut": 1, "payout": { "player": 1 }, "group": "旅人团" }
+scene type-payout t=622.6 frame=7868 p=(120.3602, 109.1378) page= hp=100
+scene book-order t=623.5 frame=7916 p=(120.3602, 109.1378) page=ledger hp=100
+scene book-load t=625.1 frame=7941 p=(120.3602, 109.1378) page= hp=100
+scene book-return t=644.5 frame=8151 p=(88.63398, 117.8661) page=way_pier hp=100
+DELIVERED { "id": 21, "at": 655.700000000203, "crew": ["player"], "src": "tutor", "dst": "home", "qty": 2, "good": "book", "price": 10, "fee": 4, "cut": 1, "payout": { "player": 3 }, "group": "旅人团" }
+scene book-payout t=657.1 frame=8288 p=(35.57894, 118.101) page= hp=100
+scene 62-paid t=658.0 frame=8349 p=(35.57894, 118.101) page=ledger hp=100
+scene 63-dividend t=658.0 frame=8371 p=(35.57894, 118.101) page=ledger hp=100
+scene career-shi t=658.0 frame=8406 p=(35.57894, 118.101) page=ledger hp=100
+scene career-tao t=658.0 frame=8428 p=(35.57894, 118.101) page=ledger hp=100
+scene second-order t=659.7 frame=8510 p=(35.57894, 118.101) page=ledger hp=100
+CHECKPOINT t=660.0 frame=8522 chapter=灯河行商 pos=(35.57894, 118.101) distance=993 hp=100 skills=["fire", "spike", "bolt", "gale"] credit=9 freight=2 saga=5
+scene second-load t=661.3 frame=8535 p=(35.57894, 118.101) page= hp=100
+scene second-route t=661.9 frame=8554 p=(35.57894, 118.101) page=map hp=100
+scene second-world t=661.9 frame=8576 p=(35.57894, 118.101) page=map hp=100
+scene second-ride t=673.6 frame=8718 p=(55.41444, 118.8971) page=way_post hp=100
+scene second-town t=674.9 frame=8742 p=(88.0, 118.0) page= hp=100
+DELIVERED { "id": 19, "at": 687.800000000211, "crew": ["player"], "src": "home", "dst": "smith", "qty": 2, "good": "meal", "price": 2, "fee": 3, "cut": 1, "payout": { "player": 2 }, "group": "旅人团" }
+scene second-payout t=689.2 frame=8885 p=(111.3972, 118.0) page= hp=100
+scene 65-hall t=698.9 frame=8998 p=(99.13054, 111.5083) page=way_hall hp=100
+scene 66-tutor t=711.4 frame=9150 p=(120.5043, 109.1212) page=way_tutor hp=100
+scene 67-quake t=711.7 frame=9203 p=(120.5043, 109.1212) page=study_magic hp=100
+CHECKPOINT t=720.0 frame=9295 chapter=灯河行商 pos=(112.592, 117.882) distance=1089 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=10 freight=3 saga=6
+scene 68-smith t=720.3 frame=9314 p=(112.592, 117.882) page=way_smith hp=100
+scene 69-inn t=727.7 frame=9415 p=(102.6552, 122.9997) page=way_inn hp=100
+scene 70-road t=740.2 frame=9567 p=(100.0, 101.6753) page=way_gate hp=100
+scene 71-flame t=747.1 frame=9663 p=(99.13126, 90.62176) page=way_campfire hp=100
+scene 72-reeds t=756.1 frame=9780 p=(87.64232, 81.14208) page=way_reed hp=100
+scene trail-tree t=762.6 frame=9873 p=(93.50592, 76.1479) page=rumors hp=100
+scene echo-tree-0 t=764.8 frame=9925 p=(94.79152, 74.52829) page=echo_tree hp=100
+scene echo-tree-solved t=765.9 frame=9949 p=(94.79152, 74.52829) page= hp=100
+CHECKPOINT t=780.0 frame=10090 chapter=鸣铃林 pos=(117.2506, 81.99883) distance=1186 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=5 freight=3 saga=6
+scene 73-hive t=782.4 frame=10130 p=(120.3702, 81.99996) page=way_hive hp=100
+scene 74-pump t=792.9 frame=10262 p=(110.1336, 71.62866) page=way_mill hp=100
+scene 75-flow t=794.3 frame=10287 p=(110.1336, 71.62866) page= hp=100
+scene rune-ember t=796.3 frame=10323 p=(110.1336, 71.62866) page=rune_ember hp=100
+scene 76-mastery t=798.2 frame=10378 p=(110.1336, 71.62866) page=study_magic hp=100
+scene 77-manuscript t=814.0 frame=10574 p=(91.51991, 59.12801) page=way_pond hp=100
+scene rune-reed t=815.4 frame=10615 p=(91.51991, 59.12801) page=rune_reed hp=100
+scene magic-quake t=836.6 frame=10837 p=(121.6779, 63.57127) page= hp=91
+CHECKPOINT t=840.0 frame=10871 chapter=鸣铃林 pos=(126.5741, 60.31314) distance=1271 hp=91 skills=["fire", "spike", "bolt", "gale", "quake"] credit=7 freight=3 saga=7
+scene 78-lens t=841.2 frame=10899 p=(127.3359, 60.14585) page=way_glade hp=91
+scene 79-kit t=841.5 frame=10952 p=(127.3359, 60.14585) page=study_gear hp=91
+scene 80-pay t=878.2 frame=11358 p=(98.36278, 111.1351) page=way_hall hp=91
+scene 81-sale t=896.5 frame=11596 p=(102.5048, 122.9994) page=way_inn hp=91
+CHECKPOINT t=900.0 frame=11656 chapter=鸣铃林 pos=(99.45318, 120.3974) distance=1368 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=13 freight=3 saga=7
+scene 82-wagon t=906.7 frame=11739 p=(88.636, 118.1358) page=way_pier hp=100
+scene 83-stairs t=930.1 frame=12000 p=(108.0006, 50.57654) page=way_steps hp=100
+scene 84-lift t=935.3 frame=12079 p=(108.0, 42.58265) page=way_mouth hp=100
+scene 85-rift t=956.5 frame=12318 p=(87.00007, 12.62106) page=way_rift hp=100
+scene rune-spark t=957.9 frame=12359 p=(87.00007, 12.62106) page=rune_spark hp=100
+scene trail-choir t=959.8 frame=12405 p=(87.00007, 12.62106) page=rumors hp=100
+CHECKPOINT t=960.0 frame=12418 chapter=沉钟地宫 pos=(87.00007, 12.62106) distance=1470 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=15 freight=3 saga=8
+scene duel-deep_bell t=967.0 frame=12488 p=(99.42751, 15.47559) page= hp=100
+scene echo-choir-0 t=980.2 frame=12639 p=(112.4918, 32.9832) page=echo_choir hp=100
+scene echo-choir-solved t=981.3 frame=12663 p=(112.4918, 32.9832) page= hp=100
+scene echo-ending t=981.9 frame=12689 p=(112.4918, 32.9832) page=rumors hp=100
+scene echo-letter t=983.3 frame=12717 p=(112.4918, 32.9832) page= hp=100
+scene 86-east t=990.7 frame=12807 p=(123.3569, 32.1381) page=way_east hp=100
+scene rune-basalt t=992.1 frame=12848 p=(123.3569, 32.1381) page=rune_basalt hp=100
+scene victory-spectrum t=1000.0 frame=12937 p=(123.8535, 22.6699) page= hp=100
+scene rune-sun t=1003.7 frame=12990 p=(123.9873, 22.66454) page=rune_sun hp=100
+CHECKPOINT t=1020.0 frame=13163 chapter=沉钟地宫 pos=(99.91546, 25.99806) distance=1559 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=15 freight=3 saga=9
+scene 86-west t=1026.1 frame=13240 p=(91.56061, 30.82827) page=way_west hp=100
+scene 87-bell t=1037.7 frame=13383 p=(107.3847, 20.16352) page=way_bell hp=100
+scene 88-resonance t=1039.1 frame=13408 p=(107.3847, 20.16352) page= hp=100
+scene 89-vault t=1053.3 frame=13566 p=(128.4723, 11.13081) page=way_vault hp=100
+scene 90-advanced t=1053.6 frame=13606 p=(128.4723, 11.13081) page=study_magic hp=100
+scene 91-armor t=1053.6 frame=13641 p=(128.4723, 11.13081) page=study_gear hp=100
+CHECKPOINT t=1080.0 frame=13928 chapter=沉钟地宫 pos=(93.8197, 113.0009) distance=1663 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=19 freight=3 saga=9
+scene 92-commission t=1083.4 frame=13978 p=(98.36278, 111.1351) page=way_hall hp=100
+scene 93-world t=1083.7 frame=14018 p=(98.36278, 111.1351) page=way_index hp=100
+scene 94-souvenirs t=1083.7 frame=14040 p=(98.36278, 111.1351) page=way_pack hp=100
+No open order for ["book"] at 1084.0000000001
+EASTERN 1103.60000000003 gear={ "slots": { "weapon": "blade", "armor": "shell", "charm": "lens" }, "xp": { "fire": 3, "gale": 3, "bolt": 3, "quake": 3 }, "notes": ["spike", "fire", "gale", "bolt", "quake"], "quick": ["quake", "gale", "bolt", "spike", "fire"], "pin": "", "cycle": 7, "reads": ["frost", "moon", "ember", "reed", "spark", "basalt", "sun"] } freight=["type", "book", "meal"] orders=[{ "id": 36, "src": "home", "dst": "smith", "good": "meal", "qty": 2, "price": 2, "fee": 3, "supply": 7, "demand": 1, "crew": [], "stage": "open", "since": 1080.12222222233 }] spells={ "fire": 14, "gale": 16, "bolt": 15, "quake": 5 }
+scene 95-page t=1104.9 frame=14275 p=(35.57894, 118.101) page= hp=100
+scene bounty-2 t=1107.7 frame=14334 p=(35.57894, 118.101) page=desk hp=100
+scene ford-bounty t=1116.0 frame=14426 p=(38.84205, 107.6587) page= hp=100
+CHECKPOINT t=1140.1 frame=14667 chapter=悬赏2 pos=(53.99998, 69.57242) distance=1760 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=25 freight=3 saga=10
+scene duel-chief2 t=1144.5 frame=14711 p=(52.23536, 59.79296) page= hp=100
+scene magic-spike t=1146.5 frame=14731 p=(55.80848, 56.38095) page= hp=100
+scene victory-chief2 t=1155.7 frame=14823 p=(57.62799, 55.62705) page= hp=100
+scene home-2 t=1190.3 frame=15169 p=(39.44098, 99.54005) page= hp=100
+CHECKPOINT t=1200.1 frame=15267 chapter=悬赏2 pos=(35.30201, 116.7591) distance=1855 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=25 freight=3 saga=10
+scene reward-2 t=1201.3 frame=15293 p=(35.11757, 117.5169) page=desk hp=100
+scene saga-11-offer t=1203.0 frame=15362 p=(35.11757, 117.5169) page=saga hp=100
+MARCH { "serial": 11, "title": "山道运粮", "why": "火塘存粮2份，护送驿站补给", "kind": "stores", "at": (48.0, 83.0), "foes": ["notice_11_0", "notice_11_1"], "kills": {  }, "purse": 6, "posted": 1177.64444444424 } { "ids": ["shi", "mi"], "lead": "shi", "player": false, "hits": {  }, "phase": "out", "split": "equal", "since": 1186.42222222199, &"started32": 1198.44444444418 }
+scene saga-11-out t=1203.3 frame=15374 p=(35.11757, 117.5169) page= hp=100
+scene saga-11-return t=1211.6 frame=15457 p=(25.70033, 106.0) page= hp=100
+scene saga-11-history t=1228.0 frame=15665 p=(34.99955, 117.4375) page=saga hp=100
+scene saga-11-terms t=1228.0 frame=15690 p=(34.99955, 117.4375) page=saga hp=100
+AWARDS { "serial": 11, "title": "山道运粮", "lead": "shi", "at": 1226.86666666631, "result": "火塘补满，陶茵得两份行粮", "hits": { "shi": 5, "mi": 2 }, "awards": { "shi": 3, "mi": 3 }, "kills": { "shi": 2 }, "split": "equal" }
+scene caravan-39 t=1228.3 frame=15741 p=(34.99955, 117.4375) page=ledger hp=100
+scene watch-39 t=1230.7 frame=15774 p=(34.99955, 117.4375) page= hp=100
+CONVOY #39 time=16.6999999999468 complete=true
+No open order for ["ore", "meal"] at 1245.59999999958
+scene press-order t=1257.5 frame=16095 p=(88.0, 118.0) page=ledger hp=100
+CHECKPOINT t=1260.1 frame=16130 chapter=书坊和客栈 pos=(92.48447, 118.0) distance=1923 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=25 freight=3 saga=11
+scene press-load t=1271.1 frame=16240 p=(111.3972, 118.0) page= hp=100
+DELIVERED { "id": 42, "at": 1279.79999999947, "crew": ["player"], "src": "smith", "dst": "tutor", "qty": 2, "good": "type", "price": 6, "fee": 2, "cut": 1, "payout": { "player": 1 }, "group": "旅人团" }
+scene press-payout t=1281.2 frame=16341 p=(120.3633, 109.1366) page= hp=100
+scene 96-bell t=1290.3 frame=16448 p=(112.6159, 117.8729) page=way_smith hp=100
+scene 97-trail t=1290.6 frame=16501 p=(112.6159, 117.8729) page=study_gear hp=100
+CHECKPOINT t=1320.1 frame=16819 chapter=书坊和客栈 pos=(95.98005, 66.35268) distance=2029 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=25 freight=4 saga=11
+scene 98-wheel t=1332.1 frame=16955 p=(109.5404, 70.90379) page=way_mill hp=100
+scene 99-supply t=1367.4 frame=17335 p=(99.0822, 110.5363) page=way_hall hp=100
+scene 100-harvest t=1374.2 frame=17430 p=(101.8633, 122.4427) page=way_inn hp=100
+CHECKPOINT t=1380.1 frame=17500 chapter=书坊和客栈 pos=(111.396, 118.141) distance=2141 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=30 freight=4 saga=12
+scene 101-focus t=1381.0 frame=17575 p=(111.396, 118.141) page=study_gear hp=100
+No open order for ["book"] at 1381.29999999915
+scene 102-market t=1420.5 frame=18018 p=(35.55595, 118.0) page=ledger hp=100
+scene 103-books t=1420.5 frame=18040 p=(35.55595, 118.0) page=ledger hp=100
+scene saga-13-offer t=1422.2 frame=18109 p=(35.55595, 118.0) page=saga hp=100
+MARCH { "serial": 13, "title": "山道运粮", "why": "火塘存粮2份，护送驿站补给", "kind": "stores", "at": (48.0, 83.0), "foes": ["notice_13_0", "notice_13_1"], "kills": {  }, "purse": 6, "posted": 1402.99999999908 } { "ids": ["shi", "mi"], "lead": "shi", "player": true, "hits": {  }, "phase": "prep", "split": "equal", "since": 1411.86666666572 }
+scene saga-13-prep t=1422.5 frame=18121 p=(35.55595, 118.0) page= hp=100
+scene saga-13-out t=1423.9 frame=18135 p=(35.55595, 118.0) page= hp=100
+scene saga-13-return t=1440.0 frame=18296 p=(40.05882, 84.01514) page= hp=100
+CHECKPOINT t=1440.1 frame=18297 chapter=公会讨伐 pos=(39.75014, 84.01072) distance=2266 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=30 freight=4 saga=12
+scene saga-13-history t=1456.4 frame=18504 p=(34.36561, 117.8583) page=saga hp=100
+scene saga-13-terms t=1456.4 frame=18529 p=(34.36561, 117.8583) page=saga hp=100
+AWARDS { "serial": 13, "title": "山道运粮", "lead": "shi", "at": 1455.1888888878, "result": "火塘补满，陶茵得两份行粮", "hits": { "shi": 4, "mi": 3 }, "awards": { "shi": 3, "mi": 3 }, "kills": { "shi": 1, "mi": 1 }, "split": "equal" }
+scene bounty-3 t=1458.6 frame=18591 p=(34.36561, 117.8583) page=desk hp=100
+scene ford-final t=1469.7 frame=18711 p=(38.86102, 107.5601) page= hp=100
+scene bridge-final t=1496.0 frame=18974 p=(36.00002, 76.65677) page= hp=100
+CHECKPOINT t=1500.1 frame=19015 chapter=悬赏3 pos=(36.00002, 71.69754) distance=2362 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=30 freight=4 saga=13
+scene duel-chief3 t=1531.9 frame=19333 p=(50.97127, 34.48205) page= hp=100
+scene victory-chief3 t=1543.9 frame=19453 p=(51.39678, 32.3908) page= hp=100
+CHECKPOINT t=1560.1 frame=19615 chapter=悬赏3 pos=(45.92842, 25.92833) distance=2427 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=30 freight=4 saga=13
+scene summit-gate t=1572.9 frame=19757 p=(35.55878, 14.20809) page=garden_gate hp=100
+scene summit-life t=1586.0 frame=19911 p=(51.38587, 14.87231) page=garden_bed hp=100
+scene summit-scroll t=1591.7 frame=19991 p=(47.27162, 10.58876) page=garden_roof hp=100
+CHECKPOINT t=1620.1 frame=20284 chapter=悬赏3 pos=(50.99997, 46.79619) distance=2503 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=30 freight=4 saga=14
+scene home-3 t=1668.5 frame=20768 p=(39.40125, 99.58281) page= hp=100
+CHECKPOINT t=1680.1 frame=20884 chapter=悬赏3 pos=(36.77269, 113.958) distance=2579 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=36 freight=4 saga=15
+scene reward-3 t=1683.8 frame=20935 p=(35.13172, 117.3839) page=desk hp=100
+scene life-15-shi t=1685.2 frame=21001 p=(35.13172, 117.3839) page=folk_shi hp=100
+scene observe-15-shi t=1688.6 frame=21044 p=(35.13172, 117.3839) page= hp=100
+scene saga-16-offer t=1713.9 frame=21323 p=(35.13172, 117.3839) page=saga hp=100
+scene saga-16-roster t=1713.9 frame=21356 p=(35.13172, 117.3839) page=saga hp=100
+MARCH { "serial": 16, "title": "石滩清障", "why": "发现石滩兽迹，打通铁铺矿道", "kind": "ore", "at": (29.0, 84.0), "foes": ["notice_16_0", "notice_16_1", "notice_16_2"], "kills": {  }, "purse": 8, "posted": 1713.29999999809 } { "ids": ["wu"], "lead": "player", "player": true, "hits": {  }, "phase": "out", "split": "equal", "since": 1713.89999999809, &"started32": 1713.89999999809 }
+scene saga-16-out t=1714.2 frame=21368 p=(35.13172, 117.3839) page= hp=100
+scene saga-16-return t=1729.4 frame=21520 p=(29.71036, 85.20947) page= hp=100
+CHECKPOINT t=1740.1 frame=21627 chapter=公会讨伐 pos=(29.41384, 112.4096) distance=2660 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=40 freight=4 saga=16
+scene saga-16-history t=1744.6 frame=21716 p=(34.46861, 117.8802) page=saga hp=100
+scene saga-16-terms t=1744.6 frame=21741 p=(34.46861, 117.8802) page=saga hp=100
+AWARDS { "serial": 16, "title": "石滩清障", "lead": "player", "at": 1739.8888888869, "result": "击杀者各得一块矿石", "hits": { "player": 5, "wu": 4 }, "awards": { "wu": 4, "player": 4 }, "kills": { "wu": 2, "player": 1 }, "split": "equal" }
+scene caravan-57 t=1744.9 frame=21792 p=(34.46861, 117.8802) page=ledger hp=100
+scene watch-57 t=1747.3 frame=21825 p=(34.46861, 117.8802) page= hp=100
+CONVOY #57 time=17.3999999999446 complete=true
+scene 104-letter t=1769.4 frame=22062 p=(48.32176, 117.1188) page=rumors hp=100
+CHECKPOINT t=1800.1 frame=22378 chapter=行会归档 pos=(39.3065, 119.0) distance=2733 hp=100 skills=["fire", "spike", "bolt", "gale", "quake"] credit=40 freight=4 saga=16
+scene 105-payments t=1802.8 frame=22457 p=(35.64866, 118.1463) page=ledger hp=100
+scene career-wu t=1802.8 frame=22492 p=(35.64866, 118.1463) page=ledger hp=100
+scene career-mi t=1802.8 frame=22514 p=(35.64866, 118.1463) page=ledger hp=100
+scene career-xia t=1802.8 frame=22536 p=(35.64866, 118.1463) page=ledger hp=100
+scene 106-charter t=1802.8 frame=22571 p=(35.64866, 118.1463) page=ledger hp=100
+SCENES 208 idle=10.6999999999659 watch=62.7999999998001 secret=4
+SUMMARY elapsed=1802.79999999781 cargo=["type", "book", "meal", "type"] casts={ "fire": 20, "gale": 16, "bolt": 15, "quake": 12, "spike": 7 } readings=["frost", "moon", "ember", "reed", "spark", "basalt", "sun"] growth={ "fire": 3, "gale": 3, "bolt": 3, "quake": 3, "spike": 3 } charter={ "id": 1, "name": "旅人团", "members": ["player"], "goal": "通商备粮", "done": 13, "level": 5, "fund": 1, "paid": 13, "formed": 1.8, "last": 1739.8888888869 } echo={ "seen": ["lamp", "mirror", "tree", "choir"], "solved": { "lamp": "熔霜", "mirror": "破魇", "tree": "折光", "choir": "合奏" }, "pin": "", "ending": "song", "friends": [], "cooldown": 20.6 } economy=2622 start=2622 life={ "people": { "shi": { "reason": "地脉已练熟，还缺进阶笔记", "clue": "", "apart": 0.0, "previous": 1 }, "mi": { "reason": "冰锥已练熟，还缺进阶笔记", "clue": "", "apart": 0.0, "previous": 0 }, "wu": { "reason": "听说回声雷谱有星辉，想去研读", "clue": "", "apart": 0.0, "previous": 2 }, "xia": { "reason": "火球已练熟，还缺进阶笔记", "clue": "", "apart": 0.0, "previous": 0 }, "tao": { "reason": "守住驿站的补给线", "clue": "", "apart": 0.0, "previous": 0 } }, "reforms": 1, "departures": 2, "contests": 10, "workshops": 2, "reports": { "lamp": "player", "mirror": "player", "tree": "player", "choir": "player" } } ledger={ "shi": 14, "mi": 13, "wu": 13, "xia": 7, "tao": 14, "player": 4 } distance=2737.23677821457
+scene 107-journal t=1803.1 frame=22596 p=(35.64866, 118.1463) page=journal hp=100
+scene 108-finale t=1803.4 frame=22629 p=(35.64866, 118.1463) page=pause hp=100
+PASS journey41 one fresh offline touch journey. game_s=1803.39999999781 frames=22644 shots=210 contracts=4 notices=16
+CHECK END 1803.39999999781 frames=22644 elapsed=1803.39999999781 watching=62.7999999998001 longest_stop=10.6999999999659 ore=15 taps=527
+--------------------------------------------------------------------------------
+Done recording movie at path: tmp\ph41\Journey.avi
+22645 frames at 10 FPS (movie length: 00:37:44:05), recorded in 00:10:08 (372% of real-time speed).
+CPU render time: 37.59 seconds (average: 1.66 ms/frame)
+GPU render time: 11.78 seconds (average: 0.52 ms/frame)
+Encoding time: 191.90 seconds (average: 8.47 ms/frame)
+--------------------------------------------------------------------------------
+
+ffmpeg -hide_banner -loglevel error -xerror -y -threads 3 -i tmp\ph41\Journey.avi -vcodec libx264 -threads 5 -preset veryfast -crf 20 -pix_fmt yuv420p -acodec aac -b:a 144k -movflags +faststart dist\Phase4.1\Journey.mp4
+ffmpeg -hide_banner -loglevel error -xerror -threads 5 -i dist\Phase4.1\Journey.mp4 -f null -
+PASS MP4 decode, A/V length, frame count, 210 PNGs.
+SHA256 f6535ba7e31f4a95e33183c907b03b4858359a1cd66deb915af8d47d15d8bb8a  Journey.mp4

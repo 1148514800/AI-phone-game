@@ -5,10 +5,28 @@ const AI = preload("res://ai.gd")
 const Expedition = preload("res://expedition.gd")
 const LOOP = "127.0.0.1"
 # Graceful shutdown also covers the Windows venv launcher and its Python child.
-const START = """import os, sys, threading, time, uvicorn
+const START = """import asyncio, os, sys, threading, time, uvicorn
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-server = uvicorn.Server(uvicorn.Config('app:app', host='127.0.0.1', port=int(sys.argv[2]), log_level='error'))
+import app
+# Hold a single designated request *after* the real route has admitted it.
+# Run the real plan and ledger, then notify the test on the next event-loop
+# turn, after the FastAPI handler's finally block has released the actor.
+path = Path(os.environ['MT_DB'])
+original = app.run_plan
+async def observed(*args):
+    if not path.with_suffix('.arm').exists():
+        return await original(*args)
+    path.with_suffix('.arm').unlink()
+    path.with_suffix('.admitted').touch()
+    async with asyncio.timeout(4):
+        while not path.with_suffix('.release').exists():
+            await asyncio.sleep(0.01)
+    result = await original(*args)
+    asyncio.get_running_loop().call_soon(path.with_suffix('.drained').touch)
+    return result
+app.run_plan = observed
+server = uvicorn.Server(uvicorn.Config(app.app, host='127.0.0.1', port=int(sys.argv[2]), log_level='error'))
 def watch():
     end = time.monotonic() + 60
     stop = Path(os.environ['MT_DB']).with_name('stop')
@@ -20,7 +38,7 @@ server.run()
 """
 var base = ProjectSettings.globalize_path("res://").trim_suffix("/").get_base_dir()
 var tmp = base.path_join("tmp/gateway")
-var folder = base.path_join("tmp/cloud11/mock-" + Crypto.new().generate_random_bytes(6).hex_encode())
+var folder = base.path_join("tmp/net41/mock-" + Crypto.new().generate_random_bytes(6).hex_encode())
 var processes = {}
 var failed = 0
 var ai = AI.new()
@@ -79,24 +97,37 @@ func finish():
 	print("Mock only, no live model. Failures: ", failed)
 	quit(1 if failed else 0)
 
-func connect_port(port,key="mountain-local"):
-	if not ai.configure("http://127.0.0.1:" + str(port),key):
+func connect_port(port,key="mountain-local",client=ai):
+	if not client.configure("http://127.0.0.1:" + str(port),key):
 		return false
 	var end=Time.get_ticks_msec()+6000
-	while ai.source=="checking" and Time.get_ticks_msec()<end:
+	while client.source=="checking" and Time.get_ticks_msec()<end:
 		await process_frame
-	return ai.ready_for_plan()
+	return client.ready_for_plan()
 
 func send(port, message, automatic=false):
 	if not await connect_port(port): check(false,"mock handshake")
 	replies.clear()
 	ai.request(game, message, automatic)
 
-func wait_candidate(max_ms = 4000):
+func wait_candidate(max_ms = 4000, client=ai):
 	var end = Time.get_ticks_msec() + max_ms
-	while ai.candidate == null and Time.get_ticks_msec() < end:
+	while client.candidate == null and Time.get_ticks_msec() < end:
 		await process_frame
-	return ai.candidate
+	return client.candidate
+
+func signal_mock(port, event):
+	var file = FileAccess.open(folder.path_join(str(port) + "." + event), FileAccess.WRITE)
+	if not file: return false
+	file.close()
+	return true
+
+func observed(port, event):
+	var path = folder.path_join(str(port) + "." + event)
+	var end = Time.get_ticks_msec() + 4000
+	while not FileAccess.file_exists(path) and Time.get_ticks_msec() < end:
+		await process_frame
+	return FileAccess.file_exists(path)
 
 func rejected(plan):
 	ai.poll(game)
@@ -112,7 +143,9 @@ func run():
 	script.close()
 	game.s.p.pos = game.CAMP
 	check(game.meet(true,35), "real party formed using isolated save")
-	var normal = start_mock(350, "")
+	var delay = 1040 if "slow" in OS.get_cmdline_user_args() else 350
+	print("Normal Mock delay_ms=",delay)
+	var normal = start_mock(delay, "")
 	var illegal = start_mock(0, "illegal")
 	var stale = start_mock(0, "stale")
 	var slow = start_mock(9000, "")
@@ -202,13 +235,28 @@ func run():
 	game.retreat(false)
 	plan = game.s.plan
 
+	check(signal_mock(normal,"arm"), "arm cancellation probe")
 	await send(normal, "守住这里")
 	var original_rid=ai.pending.request_id
 	check(not ai.request(game,"路口",true) and ai.pending.request_id==original_rid,"automatic event cannot preempt explicit chat")
-	await create_timer(0.15).timeout
-	check(ai.candidate == null and not ai.pending.is_empty(), "request still pending before cancellation")
+	check(await observed(normal,"admitted") and ai.candidate == null and ai.pending.get("request_id")==original_rid,
+		"request still pending before cancellation")
 	ai.invalidate()
-	await create_timer(0.55).timeout
+	# Cancellation drops the local callback. It cannot free a remote actor.
+	# Exercise the real 409 rather than assuming a 550 ms sleep is enough.
+	var probe = AI.new()
+	root.add_child(probe)
+	var rejected_lines=[]
+	probe.reply.connect(func(line):rejected_lines.append(line))
+	var retry = await connect_port(normal,"mountain-local",probe) and probe.request(game,"守住这里")
+	if retry: await wait_candidate(4000,probe)
+	check(retry and probe.code==409 and probe.server_reason=="busy" and probe.poll(game)=="busy" and "网关繁忙" in probe.status_text()
+		and probe.pending.is_empty() and rejected_lines.size()==1 and "网关繁忙" in rejected_lines[0] and game.s.plan==plan,
+		"HTTP 409 busy while cancelled actor still running, no order applied")
+	probe.queue_free()
+	var release_at=Time.get_ticks_msec()
+	check(signal_mock(normal,"release") and await observed(normal,"drained"),
+		"gateway completed cancelled work and released actor (%d ms)" % (Time.get_ticks_msec()-release_at))
 	ai.poll(game)
 	check(ai.candidate == null and replies.is_empty() and game.s.plan == plan, "in-flight cancellation")
 
@@ -218,15 +266,15 @@ func run():
 	game = Expedition.new(folder.path_join("save"))
 	game.brain_busy=true
 	ai.poll(game)
-	check(answer is Dictionary and answer.get("action") == "hold" and game.s.plan == plan
+	check(ai.code==200 and answer is Dictionary and answer.get("action") == "hold" and game.s.plan == plan
 		and game.s.done.has("valve") and game.s.mode == "follow" and replies.is_empty(), "reload drops queued intent")
 
 	await send(normal, "守住这里")
 	answer = await wait_candidate()
 	game.order("retreat")
 	plan = game.s.plan
-	check(answer is Dictionary and answer.get("action") == "hold" and rejected(plan)
-		and game.s.mode == "retreat", "revalidation preserves newer local order")
+	check(ai.code==200 and answer is Dictionary and answer.get("action") == "hold" and rejected(plan)
+		and ai.outcomes.back().reason=="plan_changed" and game.s.mode == "retreat", "revalidation preserves newer local order")
 	for port in [illegal, stale]:
 		await send(port, "跟我走")
 		answer = await wait_candidate()

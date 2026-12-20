@@ -102,7 +102,9 @@ func post(g):
 	if not options:
 		q.next=s.clock+16
 		return
-	var k=options[(s.reach.seed+q.serial)%options.size()]
+	var k=options.front()
+	if "stores" in options and (s.camp_stock<2 or g.reach.need(s.reach)=="hive"): k="stores"
+	if "ore" in options and s.econ.shops.smith.stock.ore==0 and s.econ.shops.home.stock.ore<=2: k="ore"
 	if "tide" in options: k="tide"
 	var reason={"medicine":"驿站只剩%d份药，清出药圃补药"%s.market.medicine,
 		"stores":"火塘存粮%d份，护送驿站补给"%s.camp_stock if s.camp_stock<3 else "陶茵缺粮，护送驿站补给",
@@ -153,7 +155,19 @@ func seek(g):
 				if a not in ["wu","tao"] or b not in ["wu","tao"]: continue
 			if p.study.skills and p.study.skills[0] in g.guild.apprentice.INTERESTS[a].slice(0,2): score+=3
 			if (q.event.kind in ["medicine","stores"] and a=="tao") or (q.event.kind in ["tide","ore"] and a=="wu"): score+=3
-			score+=float(posmod((a+b+str(s.reach.seed)).hash(),7))
+			if q.serial==1 and s.clock<15:
+				# Supplies come first when the herbs grow beyond the mill.
+				# On the near bank, a scout who can teach wind magic has the edge.
+				var near_herb=g.reach.gather_spots(g).any(func(pt):return pt.x<g.reach.SITES.mill[0].x)
+				if near_herb and "gale" in f.study.skills and "gale" not in p.study.skills: score+=8
+				if not near_herb and f.rations>1 and p.rations==0 and p.coin>0: score+=8
+			else:
+				if s.careers[a].focus=="venture": score+=4
+				if s.careers[b].focus=="venture": score+=2
+				if f.study.credit<3: score+=3
+				if q.event.kind=="tide" and "spike" in f.study.skills: score+=2
+				if f.rations+p.rations>=2: score+=2
+				score-=2*q.links.get(a+"_"+b,{}).get("rival",0)
 			score-=3*q.links.get(a+"_"+b,{}).get("shared",0)
 			if score>best:
 				best=score

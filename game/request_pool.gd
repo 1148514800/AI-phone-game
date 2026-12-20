@@ -99,7 +99,8 @@ func ask(primary,g,id,line):
 	if lane!=null and not active(primary,id) and queue.is_empty():
 		return "sent" if launch(lane,g,id,line) else "invalid"
 	if queue.size()>=MAX_QUEUE: return "busy"
-	queue.append({"actor":id,"line":line,"world":g.s.world,"team":team_snapshot(g,id),"until":Time.get_ticks_msec()+6000})
+	queue.append({"actor":id,"line":line,"world":g.s.world,"origin":g.get_instance_id(),
+		"team":team_snapshot(g,id),"until":Time.get_ticks_msec()+6000})
 	return "queued"
 
 func failure(primary,lane,reason):
@@ -123,12 +124,14 @@ func poll(primary,g):
 	for lane in ([second,primary] if second.account_error() else [primary,second]):
 		if lane.pending.is_empty(): continue
 		var reason=lane.poll(g)
-		if reason!=null: failure(primary,lane,reason)
+		if reason!=null and reason!="world_changed": failure(primary,lane,reason)
 	if primary.mode=="":
 		queue.clear()
 		return
 	for entry in queue.duplicate():
-		if entry.world!=g.s.world or entry.until<=Time.get_ticks_msec():
+		if entry.world!=g.s.world or entry.origin!=g.get_instance_id():
+			queue.erase(entry)
+		elif entry.until<=Time.get_ticks_msec():
 			queue.erase(entry)
 			primary.reply.emit("未发出 · "+g.guild.tag(entry.actor)+"还在忙，请稍后再试")
 		elif entry.team!=team_snapshot(g,entry.actor):

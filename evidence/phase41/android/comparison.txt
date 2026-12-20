@@ -1,0 +1,42 @@
+Pause screens byte identical baseline\04-settled.png release\05-pause.png False
+Different pixels 289155 of 331776
+Pause panel rectangle (124,44)-(643,386) pixels identical False
+Bounds x 0 767 y 0 431
+Maximum channel difference inside pause panel 79
+Save text rectangle (148,115)-(399,191) bright pixels identical False
+Save text rectangle differing bright pixels 1
+Pause screens byte identical focus\33-pause.png return\34-pause.png True
+Different pixels 0 of 331776
+Pause panel rectangle (124,44)-(643,386) pixels identical True
+Maximum channel difference inside pause panel 0
+Save text rectangle (148,115)-(399,191) bright pixels identical True
+Save text rectangle differing bright pixels 0
+Reviewed landscape screens 28
+3fd9b495068ce6622a94aafdd2f45c648b4ff0b2b3d425d6bbc618b8c549cefe  baseline/04-settled.png
+1cb2764b45d9bf8db2125c70559dc637b09e202e4462671e07dd855cbe135c67  release/05-pause.png
+be2082592b836771831754ccc629e9e80549f80c34b48b6aaa6fe3ae6dfdce51  guild/06-resume.png
+309bb8ba51800b79723d74ecde36ef7f67b734bf3655485ed9062f53ad64c9e9  guild/07-guild.png
+9fca64e94d5dd934f02a08c4bfd2fc23294a50cab98b0bfce20197487c7a87e5  guild/08-ledger.png
+d761443a0085d1a3fb95789b3044f214cc26c9403c9cc1e55cf4a814761ce5d4  guild/09-group.png
+e325c18b6d9eebd0fe73ab22c22f52d1271f8d90be4545ce96bcb18ad2cfaffb  guild/10-career.png
+910e4a074620d32e1d308f945e5d9cecee003dcb946320d9943aecbcc86ba390  guild/11-market.png
+6b714bd5c3b1b8c40c2c0faf4017075e3a36e98848551b8602d487b257b5cecf  guild/12-ledger.png
+fad4688cfaf82322caf4807b4bcfb3e466fae21a018141533b4d7b58a4fd5b2d  guild/13-paid.png
+1db00017e6a2f45cd17ec84eeed5118aedcfb94902e58b26f808a2f108473b6d  rumors/15-rumors.png
+9ede8ef9abe0941430b27a3af7b9e842c7bf00e689686a2f341197064fffa5ed  map/16-pin.png
+255a0b907d4656291654a4b74fdbe5383634cffbb5f493205357fb05b65c5bee  map/19-settled.png
+d671c99d01a4a3d68d5e3215fd9adf6535802b302d531ba27b244daf4ddcedf0  map/20-map.png
+88d12a7ae3287144f0e92a0a2809b5e75a5f5e88ca8e789efdbf415ddf061cd2  order/24-books.png
+da7b0dbc40c93c3377def0a4659cb6a0f81a59c56184c0ed712ce8754f226c94  order/25-take.png
+031bbf80b2696d9a215072b4f547f018f88d2fd3cdb01a8ae16a1dee7679715f  order/26-load.png
+7a3bb889a29ec9630f326d14d9a64d9046e823c8349daa06fa91b112c54c576b  order/27-carry.png
+b7800ac37ba8e61df24f543771a1f55ba3d7f1aead8631041f11fadf2a10b7ed  order/28-escrow.png
+9a2e76ce1a758c682d23fb98b7ae733bf61408d63cef716cb51c4f9e834c20db  order/30-rumors.png
+9dcc1655288370b1df583524d0d09fc5080f70fc78474fa4a27fa0050c961e49  order/31-pin.png
+97e42487325b913f934ced5438711aac7e5c7476862d5c72ac50ef9ccbedaf5b  route/32-west.png
+4db5638379e24943187781cbffacc38bd7e1af39b5b2790cd1d5625b98d828f5  focus/33-pause.png
+4db5638379e24943187781cbffacc38bd7e1af39b5b2790cd1d5625b98d828f5  return/34-pause.png
+e26c05dfa3089f7843366182c9f99ea39eadbb5081c1cb9d658fd98961b174de  return/35-west.png
+173cbd38852b08349bbf44c07d850631a4f0c05608afc5a45be6c5263cdd55ca  return/36-carry.png
+754be91ae71ed5c7583e1ae31600481075d78471884f8e194035f6bdae1dd1ec  return/37-book.png
+a6937a1b6fe9a21121bbd6a0c1e2df7ab70b0027ba6ef2773e3cd541c5cb1420  return/38-group.png

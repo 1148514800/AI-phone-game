@@ -1,0 +1,2 @@
+PASS offline report, Edge headless, widths 390/960, world tabs 3 x minutes 0/20/59, live tabs 6+9 records, zero page errors.
+SHA256 0993b3ab628a20582454d743e57a922082a87b728d2efd8e82229a3db576f580

@@ -1,4 +1,4 @@
-"""Windows desktop tests for Phase 4.0. No accounts, device or external network needed."""
+"""Windows desktop tests for Phase 4.1. No accounts, device or external network needed."""
 from pathlib import Path
 import hashlib
 import datetime
@@ -11,11 +11,11 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-output = Path('evidence/phase40')
+output = Path('evidence/phase41')
 output.mkdir(exist_ok=True,parents=True)
 engine = Path('tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe')
 python = Path('tmp/gateway/.venv/Scripts/python.exe')
-apk = Path('dist/Phase4.0/MountainTraveler-Phase4.0.apk')
+apk = Path('dist/Phase4.1/MountainTraveler-Phase4.1.apk')
 session = [datetime.datetime.now().astimezone().isoformat(), platform.platform()]
 failures = []
 
@@ -44,6 +44,7 @@ def digest(path):
 
 
 for script, marker in [
+    ('echo41_test','PASS echo41'), ('life41_test','PASS life41'),
     ('society40_test','PASS society40 checks=53 errors=0'), ('supply40_test','SUPPLY40 checks=37 failed=0'),
     ('vocation40_test','VOCATION40 pass=65 fail=0'),
     ('tales32_test','PASS tales32'), ('parley32_test','PARLEY32 pass=49 fail=0'), ('band32_test','BAND32 pass=49 fail=0'),
@@ -55,6 +56,8 @@ for script, marker in [
                        ('slot_test','SLOT failures=0'),
                        ('guild_test','GUILD pass=39 fail=0'), ('chapter_test','CHAPTER pass=84 fail=0'), ('boss_test','BOSS pass=78 fail=0'), ('phase21_test','PHASE21 pass=35 fail=0'), ('network_test', 'Failures: 0')]:
     test(script, [engine,'--path','game','--headless','--script',f'tests/{script}.gd'], marker)
+test('slow41', [engine,'--path','game','--headless','--script','tests/network_test.gd','--','slow'],'Failures: 0')
+test('race41', [sys.executable,'-B','tools/race41.py'],'PASS Race41 loopback only')
 test('storage', [engine,'--path','game','--headless','--script','../tools/android_link/fallback.gd'],'PASS session-only fallback')
 test('gateway', [python,'-m','unittest','discover','-s','gateway','-v'], 'Ran 16 tests')
 test('budget30',[python,'-B','tools/budget30.py'],'PASS Budget30 loopback only')

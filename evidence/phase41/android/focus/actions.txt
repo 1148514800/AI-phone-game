@@ -1,0 +1,54 @@
+2026-12-20T21:30:43.525+08:00 emu avd name
+2026-12-20T21:30:43.547+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T21:30:43.547+08:00 shell getprop ro.kernel.qemu
+2026-12-20T21:30:43.983+08:00 exit 0 1
+2026-12-20T21:30:43.983+08:00 shell getprop ro.build.version.sdk
+2026-12-20T21:30:44.478+08:00 exit 0 24
+2026-12-20T21:30:44.478+08:00 emu avd name
+2026-12-20T21:30:44.503+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T21:30:44.503+08:00 shell getprop ro.kernel.qemu
+2026-12-20T21:30:45.002+08:00 exit 0 1
+2026-12-20T21:30:45.002+08:00 shell getprop ro.build.version.sdk
+2026-12-20T21:30:45.562+08:00 exit 0 24
+2026-12-20T21:30:45.562+08:00 shell dumpsys window windows
+2026-12-20T21:30:46.489+08:00 exit 0
+2026-12-20T21:30:46.489+08:00 Game in focus True
+2026-12-20T21:30:46.490+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T21:30:47.124+08:00 exit 0 2810
+2026-12-20T21:30:47.124+08:00 shell input keyevent KEYCODE_HOME
+2026-12-20T21:31:00.824+08:00 exit 0
+2026-12-20T21:31:04.825+08:00 shell dumpsys window windows
+2026-12-20T21:31:05.039+08:00 exit 0
+2026-12-20T21:31:05.039+08:00 Game in focus False
+2026-12-20T21:31:05.039+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T21:31:05.219+08:00 exit 0 2810
+2026-12-20T21:31:05.219+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T21:31:10.578+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Warning: Activity not started, its current task has been brought to the front
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 1484
+
+TotalTime: 1484
+
+WaitTime: 1668
+
+Complete
+2026-12-20T21:31:16.578+08:00 shell dumpsys window windows
+2026-12-20T21:31:17.349+08:00 exit 0
+2026-12-20T21:31:17.350+08:00 Game in focus True
+2026-12-20T21:31:17.350+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T21:31:17.871+08:00 exit 0 2810
+2026-12-20T21:31:17.871+08:00 Foreground and background PID unchanged 2810
+2026-12-20T21:31:17.871+08:00 exec-out screencap -p 33-pause.png
+2026-12-20T21:31:19.595+08:00 image 33-pause.png (768, 432) 72367 4db5638379e24943187781cbffacc38bd7e1af39b5b2790cd1d5625b98d828f5

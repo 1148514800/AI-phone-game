@@ -1,0 +1,29 @@
+2026-12-20T21:17:57.3426718+08:00
+adb listens on 127.0.0.1 port 5075
+qemu-system-x86_64-headless listens on ::1 port 5604
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5604
+qemu-system-x86_64-headless listens on ::1 port 5605
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5605
+qemu-system-x86_64-headless sampled TCP established = 1, non-loopback = 0
+adb sampled TCP established = 3, non-loopback = 0
+-avd Sorrel -network-user-mode-options restrict=on -dns-server 127.0.0.1 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -feature -Vulkan -feature GLESDynamicVersion -accel off -cores 1 -port 5604
+2026-12-20T21:25:47.5084002+08:00
+adb listens on 127.0.0.1 port 5075
+qemu-system-x86_64-headless listens on ::1 port 5604
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5604
+qemu-system-x86_64-headless listens on ::1 port 5605
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5605
+qemu-system-x86_64-headless sampled TCP established = 1, non-loopback = 0
+adb sampled TCP established = 4, non-loopback = 0
+-avd Sorrel -network-user-mode-options restrict=on -dns-server 127.0.0.1 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -feature -Vulkan -feature GLESDynamicVersion -accel off -cores 1 -port 5604
+2026-12-20T21:33:04.4633048+08:00
+adb listens on 127.0.0.1 port 5075
+qemu-system-x86_64-headless listens on ::1 port 5604
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5604
+qemu-system-x86_64-headless listens on ::1 port 5605
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5605
+qemu-system-x86_64-headless sampled TCP established = 1, non-loopback = 0
+adb sampled TCP established = 3, non-loopback = 0
+-avd Sorrel -network-user-mode-options restrict=on -dns-server 127.0.0.1 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -feature -Vulkan -feature GLESDynamicVersion -accel off -cores 1 -port 5604
+2026-12-20T21:33:24.0329843+08:00
+TCP listeners closed on 5075, 5604, 5605

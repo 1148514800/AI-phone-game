@@ -1,0 +1,24 @@
+Phase 4.1 internal playtest, Android 0.4.1 (12). Base 8969776.
+PASS prior 4.0 APK unchanged.
+PASS 61 local suites. All 364 build/test inputs match.
+PASS same APK in build, AVD, live inference (15 matched receipts), unassisted worlds, branch, replay and positioning fixtures.
+PASS desktop recording vs Android asset replay: 243 matching lines including 210 scenes, 31 checkpoints, summary and final counters.
+PASS 22645 video frames at 10 fps. Highlights are separate excerpts.
+
+47320187a3b79e28e8c0ff4f648296fc648991aa34e6d60d24e9980eff97e25d  dist/Phase4.1/MountainTraveler-Phase4.1.apk
+ed84da7f02dec1a60638deb0892e1e2dd08fb385f1a8dfea251f6eae6aa34583  dist/Phase4.1/Windows-Preview.zip
+45880cc018afa2ff96af62140de7f5bf4556d280418121da6a0251018c9f4945  dist/Phase4.1/Highlights.mp4
+f6535ba7e31f4a95e33183c907b03b4858359a1cd66deb915af8d47d15d8bb8a  dist/Phase4.1/Journey.mp4
+0993b3ab628a20582454d743e57a922082a87b728d2efd8e82229a3db576f580  dist/Phase4.1/AI-Journeys.html
+09f08ecf7aff4bf7fa650de94c6756db34a9e2db8e9dcbfc7fa49ec5218ffab5  evidence/phase41/inputs.sha256
+c75f6285eb1b79fef8e39a19a0b28e3caa199960a60dc08d460bdbf449a8e883  evidence/phase41/checks.txt
+408248696455aa835b6e5b7ea2595221fea0b9640a596890f0548916ce49966a  evidence/phase41/review.json
+517723b2b7c329b6295818cf59632e9cf1775dbe6f9da472baf950e42b4e13af  evidence/phase41/Journey.txt
+c064fb28cbeff1fb021f984ec98d0aac1b6d2fd923bc997317dfa7f953b45780  evidence/phase41/replay.txt
+bb8da75175b3d4e184cee4c690d328239032d0f4b8317fd6b38ff8ded47b0049  evidence/phase41/alternate.txt
+2c463078a4a5615e5b3b10fe017ddc5d5552e6c64e5afede54851ba5f0264bd8  evidence/phase41/worlds.txt
+dff5750e584091145114dc8b1a0f0e75df5b70505c28f6ac8f69cca9e137eecd  evidence/phase41/branch.txt
+5ab7293814b9c5f7743bec6065c554dd086cea931ca504ce23cfd5084a66665e  evidence/phase41/android/README.md
+5796c495e38ed2a54ed265c58de188b0fc73e8206902b0a235e3ea80a01c8cfd  evidence/phase41/network/repeat.txt
+2293c2782368fae2bc0224491eaf3252e1ce71b27043a0d9a65ebfb44e8fd5ff  evidence/phase41/model-71/ledger.json
+68bdf40fc94e5dab14d523bf3c381dadef1e6426783c438daaf5e398e90b631e  evidence/phase41/model-819957/ledger.json

@@ -137,7 +137,7 @@ func describe(g,id):
 	var topic={"事件编号":e.serial,"协商编号":d.seq,"委托":e.title,"缘由":e.why,"报酬池":str(e.purse)+"灯铢，余数按战斗贡献分配","存活敌人":e.foes.filter(func(k):return g.by_id(k)!=null and g.by_id(k).hp>0).size(),
 		"发起人":b.tag(d.a),"固定领队":b.tag(d.a),"发言对象":b.tag(peer),"阶段":{"open":"主动提议","reply":"应邀表态","counter":"考虑还价"}[d.step],
 		"关系":relationship(g,id,peer),"对方信任":other.trust.get(id,0),"对方目标":b.PEOPLE[peer][2],"对方干粮":other.rations,
-		"对方铜钱":other.coin,"对方生命":b.actor(s,peer).hp,"对方法术":b.apprentice.facts(g,peer)["法术"]}
+		"对方志向":g.council.vocation.info(g,peer),"对方铜钱":other.coin,"对方生命":b.actor(s,peer).hp,"对方法术":b.apprentice.facts(g,peer)["法术"]}
 	if d.step!="open":
 		topic["当前条件"]=terms(g,d,d.offer,d.split)
 		topic["对方原话"]=d.line

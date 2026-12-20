@@ -1,17 +1,18 @@
-# 山外旅人 · 行会商路
+# 山外旅人 · 月弦遗歌
 
-Phase 4.0 内部试玩版 0.4.0 · Android 横屏 · 基于 phase-3.2 的 a8eba9f
+Phase 4.1 内部试玩版 0.4.1 · Android 横屏 · 基于 phase-4.0 的 8969776
 
-[试玩指南](docs/phase40-play.md) · [开发报告](docs/phase40-report.md) · [长期世界运行](docs/worlds40.md) · [实测记录](evidence/phase40/) · [网关部署](gateway/README.md) · [素材登记](docs/ninja.md) · [Android 构建](docs/android.md)
+[试玩指南](docs/phase41-play.md) · [开发报告](docs/phase41-report.md) · [世界对照](docs/worlds41.md) · [实测记录](evidence/phase41/) · [网关部署](docs/gateway41.md) · [素材登记](docs/ninja.md) · [Android 构建](docs/android.md)
 
-## 第一趟生意
+## 听见第一声铃
 
-从「冒险者公会 → 行会商路」选矿石运单，在折枝驿装货。搭车到灯河镇，走到岚铎面前交货。再把铜活字送去书坊，看看货款、运费和团费去了哪里。人物生涯里能看到其他旅人的职业目标。各人有独立的财富，加入行会后也能分别行动。
+从折枝驿向右上方走，找一盏挂红穗的旧灯。点灯或请附近的队友扶稳灯架。拿到月芯后，留一个落点，冲过敌人，再点「折返」。左侧「传闻」可以追踪其他遗迹。雪园的水路和东行商队仍然各自开放。
 
-本地试玩在 `dist/Phase4.0`，Android 使用与 3.2 相同的应用标识和证书。全新工作区需自行构建。默认本地规则无需联网。真实模型需要部署可信的 HTTPS 游戏网关。供应商凭证和签名不入库。
+本地试玩文件放在 `dist/Phase4.1`。Android 沿用 4.0 的应用标识和开发签名。全新工作区需自行构建。本地规则无需联网，真实模型需要可信的 HTTPS 游戏网关。供应商凭证和签名不入库。
 
 ## 工程
 
+- `game/echo.gd` 和 `echo_art.gd` 处理四处遗迹、镜魇、月返、分粮与终章。`life41.gd` 将亲历与传闻、研究实践和行会关系带入人物下一次选择。
 - `game/project.godot` 用 Godot 4.5.1 stable 打开。Windows 构建工具由下方命令安装到 `tmp/android`。仓库和源码压缩包不含临时工具、开发签名、缓存和存档。
 - `game/main.gd` 路由输入、暂停、音频和界面，`hud.gd` 绘制中文触控界面，`landscape.gd` 绘制图块、人物和效果。
 - `game/valley.gd` 定义地形、碰撞、交互点与导航。世界以格为单位，山谷旧坐标保留，整张导航网格 140 × 132，底图每格 16 像素，HUD 单独布局。
@@ -36,10 +37,10 @@ python -m venv tmp/gateway/.venv
 python tools/verify.py
 ```
 
-验证脚本在本地运行，包括回环 Mock、存档、进程中断、触控与性能检查。使用独立测试旅程并重写 evidence/phase40 中的离线回归记录。以下脚本从工程根目录运行。
+验证脚本在本地运行，包括回环 Mock、存档、进程中断、触控与性能检查。使用独立测试旅程并重写 evidence/phase41 中的离线回归记录。以下脚本从工程根目录运行。
 
-- `python evidence/phase40/worlds.py` 在桌面加载最终 APK 资源，用三种种子自动运行 3,600 游戏秒，重建长期运行日志。
-- `python evidence/phase40/replay.py` 在桌面重放 APK 资源上的玩家承运流程。
-- `python evidence/phase40/record.py` 使用真实游戏操作、固定步长与本地规则录制两段视频。需 FFmpeg 和临时磁盘空间，脚本会覆盖同名演示与截图。
-- `python evidence/phase40/review.py` 离线复核实测回执与世界账目，生成交互记录。不调用供应商。
-- `tools/trial40.py` 默认只访问临时回环 Mock。真实上游模式需要另行授权与凭证，已保存的实测记录不会被覆盖。
+- `python evidence/phase41/worlds.py` 在桌面加载最终 APK 资源，用三种种子自动运行 3,600 游戏秒，重建长期运行日志。
+- `python evidence/phase41/replay.py` 在桌面重放 APK 资源上的完整新旅程。`python evidence/phase41/alternate.py` 定点验证行商结局。`python evidence/phase41/branch.py` 对照同种子的两种开局选择。
+- `python evidence/phase41/record.py` 使用真实游戏操作、固定步长与本地规则连续录制一段完整旅程。需 FFmpeg 和临时磁盘空间，脚本会覆盖同名演示与截图。完成后可运行 `python evidence/phase41/highlights.py` 导出短片。
+- `python evidence/phase41/review.py` 离线复核实测回执与世界账目，生成交互记录。不调用供应商。
+- `tools/trial41.py` 默认只访问临时回环 Mock。真实上游模式需要另行授权与凭证，已保存的实测记录不会被覆盖。

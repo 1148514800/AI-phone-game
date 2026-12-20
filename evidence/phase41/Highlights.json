@@ -1,0 +1,56 @@
+{
+  "clips": [
+    {
+      "key": "00-title",
+      "source_s": 0,
+      "duration_s": 3
+    },
+    {
+      "key": "echo-lamp-0",
+      "source_s": 37.9,
+      "duration_s": 11
+    },
+    {
+      "key": "echo-mirror-0",
+      "source_s": 121.0,
+      "duration_s": 14
+    },
+    {
+      "key": "duel-watcher",
+      "source_s": 528.0,
+      "duration_s": 6
+    },
+    {
+      "key": "career-shi",
+      "source_s": 839.6,
+      "duration_s": 5
+    },
+    {
+      "key": "echo-tree-0",
+      "source_s": 990.5,
+      "duration_s": 6
+    },
+    {
+      "key": "echo-choir-0",
+      "source_s": 1261.9,
+      "duration_s": 12
+    },
+    {
+      "key": "watch-39",
+      "source_s": 1577.4,
+      "duration_s": 6
+    },
+    {
+      "key": "saga-13-return",
+      "source_s": 1822.6,
+      "duration_s": 8
+    },
+    {
+      "key": "victory-chief3",
+      "source_s": 1939.3,
+      "duration_s": 8
+    }
+  ],
+  "duration_s": 79,
+  "sha256": "45880cc018afa2ff96af62140de7f5bf4556d280418121da6a0251018c9f4945"
+}

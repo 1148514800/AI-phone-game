@@ -1,6 +1,7 @@
 extends "res://travel.gd"
 const Valley=preload("res://valley.gd")
 var map=Valley.new()
+var echo=preload("res://echo.gd").new()
 var study=preload("res://study.gd").new()
 var reach=preload("res://reach.gd").new()
 var combat=preload("res://combat.gd").new()
@@ -70,6 +71,7 @@ func _init(path="user://journey"):
 	council.setup(self)
 	tales.setup(self)
 	supply.setup(self)
+	echo.setup(self)
 	society.setup(self)
 	council.vocation.setup(self)
 	guild.refresh(self)
@@ -175,6 +177,12 @@ func unseal(key):
 		panel.emit(key)
 
 func on_kill(m,is_player,caster=""):
+	if m.id=="nightglass":
+		m.glass_warn=0.0
+		record("nightglass","击退镜魇，逆水镜露出了鳞片",together(),m.pos)
+		notice.emit("镜魇散去 · 回到逆水镜取鳞片","moon")
+		save_next=true
+		return
 	if tales.fell(self,m,"player" if is_player else (fighter if fighter!="" else caster)): return
 	if fighter!="":
 		var f=s.folk[fighter]
@@ -293,6 +301,7 @@ func nearby():
 	reach.nearby(self,list)
 	study.nearby(self,list)
 	society.nearby(self,list)
+	echo.nearby(self,list)
 	var who=party.id(self)
 	var aid_key=""
 	if who!="" and party.member(self).hp<=0:
@@ -308,6 +317,7 @@ func nearby():
 	return list
 
 func site_weight(key):
+	if key.begins_with("echo_") and s.navigation=="echo" and key=="echo_"+s.echo.pin: return -3.0
 	if key=="freight": return -3.5
 	if key.begins_with("folk_"): return 2.5
 	if key.begins_with("rune_"):
@@ -317,7 +327,7 @@ func site_weight(key):
 func interact(key):
 	if s.p.hp<=0 or not nearby().any(func(a):return a[0]==key): return
 	if key=="freight": return society.command(self,"handoff")
-	if key.begins_with("rune_"):
+	if key.begins_with("rune_") or key.begins_with("echo_"):
 		panel.emit(key)
 		return
 	if key.begins_with("far_") or key.begins_with("herb_"): return reach.interact(self,key)
@@ -401,6 +411,7 @@ func sample():
 	if commit(before,"sample",s.route+"，取下霜晶，证实回水停滞",together()): panel.emit("result")
 
 func retreat(dead):
+	echo.until=0.0
 	var shipment=society.assignment(self,"player")
 	if shipment and shipment.stage=="carry":
 		supply.cancel(self,shipment.id)
@@ -658,6 +669,7 @@ func companion(dt):
 		move(a,dir,dt*(5.75 if s.mode=="follow" and not together(3) else 4.5))
 
 func hostile(m,dt):
+	if m.id=="nightglass": echo.mirror_beast(self,m,dt)
 	if m.has("breed"): return reach.fight(self,m,dt)
 	if m.get("starter",false) and not m.get("awake",false):
 		if (s.p.pos.y>115 or s.p.pos.x>=55) and m.hp==m.max_hp and m.wet<=0 and m.frozen<=0: return
@@ -701,6 +713,7 @@ func tick(dt,dir,attack):
 		for key in Valley.CHESTS:
 			if not s.seen_sites.has(key) and in_reach(Valley.POINTS[key][0],6): s.seen_sites[key]=true
 		if attack and s.roll<=0: slash(s.p,true)
+	echo.tick(self)
 	study.tick(self)
 	reach.pulse(self)
 	chapter.tick(self,dt)

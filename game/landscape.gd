@@ -20,6 +20,7 @@ var font:Font
 var t=0.0
 var spell_art=preload("res://spell_art.gd").new()
 var east=preload("res://reach_art.gd").new()
+const Moon=preload("res://echo_art.gd")
 const CHEST=preload("res://tiles/Chest.png")
 const GOLD=Color("ffdc81")
 const INK=Color("142934")
@@ -142,6 +143,7 @@ func _draw():
 	east.titles()
 	g.chapter.paint(self)
 	garden_items(s)
+	Moon.sites(self)
 	if s.done.has("valve") and bounds.grow(4).has_point(Vector2(36,117)):
 		for j in 7:
 			var z=Vector2(33+j,117)*16
@@ -214,6 +216,7 @@ func _draw():
 		draw_rect(Rect2(z+Vector2.ONE,Vector2(30*s.channel/3,2)),GOLD)
 	preload("res://lore_art.gd").markers(self)
 	spell_art.paint(self)
+	Moon.trail(self)
 	if s.mode in ["scout","gather"] and s.task_time>0 and not s.readings.has(s.task_id):
 		draw_arc(s.x.pos*16,13,0,TAU*minf(1,s.task_time/0.65),16,Color("90ffe3"),1.8)
 	for e in g.fx:
@@ -293,7 +296,8 @@ func actor(a,key):
 	draw_circle(Vector2.ZERO,9,Color("18243469"))
 	draw_set_transform(Vector2.ZERO)
 	var dest=Rect2(p-Vector2(width/2.0,width-7+(1 if not a.walk and sin(t*3)>0 else 0)),Vector2(width,width))
-	if mob and a.get("breed","")=="prism": preload("res://lore_art.gd").prism(self,a,p,c)
+	if mob and a.id=="nightglass": Moon.spirit(self,a,p,c)
+	elif mob and a.get("breed","")=="prism": preload("res://lore_art.gd").prism(self,a,p,c)
 	elif mob and a.get("breed","") in ["moth","bell","warden"]: east.monster(a,p,c)
 	else: draw_texture_rect_region(TEX[key],dest,Rect2(col*16,row*16,16,16),c)
 	if a.swing>0 and not mob:

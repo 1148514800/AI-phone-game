@@ -116,6 +116,10 @@ func context(g,id):
 	var d=b.PEOPLE[id]
 	var phase={"轮次":c.serial,"方向":c.focus,"起点":c.baseline,"进度":info(g,id),
 		"已交运单":total(g,id,"trade"),"已走行程":total(g,id,"venture"),"待运货物":orders(g)}
+	phase["近况"]=g.society.life.line(g,id)
+	phase["当前委托"]=g.s.saga.event.get("title","无")
+	phase["风轮所需"]=g.reach.SITES[g.reach.need(g.s.reach)][1] if g.s.reach.flow=="" else "已修"
+	phase["星辉书页"]=g.study.SITES[g.study.current_site(g)][1]
 	var status={"horizon":phase,"life":b.actor(g.s,id).hp,"coins":f.coin,"food":f.rations,
 		"growth":b.apprentice.facts(g,id),"actual_partner":"无","medicine":g.s.market.medicine,
 		"stock":g.s.camp_stock,"society":g.society.summary(g,id)}
@@ -127,36 +131,18 @@ func context(g,id):
 		"options":opts,"memories":f.mem.slice(-3).map(g.council.event_line),"status":status}
 
 func suggest(g,id):
-	var f=g.s.folk[id]
-	var c=g.s.careers[id]
-	var score={"venture":2,"trade":0,"research":0}
-	score[START[id]]+=3
-	# Demand, means and experience can outweigh an initial preference.
-	if orders(g):
-		score.trade+=3
-		if f.coin<2 or f.study.credit<2: score.trade+=2
-	if f.study.credit>=3: score.research+=3
-	if f.study.skills.size()<3: score.research+=1
-	if g.s.saga.event: score.venture+=1
-	if f.trips==0: score.venture+=1
-	if progress(g,id)>=target(g,id): score[c.focus]-=3
-	elif progress(g,id)>0: score[c.focus]+=2
-	elif c.serial>0: score[c.focus]-=2
-	if capacity(g,id)==0: score.erase("research")
-	var best="venture"
-	for key in score:
-		if score[key]>score[best]: best=key
-	return best
+	return g.society.life.weigh(g,id)[0]
 
-func decide(g,id,key,source):
+func decide(g,id,key,source,why=""):
 	var c=g.s.careers[id]
 	var finished=progress(g,id)>=target(g,id)
 	var changed=key!=c.focus
 	c.serial+=1
-	c.due=g.s.clock+165.0+float(posmod(hash([g.s.reach.seed,id,c.serial]),31))
+	c.due=g.s.clock+165.0+float(mini(30,g.s.folk[id].trips*2))
 	if key=="":
 		# Declining a review only postpones the question.
 		return "我先不改志向，仍以"+NAMES[c.focus]+"为主。"
+	g.society.life.record(g,id,key,source,why)
 	c.bid_at=0.0
 	if changed or finished:
 		c.baseline=total(g,id,key)
@@ -165,7 +151,7 @@ func decide(g,id,key,source):
 	if source!="本地" or changed or finished: c.source=source
 	var text="我想专心"+NAMES[key]+"，"+GOALS[key]+" %d/%d。"%[progress(g,id),target(g,id)]
 	if changed or finished or source!="本地":
-		var result=("上一阶段已达成。" if finished else "")+text
+		var result=("上一阶段已达成。" if finished else "")+text+why
 		g.guild.remember(g,id,"career",result,"",0,source)
 	return text
 
@@ -202,7 +188,8 @@ func tick(g):
 	for id in g.guild.IDS:
 		if id==reviewing or id in g.guild.pending or g.s.clock<deadline(g,id)+LOCAL_GRACE: continue
 		if not idle(g,id): continue
-		decide(g,id,suggest(g,id),"本地")
+		var plan=g.society.life.weigh(g,id)
+		decide(g,id,plan[0],"本地",plan[1])
 		g.save_next=true
 
 func choose(g,id,options,prior):
@@ -214,13 +201,15 @@ func choose(g,id,options,prior):
 	var c=s.careers[id]
 	if c.serial==0: return prior
 	if prior in g.guild.apprentice.ACTIONS:
-		if c.source=="本地" or (c.focus=="research" and prior.get_slice("_",0) in ["study","research"]): return prior
+		if (c.source=="本地" and (prior.begins_with("equip_") or f.rounds.get("east_trip",-1)==f.trips)) or (c.focus=="research" and prior.get_slice("_",0) in ["study","research"]): return prior
 	if prior in ["seed","bridge"] and prior not in f.known: return prior
 	if f.trips==0 and s.clock<110.0 and c.source=="本地": return prior
 	if prior=="forage" and id in ["shi","mi"] and s.market.herbs<2: return prior
 	match focus(g,id):
 		"research":
 			if f.rounds.get("study_trip",-1)!=f.trips:
+				var book="book_"+g.study.current_site(g)
+				if book in options: return book
 				for key in options:
 					if key.get_slice("_",0) in ["book","study","research"]: return key
 		"trade":
@@ -230,6 +219,8 @@ func choose(g,id,options,prior):
 				if key in g.guild.roam.MISSIONS: return key
 		"venture":
 			if f.rounds.get("east_trip",-1)!=f.trips:
+				var clue=g.society.life.priority_route(g,id)
+				if clue in options and clue not in f.known: return clue
 				for key in options:
 					if key in g.guild.roam.MISSIONS and key not in f.known: return key
 	return prior

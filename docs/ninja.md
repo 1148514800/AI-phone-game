@@ -82,3 +82,8 @@ git -C tmp/art/cc0 checkout 0476a561d5e6da477d5d2de2e738f0595754adbb -- Assets/N
 ## Phase 4.0 行会商路
 
 沿用既有图集、角色、音频与中文字体。行会商路的像素山景、商号标志、矿石、铜活字、术书、行粮与运输状态由本项目在 ledger_ui.gd 和 landscape.gd 中绘制。没有新增第三方素材依赖。
+
+
+## 4.1 月弦遗歌
+
+归灯台、逆水镜、风弦树、合唱席、镜魇及月返光轨均由项目内的 `game/echo_art.gd` 在游戏中绘制。商号货箱沿用本项目的绘制函数。两段短音 `game/audio/moon.wav`、`reprise.wav` 由 `python tools/moon_audio.py` 以正弦波叠加和包络合成，24 kHz、单声道，未使用采样库。本轮未引入额外素材包、字体或外部音源。既有素材继续遵守上述许可。

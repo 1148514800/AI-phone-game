@@ -1,0 +1,25 @@
+$ErrorActionPreference = 'Stop'
+Set-Location -LiteralPath $PSScriptRoot
+if ((Split-Path -Leaf $PSScriptRoot) -ne 'mobile41' -or (Split-Path -Leaf (Split-Path -Parent $PSScriptRoot)) -ne 'tmp') { throw 'Need tmp/mobile41' }
+$src=(Resolve-Path -LiteralPath '..\mobile40\avd').ProviderPath
+if ((Get-Item -LiteralPath $src).LinkType) { throw 'AVD link' }
+foreach ($entry in (Get-ChildItem -LiteralPath $src -Force -Recurse)) {
+ if ($entry.LinkType) { throw 'Unexpected AVD link' }
+}
+if ((Get-Content -LiteralPath "$src\Sorrel.avd\config.ini") -notcontains 'AvdId = Sorrel') {throw 'Wrong emulator'}
+if (Get-NetTCPConnection -State Listen -LocalPort 5073,5602,5603,5075,5604,5605 -ErrorAction SilentlyContinue) {throw 'Ports occupied'}
+if (Test-Path -LiteralPath 'avd') {throw 'Require a fresh workspace'}
+foreach ($file in 'cache.img','userdata-qemu.img') {
+ $stream=[System.IO.File]::OpenRead("$src\Sorrel.avd\$file.qcow2")
+ try {
+  $buf=New-Object byte[] 320
+  if ($stream.Read($buf,0,$buf.Length) -ne $buf.Length) { throw 'Short qcow header' }
+  if ([BitConverter]::ToString($buf,8,8) -ne '00-00-00-00-00-00-01-18' -or [BitConverter]::ToString($buf,16,3) -ne '00-00-00' -or $buf[19] -ne $file.Length -or [System.Text.Encoding]::ASCII.GetString($buf,280,$file.Length) -ne $file) { throw 'Non-local qcow base' }
+ } finally { $stream.Dispose() }
+}
+Copy-Item -LiteralPath $src -Destination "$PSScriptRoot\avd" -Recurse -Force
+foreach ($file in 'avd\Sorrel.ini','avd\Sorrel.avd\hardware-qemu.ini','avd\Sorrel.avd\emu-launch-params.txt') {
+ $data=[System.IO.File]::ReadAllText("$PSScriptRoot\$file")
+ [System.IO.File]::WriteAllText("$PSScriptRoot\$file",$data.Replace('\mobile40','\mobile41').Replace('5602','5604'))
+}
+Copy-Item -LiteralPath '..\mobile40\emu-update-last-check.ini' -Destination '.\emu-update-last-check.ini'

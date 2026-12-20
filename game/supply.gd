@@ -26,8 +26,15 @@ const PERIOD=36.0
 const COURIERS=["player","shi","mi","wu","xia","tao"]
 
 func setup(g):
-	if g.s.has("econ"): return
-	var e={"shops":{},"orders":[],"log":[],"seq":0,"cancelled":0,"loads":0,"returned":0,"next":g.s.clock+PERIOD,
+	if g.s.has("econ"):
+		# A 4.0 courier never agreed to a deadline. Grant the full first
+		# period once, including saves of the trade ledger on its own.
+		if not g.s.econ.has("lease"):
+			g.s.econ.lease=1
+			for o in g.s.econ.orders:
+				if "player" in o.crew: o.since=g.s.clock
+		return
+	var e={"lease":1,"shops":{},"orders":[],"log":[],"seq":0,"cancelled":0,"loads":0,"returned":0,"next":g.s.clock+PERIOD,
 		"residents":RESERVE,"dues":0,"shifts":0,"made":ZERO.duplicate(),"used":ZERO.duplicate(),
 		"sent":ZERO.duplicate(),"value":ZERO.duplicate(),"lessons":0,"meals":0,"short":[]}
 	for site in SITES:
@@ -142,7 +149,7 @@ func _present(g,o,at):
 
 func pickup(g,oid):
 	var o=order(g,oid)
-	if not _terms(o) or o.stage!="pickup" or not _present(g,o,SITES[o.src]): return false
+	if not _terms(o) or o.stage!="pickup" or ("player" in o.crew and not left(g,o)) or not _present(g,o,SITES[o.src]): return false
 	o.stage="carry"
 	o.since=g.s.clock
 	g.s.econ.loads+=1
@@ -161,7 +168,7 @@ static func _credit(e,site,amount):
 
 func deliver(g,oid):
 	var o=order(g,oid)
-	if not _terms(o) or o.stage!="carry" or not _present(g,o,SITES[o.dst]): return false
+	if not _terms(o) or o.stage!="carry" or ("player" in o.crew and not left(g,o)) or not _present(g,o,SITES[o.dst]): return false
 	var e=g.s.econ
 	if _room(e,o.dst,o.good)<0: return false
 	e.shops[o.dst].stock[o.good]+=o.qty
@@ -229,6 +236,15 @@ static func _retail(e,site,price):
 	_credit(e,site,price)
 	return true
 
+func rations(g):
+	var s=g.s
+	if s.p.hp<=0 or s.food>5 or s.reach.credit<1 or not g.in_reach(SITES.home,2.4): return false
+	var before=s.duplicate(true)
+	if not sale(g,"player","home","meal",1): return false
+	s.reach.credit-=1
+	s.food+=2
+	return g.commit(before,"","折枝驿 · 干粮 +2，灯铢 −1")
+
 func purchase(g,site,amount):
 	if site not in ["home","smith"] or not amount is int or amount!=2: return false
 	var e=g.s.econ
@@ -262,8 +278,28 @@ func dues(g,amount):
 # One local shift. The furnace makes spare tools while casting type.
 # The print shop sells broadsheets, and the station offers cooked meals.
 # No good crosses a shop boundary in this routine.
+var audit=0.0
+
+func left(g,o):
+	return maxi(0,ceili(o.since+(150 if o.stage=="pickup" else 240)-g.s.clock))
+
 func tick(g,_dt):
 	var e=g.s.econ
+	if g.s.clock>=audit:
+		audit=g.s.clock+0.5
+		for o in e.orders:
+			if "player" not in o.crew: continue
+			var remaining=left(g,o)
+			if remaining==30 and not g.enemy(g.s.p.pos,6):
+				g.notice.emit("运单 #%d · 还剩 30 秒，逾期退运"%o.id,"")
+				audit=g.s.clock+1.1
+			if remaining==0 and cancel(g,o.id):
+				g.society.unpin(g,o.id)
+				g.society.refresh(g)
+				g.society.entry(g,"运单 #%d 超期 · 货款与货物已原路退回"%o.id)
+				g.notice.emit("运单 #%d 超期退回 · 未付运费"%o.id,"")
+				g.save_next=true
+			break
 	if g.s.clock<e.next: return
 	e.shifts+=1
 	e.next=g.s.clock+PERIOD
@@ -370,6 +406,7 @@ static func _balanced(e,site):
 static func valid(s):
 	if not s.has("econ"): return true
 	var e=s.econ
+	if e.get("lease",1)!=1 or (s.has("echo") and not e.has("lease")): return false
 	if not _counts(e,["seq","cancelled","loads","returned","residents","dues","lessons","meals","shifts"]) or not _stamp(e.get("next")): return false
 	if not e.get("shops") is Dictionary or e.shops.size()!=SITES.size(): return false
 	if not e.get("log") is Array or e.log.size()>48: return false
@@ -386,7 +423,7 @@ static func valid(s):
 	var last=0
 	var carrying=0
 	for o in e.orders:
-		if not _terms(o) or not _stamp(o.get("since")) or o.id<=last or o.id>e.seq or o.good in active: return false
+		if not _terms(o) or not _stamp(o.get("since")) or o.since>s.clock+0.001 or o.id<=last or o.id>e.seq or o.good in active: return false
 		last=o.id
 		active.append(o.good)
 		if o.stage=="carry": carrying+=1

@@ -375,6 +375,7 @@ func situation(g,id,chat=false):
 		"medicine":s.market.medicine,"stock":s.camp_stock,"herbs":s.market.herbs,"water":s.garden.mode,"recent":f.brief}
 	if s.has("careers"):
 		status.career=vocation.info(g,id)
+		status.motive=g.society.life.line(g,id)
 		status.society=g.society.summary(g,id)
 		var freight=g.society.assignment(g,id)
 		if freight:
@@ -588,7 +589,7 @@ func local_chat(g,id,line):
 			if action.begins_with("invite_"): text="我先来找你，一起去"+b.LABEL[action.trim_prefix("invite_")]+"吗？"
 		else: text="现在办不到。"+("我得先休息。" if blocked(g,id) else "我眼下在"+b.state(g,id)+"。")
 	elif ctx.status.has("career") and mentions(clean,["志向","生涯","职业","长期","将来","以后想"]):
-		text=ctx.status.career+"。"+ctx.status.society
+		text=ctx.status.career+"。"+ctx.status.motive
 	elif mentions(clean,["几单","运费","收入","行会","团资"]) and ctx.status.has("society"):
 		text=ctx.status.society
 	elif ctx.status.has("shipment") and mentions(clean,["去哪","运单","送货","取货","运货","同伴","同行"]):

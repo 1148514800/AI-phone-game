@@ -1,0 +1,117 @@
+Phase 4.0 cancellation diagnostic (local Uvicorn Mock only)
+Original network_test.gd SHA-256 be636084400dec48a16894a723cd744d1e453ac70bd91d2b7d64b13bd269e47c
+Diagnostic copy SHA-256          a7d85959186056d1baf0da02aef07098478c28f35c8e8e2c2b356165e53e2170
+The original failures did not record HTTP codes. The retained normal-endpoint
+ledgers show two and one fewer reservations than a passing run. The second
+request lasted longer than the nominal 150 + 550 ms used by the old test.
+The 1040 ms replay below captured both HTTP 409 busy responses directly.
+The gateway checks its active actor set before entering run_plan / reserve.
+Cancelling the HTTP client does not drain that set. No requests were retried
+automatically. No cloud credentials, remote calls or provider charges.
+
+Mock ledger summary, UTC. Query per normal endpoint:
+SELECT created_utc, status, elapsed_ms FROM calls ORDER BY rowid;
+4.0 first failure       first=2026-12-20 12:32:22  ok= 8  elapsed_ms=[935, 1039, 657, 838, 868, 862, 849, 736]
+4.0 second failure      first=2026-12-20 12:34:20  ok= 9  elapsed_ms=[755, 756, 936, 1028, 996, 730, 728, 933, 651]
+4.0 pass                first=2026-12-20 12:44:52  ok=10  elapsed_ms=[361, 363, 356, 356, 368, 356, 370, 365, 369, 357]
+4.0 diagnostic replay   first=2026-12-20 13:04:32  ok= 8  elapsed_ms=[1235, 1261, 1161, 1058, 1045, 1048, 1046, 1058]
+4.1 parallel 350 ms     first=2026-12-20 13:10:35  ok=10  elapsed_ms=[368, 455, 360, 394, 367, 370, 357, 358, 368, 359]
+4.1 parallel 1040 ms    first=2026-12-20 13:10:35  ok=10  elapsed_ms=[1047, 1155, 1064, 1068, 1049, 1059, 1051, 1050, 1052, 1055]
+
+Diagnostic copy diff against 4.0. Test predicates and deadlines are unchanged. In this displayed diff, | replaces the leading space marker of unchanged lines.
+--- game/tests/network_test.gd
++++ tmp/net41/before.gd
+@@ -20,7 +20,7 @@
+|"""
+|var base = ProjectSettings.globalize_path("res://").trim_suffix("/").get_base_dir()
+|var tmp = base.path_join("tmp/gateway")
+-var folder = base.path_join("tmp/cloud11/mock-" + Crypto.new().generate_random_bytes(6).hex_encode())
++var folder = base.path_join("tmp/net41/mock-" + Crypto.new().generate_random_bytes(6).hex_encode())
+|var processes = {}
+|var failed = 0
+|var ai = AI.new()
+@@ -96,6 +96,7 @@
+|	var end = Time.get_ticks_msec() + max_ms
+|	while ai.candidate == null and Time.get_ticks_msec() < end:
+|		await process_frame
++	print("HTTP t=",Time.get_ticks_msec()," ms=",Time.get_ticks_msec()-ai.started," status=",ai.code," reason=",ai.server_reason," action=",ai.candidate.get("action","-") if ai.candidate is Dictionary else "null")
+|	return ai.candidate
+|
+|func rejected(plan):
+@@ -112,7 +113,7 @@
+|	script.close()
+|	game.s.p.pos = game.CAMP
+|	check(game.meet(true,35), "real party formed using isolated save")
+-	var normal = start_mock(350, "")
++	var normal = start_mock(1040, "")
+|	var illegal = start_mock(0, "illegal")
+|	var stale = start_mock(0, "stale")
+|	var slow = start_mock(9000, "")
+@@ -208,6 +209,7 @@
+|	await create_timer(0.15).timeout
+|	check(ai.candidate == null and not ai.pending.is_empty(), "request still pending before cancellation")
+|	ai.invalidate()
++	print("CANCEL t=",Time.get_ticks_msec()," ms=",Time.get_ticks_msec()-ai.started)
+|	await create_timer(0.55).timeout
+|	ai.poll(game)
+|	check(ai.candidate == null and replies.is_empty() and game.s.plan == plan, "in-flight cancellation")
+
+From a 4.0 working copy, apply the above changes to a temporary test copy and run
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --headless --path game --script ../tmp/net41/before.gd
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS real party formed using isolated save
+PASS four Uvicorn Mock endpoints listening on loopback
+PASS reject URL credentials, plain HTTP, provider key and header injection
+PASS bad account rejected before plan
+PASS authenticated mock handshake
+PASS invalid replacement preserves last connection
+PASS cancel pending handshake
+HTTP t=43838 ms=1343 status=200 reason= action=assist
+PASS HTTP response cached while paused, world untouched
+PASS wrong JSON types rejected in all ten response fields
+PASS mock cannot self-label as cloud
+PASS isolated usage validator binds typed counters to exact request
+PASS normal Chinese allowed, fabricated handoff blocked
+PASS genuine questions about progress pass local filtering
+PASS counterfeit settlement and markup cannot piggyback on questions
+PASS resume consumes exactly one intent
+PASS companion reached valve, turned handle and opened bridge
+PASS automatic event cannot preempt explicit chat
+PASS request still pending before cancellation
+CANCEL t=44244 ms=140
+PASS in-flight cancellation
+HTTP t=44899 ms=46 status=409 reason=busy action=-
+FAIL reload drops queued intent
+HTTP t=45164 ms=46 status=409 reason=busy action=-
+FAIL revalidation preserves newer local order
+HTTP t=45924 ms=712 status=200 reason= action=add_item
+PASS illegal action
+HTTP t=46109 ms=138 status=200 reason= action=follow
+PASS wrong version
+PASS timeout with active movement and save (7548 ms)
+PASS connection refused, current plan preserved
+PASS offline questions and negations never issue orders
+PASS offline local rule action
+HTTP t=59417 ms=1206 status=200 reason= action=decline
+PASS automatic decline retains plan for eight game seconds
+PASS real-time event cooldown prevents repeated requests
+PASS manual chat bypasses event cooldown
+HTTP t=60537 ms=1119 status=200 reason= action=hold
+PASS manual command accepted during cooldown
+HTTP t=61803 ms=1092 status=200 reason= action=scout
+PASS stale scout target is rejected
+PASS Mock scout proposal triggers plan but not receipt
+PASS Mock scout real path, evidence and restart
+HTTP t=63304 ms=1096 status=200 reason= action=gather
+PASS stale gather target is rejected
+PASS Mock gather proposal triggers plan but not receipt
+PASS Mock gather real path, evidence and restart
+HTTP t=64784 ms=1109 status=200 reason= action=cover
+PASS cover plan does not inflict damage before local execution
+PASS Mock cover inflicts real damage and records event
+PASS request goal changes from water investigation to active bounty
+HTTP t=65934 ms=1104 status=200 reason= action=decline
+PASS Mock subprocesses closed
+Mock only, no live model. Failures: 2
+exit=1
