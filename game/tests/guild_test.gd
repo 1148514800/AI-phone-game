@@ -64,6 +64,8 @@ func autonomy():
 	expect(coins==0 and s.market.herbs==s.folk.tao.bag.count("herb"),"currency and medicine balance across repeated journeys")
 	expect(s.market.owner=="wu" and s.folk.wu.bag.count("seed")==1,"Wu actually reached the seed before the player")
 	s.pack=["ore10","ore11"]
+	# The trader can now be back at the inn. Keep the negative probe genuinely remote.
+	s.p.pos=g.map.safe(Vector2(95,109) if b.actor(s,"wu").pos.x<75 else Vector2(35,118))
 	expect(not b.trade(g,"wu"),"remote trade prevented")
 	s.p.pos=b.actor(s,"wu").pos
 	expect(b.trade(g,"wu") and "seed" in s.market.pocket and not "seed" in s.folk.wu.bag and not b.trade(g,"wu"),"seed trade transfers single copy")
@@ -106,7 +108,7 @@ func reroute():
 func migration():
 	var g=game("prior")
 	var old=g.s.duplicate(true)
-	for key in ["folk","garden","market"]: old.erase(key)
+	for key in ["society","econ","careers","folk","garden","market"]: old.erase(key)
 	old.schema=2
 	old.monsters=old.monsters.filter(func(m):return not m.id in ["root","briar"])
 	old.skills=["fire","gale"]

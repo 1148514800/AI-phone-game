@@ -96,7 +96,7 @@ func copy(g,page):
 			opts.append(["去月潭找书","pin_pond"])
 			opts.append(["寻回声碑","pin_rift"])
 		"inn":
-			lines=["沿灯岸歇一歇吧。店家收星草，也备有热饭。",stats(r),"镇灯重新亮起，住宿免费。" if r.flow=="town" else "住宿 1 灯铢，补生命、精力、水和行粮。"]
+			lines=["客栈备粮 %d，余款 %d 灯铢。住宿按库存补粮。"%[s.society.inn.food,s.society.inn.cash],stats(r),"镇灯重新亮起，住宿免费。" if r.flow=="town" else "住宿 1 灯铢，补生命、精力、水和行粮。"]
 			opts=[["住宿整备","far_rest",1],["售草 · 2 铢","far_sell"],["买两份粮 · 1 铢","far_food"]]
 		"gate":
 			lines=["从营火出发，向西可找荧穗，向东是蜂巢。","水泵还缺"+item+"的材料。" if r.flow=="" else flow]
@@ -195,6 +195,9 @@ func action(app,id):
 			msg="接下"+REPORTS[key]+" · "+b.goal(g)[0]
 		"offer":
 			if key!=b.demand(g): return true
+			if s.society.reserve<43+s.saga.event.get("purse",0):
+				app.toast("公会已为讨伐预留赏金，稍后再来","")
+				return true
 			if key=="medicine":
 				if r.herbs<1: error="需要一株鸣铃林的星草"
 				else:
@@ -208,6 +211,10 @@ func action(app,id):
 					s.camp_stock+=1
 					msg="避风火塘库存增加 · 灯铢 +3"
 			if error=="":
+				if not g.society.draw(g,3):
+					g.s=old
+					g.guild.refresh(g)
+					return true
 				r.credit+=3
 				r.supply_season=s.market.season
 				b.news(g,msg)
@@ -230,7 +237,9 @@ func action(app,id):
 		"buy","make":
 			if id.begins_with("buy"):
 				if r.credit<4: error="需要 4 灯铢，可在铁匠铺卖矿"
-				else: r.credit-=4
+				else:
+					r.credit-=4
+					g.supply.sale(g,"player","smith",key,4)
 			elif g.ore()<1 or r.herbs<2: error="需要两株星草、一块矿石"
 			else:
 				r.herbs-=2
@@ -242,12 +251,14 @@ func action(app,id):
 			else:
 				r.credit-=3
 				msg=b.learn(g,key.trim_suffix("30"))
+				g.supply.sale(g,"player","tutor",key.trim_suffix("30"),3)
 		"far":
 			match key:
 				"pay":
 					if not paid(g): return true
 					unique="paid_"+r.task
 					var amount=5 if r.task=="pump" else 6
+					if not g.society.draw(g,amount,true): return true
 					r.credit+=amount
 					msg=REPORTS[r.task]+"交付 · 灯铢 +"+str(amount)
 					r.task=""
@@ -280,18 +291,29 @@ func action(app,id):
 						b.news(g,msg)
 				"sell":
 					if r.herbs<=0: error="还没有星草，去鸣铃林找闪光点"
+					elif s.society.inn.cash<2: error="客栈周转不足，留着星草"
 					else:
 						r.herbs-=1
+						s.society.inn.bought+=1
+						s.society.inn.cash-=2
 						r.credit+=2
 						msg="售出星草 · 灯铢 +2"
 				"ore":
+					if g.ore()<1 or not g.supply.purchase(g,"smith",2):
+						app.toast("铁铺暂时无法收矿，等下一炉","")
+						return true
 					s.pack.erase(s.pack.filter(func(k):return k!="frost")[0])
 					r.credit+=2
 					msg="出售矿石 · 灯铢 +2"
 				"food":
 					if r.credit<1: error="需要 1 灯铢"
+					elif s.society.inn.food<2: error="粮食已售罄，等待补给"
 					else:
 						r.credit-=1
+						s.society.inn.cash+=1
+						s.society.inn.sales+=1
+						s.society.inn.food-=2
+						s.society.inn.served+=2
 						s.food+=2
 						msg="购得两份干粮"
 				"rest":
@@ -307,8 +329,15 @@ func action(app,id):
 						msg="营火整备 · 精力和水囊已满"
 					elif r.flow!="town" and r.credit<1: error="客栈还需 1 灯铢，林中营火免费"
 					else:
-						if r.flow!="town": r.credit-=1
+						if r.flow!="town":
+							r.credit-=1
+							s.society.inn.cash+=1
+							s.society.inn.sales+=1
+						var previous=s.food
 						g.replenish()
+						s.food=mini(s.food,previous+s.society.inn.food)
+						s.society.inn.served+=s.food-previous
+						s.society.inn.food-=s.food-previous
 						msg="休整完毕，补充生命和行粮"
 	if error!="":
 		app.toast(error,"")

@@ -185,6 +185,7 @@ func learn(g,skill):
 	if skill not in g.s.skills:
 		g.study.learn(g,"player",skill)
 		return "学会"+g.study.NAMES[skill]
+	if not g.society.draw(g,2,true): return "已学会"+g.study.NAMES[skill]
 	g.s.reach.credit+=2
 	return "已有法术，换得 2 灯铢"
 
@@ -218,6 +219,7 @@ func interact(g,key):
 			msg="发现星砂棱镜 · 施法省 5 精力"
 		"vault":
 			if not r.rung: return g.tell("听见沉钟的回声才能开库","")
+			if not g.society.draw(g,4,true): return
 			r.credit+=4
 			r.book=true
 			msg="习得余烬咒 · 火球命中会返还精力"

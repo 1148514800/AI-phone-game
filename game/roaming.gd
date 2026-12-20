@@ -121,11 +121,12 @@ func complete(g,id,job):
 		f.rounds[job]=s.market.season
 		f.tool=TOOLS[id]
 		f.rations+=1
-		g.study.profile(g,id).credit+=2
+		var subsidy=2 if g.society.draw(g,2) else 0
+		g.study.profile(g,id).credit+=subsidy
 		var goods=b.GOODS[mission]
 		var service="换上" if first else "修好"
-		b.remember(g,id,job,"用"+goods+"向岚铎换了口粮和 2 灯铢，"+service+f.tool,"smith",1)
-		f.mem.back().swap={"对方":"岚铎","交出":goods,"换回":"口粮 1 份、2 灯铢",service:f.tool}
+		b.remember(g,id,job,"用"+goods+"向岚铎换了口粮"+("和 2 灯铢" if subsidy>0 else "")+"，"+service+f.tool,"smith",1)
+		f.mem.back().swap={"对方":"岚铎","交出":goods,"换回":"口粮 1 份、2 灯铢" if subsidy>0 else "口粮 1 份",service:f.tool}
 	elif job=="east_home":
 		f.trips+=1
 		f.xp+=2

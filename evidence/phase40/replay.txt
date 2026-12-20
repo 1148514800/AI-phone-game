@@ -1,0 +1,74 @@
+APK resource replay on desktop, no Android VM. abd5884198f070ac87738982416ff22b7fcfd579d2c70126c21a7e15ab00c8fa
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --main-pack tmp\ph40\verify-pack.zip --script tests/ledger40_test.gd --fixed-fps 30 --resolution 1600x720 --disable-vsync --quit-after 9000 -- fast demo
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+supplies d40-00-title hp=100 xia=82 food=3 energy=100
+scene d40-00-title t=0.0 p=(39.0, 120.0) x=(42.0, 118.0) page=title
+supplies d40-01-guild hp=100 xia=82 food=3 energy=100
+scene d40-01-guild t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=guild
+supplies d40-02-orders hp=100 xia=82 food=3 energy=100
+scene d40-02-orders t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies d40-03-switch hp=100 xia=82 food=3 energy=100
+scene d40-03-switch t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies d40-04-market hp=100 xia=82 food=3 energy=100
+scene d40-04-market t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies d40-05-groups hp=100 xia=82 food=3 energy=100
+scene d40-05-groups t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies d40-06-charter hp=100 xia=82 food=3 energy=100
+scene d40-06-charter t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies d40-07-news hp=100 xia=82 food=3 energy=100
+scene d40-07-news t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies d40-08-selected hp=100 xia=82 food=3 energy=100
+scene d40-08-selected t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+CONTRACT { "id": 1, "src": "home", "dst": "smith", "good": "ore", "qty": 2, "price": 6, "fee": 4, "supply": 4, "demand": 0, "crew": ["player"], "stage": "pickup", "since": 0.6 } club={ "id": 1, "name": "旅人团", "members": ["player", "shi"], "goal": "通商备粮", "done": 0, "level": 1, "fund": 0, "paid": 0, "formed": 0.6, "last": 0.6 }
+supplies d40-09-pickup hp=100 xia=82 food=3 energy=100
+scene d40-09-pickup t=2.9 p=(35.66539, 118.1734) x=(42.0, 118.0) page=
+supplies d40-10-carry hp=100 xia=82 food=3 energy=100
+scene d40-10-carry t=4.0 p=(35.66539, 118.1734) x=(42.0, 118.0) page=
+supplies d40-11-map hp=100 xia=82 food=3 energy=100
+scene d40-11-map t=4.0 p=(35.66539, 118.1734) x=(42.0, 118.0) page=map
+supplies d40-12-ride hp=100 xia=82 food=3 energy=100
+scene d40-12-ride t=9.7 p=(55.37819, 118.8667) x=(42.0, 118.0) page=way_post
+supplies d40-13-east hp=100 xia=82 food=3 energy=100
+scene d40-13-east t=10.4 p=(88.0, 118.0) x=(42.0, 118.0) page=
+supplies d40-14-arrival hp=100 xia=82 food=3 energy=100
+scene d40-14-arrival t=17.8 p=(111.3599, 118.0) x=(42.0, 118.0) page=
+DELIVERED { "id": 1, "at": 17.7666666666667, "crew": ["player"], "src": "home", "dst": "smith", "qty": 2, "good": "ore", "price": 6, "fee": 4, "cut": 1, "payout": { "player": 3 }, "group": "旅人团" } personal balance 3 -> 6
+supplies d40-15-paid hp=100 xia=82 food=3 energy=100
+scene d40-15-paid t=19.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=
+supplies d40-16-books hp=100 xia=82 food=3 energy=100
+scene d40-16-books t=19.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+supplies d40-17-receipt hp=100 xia=82 food=3 energy=100
+scene d40-17-receipt t=19.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+supplies d40-18-career hp=100 xia=82 food=3 energy=100
+scene d40-18-career t=19.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+supplies d40-19-fund hp=100 xia=82 food=3 energy=100
+scene d40-19-fund t=19.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+supplies d40-20-type hp=100 xia=82 food=3 energy=100
+scene d40-20-type t=19.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+supplies d40-21-press hp=100 xia=82 food=3 energy=100
+scene d40-21-press t=20.4 p=(111.3599, 118.0) x=(42.0, 118.0) page=
+supplies d40-22-printer hp=100 xia=82 food=3 energy=100
+scene d40-22-printer t=25.9 p=(120.2937, 109.1564) x=(42.0, 118.0) page=
+SECOND { "id": 2, "at": 24.566666666667, "crew": ["player"], "src": "smith", "dst": "tutor", "qty": 2, "good": "type", "price": 8, "fee": 2, "cut": 1, "payout": { "player": 1 }, "group": "旅人团" }
+supplies d40-22-return-order hp=100 xia=82 food=3 energy=100
+scene d40-22-return-order t=25.9 p=(120.2937, 109.1564) x=(42.0, 118.0) page=ledger
+THIRD { "id": 3, "at": 41.966666666669, "crew": ["player"], "src": "tutor", "dst": "home", "qty": 2, "good": "book", "price": 10, "fee": 4, "cut": 1, "payout": { "player": 3 }, "group": "旅人团" } group={ "id": 1, "name": "旅人团", "members": ["player", "shi"], "goal": "通商备粮", "done": 3, "level": 2, "fund": 0, "paid": 4, "formed": 0.6, "last": 41.966666666669 }
+supplies d40-22-returned hp=100 xia=82 food=3 energy=100
+scene d40-22-returned t=43.6 p=(35.66911, 118.1604) x=(60.03226, 119.0) page=
+supplies d40-22-level hp=100 xia=82 food=3 energy=100
+scene d40-22-level t=43.6 p=(35.66911, 118.1604) x=(60.03226, 119.0) page=ledger
+supplies d40-22-dividend hp=100 xia=82 food=3 energy=100
+scene d40-22-dividend t=43.6 p=(35.66911, 118.1604) x=(60.03226, 119.0) page=ledger
+supplies d40-23-autonomous hp=100 xia=82 food=3 energy=100
+scene d40-23-autonomous t=44.6 p=(38.31887, 119.7978) x=(63.18401, 119.0) page=ledger
+CONVOY { "id": 4, "src": "home", "dst": "smith", "good": "meal", "qty": 2, "price": 2, "fee": 3, "supply": 6, "demand": 0, "crew": ["shi"], "stage": "carry", "since": 44.433333333336 } t=44.6000000000027
+supplies d40-24-convoy hp=100 xia=82 food=3 energy=100
+scene d40-24-convoy t=46.2 p=(38.31887, 119.7978) x=(67.65734, 119.0) page=
+supplies d40-25-recap hp=100 xia=82 food=3 energy=100
+scene d40-25-recap t=64.0 p=(38.31887, 119.7978) x=(101.0603, 94.99673) page=ledger
+supplies d40-26-payouts hp=100 xia=82 food=3 energy=100
+scene d40-26-payouts t=64.0 p=(38.31887, 119.7978) x=(101.0603, 94.99673) page=ledger
+PASS ledger40 local journey. Contracts=[{ "id": 4, "at": 63.9888888888946, "crew": ["shi"], "src": "home", "dst": "smith", "qty": 2, "good": "meal", "price": 2, "fee": 3, "cut": 1, "payout": { "shi": 2 }, "group": "旅人团" }, { "id": 3, "at": 41.966666666669, "crew": ["player"], "src": "tutor", "dst": "home", "qty": 2, "good": "book", "price": 10, "fee": 4, "cut": 1, "payout": { "player": 3 }, "group": "旅人团" }, { "id": 2, "at": 24.566666666667, "crew": ["player"], "src": "smith", "dst": "tutor", "qty": 2, "good": "type", "price": 8, "fee": 2, "cut": 1, "payout": { "player": 1 }, "group": "旅人团" }, { "id": 1, "at": 17.7666666666667, "crew": ["player"], "src": "home", "dst": "smith", "qty": 2, "good": "ore", "price": 6, "fee": 4, "cut": 1, "payout": { "player": 3 }, "group": "旅人团" }] frames=3098 shots=0

@@ -1,4 +1,4 @@
-"""Windows desktop tests for Phase 3.2. No accounts, device or external network needed."""
+"""Windows desktop tests for Phase 4.0. No accounts, device or external network needed."""
 from pathlib import Path
 import hashlib
 import datetime
@@ -11,11 +11,11 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-output = Path('evidence/phase32')
+output = Path('evidence/phase40')
 output.mkdir(exist_ok=True,parents=True)
 engine = Path('tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe')
 python = Path('tmp/gateway/.venv/Scripts/python.exe')
-apk = Path('dist/Phase3.2/MountainTraveler-Phase3.2.apk')
+apk = Path('dist/Phase4.0/MountainTraveler-Phase4.0.apk')
 session = [datetime.datetime.now().astimezone().isoformat(), platform.platform()]
 failures = []
 
@@ -44,6 +44,8 @@ def digest(path):
 
 
 for script, marker in [
+    ('society40_test','PASS society40 checks=53 errors=0'), ('supply40_test','SUPPLY40 checks=37 failed=0'),
+    ('vocation40_test','VOCATION40 pass=65 fail=0'),
     ('tales32_test','PASS tales32'), ('parley32_test','PARLEY32 pass=49 fail=0'), ('band32_test','BAND32 pass=49 fail=0'),
     ('study31_test','STUDY31 pass=56 fail=0'), ('elements31_test','ELEMENTS31 pass=54 fail=0'),
     ('apprentice31_test','APPRENTICE31 pass=49 fail=0'), ('facts31_test','FACTS31 pass=56 fail=0'),
@@ -57,6 +59,7 @@ test('storage', [engine,'--path','game','--headless','--script','../tools/androi
 test('gateway', [python,'-m','unittest','discover','-s','gateway','-v'], 'Ran 16 tests')
 test('budget30',[python,'-B','tools/budget30.py'],'PASS Budget30 loopback only')
 test('pool231',[sys.executable,'tools/pool231.py'],'PASS independent loopback requests')
+test('gateway40',[python,'-m','unittest','gateway.check_phase40','-v'],'Ran 3 tests')
 test('gateway32',[python,'-m','unittest','gateway.check_phase32','-v'],'Ran 3 tests')
 test('gateway31',[python,'-m','unittest','gateway.check_phase31','-v'],'Ran 3 tests')
 test('gateway231',[python,'-m','unittest','gateway.check_phase231','-v'],'Ran 4 tests')
@@ -64,6 +67,9 @@ test('gateway23',[python,'-m','unittest','gateway.check_phase23','-v'],'Ran 5 te
 test('cloud20', [sys.executable,'tools/cloud20.py'],'PASS Cloud20 offline')
 test('cloud21',[sys.executable,'tools/cloud21_guard.py'],'PASS Cloud21 offline')
 test('interruption', [sys.executable,'tools/interruption.py'], 'PASS restart')
+for w,h in ((768,432),(1600,720)):
+    test('ledger40_'+str(w),[engine,'--path','game','--script','tests/ledger40_test.gd','--fixed-fps','30',
+        '--resolution',f'{w}x{h}','--disable-vsync','--quit-after','1800','--','fast'],'PASS ledger40 touch')
 test('chronicle32',[engine,'--path','game','--script','tests/chronicle32_test.gd','--fixed-fps','30',
     '--resolution','768x432','--disable-vsync','--quit-after','600','--','fast'],'PASS chronicle32 touch')
 for scene,marker in [('forms31_run','PASS mastered elements touch'),('school31_run','PASS school route')]:

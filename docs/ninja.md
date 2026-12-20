@@ -78,3 +78,7 @@ git -C tmp/art/cc0 checkout 0476a561d5e6da477d5d2de2e738f0595754adbb -- Assets/N
 ## Phase 3.2 小队委托
 
 沿用既有角色、建筑、自然、音乐与音效。公会委托画片、风闻录、队员条与战斗标识由本项目在 game/chronicle.gd、hud.gd 和 landscape.gd 内绘制。没有引入新的第三方资产。
+
+## Phase 4.0 行会商路
+
+沿用既有图集、角色、音频与中文字体。行会商路的像素山景、商号标志、矿石、铜活字、术书、行粮与运输状态由本项目在 ledger_ui.gd 和 landscape.gd 中绘制。没有新增第三方素材依赖。

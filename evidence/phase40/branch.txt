@@ -1,0 +1,29 @@
+Desktop Godot, APK SHA256 abd5884198f070ac87738982416ff22b7fcfd579d2c70126c21a7e15ab00c8fa
+Driver SHA256 7dbb9400959f990639d26ae7e5ab66da1b531c310306557de0d80f1fbd57774d
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --headless --main-pack tmp\ph40\branch.zip --script tests/branch.gd
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS No organisation for observer
+PASS Save in idle
+PASS Restored idle
+PASS Save in idle
+PASS Restored idle
+PASS Save in idle
+PASS Restored idle
+BRANCH {"balance":3,"choice":"idle","dividend":18,"groups":[{"done":14,"formed":48.0399999999992,"fund":4,"goal":"护路清障","id":1,"last":832.799999999822,"level":5,"members":["wu","tao"],"name":"远羽团","paid":12},{"done":10,"formed":108.080000000006,"fund":3,"goal":"护路清障","id":2,"last":871.559999999787,"level":5,"members":["shi","mi"],"name":"石径社","paid":6}],"orders":{"mi":6,"player":0,"shi":6,"tao":7,"wu":6,"xia":5},"public":392,"seed":71,"shipments":{"book":8,"meal":18,"ore":16,"type":8},"wealth":2622}
+PASS Open player charter with Shi using normal commands
+PASS Save in found
+PASS Restored found
+PASS Save in found
+PASS Restored found
+PASS Save in found
+PASS Restored found
+BRANCH {"balance":6,"choice":"found","dividend":20,"groups":[{"done":9,"formed":0.0,"fund":2,"goal":"通商备粮","id":1,"last":850.199999999807,"level":5,"members":["player","shi"],"name":"旅人团","paid":8},{"done":14,"formed":48.0399999999992,"fund":4,"goal":"护路清障","id":2,"last":832.759999999823,"level":5,"members":["wu","tao"],"name":"远羽团","paid":12}],"orders":{"mi":6,"player":0,"shi":6,"tao":7,"wu":6,"xia":5},"public":392,"seed":71,"shipments":{"book":8,"meal":20,"ore":18,"type":10},"wealth":2622}
+PASS Same seed, different actual membership
+PASS Founder earned dividends through the organisation, no personal freight attributed
+PASS Joined before dispute
+PASS Departure after conflict, no immediate coerced re-entry
+PASS Departure survives reload
+DISPUTE [{ "at": 123, "text": "石遥离开旅人团" }]
+PASS branching worlds

@@ -35,7 +35,11 @@ func waiting(g,id):
 	return sent!=[id,d.seq,d.step] and g.s.clock<minf(d.ready+13.5,d.until-9.0)
 
 func held(g,id):
-	return g.s.has("saga") and g.tales.held(g,id)
+	# Couriers are also unavailable to the guild, but have no right to
+	# answer a party invitation in the middle of their shipment.
+	if not g.s.has("saga"): return false
+	var d=g.s.saga.dialog
+	return g.tales.member(g,id) or id in [d.get("a"),d.get("b")]
 
 func valid_offer(g,d,offer):
 	var a=g.s.folk[d.a]
@@ -50,10 +54,20 @@ func split_text(split):
 func terms(g,d,offer,split):
 	var a=g.guild.tag(d.a)
 	var b=g.guild.tag(d.b)
-	var line=a+"领队，"+split_text(split)
-	if offer=="barter": line+="。结伴时"+a+"给"+b+"一份干粮，"+b+"付一枚铜钱"
-	elif offer.begins_with("teach_"): line+="。结伴时"+a+"教"+b+g.study.NAMES[offer.trim_prefix("teach_")]
+	var line=a+("领队拿两份，其他人各一份" if split=="lead" else "领队，全队平分")
+	if offer=="barter": line+="。"+a+"出一份干粮，"+b+"付一枚铜钱"
+	elif offer.begins_with("teach_"): line+="。"+a+"教"+b+g.study.NAMES[offer.trim_prefix("teach_")]
 	return line
+
+# Both the speech bubble and saved records derive from the same *pre-action*
+# offer. The speaker cannot make a binding claim through the free-text channel.
+func spoken(g,id,choice,_say):
+	var d=g.s.saga.dialog
+	if choice=="decline": return "这趟我不跟"+g.guild.tag(d.b if id==d.a else d.a)+"结伴，条件作罢。"
+	if choice=="agree": return "同意！"+terms(g,d,d.offer,d.split)
+	if choice=="counter":
+		return "改成"+terms(g,d,d.offer,"equal" if d.split=="lead" else "lead")+"？"
+	return "提议"+terms(g,d,choice,"lead" if choice=="claim" else "equal")+"？"
 
 func options(g,id):
 	if id=="" or id!=g.tales.speaker(g): return {}
@@ -74,7 +88,7 @@ func options(g,id):
 		if not valid_offer(g,d,d.offer): return {}
 		opts.agree="同意"+terms(g,d,d.offer,d.split)
 		if d.step=="reply":
-			opts.counter="改为"+split_text("equal" if d.split=="lead" else "lead")+"，其余不变，待对方确认"
+			opts.counter="改议"+terms(g,d,d.offer,"equal" if d.split=="lead" else "lead")+"，待对方确认"
 	opts.decline="不结伴，各做自己的打算"
 	return opts
 
@@ -121,7 +135,7 @@ func describe(g,id):
 	var other=s.folk[peer]
 	var e=s.saga.event
 	var topic={"事件编号":e.serial,"协商编号":d.seq,"委托":e.title,"缘由":e.why,"报酬池":str(e.purse)+"灯铢，余数按战斗贡献分配","存活敌人":e.foes.filter(func(k):return g.by_id(k)!=null and g.by_id(k).hp>0).size(),
-		"发起人":b.tag(d.a),"发言对象":b.tag(peer),"阶段":{"open":"主动提议","reply":"应邀表态","counter":"考虑还价"}[d.step],
+		"发起人":b.tag(d.a),"固定领队":b.tag(d.a),"发言对象":b.tag(peer),"阶段":{"open":"主动提议","reply":"应邀表态","counter":"考虑还价"}[d.step],
 		"关系":relationship(g,id,peer),"对方信任":other.trust.get(id,0),"对方目标":b.PEOPLE[peer][2],"对方干粮":other.rations,
 		"对方铜钱":other.coin,"对方生命":b.actor(s,peer).hp,"对方法术":b.apprentice.facts(g,peer)["法术"]}
 	if d.step!="open":

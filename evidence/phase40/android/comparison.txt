@@ -1,0 +1,59 @@
+Pause screens byte identical baseline\02-pause.png release\02-pause.png False
+Different pixels 286448 of 331776
+Pause panel rectangle (124,44)-(643,386) pixels identical False
+Bounds x 0 767 y 0 431
+Maximum channel difference inside pause panel 36
+Save text rectangle (148,115)-(399,191) bright pixels identical False
+Save text rectangle differing bright pixels 1
+Pause screens byte identical delivery\33-pause.png return\34-pause.png False
+Different pixels 4261 of 331776
+Pause panel rectangle (124,44)-(643,386) pixels identical False
+Bounds x 9 750 y 50 431
+Maximum channel difference inside pause panel 239
+Save text rectangle (148,115)-(399,191) bright pixels identical False
+Save text rectangle differing bright pixels 17
+Reviewed landscape screens 44
+08b36c807d0166a70a0256b1f127e78dfb9df04261e76eca112c33dddb818ee7  baseline/02-pause.png
+b43d1b5ece0fcf11505b598bec6799be6313f97c5d64de8713dcaa9897cab541  release/02-pause.png
+173e8d2a6692c8d7cbc277ddf1e3235791dacfddee42fa486cef4d94fa7f049a  guild/03-resume.png
+e6ee6ac83ca5231da84265c9739740ee7c60e788dd1c0754ce970a563dd2c2a0  guild/04-guild.png
+fe57095ff19b569d6a09c52bd912e2f108915a352c89858a8784f6b513d26c46  guild/05-ledger.png
+b8a65ea07ca7307e21442a4969fff0b5aefcfc534a776d6299018855a9282004  market/06-market.png
+8c51ea9748316eb7c2a9d08c200437743a6301d5107c52f0a1569ce85adb4b21  market/07-book.png
+0c19a1d17dfab2b903763e5f5afc40d7aa6aabecf50b41a1afce5917c0d8cf36  market/08-career.png
+20c38c041c9af7f8467e2391648949ea15f62e4ddfe70ab86c7dff50b95b8ba2  market/09-group.png
+627e95f0f38a82f36324552b0a2366ffbe4a45f958a430944717234edb8be85a  market/10-found.png
+9730354fbe7af6e1cb306599158e3c4785eecb12c76fbdc212051279209a5106  order/11-invite.png
+e9bd629d686f654d59bb65bbc27ba4996b737b5b039aae74c360da7d72bdcb74  order/12-list.png
+f2f2951916a242679b0eaf6f10a08f128a5b911ce802d70741bd048e55888993  order/13-type.png
+046ba9d44a5ba4a04404fee1416071ef89a89f7686092314789387793e9263a6  order/14-take.png
+a9870415da04225697ad8fbcbedb112bb2744f6e1cd69d279f1a90d038085c20  order/15-east.png
+17b4cc1dfd7b27a70f78392a8bd13d2a502ae445434948238b529be9e473d090  route/16-bridge.png
+40374c90e90c3ac23f69cbba41f2466ca1e4aa9bcaeabdd04c91a5226e035cd1  route/17-smith.png
+08c7b78ee3df2cc47261bc8d8be4893c6cf8d5f5f21eae14ad56c1f6592e5c97  route/18-pickup.png
+fc20137222f69cdf4eabc5083094cff8713c46755c8980ef707506d3ae309f5c  route/19-carry.png
+c1eef9998ca74348676defa9ceaf817a3de4b7fe3643fd21cee3cefe6e2bd091  route/20-escrow.png
+c7a98c77416bdc07ace0ff93d37ede125a75a9325cc1ebf77909794ba9a6e2fc  route/21-return.png
+6c5631c9e14039c9b3e6cd73cedaf63381ba708203fa34fcbf1c2b880ad59662  route/22-east.png
+35514d2a4d2bb12f8ed73ba0d8d00b65f5601d7bae4c2432506da8d6d85a234a  route/23-shop.png
+b2e9cc774d1cf3aca6b5210e4643b0773ab13fafcf5f219d250e21d19b8bdfd1  delivery/24-deliver.png
+c38af2cbb1663ebf30a9069c8e4cad05ff2b93c81b4f7f6579aba95db9d324b7  delivery/25-board.png
+44751356fe69f352b667b21acf99ac36496c9152fcd66510ee1e03bdaa85fc53  delivery/26-orders.png
+a282cc0682ad49188a82d0b50cf47e8eed49a248f35c6df958cc0b9930345aef  delivery/27-receipt.png
+7bb0c392c6b998e6fa0ef58421bbb42e10836bc70b18b7536bc42778d5e9976a  delivery/28-paid.png
+2273202c5e49597100d2f9b95ad8df49bd9086f076934af2be59198ed8489b5f  delivery/29-club-log.png
+ead416521597baf4c40ba8dd8f4a84e2b88891bd0ed1f5f5e69804325679fb8e  delivery/30-market.png
+83ac04fe76fed3503867f2a54916e5fa87ac8d8218f8b28a4272b1018edd5a33  delivery/31-group.png
+057baaf9a9b46a867629f3beb8737c3ef7f68400119ea217180201cdc76db2ae  delivery/32-road.png
+311715c5289d0e91de668d53f7c2f4ed5410a0eef48010c169f6066db1791165  delivery/33-pause.png
+a181d6d6fc8cb0c1c3491ae33e62c92d5c7242b093eca55873d24eaa13860212  return/34-pause.png
+2f836be21dd17a9f960c85c383451bec387cc13be53b85f15be3985d95c3843c  return/35-resume.png
+47747c7147309efbab5e4ee46052079a45a3c961e528648bc5693589f523072a  return/36-guild.png
+b7236d2acc1bf9c7d0e645c51577ac5f64e0c594c41fe47dfbbf17718b14c18e  return/37-orders.png
+910ba274df33f07160fd11a863f4295c4a36edc487e0aa0ba66782603e14d373  return/38-receipt.png
+b4df76e066641754267c5b702070d1fe4f1fd7067b380971bba2d8828028ddc5  return/39-paid.png
+8eead4ec87522412bc875d97559972289d8fa88584e5cbc887ef701702562e2d  return/40-club-log.png
+86e8e5ebf190ca241fb88926cc5bf5fd0c10d4e01b8756bfdccf91a15eb9f031  return/41-market.png
+6ac45942a0aa60e502c56d5d7f4eac0c6a355785ea79529a593c3f2f2ad9e6f7  return/42-group.png
+c206a1c27bc0bb798131810dc4f22892f5b66062a6df9ce3b3325d590ea703f0  return/43-career.png
+4340b228fd3fefa42078aab368560f34d6663d58aa0e789980bef116a5beb5e0  return/44-shi.png

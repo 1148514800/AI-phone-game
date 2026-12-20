@@ -12,6 +12,7 @@ var g
 var map
 var camera
 var bounds
+var freight_badge=Vector2.ZERO
 var ground=TileMapLayer.new()
 var details=TileMapLayer.new()
 var scenery_rows={}
@@ -174,6 +175,8 @@ func _draw():
 		for k in 4:
 			var start=k*PI/2+0.2
 			draw_arc(spot,21+sin(t*3),start,start+0.78,8,Color(tint,0.8),1.4)
+	freight_badge=Vector2.ZERO
+	if s.has("econ"): freight_site(s)
 	for m in s.monsters:
 		if m.hp<=0 or not bounds.has_point(m.pos): continue
 		if m.warn>0:
@@ -197,6 +200,14 @@ func _draw():
 			draw_arc(a.pos*16+Vector2(0,3),10,0.3,PI-0.3,12,tint,1.5)
 		actor(a,id)
 	actor(s.p,"hero")
+	if s.has("econ"):
+		for order in s.econ.orders:
+			if order.stage!="carry": continue
+			var leader=order.crew[0]
+			var bearer=s.p if leader=="player" else g.guild.actor(s,leader)
+			if bounds.has_point(bearer.pos) and bearer.hp>0:
+				var side=-1 if bearer.look.x>0 else 1
+				crate(bearer.pos*16+Vector2(9*side,-4+sin(t*10)*int(bearer.walk)),GOLD)
 	if s.lever!="":
 		var z=Valley.POINTS.valve[0]*16-Vector2(16,28)
 		draw_rect(Rect2(z,Vector2(32,4)),INK)
@@ -222,6 +233,38 @@ func _draw():
 		var v=Vector2(fposmod(j*61+sin(t+j)*7+t*4,640)-320,fposmod(j*73+t*(15+j%7),300)-150)
 		var p=camera*16+v
 		draw_rect(Rect2(p.round(),Vector2(2,1+j%2)),Color(1,1,1,0.9) if snow else Color(1,0.93,0.62,0.7))
+
+func crate(at,c):
+	var p=at.round()-Vector2(6,5)
+	draw_rect(Rect2(p,Vector2(13,11)),INK)
+	draw_rect(Rect2(p+Vector2.ONE,Vector2(11,9)),Color("a45333"))
+	draw_rect(Rect2(p+Vector2(1,1),Vector2(11,3)),Color("ffb057"))
+	draw_rect(Rect2(p+Vector2(1,5),Vector2(11,1)),INK)
+	for x in [3,9]: draw_rect(Rect2(p+Vector2(x,1),Vector2(1,9)),c)
+	draw_rect(Rect2(p+Vector2(5,4),Vector2(3,3)),Color("ffefaf"))
+
+func freight_site(s):
+	# Show only the current stop. Leave the middle clear for combat and actors.
+	var watch=g.guild.watch
+	var job=g.society.assignment(g,watch if watch!="" else "player")
+	if watch=="" and s.navigation=="freight" and s.society.pin:
+		job=g.supply.order(g,s.society.pin)
+	if not job: return
+	var loc=g.society.destination(g,job)
+	if not bounds.has_point(loc): return
+	var p=loc*16
+	var c=Color("80ffce") if job.stage=="carry" else GOLD
+	draw_set_transform(p,0,Vector2(1,0.54))
+	var radius=24+sin(t*4)
+	draw_arc(Vector2.ZERO,radius,0,TAU,40,INK,3)
+	draw_arc(Vector2.ZERO,radius,0,TAU,40,c,1.5)
+	draw_set_transform(Vector2.ZERO)
+	var icon=p+Vector2(21,14+sin(t*4))
+	freight_badge=to_global(icon)
+	draw_circle(icon,11,INK)
+	draw_arc(icon,10,0,TAU,24,c,1.5)
+	crate(icon,c)
+	mark(icon-Vector2(0,16),c)
 
 func actor(a,key):
 	if not bounds.has_point(a.pos): return

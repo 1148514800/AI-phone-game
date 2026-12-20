@@ -189,7 +189,7 @@ func compatibility():
 	begin()
 	var s=g.s
 	s.reach.clear()
-	s.erase("reach")
+	for key in ["econ","society","careers","reach"]: s.erase(key)
 	s.paid=true
 	s.sample=true
 	s.desk=["frost"]

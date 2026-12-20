@@ -225,7 +225,7 @@ func tick(g,dt):
 			if not _close(g,a,goal,3.5): ready=false
 	if not ready: return
 	if t.phase=="prep":
-		if age>=(60.0 if t.lead=="player" else 12.0):
+		if (t.lead=="player" and t.get("requested",false) and g.society.prepared(g)) or (t.lead!="player" and age>=12.0):
 			_start(g,t,"out","行粮备齐，出发前往"+e.title)
 	elif cleared:
 		for who in t.ids:

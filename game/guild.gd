@@ -62,6 +62,7 @@ func setup(g):
 	refresh(g)
 
 func refresh(g):
+	g.society.refresh(g)
 	var s=g.s
 	bodies=[s.p]
 	if s.joined: bodies.append(s.x)
@@ -116,6 +117,7 @@ func _available(g,id):
 	return actor(s,id).hp>0 and not f.lost and f.mate=="" and not pending.has(id) and s.food>=food_needed(g,id)
 
 func state(g,id):
+	if g.society.busy(g,id): return g.society.shipment(g,g.society.assignment(g,id))
 	if g.tales.member(g,id): return {"prep":"小队备战","out":"小队出征","return":"小队返驿"}[g.s.saga.team.phase]
 	if g.tales.held(g,id): return "当面商议"
 	var f=g.s.folk[id]
@@ -302,6 +304,7 @@ func choose(g,id):
 	if f.trust.get("mi",0)>0 and opts.has("forage") and g.s.folk.mi.mission=="forage" and g.s.folk.mi.jobs.size(): choice="forage"
 	choice=roam.local_choice(g,id,opts,choice)
 	choice=apprentice.local_choice(g,id,opts,choice)
+	choice=g.council.vocation.choose(g,id,opts,choice)
 	var say="我想"+roam.PROFILES[id][choice]+"，准备"+ROUTES[choice]+"。" if choice in roam.MISSIONS else ""
 	if choice in apprentice.ACTIONS: say=opts[choice]+"。"
 	if not accept(g,id,choice,say,"本地"): return
@@ -311,7 +314,7 @@ func choose(g,id):
 			g.council.start_meet(g,id)
 
 func host_away(s):
-	return "tao" in s.get("saga",{}).get("team",{}).get("ids",[]) or roam.destination(s.folk.tao)!="" or apprentice.away(s.folk.tao)
+	return s.get("econ",{}).get("orders",[]).any(func(o):return "tao" in o.crew) or "tao" in s.get("saga",{}).get("team",{}).get("ids",[]) or roam.destination(s.folk.tao)!="" or apprentice.away(s.folk.tao)
 
 func reset_xia(g):
 	if g.s.market.track=="xia": g.s.market.track=""
@@ -501,7 +504,7 @@ func run_job(g,id,dt):
 	elif job in apprentice.ACTIONS: return apprentice.complete(g,id,job)
 	elif job=="buy":
 		# Avoid changing the host’s purse half way through a two-party offer.
-		if g.tales.held(g,"tao") and not g.tales.member(g,"tao"):
+		if g.tales.held(g,"tao") and not host_away(s):
 			f.work=maxf(0.0,f.work-dt)
 			return
 		var host=s.folk.tao
@@ -744,6 +747,7 @@ func tick(g,dt):
 		elapsed.erase(id)
 		if not guard(g,id,span) and not (f.stance=="wait" and f.until>s.clock): run_job(g,id,span)
 	g.band.tick(g,dt)
+	g.society.tick(g,dt)
 	refresh(g)
 	if s.clock>=m.due:
 		m.due=s.clock+155

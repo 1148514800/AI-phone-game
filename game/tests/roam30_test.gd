@@ -47,6 +47,10 @@ func proposals():
 
 func autonomous():
 	var g=fresh(71)
+	# Verify the original individual visits in their own work window.
+	for who in g.guild.IDS:
+		g.s.society.next[who]=561.0
+		g.s.careers[who].due=561.0
 	var s=g.s
 	var b=g.guild
 	var before={}

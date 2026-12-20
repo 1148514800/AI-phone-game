@@ -98,7 +98,7 @@ func agreement(g):
 		check(false,"Waiting for listener")
 		return
 	var c=g.plan_context(b,"field")
-	check(c.status.negotiation["对方原话"]==offer and c.status.negotiation["对方来源"]=="模拟","Listener receives exact first line and source")
+	check(c.status.negotiation["对方原话"]==s.folk[a].dialog.back().text and "两份" in s.folk[a].dialog.back().text and c.status.negotiation["对方来源"]=="模拟","Listener receives confirmed terms and source")
 	check("两份" in c.options.agree and "平分" in c.options.counter,"A real change to the proposed split is possible")
 	check(not g.accept_plan(a,"agree","就这么办。","模拟","field"),"No self-acceptance")
 	check(g.accept_plan(b,"counter","不如均分？","模拟","field"),"Listener can counter")
@@ -167,7 +167,7 @@ func instruction(g):
 	check(ai.valid(g,r),"Listener may accept this lesson")
 	d.line="另一个问题。"
 	check(not ai.valid(g,r),"Listener must answer the same interlocutor's utterance")
-	d.line="我可以带你练一招。"
+	d.line=s.folk[a].dialog.back().text
 	check(g.accept_plan(b,"counter","我们改一下分成吧。","模拟","field"),"A lesson can accompany a counteroffer")
 	var ctx=g.plan_context(a,"field")
 	check(g.study.NAMES[key] in ctx.options.agree and "两份" in ctx.options.agree,"New cut preserves the proposed lesson")

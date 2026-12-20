@@ -4,6 +4,7 @@ const ORDERS={"assist":"转动绞盘","hold":"原地守位","follow":"回到身�
 const TITLES={"meet_up":"前来会合","push":"赶路","cautious":"谨慎行进","share":"送出干粮","supply":"送粮到火塘","break":"协助破防","screen":"贴身掩护",
 	"survey_stop":"顺道查水槽","gather_stop":"顺道采药","turn_back":"折返休养","decline":"暂缓","talk":"交谈","wait":"原地等候","resume":"继续同行"}
 var parley=preload("res://parley32.gd").new()
+var vocation=preload("res://vocation.gd").new()
 var scan=0.0
 var current=""
 var field_backoff={}
@@ -36,6 +37,8 @@ func priority(g,id):
 	var a=b.actor(s,id)
 	if a.hp<=0 or f.lost or blocked(g,id) or b.pending.has(id) or not b.viable(g,f): return 0
 	if parley.held(g,id): return parley.rank(g,id)
+	if g.tales.held(g,id): return 0
+	if s.has("careers") and s.careers[id].bid_at>s.clock: return 0
 	var party=g.party.id(g)==id
 	if not party and f.jobs.is_empty():
 		if s.clock>=f.at and a.hp>=35: return 4
@@ -65,13 +68,14 @@ func dispatch(g,ai,start=""):
 	scan=g.s.clock+0.35
 	var order=[]
 	var ranks={}
+	var review=vocation.candidate(g) if start=="" and pool!=null and worker.supports_dialog else ""
 	for id in g.guild.IDS:
 		if start!="" and start!=id: continue
 		if pool!=null and pool.active(ai,id): continue
 		var f=g.s.folk[id]
-		var rank=priority(g,id)
+		var rank=vocation.RANK if review==id else priority(g,id)
 		if rank<=0: continue
-		if rank not in [4,parley.RANK] and g.s.clock<field_backoff.get(id,0): continue
+		if rank not in [4,parley.RANK,vocation.RANK] and g.s.clock<field_backoff.get(id,0): continue
 		if rank==1 and considered.get(id,[])==[f.trips,f.mission,f.jobs[0]]: continue
 		ranks[id]=rank
 		order.append(id)
@@ -82,7 +86,12 @@ func dispatch(g,ai,start=""):
 		var f=g.s.folk[id]
 		var mode="plan" if ranks[id]==4 else "field"
 		if mode=="field" and (not worker.supports_dialog or start!=""): continue
-		if worker.request_plan(id,g,"",mode):
+		if id==review:
+			vocation.reviewing=id
+			vocation.expires=g.s.clock+10.0
+		var sent=worker.request_plan(id,g,"",mode)
+		if sent:
+			if id==review: vocation.next_cloud=g.s.clock+vocation.REVIEW_GAP
 			if pool!=null: pool.dispatched()
 			turn(g,id)
 			current=id
@@ -93,10 +102,15 @@ func dispatch(g,ai,start=""):
 			if ranks[id]==1: considered[id]=[f.trips,f.mission,f.jobs[0]]
 			field_backoff[id]=g.s.clock+(8.0 if ranks[id]==5 else 18.0)
 			return true
+		if id==review: vocation.release(id)
 	return false
 
 func resolved(g,id,kind,ok):
 	current=""
+	if kind=="field" and id==vocation.reviewing:
+		vocation.release(id)
+		g.guild.pending.erase(id)
+		return
 	if not ok and g.guild.pending.has(id):
 		if parley.held(g,id) or g.s.clock<g.s.folk[id].at or g.s.folk[id].jobs or g.council.blocked(g,id): g.guild.pending.erase(id)
 		else: g.guild.pending[id]=g.s.clock
@@ -113,7 +127,7 @@ func can_invite(g,id):
 	var f=s.folk[id]
 	var a=g.guild.actor(s,id)
 	if s.p.hp<=0 or s.joined or s.market.team!="" or f.lost or f.mate!="" or blocked(g,id): return false
-	if parley.held(g,id) or s.get("saga",{}).get("team",{}).get("player",false): return false
+	if g.tales.held(g,id) or s.get("saga",{}).get("team",{}).get("player",false): return false
 	if not g.guild.viable(g,f) or f.met>=s.market.season or a.hp<45 or a.pos.distance_to(s.p.pos)>=18: return false
 	if s.food<g.guild.food_needed(g,id): return false
 	if g.enemy(s.p.pos,6)!=null: return false
@@ -254,9 +268,10 @@ func detail(g,id,kind,message):
 	var b=g.guild
 	var s=g.s
 	if id not in b.IDS: return {}
-	var occupied=parley.held(g,id)
+	if kind=="field" and id==vocation.reviewing: return vocation.context(g,id)
+	var occupied=g.tales.held(g,id)
 	if occupied and kind!="chat":
-		return parley.context(g,id) if kind=="field" else {}
+		return parley.context(g,id) if kind=="field" and parley.held(g,id) else {}
 	if kind=="plan":
 		if blocked(g,id): return {}
 		var base=b.context(g,id)
@@ -358,6 +373,16 @@ func situation(g,id,chat=false):
 		"current":b.state(g,id) if not b.pending.has(id) else "准备路线","route":f.jobs.map(func(job):return b.LABEL[job]),
 		"with_player":s.market.team==id or (id=="xia" and s.joined),"traveller":{"task":"、".join(tasks),"unaccompanied":not s.joined and s.market.team=="","health":s.p.hp,"energy":int(s.energy),"meals":s.food,"distance":int(a.pos.distance_to(s.p.pos))},
 		"medicine":s.market.medicine,"stock":s.camp_stock,"herbs":s.market.herbs,"water":s.garden.mode,"recent":f.brief}
+	if s.has("careers"):
+		status.career=vocation.info(g,id)
+		status.society=g.society.summary(g,id)
+		var freight=g.society.assignment(g,id)
+		if freight:
+			var partners=freight.crew.filter(func(who):return who!=id)
+			status.actual_partner="、".join(partners.map(b.tag)) if partners else "无"
+			status.current="前往取货" if freight.stage=="pickup" else "运货途中"
+			status.shipment={"编号":freight.id,"提货":g.supply.NAMES[freight.src],"送达":g.supply.NAMES[freight.dst],
+				"货物":g.supply.GOODS[freight.good],"数量":freight.qty,"总运费":freight.fee,"进度":status.current}
 	return parley.annotate(g,id,status,chat)
 
 func team_fact(g,id):
@@ -368,7 +393,7 @@ func team_fact(g,id):
 	return "无结伴记录"
 
 func ground(g,id,choice,line):
-	if choice=="talk" and parley.held(g,id): return line
+	if choice=="talk" and g.tales.held(g,id): return line
 	# A seller, neighbour or witness does not become a party member.
 	var b=g.guild
 	var f=g.s.folk[id]
@@ -393,21 +418,23 @@ func ground(g,id,choice,line):
 		return "我手里有 %d 份干粮。"%f.rations+("驿站还需要药草。" if id=="tao" and g.s.market.herbs<3 else "")
 	return line
 
-func log_choice(g,id,kind,choice,source,say):
+func log_choice(g,id,kind,choice,source,say,review=false):
 	var s=g.s
 	var b=g.guild
 	var f=s.folk[id]
 	var name_=ORDERS.get(choice.trim_prefix("party_"),TITLES.get(choice,b.ROUTES.get(choice,choice)))
 	var social=parley.title(g,choice)
 	if social!="": name_=social
+	if review: name_="保留志向" if choice=="decline" else "生涯 · "+vocation.NAMES[vocation.ACTIONS[choice]]
 	if kind=="field" and parley.held(g,id) and s.saga.dialog:
 		var d=s.saga.dialog
+		if choice=="decline": name_="拒绝结伴"
 		name_="对"+b.tag(d.b if id==d.a else d.a)+" · "+name_
 	if choice.begins_with("invite_"): name_="邀你去"+b.LABEL[choice.trim_prefix("invite_")]
 	var text=say.left(80)
 	f.brief=name_
 	if source=="云端": f.clouds+=1
-	if choice!="talk":
+	if choice!="talk" and not (review and choice=="decline"):
 		f.origin=source
 		f.decision=choice
 	f.phrase=text
@@ -433,20 +460,23 @@ func apply(g,id,choice,say,source,kind):
 	var b=g.guild
 	if id not in b.IDS: return false
 	var f=s.folk[id]
+	if kind=="field" and id==vocation.reviewing:
+		return apply_review(g,id,choice,source)
 	if kind=="field" and parley.held(g,id):
 		if not parley.options(g,id).has(choice): return false
+		var terms=parley.spoken(g,id,choice,say)
 		if not g.tales.answer(g,id,choice,say,source): return false
 		b.pending.erase(id)
-		broadcast(g,id,kind,choice,source,say)
+		broadcast(g,id,kind,choice,source,terms)
 		return true
-	# A model's own words must reach the dialogue history unchanged.
-	# Conflicting proposals are rejected at validation, never rewritten.
+	# Ordinary conversation remains verbatim. A refusal conveys no promise.
+	if choice=="decline": say="我先不接这件事。"
 	if source=="本地": say=ground(g,id,choice,say)
 	var before=s.duplicate(true)
 	var c=detail(g,id,kind,"")
 	if c.is_empty() or (choice!="decline" and not c.options.has(choice)): return false
 	var cancelling=false
-	if choice=="decline" and kind=="chat" and parley.held(g,id): pass # Player speech cannot answer another traveller.
+	if choice=="decline" and kind=="chat" and g.tales.held(g,id): pass # Player speech cannot answer another traveller.
 	elif choice=="decline":
 		if blocked(g,id): return false
 		if f.jobs and f.jobs[0]=="meet":
@@ -503,6 +533,29 @@ func apply(g,id,choice,say,source,kind):
 	broadcast(g,id,kind,choice,source,say)
 	return true
 
+func apply_review(g,id,choice,source):
+	var ctx=vocation.context(g,id)
+	if ctx.is_empty() or (choice!="decline" and choice not in ctx.options): return false
+	var old=g.s.duplicate(true)
+	var f=g.s.folk[id]
+	var key=vocation.ACTIONS.get(choice,"")
+	var text=vocation.decide(g,id,key,source)
+	g.guild.pending.erase(id)
+	if key!="":
+		f.agenda+=1
+		f.revision+=1
+		if key=="trade": text+=vocation.seek_trade(g,id)
+	log_choice(g,id,"field",choice,source,text,true)
+	if not g.save():
+		g.s=old
+		g.guild.refresh(g)
+		vocation.release(id)
+		return false
+	vocation.release(id)
+	g.guild.refresh(g)
+	broadcast(g,id,"field",choice,source,text)
+	return true
+
 func local_chat(g,id,line):
 	var b=g.guild
 	var s=g.s
@@ -534,6 +587,15 @@ func local_chat(g,id,line):
 			text="好，我来"+ORDERS.get(action.trim_prefix("party_"),TITLES.get(action,b.ROUTES.get(action,action)))+"。"
 			if action.begins_with("invite_"): text="我先来找你，一起去"+b.LABEL[action.trim_prefix("invite_")]+"吗？"
 		else: text="现在办不到。"+("我得先休息。" if blocked(g,id) else "我眼下在"+b.state(g,id)+"。")
+	elif ctx.status.has("career") and mentions(clean,["志向","生涯","职业","长期","将来","以后想"]):
+		text=ctx.status.career+"。"+ctx.status.society
+	elif mentions(clean,["几单","运费","收入","行会","团资"]) and ctx.status.has("society"):
+		text=ctx.status.society
+	elif ctx.status.has("shipment") and mentions(clean,["去哪","运单","送货","取货","运货","同伴","同行"]):
+		var o=ctx.status.shipment
+		var leg="要从"+o["提货"]+"取货" if o["进度"]=="前往取货" else "已经提货"
+		text="我要给%s运%d份%s，%s。"%[o["送达"],o["数量"],o["货物"],leg]
+		if ctx.status.actual_partner!="无": text+="和我同行的是"+ctx.status.actual_partner+"。"
 	elif ask_trade(clean):
 		var fact=ctx.status.get("last_trade","")
 		text="我记得，"+fact+"。" if fact!="" else "记不清这笔交易了。"

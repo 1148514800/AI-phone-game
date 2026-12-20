@@ -130,8 +130,16 @@ func draw(ui):
 	var rect=Rect2(x-293,y-48,586,96)
 	ui.box(rect,Color("0f2c38f5"),19,Color(color,0.75))
 	ui.game.board.portrait(ui,id,Vector2(x-237,y),32)
-	var start=Vector2(x-185,y-20)
+	var two_lines=speech.length()>18
+	var start=Vector2(x-185,y-27 if two_lines else y-20)
 	ui.text(start,who+"   ·   "+card.source+"   /   "+card.verb,19,color,false,false,343)
-	ui.text(start+Vector2(0,38),speech.left(19)+("…" if speech.length()>19 else ""),20,ui.PAPER,false,false,367)
+	if two_lines:
+		# Put exchanges and lessons on their own line after the reward split.
+		var cut=speech.find("。")+1
+		if cut==0 or cut>18 or speech.length()-cut>18: cut=18
+		var rest=speech.substr(cut)
+		ui.text(start+Vector2(0,27),speech.left(cut),20,ui.PAPER,false,false,367)
+		ui.text(start+Vector2(0,54),rest if rest.length()<=18 else rest.left(17)+"…",20,ui.PAPER,false,false,367)
+	else: ui.text(start+Vector2(0,38),speech,20,ui.PAPER,false,false,367)
 	ui.button(Vector2(x+235,y),92,"同行 %d"%ceili(card.until-g.s.clock) if card.get("invite",false) else "回话","road_reply",true,59)
 	ui.hits.append([rect,"road_reply"])

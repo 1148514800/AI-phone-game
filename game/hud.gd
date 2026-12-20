@@ -188,6 +188,7 @@ func _draw():
 func guidance():
 	if s.meal_cd<=0 and s.food>0 and (s.energy<24 or s.p.hp<47): return "点干粮同时恢复生命和精力"
 	var mode=game.atlas.kind(g)
+	if mode=="freight": return game.board.ledger.guide(g)
 	if mode=="saga": return game.board.chronicle.guide(g)
 	if mode=="study": return "到达后点金色按钮 · 多个目标可切换"
 	if mode=="east": return g.reach.hint(g)
@@ -264,7 +265,10 @@ func overlay():
 		avatar(Vector2(safe+35,144),game.board.FACES[name_],leader.hp,108 if name_=="shi" else 82 if name_=="xia" else 90,g.guild.tag(name_)+(" · 领路" if s.folk[name_].jobs else " · 同行"),true)
 	else: avatar(Vector2(safe+35,144),XIA,s.x.hp,82,"夏芒 · "+(MODES.get(s.mode,"同行") if s.joined else "在外" if s.folk.xia.jobs.size() else "邀约"),true)
 	if game.ai.party_busy(): button(Vector2(safe+102,242),201,"取消协商","cancel",false,57)
-	else: button(Vector2(safe+64,241),128,"术典","study_magic",false,58)
+	else:
+		button(Vector2(safe+64,241),128,"术典","study_magic",false,58)
+		if s.has("econ") and (s.navigation=="freight" or g.society.busy(g,"player")):
+			button(Vector2(safe+218,241),152,"运单  ›","ledger",false,58)
 	var top=Vector2(center.x,54)
 	box(Rect2(top-Vector2(202,38),Vector2(404,78)),Color("102a35e8"),20,Color("fcdb904d"))
 	var label=game.atlas.kind(g)
@@ -370,14 +374,17 @@ func title_screen():
 	var shade=Color(0.008,0.084,0.125,0.7)
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	var at=Vector2(maxf(264,size.x*0.2),center.y)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     3 . 1",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     4 . 0",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
-	text(at+Vector2(0,12),"—   五 系 术 典   —",27,GOLD,true,true)
-	text(at+Vector2(0,78),"北上寻找山泉，或向东探访灯河镇。",20,PAPER,true,true)
+	text(at+Vector2(0,12),"—   行 会 商 路   —",27,GOLD,true,true)
+	text(at+Vector2(0,78),"在冒险者公会接单，送货赚灯铢。",20,PAPER,true,true)
 	button(at+Vector2(0,151),320,"北上  ·  盛夏的雪园","begin",true,72)
 	button(at+Vector2(0,235),320,"东行  ·  灯河镇","begin_east",false,69)
 
 func dialog():
+	if game.page=="ledger":
+		game.board.ledger.draw(self)
+		return
 	if game.page=="saga":
 		game.board.chronicle.draw(self)
 		return

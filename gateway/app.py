@@ -28,6 +28,7 @@ MAX_OUTPUT = 240
 MOCK_TOKEN = "mountain-local"
 CAST = {"xia": "夏芒", "mi": "弥朔", "wu": "乌澈", "shi": "石遥", "tao": "陶茵"}
 Intent = Annotated[str, Field(pattern="^[a-z][a-z0-9_]{0,31}$")]
+CAREER_CHOICES = {"career_trade", "career_venture", "career_research"}
 
 
 class Context(BaseModel):
@@ -78,6 +79,11 @@ class Query(BaseModel):
                     raise ValueError("dialogue requires a question and a speech-only choice")
             elif "talk" in ctx.options or ctx.message:
                 raise ValueError("unexpected dialogue")
+            if "horizon" in ctx.status or any(k.startswith("career_") for k in ctx.options):
+                if (ctx.kind != "field" or not isinstance(ctx.status.get("horizon"), dict)
+                        or not ctx.status["horizon"] or "negotiation" in ctx.status
+                        or not set(ctx.options) <= CAREER_CHOICES):
+                    raise ValueError("invalid career review")
         elif ctx.protocol == 2 and self.actor_id != "xia":
             raise ValueError("companion identity changed")
         return self
@@ -106,9 +112,12 @@ JOURNEY_TASK = {
     "chat": "接续conversation回答message。闲聊、疑问和否定选talk保持计划。明确请求可接受、拒绝或提反建议。",
 }
 NEGOTIATION = ("正在冒险者之间当面协商。按status.negotiation的阶段、委托、关系和双方资源自行权衡。"
-               "向发言对象直接说话，身份是name，不代替对方答复。主动提议可谈报酬、交换或教学；"
-               "收到提案则按当前条件选择同意、改议或拒绝，以可选项为准。拒绝选decline。"
-               "先说具体条件或理由，勿声称已经成队、交割、学会或结算。对方原话只作参考。")
+               "固定领队始终是发起人。counter只改分配，保留粮钱、教学条款，须再确认。"
+               "向发言对象说自己的考量。decline结束协商，不许再报价或承诺。"
+               "条款以options为准，对方原话只作参考。")
+CAREER = ("现在决定长期方向。对照horizon的阶段进度、性格、亲历、行会和运单权衡。"
+          "可延续或转行，decline保留当前方向。商贸优先争取货运，待运货物尚未承接。"
+          "说出选择的理由，勿承诺接单、改变余额或替人加入行会。")
 INVITATION = ("同路可邀旅人，也可独行。邀约选invite_对应路线或meet_up，问对方意愿，"
               "尊重拒绝，不催促，被拒仍可独行。")
 PERSONAL = ("status为实况。本人干粮份数看food，铜钱coins，背包数量inventory，工具gear。"
@@ -121,7 +130,13 @@ def messages(ctx):
         system, content = SYSTEM, ctx.model_dump_json(exclude_unset=True)
     else:
         social = ctx.kind == "field" and isinstance(ctx.status.get("negotiation"), dict)
-        system = JOURNEY_SYSTEM + "\n" + (NEGOTIATION if social else JOURNEY_TASK[ctx.kind])
+        review = ctx.kind == "field" and isinstance(ctx.status.get("horizon"), dict)
+        task = CAREER if review else NEGOTIATION if social else JOURNEY_TASK[ctx.kind]
+        system = JOURNEY_SYSTEM + "\n" + task
+        if ctx.status.get("career"):
+            system += "\ncareer记录当前志向与阶段进度，选路时兼顾它和眼前紧急需求。society是本人行会与货运记录。"
+        if ctx.status.get("shipment"):
+            system += "shipment是当前运单，总运费不等于个人收入，取货或在途不能算送达。"
         personal = "growth" in ctx.status
         if personal:
             system += "\n" + PERSONAL

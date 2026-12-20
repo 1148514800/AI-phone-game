@@ -44,8 +44,11 @@ func read(path):
 	for shot in data.shots:
 		if not shot is Dictionary or not shot.has_all(["pos","v","life"]): return {}
 	if not preload("res://tales.gd").valid(data): return {}
+	if not preload("res://supply.gd").valid(data): return {}
+	if not preload("res://vocation.gd").valid(data): return {}
 	if not preload("res://study.gd").valid(data): return {}
 	if not Reach.valid(data): return {}
+	if not preload("res://society.gd").valid(data): return {}
 	if data.schema==3 and not validate_people(data): return {}
 	if data.schema==3 and data.has("rules21") and not validate_rules(data): return {}
 	if data.schema>=2:
@@ -90,7 +93,7 @@ func valid_orb(orb):
 	return true
 
 func validate_rules(d):
-	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east","study","saga"]: return false
+	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east","study","saga","freight"]: return false
 	for k in ["meal_cd","recover_delay","round_turn","camp_stock"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[k]) or d[k]<0: return false
 	if not d.market.get("medicine") is int or not d.get("dispatch_log") is Array or d.dispatch_log.size()>18: return false

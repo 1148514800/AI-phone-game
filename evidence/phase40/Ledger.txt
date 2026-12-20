@@ -1,0 +1,69 @@
+Godot desktop movie. Scripted touch input and local rules.
+Test driver SHA256 5293a20c72547045b5b57f0969d2422ff862c3cd0d90a8e357f72961c8acf1bb
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --script tests/ledger40_test.gd --resolution 1280x720 --disable-vsync --fixed-fps 30 --quit-after 9500 --write-movie tmp\ph40\Ledger.avi
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+supplies ui40-00-title hp=100 xia=82 food=3 energy=100
+scene ui40-00-title t=0.0 p=(39.0, 120.0) x=(42.0, 118.0) page=title
+supplies ui40-01-guild hp=100 xia=82 food=3 energy=100
+scene ui40-01-guild t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=guild
+supplies ui40-02-orders hp=100 xia=82 food=3 energy=100
+scene ui40-02-orders t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies ui40-03-switch hp=100 xia=82 food=3 energy=100
+scene ui40-03-switch t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies ui40-04-market hp=100 xia=82 food=3 energy=100
+scene ui40-04-market t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies ui40-05-groups hp=100 xia=82 food=3 energy=100
+scene ui40-05-groups t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies ui40-06-charter hp=100 xia=82 food=3 energy=100
+scene ui40-06-charter t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies ui40-07-news hp=100 xia=82 food=3 energy=100
+scene ui40-07-news t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+supplies ui40-08-selected hp=100 xia=82 food=3 energy=100
+scene ui40-08-selected t=0.6 p=(39.0, 120.0) x=(42.0, 118.0) page=ledger
+CONTRACT { "id": 1, "src": "home", "dst": "smith", "good": "ore", "qty": 2, "price": 6, "fee": 4, "supply": 4, "demand": 0, "crew": ["player"], "stage": "pickup", "since": 0.56666666666667 } club={ "id": 1, "name": "旅人团", "members": ["player", "shi"], "goal": "通商备粮", "done": 0, "level": 1, "fund": 0, "paid": 0, "formed": 0.56666666666667, "last": 0.56666666666667 }
+supplies ui40-09-pickup hp=100 xia=82 food=3 energy=100
+scene ui40-09-pickup t=1.8 p=(35.66539, 118.1734) x=(42.0, 118.0) page=
+supplies ui40-10-carry hp=100 xia=82 food=3 energy=100
+scene ui40-10-carry t=1.9 p=(35.66539, 118.1734) x=(42.0, 118.0) page=
+supplies ui40-11-map hp=100 xia=82 food=3 energy=100
+scene ui40-11-map t=1.9 p=(35.66539, 118.1734) x=(42.0, 118.0) page=map
+supplies ui40-12-ride hp=100 xia=82 food=3 energy=100
+scene ui40-12-ride t=7.5 p=(55.37819, 118.8667) x=(42.0, 118.0) page=way_post
+supplies ui40-13-east hp=100 xia=82 food=3 energy=100
+scene ui40-13-east t=7.6 p=(88.0, 118.0) x=(42.0, 118.0) page=
+supplies ui40-14-arrival hp=100 xia=82 food=3 energy=100
+scene ui40-14-arrival t=14.1 p=(111.3599, 118.0) x=(42.0, 118.0) page=
+DELIVERED { "id": 1, "at": 14.1, "crew": ["player"], "src": "home", "dst": "smith", "qty": 2, "good": "ore", "price": 6, "fee": 4, "cut": 1, "payout": { "player": 3 }, "group": "旅人团" } personal balance 3 -> 6
+supplies ui40-15-paid hp=100 xia=82 food=3 energy=100
+scene ui40-15-paid t=14.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=
+supplies ui40-16-books hp=100 xia=82 food=3 energy=100
+scene ui40-16-books t=14.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+supplies ui40-17-receipt hp=100 xia=82 food=3 energy=100
+scene ui40-17-receipt t=14.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+supplies ui40-18-career hp=100 xia=82 food=3 energy=100
+scene ui40-18-career t=14.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+supplies ui40-19-fund hp=100 xia=82 food=3 energy=100
+scene ui40-19-fund t=14.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+supplies ui40-20-directory hp=100 xia=82 food=3 energy=100
+scene ui40-20-directory t=14.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+supplies ui40-21-rejoined hp=100 xia=82 food=3 energy=100
+scene ui40-21-rejoined t=14.2 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+supplies ui40-22-cancel hp=100 xia=82 food=3 energy=100
+scene ui40-22-cancel t=14.5 p=(111.3599, 118.0) x=(42.0, 118.0) page=ledger
+PASS ledger40 touch; offers, logistics, charter, investment, exit, rejoin, returns and reload. Frames=579 shots=23
+--------------------------------------------------------------------------------
+Done recording movie at path: tmp\ph40\Ledger.avi
+580 frames at 30 FPS (movie length: 00:00:19:10), recorded in 00:00:47 (40% of real-time speed).
+CPU render time: 0.92 seconds (average: 1.59 ms/frame)
+GPU render time: 0.24 seconds (average: 0.41 ms/frame)
+Encoding time: 31.63 seconds (average: 54.53 ms/frame)
+--------------------------------------------------------------------------------
+
+ffmpeg -hide_banner -loglevel error -xerror -y -threads 3 -i tmp\ph40\Ledger.avi -vcodec libx264 -threads 5 -preset veryfast -crf 20 -pix_fmt yuv420p -acodec aac -b:a 144k -movflags +faststart dist\Phase4.0\Ledger.mp4
+ffmpeg -hide_banner -loglevel error -xerror -threads 5 -i dist\Phase4.0\Ledger.mp4 -f null -
+PASS MP4 decode, A/V length, frame count, 23 PNGs.
+SHA256 c02dbb0f2c8d6e4bb9afb9a9b1b4ac9d69cc95d3239844e0ac7e3a152b4d3aa9  Ledger.mp4

@@ -406,6 +406,9 @@ const TOPICS={
 
 func facts_changed(g,prior,live,text):
 	var c=g.council
+	if prior.get("shipment")!=live.get("shipment"): return true
+	if prior.get("career")!=live.get("career") and c.mentions(text,["志向","生涯","职业","长期","商贸","冒险","研究"]): return true
+	if prior.get("society")!=live.get("society") and c.mentions(text,["货运","运单","行会","佣金","运费","交货"]): return true
 	if c.mentions(text,["队友","师徒","领队","结伴","团队","队长","合作","竞争","传授","同行"]):
 		for field in ["team_history","company","relationships"]:
 			if prior.get(field)!=live.get(field): return true
@@ -476,6 +479,13 @@ func invalid_reason(g,r):
 		# Ordinary speech has no authority over the route. The same conversation
 		# can survive a task completing, but never a newer reply or another world.
 		var prior=pending.context.status
+		# A strategic decision cannot fall through to an unrelated field
+		# refusal or apply to a new career cycle after a delayed response.
+		if prior.has("horizon") or live.status.has("horizon"):
+			if kind!="field" or not prior.has("horizon") or not live.status.has("horizon"): return "action_changed"
+			for key in ["horizon","life","growth","food","coins","society"]:
+				if live.status.get(key)!=prior.get(key): return "facts_changed"
+			if live.options!=pending.context.options: return "action_changed"
 		if prior.has("negotiation") or live.status.has("negotiation"):
 			# Bind even a decline to both people, incident, split, original words and assets.
 			for key in ["negotiation","life","growth","coins","food"]:

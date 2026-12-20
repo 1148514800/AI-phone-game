@@ -109,7 +109,7 @@ func stale():
 	g.tales.finish(g,true)
 	check(s.reach.credit==3 and s.saga.chronicle[0].awards.size()==2,"No last-hit theft by abandoning the party")
 	var old=fresh(9)
-	old.s.erase("saga")
+	for field in ["saga","society","econ","careers"]: old.s.erase(field)
 	check(old.save() and Game.new(old.vault.folder).s.saga.serial==0,"Migrate a pre-team save without posting rewards")
 
 func extra():

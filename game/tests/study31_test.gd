@@ -151,7 +151,7 @@ func loadouts():
 func legacy():
 	fresh()
 	var s=g.s
-	s.erase("study")
+	for key in ["econ","society","careers","study"]: s.erase(key)
 	for f in s.folk.values(): f.erase("study")
 	s.reach.gear=["guard","blade","lens"]
 	s.reach.worn="guard"

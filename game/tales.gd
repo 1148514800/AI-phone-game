@@ -7,6 +7,9 @@ const CLOCKS=["next","seek"]
 var scan=0.0
 
 func setup(g):
+	if g.s.has("saga") and not g.s.has("society"):
+		var d=g.s.saga.dialog
+		if d and d.step!="open": d.line=g.council.parley.terms(g,d,d.offer,d.split)
 	if not g.s.has("saga"):
 		g.s.saga={"log":[],"links":{},"event":{},"dialog":{},"team":{},"seq":0,"serial":0,
 			"refused":0,"next":g.s.clock+0.4,"seek":0.0,"prev":"","completed":0,"chronicle":[]}
@@ -16,7 +19,7 @@ func member(g,id):
 	return t.get("player",false) if id=="player" else id in t.get("ids",[])
 
 func held(g,id):
-	if member(g,id): return true
+	if g.society.busy(g,id) or member(g,id): return true
 	var d=g.s.get("saga",{}).get("dialog",{})
 	return not d.is_empty() and id in [d.a,d.b]
 
@@ -87,6 +90,9 @@ func goal(g):
 func post(g):
 	var s=g.s
 	var q=s.saga
+	if s.society.reserve<48:
+		q.next=s.clock+20
+		return
 	var options=[]
 	if s.reach.alarm==2 and s.reach.flow=="": options.append("tide")
 	if s.market.medicine<2: options.append("medicine")
@@ -118,7 +124,7 @@ func post(g):
 	if s.clock>10: g.notice.emit("公会 · "+e.title+"　可查看小队委托","collect")
 
 func at_rest(g,id):
-	if id not in IDS or g.party.id(g)==id or g.council.blocked(g,id) or id in g.guild.pending: return false
+	if id not in IDS or g.society.busy(g,id) or g.party.id(g)==id or g.council.blocked(g,id) or id in g.guild.pending: return false
 	var f=g.s.folk[id]
 	var a=g.guild.actor(g.s,id)
 	return not f.jobs and not f.lost and f.mate=="" and a.hp>=45 and a.hurt<=0 and g.enemy(a.pos,6)==null
@@ -140,6 +146,8 @@ func seek(g):
 			if dist>10: continue
 			var p=s.folk[b]
 			var score=f.trust.get(b,0)+p.trust.get(a,0)-dist*0.4
+			var charter=g.society.org(g,a)
+			if charter and b in charter.members: score+=5.0 if charter.goal=="护路清障" else 2.0
 			if q.serial==1 and s.clock<15:
 				# Leave the initial apothecary pair and the story companion free.
 				if a not in ["wu","tao"] or b not in ["wu","tao"]: continue
@@ -208,7 +216,7 @@ func answer(g,id,choice,say,source):
 	if choice not in opts: return false
 	var old=s.duplicate(true)
 	var peer=d.b if d.a==id else d.a
-	var body=opts[choice] if source=="本地" or say=="" else say
+	var body=g.council.parley.spoken(g,id,choice,say)
 	g.guild.pending.erase(id)
 	g.council.log_choice(g,id,"field",choice,source,body)
 	log_event(g,g.guild.tag(id)+" → "+g.guild.tag(peer)+" · "+body,source,id)
@@ -285,14 +293,16 @@ func can_recruit(g,id):
 	var t=q.team
 	if not q.event or all_fallen(g) or g.party.id(g)!="" or s.p.hp<=0: return false
 	if t and (t.lead!="player" or t.phase!="prep" or t.ids.size()>=3): return false
-	if held(g,id) or not at_rest(g,id): return false
+	if held(g,id) or not at_rest(g,id) or not g.society.accept(g,id): return false
 	return s.folk[id].trust.get("player",0)>=0 and g.in_reach(g.guild.actor(s,id).pos,9)
 
 func can_join(g):
 	var s=g.s
 	var q=s.saga
 	var t=q.team
-	if not t or t.player or t.phase=="return" or all_fallen(g) or q.refused==q.serial or g.party.id(g)!="" or s.p.hp<=0 or t.ids.size()>3: return false
+	if not t or t.player or g.society.busy(g,"player") or t.phase=="return" or all_fallen(g) or q.refused==q.serial or g.party.id(g)!="" or s.p.hp<=0 or t.ids.size()>3: return false
+	for id in t.ids:
+		if s.folk[id].trust.get("player",0)<0 or g.council.blocked(g,id): return false
 	for id in t.ids:
 		var a=g.guild.actor(s,id)
 		if a.hp>0 and g.in_reach(a.pos,5): return true
@@ -349,10 +359,15 @@ func command(g,op):
 		msg=g.guild.tag(id)+"加入队伍"
 		log_event(g,msg,"现场",id)
 	elif op=="depart" and t.get("lead","")=="player" and t.phase=="prep":
-		t.phase="out"
-		t.started32=s.clock
+		if s.food<1 or not g.in_reach(g.guild.LOC.report,8): return g.society.deny(g,"请先补足一份干粮，并在折枝驿集合")
+		if g.society.prepared(g):
+			t.phase="out"
+			t.started32=s.clock
+			msg="行粮备齐 · 带队出发"
+		else:
+			t.requested=true
+			msg="队员正在备粮，回到柜台等大家到齐"
 		s.navigation="saga"
-		msg="带队出发 · "+q.event.title
 		log_event(g,msg,"现场","player")
 	elif op=="leave" and t.get("player",false):
 		abandon(g)
@@ -423,7 +438,7 @@ func finish(g,won):
 		if id=="player" and t.get("departed",false): continue
 		if id not in players and won: players.append(id)
 	var awards={}
-	if won and players:
+	if won and players and g.society.draw(g,e.purse,false,true):
 		var extra=1 if together and t.split=="lead" and t.lead in players else 0
 		var portion=floori(float(e.purse)/(players.size()+extra))
 		var left=e.purse
@@ -458,6 +473,7 @@ func finish(g,won):
 					if other not in team_members: link(g,other,id).rival+=1
 				if id!="player":
 					g.guild.remember(g,id,"allies" if shared else "race",("与"+g.guild.tag(other)+"合力完成" if shared else g.guild.tag(other)+"抢先清敌 · ")+e.title,other,1 if shared else -1)
+		if together: g.society.on_party(g,team_members)
 		var result=effect(g,e)
 		var amounts=[]
 		for id in awards: amounts.append(g.guild.tag(id)+str(awards[id]))
@@ -498,6 +514,9 @@ func tick(g,dt):
 		return
 	if q.team:
 		var t=q.team
+		if not t.hits and q.event.kills and all_fallen(g) and not t.ids.any(func(id):return id in q.event.kills) and not (t.player and "player" in q.event.kills):
+			finish(g,true)
+			return
 		# A third willing expedition member can sign on for a dangerous contract.
 		if t.phase=="prep" and t.lead!="player" and t.ids.size()==2 and q.event.purse==8 and s.clock>=scan and not all_fallen(g):
 			scan=s.clock+0.75
@@ -574,7 +593,7 @@ static func valid(s):
 	if t:
 		if d or not preload("res://band.gd").valid(t) or not t.get("ids") is Array or t.ids.size()<1 or t.ids.size()>3: return false
 		if t.get("phase") not in ["prep","out","return"] or t.get("split") not in ["lead","equal"] or not stamp(t.get("since")): return false
-		if not t.get("departed",false) is bool or not t.get("player") is bool or (t.player and (s.joined or s.market.get("team","")!="")): return false
+		if not t.get("requested",false) is bool or not t.get("departed",false) is bool or not t.get("player") is bool or (t.player and (s.joined or s.market.get("team","")!="")): return false
 		if t.get("lead")!=t.ids[0] and not (t.get("lead")=="player" and t.player): return false
 		for id in t.hits:
 			if t.hits[id]<=0 or (id not in t.ids and (id!="player" or not t.player or not t.get("present",false))): return false

@@ -7,7 +7,9 @@ var hint=""
 func inviting(g):
 	var story=g.s.get("saga",{})
 	var t=story.get("team",{})
-	return t and not t.player and t.lead!="player" and t.phase!="return" and story.event and story.refused!=story.event.serial
+	if not t or t.player or t.lead=="player" or t.phase=="return" or not story.event or story.refused==story.event.serial: return false
+	if g.society.busy(g,"player") or g.party.id(g)!="" or g.tales.all_fallen(g): return false
+	return t.ids.all(func(id):return g.s.folk[id].trust.get("player",0)>=0 and not g.council.blocked(g,id))
 
 func action(app,id):
 	var g=app.g
@@ -35,7 +37,7 @@ func action(app,id):
 		"next": page=mini(page+1,maxi(0,ceili(g.s.saga.log.size()/3.0)-1))
 		_:
 			if not g.tales.command(g,op):
-				hint="暂时无法行动，请检查队伍、距离和周围危险。"
+				hint="先备好一份干粮，回驿集合。" if op=="depart" else "请检查对方意愿、已有运单、同行约定与距离。"
 			elif op.begins_with("lead_"):
 				hint=g.guild.tag(op.trim_prefix("lead_"))+"已加入。"+("队伍已满，可以出发。" if g.s.saga.team.ids.size()==3 else "可再邀同伴或直接出发。")
 			elif op=="decline": hint="已婉拒。仍可自行前往支援。"
@@ -199,13 +201,14 @@ func roster(ui,o):
 			info="队长邀你同行，接受后一起行动。" if ready else "靠近一名队员，距离 5 步内可加入。"
 		if t.player:
 			info="你是队员，出发后跟紧领队。"
-			if t.lead=="player": info="点出发前往委托地点，或者继续邀请队员。" if t.phase=="prep" else "你来带路。掉队时等一等同伴。"
+			if t.lead=="player": info="先备粮回驿，全部到齐后按约出发。" if t.phase=="prep" else "你来带路。掉队时等一等同伴。"
 	elif d:
 		title=b.tag(d.a)+"和"+b.tag(d.b)+"正在商量"
 		info="点上方「风闻录」了解他们的计划。"
 	elif not s.saga.event:
 		title="旅人近况"
 		info="有委托后可自组小队或应邀同行。"
+	if g.society.busy(g,"player"): info="承运中，完成或撤销运单后才能加入小队。"
 	if g.party.id(g)!="": info="已有同行伙伴，离开原队伍才能加入小队。"
 	ui.text(o+Vector2(8,17),title,25,ui.GOLD,false,false,640)
 	ui.text(o+Vector2(8,56),hint if hint!="" else info,21,ui.JADE,false,false,639)
@@ -260,7 +263,7 @@ func roster(ui,o):
 		else: ui.text(o+Vector2(326,460),"点人物头像，可查看能力与经历。",20,ui.PALE,true)
 	elif t.player:
 		ui.button(o+Vector2(107,460),206,"解散队伍" if t.lead=="player" else "离开队伍","saga_leave")
-		if can_plan: ui.button(o+Vector2(439,460),428,"出发  ›","saga_depart",true)
+		if can_plan: ui.button(o+Vector2(439,460),428,("备粮中" if t.get("requested",false) else "备齐出发  ›"),"saga_depart",true)
 		else: ui.button(o+Vector2(439,460),428,"继续冒险  ›","close",true)
 	else:
 		ui.button(o+Vector2(107,460),206,"旁观小队","saga_watch")

@@ -13,6 +13,8 @@ var chapter=preload("res://chapter.gd").new()
 var radio=preload("res://road_call.gd").new()
 var council=preload("res://council.gd").new()
 var guild=preload("res://guild.gd").new()
+var supply=preload("res://supply.gd").new()
+var society=preload("res://society.gd").new()
 var tales=preload("res://tales.gd").new()
 var band=preload("res://band.gd").new()
 var party=preload("res://party.gd").new()
@@ -67,6 +69,10 @@ func _init(path="user://journey"):
 	study.setup(self)
 	council.setup(self)
 	tales.setup(self)
+	supply.setup(self)
+	society.setup(self)
+	council.vocation.setup(self)
+	guild.refresh(self)
 
 func make_enemy(id,pos,thorn,hp=0,elite=false):
 	var at=map.safe(pos) if not map.open(pos) else pos
@@ -286,6 +292,7 @@ func nearby():
 	guild.nearby(self,list)
 	reach.nearby(self,list)
 	study.nearby(self,list)
+	society.nearby(self,list)
 	var who=party.id(self)
 	var aid_key=""
 	if who!="" and party.member(self).hp<=0:
@@ -301,6 +308,7 @@ func nearby():
 	return list
 
 func site_weight(key):
+	if key=="freight": return -3.5
 	if key.begins_with("folk_"): return 2.5
 	if key.begins_with("rune_"):
 		return -3.0 if s.navigation=="study" and s.study.pin==key.trim_prefix("rune_") else 0.45
@@ -308,6 +316,7 @@ func site_weight(key):
 
 func interact(key):
 	if s.p.hp<=0 or not nearby().any(func(a):return a[0]==key): return
+	if key=="freight": return society.command(self,"handoff")
 	if key.begins_with("rune_"):
 		panel.emit(key)
 		return
@@ -392,6 +401,12 @@ func sample():
 	if commit(before,"sample",s.route+"，取下霜晶，证实回水停滞",together()): panel.emit("result")
 
 func retreat(dead):
+	var shipment=society.assignment(self,"player")
+	if shipment and shipment.stage=="carry":
+		supply.cancel(self,shipment.id)
+		society.unpin(self,shipment.id)
+		society.refresh(self)
+		society.entry(self,"撤回驿站 · 货物退运，未付运费")
 	if tales.member(self,"player"): tales.abandon(self)
 	guild.watch=""
 	party.rescue_start=-1.0
@@ -689,7 +704,9 @@ func tick(dt,dir,attack):
 	study.tick(self)
 	reach.pulse(self)
 	chapter.tick(self,dt)
+	supply.tick(self,dt)
 	tales.tick(self,dt)
+	council.vocation.tick(self)
 	guild.tick(self,dt)
 	if s.joined and s.p.hp>0: companion(dt)
 	combat.tick(self,dt)

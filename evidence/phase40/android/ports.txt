@@ -1,0 +1,27 @@
+2026-12-20T20:35:04.2132785+08:00
+adb listens on 127.0.0.1 port 5073
+qemu-system-x86_64-headless listens on ::1 port 5602
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5602
+qemu-system-x86_64-headless listens on ::1 port 5603
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5603
+-avd Sorrel -network-user-mode-options restrict=on -dns-server 127.0.0.1 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -feature -Vulkan -feature GLESDynamicVersion -accel off -cores 1 -port 5602
+2026-12-20T20:35:44.4367351+08:00
+adb listens on 127.0.0.1 port 5073
+qemu-system-x86_64-headless listens on ::1 port 5602
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5602
+qemu-system-x86_64-headless listens on ::1 port 5603
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5603
+qemu-system-x86_64-headless sampled TCP established = 1, non-loopback = 0
+adb sampled TCP established = 3, non-loopback = 0
+-avd Sorrel -network-user-mode-options restrict=on -dns-server 127.0.0.1 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -feature -Vulkan -feature GLESDynamicVersion -accel off -cores 1 -port 5602
+2026-12-20T20:49:36.4871054+08:00
+adb listens on 127.0.0.1 port 5073
+qemu-system-x86_64-headless listens on ::1 port 5602
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5602
+qemu-system-x86_64-headless listens on ::1 port 5603
+qemu-system-x86_64-headless listens on 127.0.0.1 port 5603
+qemu-system-x86_64-headless sampled TCP established = 1, non-loopback = 0
+adb sampled TCP established = 3, non-loopback = 0
+-avd Sorrel -network-user-mode-options restrict=on -dns-server 127.0.0.1 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -feature -Vulkan -feature GLESDynamicVersion -accel off -cores 1 -port 5602
+2026-12-20T20:50:06.0362226+08:00
+TCP listeners closed on 5073, 5602, 5603

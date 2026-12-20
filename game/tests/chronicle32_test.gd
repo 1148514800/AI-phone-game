@@ -63,7 +63,10 @@ func play():
 	if g.s.clock!=held_clock: return fail("paused commission clock")
 	await tap("saga_depart")
 	if app.page!="" or g.s.navigation!="saga": return fail("departure")
-	await tick(90)
+	for _step in 600:
+		if g.s.saga.team.phase=="out": break
+		await tick()
+	if g.s.saga.team.phase!="out" or not g.s.saga.team.ids.all(func(id):return g.s.folk[id].rations>0): return fail("unprepared group")
 	await shot("05-group")
 	await tap("saga")
 	layout()

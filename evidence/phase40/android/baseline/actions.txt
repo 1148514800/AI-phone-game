@@ -1,0 +1,165 @@
+2026-12-20T20:35:04.753+08:00 API 24 x86_64 Sorrel emulator-5602 ADB 5073, one core TCG, SwiftShader indirect, no snapshots
+2026-12-20T20:35:04.754+08:00 wait-for-device
+2026-12-20T20:35:07.056+08:00 exit 0
+2026-12-20T20:35:07.056+08:00 shell getprop sys.boot_completed
+2026-12-20T20:35:09.223+08:00 exit 0
+2026-12-20T20:35:13.224+08:00 shell getprop sys.boot_completed
+2026-12-20T20:35:14.090+08:00 exit 0
+2026-12-20T20:35:18.091+08:00 shell getprop sys.boot_completed
+2026-12-20T20:35:18.808+08:00 exit 0
+2026-12-20T20:35:22.809+08:00 shell getprop sys.boot_completed
+2026-12-20T20:35:24.662+08:00 exit 0
+2026-12-20T20:35:28.663+08:00 shell getprop sys.boot_completed
+2026-12-20T20:35:31.051+08:00 exit 0
+2026-12-20T20:35:35.051+08:00 shell getprop sys.boot_completed
+2026-12-20T20:35:36.114+08:00 exit 0
+2026-12-20T20:35:40.115+08:00 shell getprop sys.boot_completed
+2026-12-20T20:35:40.986+08:00 exit 0
+2026-12-20T20:35:44.986+08:00 shell getprop sys.boot_completed
+2026-12-20T20:35:45.902+08:00 exit 0
+2026-12-20T20:35:49.903+08:00 shell getprop sys.boot_completed
+2026-12-20T20:35:50.520+08:00 exit 0
+2026-12-20T20:35:54.520+08:00 shell getprop sys.boot_completed
+2026-12-20T20:35:54.884+08:00 exit 0
+2026-12-20T20:35:58.885+08:00 shell getprop sys.boot_completed
+2026-12-20T20:35:59.614+08:00 exit 0
+2026-12-20T20:36:03.614+08:00 shell getprop sys.boot_completed
+2026-12-20T20:36:04.170+08:00 exit 0
+2026-12-20T20:36:08.170+08:00 shell getprop sys.boot_completed
+2026-12-20T20:36:08.568+08:00 exit 0
+2026-12-20T20:36:12.569+08:00 shell getprop sys.boot_completed
+2026-12-20T20:36:12.790+08:00 exit 0
+2026-12-20T20:36:16.790+08:00 shell getprop sys.boot_completed
+2026-12-20T20:36:18.463+08:00 exit 0
+2026-12-20T20:36:22.463+08:00 shell getprop sys.boot_completed
+2026-12-20T20:36:23.549+08:00 exit 0
+2026-12-20T20:36:27.550+08:00 shell getprop sys.boot_completed
+2026-12-20T20:36:29.081+08:00 exit 0
+2026-12-20T20:36:33.082+08:00 shell getprop sys.boot_completed
+2026-12-20T20:36:34.896+08:00 exit 0
+2026-12-20T20:36:38.896+08:00 shell getprop sys.boot_completed
+2026-12-20T20:36:40.194+08:00 exit 0
+2026-12-20T20:36:44.195+08:00 shell getprop sys.boot_completed
+2026-12-20T20:36:45.737+08:00 exit 0 1
+2026-12-20T20:36:45.737+08:00 shell getprop ro.build.version.sdk
+2026-12-20T20:36:47.373+08:00 exit 0 24
+2026-12-20T20:36:47.373+08:00 shell getprop ro.build.display.id
+2026-12-20T20:36:48.196+08:00 exit 0 sdk_phone_x86_64-userdebug 7.0 NYC 4174735 test-keys
+2026-12-20T20:36:48.196+08:00 shell getprop ro.build.version.release
+2026-12-20T20:36:49.447+08:00 exit 0 7.0
+2026-12-20T20:36:49.447+08:00 shell getprop ro.product.cpu.abi
+2026-12-20T20:36:50.361+08:00 exit 0 x86_64
+2026-12-20T20:36:50.361+08:00 shell getprop ro.opengles.version
+2026-12-20T20:36:51.428+08:00 exit 0
+2026-12-20T20:36:51.429+08:00 shell wm size
+2026-12-20T20:36:55.782+08:00 exit 0 Physical size: 432x768
+2026-12-20T20:36:55.782+08:00 emu avd name
+2026-12-20T20:36:55.801+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T20:36:55.801+08:00 shell getprop ro.kernel.qemu
+2026-12-20T20:36:56.111+08:00 exit 0 1
+2026-12-20T20:36:56.111+08:00 shell getprop ro.build.version.sdk
+2026-12-20T20:36:56.474+08:00 exit 0 24
+2026-12-20T20:36:56.474+08:00 emu avd name
+2026-12-20T20:36:56.495+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T20:36:56.496+08:00 shell getprop ro.kernel.qemu
+2026-12-20T20:36:56.765+08:00 exit 0 1
+2026-12-20T20:36:56.765+08:00 shell getprop ro.build.version.sdk
+2026-12-20T20:36:57.138+08:00 exit 0 24
+2026-12-20T20:36:57.138+08:00 shell pm path org.mountaintraveler.snowgarden.phase2
+2026-12-20T20:37:01.240+08:00 exit 0 package:/data/app/org.mountaintraveler.snowgarden.phase2-2/base.apk
+2026-12-20T20:37:01.313+08:00 MountainTraveler-Phase3.2.apk 95147271 8b3afee5d2ae5529bb91999b533b75d5ef8471cf0ac2125b10c98fe700e3a9f5
+2026-12-20T20:37:01.314+08:00 shell dumpsys package org.mountaintraveler.snowgarden.phase2
+2026-12-20T20:37:02.549+08:00 exit 0
+2026-12-20T20:37:02.549+08:00 versionCode=10 minSdk=24 targetSdk=35
+2026-12-20T20:37:02.550+08:00 versionName=0.3.2
+2026-12-20T20:37:02.550+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-20T20:37:02.550+08:00 lastUpdateTime=2026-12-20 11:32:18
+2026-12-20T20:37:13.126+08:00 exec-out cat base.apk SHA256 8b3afee5d2ae5529bb91999b533b75d5ef8471cf0ac2125b10c98fe700e3a9f5
+2026-12-20T20:37:13.175+08:00 emu avd name
+2026-12-20T20:37:13.194+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T20:37:13.194+08:00 shell getprop ro.kernel.qemu
+2026-12-20T20:37:13.416+08:00 exit 0 1
+2026-12-20T20:37:13.416+08:00 shell getprop ro.build.version.sdk
+2026-12-20T20:37:13.816+08:00 exit 0 24
+2026-12-20T20:37:13.816+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T20:37:22.780+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 3996
+
+TotalTime: 3996
+
+WaitTime: 4127
+
+Complete
+2026-12-20T20:37:22.780+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T20:37:23.138+08:00 exit 0 2216
+2026-12-20T20:37:41.139+08:00 exec-out screencap -p 01-launch.png
+2026-12-20T20:37:43.010+08:00 image 01-launch.png (432, 768) 23635 fc3869bf34cc90c351cb09a5acbbafb3c329701a7d79357e6846d54acbef5d5f
+2026-12-20T20:37:46.011+08:00 exec-out screencap -p 01-launch-2.png
+2026-12-20T20:37:47.333+08:00 image 01-launch-2.png (432, 768) 23635 fc3869bf34cc90c351cb09a5acbbafb3c329701a7d79357e6846d54acbef5d5f
+2026-12-20T20:37:50.333+08:00 exec-out screencap -p 01-launch-3.png
+2026-12-20T20:37:51.659+08:00 image 01-launch-3.png (432, 768) 23635 fc3869bf34cc90c351cb09a5acbbafb3c329701a7d79357e6846d54acbef5d5f
+2026-12-20T20:37:54.660+08:00 exec-out screencap -p 01-launch-4.png
+2026-12-20T20:37:56.081+08:00 image 01-launch-4.png (432, 768) 23635 fc3869bf34cc90c351cb09a5acbbafb3c329701a7d79357e6846d54acbef5d5f
+2026-12-20T20:37:59.081+08:00 exec-out screencap -p 01-launch-5.png
+2026-12-20T20:38:00.442+08:00 image 01-launch-5.png (432, 768) 23635 fc3869bf34cc90c351cb09a5acbbafb3c329701a7d79357e6846d54acbef5d5f
+2026-12-20T20:38:03.442+08:00 exec-out screencap -p 01-launch-6.png
+2026-12-20T20:38:05.360+08:00 image 01-launch-6.png (432, 768) 23635 fc3869bf34cc90c351cb09a5acbbafb3c329701a7d79357e6846d54acbef5d5f
+2026-12-20T20:38:08.361+08:00 exec-out screencap -p 01-launch-7.png
+2026-12-20T20:38:10.754+08:00 image 01-launch-7.png (432, 768) 100877 db3e40254e5b7eba516e2dbd826b427ff400b8eacaed1c9514058c6d156e9c26
+2026-12-20T20:38:13.755+08:00 exec-out screencap -p 01-launch-8.png
+2026-12-20T20:38:15.458+08:00 image 01-launch-8.png (432, 768) 100877 db3e40254e5b7eba516e2dbd826b427ff400b8eacaed1c9514058c6d156e9c26
+2026-12-20T20:38:18.459+08:00 exec-out screencap -p 01-launch-9.png
+2026-12-20T20:38:23.016+08:00 image 01-launch-9.png (432, 768) 100877 db3e40254e5b7eba516e2dbd826b427ff400b8eacaed1c9514058c6d156e9c26
+2026-12-20T20:38:26.017+08:00 exec-out screencap -p 01-launch-10.png
+2026-12-20T20:38:28.937+08:00 image 01-launch-10.png (432, 768) 100877 db3e40254e5b7eba516e2dbd826b427ff400b8eacaed1c9514058c6d156e9c26
+2026-12-20T20:38:31.938+08:00 exec-out screencap -p 01-launch-11.png
+2026-12-20T20:38:33.532+08:00 image 01-launch-11.png (432, 768) 100877 db3e40254e5b7eba516e2dbd826b427ff400b8eacaed1c9514058c6d156e9c26
+2026-12-20T20:38:36.533+08:00 exec-out screencap -p 01-launch-12.png
+2026-12-20T20:38:39.061+08:00 image 01-launch-12.png (768, 432) 60949 75538a7ffbb5a4d74b925cbd572976c0253e3042e7fcca1c8b44a0bc92abbc7f
+2026-12-20T20:38:41.416+08:00 emu avd name
+2026-12-20T20:38:41.433+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T20:38:41.433+08:00 shell getprop ro.kernel.qemu
+2026-12-20T20:38:42.284+08:00 exit 0 1
+2026-12-20T20:38:42.284+08:00 shell getprop ro.build.version.sdk
+2026-12-20T20:38:43.043+08:00 exit 0 24
+2026-12-20T20:38:43.043+08:00 logcat -d -v threadtime -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-20T20:38:46.062+08:00 exec-out screencap -p 02-pause.png
+2026-12-20T20:38:49.664+08:00 image 02-pause.png (768, 432) 71711 08b36c807d0166a70a0256b1f127e78dfb9df04261e76eca112c33dddb818ee7
+2026-12-20T20:39:05.521+08:00 exit 0
+2026-12-20T20:39:05.522+08:00 Game process IDs by engine startup ['2216']
+2026-12-20T20:39:05.522+08:00 Engine initialized in current log True
+2026-12-20T20:39:05.522+08:00 Engine error markers 0
+2026-12-20T20:39:05.522+08:00 Game ANR markers 0
+2026-12-20T20:39:05.522+08:00 Game crash markers 0
+2026-12-20T20:39:07.992+08:00 emu avd name
+2026-12-20T20:39:08.010+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T20:39:08.010+08:00 shell getprop ro.kernel.qemu
+2026-12-20T20:39:08.989+08:00 exit 0 1
+2026-12-20T20:39:08.989+08:00 shell getprop ro.build.version.sdk
+2026-12-20T20:39:09.675+08:00 exit 0 24
+2026-12-20T20:39:09.676+08:00 exec-out screencap -p 03-settled.png
+2026-12-20T20:39:12.595+08:00 image 03-settled.png (768, 432) 71711 08b36c807d0166a70a0256b1f127e78dfb9df04261e76eca112c33dddb818ee7
+2026-12-20T20:39:12.595+08:00 shell am force-stop org.mountaintraveler.snowgarden.phase2
+2026-12-20T20:39:20.232+08:00 exit 0
+2026-12-20T20:39:22.232+08:00 shell pidof org.mountaintraveler.snowgarden.phase2
+2026-12-20T20:39:23.111+08:00 exit 1

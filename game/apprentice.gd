@@ -215,6 +215,7 @@ func complete(g,id,key):
 		if not t.learn(g,id,item): return
 		f.focus_skill=item
 		d.credit-=3
+		g.supply.sale(g,id,"tutor",item,3)
 		peer="tutor"
 		words="付 3 灯铢向铃禾学会了"+t.NAMES[item]
 		trade={"对方":"铃禾","交出":"3 灯铢","换回":t.NAMES[item]}
@@ -225,6 +226,7 @@ func complete(g,id,key):
 		if not t.equip(g,id,item): return
 		if item in SHOP:
 			d.credit-=4
+			g.supply.sale(g,id,"smith",item,4)
 			peer="smith"
 			trade={"对方":"岚铎","交出":"4 灯铢","换回":t.GEAR[item]}
 			words="付 4 灯铢向岚铎买下并换上"+t.GEAR[item]

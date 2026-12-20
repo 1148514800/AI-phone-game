@@ -1,0 +1,409 @@
+extends RefCounted
+# A posting earmarks goods and money. Signing takes both out of circulation.
+# During pickup the crate is at the source, during carry it belongs to the order.
+const SITES={"home":Vector2(35,118),"smith":Vector2(112,118),"tutor":Vector2(121,109)}
+const NAMES={"home":"折枝驿","smith":"灯河铁铺","tutor":"铃禾书坊"}
+const OWNERS={"home":"陶茵","smith":"岚铎","tutor":"铃禾"}
+const GOODS={"ore":"矿石","type":"铜活字","book":"术书","meal":"行粮"}
+const ROUTES={
+	"ore":{"src":"home","dst":"smith","unit":2,"fee":4},
+	"type":{"src":"smith","dst":"tutor","unit":3,"fee":2},
+	"book":{"src":"tutor","dst":"home","unit":4,"fee":4},
+	"meal":{"src":"home","dst":"smith","unit":1,"fee":3}}
+const INITIAL={
+	"home":{"ore":4,"type":0,"book":0,"meal":6},
+	"smith":{"ore":0,"type":2,"book":0,"meal":0},
+	"tutor":{"ore":0,"type":0,"book":2,"meal":0}}
+const ZERO={"ore":0,"type":0,"book":0,"meal":0}
+const PURSE=48
+const RESERVE=2048
+const CAPITAL=RESERVE+3*PURSE
+const CASH_CAP=64
+const STOCK_FOR_LOCALS=24
+const CAP=8
+const LOT=2
+const PERIOD=36.0
+const COURIERS=["player","shi","mi","wu","xia","tao"]
+
+func setup(g):
+	if g.s.has("econ"): return
+	var e={"shops":{},"orders":[],"log":[],"seq":0,"cancelled":0,"loads":0,"returned":0,"next":g.s.clock+PERIOD,
+		"residents":RESERVE,"dues":0,"shifts":0,"made":ZERO.duplicate(),"used":ZERO.duplicate(),
+		"sent":ZERO.duplicate(),"value":ZERO.duplicate(),"lessons":0,"meals":0,"short":[]}
+	for site in SITES:
+		e.shops[site]={"stock":INITIAL[site].duplicate(),"cash":PURSE,
+			"sales":0,"purchases":0,"local":0,"wages":0,"unsold":0}
+	g.s.econ=e
+	_post(g)
+
+func _log(g,line):
+	var rows=g.s.econ.log
+	rows.push_front({"at":g.s.clock,"text":line})
+	if rows.size()>48: rows.pop_back()
+	g.save_next=true
+
+func order(g,oid):
+	for o in g.s.econ.orders:
+		if o.id==oid: return o
+	return {}
+
+# The destination bids more for its last crate, less for a full source bin.
+# Once listed, a quote is fixed across changes in demand and across reloads.
+static func _unit(good,supply,demand):
+	return maxi(1,ROUTES[good].unit+int(demand==0)-int(supply>=6))
+
+func quote(g,site,good):
+	if good not in ROUTES or ROUTES[good].dst!=site: return 0
+	var shops=g.s.econ.shops
+	return _unit(good,shops[ROUTES[good].src].stock[good],shops[site].stock[good])
+
+func available(g,site,good):
+	var e=g.s.econ
+	var n=e.shops[site].stock[good]
+	for o in e.orders:
+		if o.stage=="open" and o.src==site and o.good==good: n-=o.qty
+	return n
+
+static func _reserved(e,site,open):
+	var n=0
+	for o in e.orders:
+		if o.dst==site and (o.stage=="open")==open: n+=o.price+o.fee
+	return n
+
+static func _room(e,site,good):
+	# A cancellation must always have space to unload at the sender.
+	var left=CAP-e.shops[site].stock[good]
+	for o in e.orders:
+		if o.good==good and (o.dst==site or (o.src==site and o.stage!="open")): left-=o.qty
+	return left
+
+func _post(g):
+	var e=g.s.econ
+	var short=[]
+	for good in ROUTES:
+		if e.orders.any(func(o):return o.good==good): continue
+		var r=ROUTES[good]
+		var n=e.shops[r.src].stock[good]
+		var d=e.shops[r.dst]
+		if n<LOT or d.stock[good]>LOT: continue
+		var price=LOT*_unit(good,n,d.stock[good])
+		if d.cash-_reserved(e,r.dst,true)<price+r.fee:
+			short.append(good)
+			if good not in e.short: _log(g,"%s周转不足，暂缓收%s"%[NAMES[r.dst],GOODS[good]])
+			continue
+		e.seq+=1
+		e.orders.append({"id":e.seq,"src":r.src,"dst":r.dst,"good":good,"qty":LOT,
+			"price":price,"fee":r.fee,"supply":n,"demand":d.stock[good],
+			"crew":[],"stage":"open","since":g.s.clock})
+		_log(g,"#%d %s求购%s×%d，货款%d、运费%d铢"%[e.seq,NAMES[r.dst],GOODS[good],LOT,price,r.fee])
+	e.short=short
+
+static func _crew_ok(crew):
+	if not crew is Array or crew.size() not in [1,2]: return false
+	if "player" in crew and crew.size()!=1: return false
+	for id in crew:
+		if id not in COURIERS or crew.count(id)!=1: return false
+	return true
+
+static func _terms(o):
+	if not o is Dictionary or o.get("good") not in ROUTES: return false
+	var r=ROUTES[o.good]
+	for key in ["id","qty","price","fee","supply","demand"]:
+		if not o.get(key) is int: return false
+	if o.get("src")!=r.src or o.get("dst")!=r.dst or o.qty!=LOT or o.fee!=r.fee: return false
+	if o.supply<LOT or o.supply>CAP or o.demand<0 or o.demand>LOT: return false
+	if o.price!=LOT*_unit(o.good,o.supply,o.demand): return false
+	if o.get("stage")=="open": return o.get("crew")==[]
+	return o.get("stage") in ["pickup","carry"] and _crew_ok(o.get("crew"))
+
+func claim(g,oid,crew):
+	var o=order(g,oid)
+	if not _terms(o) or o.stage!="open" or not _crew_ok(crew): return false
+	var e=g.s.econ
+	for id in crew:
+		for other in e.orders:
+			if id in other.crew: return false
+	var src=e.shops[o.src]
+	var dst=e.shops[o.dst]
+	if src.stock[o.good]<o.qty or dst.cash<_reserved(e,o.dst,true) or _room(e,o.dst,o.good)<0: return false
+	src.stock[o.good]-=o.qty
+	dst.cash-=o.price+o.fee
+	o.crew=crew.duplicate()
+	o.stage="pickup"
+	o.since=g.s.clock
+	_log(g,"#%d %s承运，封存%s×%d、托管%d铢"%[oid,g.guild.tag(crew[0]),GOODS[o.good],o.qty,o.price+o.fee])
+	return true
+
+func _present(g,o,at):
+	for id in o.crew:
+		var a=g.s.p if id=="player" else g.guild.actor(g.s,id)
+		if a.hp<=0 or a.pos.distance_to(at)>(2.4 if id==o.crew[0] else 4.5) or not g.clear(a.pos,at): return false
+	return true
+
+func pickup(g,oid):
+	var o=order(g,oid)
+	if not _terms(o) or o.stage!="pickup" or not _present(g,o,SITES[o.src]): return false
+	o.stage="carry"
+	o.since=g.s.clock
+	g.s.econ.loads+=1
+	_log(g,"#%d %s从%s提走%s×%d"%[oid,g.guild.tag(o.crew[0]),NAMES[o.src],GOODS[o.good],o.qty])
+	return true
+
+# Excess receipts pay local wages. Include escrow in the ceiling, so returns
+# to the buyer can never exceed the cap or depend on a later order.
+static func _credit(e,site,amount):
+	var shop=e.shops[site]
+	shop.cash+=amount
+	var excess=maxi(0,shop.cash+_reserved(e,site,false)-CASH_CAP)
+	shop.cash-=excess
+	shop.wages+=excess
+	e.residents+=excess
+
+func deliver(g,oid):
+	var o=order(g,oid)
+	if not _terms(o) or o.stage!="carry" or not _present(g,o,SITES[o.dst]): return false
+	var e=g.s.econ
+	if _room(e,o.dst,o.good)<0: return false
+	e.shops[o.dst].stock[o.good]+=o.qty
+	e.sent[o.good]+=o.qty
+	e.value[o.good]+=o.price
+	_credit(e,o.src,o.price)
+	g.society.pay(g,o)
+	e.orders.erase(o)
+	_log(g,"#%d %s收%s×%d，付%s%d、运费%d铢"%[oid,NAMES[o.dst],GOODS[o.good],o.qty,OWNERS[o.src],o.price,o.fee])
+	return true
+
+func cancel(g,oid):
+	var o=order(g,oid)
+	if not _terms(o) or o.stage=="open": return false
+	var e=g.s.econ
+	e.shops[o.src].stock[o.good]+=o.qty
+	e.shops[o.dst].cash+=o.price+o.fee
+	if o.stage=="carry": e.returned+=1
+	e.orders.erase(o)
+	e.cancelled+=1
+	_log(g,"#%d 撤单，退还%s×%d和%d铢"%[oid,GOODS[o.good],o.qty,o.price+o.fee])
+	return true
+
+# The caller debits the traveller and grants the actual purchase in the
+# same game transaction. A regular lesson never substitutes for field notes.
+func sale(g,who,site,item,amount):
+	if who not in COURIERS or site not in SITES or not amount is int: return false
+	if amount!={"home":1,"smith":4,"tutor":3}[site]: return false
+	var e=g.s.econ
+	var shop=e.shops[site]
+	var extra=""
+	match site:
+		"home":
+			if item not in ["meal","rest"]: return false
+			if item=="meal":
+				if available(g,site,"meal")<2: return false
+				shop.stock.meal-=2
+				e.meals+=2
+				extra="，售粮两份"
+		"smith":
+			if item not in ["blade","guard","trail"]: return false
+			if shop.stock.meal>0:
+				shop.stock.meal-=1
+				e.used.meal+=1
+				if who=="player": g.s.food+=1
+				else: g.s.folk[who].rations+=1
+				extra="，赠行粮一份"
+		"tutor":
+			if item not in g.study.NAMES: return false
+			if available(g,site,"book")>0 and item in g.study.skills(g,who) and g.study.profile(g,who).xp.get(item,0)<g.study.NEED:
+				shop.stock.book-=1
+				e.lessons+=1
+				g.study.practice(g,who,item)
+				extra="，用术书练"+g.study.NAMES[item]
+	shop.sales+=amount
+	_credit(e,site,amount)
+	_log(g,"%s收%s%d铢%s"%[NAMES[site],g.guild.tag(who),amount,extra])
+	return true
+
+static func _retail(e,site,price):
+	# Only residents with enough cash can buy the local share of output.
+	if e.residents<price: return false
+	e.residents-=price
+	e.shops[site].local+=price
+	_credit(e,site,price)
+	return true
+
+func purchase(g,site,amount):
+	if site not in ["home","smith"] or not amount is int or amount!=2: return false
+	var e=g.s.econ
+	var shop=e.shops[site]
+	if shop.cash-_reserved(e,site,true)<amount: return false
+	if site=="smith":
+		if _room(e,"smith","ore")<1: return false
+		shop.stock.ore+=1
+	elif e.residents<amount: return false
+	shop.cash-=amount
+	shop.purchases+=amount
+	if site=="home": _retail(e,site,amount)
+	_log(g,"%s花%d铢%s"%[NAMES[site],amount,"收矿石一块" if site=="smith" else "收星草，居民买药用去"])
+	return true
+
+func hazard(g,site):
+	if site=="home": return g.s.get("saga",{}).get("event",{}).get("kind")=="ore"
+	return site=="tutor" and g.s.reach.alarm==2 and g.s.reach.flow==""
+
+func headroom(g):
+	return maxi(0,CAPITAL-g.s.econ.residents)
+
+func dues(g,amount):
+	if not amount is int or amount<=0 or amount>headroom(g): return false
+	var e=g.s.econ
+	e.dues+=amount
+	e.residents+=amount
+	_log(g,"养路费%d铢，交给沿途居民"%amount)
+	return true
+
+# One local shift. The furnace makes spare tools while casting type.
+# The print shop sells broadsheets, and the station offers cooked meals.
+# No good crosses a shop boundary in this routine.
+func tick(g,_dt):
+	var e=g.s.econ
+	if g.s.clock<e.next: return
+	e.shifts+=1
+	e.next=g.s.clock+PERIOD
+	var h=e.shops.home.stock
+	var f=e.shops.smith.stock
+	var t=e.shops.tutor.stock
+	var ore=mini(1 if hazard(g,"home") else 2,_room(e,"home","ore"))
+	var cast=mini(f.ore,mini(2 if f.meal>0 else 1,_room(e,"smith","type")))
+	var books=mini(t.type,mini(1 if hazard(g,"tutor") else 2,_room(e,"tutor","book")))
+	var food=mini(1+mini(h.book,2),_room(e,"home","meal"))
+	var reads=mini(food,h.book)
+	var eaten=1 if f.meal>0 else 0
+	h.ore+=ore
+	h.book-=reads
+	h.meal+=food
+	f.meal-=eaten
+	f.ore-=cast
+	f.type+=cast
+	t.type-=books
+	t.book+=books
+	e.made.ore+=ore
+	e.made.type+=cast
+	e.made.book+=books
+	e.made.meal+=food
+	e.used.ore+=cast
+	e.used.type+=books
+	e.used.book+=reads
+	e.used.meal+=eaten
+	# Keep the unsold local output at retail value. It can be bought when
+	# households have funds again, without debt or a free merchant refill.
+	var output={"smith":5*cast+4*eaten,"tutor":5*books,"home":7*reads}
+	var paid=0
+	for site in output:
+		var shop=e.shops[site]
+		shop.unsold=mini(STOCK_FOR_LOCALS,shop.unsold+output[site])
+		var price=mini(e.residents,shop.unsold)
+		if price>0 and _retail(e,site,price):
+			shop.unsold-=price
+			paid+=price
+	if ore+cast+books+food+eaten+paid>0:
+		_log(g,"采矿%d · 铸字%d · 印书%d · 备粮%d，居民付%d铢"%[ore,cast,books,food,paid])
+	_post(g)
+	g.save_next=true
+
+static func _fee(e,good):
+	return floori(float(e.sent[good])/LOT)*ROUTES[good].fee
+
+static func account(e):
+	var out={"shops":0,"escrow":0,"residents":e.residents,"earned":0,"spent":e.dues,"purchases":0}
+	for site in e.shops:
+		var shop=e.shops[site]
+		out.shops+=shop.cash
+		out.escrow+=_reserved(e,site,false)
+		out.spent+=shop.sales
+		out.purchases+=shop.purchases
+	for k in GOODS: out.earned+=_fee(e,k)
+	return out
+
+func totals(g):
+	return account(g.s.econ)
+
+static func _counts(d,fields):
+	if not d is Dictionary: return false
+	for k in fields:
+		if not d.get(k) is int or d[k]<0 or d[k]>2000000000: return false
+	return true
+
+static func _stamp(t):
+	return typeof(t) in [TYPE_INT,TYPE_FLOAT] and is_finite(t) and t>=0
+
+# Reconstruct every bin and till from cumulative receipts. The visual log is
+# bounded and is never the source of truth for a payment or a shipment.
+static func _balanced(e,site):
+	var d=e.shops.get(site)
+	if not _counts(d,["cash","sales","purchases","local","wages","unsold"]) or d.unsold>STOCK_FOR_LOCALS: return false
+	if not _counts(d.get("stock"),GOODS) or d.stock.size()!=GOODS.size(): return false
+	if d.purchases%2 or d.sales%{"home":1,"smith":4,"tutor":3}[site]: return false
+	var produced=d.local+d.unsold
+	if site=="tutor" and (d.purchases!=0 or 3*e.lessons>d.sales or produced>5*e.made.book): return false
+	if site=="home" and (e.meals>2*d.sales or d.local<d.purchases or produced>d.purchases+7*e.used.book): return false
+	if site=="smith" and produced>5*e.made.type+4*e.used.meal: return false
+	var held=_reserved(e,site,false)
+	var cash=PURSE+d.sales+d.local-d.purchases-d.wages-held
+	if d.cash+held>CASH_CAP or d.cash<_reserved(e,site,true): return false
+	for k in GOODS:
+		var units=INITIAL[site][k]
+		if ROUTES[k].src==site:
+			units+=e.made[k]-e.sent[k]
+			if k=="book": units-=e.lessons
+			if k=="meal": units-=e.meals
+			cash+=e.value[k]
+			for o in e.orders:
+				if o.good!=k: continue
+				if o.stage=="open":
+					if units<o.qty: return false
+				else: units-=o.qty
+		elif ROUTES[k].dst==site:
+			units+=e.sent[k]-e.used[k]
+			if k=="ore": units+=floori(float(d.purchases)/2)
+			cash-=e.value[k]+_fee(e,k)
+		if units!=d.stock[k] or _room(e,site,k)<0: return false
+	return cash==d.cash
+
+static func valid(s):
+	if not s.has("econ"): return true
+	var e=s.econ
+	if not _counts(e,["seq","cancelled","loads","returned","residents","dues","lessons","meals","shifts"]) or not _stamp(e.get("next")): return false
+	if not e.get("shops") is Dictionary or e.shops.size()!=SITES.size(): return false
+	if not e.get("log") is Array or e.log.size()>48: return false
+	for row in e.log:
+		if not row is Dictionary or not _stamp(row.get("at")) or not row.get("text") is String or row.text.length()>100: return false
+	for k in ["made","used","value","sent"]:
+		if not _counts(e.get(k),GOODS) or e[k].size()!=GOODS.size(): return false
+	if e.made.type!=e.used.ore or e.made.book!=e.used.type or e.meals%2: return false
+	if e.made.meal<e.used.book or e.made.meal-e.used.book>e.shifts: return false
+	if e.made.ore>2*e.shifts or e.made.type>2*e.shifts or e.made.book>2*e.shifts or e.used.book>2*e.shifts: return false
+	if not e.get("short") is Array or not e.get("orders") is Array or e.orders.size()+e.short.size()>GOODS.size(): return false
+	var claimed=[]
+	var active=[]
+	var last=0
+	var carrying=0
+	for o in e.orders:
+		if not _terms(o) or not _stamp(o.get("since")) or o.id<=last or o.id>e.seq or o.good in active: return false
+		last=o.id
+		active.append(o.good)
+		if o.stage=="carry": carrying+=1
+		for id in o.crew:
+			if id in claimed: return false
+			claimed.append(id)
+	for k in e.short:
+		if k not in GOODS or k in active: return false
+		active.append(k)
+	var settled=0
+	for k in GOODS:
+		if e.sent[k]%LOT or e.value[k]%LOT: return false
+		if e.value[k]<_unit(k,CAP,LOT)*e.sent[k] or e.value[k]>_unit(k,LOT,0)*e.sent[k]: return false
+		settled+=floori(float(e.sent[k])/LOT)
+	if settled+e.cancelled+e.orders.size()!=e.seq: return false
+	if e.returned>e.cancelled or e.loads!=settled+e.returned+carrying: return false
+	for site in SITES:
+		if not _balanced(e,site): return false
+	var a=account(e)
+	return a.shops+a.escrow+a.residents+a.earned+a.purchases-a.spent==CAPITAL

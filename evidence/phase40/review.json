@@ -1,0 +1,3280 @@
+{
+  "apk": "abd5884198f070ac87738982416ff22b7fcfd579d2c70126c21a7e15ab00c8fa",
+  "worlds": [
+    {
+      "base": 2622,
+      "cancelled": 0,
+      "career_changed": true,
+      "careers": {
+        "mi": {
+          "baseline": 27,
+          "bid_at": 0.0,
+          "due": 3623.31999999745,
+          "focus": "venture",
+          "serial": 18,
+          "since": 3442.31999999745,
+          "source": "本地"
+        },
+        "shi": {
+          "baseline": 30,
+          "bid_at": 0.0,
+          "due": 3616.99999999746,
+          "focus": "venture",
+          "serial": 17,
+          "since": 3433.99999999746,
+          "source": "本地"
+        },
+        "tao": {
+          "baseline": 31,
+          "bid_at": 0.0,
+          "due": 3756.91999999733,
+          "focus": "venture",
+          "serial": 18,
+          "since": 3576.91999999733,
+          "source": "本地"
+        },
+        "wu": {
+          "baseline": 26,
+          "bid_at": 0.0,
+          "due": 3631.67999999744,
+          "focus": "venture",
+          "serial": 18,
+          "since": 3456.67999999744,
+          "source": "本地"
+        },
+        "xia": {
+          "baseline": 24,
+          "bid_at": 0.0,
+          "due": 3580.79999999749,
+          "focus": "venture",
+          "serial": 17,
+          "since": 3402.79999999749,
+          "source": "本地"
+        }
+      },
+      "concurrent": 3,
+      "dividend": 148,
+      "earned": {
+        "mi": 47,
+        "player": 0,
+        "shi": 57,
+        "tao": 52,
+        "wu": 49,
+        "xia": 48
+      },
+      "end_groups": [
+        {
+          "done": 60,
+          "formed": 48.0399999999992,
+          "fund": 1,
+          "goal": "护路清障",
+          "id": 1,
+          "last": 3552.71999999735,
+          "level": 5,
+          "members": [
+            "wu",
+            "tao"
+          ],
+          "name": "远羽团",
+          "paid": 68
+        },
+        {
+          "done": 81,
+          "formed": 108.080000000006,
+          "fund": 3,
+          "goal": "护路清障",
+          "id": 2,
+          "last": 3569.19999999733,
+          "level": 5,
+          "members": [
+            "shi",
+            "mi",
+            "xia"
+          ],
+          "name": "石径社",
+          "paid": 80
+        }
+      ],
+      "ever_formed": [
+        1,
+        2
+      ],
+      "finished": 112,
+      "first": 67,
+      "funds": {
+        "earned": 360,
+        "escrow": 12,
+        "purchases": 0,
+        "residents": 1910,
+        "shops": 172,
+        "spent": 262
+      },
+      "last": 3569,
+      "made": {
+        "book": 40,
+        "meal": 93,
+        "ore": 54,
+        "type": 46
+      },
+      "max_level": 5,
+      "min_public": 380,
+      "min_residents": 1898,
+      "notices": 25,
+      "parallel": 3,
+      "reloads": 63,
+      "seconds": 3600,
+      "seed": 71,
+      "sent": {
+        "book": 40,
+        "meal": 92,
+        "ore": 50,
+        "type": 42
+      },
+      "shared": 13,
+      "trips": {
+        "mi": 24,
+        "player": 0,
+        "shi": 26,
+        "tao": 28,
+        "wu": 24,
+        "xia": 23
+      },
+      "used": {
+        "book": 40,
+        "meal": 89,
+        "ore": 46,
+        "type": 40
+      },
+      "wealth": 2622,
+      "prices": {
+        "ore": [
+          1,
+          2,
+          3
+        ],
+        "meal": [
+          1
+        ],
+        "book": [
+          4,
+          5
+        ],
+        "type": [
+          2,
+          3,
+          4
+        ]
+      },
+      "samples": [
+        {
+          "t": 0,
+          "public": 400,
+          "earned": 0,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 2048,
+          "shops": 144,
+          "spent": 0
+        },
+        {
+          "t": 60,
+          "public": 394,
+          "earned": 0,
+          "escrow": 29,
+          "purchases": 0,
+          "residents": 2048,
+          "shops": 115,
+          "spent": 0
+        },
+        {
+          "t": 120,
+          "public": 394,
+          "earned": 15,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 2016,
+          "shops": 161,
+          "spent": 0
+        },
+        {
+          "t": 180,
+          "public": 388,
+          "earned": 15,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 2011,
+          "shops": 161,
+          "spent": 0
+        },
+        {
+          "t": 240,
+          "public": 388,
+          "earned": 18,
+          "escrow": 16,
+          "purchases": 0,
+          "residents": 2002,
+          "shops": 156,
+          "spent": 0
+        },
+        {
+          "t": 300,
+          "public": 388,
+          "earned": 24,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1982,
+          "shops": 181,
+          "spent": 0
+        },
+        {
+          "t": 360,
+          "public": 388,
+          "earned": 31,
+          "escrow": 14,
+          "purchases": 0,
+          "residents": 1984,
+          "shops": 167,
+          "spent": 4
+        },
+        {
+          "t": 420,
+          "public": 388,
+          "earned": 42,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1968,
+          "shops": 186,
+          "spent": 4
+        },
+        {
+          "t": 480,
+          "public": 396,
+          "earned": 45,
+          "escrow": 17,
+          "purchases": 0,
+          "residents": 1962,
+          "shops": 172,
+          "spent": 4
+        },
+        {
+          "t": 540,
+          "public": 394,
+          "earned": 54,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1950,
+          "shops": 192,
+          "spent": 4
+        },
+        {
+          "t": 600,
+          "public": 384,
+          "earned": 57,
+          "escrow": 20,
+          "purchases": 0,
+          "residents": 1952,
+          "shops": 167,
+          "spent": 4
+        },
+        {
+          "t": 660,
+          "public": 400,
+          "earned": 68,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1952,
+          "shops": 188,
+          "spent": 16
+        },
+        {
+          "t": 720,
+          "public": 394,
+          "earned": 71,
+          "escrow": 8,
+          "purchases": 0,
+          "residents": 1950,
+          "shops": 179,
+          "spent": 16
+        },
+        {
+          "t": 780,
+          "public": 400,
+          "earned": 80,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1950,
+          "shops": 186,
+          "spent": 24
+        },
+        {
+          "t": 840,
+          "public": 390,
+          "earned": 83,
+          "escrow": 19,
+          "purchases": 0,
+          "residents": 1944,
+          "shops": 170,
+          "spent": 24
+        },
+        {
+          "t": 900,
+          "public": 388,
+          "earned": 90,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1952,
+          "shops": 174,
+          "spent": 24
+        },
+        {
+          "t": 960,
+          "public": 400,
+          "earned": 90,
+          "escrow": 13,
+          "purchases": 0,
+          "residents": 1947,
+          "shops": 179,
+          "spent": 37
+        },
+        {
+          "t": 1020,
+          "public": 392,
+          "earned": 95,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1942,
+          "shops": 192,
+          "spent": 37
+        },
+        {
+          "t": 1080,
+          "public": 390,
+          "earned": 95,
+          "escrow": 11,
+          "purchases": 0,
+          "residents": 1942,
+          "shops": 181,
+          "spent": 37
+        },
+        {
+          "t": 1140,
+          "public": 400,
+          "earned": 108,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1954,
+          "shops": 177,
+          "spent": 47
+        },
+        {
+          "t": 1200,
+          "public": 394,
+          "earned": 111,
+          "escrow": 6,
+          "purchases": 0,
+          "residents": 1940,
+          "shops": 186,
+          "spent": 51
+        },
+        {
+          "t": 1260,
+          "public": 400,
+          "earned": 118,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1958,
+          "shops": 169,
+          "spent": 65
+        },
+        {
+          "t": 1320,
+          "public": 398,
+          "earned": 125,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1948,
+          "shops": 184,
+          "spent": 65
+        },
+        {
+          "t": 1380,
+          "public": 390,
+          "earned": 130,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1952,
+          "shops": 179,
+          "spent": 69
+        },
+        {
+          "t": 1440,
+          "public": 400,
+          "earned": 130,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1951,
+          "shops": 192,
+          "spent": 81
+        },
+        {
+          "t": 1500,
+          "public": 398,
+          "earned": 137,
+          "escrow": 22,
+          "purchases": 0,
+          "residents": 1955,
+          "shops": 159,
+          "spent": 81
+        },
+        {
+          "t": 1560,
+          "public": 400,
+          "earned": 143,
+          "escrow": 6,
+          "purchases": 0,
+          "residents": 1962,
+          "shops": 179,
+          "spent": 98
+        },
+        {
+          "t": 1620,
+          "public": 394,
+          "earned": 152,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1962,
+          "shops": 176,
+          "spent": 98
+        },
+        {
+          "t": 1680,
+          "public": 392,
+          "earned": 160,
+          "escrow": 11,
+          "purchases": 0,
+          "residents": 1962,
+          "shops": 165,
+          "spent": 106
+        },
+        {
+          "t": 1740,
+          "public": 400,
+          "earned": 165,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1957,
+          "shops": 191,
+          "spent": 121
+        },
+        {
+          "t": 1800,
+          "public": 388,
+          "earned": 165,
+          "escrow": 25,
+          "purchases": 0,
+          "residents": 1956,
+          "shops": 167,
+          "spent": 121
+        },
+        {
+          "t": 1860,
+          "public": 388,
+          "earned": 178,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1943,
+          "shops": 192,
+          "spent": 121
+        },
+        {
+          "t": 1920,
+          "public": 394,
+          "earned": 182,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1958,
+          "shops": 186,
+          "spent": 134
+        },
+        {
+          "t": 1980,
+          "public": 394,
+          "earned": 185,
+          "escrow": 22,
+          "purchases": 0,
+          "residents": 1960,
+          "shops": 159,
+          "spent": 134
+        },
+        {
+          "t": 2040,
+          "public": 400,
+          "earned": 191,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1968,
+          "shops": 182,
+          "spent": 149
+        },
+        {
+          "t": 2100,
+          "public": 392,
+          "earned": 198,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1958,
+          "shops": 173,
+          "spent": 149
+        },
+        {
+          "t": 2160,
+          "public": 390,
+          "earned": 205,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1952,
+          "shops": 184,
+          "spent": 149
+        },
+        {
+          "t": 2220,
+          "public": 394,
+          "earned": 213,
+          "escrow": 14,
+          "purchases": 0,
+          "residents": 1960,
+          "shops": 167,
+          "spent": 162
+        },
+        {
+          "t": 2280,
+          "public": 394,
+          "earned": 221,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1943,
+          "shops": 190,
+          "spent": 162
+        },
+        {
+          "t": 2340,
+          "public": 400,
+          "earned": 224,
+          "escrow": 14,
+          "purchases": 0,
+          "residents": 1957,
+          "shops": 173,
+          "spent": 176
+        },
+        {
+          "t": 2400,
+          "public": 392,
+          "earned": 233,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1963,
+          "shops": 172,
+          "spent": 176
+        },
+        {
+          "t": 2460,
+          "public": 392,
+          "earned": 233,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1943,
+          "shops": 187,
+          "spent": 176
+        },
+        {
+          "t": 2520,
+          "public": 394,
+          "earned": 240,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1958,
+          "shops": 185,
+          "spent": 191
+        },
+        {
+          "t": 2580,
+          "public": 392,
+          "earned": 243,
+          "escrow": 19,
+          "purchases": 0,
+          "residents": 1952,
+          "shops": 169,
+          "spent": 191
+        },
+        {
+          "t": 2640,
+          "public": 400,
+          "earned": 250,
+          "escrow": 8,
+          "purchases": 0,
+          "residents": 1945,
+          "shops": 183,
+          "spent": 194
+        },
+        {
+          "t": 2700,
+          "public": 398,
+          "earned": 259,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1946,
+          "shops": 181,
+          "spent": 194
+        },
+        {
+          "t": 2760,
+          "public": 390,
+          "earned": 262,
+          "escrow": 22,
+          "purchases": 0,
+          "residents": 1940,
+          "shops": 162,
+          "spent": 194
+        },
+        {
+          "t": 2820,
+          "public": 400,
+          "earned": 268,
+          "escrow": 11,
+          "purchases": 0,
+          "residents": 1945,
+          "shops": 174,
+          "spent": 206
+        },
+        {
+          "t": 2880,
+          "public": 396,
+          "earned": 278,
+          "escrow": 8,
+          "purchases": 0,
+          "residents": 1940,
+          "shops": 176,
+          "spent": 210
+        },
+        {
+          "t": 2940,
+          "public": 388,
+          "earned": 283,
+          "escrow": 18,
+          "purchases": 0,
+          "residents": 1930,
+          "shops": 171,
+          "spent": 210
+        },
+        {
+          "t": 3000,
+          "public": 396,
+          "earned": 296,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1930,
+          "shops": 184,
+          "spent": 218
+        },
+        {
+          "t": 3060,
+          "public": 390,
+          "earned": 303,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1927,
+          "shops": 168,
+          "spent": 218
+        },
+        {
+          "t": 3120,
+          "public": 400,
+          "earned": 312,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1933,
+          "shops": 176,
+          "spent": 229
+        },
+        {
+          "t": 3180,
+          "public": 392,
+          "earned": 316,
+          "escrow": 18,
+          "purchases": 0,
+          "residents": 1915,
+          "shops": 172,
+          "spent": 229
+        },
+        {
+          "t": 3240,
+          "public": 392,
+          "earned": 325,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1920,
+          "shops": 176,
+          "spent": 229
+        },
+        {
+          "t": 3300,
+          "public": 390,
+          "earned": 332,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1925,
+          "shops": 181,
+          "spent": 246
+        },
+        {
+          "t": 3360,
+          "public": 390,
+          "earned": 336,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1918,
+          "shops": 179,
+          "spent": 246
+        },
+        {
+          "t": 3420,
+          "public": 400,
+          "earned": 344,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1919,
+          "shops": 169,
+          "spent": 252
+        },
+        {
+          "t": 3480,
+          "public": 400,
+          "earned": 352,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1907,
+          "shops": 185,
+          "spent": 252
+        },
+        {
+          "t": 3540,
+          "public": 390,
+          "earned": 355,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1898,
+          "shops": 186,
+          "spent": 252
+        }
+      ],
+      "missions": {
+        "山道运粮": 13,
+        "西桥护药": 2,
+        "铃林扫潮": 10
+      },
+      "exits": 0
+    },
+    {
+      "base": 2622,
+      "cancelled": 0,
+      "career_changed": true,
+      "careers": {
+        "mi": {
+          "baseline": 27,
+          "bid_at": 0.0,
+          "due": 3675.1199999974,
+          "focus": "venture",
+          "serial": 16,
+          "since": 3494.1199999974,
+          "source": "本地"
+        },
+        "shi": {
+          "baseline": 29,
+          "bid_at": 0.0,
+          "due": 3737.87999999736,
+          "focus": "venture",
+          "serial": 17,
+          "since": 3544.87999999736,
+          "source": "本地"
+        },
+        "tao": {
+          "baseline": 28,
+          "bid_at": 0.0,
+          "due": 3609.31999999747,
+          "focus": "trade",
+          "serial": 19,
+          "since": 3416.31999999747,
+          "source": "本地"
+        },
+        "wu": {
+          "baseline": 25,
+          "bid_at": 0.0,
+          "due": 3692.3199999974,
+          "focus": "venture",
+          "serial": 18,
+          "since": 3499.3199999974,
+          "source": "本地"
+        },
+        "xia": {
+          "baseline": 22,
+          "bid_at": 0.0,
+          "due": 3714.91999999736,
+          "focus": "trade",
+          "serial": 16,
+          "since": 3545.91999999736,
+          "source": "本地"
+        }
+      },
+      "concurrent": 4,
+      "dividend": 144,
+      "earned": {
+        "mi": 50,
+        "player": 0,
+        "shi": 49,
+        "tao": 51,
+        "wu": 56,
+        "xia": 51
+      },
+      "end_groups": [
+        {
+          "done": 67,
+          "formed": 48.0399999999992,
+          "fund": 3,
+          "goal": "护路清障",
+          "id": 1,
+          "last": 3519.71999999738,
+          "level": 5,
+          "members": [
+            "wu",
+            "tao"
+          ],
+          "name": "远羽团",
+          "paid": 62
+        },
+        {
+          "done": 80,
+          "formed": 108.080000000006,
+          "fund": 5,
+          "goal": "护路清障",
+          "id": 2,
+          "last": 3591.27999999731,
+          "level": 5,
+          "members": [
+            "shi",
+            "mi",
+            "xia"
+          ],
+          "name": "石径社",
+          "paid": 82
+        }
+      ],
+      "ever_formed": [
+        1,
+        2
+      ],
+      "finished": 113,
+      "first": 67,
+      "funds": {
+        "earned": 365,
+        "escrow": 5,
+        "purchases": 0,
+        "residents": 1929,
+        "shops": 181,
+        "spent": 288
+      },
+      "last": 3591,
+      "made": {
+        "book": 44,
+        "meal": 84,
+        "ore": 58,
+        "type": 50
+      },
+      "max_level": 5,
+      "min_public": 384,
+      "min_residents": 1917,
+      "notices": 26,
+      "parallel": 3,
+      "reloads": 63,
+      "seconds": 3600,
+      "seed": 72,
+      "sent": {
+        "book": 44,
+        "meal": 82,
+        "ore": 54,
+        "type": 46
+      },
+      "shared": 15,
+      "trips": {
+        "mi": 26,
+        "player": 0,
+        "shi": 27,
+        "tao": 29,
+        "wu": 24,
+        "xia": 22
+      },
+      "used": {
+        "book": 44,
+        "meal": 81,
+        "ore": 50,
+        "type": 44
+      },
+      "wealth": 2622,
+      "prices": {
+        "ore": [
+          1,
+          2,
+          3
+        ],
+        "meal": [
+          1
+        ],
+        "book": [
+          4,
+          5
+        ],
+        "type": [
+          2,
+          3,
+          4
+        ]
+      },
+      "samples": [
+        {
+          "t": 0,
+          "public": 400,
+          "earned": 0,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 2048,
+          "shops": 144,
+          "spent": 0
+        },
+        {
+          "t": 60,
+          "public": 394,
+          "earned": 0,
+          "escrow": 29,
+          "purchases": 0,
+          "residents": 2048,
+          "shops": 115,
+          "spent": 0
+        },
+        {
+          "t": 120,
+          "public": 394,
+          "earned": 15,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 2016,
+          "shops": 161,
+          "spent": 0
+        },
+        {
+          "t": 180,
+          "public": 388,
+          "earned": 15,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 2011,
+          "shops": 161,
+          "spent": 0
+        },
+        {
+          "t": 240,
+          "public": 388,
+          "earned": 22,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1992,
+          "shops": 178,
+          "spent": 0
+        },
+        {
+          "t": 300,
+          "public": 388,
+          "earned": 28,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1986,
+          "shops": 178,
+          "spent": 0
+        },
+        {
+          "t": 360,
+          "public": 392,
+          "earned": 35,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1982,
+          "shops": 179,
+          "spent": 4
+        },
+        {
+          "t": 420,
+          "public": 390,
+          "earned": 39,
+          "escrow": 14,
+          "purchases": 0,
+          "residents": 1981,
+          "shops": 166,
+          "spent": 8
+        },
+        {
+          "t": 480,
+          "public": 397,
+          "earned": 48,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1960,
+          "shops": 192,
+          "spent": 8
+        },
+        {
+          "t": 540,
+          "public": 389,
+          "earned": 52,
+          "escrow": 19,
+          "purchases": 0,
+          "residents": 1965,
+          "shops": 167,
+          "spent": 11
+        },
+        {
+          "t": 600,
+          "public": 389,
+          "earned": 61,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1964,
+          "shops": 178,
+          "spent": 11
+        },
+        {
+          "t": 660,
+          "public": 398,
+          "earned": 61,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1963,
+          "shops": 185,
+          "spent": 17
+        },
+        {
+          "t": 720,
+          "public": 390,
+          "earned": 70,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1963,
+          "shops": 164,
+          "spent": 17
+        },
+        {
+          "t": 780,
+          "public": 400,
+          "earned": 74,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1967,
+          "shops": 180,
+          "spent": 29
+        },
+        {
+          "t": 840,
+          "public": 394,
+          "earned": 77,
+          "escrow": 6,
+          "purchases": 0,
+          "residents": 1953,
+          "shops": 185,
+          "spent": 29
+        },
+        {
+          "t": 900,
+          "public": 394,
+          "earned": 85,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1960,
+          "shops": 180,
+          "spent": 33
+        },
+        {
+          "t": 960,
+          "public": 400,
+          "earned": 88,
+          "escrow": 8,
+          "purchases": 0,
+          "residents": 1957,
+          "shops": 183,
+          "spent": 44
+        },
+        {
+          "t": 1020,
+          "public": 390,
+          "earned": 93,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1951,
+          "shops": 187,
+          "spent": 44
+        },
+        {
+          "t": 1080,
+          "public": 390,
+          "earned": 96,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1952,
+          "shops": 192,
+          "spent": 48
+        },
+        {
+          "t": 1140,
+          "public": 400,
+          "earned": 109,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1957,
+          "shops": 173,
+          "spent": 52
+        },
+        {
+          "t": 1200,
+          "public": 400,
+          "earned": 112,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1941,
+          "shops": 191,
+          "spent": 52
+        },
+        {
+          "t": 1260,
+          "public": 398,
+          "earned": 116,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1955,
+          "shops": 184,
+          "spent": 68
+        },
+        {
+          "t": 1320,
+          "public": 398,
+          "earned": 121,
+          "escrow": 14,
+          "purchases": 0,
+          "residents": 1950,
+          "shops": 175,
+          "spent": 68
+        },
+        {
+          "t": 1380,
+          "public": 388,
+          "earned": 129,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1954,
+          "shops": 181,
+          "spent": 72
+        },
+        {
+          "t": 1440,
+          "public": 400,
+          "earned": 135,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1955,
+          "shops": 168,
+          "spent": 78
+        },
+        {
+          "t": 1500,
+          "public": 392,
+          "earned": 144,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1948,
+          "shops": 178,
+          "spent": 78
+        },
+        {
+          "t": 1560,
+          "public": 400,
+          "earned": 148,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1949,
+          "shops": 190,
+          "spent": 95
+        },
+        {
+          "t": 1620,
+          "public": 392,
+          "earned": 151,
+          "escrow": 22,
+          "purchases": 0,
+          "residents": 1953,
+          "shops": 165,
+          "spent": 99
+        },
+        {
+          "t": 1680,
+          "public": 390,
+          "earned": 157,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1949,
+          "shops": 180,
+          "spent": 99
+        },
+        {
+          "t": 1740,
+          "public": 400,
+          "earned": 169,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1948,
+          "shops": 170,
+          "spent": 107
+        },
+        {
+          "t": 1800,
+          "public": 400,
+          "earned": 173,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1939,
+          "shops": 187,
+          "spent": 107
+        },
+        {
+          "t": 1860,
+          "public": 392,
+          "earned": 180,
+          "escrow": 20,
+          "purchases": 0,
+          "residents": 1939,
+          "shops": 160,
+          "spent": 107
+        },
+        {
+          "t": 1920,
+          "public": 400,
+          "earned": 189,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1932,
+          "shops": 192,
+          "spent": 121
+        },
+        {
+          "t": 1980,
+          "public": 390,
+          "earned": 189,
+          "escrow": 11,
+          "purchases": 0,
+          "residents": 1936,
+          "shops": 181,
+          "spent": 125
+        },
+        {
+          "t": 2040,
+          "public": 400,
+          "earned": 202,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1952,
+          "shops": 178,
+          "spent": 140
+        },
+        {
+          "t": 2100,
+          "public": 394,
+          "earned": 202,
+          "escrow": 11,
+          "purchases": 0,
+          "residents": 1945,
+          "shops": 174,
+          "spent": 140
+        },
+        {
+          "t": 2160,
+          "public": 392,
+          "earned": 214,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1940,
+          "shops": 178,
+          "spent": 140
+        },
+        {
+          "t": 2220,
+          "public": 400,
+          "earned": 218,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1950,
+          "shops": 180,
+          "spent": 156
+        },
+        {
+          "t": 2280,
+          "public": 392,
+          "earned": 227,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1929,
+          "shops": 180,
+          "spent": 156
+        },
+        {
+          "t": 2340,
+          "public": 400,
+          "earned": 231,
+          "escrow": 6,
+          "purchases": 0,
+          "residents": 1957,
+          "shops": 174,
+          "spent": 176
+        },
+        {
+          "t": 2400,
+          "public": 394,
+          "earned": 240,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1957,
+          "shops": 159,
+          "spent": 176
+        },
+        {
+          "t": 2460,
+          "public": 392,
+          "earned": 248,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1936,
+          "shops": 188,
+          "spent": 180
+        },
+        {
+          "t": 2520,
+          "public": 398,
+          "earned": 251,
+          "escrow": 20,
+          "purchases": 0,
+          "residents": 1948,
+          "shops": 165,
+          "spent": 192
+        },
+        {
+          "t": 2580,
+          "public": 390,
+          "earned": 260,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1947,
+          "shops": 177,
+          "spent": 192
+        },
+        {
+          "t": 2640,
+          "public": 400,
+          "earned": 264,
+          "escrow": 17,
+          "purchases": 0,
+          "residents": 1945,
+          "shops": 172,
+          "spent": 206
+        },
+        {
+          "t": 2700,
+          "public": 394,
+          "earned": 271,
+          "escrow": 13,
+          "purchases": 0,
+          "residents": 1939,
+          "shops": 175,
+          "spent": 206
+        },
+        {
+          "t": 2760,
+          "public": 390,
+          "earned": 276,
+          "escrow": 11,
+          "purchases": 0,
+          "residents": 1930,
+          "shops": 181,
+          "spent": 206
+        },
+        {
+          "t": 2820,
+          "public": 400,
+          "earned": 287,
+          "escrow": 13,
+          "purchases": 0,
+          "residents": 1945,
+          "shops": 165,
+          "spent": 218
+        },
+        {
+          "t": 2880,
+          "public": 392,
+          "earned": 292,
+          "escrow": 11,
+          "purchases": 0,
+          "residents": 1929,
+          "shops": 178,
+          "spent": 218
+        },
+        {
+          "t": 2940,
+          "public": 392,
+          "earned": 301,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1917,
+          "shops": 192,
+          "spent": 218
+        },
+        {
+          "t": 3000,
+          "public": 388,
+          "earned": 301,
+          "escrow": 6,
+          "purchases": 0,
+          "residents": 1931,
+          "shops": 186,
+          "spent": 232
+        },
+        {
+          "t": 3060,
+          "public": 388,
+          "earned": 314,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1933,
+          "shops": 177,
+          "spent": 232
+        },
+        {
+          "t": 3120,
+          "public": 400,
+          "earned": 314,
+          "escrow": 11,
+          "purchases": 0,
+          "residents": 1940,
+          "shops": 174,
+          "spent": 247
+        },
+        {
+          "t": 3180,
+          "public": 392,
+          "earned": 324,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1931,
+          "shops": 172,
+          "spent": 247
+        },
+        {
+          "t": 3240,
+          "public": 392,
+          "earned": 328,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1923,
+          "shops": 188,
+          "spent": 247
+        },
+        {
+          "t": 3300,
+          "public": 394,
+          "earned": 331,
+          "escrow": 22,
+          "purchases": 0,
+          "residents": 1935,
+          "shops": 165,
+          "spent": 261
+        },
+        {
+          "t": 3360,
+          "public": 392,
+          "earned": 337,
+          "escrow": 6,
+          "purchases": 0,
+          "residents": 1931,
+          "shops": 179,
+          "spent": 261
+        },
+        {
+          "t": 3420,
+          "public": 400,
+          "earned": 349,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1937,
+          "shops": 178,
+          "spent": 272
+        },
+        {
+          "t": 3480,
+          "public": 400,
+          "earned": 356,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1927,
+          "shops": 181,
+          "spent": 272
+        },
+        {
+          "t": 3540,
+          "public": 392,
+          "earned": 359,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1921,
+          "shops": 172,
+          "spent": 272
+        }
+      ],
+      "missions": {
+        "西桥护药": 2,
+        "山道运粮": 13,
+        "铃林扫潮": 11
+      },
+      "exits": 0
+    },
+    {
+      "base": 2622,
+      "cancelled": 0,
+      "career_changed": true,
+      "careers": {
+        "mi": {
+          "baseline": 23,
+          "bid_at": 0.0,
+          "due": 3637.75999999743,
+          "focus": "trade",
+          "serial": 16,
+          "since": 3458.75999999743,
+          "source": "本地"
+        },
+        "shi": {
+          "baseline": 30,
+          "bid_at": 0.0,
+          "due": 3546.47999999752,
+          "focus": "venture",
+          "serial": 16,
+          "since": 3363.47999999752,
+          "source": "本地"
+        },
+        "tao": {
+          "baseline": 28,
+          "bid_at": 0.0,
+          "due": 3626.79999999743,
+          "focus": "trade",
+          "serial": 19,
+          "since": 3459.79999999743,
+          "source": "本地"
+        },
+        "wu": {
+          "baseline": 25,
+          "bid_at": 0.0,
+          "due": 3703.91999999738,
+          "focus": "venture",
+          "serial": 18,
+          "since": 3519.91999999738,
+          "source": "本地"
+        },
+        "xia": {
+          "baseline": 22,
+          "bid_at": 0.0,
+          "due": 3632.43999999744,
+          "focus": "trade",
+          "serial": 15,
+          "since": 3450.43999999744,
+          "source": "本地"
+        }
+      },
+      "concurrent": 3,
+      "dividend": 131,
+      "earned": {
+        "mi": 49,
+        "player": 0,
+        "shi": 54,
+        "tao": 54,
+        "wu": 50,
+        "xia": 53
+      },
+      "end_groups": [
+        {
+          "done": 59,
+          "formed": 48.0399999999992,
+          "fund": 2,
+          "goal": "护路清障",
+          "id": 1,
+          "last": 3568.19999999734,
+          "level": 5,
+          "members": [
+            "wu",
+            "tao"
+          ],
+          "name": "远羽团",
+          "paid": 64
+        },
+        {
+          "done": 71,
+          "formed": 108.080000000006,
+          "fund": 5,
+          "goal": "护路清障",
+          "id": 2,
+          "last": 3597.91999999731,
+          "level": 5,
+          "members": [
+            "shi",
+            "mi",
+            "xia"
+          ],
+          "name": "石径社",
+          "paid": 67
+        }
+      ],
+      "ever_formed": [
+        1,
+        2
+      ],
+      "finished": 112,
+      "first": 67,
+      "funds": {
+        "earned": 360,
+        "escrow": 0,
+        "purchases": 0,
+        "residents": 1929,
+        "shops": 181,
+        "spent": 278
+      },
+      "last": 3597,
+      "made": {
+        "book": 40,
+        "meal": 92,
+        "ore": 54,
+        "type": 46
+      },
+      "max_level": 5,
+      "min_public": 380,
+      "min_residents": 1914,
+      "notices": 26,
+      "parallel": 4,
+      "reloads": 63,
+      "seconds": 3600,
+      "seed": 819957,
+      "sent": {
+        "book": 40,
+        "meal": 92,
+        "ore": 50,
+        "type": 42
+      },
+      "shared": 14,
+      "trips": {
+        "mi": 25,
+        "player": 0,
+        "shi": 27,
+        "tao": 29,
+        "wu": 22,
+        "xia": 23
+      },
+      "used": {
+        "book": 40,
+        "meal": 89,
+        "ore": 46,
+        "type": 40
+      },
+      "wealth": 2622,
+      "prices": {
+        "ore": [
+          1,
+          2,
+          3
+        ],
+        "meal": [
+          1
+        ],
+        "book": [
+          4,
+          5
+        ],
+        "type": [
+          2,
+          3,
+          4
+        ]
+      },
+      "samples": [
+        {
+          "t": 0,
+          "public": 400,
+          "earned": 0,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 2048,
+          "shops": 144,
+          "spent": 0
+        },
+        {
+          "t": 60,
+          "public": 394,
+          "earned": 0,
+          "escrow": 29,
+          "purchases": 0,
+          "residents": 2048,
+          "shops": 115,
+          "spent": 0
+        },
+        {
+          "t": 120,
+          "public": 394,
+          "earned": 15,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 2016,
+          "shops": 161,
+          "spent": 0
+        },
+        {
+          "t": 180,
+          "public": 394,
+          "earned": 15,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 2011,
+          "shops": 169,
+          "spent": 8
+        },
+        {
+          "t": 240,
+          "public": 386,
+          "earned": 24,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 2002,
+          "shops": 174,
+          "spent": 8
+        },
+        {
+          "t": 300,
+          "public": 384,
+          "earned": 27,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1988,
+          "shops": 185,
+          "spent": 8
+        },
+        {
+          "t": 360,
+          "public": 388,
+          "earned": 34,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1993,
+          "shops": 173,
+          "spent": 8
+        },
+        {
+          "t": 420,
+          "public": 386,
+          "earned": 38,
+          "escrow": 19,
+          "purchases": 0,
+          "residents": 1988,
+          "shops": 159,
+          "spent": 12
+        },
+        {
+          "t": 480,
+          "public": 395,
+          "earned": 51,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1964,
+          "shops": 189,
+          "spent": 12
+        },
+        {
+          "t": 540,
+          "public": 387,
+          "earned": 51,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1961,
+          "shops": 192,
+          "spent": 12
+        },
+        {
+          "t": 600,
+          "public": 387,
+          "earned": 61,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1963,
+          "shops": 180,
+          "spent": 12
+        },
+        {
+          "t": 660,
+          "public": 394,
+          "earned": 65,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1967,
+          "shops": 169,
+          "spent": 14
+        },
+        {
+          "t": 720,
+          "public": 392,
+          "earned": 68,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1951,
+          "shops": 187,
+          "spent": 14
+        },
+        {
+          "t": 780,
+          "public": 400,
+          "earned": 73,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1959,
+          "shops": 186,
+          "spent": 26
+        },
+        {
+          "t": 840,
+          "public": 394,
+          "earned": 82,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1954,
+          "shops": 177,
+          "spent": 26
+        },
+        {
+          "t": 900,
+          "public": 394,
+          "earned": 89,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1944,
+          "shops": 185,
+          "spent": 26
+        },
+        {
+          "t": 960,
+          "public": 400,
+          "earned": 89,
+          "escrow": 19,
+          "purchases": 0,
+          "residents": 1952,
+          "shops": 173,
+          "spent": 41
+        },
+        {
+          "t": 1020,
+          "public": 392,
+          "earned": 98,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1951,
+          "shops": 192,
+          "spent": 49
+        },
+        {
+          "t": 1080,
+          "public": 392,
+          "earned": 105,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1955,
+          "shops": 181,
+          "spent": 49
+        },
+        {
+          "t": 1140,
+          "public": 392,
+          "earned": 108,
+          "escrow": 27,
+          "purchases": 0,
+          "residents": 1960,
+          "shops": 157,
+          "spent": 60
+        },
+        {
+          "t": 1200,
+          "public": 392,
+          "earned": 117,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1943,
+          "shops": 192,
+          "spent": 60
+        },
+        {
+          "t": 1260,
+          "public": 398,
+          "earned": 117,
+          "escrow": 25,
+          "purchases": 0,
+          "residents": 1951,
+          "shops": 167,
+          "spent": 68
+        },
+        {
+          "t": 1320,
+          "public": 398,
+          "earned": 130,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1952,
+          "shops": 173,
+          "spent": 68
+        },
+        {
+          "t": 1380,
+          "public": 390,
+          "earned": 133,
+          "escrow": 6,
+          "purchases": 0,
+          "residents": 1935,
+          "shops": 186,
+          "spent": 68
+        },
+        {
+          "t": 1440,
+          "public": 400,
+          "earned": 140,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1954,
+          "shops": 181,
+          "spent": 83
+        },
+        {
+          "t": 1500,
+          "public": 394,
+          "earned": 146,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1955,
+          "shops": 173,
+          "spent": 87
+        },
+        {
+          "t": 1560,
+          "public": 400,
+          "earned": 151,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1953,
+          "shops": 191,
+          "spent": 103
+        },
+        {
+          "t": 1620,
+          "public": 392,
+          "earned": 151,
+          "escrow": 11,
+          "purchases": 0,
+          "residents": 1952,
+          "shops": 181,
+          "spent": 103
+        },
+        {
+          "t": 1680,
+          "public": 390,
+          "earned": 162,
+          "escrow": 6,
+          "purchases": 0,
+          "residents": 1962,
+          "shops": 165,
+          "spent": 103
+        },
+        {
+          "t": 1740,
+          "public": 394,
+          "earned": 166,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1964,
+          "shops": 173,
+          "spent": 116
+        },
+        {
+          "t": 1800,
+          "public": 394,
+          "earned": 169,
+          "escrow": 23,
+          "purchases": 0,
+          "residents": 1957,
+          "shops": 163,
+          "spent": 120
+        },
+        {
+          "t": 1860,
+          "public": 386,
+          "earned": 178,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1942,
+          "shops": 192,
+          "spent": 120
+        },
+        {
+          "t": 1920,
+          "public": 396,
+          "earned": 185,
+          "escrow": 14,
+          "purchases": 0,
+          "residents": 1950,
+          "shops": 171,
+          "spent": 128
+        },
+        {
+          "t": 1980,
+          "public": 388,
+          "earned": 192,
+          "escrow": 18,
+          "purchases": 0,
+          "residents": 1949,
+          "shops": 161,
+          "spent": 128
+        },
+        {
+          "t": 2040,
+          "public": 400,
+          "earned": 198,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1953,
+          "shops": 180,
+          "spent": 139
+        },
+        {
+          "t": 2100,
+          "public": 394,
+          "earned": 205,
+          "escrow": 20,
+          "purchases": 0,
+          "residents": 1941,
+          "shops": 165,
+          "spent": 139
+        },
+        {
+          "t": 2160,
+          "public": 392,
+          "earned": 211,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1940,
+          "shops": 175,
+          "spent": 139
+        },
+        {
+          "t": 2220,
+          "public": 400,
+          "earned": 217,
+          "escrow": 6,
+          "purchases": 0,
+          "residents": 1939,
+          "shops": 181,
+          "spent": 151
+        },
+        {
+          "t": 2280,
+          "public": 400,
+          "earned": 223,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1928,
+          "shops": 187,
+          "spent": 151
+        },
+        {
+          "t": 2340,
+          "public": 398,
+          "earned": 234,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1956,
+          "shops": 171,
+          "spent": 169
+        },
+        {
+          "t": 2400,
+          "public": 396,
+          "earned": 237,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1936,
+          "shops": 188,
+          "spent": 169
+        },
+        {
+          "t": 2460,
+          "public": 396,
+          "earned": 240,
+          "escrow": 8,
+          "purchases": 0,
+          "residents": 1934,
+          "shops": 183,
+          "spent": 173
+        },
+        {
+          "t": 2520,
+          "public": 398,
+          "earned": 249,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1951,
+          "shops": 175,
+          "spent": 183
+        },
+        {
+          "t": 2580,
+          "public": 398,
+          "earned": 252,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1936,
+          "shops": 187,
+          "spent": 183
+        },
+        {
+          "t": 2640,
+          "public": 400,
+          "earned": 259,
+          "escrow": 6,
+          "purchases": 0,
+          "residents": 1943,
+          "shops": 178,
+          "spent": 194
+        },
+        {
+          "t": 2700,
+          "public": 400,
+          "earned": 261,
+          "escrow": 14,
+          "purchases": 0,
+          "residents": 1933,
+          "shops": 178,
+          "spent": 194
+        },
+        {
+          "t": 2760,
+          "public": 392,
+          "earned": 272,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1943,
+          "shops": 171,
+          "spent": 194
+        },
+        {
+          "t": 2820,
+          "public": 400,
+          "earned": 275,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1944,
+          "shops": 184,
+          "spent": 211
+        },
+        {
+          "t": 2880,
+          "public": 392,
+          "earned": 280,
+          "escrow": 12,
+          "purchases": 0,
+          "residents": 1944,
+          "shops": 167,
+          "spent": 211
+        },
+        {
+          "t": 2940,
+          "public": 392,
+          "earned": 287,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1925,
+          "shops": 191,
+          "spent": 211
+        },
+        {
+          "t": 3000,
+          "public": 396,
+          "earned": 291,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1936,
+          "shops": 185,
+          "spent": 225
+        },
+        {
+          "t": 3060,
+          "public": 396,
+          "earned": 296,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1930,
+          "shops": 191,
+          "spent": 225
+        },
+        {
+          "t": 3120,
+          "public": 400,
+          "earned": 305,
+          "escrow": 14,
+          "purchases": 0,
+          "residents": 1938,
+          "shops": 169,
+          "spent": 234
+        },
+        {
+          "t": 3180,
+          "public": 398,
+          "earned": 309,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1932,
+          "shops": 180,
+          "spent": 234
+        },
+        {
+          "t": 3240,
+          "public": 392,
+          "earned": 320,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1933,
+          "shops": 173,
+          "spent": 234
+        },
+        {
+          "t": 3300,
+          "public": 398,
+          "earned": 323,
+          "escrow": 8,
+          "purchases": 0,
+          "residents": 1943,
+          "shops": 166,
+          "spent": 248
+        },
+        {
+          "t": 3360,
+          "public": 394,
+          "earned": 325,
+          "escrow": 5,
+          "purchases": 0,
+          "residents": 1926,
+          "shops": 184,
+          "spent": 248
+        },
+        {
+          "t": 3420,
+          "public": 400,
+          "earned": 332,
+          "escrow": 23,
+          "purchases": 0,
+          "residents": 1934,
+          "shops": 162,
+          "spent": 259
+        },
+        {
+          "t": 3480,
+          "public": 398,
+          "earned": 345,
+          "escrow": 0,
+          "purchases": 0,
+          "residents": 1921,
+          "shops": 185,
+          "spent": 259
+        },
+        {
+          "t": 3540,
+          "public": 398,
+          "earned": 348,
+          "escrow": 14,
+          "purchases": 0,
+          "residents": 1914,
+          "shops": 175,
+          "spent": 259
+        }
+      ],
+      "missions": {
+        "山道运粮": 14,
+        "铃林扫潮": 10,
+        "西桥护药": 2
+      },
+      "exits": 0
+    }
+  ],
+  "branches": [
+    {
+      "balance": 3,
+      "choice": "idle",
+      "dividend": 18,
+      "groups": [
+        {
+          "done": 14,
+          "formed": 48.0399999999992,
+          "fund": 4,
+          "goal": "护路清障",
+          "id": 1,
+          "last": 832.799999999822,
+          "level": 5,
+          "members": [
+            "wu",
+            "tao"
+          ],
+          "name": "远羽团",
+          "paid": 12
+        },
+        {
+          "done": 10,
+          "formed": 108.080000000006,
+          "fund": 3,
+          "goal": "护路清障",
+          "id": 2,
+          "last": 871.559999999787,
+          "level": 5,
+          "members": [
+            "shi",
+            "mi"
+          ],
+          "name": "石径社",
+          "paid": 6
+        }
+      ],
+      "orders": {
+        "mi": 6,
+        "player": 0,
+        "shi": 6,
+        "tao": 7,
+        "wu": 6,
+        "xia": 5
+      },
+      "public": 392,
+      "seed": 71,
+      "shipments": {
+        "book": 8,
+        "meal": 18,
+        "ore": 16,
+        "type": 8
+      },
+      "wealth": 2622
+    },
+    {
+      "balance": 6,
+      "choice": "found",
+      "dividend": 20,
+      "groups": [
+        {
+          "done": 9,
+          "formed": 0.0,
+          "fund": 2,
+          "goal": "通商备粮",
+          "id": 1,
+          "last": 850.199999999807,
+          "level": 5,
+          "members": [
+            "player",
+            "shi"
+          ],
+          "name": "旅人团",
+          "paid": 8
+        },
+        {
+          "done": 14,
+          "formed": 48.0399999999992,
+          "fund": 4,
+          "goal": "护路清障",
+          "id": 2,
+          "last": 832.759999999823,
+          "level": 5,
+          "members": [
+            "wu",
+            "tao"
+          ],
+          "name": "远羽团",
+          "paid": 12
+        }
+      ],
+      "orders": {
+        "mi": 6,
+        "player": 0,
+        "shi": 6,
+        "tao": 7,
+        "wu": 6,
+        "xia": 5
+      },
+      "public": 392,
+      "seed": 71,
+      "shipments": {
+        "book": 8,
+        "meal": 20,
+        "ore": 18,
+        "type": 10
+      },
+      "wealth": 2622
+    }
+  ],
+  "live": [
+    {
+      "seed": 71,
+      "cut": 86.42,
+      "rows": [
+        {
+          "id": "91916ad505583269191c6b14",
+          "who": "wu",
+          "kind": "协商",
+          "at": 2.74,
+          "ms": 952,
+          "frames": 56,
+          "action": "teach_gale",
+          "words": "风刃教给你，粮钱平分，一起走。",
+          "shown": "提议乌澈领队，全队平分。乌澈教陶茵风刃？",
+          "choices": [
+            "rally",
+            "claim",
+            "teach_gale",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "67e81bc23465a8754c0db067",
+          "who": "tao",
+          "kind": "协商",
+          "at": 4.0,
+          "ms": 753,
+          "frames": 44,
+          "action": "counter",
+          "words": "我要先留足驿站粮水，领队多拿一份应得。",
+          "shown": "改成乌澈领队拿两份，其他人各一份。乌澈教陶茵风刃？",
+          "choices": [
+            "agree",
+            "counter",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "04f159c88c800c610aa9ea38",
+          "who": "wu",
+          "kind": "协商",
+          "at": 14.32,
+          "ms": 536,
+          "frames": 30,
+          "action": "decline",
+          "words": "两份粮我认，教风刃便不谈了。",
+          "shown": "这趟我不跟陶茵结伴，条件作罢。",
+          "choices": [
+            "agree",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "b1b1c5b1718b4373c099bd01",
+          "who": "xia",
+          "kind": "生涯",
+          "at": 15.77,
+          "ms": 501,
+          "frames": 29,
+          "action": "career_research",
+          "words": "研究尚是本地0/2，先查回水停滞。",
+          "shown": "我想专心研究，增习法术或笔记 0/2。",
+          "choices": [
+            "career_venture",
+            "career_trade",
+            "career_research",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "60725dfcf9635a35c7864902",
+          "who": "xia",
+          "kind": "行动",
+          "at": 28.48,
+          "ms": 489,
+          "frames": 28,
+          "action": "note",
+          "words": "先查旧维护簿，回水停滞要凭记录追因。",
+          "shown": "先查旧维护簿，回水停滞要凭记录追因。",
+          "choices": [
+            "pipe",
+            "note",
+            "east_echo",
+            "east_pump",
+            "book_spark",
+            "study_bolt",
+            "research_spike",
+            "invite_book_spark",
+            "invite_east_echo",
+            "invite_pipe",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "853174ccb3d17e85442be94a",
+          "who": "wu",
+          "kind": "行动",
+          "at": 62.32,
+          "ms": 516,
+          "frames": 30,
+          "action": "push",
+          "words": "霜籽要紧，我先赶路，沿途留神敌情。",
+          "shown": "霜籽要紧，我先赶路，沿途留神敌情。",
+          "choices": [
+            "meet_up",
+            "push",
+            "cautious",
+            "survey_stop",
+            "gather_stop",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "0296a38d899774854cd58f74",
+          "who": "tao",
+          "kind": "协商",
+          "at": 86.4,
+          "ms": 414,
+          "frames": 23,
+          "action": "teach_fire",
+          "words": "平分，我教你火球，路上稳些。",
+          "shown": "提议陶茵领队，全队平分。陶茵教石遥火球？",
+          "choices": [
+            "rally",
+            "claim",
+            "barter",
+            "teach_fire",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "2e7b61b27615caf306c1c76e",
+          "who": "shi",
+          "kind": "追问",
+          "at": 210.02,
+          "ms": 586,
+          "frames": 35,
+          "action": "talk",
+          "words": "已交两单，累计实收运费5灯铢。",
+          "shown": "已交两单，累计实收运费5灯铢。",
+          "choices": [
+            "talk",
+            "forage",
+            "survey",
+            "botany",
+            "east_reed",
+            "east_cache",
+            "book_reed",
+            "equip_blade",
+            "invite_book_reed",
+            "invite_east_reed",
+            "decline"
+          ],
+          "question": "你已交了几单货？累计实收多少灯铢运费？请只说运单和运费。"
+        },
+        {
+          "id": "3f47d86fa6e5edc66e166151",
+          "who": "tao",
+          "kind": "追问",
+          "at": 210.02,
+          "ms": 519,
+          "frames": 30,
+          "action": "talk",
+          "words": "已交2单，累计实收4灯铢运费。",
+          "shown": "已交2单，累计实收4灯铢运费。",
+          "choices": [
+            "talk",
+            "watch",
+            "east_inn",
+            "east_wax",
+            "book_frost",
+            "equip_guard",
+            "research_fire",
+            "invite_book_frost",
+            "invite_east_inn",
+            "invite_watch",
+            "decline"
+          ],
+          "question": "你已交了几单货？累计实收多少灯铢运费？请只说运单和运费。"
+        }
+      ],
+      "contracts": [
+        {
+          "at": 171.935437333327,
+          "crew": [
+            "wu"
+          ],
+          "cut": 0,
+          "dst": "smith",
+          "fee": 4,
+          "good": "ore",
+          "group": "",
+          "id": 7,
+          "payout": {
+            "wu": 4
+          },
+          "price": 2,
+          "qty": 2,
+          "src": "home"
+        },
+        {
+          "at": 168.375437333328,
+          "crew": [
+            "tao",
+            "shi"
+          ],
+          "cut": 1,
+          "dst": "smith",
+          "fee": 3,
+          "good": "meal",
+          "group": "石径社",
+          "id": 6,
+          "payout": {
+            "shi": 1,
+            "tao": 1
+          },
+          "price": 2,
+          "qty": 2,
+          "src": "home"
+        },
+        {
+          "at": 116.975437333334,
+          "crew": [
+            "xia"
+          ],
+          "cut": 0,
+          "dst": "smith",
+          "fee": 4,
+          "good": "ore",
+          "group": "",
+          "id": 5,
+          "payout": {
+            "xia": 4
+          },
+          "price": 4,
+          "qty": 2,
+          "src": "home"
+        },
+        {
+          "at": 91.3754373333305,
+          "crew": [
+            "mi"
+          ],
+          "cut": 0,
+          "dst": "home",
+          "fee": 4,
+          "good": "book",
+          "group": "",
+          "id": 3,
+          "payout": {
+            "mi": 4
+          },
+          "price": 10,
+          "qty": 2,
+          "src": "tutor"
+        },
+        {
+          "at": 61.9487706666644,
+          "crew": [
+            "shi"
+          ],
+          "cut": 0,
+          "dst": "smith",
+          "fee": 4,
+          "good": "ore",
+          "group": "",
+          "id": 1,
+          "payout": {
+            "shi": 4
+          },
+          "price": 6,
+          "qty": 2,
+          "src": "home"
+        },
+        {
+          "at": 57.632103999998,
+          "crew": [
+            "tao"
+          ],
+          "cut": 0,
+          "dst": "smith",
+          "fee": 3,
+          "good": "meal",
+          "group": "",
+          "id": 4,
+          "payout": {
+            "tao": 3
+          },
+          "price": 2,
+          "qty": 2,
+          "src": "home"
+        }
+      ],
+      "groups": [
+        {
+          "done": 2,
+          "formed": 93.0554373333307,
+          "fund": 1,
+          "goal": "护路清障",
+          "id": 1,
+          "last": 168.375437333328,
+          "level": 2,
+          "members": [
+            "shi",
+            "tao",
+            "mi"
+          ],
+          "name": "石径社",
+          "paid": 0
+        }
+      ],
+      "events": [
+        {
+          "at": 145.295437333333,
+          "source": "公会",
+          "text": "分配灯铢 · 陶茵3、石遥3",
+          "who": ""
+        },
+        {
+          "at": 145.295437333333,
+          "source": "公会",
+          "text": "山道运粮 · 火塘补满，陶茵得两份行粮",
+          "who": ""
+        },
+        {
+          "at": 130.015437333336,
+          "source": "现场",
+          "text": "现场已安全，队伍返回折枝驿",
+          "who": "tao"
+        },
+        {
+          "at": 129.855437333336,
+          "source": "现场",
+          "text": "陶茵击退荧刺蛾 · 山道运粮",
+          "who": "tao"
+        },
+        {
+          "at": 128.735437333336,
+          "source": "现场",
+          "text": "石遥击退岩背兽 · 山道运粮",
+          "who": "shi"
+        },
+        {
+          "at": 111.935437333334,
+          "source": "现场",
+          "text": "行粮备齐，出发前往山道运粮",
+          "who": "tao"
+        },
+        {
+          "at": 99.9354373333318,
+          "source": "公会",
+          "text": "陶茵、石遥结伴 · 陶茵带队 · 全队平分",
+          "who": "tao"
+        },
+        {
+          "at": 99.9354373333318,
+          "source": "现场",
+          "text": "石遥向陶茵学会火球",
+          "who": "tao"
+        },
+        {
+          "at": 99.9354373333318,
+          "source": "本地",
+          "text": "石遥 → 陶茵 · 同意！陶茵领队，全队平分。陶茵教石遥火球",
+          "who": "shi"
+        },
+        {
+          "at": 86.398770666663,
+          "source": "云端",
+          "text": "陶茵 → 石遥 · 提议陶茵领队，全队平分。陶茵教石遥火球？",
+          "who": "tao"
+        },
+        {
+          "at": 85.8987706666631,
+          "source": "现场",
+          "text": "陶茵找到石遥商议山道运粮",
+          "who": "tao"
+        },
+        {
+          "at": 14.3187500000003,
+          "source": "云端",
+          "text": "乌澈 → 陶茵 · 这趟我不跟陶茵结伴，条件作罢。",
+          "who": "wu"
+        },
+        {
+          "at": 4.00208333333332,
+          "source": "云端",
+          "text": "陶茵 → 乌澈 · 改成乌澈领队拿两份，其他人各一份。乌澈教陶茵风刃？",
+          "who": "tao"
+        },
+        {
+          "at": 2.73541666666666,
+          "source": "云端",
+          "text": "乌澈 → 陶茵 · 提议乌澈领队，全队平分。乌澈教陶茵风刃？",
+          "who": "wu"
+        },
+        {
+          "at": 1.58541666666667,
+          "source": "现场",
+          "text": "乌澈找到陶茵商议山道运粮",
+          "who": "wu"
+        },
+        {
+          "at": 0.402083333333333,
+          "source": "公会",
+          "text": "山道运粮 · 火塘存粮2份，护送驿站补给",
+          "who": ""
+        }
+      ]
+    },
+    {
+      "seed": 819957,
+      "cut": 94.26,
+      "rows": [
+        {
+          "id": "ddf5dbce165fa224f5993fb8",
+          "who": "tao",
+          "kind": "协商",
+          "at": 4.37,
+          "ms": 2536,
+          "frames": 151,
+          "action": "barter",
+          "words": "我出一份粮换你一枚钱，平分。",
+          "shown": "提议陶茵领队，全队平分。陶茵出一份干粮，乌澈付一枚铜钱？",
+          "choices": [
+            "rally",
+            "claim",
+            "barter",
+            "teach_fire",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "af3e1690198a44e7da604132",
+          "who": "mi",
+          "kind": "行动",
+          "at": 5.18,
+          "ms": 1187,
+          "frames": 70,
+          "action": "forage",
+          "words": "干粮见底，先过西桥采药换粮。",
+          "shown": "干粮见底，先过西桥采药换粮。",
+          "choices": [
+            "forage",
+            "garden",
+            "botany",
+            "east_reed",
+            "east_echo",
+            "book_reed",
+            "study_quake",
+            "invite_book_reed",
+            "invite_east_reed",
+            "invite_forage",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "804cb31e22415f3b6fc443c1",
+          "who": "wu",
+          "kind": "协商",
+          "at": 14.6,
+          "ms": 759,
+          "frames": 45,
+          "action": "counter",
+          "words": "平分可以，但先让我看一眼霜籽是否分我。",
+          "shown": "改成陶茵领队拿两份，其他人各一份。陶茵出一份干粮，乌澈付一枚铜钱？",
+          "choices": [
+            "agree",
+            "counter",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "2892ade36ac61e3986a4bfe5",
+          "who": "tao",
+          "kind": "协商",
+          "at": 17.25,
+          "ms": 1251,
+          "frames": 74,
+          "action": "decline",
+          "words": "我得为驿站留药粮，这价先不谈。",
+          "shown": "这趟我不跟乌澈结伴，条件作罢。",
+          "choices": [
+            "agree",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "28a5ad2296550f8bea17e155",
+          "who": "xia",
+          "kind": "生涯",
+          "at": 26.47,
+          "ms": 623,
+          "frames": 36,
+          "action": "career_research",
+          "words": "先增习法术与笔记，才能查证回水停滞。",
+          "shown": "我想专心研究，增习法术或笔记 0/2。",
+          "choices": [
+            "career_venture",
+            "career_trade",
+            "career_research",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "3f05dcff8f02053e99fa1b1a",
+          "who": "shi",
+          "kind": "生涯",
+          "at": 88.27,
+          "ms": 759,
+          "frames": 44,
+          "action": "career_venture",
+          "words": "西桥路我走过，先把采药路探明。",
+          "shown": "我想专心冒险，完成行程 1/2。",
+          "choices": [
+            "career_venture",
+            "career_trade",
+            "career_research",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "1922d601076ba349a7332263",
+          "who": "shi",
+          "kind": "协商",
+          "at": 94.24,
+          "ms": 480,
+          "frames": 28,
+          "action": "rally",
+          "words": "同行运粮，平分六灯铢，风险共担。",
+          "shown": "提议石遥领队，全队平分？",
+          "choices": [
+            "rally",
+            "claim",
+            "barter",
+            "teach_quake",
+            "decline"
+          ],
+          "question": ""
+        },
+        {
+          "id": "f50c4d6e4196d931578ce7ac",
+          "who": "shi",
+          "kind": "追问",
+          "at": 210.02,
+          "ms": 971,
+          "frames": 58,
+          "action": "talk",
+          "words": "已交2单，实收5灯铢运费。",
+          "shown": "已交2单，实收5灯铢运费。",
+          "choices": [
+            "talk",
+            "forage",
+            "survey",
+            "botany",
+            "east_reed",
+            "east_cache",
+            "book_reed",
+            "research_quake",
+            "invite_book_reed",
+            "invite_east_reed",
+            "decline"
+          ],
+          "question": "你已交了几单货？累计实收多少灯铢运费？请只说运单和运费。"
+        },
+        {
+          "id": "67c5c0c66361b94db4a84626",
+          "who": "mi",
+          "kind": "追问",
+          "at": 210.02,
+          "ms": 1051,
+          "frames": 62,
+          "action": "talk",
+          "words": "已交2单，实收运费4灯铢。",
+          "shown": "已交2单，实收运费4灯铢。",
+          "choices": [
+            "talk",
+            "forage",
+            "garden",
+            "botany",
+            "east_wax",
+            "east_reed",
+            "book_reed",
+            "research_spike",
+            "invite_book_reed",
+            "invite_east_wax",
+            "decline"
+          ],
+          "question": "你已交了几单货？累计实收多少灯铢运费？请只说运单和运费。"
+        }
+      ],
+      "contracts": [
+        {
+          "at": 185.736351999993,
+          "crew": [
+            "xia"
+          ],
+          "cut": 0,
+          "dst": "smith",
+          "fee": 4,
+          "good": "ore",
+          "group": "",
+          "id": 7,
+          "payout": {
+            "xia": 4
+          },
+          "price": 2,
+          "qty": 2,
+          "src": "home"
+        },
+        {
+          "at": 174.616351999995,
+          "crew": [
+            "shi",
+            "mi"
+          ],
+          "cut": 1,
+          "dst": "smith",
+          "fee": 3,
+          "good": "meal",
+          "group": "石径社",
+          "id": 6,
+          "payout": {
+            "mi": 1,
+            "shi": 1
+          },
+          "price": 2,
+          "qty": 2,
+          "src": "home"
+        },
+        {
+          "at": 143.656352000001,
+          "crew": [
+            "wu"
+          ],
+          "cut": 0,
+          "dst": "smith",
+          "fee": 4,
+          "good": "ore",
+          "group": "",
+          "id": 5,
+          "payout": {
+            "wu": 4
+          },
+          "price": 4,
+          "qty": 2,
+          "src": "home"
+        },
+        {
+          "at": 115.336352000003,
+          "crew": [
+            "tao"
+          ],
+          "cut": 0,
+          "dst": "home",
+          "fee": 4,
+          "good": "book",
+          "group": "",
+          "id": 3,
+          "payout": {
+            "tao": 4
+          },
+          "price": 10,
+          "qty": 2,
+          "src": "tutor"
+        },
+        {
+          "at": 66.0896853333342,
+          "crew": [
+            "mi"
+          ],
+          "cut": 0,
+          "dst": "smith",
+          "fee": 3,
+          "good": "meal",
+          "group": "",
+          "id": 4,
+          "payout": {
+            "mi": 3
+          },
+          "price": 2,
+          "qty": 2,
+          "src": "home"
+        },
+        {
+          "at": 64.0396853333343,
+          "crew": [
+            "shi"
+          ],
+          "cut": 0,
+          "dst": "smith",
+          "fee": 4,
+          "good": "ore",
+          "group": "",
+          "id": 1,
+          "payout": {
+            "shi": 4
+          },
+          "price": 6,
+          "qty": 2,
+          "src": "home"
+        }
+      ],
+      "groups": [
+        {
+          "done": 2,
+          "formed": 93.0563519999993,
+          "fund": 1,
+          "goal": "护路清障",
+          "id": 1,
+          "last": 174.616351999995,
+          "level": 2,
+          "members": [
+            "shi",
+            "mi",
+            "tao"
+          ],
+          "name": "石径社",
+          "paid": 0
+        }
+      ],
+      "events": [
+        {
+          "at": 151.376352,
+          "source": "公会",
+          "text": "分配灯铢 · 石遥3、弥朔3",
+          "who": ""
+        },
+        {
+          "at": 151.376352,
+          "source": "公会",
+          "text": "山道运粮 · 火塘补满，陶茵得两份行粮",
+          "who": ""
+        },
+        {
+          "at": 136.256352000003,
+          "source": "现场",
+          "text": "现场已安全，队伍返回折枝驿",
+          "who": "shi"
+        },
+        {
+          "at": 136.096352000003,
+          "source": "现场",
+          "text": "石遥击退荧刺蛾 · 山道运粮",
+          "who": "shi"
+        },
+        {
+          "at": 135.616352000003,
+          "source": "现场",
+          "text": "弥朔击退岩背兽 · 山道运粮",
+          "who": "mi"
+        },
+        {
+          "at": 119.776352000003,
+          "source": "现场",
+          "text": "行粮备齐，出发前往山道运粮",
+          "who": "shi"
+        },
+        {
+          "at": 107.776352000001,
+          "source": "公会",
+          "text": "石遥、弥朔结伴 · 石遥带队 · 全队平分",
+          "who": "shi"
+        },
+        {
+          "at": 107.776352000001,
+          "source": "本地",
+          "text": "弥朔 → 石遥 · 同意！石遥领队，全队平分",
+          "who": "mi"
+        },
+        {
+          "at": 94.2396853333326,
+          "source": "云端",
+          "text": "石遥 → 弥朔 · 提议石遥领队，全队平分？",
+          "who": "shi"
+        },
+        {
+          "at": 93.7563519999993,
+          "source": "现场",
+          "text": "石遥找到弥朔商议山道运粮",
+          "who": "shi"
+        },
+        {
+          "at": 17.2493100000004,
+          "source": "云端",
+          "text": "陶茵 → 乌澈 · 这趟我不跟乌澈结伴，条件作罢。",
+          "who": "tao"
+        },
+        {
+          "at": 14.5994160000003,
+          "source": "云端",
+          "text": "乌澈 → 陶茵 · 改成陶茵领队拿两份，其他人各一份。陶茵出一份干粮，乌澈付一枚铜钱？",
+          "who": "wu"
+        },
+        {
+          "at": 4.36649199999999,
+          "source": "云端",
+          "text": "陶茵 → 乌澈 · 提议陶茵领队，全队平分。陶茵出一份干粮，乌澈付一枚铜钱？",
+          "who": "tao"
+        },
+        {
+          "at": 1.63326866666667,
+          "source": "现场",
+          "text": "陶茵找到乌澈商议山道运粮",
+          "who": "tao"
+        },
+        {
+          "at": 0.416651,
+          "source": "公会",
+          "text": "山道运粮 · 火塘存粮2份，护送驿站补给",
+          "who": ""
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "prompt": 16372,
+    "completion": 402,
+    "reasoning": 0,
+    "cached": 2816,
+    "charge_nusd": 4566096,
+    "client_ms": 688.0,
+    "gateway_ms": 565.5,
+    "worst_ms": 2536,
+    "min_frames": 23,
+    "counts": {
+      "协商": 8,
+      "生涯": 3,
+      "行动": 3,
+      "追问": 4
+    }
+  }
+}

@@ -106,14 +106,17 @@ func research_and_shop():
 	check(g.study.advanced(g,"xia","spike") and "frost" not in s.study.reads,"Personal field research unlocks the practised spell only for Xia")
 	f=s.folk.shi
 	f.study.credit=4
+	s.reach.credit-=1
 	f.rations=2
 	check(g.accept_plan("shi","equip_guard","换件轻甲。","模拟") and not f.study.gear,"Equipment is proposed before it is acquired")
 	f.actor.pos=g.reach.SITES.smith[0]
 	f.study.credit=3
+	s.reach.credit+=1
 	b.run_job(g,"shi",1.5)
 	check(f.lost and not f.study.gear and f.study.credit==3,"Arrival checks the current balance again")
 	f=s.folk.tao
 	f.study.credit=4
+	s.reach.credit-=1
 	check(g.accept_plan("tao","equip_guard","铁铺见。","模拟"),"A second traveller makes her own purchase")
 	f.actor.pos=g.reach.SITES.smith[0]
 	b.run_job(g,"tao",1.5)
@@ -153,6 +156,7 @@ func wardrobe():
 	var s=g.s
 	s.clock=29.0
 	var f=s.folk.shi
+	s.reach.credit+=f.study.credit
 	f.study.credit=0
 	g.study.equip(g,"shi","trail")
 	g.study.equip(g,"shi","lens")
@@ -181,6 +185,10 @@ func autonomous():
 	var g=fresh()
 	# Compare the five solo learning routes with the 3.1 calendar and purses.
 	g.s.saga.next=531.0
+	# Keep this legacy individual-learning calendar free of freight bids and career reviews.
+	for who in g.guild.IDS:
+		g.s.society.next[who]=531.0
+		g.s.careers[who].due=531.0
 	var s=g.s
 	var b=g.guild
 	var seen={}

@@ -86,7 +86,10 @@ func team_snapshot(g,id):
 	if id in t.get("ids",[]) or t.get("player",false):
 		social=[q.serial,t.lead,t.ids.duplicate(),t.player,t.phase]
 	elif id in [d.get("a"),d.get("b")]: social=[d.seq,d.step]
-	return [g.party.id(g),g.guild.partner(g,id),g.s.market.commission,g.s.get("reach",{}).get("task",""),social]
+	var shipping=[]
+	for o in g.s.get("econ",{}).get("orders",[]):
+		if id in o.crew or "player" in o.crew: shipping.append([o.id,o.stage])
+	return [shipping,g.party.id(g),g.guild.partner(g,id),g.s.market.commission,g.s.get("reach",{}).get("task",""),social]
 
 func ask(primary,g,id,line):
 	if primary.rate_left()>0: return "limited"

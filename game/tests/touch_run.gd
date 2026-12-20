@@ -8,7 +8,7 @@ var attacking=false
 var frames=0
 var snaps=0
 var fast=false
-var capture_dir="res://../dist/Phase3.2/screens/"
+var capture_dir="res://../dist/Phase4.0/screens/"
 var script_id=Crypto.new().generate_random_bytes(10).hex_encode()
 
 func _initialize():

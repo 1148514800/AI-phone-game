@@ -1,20 +1,21 @@
-# 山外旅人 · 同路人
+# 山外旅人 · 行会商路
 
-Phase 3.2 内部试玩版 0.3.2 · Android 横屏 · 基于 phase-3.1 的 a07a37b
+Phase 4.0 内部试玩版 0.4.0 · Android 横屏 · 基于 phase-3.2 的 a8eba9f
 
-[试玩指南](docs/phase32-play.md) · [开发与验证报告](docs/phase32-report.md) · [实测记录](evidence/phase32/) · [服务端部署](gateway/README.md) · [美术登记](docs/ninja.md) · [Android 构建](docs/android.md) · [首章攻略](docs/chapter20.md)
+[试玩指南](docs/phase40-play.md) · [开发报告](docs/phase40-report.md) · [长期世界运行](docs/worlds40.md) · [实测记录](evidence/phase40/) · [网关部署](gateway/README.md) · [素材登记](docs/ninja.md) · [Android 构建](docs/android.md)
 
-## 从小队委托开始
+## 第一趟生意
 
-打开「冒险者公会 → 小队委托」。可以在折枝驿邀请身边的旅人，也可以关掉面板，等旅人自行商议。谈成后靠近队员加入，沿着领队的路线出发。瞄准委托魔物施法，返驿后到「风闻录」看分成。独自响应、拒绝或旁观也会留下不同的经历。原来的雪园和东境剧情仍然开放。
+从「冒险者公会 → 行会商路」选矿石运单，在折枝驿装货。搭车到灯河镇，走到岚铎面前交货。再把铜活字送去书坊，看看货款、运费和团费去了哪里。人物生涯里能看到其他旅人的职业目标。各人有独立的财富，加入行会后也能分别行动。
 
-本地试玩包在 `dist/Phase3.2`，Android 使用与 3.1 相同的应用标识和证书，覆盖安装时保留应用数据。全新工作区需自行构建。凭证和签名不入库。离线规则可运行完整冒险，云端需要自行部署受信任的 HTTPS 游戏网关。
+本地试玩在 `dist/Phase4.0`，Android 使用与 3.2 相同的应用标识和证书。全新工作区需自行构建。默认本地规则无需联网。真实模型需要部署可信的 HTTPS 游戏网关。供应商凭证和签名不入库。
 
 ## 工程
 
 - `game/project.godot` 用 Godot 4.5.1 stable 打开。Windows 构建工具由下方命令安装到 `tmp/android`。仓库和源码压缩包不含临时工具、开发签名、缓存和存档。
 - `game/main.gd` 路由输入、暂停、音频和界面，`hud.gd` 绘制中文触控界面，`landscape.gd` 绘制图块、人物和效果。
 - `game/valley.gd` 定义地形、碰撞、交互点与导航。世界以格为单位，山谷旧坐标保留，整张导航网格 140 × 132，底图每格 16 像素，HUD 单独布局。
+- `game/supply.gd` 管理生产、报价、运力订单和三家商号的平衡表。`society.gd` 管理个人收入、公共预算、行会、搬运路线和凭据复核。`vocation.gd` 管理五个角色的目标期限，`ledger_ui.gd` 呈现商路和行会。
 - `game/tales.gd` 管理公告、协商承诺、关系、结算和校验。`parley32.gd` 提供双方行动与上下文，`band.gd` 执行小队战斗和互救，`chronicle.gd` 显示委托、组队和风闻录。
 - `game/study.gd` 管理装备和熟练度，`codex.gd` 处理术典与互学，`apprentice.gd` 组织人物成长，`lore_art.gd` 绘制新书页与折光兽。
 - `game/reach.gd` 管理种子、地标、状态和事件，`waybook.gd` 处理远行手册与交易，`roaming.gd` 定义人物远征。东境道路和美术见 `reach_land.gd`、`reach_tiles.gd`、`reach_art.gd`、`reach_sprites.gd`。
@@ -35,10 +36,10 @@ python -m venv tmp/gateway/.venv
 python tools/verify.py
 ```
 
-验证脚本运行本机离线测试，包括回环 Mock、存储中断、多分辨率图形回归及桌面性能采样。脚本使用单独测试旅程，结果写入 `evidence/phase32`。以下命令均从工程根目录执行。
+验证脚本在本地运行，包括回环 Mock、存档、进程中断、触控与性能检查。使用独立测试旅程并重写 evidence/phase40 中的离线回归记录。以下脚本从工程根目录运行。
 
-- `python evidence/phase32/review.py` 离线核验已保存的真实模型回执，生成可交互的 AI-Journeys.html。
-- `python evidence/phase32/compare.py` 用最终 APK 的游戏资源，在桌面引擎运行三个没有玩家指令的本地规则对照世界。
-- `python evidence/phase32/replay.py` 在桌面引擎中加载 APK 游戏资源，运行触控组队全程回放。
-- `python evidence/phase32/record.py` 用本地规则录制招募和共同出征两段演示。会覆盖同名演示与截图，需预留临时空间和 FFmpeg。
-- `tools/trial32.py` 是与上述离线脚本隔离的模型联调驱动。默认仅访问临时本机 Mock。真实模式需要额外授权，已有的两份实测记录不会被覆盖。
+- `python evidence/phase40/worlds.py` 在桌面加载最终 APK 资源，用三种种子自动运行 3,600 游戏秒，重建长期运行日志。
+- `python evidence/phase40/replay.py` 在桌面重放 APK 资源上的玩家承运流程。
+- `python evidence/phase40/record.py` 使用真实游戏操作、固定步长与本地规则录制两段视频。需 FFmpeg 和临时磁盘空间，脚本会覆盖同名演示与截图。
+- `python evidence/phase40/review.py` 离线复核实测回执与世界账目，生成交互记录。不调用供应商。
+- `tools/trial40.py` 默认只访问临时回环 Mock。真实上游模式需要另行授权与凭证，已保存的实测记录不会被覆盖。

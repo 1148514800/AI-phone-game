@@ -4,8 +4,10 @@ const ACCENT={"shi":Color("aee3a0"),"mi":Color("ffc0a2"),"wu":Color("a5cfff"),"t
 var current="shi"
 var offer=0.0
 var chronicle=preload("res://chronicle.gd").new()
+var ledger=preload("res://ledger_ui.gd").new()
 
 func action(app,id):
+	if id=="ledger" or id.begins_with("ledger_"): return ledger.action(app,id)
 	if id=="saga" or id.begins_with("saga_"): return chronicle.action(app,id)
 	var g=app.g
 	var s=g.s
@@ -73,6 +75,7 @@ func names(ui):
 	var used=[]
 	var sites=[]
 	var team=s.get("saga",{}).get("team",{})
+	var badge=ui.game.land.freight_badge
 	# Build nearby label positions once for the whole crowd.
 	if b.watch=="":
 		var points=g.reach.SITES if s.has("reach") and s.p.pos.x>=54 else g.Valley.POINTS
@@ -89,6 +92,8 @@ func names(ui):
 		for label in sites:
 			if absf(label.x-pos.x)<88 and absf(label.y-pos.y)<29:
 				pos.x=label.x+(91 if pos.x>label.x else -91)
+		if badge!=Vector2.ZERO and absf(badge.x-pos.x)<77 and absf(badge.y-pos.y)<65:
+			pos.x=badge.x+(80 if badge.x<ui.size.x-ui.safe-140 else -80)
 		for pass_ in 3:
 			if not used.any(func(v):return absf(v.x-pos.x)<76 and absf(v.y-pos.y)<29): break
 			pos.y-=32
@@ -135,6 +140,9 @@ func overlay(ui):
 		var route="  ›  ".join(steps) if steps and a.hp>0 else b.state(g,id)
 		var team=s.get("saga",{}).get("team",{})
 		if team and id in team.ids: route=chronicle.watch_line(g,team)
+		if s.has("econ"):
+			var job=g.society.assignment(g,id)
+			if job: route=ledger.route_line(g,job)
 		ui.text(o-Vector2(0,15),route,21,ACCENT[id],true,false,770)
 		var last=f.mem.back().result if f.mem.size() else b.PEOPLE[id][2]
 		ui.text(o+Vector2(0,16),"最近  ·  "+last,19,ui.PAPER,true,false,760)
@@ -168,9 +176,11 @@ func panel(ui):
 	ui.draw_rect(Rect2(Vector2.ZERO,ui.size),Color("091d28b0"))
 	ui.box(Rect2(o,Vector2(1060,600)),Color("102d37fb"),24,Color("abddc374"),2)
 	ui.text(o+Vector2(42,49),"折枝驿   /   冒险者公会",30,ui.GOLD)
+	if s.has("econ"):
+		ui.button(o+Vector2(482,49),222,"行会商路  ›","ledger",true,64)
 	ui.text(o+Vector2(776,49),ui.game.ai.status_text(),18,ui.JADE,true,false,320)
 	ui.round_btn(o+Vector2(1003,50),31,"close",ui.TEAL,0.92)
-	ui.text(o+Vector2(43,98),"点头像传话或旁观。打开「小队委托」，邀人出发、加入队伍或查看协商记录。",20,ui.PALE)
+	ui.text(o+Vector2(43,98),"点头像传话或旁观。到「行会商路」接单送货、创建行会，或在「小队委托」组队讨伐。",20,ui.PALE)
 	var team=s.get("saga",{}).get("team",{})
 	for j in b.IDS.size():
 		var id=b.IDS[j]
