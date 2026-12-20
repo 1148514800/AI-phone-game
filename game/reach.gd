@@ -14,7 +14,7 @@ const SITES={
 const HERBS=[Vector2(94,76),Vector2(114,87),Vector2(120,66),Vector2(100,62)]
 const ROOMS=["west","east"]
 const STOPS=["post","pier","campfire","mouth"]
-const GEAR={"blade":"鸣铁护手","guard":"蜡纹轻甲","lens":"星砂棱镜"}
+const GEAR={"trail":"寻迹铃","arc":"月弧剑","shell":"晴岩甲","blade":"鸣铁护手","guard":"蜡纹轻甲","lens":"星砂棱镜"}
 const ZONES={"home":"折枝驿","town":"灯河镇","wood":"鸣铃林","deep":"沉钟地宫"}
 const GUARDS=[[100,80,"moth"],[118,75,"warden"],[106,65,"warden"],[120,58,"moth"],[96,33,"warden"],[117,27,"moth"],[108,15,"bell"]]
 var book=preload("res://waybook.gd").new()
@@ -183,8 +183,8 @@ func add_gear(r,id):
 
 func learn(g,skill):
 	if skill not in g.s.skills:
-		g.s.skills.append(skill)
-		return "学会"+("风刃" if skill=="gale" else "连雷")
+		g.study.learn(g,"player",skill)
+		return "学会"+g.study.NAMES[skill]
 	g.s.reach.credit+=2
 	return "已有法术，换得 2 灯铢"
 
@@ -196,8 +196,9 @@ func interact(g,key):
 		if i<0 or i>=4 or HERBS[i] not in gather_spots(g): return
 		var before=s.duplicate(true)
 		r.crop[i]=s.clock+(78.0 if r.flow=="wood" else 155.0)
-		r.herbs+=1
-		g.commit(before,"","星草 +1 · 可交给客栈或铁匠")
+		var n=2 if g.study.equipped(g,"player","trail") else 1
+		r.herbs+=n
+		g.commit(before,"","星草 +%d · 可交给客栈或铁匠"%n)
 		return
 	var id=key.trim_prefix("far_")
 	if not id in SITES: return
@@ -213,7 +214,7 @@ func interact(g,key):
 			r.herbs+=1
 			msg=("收集荧穗" if id=="reed" else "取得蜜蜡")+" · 星草 +1"
 		"glade":
-			add_gear(r,"lens")
+			g.study.equip(g,"player","lens")
 			msg="发现星砂棱镜 · 施法省 5 精力"
 		"vault":
 			if not r.rung: return g.tell("听见沉钟的回声才能开库","")
@@ -272,6 +273,13 @@ func pulse(g):
 			if id not in r.seen and g.in_reach(SITES[id][0],3.1):
 				r.seen[id]=true
 				g.save_next=true
+	# The mill can fail while the player is in the snow garden. Its state is
+	# independent of first contact with a station or a player visit.
+	if r.flow=="" and r.alarm==0 and s.clock>=68.0:
+		r.alarm=1
+		r.matures=s.clock+42.0+(r.seed%25)
+		news(g,"鸣铃林的风轮停转了，夜潮正在靠近")
+		g.save_next=true
 	if r.flow=="" and r.alarm==1 and s.clock>=r.matures:
 		r.alarm=2
 		var pt=Vector2(91,85) if r.seed%2==0 else Vector2(114,80)

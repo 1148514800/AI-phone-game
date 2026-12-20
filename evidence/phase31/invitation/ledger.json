@@ -1,0 +1,51 @@
+{
+  "snapshot": null,
+  "start": "2026-12-20T10:10:05.675947+00:00",
+  "version": "3.1",
+  "mode": "cloud",
+  "duration": 97,
+  "limit": 1,
+  "assets_verified": 163,
+  "exit": 0,
+  "files": {
+    "dist/Phase3.1/MountainTraveler-Phase3.1.apk": "56f09dd415bb280e3fb403875263811c9284758c9d719488b5e27aca88b00b4e",
+    "game/tests/trial31.gd": "67d4f6ae92b7073e7f35cfd4a677021c892adecf1195293a21231869ac85dc36",
+    "evidence/phase31/invite.py": "592e579fbae0bdcac90692d7d8cf90457e89ceaec1412f3087cf453772c237ac",
+    "evidence/phase31/invite.gd": "6ec298bfc47e279577e0f944d300376eb04e5b3363838e29bd593c0ef6840f9e",
+    "gateway/app.py": "ece025e28059ee9e8ee092bb70374027a1fe1a9e8750308dc3004849023fd53c",
+    "gateway/ledger.py": "f96220c4c72d8bc06541b88a1c4c3471aac14d688840e47f740bdf3bae37c10a"
+  },
+  "usage": [
+    {
+      "request_id": "74c0a37cc48f441168a73f95",
+      "created_utc": "2026-12-20 10:10:07",
+      "model": "deepseek-flash",
+      "status": "ok",
+      "prompt": 854,
+      "completion": 25,
+      "reasoning": 0,
+      "cached": 0,
+      "elapsed_ms": 649,
+      "charge_nusd": 286200
+    }
+  ],
+  "transport": {
+    "74c0a37cc48f441168a73f95": {
+      "reserve_ms": 7.79,
+      "thinking": "disabled",
+      "reasoning_effort": "low",
+      "body_bytes": 3337,
+      "connection.connect_tcp.complete": 245.7,
+      "connection.start_tls.complete": 257.56,
+      "http11.send_request_body.complete": 258.36,
+      "http11.receive_response_headers.complete": 357.52,
+      "http_status": 200,
+      "model_label": "deepseek-flash",
+      "reasoning_nonempty": false,
+      "finish": "stop",
+      "answer": "{\"action\":\"invite_book_reed\",\"say\":\"愿同行的话，先去读月潭风卷，如何？\"}",
+      "upstream_ms": 638.0,
+      "settle_ms": 7.38
+    }
+  }
+}

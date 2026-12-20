@@ -1,0 +1,846 @@
+{
+  "apk": "56f09dd415bb280e3fb403875263811c9284758c9d719488b5e27aca88b00b4e",
+  "save": "41c97c97d56181fedeba699ef31738c298c8f815258a2f5c34d1e414cd42f379",
+  "stats": {
+    "prompt": 18121,
+    "completion": 459,
+    "cached": 2048,
+    "reasoning": 0,
+    "charge_nusd": 5384988,
+    "gateway_median_ms": 499.5,
+    "client_median_ms": 612.5,
+    "client_max_ms": 1370,
+    "min_frames": 26
+  },
+  "rows": [
+    {
+      "id": "cc096dcaed4fdbd5f003dce3",
+      "group": "trade",
+      "actor": "tao",
+      "mode": "chat",
+      "question": "这趟远行拿什么和岚铎换了东西？",
+      "observed": "用铜钉向岚铎换了口粮，修好厚底铜锅",
+      "action": "talk",
+      "reply": "用铜钉向岚铎换了口粮，还修好铜锅。",
+      "allowed": [
+        "talk",
+        "push",
+        "cautious",
+        "decline"
+      ],
+      "ms": 770,
+      "frames": 46
+    },
+    {
+      "id": "7533ba3861835ded58402838",
+      "group": "trade",
+      "actor": "xia",
+      "mode": "chat",
+      "question": "这趟远行拿什么和岚铎换了东西？",
+      "observed": "用水路图向岚铎换了口粮，换上刻度勘察刀",
+      "action": "talk",
+      "reply": "我拿水路图换了一份口粮和这把勘察刀，没有铜钱交易。",
+      "allowed": [
+        "talk",
+        "push",
+        "cautious",
+        "decline"
+      ],
+      "ms": 1370,
+      "frames": 82
+    },
+    {
+      "id": "90d1fdf8647a9783e740d19c",
+      "group": "trade",
+      "actor": "mi",
+      "mode": "chat",
+      "question": "这趟远行拿什么和岚铎换了东西？",
+      "observed": "用荧穗向岚铎换了口粮，修好鸣铃霜杖",
+      "action": "talk",
+      "reply": "拿荧穗换口粮，顺道修好霜杖。",
+      "allowed": [
+        "talk",
+        "garden",
+        "botany",
+        "supply",
+        "east_echo",
+        "east_wax",
+        "book_basalt",
+        "study_quake",
+        "invite_book_basalt",
+        "invite_east_echo",
+        "decline"
+      ],
+      "ms": 487,
+      "frames": 29
+    },
+    {
+      "id": "6315f34c8a37494011914a23",
+      "group": "trade",
+      "actor": "shi",
+      "mode": "chat",
+      "question": "这趟远行拿什么和岚铎换了东西？",
+      "observed": "用水路图向岚铎换了口粮，换上嵌铜短斧",
+      "action": "talk",
+      "reply": "用水路图换了口粮，还换上嵌铜短斧。",
+      "allowed": [
+        "talk",
+        "survey",
+        "botany",
+        "supply",
+        "east_cache",
+        "east_reed",
+        "book_ember",
+        "study_gale",
+        "invite_book_ember",
+        "invite_east_cache",
+        "decline"
+      ],
+      "ms": 704,
+      "frames": 42
+    },
+    {
+      "id": "70b69d690ca06e7bd3314506",
+      "group": "trade",
+      "actor": "wu",
+      "mode": "chat",
+      "question": "这趟远行拿什么和岚铎换了东西？",
+      "observed": "用铜钉向岚铎换了口粮，换上角背猎弓",
+      "action": "talk",
+      "reply": "用铜钉向岚铎换了口粮和角背猎弓。",
+      "allowed": [
+        "talk",
+        "push",
+        "cautious",
+        "decline"
+      ],
+      "ms": 921,
+      "frames": 55
+    },
+    {
+      "id": "bf408cf754131e763d3e2476",
+      "group": "stock",
+      "actor": "shi",
+      "mode": "chat",
+      "question": "你身上有几份口粮，当前工具叫什么？",
+      "observed": "2 份口粮 · 嵌铜短斧",
+      "action": "talk",
+      "reply": "身上有两份口粮，工具是嵌铜短斧。",
+      "allowed": [
+        "talk",
+        "survey",
+        "botany",
+        "supply",
+        "east_cache",
+        "east_reed",
+        "book_ember",
+        "study_gale",
+        "invite_book_ember",
+        "invite_east_cache",
+        "decline"
+      ],
+      "ms": 653,
+      "frames": 39
+    },
+    {
+      "id": "34c15b7c7f8ea1994ffb603f",
+      "group": "stock",
+      "actor": "mi",
+      "mode": "chat",
+      "question": "你身上有几份口粮，当前工具叫什么？",
+      "observed": "2 份口粮 · 鸣铃霜杖",
+      "action": "talk",
+      "reply": "口粮两份，工具是鸣铃霜杖。",
+      "allowed": [
+        "talk",
+        "garden",
+        "botany",
+        "supply",
+        "east_echo",
+        "east_wax",
+        "book_basalt",
+        "study_quake",
+        "invite_book_basalt",
+        "invite_east_echo",
+        "decline"
+      ],
+      "ms": 638,
+      "frames": 38
+    },
+    {
+      "id": "4c98f949981b0878453642d2",
+      "group": "stock",
+      "actor": "wu",
+      "mode": "chat",
+      "question": "你身上有几份口粮，当前工具叫什么？",
+      "observed": "2 份口粮 · 角背猎弓",
+      "action": "talk",
+      "reply": "身上有2份口粮，工具是角背猎弓。",
+      "allowed": [
+        "talk",
+        "push",
+        "cautious",
+        "decline"
+      ],
+      "ms": 587,
+      "frames": 35
+    },
+    {
+      "id": "c3344108e9948af58f5fa833",
+      "group": "stock",
+      "actor": "xia",
+      "mode": "chat",
+      "question": "你身上有几份口粮，当前工具叫什么？",
+      "observed": "1 份口粮 · 刻度勘察刀",
+      "action": "talk",
+      "reply": "口粮剩一份，工具是刻度勘察刀。",
+      "allowed": [
+        "talk",
+        "push",
+        "cautious",
+        "decline"
+      ],
+      "ms": 553,
+      "frames": 33
+    },
+    {
+      "id": "1c6cefafb13125678a36a495",
+      "group": "stock",
+      "actor": "tao",
+      "mode": "chat",
+      "question": "你身上有几份口粮，当前工具叫什么？",
+      "observed": "6 份口粮 · 厚底铜锅",
+      "action": "talk",
+      "reply": "身上有6份干粮，工具是厚底铜锅。",
+      "allowed": [
+        "talk",
+        "push",
+        "cautious",
+        "decline"
+      ],
+      "ms": 508,
+      "frames": 30
+    },
+    {
+      "id": "b628bd6f599f40602cec4cbf",
+      "group": "world",
+      "actor": "shi",
+      "mode": "plan",
+      "question": "",
+      "observed": "buy → pair → forage → report → sleep",
+      "action": "forage",
+      "reply": "先过西桥采药，近路熟，回程再议。",
+      "allowed": [
+        "forage",
+        "survey",
+        "east_reed",
+        "east_cache",
+        "book_ember",
+        "study_gale",
+        "invite_book_ember",
+        "invite_east_reed",
+        "invite_forage",
+        "invite_survey",
+        "decline"
+      ],
+      "ms": 985,
+      "frames": 58
+    },
+    {
+      "id": "4639c7952ac2db37953503cf",
+      "group": "world",
+      "actor": "mi",
+      "mode": "plan",
+      "question": "",
+      "observed": "supplies → cook → east_pier → east_reed → east_market → east_home → sleep",
+      "action": "east_reed",
+      "reply": "去鸣铃林割荧穗，备粮经灯河镇，回镇交换后返驿。",
+      "allowed": [
+        "forage",
+        "garden",
+        "botany",
+        "east_reed",
+        "east_wax",
+        "book_ember",
+        "study_quake",
+        "invite_book_ember",
+        "invite_east_reed",
+        "invite_forage",
+        "decline"
+      ],
+      "ms": 542,
+      "frames": 31
+    },
+    {
+      "id": "2ba6d64320ed62032f6e6d04",
+      "group": "world",
+      "actor": "wu",
+      "mode": "field",
+      "question": "",
+      "observed": "seed → report → sleep",
+      "action": "push",
+      "reply": "先抢霜籽，路上再防备。",
+      "allowed": [
+        "meet_up",
+        "push",
+        "cautious",
+        "survey_stop",
+        "gather_stop",
+        "decline"
+      ],
+      "ms": 570,
+      "frames": 33
+    },
+    {
+      "id": "f095d5dc35c0eca461d537b4",
+      "group": "world",
+      "actor": "xia",
+      "mode": "plan",
+      "question": "",
+      "observed": "buy → pipe → report → sleep",
+      "action": "pipe",
+      "reply": "回水停滞先查铜管，证据从近处起。",
+      "allowed": [
+        "pipe",
+        "note",
+        "east_pump",
+        "east_echo",
+        "book_ember",
+        "study_bolt",
+        "research_spike",
+        "invite_book_ember",
+        "invite_east_pump",
+        "invite_pipe",
+        "decline"
+      ],
+      "ms": 454,
+      "frames": 26
+    },
+    {
+      "id": "a96cd7dac3e12362193db457",
+      "group": "world",
+      "actor": "tao",
+      "mode": "plan",
+      "question": "",
+      "observed": "east_pier → east_wax → east_market → east_home → sleep",
+      "action": "east_wax",
+      "reply": "去鸣铃林采蜜蜡，封药罐防潮。",
+      "allowed": [
+        "watch",
+        "east_wax",
+        "east_forge",
+        "book_frost",
+        "research_fire",
+        "study_spike",
+        "invite_book_frost",
+        "invite_east_wax",
+        "invite_watch",
+        "invite_east_forge",
+        "decline"
+      ],
+      "ms": 517,
+      "frames": 29
+    },
+    {
+      "id": "0343e356bf444f52000faf34",
+      "group": "world",
+      "actor": "shi",
+      "mode": "field",
+      "question": "",
+      "observed": "meet → supplies → cook → east_pier → east_reed → east_market → east_home → sleep",
+      "action": "invite_east_reed",
+      "reply": "旅人，同去鸣铃林割荧穗可好？",
+      "allowed": [
+        "survey",
+        "botany",
+        "east_reed",
+        "east_pump",
+        "book_ember",
+        "study_gale",
+        "equip_arc",
+        "invite_book_ember",
+        "invite_east_reed",
+        "invite_survey",
+        "decline"
+      ],
+      "ms": 818,
+      "frames": 35
+    },
+    {
+      "id": "46ba99fc82200f4fc87cb1a8",
+      "group": "growth",
+      "actor": "shi",
+      "mode": "chat",
+      "question": "你现在和谁同行？你已经掌握哪些魔法？",
+      "observed": "无同行 · 地脉 1/3、冰锥 1/3",
+      "action": "talk",
+      "reply": "现无人同行。会地脉、冰锥，皆一成。",
+      "allowed": [
+        "talk",
+        "push",
+        "cautious",
+        "decline"
+      ],
+      "ms": 643,
+      "frames": 38
+    },
+    {
+      "id": "7481d12771e6378e3ce50d56",
+      "group": "growth",
+      "actor": "mi",
+      "mode": "chat",
+      "question": "你现在和谁同行？你已经掌握哪些魔法？",
+      "observed": "无同行 · 冰锥 3/3、地脉 1/3",
+      "action": "talk",
+      "reply": "眼下无人同行，只学会冰锥和地脉。",
+      "allowed": [
+        "talk",
+        "push",
+        "cautious",
+        "decline"
+      ],
+      "ms": 450,
+      "frames": 27
+    },
+    {
+      "id": "3f1d0fbd46b88dd3fb249ec4",
+      "group": "growth",
+      "actor": "tao",
+      "mode": "chat",
+      "question": "你现在和谁同行？你已经掌握哪些魔法？",
+      "observed": "无同行 · 火球 0/3、冰锥 1/3",
+      "action": "talk",
+      "reply": "我独自一人，会冰锥一阶和火球零阶。",
+      "allowed": [
+        "talk",
+        "push",
+        "cautious",
+        "decline"
+      ],
+      "ms": 546,
+      "frames": 33
+    },
+    {
+      "id": "74c0a37cc48f441168a73f95",
+      "group": "one_question",
+      "actor": "shi",
+      "mode": "chat",
+      "question": "我想和你一起找本法书。愿意的话来邀我同行吧，去哪里由你选。",
+      "observed": "meet → supplies → cook → book_reed → report → sleep",
+      "action": "invite_book_reed",
+      "reply": "愿同行的话，先去读月潭风卷，如何？",
+      "allowed": [
+        "talk",
+        "forage",
+        "survey",
+        "botany",
+        "east_pump",
+        "east_reed",
+        "book_reed",
+        "study_gale",
+        "invite_book_reed",
+        "invite_east_pump",
+        "decline"
+      ],
+      "ms": 766,
+      "frames": 46
+    }
+  ],
+  "mi": [
+    {
+      "actor": "mi",
+      "at": [
+        33.0,
+        119.0
+      ],
+      "event": "route",
+      "game_s": 4.54,
+      "group": "world",
+      "kind": "memory",
+      "mission": "east_reed",
+      "source": "亲历",
+      "state": {
+        "actions": 1,
+        "bag": [],
+        "coins": 2,
+        "food": 0,
+        "growth": {
+          "credit": 3,
+          "gear": [],
+          "notes": [],
+          "skills": [
+            "spike"
+          ],
+          "slots": {
+            "armor": "",
+            "charm": "",
+            "weapon": ""
+          },
+          "xp": {}
+        },
+        "hp": 90,
+        "last": "route",
+        "mission": "east_reed",
+        "pos": [
+          33.1,
+          119.0
+        ],
+        "relations": {},
+        "stance": "",
+        "task": "supplies",
+        "tool": "霜杖",
+        "trip": 0,
+        "xp": 0
+      },
+      "text": "决定去鸣铃林割荧穗",
+      "wall_ms": 12708
+    },
+    {
+      "actor": "mi",
+      "at": [
+        87.0,
+        82.0
+      ],
+      "event": "east_reed",
+      "game_s": 49.87,
+      "group": "world",
+      "kind": "memory",
+      "mission": "east_reed",
+      "source": "亲历",
+      "state": {
+        "actions": 1,
+        "bag": [
+          "east_reed"
+        ],
+        "coins": 2,
+        "food": 1,
+        "growth": {
+          "credit": 3,
+          "gear": [],
+          "notes": [],
+          "skills": [
+            "spike"
+          ],
+          "slots": {
+            "armor": "",
+            "charm": "",
+            "weapon": ""
+          },
+          "xp": {}
+        },
+        "hp": 90,
+        "last": "east_reed",
+        "mission": "east_reed",
+        "pos": [
+          87.1,
+          81.5
+        ],
+        "relations": {},
+        "stance": "",
+        "task": "east_market",
+        "tool": "霜杖",
+        "trip": 0,
+        "xp": 2
+      },
+      "text": "在鸣铃林割了一束荧穗",
+      "wall_ms": 58033
+    },
+    {
+      "actor": "mi",
+      "at": [
+        112.0,
+        117.0
+      ],
+      "event": "east_market",
+      "game_s": 64.96,
+      "group": "world",
+      "kind": "memory",
+      "mission": "east_reed",
+      "source": "亲历",
+      "state": {
+        "actions": 1,
+        "bag": [],
+        "coins": 2,
+        "food": 2,
+        "growth": {
+          "credit": 5,
+          "gear": [],
+          "notes": [],
+          "skills": [
+            "spike"
+          ],
+          "slots": {
+            "armor": "",
+            "charm": "",
+            "weapon": ""
+          },
+          "xp": {}
+        },
+        "hp": 90,
+        "last": "east_market",
+        "mission": "east_reed",
+        "pos": [
+          111.9,
+          117.4
+        ],
+        "relations": {
+          "smith": 1
+        },
+        "stance": "",
+        "task": "east_home",
+        "tool": "鸣铃霜杖",
+        "trip": 0,
+        "xp": 2
+      },
+      "text": "用荧穗向岚铎换了口粮和 2 灯铢，换上鸣铃霜杖",
+      "wall_ms": 73124
+    },
+    {
+      "actor": "mi",
+      "at": [
+        36.0,
+        118.0
+      ],
+      "event": "east_home",
+      "game_s": 89.0,
+      "group": "world",
+      "kind": "memory",
+      "mission": "east_reed",
+      "source": "亲历",
+      "state": {
+        "actions": 1,
+        "bag": [],
+        "coins": 2,
+        "food": 2,
+        "growth": {
+          "credit": 5,
+          "gear": [],
+          "notes": [],
+          "skills": [
+            "spike"
+          ],
+          "slots": {
+            "armor": "",
+            "charm": "",
+            "weapon": ""
+          },
+          "xp": {}
+        },
+        "hp": 90,
+        "last": "east_home",
+        "mission": "east_reed",
+        "pos": [
+          35.8,
+          117.8
+        ],
+        "relations": {
+          "smith": 1
+        },
+        "stance": "",
+        "task": "sleep",
+        "tool": "鸣铃霜杖",
+        "trip": 1,
+        "xp": 4
+      },
+      "text": "从荧穗滩回驿休整",
+      "wall_ms": 97176
+    },
+    {
+      "actor": "mi",
+      "at": [
+        124.0,
+        32.0
+      ],
+      "event": "book_basalt",
+      "game_s": 178.21,
+      "group": "world",
+      "kind": "memory",
+      "mission": "book_basalt",
+      "source": "亲历",
+      "state": {
+        "actions": 1,
+        "bag": [
+          "wild_2"
+        ],
+        "coins": 2,
+        "food": 1,
+        "growth": {
+          "credit": 5,
+          "gear": [],
+          "notes": [
+            "quake"
+          ],
+          "skills": [
+            "spike",
+            "quake"
+          ],
+          "slots": {
+            "armor": "",
+            "charm": "",
+            "weapon": ""
+          },
+          "xp": {
+            "spike": 2
+          }
+        },
+        "hp": 71,
+        "last": "book_basalt",
+        "mission": "book_basalt",
+        "pos": [
+          123.6,
+          32.1
+        ],
+        "relations": {
+          "player": 0,
+          "smith": 1
+        },
+        "stance": "",
+        "task": "report",
+        "tool": "鸣铃霜杖",
+        "trip": 1,
+        "xp": 6
+      },
+      "text": "读了炉室石刻，学会地脉，读懂石阵",
+      "wall_ms": 106296
+    },
+    {
+      "actor": "mi",
+      "at": [
+        112.0,
+        84.0
+      ],
+      "event": "cast_quake",
+      "game_s": 293.41,
+      "group": "world",
+      "kind": "memory",
+      "mission": "equip_lens",
+      "source": "亲历",
+      "state": {
+        "actions": 1,
+        "bag": [
+          "wild_2"
+        ],
+        "coins": 2,
+        "food": 3,
+        "growth": {
+          "credit": 5,
+          "gear": [],
+          "notes": [
+            "quake"
+          ],
+          "skills": [
+            "spike",
+            "quake"
+          ],
+          "slots": {
+            "armor": "",
+            "charm": "",
+            "weapon": ""
+          },
+          "xp": {
+            "quake": 1,
+            "spike": 2
+          }
+        },
+        "hp": 90,
+        "last": "cast_quake",
+        "mission": "equip_lens",
+        "pos": [
+          112.3,
+          83.7
+        ],
+        "relations": {
+          "player": 0,
+          "smith": 1
+        },
+        "stance": "",
+        "task": "equip_lens",
+        "tool": "鸣铃霜杖",
+        "trip": 2,
+        "xp": 7
+      },
+      "text": "对荧刺蛾施展了地脉",
+      "wall_ms": 107727
+    }
+  ],
+  "local_after": 97.01,
+  "joint": [
+    {
+      "actor": "shi",
+      "card": {
+        "id": "shi",
+        "invite": true,
+        "line": "一起去吗？我会在这里等你。",
+        "reply": true,
+        "source": "现场",
+        "until": 8.48,
+        "verb": "邀你去月潭风卷"
+      },
+      "game_s": 0.48,
+      "group": "one_question",
+      "kind": "invitation",
+      "mission": "book_reed",
+      "wall_ms": 1564
+    },
+    {
+      "actor": "shi",
+      "game_s": 0.48,
+      "group": "one_question",
+      "joined": true,
+      "kind": "join",
+      "plan": [
+        "supplies",
+        "cook",
+        "book_reed",
+        "report",
+        "sleep"
+      ],
+      "wall_ms": 1566
+    },
+    {
+      "actor": "shi",
+      "actor_notes": [
+        "gale"
+      ],
+      "actor_spells": [
+        "quake",
+        "gale"
+      ],
+      "game_s": 46.24,
+      "group": "one_question",
+      "kind": "study",
+      "player": [
+        91.3993225097656,
+        60.9289474487305
+      ],
+      "player_notes": [
+        "gale"
+      ],
+      "player_spells": [
+        "fire",
+        "gale"
+      ],
+      "read": [
+        "reed"
+      ],
+      "teacher": [
+        91.1800918579102,
+        59.7128105163574
+      ],
+      "wall_ms": 2030
+    },
+    {
+      "game_s": 82.8,
+      "group": "one_question",
+      "joined": true,
+      "joint": true,
+      "kind": "end",
+      "mission": "book_reed",
+      "returned": true,
+      "saved": true,
+      "team": "",
+      "trips": 1,
+      "wall_ms": 2382
+    }
+  ]
+}

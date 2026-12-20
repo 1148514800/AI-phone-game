@@ -30,7 +30,8 @@ var supports_plans=false
 var supports_dialog=false
 var model_name=""
 # In-memory only. No URL, token, prompt, response body or server-provided prose.
-const CAUSES={"ok":"已采纳","cancelled":"取消请求","replaced":"改为新请求","world_changed":"旅程切换","action_changed":"现场目标改变","plan_changed":"人物计划已变","invalid_action":"动作无效","invalid_text":"回复不合规","bad_envelope":"回执不符","bad_receipt":"用量不符","bad_source":"来源不符","timeout":"等待超时","network":"连接中断","save_failed":"存档失败","commit_failed":"现场未执行","auth":"令牌无效","busy":"网关繁忙","duplicate":"重复请求","too_large":"消息过长","bad_request":"请求格式错误","quota":"额度用尽","ledger":"账本不可用","expired":"提议过期","upstream_timeout":"模型超时","upstream_auth":"模型授权失败","upstream_rate":"模型限流","upstream_http":"模型服务异常","upstream_network":"模型连接中断","bad_usage":"用量异常","bad_response":"响应格式异常","model_truncated":"回复截断","model_format":"模型格式错误","model_action":"模型动作无效","model_text":"模型文本不合规","gateway":"网关异常","refused":"人物暂不接受"}
+const CAUSES={"ok":"已采纳","cancelled":"取消请求","replaced":"改为新请求","world_changed":"旅程切换","action_changed":"现场目标改变","plan_changed":"人物计划已变","invalid_action":"动作无效","invalid_text":"回复不合规","bad_envelope":"回执不符","bad_receipt":"用量不符","bad_source":"来源不符","timeout":"等待超时","network":"连接中断","save_failed":"存档失败","commit_failed":"现场未执行","auth":"令牌无效","busy":"网关繁忙","duplicate":"重复请求","too_large":"消息过长","bad_request":"请求格式错误","quota":"额度用尽","ledger":"账本不可用","expired":"提议过期","upstream_timeout":"模型超时","upstream_auth":"模型授权失败","upstream_rate":"模型限流","upstream_http":"模型服务异常","upstream_network":"模型连接中断","bad_usage":"用量异常","bad_response":"响应格式异常","model_truncated":"回复截断","model_format":"模型格式错误","model_action":"模型动作无效","model_text":"模型文本不合规","gateway":"网关异常","refused":"人物暂不接受",
+	"facts_changed":"所问情况已变","fact_conflict":"答复与人物记录不符"}
 var outcomes=[]
 var started=0
 var server_reason=""
@@ -390,6 +391,65 @@ func safe_line(line):
 func valid(g,r):
 	return invalid_reason(g,r)==""
 
+# A conversation can span a walk or a completed job. Compare only what the
+# question and answer refer to, independently of the current route revision.
+const TOPICS={
+	"food":["口粮","行粮","干粮","粮食","吃的","物资","库存"],
+	"coins":["铜钱","钱币","盘缠","库存"],
+	"inventory":["背包","行囊","物资","库存","随身","包里","身上有"],
+	"gear":["工具","装备","带着","拿着","手上"],
+	"bonds":["关系","信任","好感","交情"],
+	"last_team":["结伴","同行","同伴","搭伙","组队","队友"],
+	"checked_sites":["去过","调查过","查过","听说","亲眼","知晓","见闻"],
+	"place":["在哪","位置","身处"],
+}
+
+func facts_changed(g,prior,live,text):
+	var c=g.council
+	if prior.get("last_trade")!=live.get("last_trade") or prior.get("exchange")!=live.get("exchange"): return true
+	for key in TOPICS:
+		if prior[key]!=live[key] and c.mentions(text,TOPICS[key]): return true
+	if prior.inventory!=live.inventory and c.mentions(text,prior.inventory.keys()+live.inventory.keys()): return true
+	if prior.gear!=live.gear and c.mentions(text,[prior.gear,live.gear]): return true
+	var a=prior.growth
+	var b=live.growth
+	if a==b: return false
+	if a["灯铢"]!=b["灯铢"] and c.mentions(text,["灯铢","钱","盘缠"]): return true
+	if a["法术"]!=b["法术"] or a["笔记"]!=b["笔记"]:
+		if c.mentions(text,["魔法","法术","法书","技能","进阶","笔记","掌握","学会","会用","练习","熟练","教我"]+g.study.NAMES.values()+g.study.FORMS.values()): return true
+	for key in ["武器","护甲","饰品","备用装备"]:
+		if a[key]!=b[key] and c.mentions(text,["装备","穿","佩戴","武器","护甲","饰品","备用"]+g.study.GEAR.values()): return true
+	return false
+
+func contradicts(g,status,question,line):
+	# Deliberately narrow checks for explicit present-tense statements.
+	# Never use a fragment of a question, a plan or a recollection as proof.
+	if line.contains("？") or line.contains("?"): return false
+	if g.council.mentions(question,["上次","当时","以前","那次","之前","过去"]) and not g.council.mentions(line,["现在","当前","眼下","目前"]): return false
+	if status.actual_partner!="无" and g.council.mentions(line,["我现在独行","我现在没有同伴","我目前独自一人"]): return true
+	if status.last_team!="无结伴记录" and g.council.mentions(line,["我从没组过队","我从未结伴","我一直独自过西桥"]): return true
+	var rx=RegEx.new()
+	rx.compile("^(?:我)?(?:现在|目前|眼下|此刻|正)?(?:与|跟|和)(夏芒|弥朔|石遥|乌澈|陶茵|岚铎|铃禾|旅人|你)(?:一起走|同行|结伴|组队)(?:呢|中)?[，。！]?$")
+	var pair=rx.search(line)
+	if pair:
+		var name_=pair.get_string(1)
+		return status.actual_partner!=("旅人" if name_=="你" else name_)
+	rx.compile("^我(?:现在|目前|眼下|手上|手里|身上)?(?:还|只)?(?:有|剩下?|带着)([0-9]+|[零一二两三四五六七八九十])份(?:干粮|口粮|行粮)(?:[，。！]|$)")
+	var count=rx.search(line.replace(" ",""))
+	if count:
+		var value=count.get_string(1).replace("两","二")
+		return status.food!=(int(value) if value.is_valid_int() else "零一二三四五六七八九十".find(value))
+	for skill in g.study.NAMES.values():
+		if skill in status.growth["法术"]: continue
+		for prefix in ["我会","我掌握了","我能施展"]:
+			if line.begins_with(prefix+skill): return true
+	for item in g.study.GEAR:
+		var title=g.study.GEAR[item]
+		if not line.begins_with("我现在穿戴的是"+title) and not line.begins_with("我装备着"+title): continue
+		var slot={"weapon":"武器","armor":"护甲","charm":"饰品"}[g.study.SLOT[item]]
+		return title!=status.growth[slot]
+	return false
+
 func invalid_reason(g,r):
 	if pending.is_empty() or Time.get_ticks_msec()>=deadline: return "expired"
 	if not r is Dictionary: return "bad_envelope"
@@ -416,6 +476,9 @@ func invalid_reason(g,r):
 		if live.status.get("actual_partner","")!=prior.get("actual_partner",""): return "plan_changed"
 		if (live.status.get("life",1)<=0)!=(prior.get("life",1)<=0): return "plan_changed"
 		if chat_serial>=0 and g.s.folk[who].dialog_version!=chat_serial: return "plan_changed"
+		if kind=="chat" and r.action=="talk" and prior.has("growth"):
+			if facts_changed(g,prior,live.status,pending.context.message+r.say): return "facts_changed"
+			if contradicts(g,live.status,pending.context.message,r.say): return "fact_conflict"
 		if not (kind=="chat" and r.action=="talk" and chat_serial>=0):
 			if live.revision!=pending.version: return "plan_changed"
 			if live.status.get("destination","")!=prior.get("destination",""): return "plan_changed"

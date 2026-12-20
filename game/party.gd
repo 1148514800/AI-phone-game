@@ -136,5 +136,7 @@ func guard(g,who,dt):
 	if not follow: return false
 	if f.stance=="wait" and f.until>s.clock: return true
 	if a.pos.distance_to(s.p.pos)>1.4 or not g.clear(a.pos,s.p.pos):
-		g.move(a,g.map.step_to(a.pos,s.p.pos),dt*(4.5 if together(g,3) else 5.75))
+		var pace=4.5 if together(g,3) else 5.75
+		if g.study.equipped(g,who,"trail"): pace*=1.12
+		g.move(a,g.map.step_to(a.pos,s.p.pos),dt*pace)
 	return true

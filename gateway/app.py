@@ -107,6 +107,9 @@ JOURNEY_TASK = {
 }
 INVITATION = ("同路可邀旅人，也可独行。邀约选invite_对应路线或meet_up，问对方意愿，"
               "尊重拒绝，不催促，被拒仍可独行。")
+PERSONAL = ("status为实况。本人干粮份数看food，铜钱coins，背包数量inventory，工具gear。"
+            "growth列本人灯铢、已会法术及熟练度、穿戴槽和备用品。工具与武器槽分开，笔记和候选不等于掌握。"
+            "当前同伴只看actual_partner，last_team是往事，bonds是信任。traveller是玩家，stock是火塘存粮。")
 
 
 def messages(ctx):
@@ -114,9 +117,17 @@ def messages(ctx):
         system, content = SYSTEM, ctx.model_dump_json(exclude_unset=True)
     else:
         system = JOURNEY_SYSTEM + "\n" + JOURNEY_TASK[ctx.kind]
-        if ctx.status.get("nearby_people") or ctx.kind == "chat":
+        personal = "growth" in ctx.status
+        if personal:
+            system += "\n" + PERSONAL
+            if ctx.kind == "chat":
+                system += ("\n逐项直答，可稍长。照实说出名称和数字，包括零。实况优先于往事、旧对话和提问中的假设。"
+                           "查无记录就说不清楚。")
+                if ctx.status.get("last_trade"):
+                    system += "最近交易看last_trade和exchange，分清本人交出和换回的物品，勿当现有库存。"
+        elif ctx.status.get("nearby_people") or ctx.kind == "chat":
             system += "\n附近人物只是路人，结伴看actual_partner、with_player和last_team。"
-        if ctx.kind == "chat" and ("journey" in ctx.status or "destination" in ctx.status):
+        if not personal and ctx.kind == "chat" and ("journey" in ctx.status or "destination" in ctx.status):
             system += ("\n回答亲历先查recent_outcomes和memories。多条交易取时间最新的一条，"
                        "区分取得、交出、换回和已装备。库存以status.food、inventory和gear为准，"
                        "不要虚构数量或承诺交换。查不到具体交易就坦率说记不清，别猜。")
@@ -138,6 +149,8 @@ def messages(ctx):
             ctx = ctx.model_copy(update={"options": options})
         # Keep zeros, explicit negatives, memory sources, outcomes and dialogue.
         omit = {k for k, v in ctx.status.items() if v in ("", [], {})}
+        if personal:
+            omit.difference_update(("inventory", "checked_sites"))
         if "food" in ctx.status and ctx.status.get("stock_personal") == ctx.status["food"]:
             omit.add("stock_personal")
         content = ctx.model_dump_json(exclude_unset=True, exclude={"status": omit})

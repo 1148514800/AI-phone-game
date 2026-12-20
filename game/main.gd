@@ -33,6 +33,7 @@ var facing=Vector2.ZERO
 var pulse=Vector2.ZERO
 var pulse_left=0.0
 var dragged=false
+var tome=preload("res://codex.gd").new()
 var atlas=preload("res://atlas.gd").new()
 var conversation=preload("res://parley.gd").new()
 var board=preload("res://guild_ui.gd").new()
@@ -253,7 +254,7 @@ func _input(e):
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode==KEY_ESCAPE: back()
 		elif page=="":
-			var shortcuts={KEY_G:"guild",KEY_SPACE:"dash",KEY_E:"use",KEY_Q:"water",KEY_R:"ice",KEY_M:"map",KEY_TAB:"team",KEY_H:"eat",KEY_B:"journal",KEY_J:"attack",KEY_F:"fire",KEY_K:"bolt",KEY_L:"gale"}
+			var shortcuts={KEY_G:"guild",KEY_C:"study_magic",KEY_T:"study_next",KEY_I:"spike",KEY_U:"quake",KEY_SPACE:"dash",KEY_E:"use",KEY_Q:"water",KEY_R:"ice",KEY_M:"map",KEY_TAB:"team",KEY_H:"eat",KEY_B:"journal",KEY_J:"attack",KEY_F:"fire",KEY_K:"bolt",KEY_L:"gale"}
 			if e.keycode in shortcuts: action(shortcuts[e.keycode])
 		elif page=="title" and e.keycode==KEY_ENTER: action("begin")
 	if e is InputEventScreenTouch or (e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT):
@@ -302,6 +303,7 @@ func action(id):
 			show_page("folk_"+board.current if invite else "exchange")
 		return
 	if g.guild.watch!="" and not id in ["guild","watch_end","close"]: return
+	if tome.action(self,id): return
 	if g.reach.book.action(self,id): return
 	if id.begins_with("garden_"): return g.chapter.action(self,id)
 	if link.action(self,id): return
@@ -328,7 +330,7 @@ func action(id):
 		"quit":
 			if g.save(): get_tree().quit()
 		"switch": switch_journey()
-		"fire","bolt","gale": g.spell(id)
+		"fire","bolt","gale","spike","quake": g.spell(id)
 		"forge":
 			if g.forge(): show_page("")
 		"bounty":

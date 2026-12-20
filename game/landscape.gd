@@ -182,6 +182,7 @@ func _draw():
 		var z=Valley.POINTS.valve[0]*16-Vector2(16,28)
 		draw_rect(Rect2(z,Vector2(32,4)),INK)
 		draw_rect(Rect2(z+Vector2.ONE,Vector2(30*s.channel/3,2)),GOLD)
+	preload("res://lore_art.gd").markers(self)
 	spell_art.paint(self)
 	if s.mode in ["scout","gather"] and s.task_time>0 and not s.readings.has(s.task_id):
 		draw_arc(s.x.pos*16,13,0,TAU*minf(1,s.task_time/0.65),16,Color("90ffe3"),1.8)
@@ -230,7 +231,8 @@ func actor(a,key):
 	draw_circle(Vector2.ZERO,9,Color("18243469"))
 	draw_set_transform(Vector2.ZERO)
 	var dest=Rect2(p-Vector2(width/2.0,width-7+(1 if not a.walk and sin(t*3)>0 else 0)),Vector2(width,width))
-	if mob and a.get("breed","") in ["moth","bell","warden"]: east.monster(a,p,c)
+	if mob and a.get("breed","")=="prism": preload("res://lore_art.gd").prism(self,a,p,c)
+	elif mob and a.get("breed","") in ["moth","bell","warden"]: east.monster(a,p,c)
 	else: draw_texture_rect_region(TEX[key],dest,Rect2(col*16,row*16,16,16),c)
 	if a.swing>0 and not mob:
 		var angle=a.look.angle()

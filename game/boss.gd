@@ -244,6 +244,7 @@ func support(g,id,dt):
 	if stance=="screen" and a.pos.distance_to(s.p.pos)>2.3:
 		g.move(a,g.map.step_to(a.pos,s.p.pos),dt*4.8)
 		return true
+	if stance!="screen" and (open(m) or s.clock<a.get("fracture",0.0)) and g.guild.apprentice.cast(g,id,m): return true
 	var range_=4.7 if id in ["mi","wu"] or stance=="screen" else 2.0
 	if not g.clear(a.pos,m.pos) or a.pos.distance_to(m.pos)>range_:
 		if g.near(m.pos,5.2) and stance!="screen":

@@ -70,3 +70,7 @@ git -C tmp/art/cc0 checkout 0476a561d5e6da477d5d2de2e738f0595754adbb -- Assets/N
 ## Phase 3.0 东境
 
 沿用已登记的角色、房屋、自然、水面与音效，没有新增第三方下载或运行时生成服务。城镇街砖与灯笼、林中瀑布与风轮、井梯地砖与晶簇、沉钟和铁甲卫等由本项目新增的像素绘制脚本构成。图块与场景层见 `game/reach_tiles.gd`、`game/reach_sprites.gd`、`game/reach_art.gd`，摆放和道路见 `game/reach_land.gd`。角色和交互按钮沿用原有像素倍率与独立中文文字层。
+
+## Phase 3.1 五系术典
+
+本阶段沿用原有像素素材与声音。冰锥、地脉、延迟落雷、裂地熔爆、回锋和剑气等效果使用 `game/spell_art.gd` 绘制。新法书、折光兽由 `game/lore_art.gd` 原创绘制。术典中的冰、土图标、装备和熟练度标记由 `game/hud.gd` 与 `game/codex.gd` 绘制。无新增第三方美术依赖。

@@ -121,8 +121,11 @@ func complete(g,id,job):
 		f.rounds[job]=s.market.season
 		f.tool=TOOLS[id]
 		f.rations+=1
+		g.study.profile(g,id).credit+=2
 		var goods=b.GOODS[mission]
-		b.remember(g,id,job,"用"+goods+"向岚铎换了口粮，"+("换上" if first else "修好")+f.tool,"smith",1)
+		var service="换上" if first else "修好"
+		b.remember(g,id,job,"用"+goods+"向岚铎换了口粮和 2 灯铢，"+service+f.tool,"smith",1)
+		f.mem.back().swap={"对方":"岚铎","交出":goods,"换回":"口粮 1 份、2 灯铢",service:f.tool}
 	elif job=="east_home":
 		f.trips+=1
 		f.xp+=2

@@ -1,0 +1,48 @@
+Godot desktop movie. Scripted touch input and local rules.
+Test driver SHA256 65d2ed507420d27656a2f030067ea619b0669f310cdba342907f3d3a1b4ba8ee
+tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe --path game --script tests/school31_run.gd --resolution 1280x720 --disable-vsync --fixed-fps 30 --quit-after 9500 --write-movie tmp\ph31\School.avi
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+supplies m01-lesson hp=100 xia=82 food=3 energy=100
+scene m01-lesson t=1.9 p=(41.36185, 118.1985) x=(42.0, 118.0) page=study_lessons
+supplies m02-share hp=100 xia=82 food=3 energy=100
+scene m02-share t=1.9 p=(41.36185, 118.1985) x=(42.0, 118.0) page=study_lessons
+supplies m03-book hp=100 xia=82 food=3 energy=100
+scene m03-book t=1.9 p=(41.36185, 118.1985) x=(42.0, 118.0) page=study_magic
+supplies m04-tutor hp=100 xia=82 food=3 energy=100
+scene m04-tutor t=17.2 p=(120.2715, 109.1745) x=(42.0, 118.0) page=way_tutor
+supplies m05-bind hp=100 xia=82 food=3 energy=100
+scene m05-bind t=17.3 p=(120.2715, 109.1745) x=(42.0, 118.0) page=study_magic
+supplies m07-scroll hp=100 xia=82 food=3 energy=100
+scene m07-scroll t=33.7 p=(109.8706, 71.60867) x=(36.91085, 119.6327) page=rune_ember
+supplies m08-mastery hp=100 xia=82 food=3 energy=100
+scene m08-mastery t=34.5 p=(109.8706, 71.60867) x=(35.70639, 119.1525) page=study_magic
+supplies m09-route hp=100 xia=82 food=3 energy=100
+scene m09-route t=34.6 p=(109.8706, 71.60867) x=(35.70639, 119.1525) page=map
+supplies m06-ice hp=100 xia=82 food=3 energy=76
+scene m06-ice t=34.9 p=(108.9732, 70.98122) x=(35.70639, 119.1525) page=
+supplies m10-lens hp=100 xia=82 food=3 energy=21
+scene m10-lens t=51.9 p=(127.3781, 59.86668) x=(85.24479, 119.0) page=study_gear
+supplies m11-swap hp=100 xia=82 food=3 energy=32
+scene m11-swap t=53.4 p=(127.3781, 59.86668) x=(87.56022, 118.0823) page=
+supplies m12-duel hp=100 xia=82 food=3 energy=9
+scene m12-duel t=69.8 p=(123.8683, 22.59237) x=(107.811, 79.18903) page=
+supplies m13-kit hp=100 xia=82 food=3 energy=9
+scene m13-kit t=70.9 p=(123.8683, 22.59237) x=(108.9782, 76.28796) page=study_gear
+Study route ["fire", "spike", "quake", "gale"] { "slots": { "weapon": "", "armor": "shell", "charm": "lens" }, "xp": { "spike": 3, "quake": 3, "fire": 3 }, "notes": ["fire", "gale"], "quick": ["spike", "quake", "fire", "gale"], "pin": "", "cycle": 0, "reads": ["ember", "reed", "sun"] } xia={ "slots": { "weapon": "", "armor": "", "charm": "" }, "xp": {  }, "notes": [], "skills": ["spike", "fire"], "credit": 3, "gear": [] } casts=9 hp=100
+PASS school route exchange, tutor, study, switching, prism, equipment and reload. frames=2964 shots=13
+--------------------------------------------------------------------------------
+Done recording movie at path: tmp\ph31\School.avi
+2965 frames at 30 FPS (movie length: 00:01:38:25), recorded in 00:01:01 (160% of real-time speed).
+CPU render time: 3.34 seconds (average: 1.13 ms/frame)
+GPU render time: 0.95 seconds (average: 0.32 ms/frame)
+Encoding time: 25.71 seconds (average: 8.67 ms/frame)
+--------------------------------------------------------------------------------
+
+ffmpeg -hide_banner -loglevel error -xerror -y -threads 3 -i tmp\ph31\School.avi -vcodec libx264 -threads 5 -preset veryfast -crf 20 -pix_fmt yuv420p -acodec aac -b:a 144k -movflags +faststart dist\Phase3.1\School.mp4
+ffmpeg -hide_banner -loglevel error -xerror -threads 5 -i dist\Phase3.1\School.mp4 -f null -
+PASS MP4 decode, A/V length, frame count, 13 PNGs.
+SHA256 f6c9795e4d784f8186002d5945f03607ca5cb63603245d789f10a8a162ce4bab  School.mp4

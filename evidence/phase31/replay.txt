@@ -1,0 +1,34 @@
+APK resource replay on desktop, no Android VM. 56f09dd415bb280e3fb403875263811c9284758c9d719488b5e27aca88b00b4e
+tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe --main-pack tmp\ph31\verify-pack.zip --script tests/school31_run.gd --fixed-fps 30 --resolution 1600x720 --disable-vsync --quit-after 9000 -- fast
+Exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+supplies m01-lesson hp=100 xia=82 food=3 energy=100
+scene m01-lesson t=1.9 p=(41.36185, 118.1985) x=(42.0, 118.0) page=study_lessons
+supplies m02-share hp=100 xia=82 food=3 energy=100
+scene m02-share t=1.9 p=(41.36185, 118.1985) x=(42.0, 118.0) page=study_lessons
+supplies m03-book hp=100 xia=82 food=3 energy=100
+scene m03-book t=1.9 p=(41.36185, 118.1985) x=(42.0, 118.0) page=study_magic
+supplies m04-tutor hp=100 xia=82 food=3 energy=100
+scene m04-tutor t=17.2 p=(120.2715, 109.1745) x=(42.0, 118.0) page=way_tutor
+supplies m05-bind hp=100 xia=82 food=3 energy=100
+scene m05-bind t=17.3 p=(120.2715, 109.1745) x=(42.0, 118.0) page=study_magic
+supplies m07-scroll hp=100 xia=82 food=3 energy=100
+scene m07-scroll t=33.8 p=(109.8706, 71.60867) x=(36.91085, 119.6327) page=rune_ember
+supplies m08-mastery hp=100 xia=82 food=3 energy=100
+scene m08-mastery t=34.6 p=(109.8706, 71.60867) x=(35.70639, 119.1525) page=study_magic
+supplies m09-route hp=100 xia=82 food=3 energy=100
+scene m09-route t=34.7 p=(109.8706, 71.60867) x=(35.70639, 119.1525) page=map
+supplies m06-ice hp=100 xia=82 food=3 energy=76
+scene m06-ice t=35.1 p=(108.9732, 70.98122) x=(35.70639, 119.1525) page=
+supplies m10-lens hp=100 xia=82 food=3 energy=21
+scene m10-lens t=52.0 p=(127.3781, 59.86668) x=(85.24479, 119.0) page=study_gear
+supplies m11-swap hp=100 xia=82 food=3 energy=32
+scene m11-swap t=53.6 p=(127.3781, 59.86668) x=(87.56022, 118.0823) page=
+supplies m12-duel hp=100 xia=82 food=3 energy=9
+scene m12-duel t=70.0 p=(123.9479, 22.68862) x=(108.1553, 79.08389) page=
+supplies m13-kit hp=100 xia=82 food=3 energy=9
+scene m13-kit t=71.1 p=(123.9479, 22.68862) x=(108.9833, 76.01313) page=study_gear
+Study route ["fire", "spike", "quake", "gale"] { "slots": { "weapon": "", "armor": "shell", "charm": "lens" }, "xp": { "spike": 3, "quake": 3, "fire": 3 }, "notes": ["fire", "gale"], "quick": ["spike", "quake", "fire", "gale"], "pin": "", "cycle": 0, "reads": ["ember", "reed", "sun"] } xia={ "slots": { "weapon": "", "armor": "", "charm": "" }, "xp": {  }, "notes": [], "skills": ["spike", "fire"], "credit": 3, "gear": [] } casts=9 hp=100
+PASS school route exchange, tutor, study, switching, prism, equipment and reload. frames=2964 shots=0

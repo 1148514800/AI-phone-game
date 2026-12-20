@@ -1,0 +1,10 @@
+{
+  "url": "https://api.deepseek.com/models",
+  "status": 200,
+  "elapsed_ms": 122,
+  "utc": "2026-12-20T09:43:56.366496+00:00",
+  "models": [
+    "deepseek-flash",
+    "deepseek-v4-pro"
+  ]
+}

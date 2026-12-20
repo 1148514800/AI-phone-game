@@ -1,0 +1,149 @@
+2026-12-20T18:11:54.035+08:00 emu avd name
+2026-12-20T18:11:54.050+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T18:11:54.050+08:00 shell getprop ro.kernel.qemu
+2026-12-20T18:11:54.518+08:00 exit 0 1
+2026-12-20T18:11:54.518+08:00 shell getprop ro.build.version.sdk
+2026-12-20T18:11:54.930+08:00 exit 0 24
+2026-12-20T18:11:54.930+08:00 shell am force-stop org.mountaintraveler.snowgarden.phase2
+2026-12-20T18:12:04.544+08:00 exit 0
+2026-12-20T18:12:04.544+08:00 emu avd name
+2026-12-20T18:12:04.563+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T18:12:04.563+08:00 shell getprop ro.kernel.qemu
+2026-12-20T18:12:05.446+08:00 exit 0 1
+2026-12-20T18:12:05.446+08:00 shell getprop ro.build.version.sdk
+2026-12-20T18:12:05.924+08:00 exit 0 24
+2026-12-20T18:12:05.925+08:00 shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+2026-12-20T18:12:13.766+08:00 exit 0 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 4018
+
+TotalTime: 4018
+
+WaitTime: 4224
+
+Complete
+2026-12-20T18:12:31.767+08:00 exec-out screencap -p 01-launch.png
+2026-12-20T18:12:33.273+08:00 image 01-launch.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T18:12:36.275+08:00 exec-out screencap -p 01-launch-2.png
+2026-12-20T18:12:37.807+08:00 image 01-launch-2.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T18:12:40.807+08:00 exec-out screencap -p 01-launch-3.png
+2026-12-20T18:12:42.377+08:00 image 01-launch-3.png (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f
+2026-12-20T18:12:45.378+08:00 exec-out screencap -p 01-launch-4.png
+2026-12-20T18:12:47.176+08:00 image 01-launch-4.png (768, 432) 69336 9fa45cca44600044fdc4909bd0cdc6833bd204d1a91bc48667e21fdaf1f12656
+2026-12-20T18:12:47.177+08:00 exec-out screencap -p 34-pause.png
+2026-12-20T18:12:48.945+08:00 image 34-pause.png (768, 432) 69336 9fa45cca44600044fdc4909bd0cdc6833bd204d1a91bc48667e21fdaf1f12656
+2026-12-20T18:12:49.038+08:00 emu avd name
+2026-12-20T18:12:49.056+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T18:12:49.056+08:00 shell getprop ro.kernel.qemu
+2026-12-20T18:12:49.634+08:00 exit 0 1
+2026-12-20T18:12:49.635+08:00 shell getprop ro.build.version.sdk
+2026-12-20T18:12:50.114+08:00 exit 0 24
+2026-12-20T18:12:50.123+08:00 Path observe
+2026-12-20T18:12:50.123+08:00 Planned tap 542 349 35-resumed
+2026-12-20T18:12:50.123+08:00 Android console touch slot 0 landscape 542 349 35-resumed
+2026-12-20T18:12:50.123+08:00 emu event send 3:47:0 3:57:1 3:53:6234 3:54:23155 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T18:12:50.141+08:00 exit 0 OK
+2026-12-20T18:12:50.591+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T18:12:50.608+08:00 exit 0 OK
+2026-12-20T18:12:51.809+08:00 exec-out screencap -p 35-resumed.png
+2026-12-20T18:12:53.741+08:00 image 35-resumed.png (768, 432) 109230 88bd4a014c7a6db0a692c87dbb2187fb4b58c4fbd51c7070bf344d6c1f9541ab
+2026-12-20T18:12:53.741+08:00 Planned tap 60 145 36-codex
+2026-12-20T18:12:53.741+08:00 Android console touch slot 0 landscape 60 145 36-codex
+2026-12-20T18:12:53.741+08:00 emu event send 3:47:0 3:57:1 3:53:21743 3:54:2563 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T18:12:53.760+08:00 exit 0 OK
+2026-12-20T18:12:54.211+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T18:12:54.230+08:00 exit 0 OK
+2026-12-20T18:12:55.430+08:00 exec-out screencap -p 36-codex.png
+2026-12-20T18:12:57.256+08:00 image 36-codex.png (768, 432) 93571 e33cb70781de688497e0b658ea9a8d5c77e84e3b9286f7380f4b09d746dfffbf
+2026-12-20T18:12:57.256+08:00 Planned tap 130 362 37-quake
+2026-12-20T18:12:57.256+08:00 Android console touch slot 0 landscape 130 362 37-quake
+2026-12-20T18:12:57.256+08:00 emu event send 3:47:0 3:57:1 3:53:5246 3:54:5554 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T18:12:57.275+08:00 exit 0 OK
+2026-12-20T18:12:57.725+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T18:12:57.744+08:00 exit 0 OK
+2026-12-20T18:12:58.945+08:00 exec-out screencap -p 37-quake.png
+2026-12-20T18:13:00.823+08:00 image 37-quake.png (768, 432) 88839 09229031512dc9c20845c715297554217a41170d51dad6ab749734860bbd4e76
+2026-12-20T18:13:00.823+08:00 Planned tap 697 57 38-guild
+2026-12-20T18:13:00.823+08:00 Android console touch slot 0 landscape 697 57 38-guild
+2026-12-20T18:13:00.823+08:00 emu event send 3:47:0 3:57:1 3:53:28434 3:54:29777 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T18:13:00.844+08:00 exit 0 OK
+2026-12-20T18:13:01.295+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T18:13:01.314+08:00 exit 0 OK
+2026-12-20T18:13:02.515+08:00 exec-out screencap -p 38-guild.png
+2026-12-20T18:13:04.331+08:00 image 38-guild.png (768, 432) 109168 7a99b83e382164b9f654c7d08a196b4726b126368b487d4f3b2a919bf1d1efbd
+2026-12-20T18:13:04.331+08:00 Planned tap 70 86 39-shi
+2026-12-20T18:13:04.331+08:00 Android console touch slot 0 landscape 70 86 39-shi
+2026-12-20T18:13:04.331+08:00 emu event send 3:47:0 3:57:1 3:53:26229 3:54:2990 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T18:13:04.350+08:00 exit 0 OK
+2026-12-20T18:13:04.801+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T18:13:04.821+08:00 exit 0 OK
+2026-12-20T18:13:06.021+08:00 exec-out screencap -p 39-shi.png
+2026-12-20T18:13:07.838+08:00 image 39-shi.png (768, 432) 95715 162d153a1aea28849ccd94f99706f4db17d3407b4f3adfa4570eaff20a53b6bf
+2026-12-20T18:13:14.640+08:00 emu avd name
+2026-12-20T18:13:14.657+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T18:13:14.657+08:00 shell getprop ro.kernel.qemu
+2026-12-20T18:13:15.250+08:00 exit 0 1
+2026-12-20T18:13:15.250+08:00 shell getprop ro.build.version.sdk
+2026-12-20T18:13:16.004+08:00 exit 0 24
+2026-12-20T18:13:16.005+08:00 Android console touch slot 0 landscape 501 349 40-no-repeat
+2026-12-20T18:13:16.005+08:00 emu event send 3:47:0 3:57:1 3:53:6234 3:54:21403 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T18:13:16.022+08:00 exit 0 OK
+2026-12-20T18:13:16.472+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T18:13:16.489+08:00 exit 0 OK
+2026-12-20T18:13:17.690+08:00 exec-out screencap -p 40-no-repeat.png
+2026-12-20T18:13:20.771+08:00 image 40-no-repeat.png (768, 432) 70644 b9d6e5ee5c127e22fba1e0deda291df38699f33fd976539961398cfe0e35a1c6
+2026-12-20T18:13:20.771+08:00 Android console touch slot 0 landscape 264 285 41-no-repeat-teach
+2026-12-20T18:13:20.771+08:00 emu event send 3:47:0 3:57:1 3:53:11100 3:54:11278 3:58:600 3:48:4 3:49:4 0:0:0
+2026-12-20T18:13:20.789+08:00 exit 0 OK
+2026-12-20T18:13:21.240+08:00 emu event send 3:47:0 3:57:-1 0:0:0
+2026-12-20T18:13:21.259+08:00 exit 0 OK
+2026-12-20T18:13:22.460+08:00 exec-out screencap -p 41-no-repeat-teach.png
+2026-12-20T18:13:24.509+08:00 image 41-no-repeat-teach.png (768, 432) 72011 b9fe8db382dd76155cc5f491c0315c96527a2e798b7ff4ce96b28c72f452d158
+2026-12-20T18:13:24.654+08:00 emu avd name
+2026-12-20T18:13:24.670+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T18:13:24.670+08:00 shell getprop ro.kernel.qemu
+2026-12-20T18:13:25.194+08:00 exit 0 1
+2026-12-20T18:13:25.194+08:00 shell getprop ro.build.version.sdk
+2026-12-20T18:13:25.664+08:00 exit 0 24
+2026-12-20T18:13:25.665+08:00 logcat -d -v threadtime -s godot Godot AndroidRuntime:E ActivityManager:E
+2026-12-20T18:14:16.251+08:00 exit 0
+2026-12-20T18:14:16.252+08:00 Game process IDs by engine startup ['2309', '2569', '3011']
+2026-12-20T18:14:16.252+08:00 Android crash tags by process []
+2026-12-20T18:14:16.252+08:00 Engine error markers 0
+2026-12-20T18:14:16.252+08:00 Game ANR markers 0
+2026-12-20T18:14:16.252+08:00 Game crash markers 0
+2026-12-20T18:14:59.835+08:00 emu avd name
+2026-12-20T18:15:00.009+08:00 exit 0 Sorrel
+
+
+OK
+2026-12-20T18:15:00.009+08:00 shell getprop ro.kernel.qemu
+2026-12-20T18:15:02.307+08:00 exit 0 1
+2026-12-20T18:15:02.307+08:00 shell getprop ro.build.version.sdk
+2026-12-20T18:15:05.750+08:00 exit 0 24
+2026-12-20T18:15:05.751+08:00 shell am force-stop org.mountaintraveler.snowgarden.phase2
+2026-12-20T18:15:20.720+08:00 exit 0
+2026-12-20T18:15:20.720+08:00 emu kill
+2026-12-20T18:15:20.742+08:00 exit 0 OK: killing emulator, bye bye
+
+
+OK

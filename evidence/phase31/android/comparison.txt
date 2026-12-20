@@ -1,0 +1,54 @@
+Pause screens byte identical baseline\02-pause.png release\02-pause.png True
+Different pixels 0 of 331776
+Pause panel rectangle (124,44)-(643,386) pixels identical True
+28-before-dash.png -> 29-dash-stick.png background drift px -21 1 normalized correlation 0.8488 zero-offset 0.1814 overlap pixels 86949
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.73 -0.03
+29-dash-stick.png -> 29-dash-both.png background drift px -74 4 normalized correlation 0.764 zero-offset 0.0104 overlap pixels 64858
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 2.57 -0.14
+29-dash-both.png -> 29-dash-up.png background drift px -20 0 normalized correlation 0.7044 zero-offset 0.2346 overlap pixels 87912
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.69 0.0
+29-dash-up.png -> 29-dash-still.png background drift px 0 0 normalized correlation 0.9489 zero-offset 0.9489 overlap pixels 95932
+Camera follows player with 48 units per tile @1280x720. Approx. player delta tiles 0.0 0.0
+Pause screens byte identical route\30-pause.png return\34-pause.png False
+Different pixels 2799 of 331776
+Pause panel rectangle (124,44)-(643,386) pixels identical False
+Bounds x 19 767 y 56 430
+ce1a84fcbaf9bdc26052ecb0189774220f2b3dc08d901af7cf6dc8c96ec1bfb9  baseline/02-pause.png
+8809dfbc21dc68868e66af7580190207b633d2c845ec1ed49276c6bf59889475  interaction/18-shi.png
+493db6c6a6e50be78977d075fdd4c76dfefef6b4a31c5d15c36ab156433ffc23  interaction/19-ask.png
+a7886e544de525397a26dfda4c4c5bd088910284f500570047a0e4364454a17d  interaction/20-learn.png
+0088d60e798c70f5c780eb3114f268b2aae7681899ba7ce4481ae7297ab11957  interaction/21-exchange.png
+681e07e75060382bca7f36910456dfabd3406fe900cd2670995ff640c53e988c  interaction/22-teach.png
+0a559e00e8b8467d46f4b181f95790aefad122e6df7d8ff96a4db8a54b9fe81b  interaction/23-book.png
+43dd65c813beb28cea8048dc84b7c6d351ab9d24a5f2172d0a826b6787f4983d  interaction/25-slot.png
+e862acd1d4b90b79df8b9760a00ac1fb089c4f60d83790b5d40c7822769cbca1  interaction/26-field.png
+f4d20c7dfc22865647701f60b2ae13194726275105f1af194fbd538623980d41  interaction/27-trust.png
+ce1a84fcbaf9bdc26052ecb0189774220f2b3dc08d901af7cf6dc8c96ec1bfb9  release/02-pause.png
+5b591c9df981f6020155f258e963b0fca2ec62a51dec4b8b6f6ec9d8a9ca8306  release/03-guild.png
+cc2b73f64ce6c1a43a29f621a5d31e4b5522818be4a0e7eeb6efec16586b2077  release/04-fire.png
+e21f0b8534b0ffad8563f1d88454ebbee882c912c066f864a071c030d7e3c56d  release/05-spike.png
+517e0c3169bce855dd21b285dbd1b9b1c77eef1163a9f97b5a4802d8bf5c42cf  release/06-bolt.png
+8ba44ea782de8277d12fe1465b04b12c53e85267dcf6b14bf4f43bcd7d9daf41  release/07-gale.png
+a85f366423c11ccf248124d7b0150e2d4974453e90615a06d98176ed8d5630fa  release/08-quake.png
+064252b2d697aa5f2dbd44d2731e93e5aacb0211e5093cf4c65e7fd940247e5d  release/09-weapon.png
+5090bf5d67cd14a7dbe3c3e05ab936c24f434de99b2ca953d64013b889664c1e  release/10-arc.png
+13f58948110478d85d3cea72dc0fed17c12fe405f8558b93ec33c68dc524a7a0  release/11-guard.png
+e72913b8051019256cfb7c62cff48d67162c031d88a2fa0e6ebcf0310d515c87  release/12-shell.png
+403187da48a33c5fec5c51ac5e70aa64c1344b24599d4e6f27d16963d3d9dbed  release/13-lens.png
+b1600568ca2924a98c3dd9ebb37156c391ae76340bdfd3223aecf721f0bbb0c5  release/14-trail.png
+eedbfc9565a63122f57b99325f1fa9cf6fbb5dcf9cb74d557661b19fd0eeaa78  release/16-pin.png
+cc197e1e260eaf02003c1a8c55fb6313d816f652d3d7451f21daa4d9cfa14ff5  release/17-pinned.png
+9fa45cca44600044fdc4909bd0cdc6833bd204d1a91bc48667e21fdaf1f12656  return/34-pause.png
+88bd4a014c7a6db0a692c87dbb2187fb4b58c4fbd51c7070bf344d6c1f9541ab  return/35-resumed.png
+e33cb70781de688497e0b658ea9a8d5c77e84e3b9286f7380f4b09d746dfffbf  return/36-codex.png
+09229031512dc9c20845c715297554217a41170d51dad6ab749734860bbd4e76  return/37-quake.png
+7a99b83e382164b9f654c7d08a196b4726b126368b487d4f3b2a919bf1d1efbd  return/38-guild.png
+162d153a1aea28849ccd94f99706f4db17d3407b4f3adfa4570eaff20a53b6bf  return/39-shi.png
+b9d6e5ee5c127e22fba1e0deda291df38699f33fd976539961398cfe0e35a1c6  return/40-no-repeat.png
+b9fe8db382dd76155cc5f491c0315c96527a2e798b7ff4ce96b28c72f452d158  return/41-no-repeat-teach.png
+41f95b7f21f0603c4a5e874ae02fc9165ae9b1285bc5f94039ba4a7ed7fdd03f  route/28-before-dash.png
+dbdd50430be4cbd32503b662b18f2ea5b1cfc75049d2074eb91f1f866984716a  route/29-dash-both.png
+9f66d94c586724023fcbc462a18dcd63ea8cd2f671e3834ae790b002d2e11c3b  route/29-dash-stick.png
+77d49d803fa949abdbb2a0b1863cf968f88b388100d32dca76fe9658e306dda0  route/29-dash-still.png
+7d093eb8de7d92631968b65e7f0fcc76a1e5e386f7bba33ab429461655f3afcd  route/29-dash-up.png
+6b45c9fdc2fcee4d1c0f2ab51a62d2e3f31e14a276c391e7782a9d28434eef86  route/30-pause.png

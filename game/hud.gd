@@ -1,6 +1,6 @@
 extends Node2D
 const Valley=preload("res://valley.gd")
-const MAGIC={"fire":["火球",Color("af392a")],"bolt":["连雷",Color("5145a4")],"gale":["风刃",Color("14796d")]}
+const MAGIC={"spike":["冰锥",Color("2c7599")],"quake":["地脉",Color("97582d")],"fire":["火球",Color("af392a")],"bolt":["连雷",Color("5145a4")],"gale":["风刃",Color("14796d")]}
 var route_cache=[]
 var route_time=-1.0
 var route_goal=Vector2.ZERO
@@ -76,6 +76,18 @@ func icon(at,id,k=1.0,c=PAPER):
 			for i in 3:
 				var y=(i-1)*11
 				line([Vector2(-18+4*i,y+5),Vector2(3,y),Vector2(18-i*3,y-8)],Color("b0ffe0"),5)
+		"spike":
+			for i in range(-1,2):
+				var tip=Vector2(i*19,abs(i)*7-24)
+				var base=Vector2(i*8,17)
+				draw_colored_polygon(PackedVector2Array([tip,base-Vector2(7,5),base+Vector2(0,4),base+Vector2(7,-5)]),Color("abf4ff"))
+				draw_line(tip,base,Color.WHITE,2)
+		"quake":
+			for i in range(-1,2):
+				var x=i*14
+				var h=-22+abs(i)*12
+				draw_colored_polygon(PackedVector2Array([Vector2(x-6,12),Vector2(x-5,h+5),Vector2(x+2,h),Vector2(x+6,h+6),Vector2(x+5,12)]),Color("ffd67f"))
+			line([Vector2(-20,15),Vector2(-4,15),Vector2(0,20),Vector2(6,15),Vector2(20,15)],Color("fff5d4"),3)
 		"water":
 			draw_colored_polygon(PackedVector2Array([Vector2(0,-21),Vector2(-12,1),Vector2(12,1)]),c)
 			draw_circle(Vector2(0,6),13,c,true,-1,true)
@@ -158,7 +170,7 @@ func _draw():
 		overlay()
 		g.radio.draw(self)
 	else: dialog()
-	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["pause","desk","invite","exchange"] or game.page.begins_with("way_")):
+	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["pause","desk","invite","exchange"] or game.page.begins_with("way_") or game.page.begins_with("study_") or game.page.begins_with("folk_")):
 		var width=minf(size.x-60,minf(820,maxf(300,font.get_string_size(game.message,0,-1,22).x+64)))
 		var z=Vector2(center.x,134) if game.page=="" else Vector2(center.x,39)
 		if game.page=="" and g.combat.boss.nearby(g)!=null: z.y=210
@@ -170,6 +182,7 @@ func _draw():
 func guidance():
 	if s.meal_cd<=0 and s.food>0 and (s.energy<24 or s.p.hp<47): return "点干粮同时恢复生命和精力"
 	var mode=game.atlas.kind(g)
+	if mode=="study": return "到达后点金色按钮 · 多个目标可切换"
 	if mode=="east": return g.reach.hint(g)
 	if s.market.team!="" and g.guild.actor(s,s.market.team).hp<=0: return "靠近"+g.guild.tag(s.market.team)+"救援，或在手记中撤回"
 	if mode=="team": return "跟上队友，协助清敌，回到柜台领口粮" if s.folk[s.market.team].jobs else "同行中 · 可在行旅图选择目的地"
@@ -181,7 +194,7 @@ func guidance():
 	if not s.get("moved") and not s.joined and s.market.team=="" and not s.paid and p.distance_to(g.HOME)<0.8:
 		return "左手拖动，向右上走到夏芒身边"
 	if not s.joined and s.market.team=="" and not s.get("solo",false) and not s.sample and g.in_reach(s.x.pos,2.4):
-		return "点金色的「夏芒」，也可以独自北行"
+		return "点夏芒可互学魔法，也可以独自北行"
 	if gate!=null and gate.hp>0 and p.y>=109 and g.in_reach(gate.pos,7.8):
 		return "点火球自动瞄准，亮红线时向侧面闪避"
 	if not s.done.has("storm") and p.y<102 and p.y>=96 and g.near(Valley.POINTS.storm[0],6):
@@ -206,12 +219,13 @@ func route(goal):
 func spell_key(at,id):
 	var data=MAGIC[id]
 	var ready=s.spell_cd<=0.01 and s.energy>=g.combat.cost(g,id)
-	var r=53 if id=="fire" else 46
+	var r=50 if id=="fire" else 46
 	if ready and id=="fire" and p.y>=109 and g.enemy(p,8)!=null:
 		draw_arc(at,r+6+sin(time*5)*3,0,TAU,42,GOLD,4,true)
 	round_btn(at,r,id,data[1],1.08,not ready)
 	if s.spell_cd>0:
 		draw_arc(at,r-1,-PI/2,-PI/2+TAU*(1-s.spell_cd/s.spell_total),40,GOLD,5)
+	if g.study.advanced(g,"player",id): draw_arc(at,r+2,0,TAU,40,GOLD,3,true)
 	text(at+Vector2(0,r-15),data[0]+" "+str(g.combat.cost(g,id)),16,PAPER,true,true)
 
 func vitals():
@@ -241,6 +255,7 @@ func overlay():
 		avatar(Vector2(safe+35,144),game.board.FACES[name_],leader.hp,108 if name_=="shi" else 82 if name_=="xia" else 90,g.guild.tag(name_)+(" · 领路" if s.folk[name_].jobs else " · 同行"),true)
 	else: avatar(Vector2(safe+35,144),XIA,s.x.hp,82,"夏芒 · "+(MODES.get(s.mode,"同行") if s.joined else "在外" if s.folk.xia.jobs.size() else "邀约"),true)
 	if game.ai.party_busy(): button(Vector2(safe+102,242),201,"取消协商","cancel",false,57)
+	else: button(Vector2(safe+64,241),128,"术典","study_magic",false,58)
 	var top=Vector2(center.x,54)
 	box(Rect2(top-Vector2(202,38),Vector2(404,78)),Color("102a35e8"),20,Color("fcdb904d"))
 	var label=game.atlas.kind(g)
@@ -293,15 +308,17 @@ func overlay():
 	round_btn(a,66,"attack",RUST,1.32,game.held>=0)
 	round_btn(a+Vector2(-141,21),47,"dash",PANEL,1,s.dodge>0)
 	if s.dodge>0: draw_arc(a+Vector2(-141,21),47,-PI/2,-PI/2+TAU*s.dodge/(0.82 if s.field_kit else 1.2),36,GOLD,5)
-	spell_key(a+Vector2(-11,-137),"fire")
-	if "bolt" in s.skills: spell_key(a+Vector2(-131,-103),"bolt")
-	if "gale" in s.skills: spell_key(a+Vector2(-243,-72),"gale")
+	if s.study.quick.size()!=s.skills.size(): g.study.normalize(g)
+	var offsets=[Vector2(-11,-137),Vector2(-131,-103),Vector2(-243,-72)]
+	var bar=g.study.bar(g)
+	for k in bar.size(): spell_key(a+offsets[k],bar[k])
+	if s.study.quick.size()>3: button(a+Vector2(-253,-177),118,"换页 Ⅱ" if g.study.alternate else "换页 Ⅰ","study_next",false,60)
 	var index=g.ford_index()
 	var vent=g.in_reach(Valley.POINTS.vent[0],3.5) and not s.sample
 	var wet=g.enemy(p,7 if s.upgrade=="water" else 5,true)
 	if index>=0 or vent or (p.y<106 and g.enemy(p,7)!=null):
 		var ice=(s.trough.has(index) and not s.ice.has(index)) if index>=0 else (s.get("primed",false) if vent else wet!=null)
-		var at=a+Vector2(-132,-216 if "bolt" in s.skills else -102)
+		var at=a+Vector2(-132,-216 if s.study.quick.size()>=2 else -102)
 		round_btn(at,45,"ice" if ice else "water",Color("4677a0") if ice else Color("1f808b"))
 		text(at+Vector2(0,30),"霜结" if ice else "引水",16,PAPER,true,true)
 		for i in 3: draw_circle(at+Vector2(-11+i*11,-32),3.4,Color.WHITE if i<s.water else INK)
@@ -344,14 +361,17 @@ func title_screen():
 	var shade=Color(0.008,0.084,0.125,0.7)
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	var at=Vector2(maxf(264,size.x*0.2),center.y)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     3 . 0",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     3 . 1",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
-	text(at+Vector2(0,12),"—   灯 河 与 沉 钟   —",27,GOLD,true,true)
+	text(at+Vector2(0,12),"—   五 系 术 典   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"北上寻找山泉，或向东探访灯河镇。",20,PAPER,true,true)
 	button(at+Vector2(0,151),320,"北上  ·  盛夏的雪园","begin",true,72)
 	button(at+Vector2(0,235),320,"东行  ·  灯河镇","begin_east",false,69)
 
 func dialog():
+	if game.page in ["study_magic","study_gear"]:
+		game.tome.draw(self)
+		return
 	if game.page=="network":
 		game.link.draw(self)
 		return
@@ -406,6 +426,7 @@ func dialog():
 		button(origin+Vector2(40+width*(0.5+i%3),height-67-(rows-1-int(i/3))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
+	if id=="study_lessons" or id.begins_with("rune_"): return game.tome.copy(g,id)
 	if id.begins_with("way_"): return g.reach.book.copy(g,id)
 	if id.begins_with("garden_"): return g.chapter.copy(g,id)
 	if id.begins_with("folk_") or id=="quests": return game.board.copy(g,id)
@@ -426,7 +447,7 @@ func copy(id):
 			if g.council.blocked(g,"xia"): return ["夏芒",["现在先让我歇会儿，稍后再商量吧。"],[["好","close",1]]]
 			if s.paid: return ["夏芒",["新悬赏贴出来了。要不要再走一趟？"],[["独行","close"],["结伴探索","join",1]]]
 			if s.sample: return ["夏芒",["先去柜台交接霜晶吧，下趟记得叫上我。"],[["好","close",1]]]
-			return ["夏芒   /   勘察学徒",["“泉水断了，我想顺着水管去找原因。”","“你会用火吧？帮我赶走北门那头兽！”","",("约好一起署名" if game.share else "约好把样本交给驿站")+"   ·   生命 %d 时提醒撤退"%game.limit],[["调整约定","pact"],["独自出发","solo"],["一起出发","join",1]]]
+			return ["夏芒   /   勘察学徒",["“泉水断了，我想顺着水管去找原因。”","“你会用火吧？帮我赶走北门那头兽！”","",("约好一起署名" if game.share else "约好把样本交给驿站")+"   ·   生命 %d 时提醒撤退"%game.limit],[["调整约定","pact"],["独自出发","solo"],["一起出发","join",1],["和夏芒互学魔法","study_peer_xia"]]]
 		"pact":
 			return ["出发约定",["共同署名，夏芒保管霜晶。留给驿站，则由柜台保管。","谁的体力先降到约定值，夏芒都会提醒。"],[["共同署名" if game.share else "留给驿站","pledge"],["撤退线 · "+str(game.limit),"limit"],["约好了","invite",1]]]
 		"team":

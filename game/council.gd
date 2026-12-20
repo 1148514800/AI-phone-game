@@ -44,7 +44,7 @@ func priority(g,id):
 		return 5 if f.stance not in ["break","screen"] else 0
 	# Make a high-level choice at departure. A long road and its intermediate
 	# stops do not generate extra automatic requests off screen.
-	if b.distant(g,id) or (f.mission in b.roam.MISSIONS and not party): return 0
+	if b.distant(g,id) or (not party and (f.mission in b.roam.MISSIONS or f.mission in b.apprentice.ACTIONS)): return 0
 	if not f.jobs or f.work>0 or f.stance!="" or f.jobs[0] in ["pair","meet","aid","cook","sleep","buy","remedy","supplies","report"]: return 0
 	var far=a.pos.distance_to(b.route(g,id))
 	if far<15: return 0
@@ -115,18 +115,32 @@ func can_invite(g,id):
 	return true
 
 func routes(g,id,opts):
-	# Both solo and shared variants must still be possible on arrival of the reply.
-	if not can_invite(g,id): return
+	# Leave space for a real invitation AND its solo route. Never turn a
+	# purchase, a lesson or a research job into a shared exploration.
+	var b=g.guild
 	var choices=opts.keys()
-	var eastern=choices.filter(func(k):return k in g.guild.roam.MISSIONS)
-	if eastern and choices.size()>5:
-		choices.erase(eastern.front())
-		choices.push_front(eastern.front())
-	for key in choices:
-		if key not in ["forage","survey","seed","pipe","note","botany","garden","bridge","watch","supply"] and key not in g.guild.roam.MISSIONS: continue
-		if id!="tao" and not g.guild.affordable(g.s.folk[id],key): continue
+	var eastern=choices.filter(func(k):return k in b.roam.MISSIONS)
+	var books=choices.filter(func(k):return k in b.apprentice.BOOKS)
+	var invite=can_invite(g,id)
+	var priority=books.slice(0,1)+eastern.slice(0,1) if invite else []
+	if invite and id in ["shi","mi"] and not opts.has("talk"):
+		for key in (["forage","survey"] if id=="shi" else ["forage"]):
+			if key in opts and b.affordable(g.s.folk[id],key): priority.append(key)
+	var others=choices.filter(func(k):return k in b.ROUTES and k not in priority and k not in eastern)
+	# Keep at least the first available lesson, research or equipment goal
+	# when four shared variants compete with the ten-option protocol limit.
+	var study=others.filter(func(k):return k in b.apprentice.ACTIONS)
+	if study:
+		others.erase(study.front())
+		others.push_front(study.front())
+	while opts.size()+priority.size()>10 and others:
+		opts.erase(others.pop_back())
+	if not invite: return
+	for key in priority+choices:
+		if key not in opts or key not in ["forage","survey","seed","pipe","note","botany","garden","bridge","watch","supply"] and key not in eastern and key not in books: continue
+		if id!="tao" and not b.affordable(g.s.folk[id],key): continue
 		if opts.size()>=10: break
-		opts["invite_"+key]="先当面邀旅人，再"+g.guild.ROUTES[key]+"。被拒仍可独行"
+		opts["invite_"+key]="先当面邀旅人，再"+b.ROUTES[key]+"。被拒仍可独行"
 
 func start_meet(g,id):
 	var f=g.s.folk[id]
@@ -138,13 +152,96 @@ func start_meet(g,id):
 	f.stuck=0.0
 	g.guild.remember(g,id,"detour","前往旅人身旁，邀请同行")
 
-func ask_trade(line):
-	return "岚铎" in line or "铁匠" in line or "交易" in line or "换了" in line or "铁铺" in line
+const SMITH=["岚铎","铁匠","铁铺"]
+const TRADING=["交易","换了","换取","换来","交换","换过","换到","换的","换什么","换口粮","换干粮","买了","卖了","换回","交出","花了","学费","铃禾"]
 
-func last_trade(f):
+func mentions(line,words):
+	return words.any(func(word):return word in line)
+
+func ask_trade(line):
+	return mentions(line,SMITH) or mentions(line,TRADING)
+
+func event_source(e):
+	# Old barter entries for the seed use the player's viewpoint. Never
+	# quote that text as a first-person acquisition by the merchant.
+	return "旅人视角" if e.key=="deal" and e.get("who","") in ["mi","wu"] and not e.has("swap") else e.source
+
+func event_line(e):
+	return "%ds %s · %s"%[e.time,event_source(e),e.result]
+
+func is_trade(e):
+	return e.key in ["east_market","deal","buy","sell","trade"] or e.has("swap")
+
+func exchange(g,id,line):
+	# Search newest first within the requested counterparty and purpose.
+	# Old saves have the result but no structured swap. Preserve it verbatim.
+	var b=g.guild
+	var f=g.s.folk[id]
+	var peer=""
+	if mentions(line,SMITH): peer="岚铎"
+	elif "铃禾" in line: peer="铃禾"
+	elif mentions(line,["和我","跟我","给我","向我","我们俩"]): peer="旅人"
+	else:
+		for who in b.IDS:
+			if who!=id and b.tag(who) in line: peer=b.tag(who)
+	var meals="换" in line and mentions(line,["口粮","干粮","行粮"])
 	for i in range(f.mem.size()-1,-1,-1):
-		if f.mem[i].key=="east_market": return f.mem[i].result
-	return ""
+		var e=f.mem[i]
+		if not is_trade(e): continue
+		var swap=e.get("swap",{})
+		if not swap is Dictionary: continue
+		var other=swap.get("对方",b.tag(e.peer))
+		if peer!="" and peer!=other: continue
+		if meals and e.key not in ["east_market","buy","sell"]: continue
+		return e
+	return {}
+
+func memories(g,id,line,status):
+	var b=g.guild
+	var f=g.s.folk[id]
+	var rows=[]
+	var recalled=[]
+	var trade=ask_trade(line)
+	if trade:
+		# Don't also surface an earlier transaction under recent outcomes.
+		status.recent_outcomes=f.mem.slice(-3).filter(func(e):return not is_trade(e)).map(event_line)
+		var e=exchange(g,id,line)
+		if not e.is_empty():
+			status.last_trade=("旅人视角 · " if event_source(e)=="旅人视角" else "")+e.result
+			if e.get("swap") is Dictionary: status.exchange=e.swap.duplicate()
+			recalled.append(event_line(e))
+		else: status.exchange={"记录":"无匹配交易"}
+	var people=[]
+	for peer in b.IDS+["smith","tutor"]:
+		if peer!=id and b.tag(peer) in line:
+			people.append(peer)
+			status.bonds[b.tag(peer)]=f.trust.get(peer,0)
+	var social=mentions(line,["结伴","组队","搭伙","同伴","同行","队友","信任","关系"])
+	var lesson=mentions(line,["教","学会","传授","传习","请教","心得"])
+	var items=[]
+	if line!="":
+		for item in b.GOODS.values()+g.study.NAMES.values()+g.study.FORMS.values()+g.study.GEAR.values()+["矿石","口粮","教会","传授"]:
+			if item in line: items.append(item)
+	for e in f.mem:
+		if trade and is_trade(e): continue
+		var label=b.LABEL.get(e.key,"")
+		var rank=e.weight+int(e.key==f.mission)*4+int(e.peer=="player")*2
+		if e.peer in people: rank+=10
+		if items and mentions(e.result,items): rank+=10
+		if lesson and e.key=="lesson": rank+=15
+		if social and e.key in ["pair","share","join","leave","team","passed"]: rank+=12
+		if label!="" and (label in line or label.right(2) in line): rank+=10
+		rows.append([rank,e])
+	rows.sort_custom(func(a,b_):return a[0]>b_[0] if a[0]!=b_[0] else a[1].serial>b_[1].serial)
+	var seen={}
+	for row in rows:
+		var e=row[1]
+		if e.key in seen: continue
+		seen[e.key]=true
+		var entry=event_line(e)
+		if entry not in status.recent_outcomes: recalled.append(entry)
+		if recalled.size()>=4: break
+	return recalled
 
 func detail(g,id,kind,message):
 	var b=g.guild
@@ -155,7 +252,9 @@ func detail(g,id,kind,message):
 		var base=b.context(g,id)
 		if base.is_empty(): return {}
 		routes(g,id,base.options)
-		base.status.merge(situation(g,id))
+		base.status.erase("knows")
+		base.status.merge(situation(g,id),true)
+		base.memories=memories(g,id,"",base.status)
 		return base
 	var f=s.folk[id]
 	var a=b.actor(s,id)
@@ -167,7 +266,6 @@ func detail(g,id,kind,message):
 	var ready=not blocked(g,id) and not f.lost and a.hp>0
 	if ready and idle and (s.clock>=f.at or (f.trips>0 and s.clock+14>f.at) or kind=="chat"):
 		opts.merge(b.options(g,id))
-		if kind=="field": routes(g,id,opts)
 	if ready and party and (kind=="chat" or (g.combat.boss.nearby(g)!=null and g.party.together(g,6))):
 		opts["break"]="主动瞄准首领破绽，优先破甲"
 		opts.screen="贴身拦截飞刺，保护旅人"
@@ -181,8 +279,10 @@ func detail(g,id,kind,message):
 			opts["party_"+order]=ORDERS[order]+str(data.get(order+"_target",""))
 	if ready and not f.jobs.is_empty() and f.jobs[0] not in ["sleep","cook"] and b.viable(g,f):
 		var job=f.jobs[0]
-		if job not in ["report","buy","pair","aid","meet","remedy","east_home","east_market"] and f.work==0.0 and can_invite(g,id):
-			opts.meet_up="暂时绕到旅人身旁，邀请加入前往"+b.LABEL[job]+"的行程；只有旅人能确认"
+		var explore=f.mission not in b.apprentice.ACTIONS or (f.mission in b.apprentice.BOOKS and f.mission in f.jobs)
+		if explore and job not in ["report","buy","pair","aid","meet","remedy","east_home","east_market"] and f.work==0.0 and can_invite(g,id):
+			var target=f.mission if job in ["supplies","east_pier"] and f.mission in b.ROUTES else job
+			opts.meet_up="暂时绕到旅人身旁，邀请加入前往"+b.LABEL[target]+"的行程；只有旅人能确认"
 		if f.stance!="push": opts.push="加速走向"+b.LABEL[job]+"，先抵达再整备"
 		if f.stance!="cautious": opts.cautious="慢行至"+b.LABEL[job]+"，提前吃粮并扩大戒备范围"
 		if s.market.team==id and f.stance!="wait": opts.wait="停步等旅人，遭遇敌人仍会迎战"
@@ -199,32 +299,37 @@ func detail(g,id,kind,message):
 		opts.erase("push")
 		opts.erase("cautious")
 	if opts.is_empty(): return {}
+	if ready and idle: routes(g,id,opts)
 	while opts.size()>10: opts.erase(opts.keys().back())
-	var status=situation(g,id)
+	var status=situation(g,id,kind=="chat")
 	if kind=="chat": status.conversation=g.radio.context(id)
-	status.merge({"life":a.hp,"food":f.rations,"gear":f.tool,"xp":f.xp,"inventory":f.bag.slice(-6),"bonds":f.trust.duplicate(),
-		"place":g.map.area(a.pos),"checked_sites":f.known.duplicate()})
-	var recalled=b.recall(g,id,f.mission,"player",5)
-	if message!="":
-		for e in f.mem:
-			if e.key in b.LABEL and b.LABEL[e.key].right(2) in message:
-				recalled.push_front(e.result)
-		if ask_trade(message):
-			var fact=last_trade(f)
-			if fact!="":
-				status.last_trade=fact
-				recalled.push_front("最近一次铁铺交易 · "+fact)
-	return {"name":d[0],"revision":f.agenda,"traits":d[1]+"，"+d[3],"goal":d[2],"options":opts,"memories":recalled.slice(0,6),"status":status}
+	var recalled=memories(g,id,message,status)
+	return {"name":d[0],"revision":f.agenda,"traits":d[1]+"，"+d[3],"goal":d[2],"options":opts,"memories":recalled,"status":status}
 
-func situation(g,id):
+func situation(g,id,chat=false):
 	var s=g.s
 	var f=s.folk[id]
 	var b=g.guild
 	var a=b.actor(s,id)
+	# Count the complete bag exactly as on the guild board. Different
+	# monster IDs denote individual pieces of ore, not named equipment.
+	var inventory={}
+	for key in f.bag:
+		var item=b.GOODS.get(key,"矿石")
+		inventory[item]=inventory.get(item,0)+1
+	var bonds={"旅人":f.trust.get("player",0)+(s.trust if id=="xia" else 0)}
+	for peer in f.trust:
+		if peer!="player": bonds[b.tag(peer)]=f.trust[peer]
+	var sites={}
+	for key in f.known:
+		if key.begins_with("水闸"):
+			sites[{"水闸flow":"山泉恢复","水闸keep":"保留冷却","水闸split":"修复分流器"}.get(key,key)]="水闸公报"
+		else:
+			sites[b.LABEL.get(key,key)]="亲历" if f.rounds.has(key) else "已知"
 	var allies=[]
 	for other in b.IDS:
 		if other!=id and a.pos.distance_to(b.actor(s,other).pos)<10:
-			allies.append(b.tag(other)+"·"+s.folk[other].tool+"·"+b.state(g,other))
+			allies.append(b.tag(other) if chat else b.tag(other)+"·"+s.folk[other].tool+"·"+b.state(g,other))
 	var foe=g.enemy(a.pos,9)
 	var boss=g.combat.boss.nearby(g)
 	var engagement={}
@@ -235,8 +340,11 @@ func situation(g,id):
 	if task!="": tasks.append("重启风轮泵" if task=="pump" else "敲响沉钟")
 	if boss!=null and a.pos.distance_to(boss.pos)<12:
 		engagement={"enemy":g.combat.boss.title(boss),"target":boss.get("focus",""),"phase":2 if g.combat.boss.furious(boss) else 1,"opening":g.combat.boss.open(boss),"ally_hp":a.hp}
-	return {"journey":b.roam.describe(f,id),"destination":b.roam.destination(f),
-		"engagement":engagement,"recent_outcomes":f.mem.slice(-3).map(func(e):return e.result),"nearby_people":allies,"actual_partner":b.tag(b.partner(g,id)) if b.partner(g,id)!="" else "无","last_team":team_fact(g,id),"stock_personal":f.rations,"threat":"无" if foe==null else g.combat.boss.title(foe) if foe.get("elite",false) else b.enemy_name(foe),
+	var destination=f.mission if b.apprentice.away(f) else b.roam.destination(f)
+	return {"life":a.hp,"food":f.rations,"coins":f.coin,"gear":f.tool,"xp":f.xp,"inventory":inventory,"bonds":bonds,
+		"place":g.map.area(a.pos),"checked_sites":sites,"growth":b.apprentice.facts(g,id),
+		"journey":b.ROUTES[destination] if destination in b.apprentice.ACTIONS else b.roam.describe(f,id),"destination":destination,
+		"engagement":engagement,"recent_outcomes":f.mem.slice(-3).map(event_line),"nearby_people":allies,"actual_partner":b.tag(b.partner(g,id)) if b.partner(g,id)!="" else "无","last_team":team_fact(g,id),"threat":"无" if foe==null else g.combat.boss.title(foe) if foe.get("elite",false) else b.enemy_name(foe),
 		"current":b.state(g,id) if not b.pending.has(id) else "准备路线","route":f.jobs.map(func(job):return b.LABEL[job]),
 		"with_player":s.market.team==id or (id=="xia" and s.joined),"traveller":{"task":"、".join(tasks),"unaccompanied":not s.joined and s.market.team=="","health":s.p.hp,"energy":int(s.energy),"meals":s.food,"distance":int(a.pos.distance_to(s.p.pos))},
 		"medicine":s.market.medicine,"stock":s.camp_stock,"herbs":s.market.herbs,"water":s.garden.mode,"recent":f.brief}
@@ -245,7 +353,7 @@ func team_fact(g,id):
 	var f=g.s.folk[id]
 	for i in range(f.mem.size()-1,-1,-1):
 		var entry=f.mem[i]
-		if entry.key=="pair": return entry.result
+		if entry.key in ["pair","join","team"]: return entry.result
 	return "无结伴记录"
 
 func ground(g,id,choice,line):
@@ -279,7 +387,7 @@ func log_choice(g,id,kind,choice,source,say):
 	var f=s.folk[id]
 	var name_=ORDERS.get(choice.trim_prefix("party_"),TITLES.get(choice,b.ROUTES.get(choice,choice)))
 	if choice.begins_with("invite_"): name_="邀你去"+b.LABEL[choice.trim_prefix("invite_")]
-	var text=say.left(64)
+	var text=say.left(80)
 	f.brief=name_
 	if source=="云端": f.clouds+=1
 	if choice!="talk":
@@ -296,7 +404,7 @@ func broadcast(g,id,kind,choice,source,say):
 	var s=g.s
 	var b=g.guild
 	var name_=s.folk[id].brief
-	var text=say.left(64)
+	var text=say.left(80)
 	applied.emit(id,kind,choice,source,text)
 	if b.watch==id or (b.watch=="" and g.near(b.actor(s,id).pos,7)):
 		b.announce(g,id,text)
@@ -308,7 +416,9 @@ func apply(g,id,choice,say,source,kind):
 	var b=g.guild
 	if id not in b.IDS: return false
 	var f=s.folk[id]
-	say=ground(g,id,choice,say)
+	# A model's own words must reach the dialogue history unchanged.
+	# Conflicting proposals are rejected at validation, never rewritten.
+	if source=="本地": say=ground(g,id,choice,say)
 	var before=s.duplicate(true)
 	var c=detail(g,id,kind,"")
 	if c.is_empty() or (choice!="decline" and not c.options.has(choice)): return false
@@ -381,9 +491,11 @@ func local_chat(g,id,line):
 	var clean=line.strip_edges().trim_suffix("。").trim_prefix("请")
 	var experience=b.roam.account(f)
 	for key in opts:
-		if key in b.roam.MISSIONS:
+		if key in b.roam.MISSIONS or key in b.apprentice.ACTIONS:
 			commands[b.ROUTES[key]]=key
 			commands["去"+b.LABEL[key]]=key
+		if key.begins_with("invite_book_"):
+			commands["一起去"+b.LABEL[key.trim_prefix("invite_")]]=key
 	if id=="xia" and s.joined:
 		for action_id in ORDERS:
 			var phrase=ORDERS[action_id]
@@ -396,12 +508,13 @@ func local_chat(g,id,line):
 		if opts.has(commands[clean]):
 			action=commands[clean]
 			text="好，我来"+ORDERS.get(action.trim_prefix("party_"),TITLES.get(action,b.ROUTES.get(action,action)))+"。"
+			if action.begins_with("invite_"): text="我先来找你，一起去"+b.LABEL[action.trim_prefix("invite_")]+"吗？"
 		else: text="现在办不到。"+("我得先休息。" if blocked(g,id) else "我眼下在"+b.state(g,id)+"。")
 	elif ask_trade(clean):
-		var fact=last_trade(f)
-		text="上次我"+fact+"。" if fact!="" else "我还没有在灯河铁铺换过东西。"
+		var fact=ctx.status.get("last_trade","")
+		text="我记得，"+fact+"。" if fact!="" else "记不清这笔交易了。"
 	elif experience!="" and ("上次" in clean or "远行" in clean or "去过" in clean or "有什么收获" in clean):
-		text="我"+experience+"。"+("岚铎还帮我修过"+f.tool+"。" if f.rounds.has("east_market") else "")
+		text="我"+experience+"。"
 	elif b.roam.destination(f)!="" and ("为什么" in clean or "打算" in clean or "想去" in clean):
 		text="我想"+b.roam.PROFILES[id][f.mission]+"。这趟要"+b.ROUTES[f.mission]+"。"
 	elif clean in ["为什么","为什么？","然后呢","然后呢？","接着呢","接着呢？"] and not g.radio.context(id).is_empty():

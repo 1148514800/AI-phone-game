@@ -1,0 +1,40 @@
+MountainTraveler-Phase3.0.apk
+ddc145ac2a2bcd00df494e17f8bfcd4ddad6892d8feb2e655026144e1ac9b336
+zipalign -c -P 16 4 PASS
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+Signer #1 certificate SHA-1 digest: 848ae09bf9a7120dc0d22687bb2827a73697bd03
+Signer #1 certificate MD5 digest: fa7dfd2d4cab0a6fba6c577be57a8717
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 8ed462a29cec3c645a90a8eb1fa73e3c0f614bde760cdd078a770167c37a8e0c
+Signer #1 public key SHA-1 digest: 2e0febc159a6b3654cc52b674cbf056ed2f955ba
+Signer #1 public key MD5 digest: 6d48ca1af815ad32ee8d9a7c3e4b32f6
+MountainTraveler-Phase3.1.apk
+56f09dd415bb280e3fb403875263811c9284758c9d719488b5e27aca88b00b4e
+zipalign -c -P 16 4 PASS
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+Signer #1 certificate SHA-1 digest: 848ae09bf9a7120dc0d22687bb2827a73697bd03
+Signer #1 certificate MD5 digest: fa7dfd2d4cab0a6fba6c577be57a8717
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 8ed462a29cec3c645a90a8eb1fa73e3c0f614bde760cdd078a770167c37a8e0c
+Signer #1 public key SHA-1 digest: 2e0febc159a6b3654cc52b674cbf056ed2f955ba
+Signer #1 public key MD5 digest: 6d48ca1af815ad32ee8d9a7c3e4b32f6

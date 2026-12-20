@@ -101,7 +101,7 @@ func itinerary(b,f):
 	var steps=[]
 	for item in f.jobs:
 		if item=="meet": continue
-		if f.mission in b.roam.MISSIONS:
+		if f.mission in b.roam.MISSIONS or f.mission in b.apprentice.ACTIONS:
 			if item=="supplies": continue
 			if item=="cook": steps.append("备粮"); continue
 			if item=="sleep": steps.append("歇脚"); continue
@@ -120,7 +120,7 @@ func overlay(ui):
 		ui.box(Rect2(top-Vector2(198,47),Vector2(396,94)),ui.PANEL,22,Color(ACCENT[id],0.6))
 		portrait(ui,id,top-Vector2(146,0),34)
 		ui.text(top+Vector2(-91,-16),b.tag(id)+"  /  "+b.state(g,id),23,ACCENT[id])
-		ui.text(top+Vector2(-91,18),"生命 %d    口粮 %d    %s"%[a.hp,f.rations,f.origin],18,ui.PAPER)
+		ui.text(top+Vector2(-91,18),"生命 %d  精力 %d  粮 %d · %s"%[a.hp,int(a.get("focus31",100)),f.rations,f.origin],18,ui.PAPER)
 		ui.button(Vector2(ui.size.x-ui.safe-95,62),190,"回到旅人","watch_end",true)
 		var o=Vector2(ui.center.x,ui.low-34)
 		ui.box(Rect2(o-Vector2(410,42),Vector2(820,84)),ui.PANEL,18)
@@ -153,7 +153,7 @@ func panel(ui):
 	ui.text(o+Vector2(42,49),"折枝驿   /   冒险者公会",30,ui.GOLD)
 	ui.text(o+Vector2(776,49),ui.game.ai.status_text(),18,ui.JADE,true,false,320)
 	ui.round_btn(o+Vector2(1003,50),31,"close",ui.TEAL,0.92)
-	ui.text(o+Vector2(43,98),"点头像可追踪、旁观或传话。走近后可加入行程，问问他们上次远行的收获。",19,ui.PALE)
+	ui.text(o+Vector2(43,98),"点头像追踪、旁观或传话。走近后可以传授法术，也能应邀同行，一起寻找稀有法书。",19,ui.PALE)
 	for j in b.IDS.size():
 		var id=b.IDS[j]
 		var f=s.folk[id]
@@ -222,15 +222,27 @@ func copy(g,id):
 	if partner in ["","player"] and f.trust.has("smith"): buddy="smith"
 	var journey=b.roam.destination(f)
 	var goal=d[2]+"   ·   "+d[3] if journey=="" else b.ROUTES[journey]+"  ·  "+b.roam.PROFILES[who][journey]
+	if b.apprentice.away(f): goal=b.ROUTES[f.mission]
+	var p=g.study.profile(g,who)
+	var learned=[]
+	for skill in p.skills:
+		learned.append(g.study.NAMES[skill]+("★" if g.study.advanced(g,who,skill) else ""))
+	var gear=[]
+	for item in p.slots.values():
+		if item!="": gear.append(g.study.GEAR[item])
 	var lines=[goal,plan,
-		"%s   生命 %d   口粮 %d   铜钱 %d   历练 %d   %s"%[f.tool,a.hp,f.rations,f.coin,f.xp,"、".join(pack.slice(-3))],
+		"%s   生命 %d   口粮 %d   铜钱 %d   灯铢 %d   历练 %d"%[f.tool,a.hp,f.rations,f.coin,p.credit,f.xp],
+		"、".join(learned)+"   ·   "+("、".join(gear) if gear else "暂无装备"),
 		"对你 %+d    对%s %+d    已归来 %d 次   ·   %s"%[f.trust.get("player",0)+(s.trust if who=="xia" else 0),b.tag(buddy),f.trust.get(buddy,0),f.trips,f.origin]]
+	if pack: lines[4]+="   "+"、".join(pack.slice(-2))
 	var memo=b.recall(g,who,f.mission,"player",2)
 	var last=b.roam.account(f)
 	if last!="": lines.append(("“我"+last+"。”") if near else "远行见闻   "+last)
 	elif f.phrase!="": lines.append("“"+f.phrase.left(32)+("…" if f.phrase.length()>32 else "")+"”")
 	elif f.mem.size(): lines.append("刚才   "+f.mem.back().result)
-	if last!="" and f.mem.back().result!=last:
+	if f.mem and f.mem.back().key in b.apprentice.ACTIONS:
+		lines.append("最近   "+f.mem.back().result)
+	elif last!="" and f.mem.back().result!=last:
 		lines.append("最近   "+f.mem.back().result)
 	elif memo and f.mem.size()>1:
 		var row=memo[1] if memo.size()>1 and f.mem.back().result in memo[0] else memo[0]
@@ -248,12 +260,19 @@ func copy(g,id):
 		opts=[["传话","exchange"],["这次不去","pass_meet"],["接受邀请","accept_meet",1]]
 		var route=itinerary(b,f)
 		route.erase(b.LABEL.pair)
-		return [d[0]+"   /   邀你同行",[" › ".join(route),"“一起去"+b.invitation_target(f)+"吗？”","邀请还剩 %d 秒，查看时暂停计时。"%ceili(f.invite_until-s.clock)],opts]
+		var invite=[" › ".join(route),"“一起去"+b.invitation_target(f)+"吗？”"]
+		if f.mission in b.apprentice.BOOKS:
+			var site=b.apprentice.BOOKS[f.mission]
+			invite.append("你已经读过这本书，可以陪同探索。" if site in s.study.reads else "一起抵达，研读"+g.study.NAMES[b.apprentice.ACTIONS[f.mission]]+"的进阶术式。")
+		invite.append("邀请还剩 %d 秒，查看时暂停计时。"%ceili(f.invite_until-s.clock))
+		return [d[0]+"   /   邀你同行",invite,opts]
 	elif b.can_join(g,who):
 		opts.append(["加入行程" if f.jobs else "邀约同行","escort",1])
 	if who=="xia" and b.can_pact(g): opts.append(["邀她同行","invite"])
 	if near and ((who=="wu" and "seed" in f.bag) or (who=="mi" and "seed" in m.pocket) or (who=="xia" and "pipe" in f.known and not s.done.has("pipe"))): opts.append(["换霜籽" if who=="wu" else "分享霜籽" if who=="mi" else "共享笔记","swap",1])
-	if opts.size()>6: opts.remove_at(2)
-	if lines.size()>7: lines.remove_at(5)
+	if near and a.hp>0: opts.append(["互学法术","study_peer_"+who])
+	if opts.size()>6: opts.erase(["返回公会","guild"])
+	if opts.size()>6: opts.erase(["旁观行程","observe"])
+	while lines.size()>7: lines.remove_at(6)
 	return [d[0]+"   /   "+d[1]+"   ·   "+g.map.area(a.pos),lines,opts]
 

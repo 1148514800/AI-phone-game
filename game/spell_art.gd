@@ -11,6 +11,12 @@ const ARC=Color("8ddfff")
 const MINT=Color("61ffdc")
 const SEA=Color("106371")
 const INK=Color("1b253d")
+const GLACIER=Color("377fdb")
+const FROST=Color("b8faff")
+const ROCK=Color("773e38")
+const OCHRE=Color("da8442")
+const MOON=Color("e6b8ff")
+const ELEMENT={"fire":FLAME,"spike":FROST,"bolt":STORM,"gale":MINT,"quake":SUN}
 
 func _diamond(l, pos, dir, long, wide, c):
 	# Fade out before the four vertices collapse to a sub-pixel polygon.
@@ -51,6 +57,7 @@ func _swirl(l,b,t):
 	var p=b.pos*16
 	var d=b.dir
 	var a=d.angle()
+	var hue=SUN if b.get("returning",false) else MINT
 	# A pair of cutting edges with staggered afterimages.
 	for side in [-1,1]:
 		var center=p-d*16+d.orthogonal()*(4.0*side)
@@ -58,12 +65,12 @@ func _swirl(l,b,t):
 		for j in 3:
 			var z=center-d*j*4
 			l.draw_arc(z,18,theta-0.82,theta+0.82,14,Color(SEA,0.72-j*0.22),6-j)
-			l.draw_arc(z,18,theta-0.8,theta+0.8,14,Color(MINT,1.0-j*0.28),4-j)
+			l.draw_arc(z,18,theta-0.8,theta+0.8,14,Color(hue,1.0-j*0.28),4-j)
 		l.draw_arc(center,18.5,theta-0.8,theta+0.8,14,CORE,1.6)
 		for j in 4:
 			var trail=fposmod(t*37+j*6,25)
 			var r=p-d*trail+d.orthogonal()*side*(11+j*2+sin(trail)*2)
-			_diamond(l,r,d,4.0,1.25,CORE if j%2 else MINT)
+			_diamond(l,r,d,4.0,1.25,CORE if j%2 else hue)
 
 func _bolt(l,p,ray,age):
 	var fade=clampf(1.9-2.0*age,0,1)
@@ -95,8 +102,8 @@ func _bolt(l,p,ray,age):
 		var spoke=Vector2.RIGHT.rotated(j*PI/2+age*0.81)
 		_diamond(l,p+spoke*(5+age*20),spoke,9*w,2*w,Color(CORE,fade))
 
-func _burst(l,p,u):
-	var r=Combat.FIRE_RADIUS*16*(1-pow(1-u,3))
+func _burst(l,p,u,radius):
+	var r=radius*16*(1-pow(1-u,3))
 	var fade=1-u
 	l.draw_circle(p,r,Color(RED,0.31*fade))
 	_ring(l,p,r,Color(RED,fade),4.6)
@@ -115,12 +122,153 @@ func _burst(l,p,u):
 		l.draw_circle(p,11*(1-u/0.42),CORE)
 		_diamond(l,p,Vector2.RIGHT,32*(1-u/0.42),3,CORE)
 
+# A stepped silhouette keeps the airborne shard distinct from a thorn.
+func _ice(l,b,t):
+	for ray in b.rays:
+		if not l.bounds.has_point(ray.pos): continue
+		var d=ray.dir
+		var v=d.orthogonal()
+		var p=(ray.pos*16+Vector2.UP*4).round()
+		var n=fposmod(t*46,8)
+		for i in 3:
+			var dot=p-d*(11+n+i*6)+v*(3-i*3)
+			l.draw_rect(Rect2(dot.round(),Vector2(2,2)),FROST if i==0 else GLACIER)
+		l.draw_line(p-d*17,p+d*6,Color(GLACIER,0.45),7)
+		_diamond(l,p,d,14,5,INK)
+		_diamond(l,p,d,12,4,GLACIER)
+		_diamond(l,p+v+d*2,d,10,2.5,FROST)
+		l.draw_line((p-d*5).round(),(p+d*11).round(),CORE,1.6)
+		_diamond(l,p-d*6+v*4,v,3,1.5,Color.WHITE)
+
+func _snow(l,p,u):
+	var v=1-u
+	var radius=4+(1-v*v)*17
+	for i in 6:
+		var d=Vector2.UP.rotated(i*TAU/6)
+		var tip=(p+d*radius).round()
+		var root=(p+d*(radius-11*v)).round()
+		l.draw_line(root,tip,Color(GLACIER,v),3)
+		l.draw_line(root,tip,Color(FROST,v),1.4)
+		for side in [-1,1]:
+			l.draw_line(tip-d*5,tip+d.orthogonal()*side*4*v,Color(FROST,v),1.6)
+		_diamond(l,tip+d*u*4,d,4*v,2*v,CORE)
+
+func _crescent(l,b,t):
+	var p=b.pos*16
+	var d=b.dir
+	var a=d.angle()
+	for i in 3:
+		var c=p-d*(22+4*i)
+		l.draw_arc(c,22,a-1.15,a+1.15,18,Color(STORM,0.53-0.18*i),6-i)
+		l.draw_arc(c,22,a-1.08,a+1.08,18,Color(MOON,0.9-0.34*i),3-i)
+	l.draw_arc(p-d*22,23,a-0.96,a+0.96,18,CORE,1.6)
+	for i in [-1,1]:
+		var tip=p-d*11+d.orthogonal()*20*i
+		_diamond(l,tip,d,7,2.0,MOON)
+		_diamond(l,tip-d*5,d.orthogonal(),3+sin(t*27),1.0,CORE)
+
+func _stone(l,p,height,lit):
+	var x=p.round()
+	var w=3 if height<7 else 4
+	var h=roundi(height)
+	l.draw_rect(Rect2(x+Vector2(-w-1,-h+2),Vector2(2*w+2,h)),INK)
+	l.draw_rect(Rect2(x+Vector2(-w,-h),Vector2(2*w,h+1)),ROCK)
+	l.draw_rect(Rect2(x+Vector2(-w,-h),Vector2(w-1,h)),OCHRE)
+	l.draw_rect(Rect2(x+Vector2(-w+1,-h-2),Vector2(2*w-2,3)),SUN if lit else OCHRE)
+	if lit:
+		l.draw_rect(Rect2(x+Vector2(-w+1,-h-2),Vector2(w,2)),CORE)
+		l.draw_rect(Rect2(x+Vector2(-w,-h+2),Vector2(2,3)),SUN)
+
+func _fault(l,p,r,u):
+	var v=1-u
+	var d=Vector2.RIGHT
+	l.draw_circle(p,r,Color(OCHRE,0.34*v))
+	_ring(l,p,r,Color(ROCK,v),5)
+	_ring(l,p,r-1,Color(SUN,v),2)
+	for j in 9:
+		var pt=p+d*(r*0.78+u*9)
+		_stone(l,pt-Vector2(0,12*sin(PI*u)),4+v*(3+j%4),true)
+		_diamond(l,pt+d*8,d,4*v,2*v,CORE)
+		d=d.rotated(TAU/9)
+
+func _earth(l,b,p):
+	if b.get("spent",false): return
+	var radius=16*Combat.QUAKE_RADIUS
+	var fade=clampf((Combat.FIELD_TIME-b.age)*3.0,0.0,1.0)
+	var pulse=0.6+0.4*cos(b.age*9)
+	l.draw_circle(p,radius,Color(ROCK,0.17*fade))
+	_ring(l,p,radius,Color(ROCK,0.68*fade),2.5)
+	_ring(l,p,radius-1,Color(SUN,0.78*fade),1)
+	var d=Vector2.RIGHT.rotated(0.18)
+	for i in 8:
+		var v=d.orthogonal()
+		var end=(p+d*(radius-1)).round()
+		var seam=PackedVector2Array([(p+d*(10+sin(i*43)*3)).round(),(p+d*20-v*4).round(),(p+d*25+v*4).round(),end])
+		l.draw_polyline(seam,Color(ROCK,0.77*fade),3)
+		l.draw_polyline(seam,Color(SUN,0.66*fade),1)
+		if b.advanced and fade>0.06:
+			_stone(l,end,(7+3*pulse)*fade,true)
+			var spark=end+Vector2.UP*(13+fposmod(b.age*21+i,9))
+			l.draw_rect(Rect2(spark.round(),Vector2(2,2)),Color(CORE,fade))
+		else:
+			_diamond(l,end,d,3*fade,2,Color(SUN,fade))
+		d=d.rotated(TAU/8)
+
+func _echo(l,b,p):
+	var phase=clampf(b.age/Combat.ECHO_DELAY,0,1)
+	var r=Combat.ECHO_RADIUS*16
+	l.draw_circle(p,r,Color(STORM,0.23))
+	_ring(l,p,r,Color(STORM,0.8),3)
+	_ring(l,p,r,ARC,1)
+	_ring(l,p,r*(1-phase),CORE,1.3)
+	for j in 4:
+		var dir=Vector2.RIGHT.rotated(j*PI/2+phase*1.24)
+		_diamond(l,p+dir*r,dir,6,3,STORM)
+		_diamond(l,p+dir*r,dir,4,2,CORE)
+
+func _embers(l,b,p):
+	var r=Combat.CINDER_RADIUS*16
+	var fade=clampf((Combat.FIELD_TIME-b.age)*2.0,0,1)
+	l.draw_circle(p,r,Color(RED,0.28*fade))
+	_ring(l,p,r,Color(FLAME,fade),1.5)
+	for i in 12:
+		var phase=fposmod(b.age*2+i*0.27,1)
+		var d=Vector2.RIGHT.rotated(i*TAU/12)
+		var at=p+d*(r-3-9*sin(i*42.73))+Vector2.UP*phase*10
+		_diamond(l,at,Vector2.UP,6-2*phase,2.6,Color(FLAME,(1-phase)*fade))
+		_diamond(l,at,Vector2.UP,3,1.3,Color(SUN,(1-phase)*fade))
+
+func _prism(l,m,p,t):
+	var tone=ELEMENT.get(m.get("resist",""),MOON)
+	for i in 3:
+		var d=Vector2.RIGHT.rotated(t*1.9+i*TAU/3.0)
+		var z=(p+d*Vector2(17,9)+Vector2.UP*5).round()
+		_diamond(l,z,Vector2.UP,6,4,INK)
+		_diamond(l,z,Vector2.UP,5,3,tone)
+		_diamond(l,z+Vector2(-1,-1),Vector2.UP,2,1,CORE)
+
+
 func _effect(l,e,t):
 	var p=e.pos*16
 	var v=clampf(e.ttl/e.span,0.01,0.999)
 	var u=1-v
 	match e.kind:
-		"burst": _burst(l,p,u)
+		"burst": _burst(l,p,u,Combat.FIRE_RADIUS)
+		"lava": _burst(l,p,u,Combat.LAVA_RADIUS)
+		"spread": _burst(l,p,u,Combat.SPREAD_RADIUS)
+		"snow": _snow(l,p,u)
+		"fault": _fault(l,p,Combat.QUAKE_RADIUS*16*(1-v*v),u)
+		"fault_stop": _fault(l,p,14*(1-v*v),u)
+		"mirror","shell":
+			var tone=MOON if e.kind=="mirror" else SUN
+			for i in 6:
+				var theta=i*TAU/6+0.22*u
+				var d=Vector2.UP.rotated(theta)
+				var edge=p+d*(17+8*u)
+				_diamond(l,edge,d,5*v,9*v,Color(INK,v))
+				_diamond(l,edge,d,4*v,8*v,Color(tone,v))
+				_diamond(l,edge+d*1.7,d,1.5*v,5*v,Color(CORE,v))
+			_ring(l,p,17+8*u,Color(tone,v),1.6)
 		"bolt": _bolt(l,p,e.ray*16,u)
 		"spark":
 			var radius=13+12*v
@@ -215,9 +363,16 @@ func _boss(l,m,p):
 
 func paint(land):
 	var s=land.g.s
+	for b in s.missiles:
+		if not land.bounds.has_point(b.pos): continue
+		match b.kind:
+			"quake": _earth(land,b,b.pos*16)
+			"cinder": _embers(land,b,b.pos*16)
+			"echo": _echo(land,b,b.pos*16)
 	for m in s.monsters:
 		if m.hp<=0 or not land.bounds.has_point(m.pos): continue
 		var p=m.pos*16
+		if m.get("breed","")=="prism": _prism(land,m,p,s.clock)
 		if m.get("elite",false):
 			_boss(land,m,p)
 			var c=FLAME if m.hp*2<m.get("max_hp",145) else SUN
@@ -251,7 +406,13 @@ func paint(land):
 			_ring(land,p,r,Color("ffe274"),1)
 			_ring(land,p,r*clampf(1.01-m.stomp/land.g.combat.boss.STOMP,0.02,1),CORE,1.6)
 	for b in s.missiles:
-		if b.kind=="fire": _fire(land,b,s.clock)
-		else: _swirl(land,b,s.clock)
+		if b.kind=="spike":
+			_ice(land,b,s.clock)
+			continue
+		if not land.bounds.has_point(b.pos): continue
+		match b.kind:
+			"fire": _fire(land,b,s.clock)
+			"gale": _swirl(land,b,s.clock)
+			"arc": _crescent(land,b,s.clock)
 	for e in s.effects:
 		if land.bounds.has_point(e.pos): _effect(land,e,s.clock)

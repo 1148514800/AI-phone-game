@@ -1,8 +1,8 @@
 extends RefCounted
 # Navigation is shared by the HUD and the paused map. Selection never signs
 # a contract, teleports anyone, or ends a party just to view a different route.
-const TINT={"east":Color("ffad77"),"story":Color("ffcf67"),"quest":Color("75eac9"),"hunt":Color("ff9280"),"person":Color("d9baff"),"team":Color("8bddff")}
-const KIND={"east":"远行","story":"主线","quest":"委托","hunt":"悬赏","person":"追踪","team":"同行"}
+const TINT={"study":Color("9bf0ff"),"east":Color("ffad77"),"story":Color("ffcf67"),"quest":Color("75eac9"),"hunt":Color("ff9280"),"person":Color("d9baff"),"team":Color("8bddff")}
+const KIND={"study":"研习","east":"远行","story":"主线","quest":"委托","hunt":"悬赏","person":"追踪","team":"同行"}
 const PLAYER=Color("76ecff")
 const PAPER=Color("fff4d7")
 const NAVY=Color("0d2633")
@@ -31,6 +31,7 @@ var last_walk=0
 static func kind(g):
 	var m=g.s.market
 	var explicit=g.s.get("navigation","auto")
+	if explicit=="study" and g.s.study.pin!="": return "study"
 	if explicit=="east": return "east"
 	if explicit=="story": return "story"
 	if explicit=="quest" and m.commission!="": return "quest"
@@ -46,6 +47,7 @@ static func goal(g,key):
 	var s=g.s
 	var m=s.market
 	match key:
+		"study": return g.study.goal(g)
 		"east": return g.reach.goal(g)
 		"team": return g.guild.goal(g)
 		"person": return ["去找"+g.guild.tag(m.track),g.guild.actor(s,m.track).pos]
@@ -104,6 +106,7 @@ func action(app,id):
 	return true
 
 func destination(g,k,p):
+	if k=="study": return g.study.goal(g)[0]
 	if k=="east": return g.reach.SITES[g.reach.next_site(g)][1]
 	if k=="person": return g.guild.tag(g.s.market.track)
 	if k=="hunt" and g.s.hunt_state=="active": return g.NAMES[(g.s.hunt-1)%3]+"兽王"

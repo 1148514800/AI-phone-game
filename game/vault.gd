@@ -1,5 +1,6 @@
 extends RefCounted
 # A generation is visible only after readback and rename. No object decoding.
+const Apprentice=preload("res://apprentice.gd")
 const East=preload("res://roaming.gd")
 const Reach=preload("res://reach.gd")
 var folder: String
@@ -33,12 +34,16 @@ func read(path):
 	for a in [data.p,data.x]+data.monsters:
 		if not a is Dictionary or not a.has_all(["pos","hp","cd","cast","swing","look","hurt","walk"]): return {}
 		if not a.pos is Vector2 or not a.pos.is_finite() or not a.hp is int or not a.look is Vector2: return {}
+		if not valid_focus(a): return {}
 	for m in data.monsters:
 		if not m.has_all(["id","home","warn","aim","wet","frozen","guard","rush","thorn"]): return {}
+		if m.get("resist","") not in ["","fire","spike","gale","bolt","quake"]: return {}
+		if m.get("ember_who","player") not in OWNERS or not m.get("ember_solo",false) is bool: return {}
 	for e in data.events:
 		if not e is Dictionary or not e.has_all(["id","pos","time","text","xia"]): return {}
 	for shot in data.shots:
 		if not shot is Dictionary or not shot.has_all(["pos","v","life"]): return {}
+	if not preload("res://study.gd").valid(data): return {}
 	if not Reach.valid(data): return {}
 	if data.schema==3 and not validate_people(data): return {}
 	if data.schema==3 and data.has("rules21") and not validate_rules(data): return {}
@@ -48,15 +53,42 @@ func read(path):
 			if not data.get(key) is Array: return {}
 		if not "fire" in data.skills or data.spell_total<=0: return {}
 		for orb in data.missiles:
-			if not orb is Dictionary or not orb.has_all(["kind","pos","dir","age","passed","target","power","range"]): return {}
+			if not valid_orb(orb): return {}
 		for e in data.effects:
 			if not e is Dictionary or not e.has_all(["pos","span","ttl","kind","ray"]): return {}
 	if data.sample and not data.paid and data.pack.count("frost")!=1: return {}
 	if data.paid and ("frost" in data.pack or data.desk.count("frost")+data.xia_pack.count("frost")!=1): return {}
 	return data
 
+const OWNERS=["player","shi","mi","wu","tao","xia"]
+func valid_focus(a):
+	for key in ["focus31","spell_ready31","shell_ready"]:
+		if a.has(key) and (typeof(a[key]) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(a[key]) or a[key]<0 or (key=="focus31" and a[key]>100.0)): return false
+	return true
+
+func valid_orb(orb):
+	if not orb is Dictionary or not orb.has_all(["kind","pos","dir","age","passed","target","power","range"]): return false
+	if orb.kind not in ["fire","gale","arc","spike","quake","cinder","echo"]: return false
+	if not orb.pos is Vector2 or not orb.pos.is_finite() or not orb.dir is Vector2 or not orb.dir.is_finite(): return false
+	if not orb.passed is Array or not orb.target is String or not orb.power is int: return false
+	for id in orb.passed:
+		if not id is String: return false
+	for key in ["age","range"]:
+		if typeof(orb[key]) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(orb[key]) or orb[key]<-0.001: return false
+	if orb.kind not in ["fire","gale"] and not orb.has_all(["who","solo"]): return false
+	if orb.kind in ["spike","echo","cinder","quake"] and not orb.has("advanced"): return false
+	if orb.get("who","player") not in OWNERS: return false
+	for flag in ["advanced","solo","spent","practiced","returning"]:
+		if flag in orb and not orb[flag] is bool: return false
+	if orb.kind=="cinder" and (not orb.get("next_pulse") is float or not orb.next_pulse>0 or orb.next_pulse>3.75): return false
+	if orb.kind=="spike":
+		if not orb.get("rays") is Array or orb.rays.is_empty() or orb.rays.size()>3: return false
+		for ray in orb.rays:
+			if not ray is Dictionary or not ray.get("pos") is Vector2 or not ray.pos.is_finite() or not ray.get("dir") is Vector2 or not ray.dir.is_finite(): return false
+	return true
+
 func validate_rules(d):
-	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east"]: return false
+	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east","study"]: return false
 	for k in ["meal_cd","recover_delay","round_turn","camp_stock"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[k]) or d[k]<0: return false
 	if not d.market.get("medicine") is int or not d.get("dispatch_log") is Array or d.dispatch_log.size()>18: return false
@@ -95,13 +127,13 @@ func validate_people(d):
 	for id in ["shi","mi","wu","xia","tao"]:
 		var f=d.folk.get(id)
 		if not f is Dictionary or not f.has_all(["actor","jobs","mission","at","revision","mem","known","bag","trust","trips","xp","tool","rations","coin","last","origin","phrase","mate","work","stuck","lost"]): return false
-		if f.mission not in East.MISSIONS and f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
+		if f.mission not in Apprentice.ACTIONS and f.mission not in East.MISSIONS and f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		if not f.trust is Dictionary or not f.mate in ["","shi","mi"]: return false
 		for k in ["mem","known","bag","jobs"]:
 			if not f[k] is Array: return false
-		if not East.valid(id,f,d.has("reach")): return false
+		if not Apprentice.valid(id,f,d.has("reach")) or not East.valid(id,f,d.has("reach")): return false
 		for j in f.jobs:
-			if j not in East.MISSIONS and j not in East.JOBS and j not in ["meet","aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
+			if j not in Apprentice.ACTIONS and j not in East.MISSIONS and j not in East.JOBS and j not in ["meet","aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		for e in f.mem:
 			if not e is Dictionary or not e.has_all(["place","serial","key","peer","time","result","source","weight"]) or not e.place is Vector2: return false
 		for key in ["work","stuck","at","coin","xp","rations","revision","trips","harvest"]:
@@ -110,6 +142,7 @@ func validate_people(d):
 		var a=f.actor
 		if not a is Dictionary or not a.has_all(["pos","hp","walk","look","hurt","swing","cast","cd"]): return false
 		if not a.pos is Vector2 or not a.pos.is_finite() or not a.hp is int or not a.look is Vector2: return false
+		if not valid_focus(a): return false
 	return true
 
 func digest(payload):

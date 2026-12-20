@@ -11,11 +11,11 @@ const LOC={"meet":Vector2(35,118),"remedy":Vector2(35,118),"supply":Vector2(44,5
 	"note":Vector2(19,49),"botany":Vector2(44,53),"supplies":Vector2(46,120),"cook":Vector2(35,118),
 	"buy":Vector2(35,118),"report":Vector2(35,118),"sleep":Vector2(35,118),"pair":Vector2(27,111),
 	"watch":Vector2(36,110),"garden":Vector2(52,15),"bridge":Vector2(54,69)}
-const ROUTES={"remedy":"用两株药草制成两份疗伤药","supply":"把口粮送去山上火塘","forage":"过西桥采药","survey":"勘查北门水槽","seed":"争取首枚霜籽","pipe":"查回水铜管","note":"查旧维护簿",
+var ROUTES={"remedy":"用两株药草制成两份疗伤药","supply":"把口粮送去山上火塘","forage":"过西桥采药","survey":"勘查北门水槽","seed":"争取首枚霜籽","pipe":"查回水铜管","note":"查旧维护簿",
 	"bridge":"复查新开的浮桥","botany":"去火塘采寒苔","supplies":"汲水做饭","watch":"巡查北门","garden":"记录活株","sleep":"回驿疗伤",
 	"east_reed":"去鸣铃林割荧穗","east_wax":"进鸣铃林采蜜蜡","east_pump":"去鸣铃林测绘风轮泵","east_cache":"在鸣铃林树洞寻宝",
 	"east_vault":"下沉钟地宫拓印封库","east_echo":"下沉钟地宫查回声碑","east_forge":"到灯河镇学锻造","east_inn":"到灯河镇学烤麦饼"}
-const LABEL={"meet":"与你会合","remedy":"驿站制药","supply":"火塘送粮","aid":"给旅人送粮","forage":"西桥药圃","survey":"北门浅槽","seed":"霜籽花台","pipe":"回水铜管","note":"旧维护簿","botany":"火塘寒苔",
+var LABEL={"meet":"与你会合","remedy":"驿站制药","supply":"火塘送粮","aid":"给旅人送粮","forage":"西桥药圃","survey":"北门浅槽","seed":"霜籽花台","pipe":"回水铜管","note":"旧维护簿","botany":"火塘寒苔",
 	"bridge":"东桥北岸","supplies":"应急井","watch":"北门","garden":"种园","buy":"柜台备粮","pair":"西口结伴","report":"返驿交付","cook":"柜台烹煮","sleep":"回驿歇脚",
 	"east_reed":"荧穗滩","east_wax":"蜜蜡巢","east_pump":"风轮泵","east_cache":"隐树洞","east_vault":"地宫封库","east_echo":"回声碑",
 	"east_forge":"灯河铁铺","east_inn":"灯岸客栈","east_pier":"灯河车站","east_market":"铁铺交易","east_home":"返驿报信"}
@@ -25,6 +25,7 @@ const PLOT=Vector2(20,95)
 const SEED=Vector2(52,11)
 var pending={}
 var roam=preload("res://roaming.gd").new()
+var apprentice=preload("res://apprentice.gd").new()
 var elapsed={}
 var bodies=[]
 var watch=""
@@ -33,6 +34,7 @@ var until=0.0
 
 func setup(g):
 	var s=g.s
+	apprentice.register(g)
 	elapsed.clear()
 	if not s.has("folk"):
 		s.folk={}
@@ -76,10 +78,12 @@ func actor(s,id):
 
 func tag(id):
 	if id=="smith": return "岚铎"
+	if id=="tutor": return "铃禾"
 	return PEOPLE[id][0] if id in PEOPLE else "旅人"
 
 func enemy_name(m):
 	match m.get("breed",""):
+		"prism": return "折光兽"
 		"bell": return "守钟兽"
 		"moth": return "荧刺蛾"
 		"warden": return "铁甲卫"
@@ -133,18 +137,21 @@ func remember(g,id,key,words,peer="",delta=0,source="亲历",where=null):
 		f.trust[peer]=clampi(f.trust.get(peer,0)+delta,-9,9)
 	var p=actor(s,id).pos if where==null else where
 	var e={"serial":s.market.seq,"key":key,"who":id,"peer":peer,"place":p.round(),"time":int(s.clock),"result":words,"source":source,"weight":abs(delta)+int(key in ["seed","water","report","lost","first","deal"])}
-	if key in roam.MISSIONS: e.weight+=2
+	if key in roam.MISSIONS or key in apprentice.ACTIONS or key=="master": e.weight+=2
 	f.mem.append(e)
 	if f.mem.size()>32:
-		# Keep the latest physical trade available for a reunion even after many errands.
-		var latest=-1
+		# Keep one receipt per kind. A later lesson must not erase the last
+		# gear purchase or the sample that paid for a journey.
+		var receipts={}
 		for j in range(f.mem.size()-1,-1,-1):
-			if f.mem[j].key=="east_market":
-				latest=j
-				break
-		var idx=1 if latest==0 else 0
-		for j in range(1,25):
-			if j!=latest and f.mem[j].weight<f.mem[idx].weight: idx=j
+			var row=f.mem[j]
+			if row.key!="east_market" and not row.has("swap"): continue
+			var kind=row.key.get_slice("_",0)
+			if kind in ["east","study","equip","deal"] and not receipts.has(kind): receipts[kind]=j
+		var keep=receipts.values()
+		var idx=-1
+		for j in 25:
+			if not j in keep and (idx<0 or f.mem[j].weight<f.mem[idx].weight): idx=j
 		f.mem.remove_at(idx)
 	f.last=key
 	if key in ["share","invite","supply","donate","cancel_aid","remedy"]: g.radio.update(g,id,key)
@@ -203,6 +210,7 @@ func options(g,id):
 	if actor(s,id).hp>=35 and id!="tao" and s.camp_stock<2 and f.delivery!=m.season and (f.rations or f.coin):
 		out.supply=ROUTES.supply
 	roam.offer(g,id,out)
+	apprentice.offer(g,id,out)
 	return out
 
 func context(g,id):
@@ -248,12 +256,13 @@ func accept(g,id,choice,say,source,save_now=true):
 		remember(g,id,"decline","决定留在驿站，稍后再议")
 	else:
 		if choice in roam.MISSIONS: roam.plan(f)
+		elif choice in apprentice.ACTIONS: apprentice.plan(f)
 		elif choice=="sleep": f.jobs=["sleep"]
 		elif choice=="remedy": f.jobs=["remedy","sleep"]
 		elif choice=="supplies": f.jobs=["supplies","cook","sleep"]
 		else:
 			if id!="tao" and f.rations<(2 if id=="wu" and choice=="seed" else 1):
-				if roam.destination(s.folk.tao)!="" or not affordable(f,choice): f.jobs.append_array(["supplies","cook"])
+				if host_away(s) or not affordable(f,choice): f.jobs.append_array(["supplies","cook"])
 				else: f.jobs.append("buy")
 			if choice=="forage" and id in ["mi","shi"]: f.jobs.append("pair")
 			f.jobs.append_array([choice,"report","sleep"])
@@ -288,8 +297,17 @@ func choose(g,id):
 	if (f.lost or f.get("retry_route",false)) and opts.size()>1: choice=opts.keys()[1]
 	if f.trust.get("mi",0)>0 and opts.has("forage") and g.s.folk.mi.mission=="forage" and g.s.folk.mi.jobs.size(): choice="forage"
 	choice=roam.local_choice(g,id,opts,choice)
+	choice=apprentice.local_choice(g,id,opts,choice)
 	var say="我想"+roam.PROFILES[id][choice]+"，准备"+ROUTES[choice]+"。" if choice in roam.MISSIONS else ""
-	accept(g,id,choice,say,"本地")
+	if choice in apprentice.ACTIONS: say=opts[choice]+"。"
+	if not accept(g,id,choice,say,"本地"): return
+	if choice in apprentice.BOOKS and g.council.can_invite(g,id):
+		var bond=f.trust.get("player",0)
+		if bond>0 or (bond==0 and not apprentice.ACTIONS[choice] in g.study.skills(g,"player")):
+			g.council.start_meet(g,id)
+
+func host_away(s):
+	return roam.destination(s.folk.tao)!="" or apprentice.away(s.folk.tao)
 
 func reset_xia(g):
 	if g.s.market.track=="xia": g.s.market.track=""
@@ -382,6 +400,7 @@ func fail(g,id,reason):
 func route(g,id):
 	var f=g.s.folk[id]
 	if f.jobs[0] in roam.JOBS or f.jobs[0] in roam.MISSIONS: return roam.location(g,f.jobs[0])
+	if f.jobs[0] in apprentice.ACTIONS: return apprentice.site(g,f.jobs[0])
 	var at=LOC[f.jobs[0]]
 	if f.jobs[0] in ["meet","aid"]: return g.s.p.pos
 	if f.jobs[0]=="sleep": at=PEOPLE[id][5]
@@ -475,9 +494,10 @@ func run_job(g,id,dt):
 		elif f.work<6.5: return
 	elif f.work<(3.0 if job=="sleep" else 1.35): return
 	elif job in roam.MISSIONS or job in roam.JOBS: return roam.complete(g,id,job)
+	elif job in apprentice.ACTIONS: return apprentice.complete(g,id,job)
 	elif job=="buy":
 		var host=s.folk.tao
-		if roam.destination(host)!="":
+		if host_away(s):
 			advance(g,f)
 			f.jobs.push_front("cook")
 			f.jobs.push_front("supplies")
@@ -523,7 +543,14 @@ func run_job(g,id,dt):
 		close_pair(g,id)
 	elif job=="report":
 		close_pair(g,id)
-		if id!="tao" and roam.destination(s.folk.tao)!="" and a.pos.distance_to(actor(s,"tao").pos)>3.3:
+		if f.mission in apprentice.ACTIONS:
+			f.trips+=1
+			f.rounds.study_trip=f.trips
+			remember(g,id,"report",LABEL[f.mission]+"后回到折枝驿")
+			finish_escort(g,id)
+			advance(g,f)
+			return
+		if id!="tao" and host_away(s) and a.pos.distance_to(actor(s,"tao").pos)>3.3:
 			f.trips+=1
 			f.xp+=2
 			remember(g,id,"report","陶茵在外，"+LABEL[f.mission]+"的收获先随身带着")
@@ -600,10 +627,11 @@ func run_job(g,id,dt):
 
 func speed(s,id):
 	var f=s.folk[id]
-	if f.stance=="push" and s.clock<f.until: return 4.25
-	if f.stance=="cautious" and s.clock<f.until: return 2.53
-	if s.market.team==id: return 4.2 if actor(s,id).pos.distance_to(s.p.pos)>2.4 else 3.32
-	return (3.35 if id=="shi" else 3.05)+(0.32 if f.xp>=2 else 0.0)
+	var pace=(3.35 if id=="shi" else 3.05)+(0.32 if f.xp>=2 else 0.0)
+	if f.stance=="push" and s.clock<f.until: pace=4.25
+	elif f.stance=="cautious" and s.clock<f.until: pace=2.53
+	elif s.market.team==id: pace=4.2 if actor(s,id).pos.distance_to(s.p.pos)>2.4 else 3.32
+	return pace*1.12 if f.study.slots.charm=="trail" else pace
 
 func guard(g,id,dt):
 	if g.party.id(g)==id: return g.party.guard(g,id,dt)
@@ -633,7 +661,7 @@ func battle(g,id,dt):
 	var best=6.0 if team else 5.0 if f.stance=="cautious" else 4.1
 	var score=best
 	for mob in s.monsters:
-		if mob.hp<=0 or mob.get("elite",false) or (mob.get("starter",false) and not team) or mob.id=="briar": continue
+		if mob.hp<=0 or mob.get("elite",false) or (not team and (mob.get("starter",false) or mob.id=="spectrum")) or mob.id=="briar": continue
 		var d=mob.pos.distance_to(a.pos)
 		var threat=team and mob.pos.distance_to(s.p.pos)<3.2 and g.clear(s.p.pos,mob.pos)
 		var priority=d-(2.2 if threat else 0.0)-(0.7 if team and mob.warn>0 else 0.0)
@@ -643,7 +671,10 @@ func battle(g,id,dt):
 			score=priority
 	if foe==null: return false
 	var ranged=id in ["mi","wu"]
-	if best>(4.0 if ranged else 1.9):
+	var in_range=best<=(4.0 if ranged else 1.9)
+	# Save focus for a threat that a single ordinary attack cannot finish.
+	if (not in_range or foe.hp>(19 if ranged else 24)) and apprentice.cast(g,id,foe): return true
+	if not in_range:
 		if dt<=0.08: g.move(a,a.pos.direction_to(foe.pos),3.5*dt)
 		else: walk_to(g,a,foe.pos,3.5*dt)
 		return true
@@ -661,7 +692,8 @@ func battle(g,id,dt):
 		foe.rush=0.0
 	g.fighter="" if team else id
 	var bonus=7 if f.rounds.has("east_market") else 4 if f.xp>=2 else 0
-	g.combat.harm(g,foe,(19 if ranged else 24)+bonus,false)
+	if ranged: g.combat.harm(g,foe,19+bonus,false)
+	else: g.combat.npc_strike(g,id,foe,24+bonus)
 	g.fighter=""
 	return true
 
@@ -676,9 +708,11 @@ func tick(g,dt):
 	var s=g.s
 	var m=s.market
 	for id in IDS:
+		var a=actor(s,id)
+		if a.get("focus31",100.0)<100 and s.clock>=a.get("spell_ready31",0):
+			a.focus31=minf(100,a.focus31+dt*12)
 		if id=="xia" and s.joined: continue
 		var f=s.folk[id]
-		var a=actor(s,id)
 		a.walk=false
 		if f.mate!="" and partner(g,id)!=f.mate: close_pair(g,id)
 		if id!="xia":
@@ -714,13 +748,14 @@ func tick(g,dt):
 # A detour may precede the original mission. The offer describes the actual
 # first destination after provisioning, excluding the solo AI rendezvous.
 func affordable(f,mission):
-	if mission in roam.MISSIONS: return true
+	if mission in roam.MISSIONS or mission in apprentice.BOOKS: return true
 	var need=2 if mission=="seed" else 1
 	return f.coin>=maxi(0,need-f.rations)
 
 func viable(g,f):
 	# Check the actual stops, including detours, immediately before joining.
 	for job in f.jobs:
+		if job in apprentice.BOOKS and apprentice.ACTIONS[job] in f.study.skills: return false
 		match job:
 			"forage":
 				if g.s.market.patch<=0: return false
@@ -760,9 +795,10 @@ func can_join(g,id):
 	if not _available(g,id) or not g.in_reach(actor(s,id).pos,3.2): return false
 	var f=s.folk[id]
 	if f.jobs.is_empty(): return id!="xia"
+	if f.mission in apprentice.ACTIONS and (not f.mission in apprentice.BOOKS or not f.mission in f.jobs): return false
 	if not viable(g,f): return false
 	if f.jobs[0]=="meet": return offered(g,id)
-	return f.jobs[0] not in ["sleep","report","east_home","aid","remedy"] and (f.jobs[0]!="cook" or f.mission in roam.MISSIONS)
+	return f.jobs[0] not in ["sleep","report","east_home","aid","remedy"] and (f.jobs[0]!="cook" or f.mission in roam.MISSIONS or f.mission in apprentice.BOOKS)
 
 func pass_offer(g,id,offer):
 	if not offered(g,id) or offer!=g.s.folk[id].invite_until: return false
@@ -887,6 +923,7 @@ func trade(g,id):
 	var f=s.folk[id]
 	var old=s.duplicate(true)
 	var msg=""
+	var swap={}
 	if id=="wu" and "seed" in f.bag and g.ore()>=2:
 		for i in 2:
 			var ore=s.pack.filter(func(x):return x!="frost")[0]
@@ -895,15 +932,18 @@ func trade(g,id):
 		f.bag.erase("seed")
 		s.market.pocket.append("seed")
 		msg="以两块矿石换到霜籽"
+		swap={"对方":"旅人","交出":"霜籽","换回":"两块矿石"}
 	elif id=="mi" and "seed" in s.market.pocket:
 		f.bag.append("seed")
 		s.market.pocket.erase("seed")
 		s.market.pocket.append("bud")
 		msg="分享霜籽，获得芽符 · 霜结延时"
+		swap={"对方":"旅人","交出":"芽符","换回":"霜籽"}
 	elif id=="xia" and "pipe" in f.known and not s.done.has("pipe"):
 		s.done.pipe=true
 		g.record("pipe","夏芒带回铜管的调查记录",true)
 		msg="共享实地笔记 · 铜管无回水"
 	else: return false
-	remember(g,id,"deal",msg,"player",2)
+	remember(g,id,"deal","把"+swap["交出"]+"交给旅人，换回"+swap["换回"] if swap else "给旅人看了铜管的调查记录","player",2)
+	if swap: f.mem.back().swap=swap
 	return g.commit(old,"exchange_"+id,msg)

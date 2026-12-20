@@ -3,7 +3,7 @@ extends RefCounted
 const LANDS={"town":["灯河镇",["pier","hall","smith","tutor","inn","gate"]],
 	"wood":["鸣铃林",["campfire","reed","hive","mill","pond","steps"]],
 	"deep":["沉钟地宫",["mouth","west","east","rift","bell","vault"]]}
-const GIFTS={"blade":"三连击末段多 14 伤害，返还 6 精力","guard":"每次受伤减少 4 点，至少受到 1 点伤害","lens":"攻击魔法少用 5 点精力"}
+const GIFTS={"arc":"第三击发出月弧剑气","shell":"每十秒格挡一次重击或飞刺","trail":"远离敌人加快脚步，采草翻倍","blade":"三连击末段多 14 伤害，返还 6 精力","guard":"每次受伤减少 4 点，至少受到 1 点伤害","lens":"攻击魔法少用 5 点精力"}
 const REPORTS={"pump":"风轮复明","bell":"地下回声"}
 
 func paid(g):
@@ -11,7 +11,7 @@ func paid(g):
 	return r.task=="pump" and r.flow!="" or r.task=="bell" and r.rung
 
 func stats(r):
-	return "灯铢 %d    星草 %d    装备  %s"%[r.credit,r.herbs,{"blade":"鸣铁护手","guard":"蜡纹轻甲","lens":"星砂棱镜"}.get(r.worn,"未佩戴")]
+	return "灯铢 %d    星草 %d    最近装备  %s"%[r.credit,r.herbs,{"blade":"鸣铁护手","guard":"蜡纹轻甲","lens":"星砂棱镜","arc":"月弧剑","shell":"晴岩甲","trail":"寻迹铃"}.get(r.worn,"未佩戴")]
 
 func copy(g,page):
 	var id=page.trim_prefix("way_")
@@ -47,7 +47,8 @@ func copy(g,page):
 			lines=[stats(r),GIFTS.get(r.worn,"在灯河镇找岚铎打造装备，也可以去森林深处寻宝。"),"余烬咒 · 火球命中回 8 精力" if r.book else "封库珍藏着一本失落的魔法书。"]
 			for line in r.news.slice(-2): lines.append(line)
 			for k in r.gear:
-				if k!=r.worn: opts.append(["换上"+b.GEAR[k],"wear_"+k])
+				if not g.study.equipped(g,"player",k): opts.append(["换上"+b.GEAR[k],"wear_"+k])
+			opts.append(["装备栏","study_gear"])
 			opts.append(["远行手册","way_index"])
 		"post","pier","campfire","mouth":
 			lines=["车站间可免费往返。营火与井底需先亲自到达。","正在交战或跟随领队时，无法搭车。"]
@@ -83,12 +84,15 @@ func copy(g,page):
 				if k in r.gear: continue
 				opts.append([b.GEAR[k]+" · 4 铢","buy_"+k])
 				opts.append(["两草一矿换"+("护手" if k=="blade" else "轻甲"),"make_"+k])
+			if not "trail" in r.gear: opts.append(["寻迹铃 · 4 铢","buy_trail"])
 			if g.ore()>0: opts.append(["卖矿石 · 2 铢","far_ore"])
 			opts.append(["换装","way_pack"])
 		"tutor":
-			lines=["铃禾  「听风别只听高处，林子里也藏着书。」",stats(r),"风刃贯穿敌人，还能斩去飞刺。连雷遇水更强。"]
+			lines=["铃禾  「听风别只听高处，林子里也藏着书。」",stats(r),"冰锥能冻结敌人，地脉可中断冲锋。查看术典了解进阶。"]
 			if "gale" not in s.skills: opts.append(["学风刃 · 3 铢","learn_gale30"])
 			if "bolt" not in s.skills: opts.append(["学连雷 · 3 铢","learn_bolt30"])
+			if "spike" not in s.skills: opts.append(["学冰锥 · 3 铢","learn_spike30"])
+			if "quake" not in s.skills: opts.append(["学地脉 · 3 铢","learn_quake30"])
 			opts.append(["去月潭找书","pin_pond"])
 			opts.append(["寻回声碑","pin_rift"])
 		"inn":
@@ -220,7 +224,7 @@ func action(app,id):
 			b.news(g,msg)
 		"wear":
 			if g.enemy(s.p.pos,6)!=null: error="先脱离战斗再换装"
-			else: r.worn=key
+			else: g.study.equip(g,"player",key)
 			msg="换上"+b.GEAR[key]
 		"buy","make":
 			if id.begins_with("buy"):
@@ -230,7 +234,7 @@ func action(app,id):
 			else:
 				r.herbs-=2
 				s.pack.erase(s.pack.filter(func(k):return k!="frost")[0])
-			if not error: b.add_gear(r,key)
+			if not error: g.study.equip(g,"player",key)
 			msg="装备"+b.GEAR[key]
 		"learn":
 			if r.credit<3: error="学费还差 %d 灯铢"%(3-r.credit)

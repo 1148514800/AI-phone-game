@@ -3,10 +3,17 @@ extends RefCounted
 # snapshot; no timers or delayed callbacks may damage a later journey.
 
 var boss=preload("res://boss.gd").new()
-const COST = {"fire":26, "bolt":32, "gale":20}
-const COOL = {"fire":1.05, "bolt":1.45, "gale":0.80}
-const REACH = {"fire":8.0, "bolt":7.5, "gale":8.6}
+const COST = {"fire":26, "bolt":32, "gale":20, "spike":24, "quake":30}
+const COOL = {"fire":1.05, "bolt":1.45, "gale":0.80, "spike":1.08, "quake":1.60}
+const REACH = {"fire":8.0, "bolt":7.5, "gale":8.6, "spike":8.0, "quake":6.5}
 const FIRE_RADIUS = 2.4
+const LAVA_RADIUS = 3.25
+const SPREAD_RADIUS = 2.25
+const CINDER_RADIUS = 1.9
+const QUAKE_RADIUS = 2.55
+const ECHO_RADIUS = 1.65
+const ECHO_DELAY = 0.82
+const FIELD_TIME = 3.0
 const STOMP_RADIUS = 2.5
 const FAN = 0.285
 
@@ -15,11 +22,16 @@ func _effect(s, kind, pos, span, ray=Vector2.ZERO):
 		s.effects.pop_front()
 	s.effects.append({"kind":kind, "pos":pos, "span":span, "ttl":span, "ray":ray})
 
-func _target(g, at, reach, skip=[], favor_wet=false):
+# NPCs on their own may fight ordinary enemies, never finish a bounty or
+# steal the first encounter. Apply the same filter to every collateral hit.
+func _eligible(m,solo):
+	return m.hp>0 and not (solo and (m.get("elite",false) or m.get("starter",false) or m.id in ["briar","spectrum"]))
+
+func _target(g, at, reach, skip=[], favor_wet=false, solo=false):
 	var pick=null
 	var best=INF
 	for m in g.s.monsters:
-		if m.hp<=0 or m.id in skip: continue
+		if not _eligible(m,solo) or m.id in skip: continue
 		var d=at.distance_to(m.pos)
 		if d>reach: continue
 		# Prefer a charging enemy within reach; lightning seeks wet conductors.
@@ -29,15 +41,16 @@ func _target(g, at, reach, skip=[], favor_wet=false):
 			best=score
 	return pick
 
-func cost(g,id):
-	return COST[id]-(5 if g.s.get("reach",{}).get("worn","")=="lens" else 0)
+func cost(g,id,who="player"):
+	return COST[id]-(5 if g.study.equipped(g,who,"lens") else 0)
 
 func cast(g,id):
 	var s=g.s
 	var a=s.p
 	if not COST.has(id) or id not in s.skills or a.hp<=0: return false
 	if s.spell_cd>0 or a.cast>0 or s.roll>0: return false
-	if s.energy<cost(g,id):
+	var price=cost(g,id)
+	if s.energy<price:
 		g.notice.emit("精力不足，歇一会儿。","")
 		return false
 	var target=_target(g,a.pos,REACH[id],[],id=="bolt")
@@ -53,24 +66,82 @@ func cast(g,id):
 	if aim==null:
 		g.notice.emit("靠近看得见的敌人，再施法。","")
 		return false
+	s.energy-=price
+	s.recover_delay=1.35
+	s.spell_cd=COOL[id]
+	s.spell_total=COOL[id]
+	_launch_spell(g,"player",a,id,target,aim,false)
+	return true
+
+func npc_cast(g,who,skill,foe):
+	if who not in g.guild.IDS or skill not in COST or foe==null: return false
+	if skill not in g.study.skills(g,who): return false
+	var a=g.guild.actor(g.s,who)
+	var solo=g.party.id(g)!=who
+	if a.hp<=0 or not _eligible(foe,solo): return false
+	if a.pos.distance_to(foe.pos)>REACH[skill] or not g.clear(a.pos,foe.pos): return false
+	_launch_spell(g,who,a,skill,foe,foe.pos,solo)
+	return true
+
+func _launch_spell(g,who,a,id,target,aim,solo):
+	var s=g.s
 	var dir=a.pos.direction_to(aim)
 	if dir.is_zero_approx(): dir=Vector2.UP
 	a.look=dir
 	a.cast=0.31
-	s.energy-=cost(g,id)
-	s.recover_delay=1.35
-	s.spell_cd=COOL[id]
-	s.spell_total=COOL[id]
-	g.sound.emit("spell_"+id)
-	if id=="bolt":
-		_lightning(g,target)
-	else:
-		s.missiles.append({"kind":id, "pos":a.pos, "dir":dir, "target":target.id if target!=null else "", "passed":[],
-			"age":0.0, "range":REACH[id]+0.5, "power":s.power})
-		_effect(s,"spark" if id=="fire" else "gust",a.pos,0.24,dir)
-	return true
+	if g.near(a.pos,11):
+		g.sound.emit("ice" if id=="spike" else "spell_burst" if id=="quake" else "spell_"+id)
+	var orb={"kind":id, "who":who, "solo":solo, "advanced":g.study.advanced(g,who,id),
+		"pos":a.pos, "dir":dir, "target":target.id if target!=null else "", "passed":[],
+		"age":0.0, "range":REACH[id]+0.5, "power":s.power if who=="player" else 0}
+	match id:
+		"bolt":
+			_lightning(g,target,orb)
+			if orb.advanced:
+				# The second strike is anchored to the first impact. A moving
+				# enemy can leave it, or another one can cross the mark.
+				orb.kind="echo"
+				orb.pos=aim
+				s.missiles.append(orb)
+		"quake":
+			orb.pos=aim
+			_effect(s,"fault",aim,0.48,dir)
+			_quake(g,orb,true)
+			s.missiles.append(orb)
+		"spike":
+			# Share one hit list across all three paths even after a save.
+			orb.rays=[{"pos":a.pos,"dir":dir}]
+			if orb.advanced:
+				for angle in [-0.32,0.32]: orb.rays.append({"pos":a.pos,"dir":dir.rotated(angle)})
+			s.missiles.append(orb)
+			_effect(s,"snow",a.pos,0.33,dir)
+		_:
+			s.missiles.append(orb)
+			_effect(s,"spark" if id=="fire" else "gust",a.pos,0.24,dir)
 
-func _lightning(g,target):
+func _practice(g,orb):
+	if orb.get("practiced",false) or orb.get("kind","") not in COST: return
+	orb.practiced=true
+	g.study.practice(g,orb.get("who","player"),orb.kind)
+
+# A guild member can be doing something else by the time a missile lands.
+# Restore the original attacker's kill attribution only around this damage.
+func _deal(g,source,m,damage,kind):
+	var who=source.get("who","player")
+	var previous=g.fighter
+	g.fighter=who if source.get("solo",false) else ""
+	harm(g,m,damage,who=="player",kind,who)
+	g.fighter=previous
+
+func _label(g,m,line):
+	# A combo and a prism reaction can both trigger on the same frame.
+	var at=m.pos+Vector2(-0.34*(line.length()-1),-1.45)
+	for e in g.fx:
+		if e.size()==3 and e[1]>0.45 and absf(e[0].x-at.x)<2.5 and absf(e[0].y-at.y)<0.9:
+			at.y-=1.0
+	g.fx.append([at,0.64,line])
+
+func _lightning(g,target,orb):
 	var s=g.s
 	var hit=[]
 	var start=target.pos+Vector2(-0.7,-8.5)
@@ -86,56 +157,186 @@ func _lightning(g,target):
 		if target.get("elite",false) and wet and boss.conductive(g,target):
 			target.charged_until=s.clock+5.0
 			boss.expose(g,target,1.65)
-		if wet: target.wet=0.0
-		harm(g,target,43+4*s.power-6*(hit.size()-1)+(22 if wet else 0),true,"bolt")
+		if wet:
+			target.wet=0.0
+			_label(g,target,"导电")
+		_practice(g,orb)
+		_deal(g,orb,target,43+4*orb.power-6*(hit.size()-1)+(22 if wet else 0),"bolt")
 		start=end
 		if hit.size()>=jumps: break
-		target=_target(g,end,6.2 if wet else 4.5,hit,true)
+		target=_target(g,end,6.2 if wet else 4.5,hit,true,orb.solo)
+
+func _ignite(m,source):
+	m.burn=3
+	m.ember=0.53
+	m.ember_who=source.get("who","player")
+	m.ember_solo=source.get("solo",false)
+
+func _inside(g,orb,m,radius):
+	return _eligible(m,orb.get("solo",false)) and m.pos.distance_squared_to(orb.pos)<=radius*radius and g.clear(orb.pos,m.pos)
 
 func _burst(g,orb):
 	var s=g.s
 	var center=orb.pos
-	_effect(s,"burst",center,0.52)
-	g.sound.emit("spell_burst")
-	var echo=s.get("reach",{}).get("book",false)
+	var lava=false
+	for zone in s.missiles:
+		if zone.kind=="quake" and not zone.get("spent",false) and center.distance_to(zone.pos)<=QUAKE_RADIUS and g.clear(center,zone.pos):
+			zone.spent=true
+			lava=true
+			_label(g,orb,"熔爆")
+			break
+	_effect(s,"lava" if lava else "burst",center,0.52)
+	if g.near(center,12): g.sound.emit("spell_burst")
+	var echo=orb.get("who","player")=="player" and s.get("reach",{}).get("book",false)
 	for m in s.monsters:
-		if m.hp<=0 or m.pos.distance_to(center)>FIRE_RADIUS or not g.clear(center,m.pos): continue
+		if not _inside(g,orb,m,LAVA_RADIUS if lava else FIRE_RADIUS): continue
 		var close=m.pos.distance_to(center)<=1.2
-		m.burn=3
-		m.ember=0.53
+		_ignite(m,orb)
 		m.wet=0.0
 		if echo and close:
 			s.energy=minf(100.0,s.energy+8.0)
 			echo=false
-		harm(g,m,(48 if close else 27)+5*orb.power,true,"fire")
+		_practice(g,orb)
+		_deal(g,orb,m,(48 if close else 27)+5*orb.power+(18 if lava else 0),"fire")
+	if orb.get("advanced",false):
+		orb.kind="cinder"
+		orb.age=0.0
+		orb.next_pulse=0.75
+		s.missiles.append(orb)
+
+func _spread(g,blade,origin):
+	origin.burn=0
+	_label(g,origin,"燎原")
+	_effect(g.s,"spread",origin.pos,0.44,blade.dir)
+	for m in g.s.monsters:
+		if m.id==origin.id or m.wet>0 or m.frozen>0 or not _eligible(m,blade.get("solo",false)): continue
+		if m.pos.distance_to(origin.pos)<=SPREAD_RADIUS and g.clear(origin.pos,m.pos):
+			_ignite(m,blade)
 
 func _gust(g,blade):
 	var s=g.s
-	for i in range(s.shots.size()-1,-1,-1):
-		var shot=s.shots[i]
-		if blade.pos.distance_to(shot.pos)<1.38 and g.clear(blade.pos,shot.pos):
-			_effect(s,"gust",shot.pos,0.2,blade.dir)
-			s.shots.remove_at(i)
+	var wave=blade.kind=="arc"
+	if not wave:
+		for i in range(s.shots.size()-1,-1,-1):
+			var shot=s.shots[i]
+			if blade.pos.distance_to(shot.pos)<1.38 and g.clear(blade.pos,shot.pos):
+				_effect(s,"gust",shot.pos,0.2,blade.dir)
+				s.shots.remove_at(i)
+				_practice(g,blade)
 	for m in s.monsters:
-		if m.hp<=0 or m.id in blade.passed: continue
+		if not _eligible(m,blade.get("solo",false)) or m.id in blade.passed: continue
 		var delta=m.pos-blade.pos
 		if absf(blade.dir.dot(delta))>0.65 or absf(blade.dir.cross(delta))>1.25: continue
 		if not g.clear(blade.pos,m.pos): continue
 		blade.passed.append(m.id)
-		var frozen=m.frozen>0
-		if frozen:
+		if wave:
+			_deal(g,blade,m,20+2*blade.power,"melee")
+			continue
+		var bonus=0
+		if m.frozen>0:
 			m.frozen=0.0
+			bonus=36
+			_label(g,m,"碎冰")
 			_effect(s,"shatter",m.pos,0.40)
 			if m.get("elite",false): boss.expose(g,m,1.65)
+		elif m.get("burn",0)>0 and m.wet<=0:
+			bonus=14
+			_spread(g,blade,m)
 		if not m.get("elite",false) or boss.open(m): _interrupt(m,0.24)
 		if not m.thorn and not m.get("elite",false):
-			# Sweep in small increments; a shove must never bypass a barrier.
+			# Sweep in small increments so a shove never bypasses a barrier.
 			for j in 5:
 				if not g.move(m,blade.dir,0.27): break
-		harm(g,m,31+4*blade.power+(36 if frozen else 0),true,"gale")
+		_practice(g,blade)
+		_deal(g,blade,m,(17 if blade.get("returning",false) else 31)+4*blade.power+bonus,"gale")
+
+func _spike(g,orb,distance):
+	for i in range(orb.rays.size()-1,-1,-1):
+		var ray=orb.rays[i]
+		var point=ray.pos+ray.dir*distance
+		if not g.clear(ray.pos,point):
+			_effect(g.s,"shatter",ray.pos,0.26)
+			orb.rays.remove_at(i)
+			continue
+		ray.pos=point
+		for m in g.s.monsters:
+			if not _eligible(m,orb.solo) or m.id in orb.passed or m.pos.distance_squared_to(point)>0.50: continue
+			if not g.clear(point,m.pos): continue
+			orb.passed.append(m.id)
+			var wet=m.wet>0
+			if m.guard<=0 and m.get("roar",0)<=0 and (not m.elite or wet or boss.open(m)):
+				m.frozen=2.1 if wet else 1.6
+				m.guard=m.frozen+3.0
+				m.wet=0.0
+				m.burn=0
+				m.warn=0.0
+				m.rush=0.0
+				if wet: _label(g,m,"深冻")
+			_effect(g.s,"snow",m.pos,0.37,ray.dir)
+			_practice(g,orb)
+			_deal(g,orb,m,28+3*orb.power,"spike")
+
+# Fractured ground stops new charges crossing it as well as the first one.
+# Never interrupt a closed boss. Upgrading the field also blocks thorns.
+func _quake(g,orb,initial):
+	for m in g.s.monsters:
+		if not initial and m.rush<=0 and m.warn<=0: continue
+		if not _inside(g,orb,m,QUAKE_RADIUS): continue
+		if (initial or not m.thorn) and (not m.elite or boss.open(m)):
+			if m.rush>0 or m.warn>0:
+				_label(g,m,"震断")
+				_effect(g.s,"fault_stop",m.pos,0.33,m.aim)
+			_interrupt(m,0.48)
+		if initial:
+			_practice(g,orb)
+			_deal(g,orb,m,35+4*orb.power,"quake")
+	if orb.advanced:
+		var shots=g.s.shots
+		for i in range(shots.size()-1,-1,-1):
+			var pos=shots[i].pos
+			if pos.distance_squared_to(orb.pos)>QUAKE_RADIUS*QUAKE_RADIUS or not g.clear(orb.pos,pos): continue
+			_effect(g.s,"fault_stop",pos,0.34,-shots[i].v.normalized())
+			shots.remove_at(i)
+			_practice(g,orb)
+
+func _field(g,orb):
+	match orb.kind:
+		"quake":
+			if orb.get("spent",false) or orb.age>=FIELD_TIME: return true
+			_quake(g,orb,false)
+		"echo":
+			if orb.age<ECHO_DELAY: return false
+			_effect(g.s,"bolt",orb.pos,0.36,Vector2(0.7,-6.5))
+			if g.near(orb.pos,10): g.sound.emit("spell_bolt")
+			for m in g.s.monsters:
+				if not _inside(g,orb,m,ECHO_RADIUS): continue
+				if not m.elite or boss.open(m): _interrupt(m,0.38)
+				_deal(g,orb,m,22+2*orb.power,"bolt")
+			return true
+		"cinder":
+			while orb.age>=orb.next_pulse and orb.next_pulse<=FIELD_TIME:
+				orb.next_pulse+=0.75
+				for m in g.s.monsters:
+					if m.wet>0 or m.frozen>0 or not _inside(g,orb,m,CINDER_RADIUS): continue
+					_deal(g,orb,m,7+orb.power,"ember")
+			return orb.age>=FIELD_TIME
+	return false
+
+func _finish_flight(g,orb):
+	if orb.kind=="fire": _burst(g,orb)
+	elif orb.kind=="gale" and orb.get("advanced",false) and not orb.get("returning",false):
+		# Retrace this exact flight, including a turn at a wall.
+		orb.returning=true
+		orb.range=REACH.gale+0.5-orb.range
+		orb.dir=-orb.dir
+		orb.passed.clear()
+		_effect(g.s,"gust",orb.pos,0.31,orb.dir)
+		return false
+	return true
 
 func _advance(g,orb,dt):
 	orb.age+=dt
+	if orb.kind in ["quake","echo","cinder"]: return _field(g,orb)
 	var fire=orb.kind=="fire"
 	if fire and orb.age<=0.15: return false
 	if fire:
@@ -150,22 +351,24 @@ func _advance(g,orb,dt):
 	while left>0:
 		var step=minf(0.32,left)
 		left-=step
-		orb.range-=step
+		if orb.kind=="spike":
+			_spike(g,orb,step)
+			if orb.rays.is_empty(): return true
+			orb.range-=step
+			continue
 		var next=orb.pos+step*orb.dir
-		if not g.clear(orb.pos,next):
-			if fire: _burst(g,orb)
-			return true
+		if not g.clear(orb.pos,next): return _finish_flight(g,orb)
+		orb.range-=step
 		orb.pos=next
 		if fire:
 			for m in g.s.monsters:
-				if m.hp>0 and orb.pos.distance_squared_to(m.pos)<0.64 and g.clear(orb.pos,m.pos):
+				if _eligible(m,orb.get("solo",false)) and orb.pos.distance_squared_to(m.pos)<0.64 and g.clear(orb.pos,m.pos):
 					_burst(g,orb)
 					return true
 		else:
 			_gust(g,orb)
 	if orb.range>0.001: return false
-	if fire: _burst(g,orb)
-	return true
+	return _finish_flight(g,orb)
 
 func tick(g,dt):
 	var s=g.s
@@ -186,6 +389,25 @@ func _interrupt(m,duration):
 static func armored(m):
 	return not m.thorn and not m.get("starter",false) and m.frozen<=0 and (m.warn>0 or m.rush>0)
 
+func _sword_wave(g,who,a,solo):
+	var dir=Vector2.UP if a.look.is_zero_approx() else a.look.normalized()
+	g.s.missiles.append({"kind":"arc", "who":who, "solo":solo, "pos":a.pos, "dir":dir,
+		"target":"", "passed":[], "age":0.0, "range":6.0, "power":g.s.power if who=="player" else 0})
+
+func npc_strike(g,who,m,damage):
+	var a=g.guild.actor(g.s,who)
+	var combo=(a.get("combo",0)+1)%3 if g.s.clock<a.get("next_cut",0.0) else 0
+	a.combo=combo
+	a.next_cut=g.s.clock+3.0
+	if combo==2:
+		if g.study.equipped(g,who,"blade"):
+			damage+=14
+			a.focus31=minf(100.0,a.get("focus31",100.0)+6.0)
+			_effect(g.s,"sweep",a.pos,0.31,a.look)
+		if g.study.equipped(g,who,"arc"):
+			_sword_wave(g,who,a,g.party.id(g)!=who)
+	harm(g,m,damage,false)
+
 func slash(g,a,is_player):
 	var s=g.s
 	if a.cd>0 or a.hp<=0: return
@@ -194,7 +416,7 @@ func slash(g,a,is_player):
 	if is_player and s.clock<a.get("next_cut",0.0):
 		combo=(a.get("combo",0)+1)%3
 	var finisher=combo==2
-	var gauntlet=finisher and s.get("reach",{}).get("worn","")=="blade"
+	var gauntlet=finisher and g.study.equipped(g,"player","blade")
 	a.cd=(0.66 if finisher else 0.40) if is_player else 0.82
 	a.swing=0.24
 	var reach=2.36 if finisher else 2.05
@@ -205,7 +427,9 @@ func slash(g,a,is_player):
 		if gauntlet: s.energy=minf(100.0,s.energy+6.0)
 		a.next_cut=s.clock+1.02
 		a.combo=combo
-	if finisher: _effect(s,"sweep",a.pos,0.31,a.look)
+	if finisher:
+		_effect(s,"sweep",a.pos,0.31,a.look)
+		if g.study.equipped(g,"player","arc"): _sword_wave(g,"player",a,false)
 	g.sound.emit("sword")
 	for m in s.monsters:
 		if m.hp<=0 or m.pos.distance_to(a.pos)>reach or not g.clear(a.pos,m.pos): continue
@@ -218,17 +442,51 @@ func slash(g,a,is_player):
 			_interrupt(m,0.19)
 		harm(g,m,damage,is_player,"finish" if finisher else "melee")
 
-func harm(g,a,n,is_player=true,kind="melee"):
+func _prism_hit(g,m,n,kind):
+	var last=m.get("resist","")
+	if kind in COST:
+		m.resist=kind
+		if last==kind:
+			_label(g,m,"同系抵抗")
+			_effect(g.s,"mirror",m.pos,0.41)
+			return maxi(1,roundi(n*0.2))
+		if last!="":
+			_label(g,m,"换系击破")
+			_effect(g.s,"shatter",m.pos,0.4)
+			return roundi(n*1.5)
+	elif kind in ["melee","finish","ally"]:
+		if last!="":
+			m.resist=""
+			_label(g,m,"破棱")
+			_effect(g.s,"shatter",m.pos,0.4)
+		return roundi(n*1.3)
+	return n
+
+func _wearer(g,a):
+	if is_same(a,g.s.p): return "player"
+	for who in g.guild.IDS:
+		if is_same(a,g.guild.actor(g.s,who)): return who
+	return ""
+
+func harm(g,a,n,is_player=true,kind="melee",caster=""):
 	var s=g.s
 	if a.hp<=0 or n<=0: return
 	if not a.has("id"):
 		if a.hurt>0 or (is_same(a,s.p) and (s.roll>0 or a.get("protected_until",0)>s.clock)): return
-		if is_same(a,s.p) and s.get("reach",{}).get("worn","")=="guard": n=maxi(1,n-4)
+		var who=_wearer(g,a)
+		if who!="" and (kind=="shot" or n>=17) and s.clock>=a.get("shell_ready",0.0) and g.study.equipped(g,who,"shell"):
+			a.shell_ready=s.clock+10.0
+			_effect(s,"shell",a.pos,0.55,a.look)
+			_label(g,a,"格挡")
+			return "shell"
+		if who!="" and g.study.equipped(g,who,"guard"): n=maxi(1,n-4)
 		a.hurt=0.78
 		if g.near(a.pos,12): g.sound.emit("hit")
 	else:
 		if a.get("elite",false):
 			n=boss.scale_hit(g,a,n,kind)
+		elif a.get("breed","")=="prism":
+			n=_prism_hit(g,a,n,kind)
 		a.hurt=0.16
 		if n>6: _effect(s,"strike",a.pos,0.22,a.look)
 	a.hp=maxi(0,a.hp-n)
@@ -236,7 +494,7 @@ func harm(g,a,n,is_player=true,kind="melee"):
 	if a.hp!=0: return
 	if a.has("id"):
 		_effect(s,"fall",a.pos,0.41)
-		g.on_kill(a,is_player)
+		g.on_kill(a,is_player,caster)
 	elif not is_same(a,s.p):
 		g.party.down(g,a)
 
@@ -268,7 +526,7 @@ func hostile(g,m,dt):
 			if m.ember<=0:
 				m.burn-=1
 				m.ember=0.53
-				harm(g,m,5,true,"ember")
+				_deal(g,{"who":m.get("ember_who","player"),"solo":m.get("ember_solo",false)},m,5,"ember")
 				if m.hp<=0: return
 	if m.get("elite",false) and boss.update(g,m,dt): return
 	if m.frozen>0: return
@@ -294,7 +552,11 @@ func hostile(g,m,dt):
 		if not g.move(m,m.aim,(12.0 if elite else 10.0)*dt): m.rush=0.0
 		for who in boss.targets(g) if elite else g.guild.contacts(g):
 			if m.pos.distance_to(who.pos)<0.95 and g.clear(m.pos,who.pos):
-				harm(g,who,18 if elite else (11 if starter else 19))
+				# End this particular rush on a shell parry. Otherwise the same
+				# charge would damage the wearer again on the very next tick.
+				if harm(g,who,18 if elite else (11 if starter else 19))=="shell":
+					m.rush=0.0
+					break
 		if m.rush<=0 and elite:
 			m.stomp=boss.STOMP
 			if g.near(m.pos,8): g.sound.emit("alert")

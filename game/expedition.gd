@@ -1,6 +1,7 @@
 extends "res://travel.gd"
 const Valley=preload("res://valley.gd")
 var map=Valley.new()
+var study=preload("res://study.gd").new()
 var reach=preload("res://reach.gd").new()
 var combat=preload("res://combat.gd").new()
 var scout=preload("res://scouting.gd").new()
@@ -61,6 +62,7 @@ func _init(path="user://journey"):
 	reach.setup(self)
 	chapter.setup(self)
 	guild.setup(self)
+	study.setup(self)
 	council.setup(self)
 
 func make_enemy(id,pos,thorn,hp=0,elite=false):
@@ -155,15 +157,15 @@ func unseal(key):
 	var prev=s.duplicate(true)
 	match key:
 		"storm":
-			if "bolt" not in s.skills: s.skills.append("bolt")
+			study.learn(self,"player","bolt")
 		"wind":
-			if "gale" not in s.skills: s.skills.append("gale")
+			study.learn(self,"player","gale")
 		"plume": s.field_kit=true
 	var msg={"storm":"学会连雷 · 近敌之间跳跃","wind":"学会风刃 · 贯穿敌群，吹散飞刺","plume":"佩戴霜羽 · 闪避耗能减半，冷却缩短"}
 	if commit(prev,key,msg[key],together()):
 		panel.emit(key)
 
-func on_kill(m,is_player):
+func on_kill(m,is_player,caster=""):
 	if fighter!="":
 		var f=s.folk[fighter]
 		f.xp+=1
@@ -172,8 +174,8 @@ func on_kill(m,is_player):
 		save_next=true
 		return
 	if not s.loot.has(m.id) and not m.id in s.pack: s.loot[m.id]=map.safe(m.pos)
-	if not is_player and party.id(self)!="":
-		var who=party.id(self)
+	var who=caster if caster in guild.IDS else party.id(self)
+	if not is_player and who!="":
 		var foe=combat.boss.title(m) if m.get("elite",false) else guild.enemy_name(m)
 		record("guard",guild.tag(who)+"击退了"+foe,who=="xia",m.pos)
 		guild.remember(self,who,"battle","与旅人击退"+foe,"player",0,"亲历",m.pos)
@@ -187,6 +189,8 @@ func on_kill(m,is_player):
 		if s.joined: scout.speak(self,"河对岸有光，我想去看看。")
 	elif m.id=="deep_bell":
 		notice.emit("守钟兽已倒下 · 去敲响沉钟","success")
+	elif m.id=="spectrum":
+		notice.emit("折光兽已碎裂 · 可去晴岩封龛取甲","success")
 	elif m.id=="watcher":
 		notice.emit("霜羽宝箱的封印解开了！","success")
 	else: sound.emit("collect")
@@ -277,19 +281,29 @@ func nearby():
 		if in_reach(s.loot[k],1.8): list.append([k,"拾取矿石",s.loot[k]])
 	guild.nearby(self,list)
 	reach.nearby(self,list)
+	study.nearby(self,list)
 	var who=party.id(self)
 	var aid_key=""
 	if who!="" and party.member(self).hp<=0:
 		aid_key="xia" if who=="xia" else "folk_"+who
 	list.sort_custom(func(a,b):
 		if a[0]==aid_key or b[0]==aid_key: return a[0]!=b[0] and a[0]==aid_key
-		var excess=2.5 if a[0].begins_with("folk_") else 0.0
-		var other=2.5 if b[0].begins_with("folk_") else 0.0
+		var excess=site_weight(a[0])
+		var other=site_weight(b[0])
 		return a[2].distance_to(s.p.pos)+excess<b[2].distance_to(s.p.pos)+other)
 	return list
 
+func site_weight(key):
+	if key.begins_with("folk_"): return 2.5
+	if key.begins_with("rune_"):
+		return -3.0 if s.navigation=="study" and s.study.pin==key.trim_prefix("rune_") else 0.45
+	return 0.0
+
 func interact(key):
 	if s.p.hp<=0 or not nearby().any(func(a):return a[0]==key): return
+	if key.begins_with("rune_"):
+		panel.emit(key)
+		return
 	if key.begins_with("far_") or key.begins_with("herb_"): return reach.interact(self,key)
 	if key.begins_with("garden_"): return chapter.interact(self,key)
 	if key.begins_with("folk_"):
@@ -654,7 +668,8 @@ func tick(dt,dir,attack):
 		e[1]-=dt
 		if e[1]<0: fx.erase(e)
 	if s.p.hp>0:
-		move(s.p,s.dash if s.roll>0 else dir,dt*(11 if s.roll>0 else 3.65))
+		var pace=4.18 if study.equipped(self,"player","trail") and enemy(s.p.pos,8)==null else 3.65
+		move(s.p,s.dash if s.roll>0 else dir,dt*(11 if s.roll>0 else pace))
 		if s.p.walk: s.moved=true
 		if s.p.pos.y<111 or s.p.pos.x>=54: s.in_field=true
 		elif s.in_field and s.p.pos.x<54 and s.p.pos.y>116 and (not s.joined or together(5)):
@@ -663,6 +678,7 @@ func tick(dt,dir,attack):
 		for key in Valley.CHESTS:
 			if not s.seen_sites.has(key) and in_reach(Valley.POINTS[key][0],6): s.seen_sites[key]=true
 		if attack and s.roll<=0: slash(s.p,true)
+	study.tick(self)
 	reach.pulse(self)
 	chapter.tick(self,dt)
 	guild.tick(self,dt)
@@ -676,7 +692,7 @@ func tick(dt,dir,attack):
 		if shot.life>0:
 			for who in combat.boss.targets(self) if shot.get("elite",false) else guild.bodies:
 				if who.hp>0 and shot.pos.distance_to(who.pos)<0.59:
-					harm(who,shot.get("damage",13))
+					combat.harm(self,who,shot.get("damage",13),true,"shot")
 					shot.life=0.0
 					break
 		if shot.life<=0: s.shots.erase(shot)
