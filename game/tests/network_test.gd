@@ -30,6 +30,10 @@ server = uvicorn.Server(uvicorn.Config(app.app, host='127.0.0.1', port=int(sys.a
 def watch():
     end = time.monotonic() + 60
     stop = Path(os.environ['MT_DB']).with_name('stop')
+    while not server.started and not stop.exists() and time.monotonic() < end:
+        time.sleep(0.02)
+    if server.started:
+        path.with_suffix(".ready").touch()
     while not stop.exists() and time.monotonic() < end:
         time.sleep(0.1)
     server.should_exit = True
@@ -73,6 +77,10 @@ func start_mock(delay, fault):
 func ready(port):
 	var end = Time.get_ticks_msec() + 15000
 	while Time.get_ticks_msec() < end and processes.has(port) and OS.is_process_running(processes[port]):
+		# Local proxies may accept a TCP handshake before Uvicorn has started.
+		if not FileAccess.file_exists(folder.path_join(str(port)+".ready")):
+			await create_timer(0.05).timeout
+			continue
 		var socket = StreamPeerTCP.new()
 		if socket.connect_to_host(LOOP, port) == OK:
 			while socket.get_status() == StreamPeerTCP.STATUS_CONNECTING and Time.get_ticks_msec() < end:
@@ -176,6 +184,10 @@ func run():
 	var before = game.s.duplicate(true)
 	ai.process_mode = Node.PROCESS_MODE_ALWAYS
 	await send(normal, "帮我看机关")
+	if ai.pending.is_empty():
+		check(false,"no request after handshake")
+		await finish()
+		return
 	var first_goal=ai.pending.context.goal
 	var initial_match=first_goal==game.perception().get("goal")
 	paused = true

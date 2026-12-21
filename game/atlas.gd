@@ -29,6 +29,7 @@ var roadmap=[]
 var last_walk=0
 
 static func kind(g):
+	if preload("res://first_path.gd").focus(g): return "story"
 	var m=g.s.market
 	var explicit=g.s.get("navigation","auto")
 	if explicit=="echo" and g.s.echo.pin!="": return "echo"
@@ -68,6 +69,7 @@ static func goal(g,key):
 				var boss=g.by_id(s.hunt_target)
 				if boss!=null: return ["追击 · "+g.NAMES[(s.hunt-1)%3]+"兽王",boss.pos]
 			return ["回柜台领赏",g.DESK]
+	if preload("res://first_path.gd").active(g): return preload("res://first_path.gd").step(g).slice(0,2)
 	return g.story_target()
 
 static func target(g):
@@ -112,6 +114,7 @@ func action(app,id):
 	return true
 
 func destination(g,k,p):
+	if preload("res://first_path.gd").focus(g): return target(g)[0]
 	if k=="echo": return g.echo.goal(g)[0]
 	if k=="freight": return g.society.goal(g)[0]
 	if k=="study": return g.study.goal(g)[0]
@@ -418,6 +421,15 @@ func draw(ui):
 	ui.text(right+Vector2(109,44),g.map.area(task[1])+"   /   "+("路线暂不通" if path.is_empty() else "就在附近" if last_walk<=2 else "约 %d 步"%last_walk),22,ui.PALE,false,false,cw-114)
 	ui.text(right+Vector2(0,100),name_,38,hue,false,false,cw)
 	ui.text(right+Vector2(0,145),hint(g,k),23,PAPER,false,false,cw)
+	if ui.game.opening.focus(g) and not g.s.first.get("rubbing",false):
+		var task_info=ui.game.opening.step(g)
+		ui.text(right+Vector2(0,224),"回水无声   /   第一封信",25,ui.GOLD)
+		ui.text(right+Vector2(0,284),"山泉停流，去溪对岸查清回水铜管的状况。",22,PAPER,false,false,cw)
+		ui.text(right+Vector2(0,330),"蓝点是你，金线通往目标。上北下南，左西右东。",22,PAPER,false,false,cw)
+		ui.text(right+Vector2(0,376),"金线绕远时，留意附近的浅槽和木桥。",22,PAPER,false,false,cw)
+		ui.text(right+Vector2(0,472),task_info[2],22,ui.JADE,false,false,cw)
+		ui.button(right+Vector2(cw/2,617),cw,"记住路线，回到旅途","close",true,70)
+		return
 	var cards=["story","quest"]
 	if g.s.hunt_state!="": cards.append("hunt")
 	if m.team!="": cards.append("team")

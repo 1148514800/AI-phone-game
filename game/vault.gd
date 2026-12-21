@@ -11,6 +11,7 @@ var damaged = false
 
 func _init(path = "user://journey"):
 	folder = path
+	if path=="": return
 	DirAccess.make_dir_recursive_absolute(path)
 
 func read(path):
@@ -43,6 +44,10 @@ func read(path):
 		if not e is Dictionary or not e.has_all(["id","pos","time","text","xia"]): return {}
 	for shot in data.shots:
 		if not shot is Dictionary or not shot.has_all(["pos","v","life"]): return {}
+	if data.has("first"):
+		if not data.first is Dictionary or not data.first.get("active") is bool: return {}
+		for value in data.first.values():
+			if not value is bool: return {}
 	if not preload("res://tales.gd").valid(data): return {}
 	if not preload("res://supply.gd").valid(data): return {}
 	if not preload("res://vocation.gd").valid(data): return {}
@@ -164,6 +169,7 @@ func versions():
 	return files
 
 func restore():
+	if folder=="": return {}
 	var files = versions()
 	if not files.is_empty():
 		seq = int(files[0].get_basename())
@@ -176,6 +182,7 @@ func restore():
 	return {}
 
 func write(state):
+	if folder=="": return true # Isolated, non-persistent rehearsal.
 	failed = true
 	if damaged:
 		return false

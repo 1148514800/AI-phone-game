@@ -123,7 +123,7 @@ func post(g):
 		s.monsters.append(mob)
 		e.foes.append(code)
 	log_event(g,e.title+" · "+reason,"公会")
-	if s.clock>10: g.notice.emit("公会 · "+e.title+"　可查看小队委托","collect")
+	if s.clock>10 and not preload("res://first_path.gd").focus(g): g.notice.emit("公会 · "+e.title+"　可查看小队委托","collect")
 
 func at_rest(g,id):
 	if id not in IDS or g.society.busy(g,id) or g.party.id(g)==id or g.council.blocked(g,id) or id in g.guild.pending: return false
@@ -497,7 +497,8 @@ func finish(g,won):
 		if q.chronicle.size()>36: q.chronicle.pop_back()
 		log_event(g,e.title+" · "+result,"公会")
 		log_event(g,("分配灯铢 · "+"、".join(amounts)) if amounts else "未完成返程，公会收回赏金","公会")
-		g.notice.emit(e.title+"完成 · "+("获得%d灯铢"%awards.player if "player" in awards else result),"success")
+		if "player" in awards or not preload("res://first_path.gd").focus(g):
+			g.notice.emit(e.title+"完成 · "+("获得%d灯铢"%awards.player if "player" in awards else result),"success")
 		q.prev=e.kind
 		q.next=s.clock+65
 		q.event={}

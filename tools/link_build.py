@@ -12,18 +12,19 @@ MARKER = b'Lorg/mountaintraveler/link/SecureLink;'
 
 def prepare(project, tools, stock):
     stage = Path(tempfile.mkdtemp(prefix="link-", dir=tools))
-    java = tools / "jdk/bin"
+    java = tools / ("jdk/Contents/Home/bin" if sys.platform=="darwin" else "jdk/bin")
+    suffix = ".exe" if sys.platform=="win32" else ""
     platform = tools / "sdk/platforms/android-35/android.jar"
     compiler = tools / "sdk/build-tools/35.0.0/lib/d8.jar"
     source = Path(__file__).resolve().parent / "android_link/SecureLink.java"
-    subprocess.run([java/"javac.exe", "--release", "8", "-encoding", "UTF-8", "-classpath", platform,
+    subprocess.run([java/("javac"+suffix), "--release", "8", "-encoding", "UTF-8", "-classpath", platform,
                     "-d", stage, source], check=True, stdout=sys.stderr)
-    subprocess.run([java/"java.exe", "-cp", compiler, "com.android.tools.r8.D8",
+    subprocess.run([java/("java"+suffix), "-cp", compiler, "com.android.tools.r8.D8",
                     "--release", "--min-api", "24", "--lib", platform, "--output", stage,
                     stage/"org/mountaintraveler/link/SecureLink.class"], check=True, stdout=sys.stderr)
     if stock:
         # Don't edit a preset or binary in the developer's working tree.
-        project = Path(shutil.copytree(project, stage/"project", ignore=shutil.ignore_patterns("tests")))
+        project = Path(shutil.copytree(project, stage/"project", ignore=shutil.ignore_patterns("tests", ".godot")))
         template = tools/"engine/editor_data/export_templates/4.5.1.stable/android_release.apk"
     else:
         # compat.py has prepared an isolated project and template.

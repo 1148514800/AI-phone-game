@@ -593,6 +593,7 @@ func hostile(g,m,dt):
 		# Ordinary chargers overshoot; the king stops by its prey and stomps.
 		m.reach=(13.6 if elite else 11.4) if m.thorn else (clampf(dist+0.42,1.0,6.0) if elite else 6.0)
 		m.tell=(0.88 if enraged else 1.02) if elite else (0.94 if starter else 0.78)
+		if starter and preload("res://first_path.gd").active(g): m.tell=1.55
 		m.warn=m.tell
 		m.volley=m.get("volley",0)+1
 		m.fan=m.thorn and (m.get("breed","")=="moth" or elite or (not starter and m.volley%2==0))

@@ -1,0 +1,30 @@
+echo41_test PASS PASS echo41 checks=56 failed=0
+life41_test PASS PASS life41 checks=33 errors=0
+society40_test PASS PASS society40 checks=53 errors=0
+supply40_test PASS SUPPLY40 checks=37 failed=0
+vocation40_test PASS VOCATION40 pass=65 fail=0
+tales32_test PASS PASS tales32 checks=43 failed=0
+parley32_test PASS PARLEY32 pass=49 fail=0
+band32_test PASS BAND32 pass=49 fail=0
+study31_test PASS STUDY31 pass=56 fail=0
+elements31_test PASS ELEMENTS31 pass=54 fail=0
+apprentice31_test PASS APPRENTICE31 pass=49 fail=0
+facts31_test PASS FACTS31 pass=56 fail=0
+terrain30 PASS terrain30 · 32 eastern points, 23 legacy points · 0 failures
+reach30_test PASS REACH30 pass=65 fail=0
+roam30_test PASS ROAM30 pass=42 fail=0
+relations231_test PASS RELATIONS231 pass=38 fail=0
+dispatch231_test PASS DISPATCH231 pass=27 fail=0
+party23_test PASS PARTY23 pass=92 fail=0
+phase23_test PASS PHASE23 pass=69 fail=0
+long_walk PASS PASS long route with supply stops
+phase22_test PASS PHASE22 pass=36 fail=0
+vault_test PASS PASS recovery, write rollback, proximity, exchange and replay
+expedition_test PASS TOTAL pass=97 fail=0
+combat_test PASS COMBAT pass=37 fail=0
+experience_test PASS EXPERIENCE pass=44 fail=0
+slot_test PASS SLOT failures=0
+guild_test PASS GUILD pass=39 fail=0
+chapter_test PASS CHAPTER pass=84 fail=0
+boss_test PASS BOSS pass=78 fail=0
+phase21_test PASS PHASE21 pass=35 fail=0

@@ -531,7 +531,7 @@ func cast(ice):
 		if ice and not s.trough.has(i): return tell("浅槽还干着，先引水","")
 		pos=Valley.FORDS[i]
 		if ice:
-			s.ice[i]=18.0 if s.upgrade=="ice" else 12.0
+			s.ice[i]=18.0 if s.upgrade=="ice" or (i==0 and preload("res://first_path.gd").active(self)) else 12.0
 			map.refresh(s)
 			notice.emit("冰桥成形 · 沿亮蓝冰面通过","")
 		else:

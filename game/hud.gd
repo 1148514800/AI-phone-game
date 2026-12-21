@@ -1,4 +1,6 @@
 extends Node2D
+const Dawn=preload("res://dawn.gd")
+var lesson=[]
 const Valley=preload("res://valley.gd")
 const MAGIC={"spike":["冰锥",Color("2c7599")],"quake":["地脉",Color("97582d")],"fire":["火球",Color("af392a")],"bolt":["连雷",Color("5145a4")],"gale":["风刃",Color("14796d")]}
 var route_cache=[]
@@ -169,16 +171,27 @@ func _draw():
 		var region=DisplayServer.get_display_safe_area()
 		var ratio=size.x/DisplayServer.screen_get_size().x
 		safe=maxf(42,maxi(region.position.x,DisplayServer.screen_get_size().x-region.end.x)*ratio+8)
+	lesson=game.opening.step(g) if game.opening.focus(g) else []
+	if game.page=="overture":
+		Dawn.scene(self)
+		return
 	if game.page=="title":
 		title_screen()
 		return
 	if game.page=="":
+		Dawn.atmosphere(self)
 		overlay()
-		g.radio.draw(self)
+		if lesson: Dawn.trail(self,lesson)
+		else:
+			g.radio.draw(self)
+			if game.opening.overheard(g) and g.scout.speech_until<=time and g.guild.watch=="":
+				text(center+Vector2(0,100),game.opening.greeting,20,JADE,true,true,530)
 	else: dialog()
+	if g.vault.failed and lesson: text(Vector2(center.x,242),"未能保存，请检查存储空间",20,GOLD,true,true)
 	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["pause","desk","invite","exchange"] or game.page.begins_with("way_") or game.page.begins_with("study_") or game.page.begins_with("folk_")):
 		var width=minf(size.x-60,minf(820,maxf(300,font.get_string_size(game.message,0,-1,22).x+64)))
 		var z=Vector2(center.x,134) if game.page=="" else Vector2(center.x,39)
+		if game.page=="" and lesson: z.y=193
 		if game.page=="" and g.combat.boss.nearby(g)!=null: z.y=210
 		if game.page=="" and game.message.begins_with("走近捡矿石"):
 			z.y=center.y+135
@@ -254,6 +267,13 @@ func vitals():
 	hits.append([Rect2(o,Vector2(302,85)),"journal"])
 
 func overlay():
+	if lesson:
+		vitals()
+		route(lesson[1])
+		hits.append([Rect2(center.x-248,15,496,84),"map"])
+		for i in 2: button(Vector2(size.x-safe-53-i*114,54),104,["暂停","地图"][i],["pause","map"][i],false,70)
+		input_pad()
+		return
 	game.board.names(self)
 	game.board.overlay(self)
 	if g.guild.watch!="": return
@@ -325,6 +345,9 @@ func overlay():
 			var pos=center+(pt-p)*48-Vector2(0,86)
 			if pos.y>110: text(pos,Valley.POINTS[id][1],19,PAPER,true,true)
 	
+	input_pad()
+
+func input_pad():
 	var j=game.base if game.joystick>=0 else Vector2(safe+122,low-108)
 	draw_circle(j,88,Color("0c26375e"),true,-1,true)
 	draw_arc(j,82,0,TAU,64,Color("fff3c58c"),2,true)
@@ -333,9 +356,17 @@ func overlay():
 		line([j+d*62+d.orthogonal()*8,j+d*70,j+d*62-d.orthogonal()*8],Color("fff8ddc0"),3)
 	draw_circle(j+game.stick*56,34,Color("ffefceab"),true,-1,true)
 	var a=Vector2(size.x-safe-76,low-83)
+	if not lesson or s.first.has("well") or g.enemy(p,8)!=null or p.distance_to(g.HOME)>=10: combat_pad(a)
+	interactions(a)
+
+func combat_pad(a):
 	round_btn(a,66,"attack",RUST,1.32,game.held>=0)
 	round_btn(a+Vector2(-141,21),47,"dash",PANEL,1,s.dodge>0)
+	if lesson:
+		text(a+Vector2(0,40),"剑 · 按住",18,PAPER,true,true)
+		text(a+Vector2(-141,49),"闪避",17,PAPER,true,true)
 	if s.dodge>0: draw_arc(a+Vector2(-141,21),47,-PI/2,-PI/2+TAU*s.dodge/(0.82 if s.field_kit else 1.2),36,GOLD,5)
+	if lesson and not s.first.has("roll") and g.enemy(p,8)==null and p.distance_to(g.HOME)<10: return
 	if s.study.quick.size()!=s.skills.size(): g.study.normalize(g)
 	var offsets=[Vector2(-11,-137),Vector2(-131,-103),Vector2(-243,-72)]
 	var bar=g.study.bar(g)
@@ -356,12 +387,21 @@ func overlay():
 	if s.meal_cd>0: draw_arc(meal,40,-PI/2,-PI/2+TAU*s.meal_cd/5.0,36,GOLD,4)
 	elif need and s.food>0: draw_arc(meal,43,0,TAU,36,JADE,3)
 	text(meal+Vector2(0,50),"干粮 ×%d"%s.food,19,GOLD,true,true)
+
+func interactions(a):
 	var objs=g.nearby()
+	if lesson and lesson[5]<=2 and g.enemy(p,8)==null and p.distance_to(g.HOME)<10:
+		objs=objs.filter(func(row):return row[0]==lesson[4])
 	game.shown_site=""
 	if objs.size():
 		var choice=objs[0]
 		for row in objs:
 			if row[0]==game.selected_site: choice=row
+		if lesson and game.selected_site=="":
+			for row in objs:
+				if row[0]==lesson[4]:
+					choice=row.duplicate()
+					choice[1]={"desk":"交拓片" if s.first.has("rubbing") else "递信","well":"打水","sign":"读刻字","pipe":"查铜管"}.get(choice[0],choice[1])
 		game.shown_site=choice[0]
 		if game.shown_site!=game.selected_site: game.selected_site=""
 		button(a+Vector2(-315,31),202,choice[1],"use",true,71)
@@ -388,13 +428,15 @@ func title_screen():
 	draw_texture_rect(tex,Rect2(Vector2((size.x-dims.x)*0.84,(size.y-dims.y)*0.31),dims),false)
 	var shade=Color(0.008,0.084,0.125,0.7)
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
-	var at=Vector2(maxf(264,size.x*0.2),center.y)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     4 . 1",18,JADE,true,true)
+	Dawn.motes(self,game.opening.age,true)
+	var at=Vector2(maxf(288,size.x*0.22),center.y-30)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     4 . 2",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
-	text(at+Vector2(0,12),"—   月 弦 遗 歌   —",27,GOLD,true,true)
-	text(at+Vector2(0,78),"驿站东边，有盏等了很久的灯。",20,PAPER,true,true)
-	button(at+Vector2(0,151),320,"北上  ·  盛夏的雪园","begin",true,72)
-	button(at+Vector2(0,235),320,"东行  ·  灯河镇","begin_east",false,69)
+	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
+	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
+	button(at+Vector2(0,151),362,"初次启程  ·  第一封信","intro",true,72)
+	button(at+Vector2(-95,235),174,"跳过引导","begin",false,63)
+	button(at+Vector2(95,235),174,"东行灯河镇","begin_east",false,63)
 
 func dialog():
 	if game.page=="ledger":
@@ -460,6 +502,7 @@ func dialog():
 		button(origin+Vector2(40+width*(0.5+i%3),height-67-(rows-1-int(i/3))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
+	if id.begins_with("first_"): return game.opening.copy(id,game.practice)
 	if id=="rumors" or id.begins_with("echo_"): return g.echo.copy(g,id)
 	if id=="study_lessons" or id.begins_with("rune_"): return game.tome.copy(g,id)
 	if id.begins_with("way_"): return g.reach.book.copy(g,id)
@@ -469,10 +512,11 @@ func copy(id):
 	var clues=int(s.done.has("pipe"))+int(s.done.has("note"))
 	match id:
 		"pause":
+			if game.practice: return ["回忆练习",["原旅程已暂停。退出即返回，不会带走练习中的物品。"],[["回到原旅程","return_save"],["继续练习","close",1]]]
 			var slot="旅程二" if game.second else "旅程一"
 			var hint="新版本保留了你的旧进度。可切到另一段旅程从头试玩。" if s.save_hint else game.ai.status_text()
 			return ["旅途暂停",["%s    %s    %d 分 %02d 秒    存档 %d"%[slot,g.map.area(p),int(time/60),int(time)%60,g.vault.seq],"下一步    "+g.target()[0],hint],[
-				["操作说明","help"],["伙伴连接","network"],["开启声音" if game.muted else "静音","mute"],
+				["跳过引导","free_walk"] if game.opening.active(g) else ["重温序章与引导","rehearse"],["操作说明","help"],["伙伴连接","network"],["开启声音" if game.muted else "静音","mute"],
 				["切换旅程","book"],["保存并退出","quit"],["继续旅途","close",1]]]
 		"book":
 			return ["切换旅程",["当前记录会保留。两段旅程的收获与约定相互独立。","切换到空记录会从折枝驿重新开始。","下次启动会记住你的选择。"],[["返回","pause"],["前往旅程一" if game.second else "前往旅程二","switch",1]]]
@@ -523,7 +567,7 @@ func copy(id):
 			if g.ore()>=2 and s.power<3: opts.append(["强化 · 2 矿石","forge",1])
 			if s.paid and s.hunt_state!="active": opts.append(["领取赏金" if s.hunt_state=="won" else "接下悬赏","bounty",1])
 			if s.food<=5 and s.reach.credit>0 and g.supply.available(g,"home","meal")>=2: opts.append(["添粮 2 份 · 1 铢","ration_sale"])
-			var task="查一处断水线索，再去水尺取霜晶。"
+			var task="已查到断水线索。去山顶水尺取霜晶。" if clues else "查一处断水线索，再去水尺取霜晶。"
 			if s.paid:
 				task="下张悬赏  ·  "+g.NAMES[s.hunt%3]+"兽王" if s.hunt_state=="" else g.target()[0]
 			return ["折枝驿   /   柜台",[task,"矿石 %d   ·   刻印 +%d / 3"%[g.ore(),s.power],"每两块矿石可强化一次近战和魔法。" if s.power<3 else "刻印已满级。"],opts]

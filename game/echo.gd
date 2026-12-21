@@ -42,6 +42,7 @@ func tick(g):
 	if until>0:
 		if s.clock>=until or s.p.hp<=0 or s.p.pos.distance_squared_to(last)>2.25: until=0.0
 		last=s.p.pos
+	if preload("res://first_path.gd").focus(g) and not s.first.has("sign"): return
 	if next_check>s.clock: return
 	next_check=s.clock+0.32
 	if s.p.hp<=0 or g.guild.watch!="": return

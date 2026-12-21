@@ -8,6 +8,8 @@ var ai=Advisor.new()
 var link=preload("res://link_session.gd").new()
 var land=Land.new()
 var hud=UI.new()
+var opening=preload("res://first_path.gd").new()
+var practice=false
 var page=""
 var message=""
 var remaining=0.0
@@ -38,6 +40,25 @@ var atlas=preload("res://atlas.gd").new()
 var conversation=preload("res://parley.gd").new()
 var board=preload("res://guild_ui.gd").new()
 
+func rehearse():
+	ai.invalidate()
+	var lesson=load("res://main.tscn").instantiate()
+	lesson.snapshot_path=""
+	lesson.practice=true
+	process_mode=Node.PROCESS_MODE_DISABLED
+	visible=false
+	music.stream_paused=true
+	get_parent().add_child(lesson)
+	lesson.opening.start(lesson)
+	lesson.tree_exited.connect(func():
+		visible=true
+		process_mode=Node.PROCESS_MODE_INHERIT
+		music.stream_paused=muted
+		show_page("pause"))
+
+func leave_rehearsal():
+	if practice: queue_free()
+
 func orient_emulator_canvas():
 	# Direct GLES presents the canvas before the ordinary final Y-flip.
 	# Transform rendering only, leaving touch and LineEdit coordinates intact.
@@ -50,7 +71,7 @@ func _ready():
 		get_viewport().size_changed.connect(orient_emulator_canvas)
 		orient_emulator_canvas()
 	var last=snapshot_path+".slot"
-	second=FileAccess.file_exists(last) and FileAccess.get_file_as_string(last)=="2"
+	second=not practice and FileAccess.file_exists(last) and FileAccess.get_file_as_string(last)=="2"
 	g=Game.new(snapshot_path+("-second" if second else ""))
 	add_child(ai)
 	ai.start_pool()
@@ -102,6 +123,7 @@ func on_reply(value):
 	toast(value,"click")
 
 func open_journey():
+	opening=preload("res://first_path.gd").new()
 	if g.vault.damaged: show_page("damaged")
 	elif not g.s.get("begun",false): show_page("title")
 	else: show_page("pause")
@@ -135,6 +157,7 @@ func switch_journey():
 func set_song():
 	if DisplayServer.get_name()=="headless": return
 	var name_="village" if g.s.p.pos.y>105 else "trail"
+	if not g.s.get("begun",false): name_="first_snow"
 	if name_==song: return
 	song=name_
 	music.stream=load("res://audio/"+song+".ogg")
@@ -195,12 +218,13 @@ func show_page(id):
 	hud.queue_redraw()
 
 func _notification(what):
+	if process_mode==Node.PROCESS_MODE_DISABLED: return
 	if g==null or not is_node_ready(): return
 	if what==NOTIFICATION_APPLICATION_PAUSED or what==NOTIFICATION_APPLICATION_FOCUS_OUT or what==NOTIFICATION_WM_CLOSE_REQUEST:
 		if paused: return
 		paused=true
 		ai.invalidate()
-		if page!="title": show_page("pause")
+		if page not in ["title","overture"]: show_page("pause")
 		g.save()
 		music.stream_paused=true
 	elif what==NOTIFICATION_APPLICATION_RESUMED or what==NOTIFICATION_APPLICATION_FOCUS_IN:
@@ -218,6 +242,9 @@ func back():
 		show_page("guild")
 		return
 	if page=="": show_page("pause")
+	elif page=="overture":
+		if practice: leave_rehearsal()
+		else: show_page("title")
 	elif page=="title": g.save(); get_tree().quit()
 	else: show_page("")
 
@@ -227,7 +254,8 @@ func direction():
 
 func _process(delta):
 	if paused: return
-	link.tick(ai,Time.get_ticks_msec())
+	if not practice: link.tick(ai,Time.get_ticks_msec())
+	opening.tick(self,delta)
 	remaining=maxf(0,remaining-delta)
 	if page in ["","exchange","guild","reports"] or page.begins_with("folk_"): ai.pool.poll(ai,g)
 	if page=="":
@@ -256,7 +284,7 @@ func _input(e):
 		elif page=="":
 			var shortcuts={KEY_N:"rumors",KEY_V:"echo_cast",KEY_G:"guild",KEY_C:"study_magic",KEY_T:"study_next",KEY_I:"spike",KEY_U:"quake",KEY_SPACE:"dash",KEY_E:"use",KEY_Q:"water",KEY_R:"ice",KEY_M:"map",KEY_TAB:"team",KEY_H:"eat",KEY_B:"journal",KEY_J:"attack",KEY_F:"fire",KEY_K:"bolt",KEY_L:"gale"}
 			if e.keycode in shortcuts: action(shortcuts[e.keycode])
-		elif page=="title" and e.keycode==KEY_ENTER: action("begin")
+		elif page in ["title","overture"] and e.keycode==KEY_ENTER: action("intro" if page=="title" else "turn")
 	if e is InputEventScreenTouch or (e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT):
 		var idx=e.index if e is InputEventScreenTouch else 99
 		if not e.pressed or (e is InputEventScreenTouch and e.canceled):
@@ -287,6 +315,10 @@ func _input(e):
 			if stick.length()<0.11: stick=Vector2.ZERO
 
 func action(id):
+	if practice and id in ["switch","quit","network","rehearse","book"]:
+		leave_rehearsal()
+		return
+	if opening.handle(self,id): return
 	var s=g.s
 	if id=="invite" and not g.guild.can_pact(g):
 		show_page("folk_xia")

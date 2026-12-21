@@ -1,19 +1,22 @@
-# 山外旅人 · 月弦遗歌
+# 山外旅人 · 盛夏的雪园
 
-Phase 4.1 内部试玩版 0.4.1 · Android 横屏 · 基于 phase-4.0 的 8969776
+Phase 4.2 内部试玩版 0.4.2 · Android 横屏 · 基于 phase-4.1 的 64441c5
 
-[试玩指南](docs/phase41-play.md) · [开发报告](docs/phase41-report.md) · [世界对照](docs/worlds41.md) · [实测记录](evidence/phase41/) · [网关部署](docs/gateway41.md) · [素材登记](docs/ninja.md) · [Android 构建](docs/android.md)
+[开发与验收报告](docs/phase42-report.md) · [实测记录](evidence/phase42/) · [Android 构建](docs/android.md) · [网关部署](docs/gateway41.md) · [素材登记](docs/ninja.md) · [上版月弦遗歌](docs/phase41-report.md)
 
-## 听见第一声铃
+## 第一封信
 
-从折枝驿向右上方走，找一盏挂红穗的旧灯。点灯或请附近的队友扶稳灯架。拿到月芯后，留一个落点，冲过敌人，再点「折返」。左侧「传闻」可以追踪其他遗迹。雪园的水路和东行商队仍然各自开放。
+山下七日无泉，山上却落起了雪。你靠送信攒路费，今天带着冒险者公会的回信来到折枝驿。选择「初次启程」读信，跟着路铃找到水声消失的地方。
 
-本地试玩文件放在 `dist/Phase4.1`。Android 沿用 4.0 的应用标识和开发签名。全新工作区需自行构建。本地规则无需联网，真实模型需要可信的 HTTPS 游戏网关。供应商凭证和签名不入库。
+新旅程可直接跳过引导。已经在路上的旅人可以从暂停菜单「重温序章与引导」，在独立练习中体验开头。退出后回到原旅程，不会带回练习奖励。主线、月弦遗迹、行商、队友与行会仍可自由探索。
+
+本地交付在 `dist/Phase4.2`。源码包不附 APK 或录像。单机可离线游玩，真实模型需配置可信的 HTTPS 游戏网关。
 
 ## 工程
 
+- `game/first_path.gd` 处理序章、回水无声、过路问候与当前目的地，`game/dawn.gd` 绘制开场镜头、场景细节与引导界面。
 - `game/echo.gd` 和 `echo_art.gd` 处理四处遗迹、镜魇、月返、分粮与终章。`life41.gd` 将亲历与传闻、研究实践和行会关系带入人物下一次选择。
-- `game/project.godot` 用 Godot 4.5.1 stable 打开。Windows 构建工具由下方命令安装到 `tmp/android`。仓库和源码压缩包不含临时工具、开发签名、缓存和存档。
+- `game/project.godot` 用 Godot 4.5.1 stable 打开。Windows 构建工具由构建脚本安装到 `tmp/android`。仓库和源码压缩包不含临时工具、开发签名、缓存和存档。
 - `game/main.gd` 路由输入、暂停、音频和界面，`hud.gd` 绘制中文触控界面，`landscape.gd` 绘制图块、人物和效果。
 - `game/valley.gd` 定义地形、碰撞、交互点与导航。世界以格为单位，山谷旧坐标保留，整张导航网格 140 × 132，底图每格 16 像素，HUD 单独布局。
 - `game/supply.gd` 管理生产、报价、运力订单和三家商号的平衡表。`society.gd` 管理个人收入、公共预算、行会、搬运路线和凭据复核。`vocation.gd` 管理五个角色的目标期限，`ledger_ui.gd` 呈现商路和行会。
@@ -24,23 +27,6 @@ Phase 4.1 内部试玩版 0.4.1 · Android 横屏 · 基于 phase-4.0 的 896977
 - `game/request_pool.gd` 分配两个请求通道与待发消息，`game/ai.gd` 校验协商意向，`road_call.gd` 显示途中行动和会合邀请，`link_session.gd` 管理配对与恢复，`gateway/` 提供可选 FastAPI 服务与独立费用账本。游戏不内置供应商密钥。
 - `game/tests/` 包含逻辑、异常和图形回归。Android 导出排除此目录。仓库根目录保留原始方案和 30 页设计报告。
 
-## Windows 复现
+## 本地运行
 
-请确保已安装 Python 3.11 以上、OpenSSL、Git，录屏编码使用 FFmpeg。首次在新环境构建时用 `& .\tools\build.ps1 -Prepare`。本机已有工具可直接用 `& .\tools\build.ps1`。测试用 Python 3.13，详细设置见网关文档。
-
-```powershell
-$godot = '.\tmp\android\engine\Godot_v4.5.1-stable_win64_console.exe'
-& $godot --path game --import --headless
-& $godot --path game
-python -m venv tmp/gateway/.venv
-& .\tmp\gateway\.venv\Scripts\python.exe -m pip install -r gateway/requirements.txt
-python tools/verify.py
-```
-
-验证脚本在本地运行，包括回环 Mock、存档、进程中断、触控与性能检查。使用独立测试旅程并重写 evidence/phase41 中的离线回归记录。以下脚本从工程根目录运行。
-
-- `python evidence/phase41/worlds.py` 在桌面加载最终 APK 资源，用三种种子自动运行 3,600 游戏秒，重建长期运行日志。
-- `python evidence/phase41/replay.py` 在桌面重放 APK 资源上的完整新旅程。`python evidence/phase41/alternate.py` 定点验证行商结局。`python evidence/phase41/branch.py` 对照同种子的两种开局选择。
-- `python evidence/phase41/record.py` 使用真实游戏操作、固定步长与本地规则连续录制一段完整旅程。需 FFmpeg 和临时磁盘空间，脚本会覆盖同名演示与截图。完成后可运行 `python evidence/phase41/highlights.py` 导出短片。
-- `python evidence/phase41/review.py` 离线复核实测回执与世界账目，生成交互记录。不调用供应商。
-- `tools/trial41.py` 默认只访问临时回环 Mock。真实上游模式需要另行授权与凭证，已保存的实测记录不会被覆盖。
+在仓库根目录执行 `godot --path game --import` 后执行 `godot --path game`。回归与录制方法见[开发报告](docs/phase42-report.md)。旧版 `tools/verify.py` 包含 4.1 的验收路径，请勿用它覆盖历史证据。

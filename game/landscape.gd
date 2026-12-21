@@ -84,13 +84,14 @@ func edge(q,data):
 	var v=0 if not data.has(q+Vector2i.UP) else (2 if not data.has(q+Vector2i.DOWN) else 1)
 	return Vector2i(u,v)
 
-func update_camera():
+func update_camera(shot=null,elapsed=0.0):
 	var size=get_viewport_rect().size
 	scale=Vector2.ONE*3.0
 	camera=g.s.p.pos if g.guild.watch=="" else g.guild.actor(g.s,g.guild.watch).pos
+	if shot!=null: camera=shot
 	position=(size*0.5-camera*48).round()
 	bounds=Rect2(camera-size/96,size/48).grow(5)
-	t=g.s.clock
+	t=g.s.clock+elapsed
 	queue_redraw()
 
 func mark(pt,c):
@@ -123,10 +124,10 @@ func _draw():
 			draw_line(r.position+Vector2(3,9),r.position+Vector2(10,2),Color.WHITE,1)
 			if s.ice[i]<3 and sin(t*12)>0: draw_rect(r,Color("f8a66399"))
 		else:
-			draw_rect(r,Color("388ab8ac") if s.trough.has(i) else Color("a26b52"))
+			draw_rect(r,Color("388ab8ac") if s.trough.has(i) else Color("317f958c"))
 			for j in 3:
 				var z=r.position+Vector2(0,2+5*j)
-				draw_line(z,z+Vector2(16,0),Color("bdf7fb") if s.trough.has(i) else Color("76473e"),1.0)
+				draw_line(z,z+Vector2(16,0),Color("bdf7fb") if s.trough.has(i) else Color("83cad7"),1.0)
 			if int(q.x)==int(Valley.FORDS[i].x):
 				var mid=r.get_center()
 				draw_line(mid-Vector2(3,0),mid-Vector2(0,3),Color.WHITE,1)
