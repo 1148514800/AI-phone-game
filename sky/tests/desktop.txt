@@ -1,0 +1,37 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5
+
+SKY fps=112.31 phase=0 hp=100 energy=100.0 z=15.60 draws=167 static_mib=66.7
+SKY fps=120.00 phase=0 hp=100 energy=100.0 z=15.60 draws=165 static_mib=66.7
+SKY fps=120.23 phase=1 hp=100 energy=100.0 z=11.49 draws=165 static_mib=66.8
+SKY fps=119.94 phase=1 hp=100 energy=100.0 z=11.49 draws=163 static_mib=66.7
+SKY fps=119.83 phase=1 hp=100 energy=78.0 z=0.58 draws=126 static_mib=66.8
+SKY fps=120.00 phase=1 hp=80 energy=63.6 z=0.54 draws=129 static_mib=66.8
+SKY fps=120.19 phase=2 hp=80 energy=93.5 z=-4.40 draws=116 static_mib=66.8
+SKY fps=119.81 phase=2 hp=80 energy=100.0 z=-14.30 draws=101 static_mib=66.8
+SKY fps=120.23 phase=3 hp=80 energy=100.0 z=-11.87 draws=156 static_mib=67.0
+SKY fps=119.99 phase=3 hp=80 energy=100.0 z=3.32 draws=136 static_mib=66.9
+SKY fps=119.78 phase=4 hp=80 energy=100.0 z=9.75 draws=132 static_mib=67.1
+SKY fps=119.99 phase=4 hp=80 energy=100.0 z=9.75 draws=129 static_mib=67.0
+SKY fps=119.98 phase=4 hp=100 energy=100.0 z=9.75 draws=133 static_mib=67.1
+SKY fps=119.98 phase=4 hp=100 energy=100.0 z=9.75 draws=139 static_mib=67.1
+SKY fps=120.28 phase=4 hp=100 energy=100.0 z=9.75 draws=154 static_mib=67.1
+END 5469
+       46.71 real         6.66 user         2.67 sys
+           256671744  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              105207  page reclaims
+                1218  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   3  messages sent
+                   0  messages received
+                   0  signals received
+                 264  voluntary context switches
+               97540  involuntary context switches
+         61183982761  instructions retired
+         29013410028  cycles elapsed
+           247743808  peak memory footprint
