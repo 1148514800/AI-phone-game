@@ -73,4 +73,3 @@ static func relay(g,i):
 	if a.skill and not "退潮" in f.known:
 		f.known.append("退潮")
 		g.guild.remember(g,id,"tide","已经能读懂退潮的刻度")
-

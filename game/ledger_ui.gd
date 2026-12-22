@@ -527,16 +527,16 @@ func recruits(ui,o,club):
 func careers(ui,o):
 	var g=ui.g
 	var v=g.council.vocation
-	ui.game.board.pager(ui,o+Vector2(283,-29))
+	ui.game.board.pager(ui,o+Vector2(185,480))
 	var ids=ui.game.board.page_ids()
 	for i in ids.size():
 		var id=ids[i]
-		var at=o+Vector2(0,i*104)
-		var r=Rect2(at,Vector2(366,94))
+		var at=o+Vector2(0,i*90)
+		var r=Rect2(at,Vector2(366,85))
 		var tint=ui.game.board.ACCENT[id]
 		tile(ui,r,who==id,tint)
 		ui.hits.append([r,"ledger_person_"+id])
-		ui.game.board.portrait(ui,id,at+Vector2(56,47),32)
+		ui.game.board.portrait(ui,id,at+Vector2(56,43),32)
 		ui.text(at+Vector2(109,31),g.guild.tag(id),24,tint)
 		ui.text(at+Vector2(109,67),g.guild.state(g,id),20,ui.PAPER,false,false,223)
 		ui.text(at+Vector2(282,31),v.NAMES[v.focus(g,id)],21,JADE,true)

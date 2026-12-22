@@ -32,7 +32,7 @@ func sense(g):
 	return {"goal":g.partner_goal(),"scout_target":scout,"gather_target":supplies,"cover_target":foe.id if foe!=null else "",
 		"scene":g.map.area(s.x.pos),"ally_hp":s.x.hp,"player_hp":s.p.hp if g.together(8) else -1,
 		"food":s.food,"distance_to_player":snappedf(s.x.pos.distance_to(s.p.pos),0.1),
-		"opponent":("棘藤" if foe.thorn else "岩背兽") if foe!=null else "无",
+		"opponent":g.guild.enemy_name(foe) if foe!=null else "无",
 		"valve_near":g.can_assist(),"priority":"低补给时先搜集，守约优先；希望亲眼找到泉水变少的证据。",
 		"unresolved_retreat":s.retreat_dispute,"last_observation":s.task_id}
 

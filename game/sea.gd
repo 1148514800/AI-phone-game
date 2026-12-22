@@ -174,7 +174,7 @@ func action(app,id):
 	elif op=="friend":
 		var i=int(app.page.right(1))
 		var a=c.crew[i]
-		if not app.page.begins_with("sea_talk") or not g.in_reach(a.pos,2.1) or s.food<=0: return true
+		if not app.page.begins_with("sea_talk") or not g.in_reach(s.folk[a.identity].actor.pos,2.1) or s.food<=0: return true
 		s.food-=1
 		a.bond+=1
 		g.guild.remember(g,a.identity,"share","旅人在路上分了我一份干粮","player",1)

@@ -70,4 +70,3 @@ static func execute(g,op,who=""):
 		g.guild.refresh(g)
 		return result(false,"保存失败，已撤回")
 	return result(true,message,price)
-

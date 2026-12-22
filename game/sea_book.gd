@@ -34,8 +34,9 @@ static func copy(g,id):
 			var a=c.crew[i]
 			var t=F.CREW[i]
 			var j=a.trust.find(a.trust.max())
+			var loc=g.map.area(s.folk[a.identity].actor.pos) if not g.People.on_duty(g,a.identity) else C.SITES[a.dest][1]
 			var friend=F.CREW[j][0]+" · "+str(a.trust[j]) if a.trust[j] else "暂无"
-			return ["%s   /   %s   ·   %d / 4"%[t[0],a.job,i+1],[t[1]+"。想"+t[2]+"。","正往"+C.SITES[a.dest][1]+"    历练 %d   盐贝 %d   好友 "%[a.level,a.coin]+friend,("退潮术已学会" if a.skill else "正在研习")+"   ·   "+("、".join(a.clues) if a.clues else "还没有线索"),"近况    "+(a.memory[0] if a.memory else t[5]),"船社    "+(c.name+"  %d 人  公款 %d 贝"%[c.club.size(),c.fund] if c.name else "来往两次、彼此信任后会合资"),"织校 %d/12 户   ·   盐栈 %d 包   船队到港 %d 次"%[c.pupils,c.stock,c.ships]],[BACK,["岛上来信","sea_log"],["下一位","sea_next",1]]]
+			return ["%s   /   %s   ·   %d / 4"%[t[0],a.job,i+1],[t[1]+"。想"+t[2]+"。","行踪 · "+loc+"    历练 %d   盐贝 %d   好友 "%[s.folk[a.identity].xp,a.coin]+friend,("退潮术已学会" if a.skill else "正在研习")+"   ·   "+("、".join(a.clues) if a.clues else "还没有线索"),"近况    "+(a.memory[0] if a.memory else t[5]),"船社    "+(c.name+"  %d 人  公款 %d 贝"%[c.club.size(),c.fund] if c.name else "来往两次、彼此信任后会合资"),"织校 %d/12 户   ·   盐栈 %d 包   船队到港 %d 次"%[c.pupils,c.stock,c.ships]],[BACK,["岛上来信","sea_log"],["下一位","sea_next",1]]]
 		"ship","port":
 			return ["白帆渡   /   "+("出海" if op=="ship" else "归山"),["这里的人不把死者的名字刻上石头。","他们把名字织在帆上，等风带着帆回家。","三艘船空着回来。白帆上结了雪，水手却没了踪影。","渡船免费，同行伙伴请一起靠岸。"],[["海图","sea_book"],["前往白帆渡" if op=="ship" else "返回折枝驿","sea_board",1]]]
 		"loom":
