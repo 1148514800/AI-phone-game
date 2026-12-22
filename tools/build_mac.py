@@ -13,7 +13,7 @@ sdk = tools / "sdk"
 bin_dir = sdk / "build-tools/35.0.0"
 jdk = tools / "jdk/Contents/Home"
 godot = tools / "engine/Godot.app/Contents/MacOS/Godot"
-target = root / "dist/Phase4.2/MountainTraveler-Phase4.2.apk"
+target = root / "dist/Phase5.0/MountainTraveler-Phase5.0.apk"
 
 def build():
     target.parent.mkdir(exist_ok=True, parents=True)
@@ -31,7 +31,7 @@ def build():
         subprocess.run([bin_dir / "zipalign", "-c", "-P", "16", "4", apk], check=True)
         info = subprocess.check_output([bin_dir / "aapt", "dump", "badging", apk], text=True)
         print(info.splitlines()[0])
-        if ("name='org.mountaintraveler.snowgarden.phase2' versionCode='13' versionName='0.4.2'" not in info
+        if ("name='org.mountaintraveler.snowgarden.phase2' versionCode='14' versionName='0.5.0'" not in info
                 or "arm64-v8a" not in info or "application-debuggable" in info):
             raise ValueError("Unexpected manifest")
         shutil.copyfile(apk, target)

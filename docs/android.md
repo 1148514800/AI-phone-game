@@ -2,13 +2,13 @@
 
 ## macOS 本次构建
 
-本次交付使用 Apple Silicon、Godot 4.5.1 stable 原版 Release 模板、JDK 17 和 Android SDK 35。运行 `python3 tools/build42_mac.py`。脚本使用本地工具链，未包含自动下载步骤。全新环境需在仓库的 `tmp/android/` 下放置以下文件或目录，并在 Godot Android 导出设置中指定本机 JDK 和 SDK。
+本次交付使用 Apple Silicon、Godot 4.5.1 stable 原版 Release 模板、JDK 17 和 Android SDK 35。运行 `python3 tools/build_mac.py`。脚本使用本地工具链，未包含自动下载步骤。全新环境需在仓库的 `tmp/android/` 下放置以下文件或目录，并在 Godot Android 导出设置中指定本机 JDK 和 SDK。
 
 - `engine/Godot.app` 和 `engine/editor_data/export_templates/4.5.1.stable/android_release.apk`
 - `jdk/Contents/Home`、`sdk/platforms/android-35`、`sdk/build-tools/35.0.0` 和 `sdk/platform-tools`
 - 内部测试签名 `debug.keystore`，使用 Android 默认开发别名。签名文件不随源码分发。若需在手机上保留已有进度，请用相同签名覆盖安装，切勿先卸载。
 
-脚本在临时副本中加入连接桥，导入、导出、校验后写入 `dist/Phase4.2/MountainTraveler-Phase4.2.apk`。通过 `adb -s SERIAL install -r dist/Phase4.2/MountainTraveler-Phase4.2.apk` 安装。macOS 产物未启用下文 Windows 旧 x86_64 模拟器专用处理。
+脚本在临时副本中加入连接桥，导入、导出、校验后写入 `dist/Phase5.0/MountainTraveler-Phase5.0.apk`。通过 `adb -s SERIAL install -r dist/Phase5.0/MountainTraveler-Phase5.0.apk` 安装。macOS 产物未启用下文 Windows 旧 x86_64 模拟器专用处理。
 
 ## Windows 构建
 
@@ -32,7 +32,7 @@
 | [Temurin](https://github.com/adoptium/temurin17-binaries/releases/tag/jdk-17.0.21.1%2B2) | OpenJDK 17.0.21.1+2 |
 | [Android SDK](https://developer.android.com/tools/releases/platform-tools) | Platform 35 r2，Build Tools 35.0.0，Platform Tools 37.0.4 |
 
-本工程使用官方预编译模板，导出过程不编译原生库。构建脚本还会将 [安全连接桥](link22.md) 编译成 classes2.dex 加入临时模板，验证 APK 已包含桥和调用脚本。脚本运行资源导入、Release 导出、`apksigner verify`、`zipalign -c -P 16 4` 和 `aapt` 清单检查，最后将签名产物写入 `dist/Phase4.2/MountainTraveler-Phase4.2.apk` 并打印 SHA-256。导出包括授权文本，排除 `game/tests`。使用本地开发签名，仅供内部试玩。与 0.2.0 至 0.4.1 保持同一包名，可覆盖安装。与 0.1.1 共存。后续若希望覆盖本独立试玩包并保留存档，请留存原始 `tmp/android/debug.keystore`，避免将密钥放进源码包。其他机器新生成的开发签名不能直接覆盖原版本。
+本工程使用官方预编译模板，导出过程不编译原生库。构建脚本还会将 [安全连接桥](link22.md) 编译成 classes2.dex 加入临时模板，验证 APK 已包含桥和调用脚本。脚本运行资源导入、Release 导出、`apksigner verify`、`zipalign -c -P 16 4` 和 `aapt` 清单检查，最后将签名产物写入 `dist/Phase5.0/MountainTraveler-Phase5.0.apk` 并打印 SHA-256。导出包括授权文本，排除 `game/tests`。使用本地开发签名，仅供内部试玩。与 0.2.0 至 0.4.2 保持同一包名，可覆盖安装。与 0.1.1 共存。后续若希望覆盖本独立试玩包并保留存档，请留存原始 `tmp/android/debug.keystore`，避免将密钥放进源码包。其他机器新生成的开发签名不能直接覆盖原版本。
 
 ### x86_64 模拟器的兼容设置
 
@@ -42,15 +42,15 @@ Windows 默认脚本调用 [compat.py](../tools/compat.py) 在隔离目录创建
 
 ## 安装与验证
 
-APK 包名为 `org.mountaintraveler.snowgarden.phase2`，版本 0.4.2，版本号 13。面向 Android 7.0 及以上、支持 OpenGL ES 3.0 的 ARM64、ARMv7 或 x86_64 设备。最低 API 24，目标 API 35。横屏沉浸模式，仅申请联网权限。
+APK 包名为 `org.mountaintraveler.snowgarden.phase2`，版本 0.5.0，版本号 14。面向 Android 7.0 及以上、支持 OpenGL ES 3.0 的 ARM64、ARMv7 或 x86_64 设备。最低 API 24，目标 API 35。横屏沉浸模式，仅申请联网权限。
 
 在手机上打开 APK 并按系统提示安装，或在已授权的测试设备上使用下列命令。将 `SERIAL` 替换成列表中对应的序列号。
 
 ```powershell
 $adb = ".\tmp\android\sdk\platform-tools\adb.exe"
 & $adb devices -l
-& $adb -s SERIAL install -r .\dist\Phase4.2\MountainTraveler-Phase4.2.apk
+& $adb -s SERIAL install -r .\dist\Phase5.0\MountainTraveler-Phase5.0.apk
 & $adb -s SERIAL shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
 ```
 
-检查横屏、刘海避让、双指移动与攻击、中文输入、返回键及切后台暂停、进程结束后重启恢复。测试触控、温升与长时间帧率仍需真实手机，模拟器性能不能作为手机指标。实际验证范围见 [Phase 4.2 开发报告](phase42-report.md)。
+检查横屏、刘海避让、双指移动与攻击、中文输入、返回键及切后台暂停、进程结束后重启恢复。测试触控、温升与长时间帧率仍需真实手机，模拟器性能不能作为手机指标。实际验证范围见 [Phase 5.0 开发报告](phase50-report.md)。

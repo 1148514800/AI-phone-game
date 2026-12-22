@@ -1,0 +1,4 @@
+dist/Phase4.2/MountainTraveler-Phase4.2.apk
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+dist/Phase5.0/MountainTraveler-Phase5.0.apk
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283

@@ -257,7 +257,7 @@ func pulse(g):
 				if a.pos.x>=76:
 					spawn(g)
 					break
-	var key=zone(s.p.pos)
+	var key=r.region if s.p.pos.x>=132 else zone(s.p.pos)
 	if key!=r.region:
 		if r.region=="home" and key=="town" and r.mark=="post": r.mark=""
 		r.region=key

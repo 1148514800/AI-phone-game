@@ -273,6 +273,8 @@ func request_plan(id,g,message="",kind="plan"):
 		var origin="云端" if mode=="cloud" else "模拟"
 		data.status.conversation=data.status.conversation.filter(func(row):return row.get("来源","")==origin)
 	if data.options.has("talk")!=(kind=="chat"): return false
+	if g.s.has("sea") and (g.council.important(g,id) or (kind=="chat" and g.s.sea.headline!="" and ("海" in message or "船" in message or "盐" in message))):
+		data.status["潮绫传闻"]=g.s.sea.headline.left(52)
 	var context={"name":data.name,"traits":data.traits,"goal":data.goal,"status":data.status,
 		"memories":data.memories.slice(0,8),"options":data.options,
 		"allowed":data.options.keys()+["decline"],"trigger":"journey","protocol":2}

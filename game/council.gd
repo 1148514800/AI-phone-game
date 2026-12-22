@@ -58,6 +58,19 @@ func priority(g,id):
 	return 0
 
 var considered={}
+var sea_window=[]
+var sea_headlines={}
+
+func important(g,id):
+	var c=g.s.sea
+	return c.news_at>=0 and g.s.clock-c.news_at<42 and sea_headlines.get(id,-1)<c.news_at and (g.guild.actor(g.s,id).pos.x>=80 or g.party.id(g)==id)
+
+func budget(g,id,rank):
+	# One shared rolling window for background plans only. Reserve two slots
+	# for urgent matters. Explicit player speech uses the foreground lane.
+	sea_window=sea_window.filter(func(stamp):return stamp>g.s.clock-60)
+	if sea_window.size()>=6: return false
+	return sea_window.size()<4 or rank>=5 or important(g,id) or g.guild.actor(g.s,id).hp<40
 
 func dispatch(g,ai,start=""):
 	if not ai.supports_plans: return false
@@ -75,12 +88,14 @@ func dispatch(g,ai,start=""):
 		var f=g.s.folk[id]
 		var rank=vocation.RANK if review==id else priority(g,id)
 		if rank<=0: continue
+		if pool!=null and start=="" and not budget(g,id,rank): continue
 		if rank not in [4,parley.RANK,vocation.RANK] and g.s.clock<field_backoff.get(id,0): continue
 		if rank==1 and considered.get(id,[])==[f.trips,f.mission,f.jobs[0]]: continue
 		ranks[id]=rank
 		order.append(id)
 	order.sort_custom(func(a,b):
 		if ranks[a]!=ranks[b]: return ranks[a]>ranks[b]
+		if important(g,a)!=important(g,b): return important(g,a)
 		return g.s.folk[a].turn<g.s.folk[b].turn)
 	for id in order:
 		var f=g.s.folk[id]
@@ -91,6 +106,9 @@ func dispatch(g,ai,start=""):
 			vocation.expires=g.s.clock+10.0
 		var sent=worker.request_plan(id,g,"",mode)
 		if sent:
+			if pool!=null and start=="":
+				sea_window.append(g.s.clock)
+				if important(g,id): sea_headlines[id]=g.s.sea.news_at
 			if id==review: vocation.next_cloud=g.s.clock+vocation.REVIEW_GAP
 			if pool!=null: pool.dispatched()
 			turn(g,id)

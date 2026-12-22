@@ -1,6 +1,7 @@
 extends "res://travel.gd"
 const Valley=preload("res://valley.gd")
 var map=Valley.new()
+var sea=preload("res://sea.gd").new()
 var echo=preload("res://echo.gd").new()
 var study=preload("res://study.gd").new()
 var reach=preload("res://reach.gd").new()
@@ -74,6 +75,7 @@ func _init(path="user://journey"):
 	echo.setup(self)
 	society.setup(self)
 	council.vocation.setup(self)
+	sea.setup(self)
 	guild.refresh(self)
 
 func make_enemy(id,pos,thorn,hp=0,elite=false):
@@ -302,6 +304,7 @@ func nearby():
 	study.nearby(self,list)
 	society.nearby(self,list)
 	echo.nearby(self,list)
+	sea.nearby(self,list)
 	var who=party.id(self)
 	var aid_key=""
 	if who!="" and party.member(self).hp<=0:
@@ -317,6 +320,8 @@ func nearby():
 	return list
 
 func site_weight(key):
+	if key.begins_with("sea_talk"): return 2.3
+	if key.begins_with("sea_") and s.navigation=="sea": return -1.5
 	if key.begins_with("echo_") and s.navigation=="echo" and key=="echo_"+s.echo.pin: return -3.0
 	if key=="freight": return -3.5
 	if key.begins_with("folk_"): return 2.5
@@ -326,6 +331,9 @@ func site_weight(key):
 
 func interact(key):
 	if s.p.hp<=0 or not nearby().any(func(a):return a[0]==key): return
+	if key.begins_with("sea_"):
+		panel.emit(key)
+		return
 	if key=="freight": return society.command(self,"handoff")
 	if key.begins_with("rune_") or key.begins_with("echo_"):
 		panel.emit(key)
@@ -713,6 +721,7 @@ func tick(dt,dir,attack):
 		for key in Valley.CHESTS:
 			if not s.seen_sites.has(key) and in_reach(Valley.POINTS[key][0],6): s.seen_sites[key]=true
 		if attack and s.roll<=0: slash(s.p,true)
+	sea.tick(self)
 	echo.tick(self)
 	study.tick(self)
 	reach.pulse(self)

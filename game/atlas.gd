@@ -1,8 +1,8 @@
 extends RefCounted
 # Navigation is shared by the HUD and the paused map. Selection never signs
 # a contract, teleports anyone, or ends a party just to view a different route.
-const TINT={"echo":Color("aaefff"),"freight":Color("ffd279"),"saga":Color("ffb375"),"study":Color("9bf0ff"),"east":Color("ffad77"),"story":Color("ffcf67"),"quest":Color("75eac9"),"hunt":Color("ff9280"),"person":Color("d9baff"),"team":Color("8bddff")}
-const KIND={"echo":"传闻","freight":"商路","saga":"小队","study":"研习","east":"远行","story":"主线","quest":"委托","hunt":"悬赏","person":"追踪","team":"同行"}
+const TINT={"sea":Color("8ff4dd"),"echo":Color("aaefff"),"freight":Color("ffd279"),"saga":Color("ffb375"),"study":Color("9bf0ff"),"east":Color("ffad77"),"story":Color("ffcf67"),"quest":Color("75eac9"),"hunt":Color("ff9280"),"person":Color("d9baff"),"team":Color("8bddff")}
+const KIND={"sea":"潮绫","echo":"传闻","freight":"商路","saga":"小队","study":"研习","east":"远行","story":"主线","quest":"委托","hunt":"悬赏","person":"追踪","team":"同行"}
 const PLAYER=Color("76ecff")
 const PAPER=Color("fff4d7")
 const NAVY=Color("0d2633")
@@ -32,6 +32,7 @@ static func kind(g):
 	if preload("res://first_path.gd").focus(g): return "story"
 	var m=g.s.market
 	var explicit=g.s.get("navigation","auto")
+	if explicit=="sea": return "sea"
 	if explicit=="echo" and g.s.echo.pin!="": return "echo"
 	if explicit=="freight" and g.s.society.pin: return "freight"
 	if explicit=="saga" and g.s.saga.event: return "saga"
@@ -51,6 +52,7 @@ static func goal(g,key):
 	var s=g.s
 	var m=s.market
 	match key:
+		"sea": return g.sea.goal(g)
 		"echo": return g.echo.goal(g)
 		"freight": return g.society.goal(g)
 		"saga": return g.tales.goal(g)
@@ -115,6 +117,7 @@ func action(app,id):
 
 func destination(g,k,p):
 	if preload("res://first_path.gd").focus(g): return target(g)[0]
+	if k=="sea": return g.sea.goal(g)[0]
 	if k=="echo": return g.echo.goal(g)[0]
 	if k=="freight": return g.society.goal(g)[0]
 	if k=="study": return g.study.goal(g)[0]
@@ -140,7 +143,7 @@ func destination(g,k,p):
 # bridges are drawn separately so they follow the same state as pathfinding.
 func build(g):
 	map_id=g.map.get_instance_id()
-	var world=Vector2i(140,132)
+	var world=g.map.EXTENT
 	var img=Image.create((world.x+2*PAD)*PIX,(world.y+2*PAD)*PIX,false,Image.FORMAT_RGBA8)
 	img.fill(Color("184247"))
 	var rng=RandomNumberGenerator.new()
@@ -158,6 +161,7 @@ func build(g):
 				c=Color("c49663") if y>=100 else Color("39846c") if y>=48 else Color("746492")
 				if g.map.walls.has(q): c=Color("443655") if y<48 else Color("13474a")
 				if g.map.roads.has(q): c=Color("e5b374") if y>=100 else Color("b4b878") if y>=48 else Color("a69bb9")
+			if x>=132 and not water: c=Color("eebf80") if g.map.roads.has(q) else Color("8cb59e") if y<100 else Color("dca074")
 			if water: c=Color("2f92ab") if not g.map.bridges.has(q) else Color("d5aa69")
 			elif x>=80: pass
 			elif g.map.grove.has(q) or x<5 or y<6 or y>=126: c=forest[zone]
@@ -202,13 +206,13 @@ func position_map(g,p,dest):
 	var scale_y=clampf(max_height/maxf(1,limits.size.y),3.75,11.5)
 	if wide: scale_y=3.85
 	var scale_x=minf(max_width/maxf(1,limits.size.x),maxf(scale_y,6.15))
-	if wide: scale_x=minf(scale_y,(field.size.x-80)/140.0)
+	if wide: scale_x=minf(scale_y,(field.size.x-80)/float(g.map.EXTENT.x))
 	scale=Vector2(scale_x,scale_y)
 	var center=limits.get_center()
-	if wide: center=Vector2(70,66)
+	if wide: center=Vector2(g.map.EXTENT)/2
 	var span=field.size/scale/2
 	if not wide:
-		center.x=clampf(center.x,minf(70,span.x-6),maxf(70,140-span.x+6))
+		center.x=clampf(center.x,minf(100,span.x-6),maxf(100,200-span.x+6))
 		center.y=clampf(center.y,minf(66,span.y-7),maxf(66,132-span.y+7))
 	origin=field.get_center()-center*scale
 	roadmap=[]

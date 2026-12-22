@@ -1,6 +1,6 @@
 extends RefCounted
 const SIZE=Vector2i(80,132)
-const EXTENT=Vector2i(140,132)
+const EXTENT=Vector2i(200,132)
 const ReachLand=preload("res://reach_land.gd")
 const FORDS=[Vector2(39,103.5),Vector2(36,72),Vector2(30,33)]
 const GATE=Vector2(54,72)
@@ -59,6 +59,7 @@ func area(pos):
 	var y=pos
 	if pos is Vector2 or pos is Vector2i:
 		y=pos.y
+		if pos.x>=132: return preload("res://coast.gd").name_of(pos)
 		if pos.x>=ReachLand.EAST:
 			if y>=ReachLand.FOREST: return "灯河镇"
 			if y>=ReachLand.RUIN: return "鸣铃林"
@@ -212,6 +213,7 @@ func _init():
 	# Preserve ties in the western canopy draw order before adding new props.
 	props.sort_custom(func(a,b):return a[0].y<b[0].y)
 	ReachLand.new().install(self)
+	preload("res://coast.gd").install(self)
 	for q in walls:
 		if nav.is_in_boundsv(q): nav.set_point_solid(q,true)
 
