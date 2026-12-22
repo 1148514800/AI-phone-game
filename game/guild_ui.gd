@@ -8,7 +8,8 @@ const Registry=preload("res://registry.gd")
 func _init():
 	for id in Registry.IDS:
 		ACCENT[id]=Color(Registry.COLOR[id])
-		FACES[id]=BASE_FACES[Registry.FACE[id]]
+		var n=Registry.ISLAND.find(id)
+		FACES[id]=preload("res://island_faces.gd").make(n) if n>=0 else BASE_FACES[Registry.FACE[id]]
 
 func page_ids():
 	return Registry.IDS.slice(roster_page*5,roster_page*5+5)

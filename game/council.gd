@@ -646,7 +646,11 @@ func local_chat(g,id,line):
 			if stage in ["supplies","cook","east_pier"] and f.mission in b.roam.MISSIONS:
 				text="先到"+next_stop+"，然后"+b.ROUTES[f.mission]+"。"
 		elif blocked(g,id): text="刚才说好了，我要再歇一会儿。"
-		else: text="我在折枝驿歇脚。"+text
+		elif id in g.People.R.ISLAND and g.People.on_duty(g,id):
+			var a=s.sea.crew[g.People.R.ISLAND.find(id)]
+			var place=g.sea.Coast.SITES[a.dest][1]
+			text="我在"+g.map.area(f.actor.pos)+"，下一站是"+place+"。" if not g.society.busy(g,id) else b.state(g,id)
+		else: text="我在"+g.map.area(b.actor(s,id).pos)+"歇脚。"+text
 	var ok=apply(g,id,action,text,"本地","chat")
 	if ok: g.radio.remember(id,line,g.s.folk[id].dialog.back().text,"本地")
 	return ok

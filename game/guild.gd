@@ -131,6 +131,9 @@ func state(g,id):
 	if offered(g,id): return "邀你同行"
 	if g.council.blocked(g,id) and f.jobs.is_empty(): return "暂不出发"
 	if pending.has(id): return "考虑路线"
+	if id in g.People.R.ISLAND and g.People.on_duty(g,id):
+		var a=g.s.sea.crew[g.People.R.ISLAND.find(id)]
+		return a.job+" · "+g.sea.Coast.SITES[a.dest][1]
 	if f.jobs.is_empty(): return "暂不出发" if f.last=="decline" else "驿站休整"
 	var task=f.jobs[0]
 	if f.work>0: return "协作等候" if task=="pair" else "正在"+LABEL[task]
