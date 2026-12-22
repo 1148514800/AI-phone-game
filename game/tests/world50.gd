@@ -31,6 +31,9 @@ func run():
 		var c=g.s.sea
 		verify(c.visits>100 and c.ships>0 and c.known.size()>=2 and c.club.size()>1,"social results")
 		verify(c.journal.size()<=32 and c.crew.all(func(a):return a.memory.size()<=6 and a.visits>5),"bounded memory")
+		for id in g.People.R.ISLAND:
+			var f=g.s.folk[id]
+			print("actor=",id," trips=",f.trips," skills=",f.study.skills," gear=",f.study.gear," guild=",g.society.org(g,id).get("name","")," deliveries=",g.s.society.trips[id]," xp=",f.xp," pos=",f.actor.pos," jobs=",f.jobs)
 		print("seed=",seed_," elapsed_ms=",Time.get_ticks_msec()-t," careers ",c.crew.map(func(a):return [a.job,a.level,a.skill,a.wins,a.coin,a.trust])," homes ",c.homes.map(func(h):return h.work))
 	print("WORLD50 failures=",errors)
 	quit(int(errors>0))

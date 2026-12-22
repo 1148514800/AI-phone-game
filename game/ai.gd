@@ -1,7 +1,8 @@
 extends Node
 # One nonblocking channel per in-flight actor. Only the main loop applies replies.
 const ACTIONS=["decline","follow","hold","retreat","rescue","assist","scout","gather","cover"]
-const CAST={"xia":"夏芒","mi":"弥朔","wu":"乌澈","shi":"石遥","tao":"陶茵"}
+const CAST=preload("res://registry.gd").CAST
+var roster=[]
 const TARGETED=["scout","gather","cover"]
 const EVENT_COOLDOWN=12000 # Wall time in ms, unaffected by accelerated game clocks.
 const HTTP_GRACE_MS=500 # Time reserved for final main-loop validation.
@@ -110,7 +111,7 @@ func party_busy():
 
 func plan_label():
 	if mode=="": return "填域名和令牌，或在下栏粘贴连接码"
-	var scope="五人交谈与规划" if supports_dialog else "五人规划" if supports_plans else "仅夏芒"
+	var scope="%d 人交谈与规划"%roster.size() if supports_dialog else "%d 人规划"%roster.size() if supports_plans else "仅夏芒"
 	var provider="模拟 Mock" if mode=="mock" else model_name
 	return scope+(" · "+provider.left(28) if provider!="" else "")
 
@@ -246,7 +247,8 @@ func connected(result,status,_headers,body,sent):
 		return offline("验证失败")
 	if not info.get("actions") is Array or not ACTIONS.all(func(a):return a in info.actions):
 		return offline("网关缺少行动")
-	supports_plans=info.get("journey") is Array and CAST.keys().all(func(id):return id in info.journey)
+	roster=info.journey if info.get("journey") is Array else []
+	supports_plans=preload("res://registry.gd").LEGACY.all(func(id):return id in roster)
 	supports_dialog=supports_plans and info.get("journey_kinds") is Array and ["plan","field","chat"].all(func(k):return k in info.journey_kinds)
 	if info.get("model") is String:
 		var identifier=RegEx.new()
@@ -259,7 +261,7 @@ func connected(result,status,_headers,body,sent):
 func request_plan(id,g,message="",kind="plan"):
 	message=message.strip_edges()
 	if message!="": kind="chat"
-	if not supports_plans or mode=="" or not CAST.has(id) or kind not in ["plan","field","chat"]: return false
+	if not supports_plans or mode=="" or (roster and id not in roster) or not CAST.has(id) or kind not in ["plan","field","chat"]: return false
 	if kind!="plan" and not supports_dialog: return false
 	if kind=="chat":
 		if message=="" or message.length()>512 or "sk-" in message.to_lower() or (token!="" and token in message): return false

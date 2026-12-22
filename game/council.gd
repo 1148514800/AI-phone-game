@@ -582,7 +582,7 @@ func local_chat(g,id,line):
 	var ctx=detail(g,id,"chat",line)
 	var opts=ctx.options
 	var action="talk"
-	var text={"shi":"西桥北面有药圃。你别冲太快，我开路。","mi":"我能冻住冲过来的兽。请留些水给种园。","wu":"霜籽谁先找到就归谁。带两块矿石来谈吧。","tao":"没粮了就来柜台。上山之前别把精力用光。","xia":"我想再看看回水铜管，光听说可不算数。"}[id]
+	var text={"shi":"西桥北面有药圃。你别冲太快，我开路。","mi":"我能冻住冲过来的兽。请留些水给种园。","wu":"霜籽谁先找到就归谁。带两块矿石来谈吧。","tao":"没粮了就来柜台。上山之前别把精力用光。","xia":"我想再看看回水铜管，光听说可不算数。"}.get(id,g.guild.PEOPLE[id][2]+"，这是我上路的理由。")
 	var commands={"来找我":"meet_up","一起走":"meet_up","给我送干粮":"share","帮我破防":"break","掩护我":"screen","慢一点":"cautious","快一点":"push","等我":"wait","先去采药":"gather_stop","去采药":"forage","去巡查":"watch"}
 	var clean=line.strip_edges().trim_suffix("。").trim_prefix("请")
 	var experience=b.roam.account(f)
@@ -638,7 +638,7 @@ func local_chat(g,id,line):
 			var stage=f.jobs[0]
 			var next_stop=b.LABEL[stage]
 			var voices={"shi":"走，去%s。我来探路。","mi":"我去%s，先看清路再动身。","wu":"我正赶去%s，可别抢先。","xia":"去%s，得亲眼确认。","tao":"下一站是%s，驿站得备好补给。"}
-			text=voices[id]%next_stop
+			text=voices.get(id,"我正往%s去，等我回港再聊。")%next_stop
 			if stage=="sleep": text="这一趟先歇脚。等会儿再动身。"
 			if stage=="report": text="我要回柜台交差，折枝驿见。"
 			if stage=="buy": text="先买好干粮，再"+b.ROUTES.get(f.mission,"出发")+"。"

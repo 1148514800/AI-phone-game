@@ -23,7 +23,7 @@ const STOCK_FOR_LOCALS=24
 const CAP=8
 const LOT=2
 const PERIOD=36.0
-const COURIERS=["player","shi","mi","wu","xia","tao"]
+const COURIERS=preload("res://registry.gd").OWNERS
 
 func setup(g):
 	if g.s.has("econ"):

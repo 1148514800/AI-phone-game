@@ -25,7 +25,8 @@ func goal(g):
 	var k=c.pin
 	if k=="":
 		k=["loom","pool","loom","first","second","sail","loom","cache"][c.stage]
-		if c.stage==7 and c.archive: k="trade" if c.salt>0 else "pool"
+		if c.stage==7 and c.archive and not s.done.has("sea_mail"): k="pool"
+		elif c.stage==7 and c.archive: k="trade" if c.salt>0 else "pool"
 		if c.stage==5 and g.by_id("reef_mother")!=null and g.by_id("reef_mother").hp>0: return ["用退潮破甲",g.by_id("reef_mother").pos]
 	if k!="trade" and s.p.pos.x<77 and k!="ship": return ["到南渡船乘船",Coast.at("ship")]
 	return [Coast.SITES[k][1],Coast.at(k)]
@@ -35,6 +36,7 @@ func hint(g):
 	var c=s.sea
 	if c.pin!="": return "海图可随时改回追踪织潮人的委托"
 	if s.p.pos.x<77: return "折枝驿向南 · 乘白帆船渡海"
+	if c.stage==7 and c.archive and not s.done.has("sea_mail"): return "回月盐田寄船员的信 · 带上一包月盐"
 	if c.stage==7 and c.archive and c.salt>0: return "带月盐去灯河盐栈 · 雪园主线可在海图行装里切回"
 	if s.p.pos.x<132: return "灯河盐栈往东 · 沿栈桥上岛"
 	if c.stage==4: return "北行到灯龛再施退潮 · 还剩 %d 秒"%ceili(c.lamp-s.clock)
@@ -82,7 +84,9 @@ func nearby(g,rows):
 		var p=Coast.at(k)
 		if g.in_reach(p,2.4): rows.append(["sea_"+k,Coast.SITES[k][1],p])
 	for i in 4:
-		var p=s.sea.crew[i].pos
+		var person=s.sea.crew[i].identity
+		if not g.People.on_duty(g,person): continue
+		var p=s.folk[person].actor.pos
 		if g.in_reach(p,2.0): rows.append(["sea_talk"+str(i),Folk.CREW[i][0],p])
 
 func cast(g):
@@ -143,6 +147,11 @@ func action(app,id):
 	if op=="next":
 		index=(index+1)%4
 		return true
+	if op in ["salt","read","sell","mail"]:
+		var response=g.Actions.execute(g,op)
+		if response.ok: app.show_page("")
+		else: app.toast(response.message,"")
+		return true
 	var before=s.duplicate(true)
 	var msg=""
 	var event=""
@@ -168,6 +177,7 @@ func action(app,id):
 		if not app.page.begins_with("sea_talk") or not g.in_reach(a.pos,2.1) or s.food<=0: return true
 		s.food-=1
 		a.bond+=1
+		g.guild.remember(g,a.identity,"share","旅人在路上分了我一份干粮","player",1)
 		a.effort=5
 		folk.note(a,"旅人在路上分了我一份干粮")
 		msg=Folk.CREW[i][0]+"记住了你。"+("送你一包月盐。" if a.bond==2 else "下次一起听潮吧。")
@@ -196,28 +206,6 @@ func action(app,id):
 			s.energy=100.0
 			c.rest=s.clock+45
 			msg="热米汤暖了身子"
-		elif op=="salt" and k=="pool" and s.clock>=c.harvest:
-			c.salt+=2+int(c.ending=="fleet")
-			c.harvest=s.clock+55
-			if c.stage==1: c.stage=2
-			msg="月盐入袋 · 共 %d 包"%c.salt
-		elif op=="sell" and k=="trade" and c.salt>int(c.stage==2):
-			var value=price(g)
-			if not g.society.draw(g,value):
-				app.show_page("sea_busy")
-				return true
-			s.reach.credit+=value
-			c.sales+=1
-			c.stock=mini(24,c.stock+1)
-			c.salt-=1
-			msg="盐栈收货 · +%d 灯铢"%value
-			g.society.entry(g,msg)
-		elif op=="read" and k=="cache" and not c.archive and g.by_id("reef_eel").hp<=0:
-			c.archive=true
-			s.food+=2
-			event="sea_archive"
-			msg="书房获救 · 干粮 +2，船员的信送达灯河"
-			g.reach.news(g,"失踪的船员平安，灯河盐栈恢复夜航")
 		elif op=="begin" and k=="loom" and c.stage==0:
 			c.stage=2 if c.salt else 1
 			c.pin=""
@@ -269,13 +257,24 @@ static func valid(s):
 		if i not in [0,1,2,3]: return false
 	for h in c.homes:
 		if not h is Dictionary or not h.has_all(["craft","store","port","work","trained"]) or not h.trained is bool or not h.work is int or not h.store is int or h.port not in [0,1,2,3,4] or h.craft not in [0,1,2]: return false
-	for a in c.crew:
+	for i in c.crew.size():
+		var a=c.crew[i]
+		if not a is Dictionary or a.get("identity",preload("res://registry.gd").ISLAND[i])!=preload("res://registry.gd").ISLAND[i]: return false
 		if not a is Dictionary or not a.has_all(["pos","dest","level","job","memory","clues","skill","coin","trust","bond","salt","effort","wait","visits","wins"]): return false
+		if a.has("identity"):
+			if not a.get("previous") is Array or a.previous.size()!=c.crew.size() or not a.get("last_note") is String: return false
+			for v in a.previous:
+				if not v is int: return false
 		if not a.pos is Vector2 or not a.pos.is_finite() or a.dest not in Coast.SITES or not a.trust is Array or a.trust.size()!=4: return false
 		if not a.job is String or not a.skill is bool or not a.wait is float: return false
+		for v in a.trust:
+			if not v is int: return false
 		if not a.clues is Array or not a.memory is Array or a.memory.size()>6: return false
 		for k in ["level","coin","bond","salt","effort","visits","wins"]:
 			if not a[k] is int: return false
+	for i in c.homes.size():
+		var h=c.homes[i]
+		if h.has("identity") and (h.identity!="home%02d"%i or not h.get("memory") is Array or h.memory.size()>3 or not h.get("relations") is Dictionary): return false
 	if c.spawn:
 		for id in FOES:
 			if not s.monsters.any(func(m):return m.id==id): return false

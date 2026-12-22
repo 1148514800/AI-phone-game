@@ -13,6 +13,8 @@ func check(ok,what):
 
 func fresh(seed_number=71):
 	var g=Game.new("user://apprentice31-"+Crypto.new().generate_random_bytes(10).hex_encode())
+	# Hold the island's separate work shifts fixed for this legacy calendar.
+	for who in g.People.R.ISLAND: g.s.folk[who].at=600.0
 	g.s.reach.seed=seed_number
 	return g
 
@@ -21,7 +23,7 @@ func proposals():
 	var s=g.s
 	var b=g.guild
 	s.clock=29.0
-	for id in b.IDS:
+	for id in g.People.R.LEGACY:
 		var c=g.plan_context(id)
 		var opts=c.options
 		var books=opts.keys().filter(func(k):return k in b.apprentice.BOOKS)
@@ -196,7 +198,7 @@ func autonomous():
 	var used=false
 	for frame in 25*530:
 		g.tick(0.04,Vector2.ZERO,false)
-		for id in b.IDS:
+		for id in g.People.R.LEGACY:
 			var f=s.folk[id]
 			if not f.mem: continue
 			var e=f.mem.back()

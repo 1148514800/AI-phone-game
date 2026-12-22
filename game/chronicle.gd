@@ -212,7 +212,8 @@ func roster(ui,o):
 	if g.party.id(g)!="": info="已有同行伙伴，离开原队伍才能加入小队。"
 	ui.text(o+Vector2(8,17),title,25,ui.GOLD,false,false,640)
 	ui.text(o+Vector2(8,56),hint if hint!="" else info,21,ui.JADE,false,false,639)
-	var ids=b.IDS.duplicate()
+	var ids=ui.game.board.page_ids()
+	if not t or can_plan: ui.game.board.pager(ui,o+Vector2(561,15))
 	if t and not can_plan:
 		ids=t.ids.duplicate()
 		if t.player: ids.push_front("player")

@@ -1,12 +1,31 @@
 extends RefCounted
-const FACES={"shi":preload("res://actors/shi_face.png"),"mi":preload("res://actors/mi_face.png"),"wu":preload("res://actors/wu_face.png"),"tao":preload("res://actors/tao_face.png"),"xia":preload("res://actors/xia_face.png")}
-const ACCENT={"shi":Color("aee3a0"),"mi":Color("ffc0a2"),"wu":Color("a5cfff"),"tao":Color("ffc977"),"xia":Color("72e8c9")}
+const BASE_FACES={"shi":preload("res://actors/shi_face.png"),"mi":preload("res://actors/mi_face.png"),"wu":preload("res://actors/wu_face.png"),"tao":preload("res://actors/tao_face.png"),"xia":preload("res://actors/xia_face.png")}
+var ACCENT={}
+var FACES={}
+var roster_page=0
+const Registry=preload("res://registry.gd")
+
+func _init():
+	for id in Registry.IDS:
+		ACCENT[id]=Color(Registry.COLOR[id])
+		FACES[id]=BASE_FACES[Registry.FACE[id]]
+
+func page_ids():
+	return Registry.IDS.slice(roster_page*5,roster_page*5+5)
+
+func pager(ui,pos):
+	var count=ceili(Registry.IDS.size()/5.0)
+	if count>1: ui.button(pos,154,"换页 %d/%d"%[roster_page+1,count],"roster_next",false,48)
+
 var current="shi"
 var offer=0.0
 var chronicle=preload("res://chronicle.gd").new()
 var ledger=preload("res://ledger_ui.gd").new()
 
 func action(app,id):
+	if id=="roster_next":
+		roster_page=(roster_page+1)%ceili(Registry.IDS.size()/5.0)
+		return true
 	if id=="ledger" or id.begins_with("ledger_"): return ledger.action(app,id)
 	if id=="saga" or id.begins_with("saga_"): return chronicle.action(app,id)
 	var g=app.g
@@ -190,10 +209,12 @@ func panel(ui):
 		ui.button(o+Vector2(482,49),222,"行会商路  ›","ledger",true,64)
 	ui.text(o+Vector2(776,49),ui.game.ai.status_text(),18,ui.JADE,true,false,320)
 	ui.round_btn(o+Vector2(1003,50),31,"close",ui.TEAL,0.92)
-	ui.text(o+Vector2(43,98),"点头像传话或旁观。到「行会商路」接单送货、创建行会，或在「小队委托」组队讨伐。",20,ui.PALE)
+	ui.text(o+Vector2(43,98),"点头像传话或旁观。行会商路可送货，小队委托可组队。",20,ui.PALE)
 	var team=s.get("saga",{}).get("team",{})
-	for j in b.IDS.size():
-		var id=b.IDS[j]
+	pager(ui,o+Vector2(900,96))
+	var people=page_ids()
+	for j in people.size():
+		var id=people[j]
 		var f=s.folk[id]
 		var c=o+Vector2(127+j*201,258)
 		var tint=ACCENT[id]

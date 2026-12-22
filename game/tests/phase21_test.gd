@@ -68,7 +68,7 @@ func social():
 	var c=g.council
 	for id in g.guild.IDS:
 		var before=s.folk[id].jobs.duplicate()
-		check(c.local_chat(g,id,"你准备去哪？") and s.folk[id].jobs==before and s.folk[id].dialog.size()==1,"five distinct dialogue histories, no implied order: "+id)
+		check(c.local_chat(g,id,"你准备去哪？") and s.folk[id].jobs==before and s.folk[id].dialog.size()==1,"distinct dialogue histories, no implied order: "+id)
 	g.guild.remember(g,"shi","pair","和弥朔组队去西桥","mi")
 	check(c.ground(g,"shi","talk","和陶茵搭的伙。").contains("弥朔"),"wrongly attributed teammate corrected from event")
 	check(c.ground(g,"shi","talk","西桥那边还有药草吗？")=="西桥那边还有药草吗？","ordinary speech preserved")
@@ -81,7 +81,7 @@ func social():
 	check(s.mode=="follow" and s.folk.xia.refuse>s.clock,"field refusal blocks immediate rule replacement")
 	var folder=g.vault.folder
 	g=World.new(folder)
-	check(g.council.blocked(g,"xia") and g.s.dispatch_log.size()==6,"refusal and log survive load")
+	check(g.council.blocked(g,"xia") and g.s.dispatch_log.size()==g.guild.IDS.size()+1,"refusal and log survive load")
 	var bad=g.s.duplicate(true)
 	bad.folk.mi.rounds=[]
 	check(not g.vault.write(bad),"reject invalid memory schema")

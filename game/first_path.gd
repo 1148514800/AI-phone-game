@@ -93,7 +93,7 @@ func tick(app,dt):
 		seen[id]=s.clock
 		speaker=id
 		greet_until=s.clock+4
-		var line={"xia":"听见水声了吗？我只听见管子里的风。","shi":"我去看看西桥的草药，受了伤别硬撑。","mi":"雪落在苗床上，能保住种子……可这才六月啊。","tao":"井水还够用。出门前记得装满。","wu":"河对岸那口箱子，一到雷雨天就响。"}[id]
+		var line={"xia":"听见水声了吗？我只听见管子里的风。","shi":"我去看看西桥的草药，受了伤别硬撑。","mi":"雪落在苗床上，能保住种子……可这才六月啊。","tao":"井水还够用。出门前记得装满。","wu":"河对岸那口箱子，一到雷雨天就响。"}.get(id,g.guild.PEOPLE[id][2]+"。")
 		if s.p.hp<55: line="你在流血！快吃点干粮，我帮你望风。"
 		elif s.get("first",{}).has("rubbing") and not s.done.has("first_report"): line="铜锈印在你袖口了。快把拓片送回柜台吧。"
 		elif s.done.has("first_report") or s.paid or seen.size()>=5 and s.clock>90:

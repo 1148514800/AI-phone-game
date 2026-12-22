@@ -15,7 +15,7 @@ static func valid(t):
 	if not t.get("present",false) is bool or not t.get("hits") is Dictionary: return false
 	if t.has("started32") and (typeof(t.started32) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(t.started32) or t.started32<0): return false
 	for who in t.hits:
-		if who not in ["player","shi","xia","mi","wu","tao"] or not t.hits[who] is int or t.hits[who]<0: return false
+		if who not in preload("res://registry.gd").IDS+["player"] or not t.hits[who] is int or t.hits[who]<0: return false
 	return true
 
 func hit(g,m,who):

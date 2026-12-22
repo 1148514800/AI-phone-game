@@ -217,6 +217,8 @@ func shift(g):
 				c.crew[k].coin-=1
 				c.fund+=1
 
+	for h in c.homes: g.People.act(g,h.identity,"work")
+
 func tick(g):
 	var s=g.s
 	var c=s.sea
@@ -231,7 +233,13 @@ func tick(g):
 	progress=s.clock
 	for i in c.crew.size():
 		var a=c.crew[i]
+		var id=a.identity
+		var f=s.folk[id]
+		a.pos=f.actor.pos
+		if not g.People.on_duty(g,id): continue
 		if s.clock>=a.wait and step(g,a,elapsed): arrive(g,i)
+		f.actor.pos=a.pos
+		g.People.relay(g,i)
 		if near and s.clock>=until+6 and a.pos.distance_to(s.p.pos)<3 and (last_meet!=i or s.clock>until+42):
 			last_meet=i
 			greeting=CREW[i][0]+"  ·  "+("又见面了！" if a.bond>0 else "")+("我得去"+Coast.SITES[a.dest][1]+"。" if a.visits else CREW[i][5])

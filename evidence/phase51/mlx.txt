@@ -1,0 +1,11 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+MLX local xiu sent=true verdict=forage line=去西桥采药，寻找可能有用的草药。 reason= receipt={ "request_id": "2714965014c6bb5d7f242123", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 738.0, "completion": 22.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 760.0 } jobs=["buy", "forage", "report", "sleep"]
+xiu elapsed=60.5000000000006 from=(150.0, 118.0) to=(20.14433, 95.58084) choice=forage arrived=true verified reload=true latest=["陶茵在外，自己打水备饭", "用井水备了2份行粮", "过西桥采药"]
+MLX local lian sent=true verdict=forage line=去西桥采药，让盐船不再空返。 reason= receipt={ "request_id": "826cd828267130828fdfe7c2", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 738.0, "completion": 23.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 761.0 } jobs=["buy", "forage", "report", "sleep"]
+lian elapsed=61.7000000000006 from=(155.0, 120.0) to=(20.15179, 95.70512) choice=forage arrived=true verified reload=true latest=["陶茵在外，自己打水备饭", "用井水备了2份行粮", "过西桥采药"]
+MLX local yan sent=true verdict=forage line=去西桥采药，准备食物和水。 reason= receipt={ "request_id": "7d7131e290d898375a8f5866", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 751.0, "completion": 21.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 772.0 } jobs=["buy", "forage", "report", "sleep"]
+yan elapsed=62.0000000000006 from=(156.0, 114.0) to=(20.15203, 95.70568) choice=forage arrived=true verified reload=true latest=["陶茵在外，自己打水备饭", "用井水备了2份行粮", "过西桥采药"]
+MLX local wan sent=true verdict=forage line=去西桥采药，养活渡口的十二户人家。 reason= receipt={ "request_id": "0c7d8bbf665aacd1d1c8a290", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 721.0, "completion": 25.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 746.0 } jobs=["buy", "forage", "report", "sleep"]
+wan elapsed=51.6000000000005 from=(126.0, 119.0) to=(20.14286, 95.57685) choice=forage arrived=true verified reload=true latest=["陶茵在外，自己打水备饭", "用井水备了2份行粮", "过西桥采药"]
+MLX local real inference completed routes=4 / 4

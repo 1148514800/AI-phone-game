@@ -503,8 +503,10 @@ func directory(ui,o,club):
 
 func recruits(ui,o,club):
 	var g=ui.g
-	for i in g.guild.IDS.size():
-		var id=g.guild.IDS[i]
+	ui.game.board.pager(ui,o+Vector2(524,-32))
+	var ids=ui.game.board.page_ids()
+	for i in ids.size():
+		var id=ids[i]
 		var other=g.society.org(g,id)
 		var row=o+Vector2(0,80*i)
 		var dist=ceili(ui.p.distance_to(g.guild.actor(g.s,id).pos))
@@ -525,8 +527,10 @@ func recruits(ui,o,club):
 func careers(ui,o):
 	var g=ui.g
 	var v=g.council.vocation
-	for i in g.guild.IDS.size():
-		var id=g.guild.IDS[i]
+	ui.game.board.pager(ui,o+Vector2(283,-29))
+	var ids=ui.game.board.page_ids()
+	for i in ids.size():
+		var id=ids[i]
 		var at=o+Vector2(0,i*104)
 		var r=Rect2(at,Vector2(366,94))
 		var tint=ui.game.board.ACCENT[id]

@@ -31,7 +31,7 @@ func autonomy():
 		s.careers[who].due=520.0
 	var coins=0
 	for id in b.IDS: coins+=s.folk[id].coin
-	expect(s.folk.size()==5 and not s.joined and s.monsters.size()==22,"fresh world, five people, all encounters")
+	expect(s.folk.size()==b.IDS.size() and not s.joined and s.monsters.size()==22,"fresh world, registered people, all encounters")
 	run(g,5.9)
 	expect(s.folk.shi.coin==1 and s.folk.shi.rations==1 and s.folk.tao.rations==4,"both buyers walk to Tao and pay from private wallets")
 	run(g,5)

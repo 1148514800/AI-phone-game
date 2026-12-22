@@ -9,17 +9,9 @@ const ACTIONS={
 	"equip_blade":"blade","equip_guard":"guard","equip_trail":"trail","equip_arc":"arc","equip_shell":"shell","equip_lens":"lens",
 	"wear_blade":"blade","wear_guard":"guard","wear_trail":"trail","wear_arc":"arc","wear_shell":"shell","wear_lens":"lens"}
 const SHOP=["blade","guard","trail"]
-const INTERESTS={
-	"shi":["gale","spike","fire","quake","bolt"],"mi":["quake","gale","spike","bolt","fire"],
-	"wu":["bolt","fire","gale","spike","quake"],"xia":["bolt","quake","spike","gale","fire"],
-	"tao":["spike","fire","gale","quake","bolt"]}
-const PRIORITIES={
-	"shi":["guard","blade","trail","shell","arc","lens"],"mi":["lens","guard","trail","shell"],
-	"wu":["trail","lens","shell","guard"],"xia":["blade","arc","lens","guard","trail","shell"],
-	"tao":["guard","trail","blade","shell","lens","arc"]}
-const PURPOSE={
-	"shi":"把采药路上的拦路兽逼退","mi":"护住雪园的幼苗","wu":"在别人之前抢到稀有物资",
-	"xia":"弄清水闸和地底刻纹的联系","tao":"守住驿站的补给线"}
+const INTERESTS=preload("res://registry.gd").INTERESTS
+const PRIORITIES=preload("res://registry.gd").GEAR
+const PURPOSE=preload("res://registry.gd").PURPOSE
 
 func register(g):
 	var b=g.guild

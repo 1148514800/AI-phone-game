@@ -1,6 +1,6 @@
 extends RefCounted
 # One live guild notice. A promise reserves people, never loot or knowledge.
-const IDS=["shi","mi","wu","xia","tao"]
+const IDS=preload("res://registry.gd").IDS
 const LABEL={"medicine":"西桥护药","stores":"山道运粮","tide":"铃林扫潮","ore":"石滩清障"}
 const SPOTS={"medicine":Vector2(14,88),"stores":Vector2(48,83),"tide":Vector2(96,83),"ore":Vector2(29,84)}
 const CLOCKS=["next","seek"]
@@ -138,11 +138,13 @@ func seek(g):
 	var best=-1000
 	var pair=[]
 	for a in IDS:
+		if a in g.People.R.ISLAND and s.clock<s.folk[a].at: continue
 		if not at_rest(g,a): continue
 		var f=s.folk[a]
 		var pos=g.guild.actor(s,a).pos
 		if pos.distance_to(g.guild.LOC.report)>13: continue
 		for b in IDS:
+			if b in g.People.R.ISLAND and s.clock<s.folk[b].at: continue
 			if a==b or not at_rest(g,b): continue
 			var dist=pos.distance_to(g.guild.actor(s,b).pos)
 			if dist>10: continue

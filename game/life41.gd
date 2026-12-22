@@ -1,25 +1,24 @@
 extends RefCounted
 # Compact career evidence. Money, expertise and bonds are read from their
 # original ledgers, never inferred from the text shown in the journal.
-const PEOPLE=["shi","mi","wu","xia","tao"]
+const PEOPLE=preload("res://registry.gd").IDS
 const CLUES={"lamp":"归灯台","mirror":"逆水镜","tree":"风弦树","choir":"沉钟合唱席"}
 const SPECIALIST={"lamp":"tao","mirror":"shi","tree":"mi","choir":"xia"}
 const LEADS={"lamp":"想让驿站的灯照着下一班货车","mirror":"想再查查西桥的险情","tree":"想试试风刃如何拨动树弦","choir":"想把合唱声与碑文逐一核对"}
 const THREAD={"lamp":"trade","mirror":"venture","tree":"research","choir":"research"}
-const SPECIAL={"shi":"ore","mi":"meal","wu":"ore","xia":"book","tao":"meal"}
+const SPECIAL=preload("res://registry.gd").SPECIAL
 
 func setup(g):
 	var q=g.s.society
-	if q.has("life"): return
-	q.life={"people":{},"reforms":0,"departures":0,"contests":0,"workshops":0,"reports":{}}
+	if not q.has("life"): q.life={"people":{},"reforms":0,"departures":0,"contests":0,"workshops":0,"reports":{}}
 	for id in PEOPLE:
-		q.life.people[id]={"reason":"","clue":"","apart":0.0,"previous":0}
+		if id not in q.life.people: q.life.people[id]={"reason":"","clue":"","apart":0.0,"previous":0}
 
 static func valid(s):
 	var q=s.society
 	if not q.has("life"): return true # 4.0
 	var d=q.life
-	if not d is Dictionary or not d.get("people") is Dictionary or d.people.size()!=PEOPLE.size(): return false
+	if not d is Dictionary or not d.get("people") is Dictionary or d.people.size()!=s.folk.size(): return false
 	if not d.get("reports") is Dictionary: return false
 	for k in d.reports:
 		if k not in CLUES or d.reports[k] not in PEOPLE+["player"]: return false
@@ -27,7 +26,7 @@ static func valid(s):
 	for k in ["reforms","departures","contests","workshops"]:
 		if not d.get(k) is int or d[k]<0: return false
 	if d.workshops>s.econ.used.book or d.workshops*2>s.econ.sent.book: return false
-	for id in PEOPLE:
+	for id in s.folk:
 		var a=d.people.get(id)
 		if not a is Dictionary or not a.get("reason") is String or a.reason.length()>48: return false
 		if a.get("clue")!="":

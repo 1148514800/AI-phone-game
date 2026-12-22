@@ -13,6 +13,8 @@ func check(ok,message):
 
 func fresh(number):
 	var g=Game.new("user://roam30-"+Crypto.new().generate_random_bytes(10).hex_encode())
+	# Hold the island's separate work shifts fixed for this legacy calendar.
+	for who in g.People.R.ISLAND: g.s.folk[who].at=600.0
 	g.s.reach.seed=number
 	return g
 
@@ -24,7 +26,7 @@ func proposals():
 	var s=g.s
 	var b=g.guild
 	s.clock=29.0
-	for id in b.IDS:
+	for id in g.People.R.LEGACY:
 		var c=g.plan_context(id)
 		var east=c.options.keys().filter(func(k):return k in b.roam.MISSIONS)
 		check(east.size()==2 and c.options.size()<=10 and c.options.keys().any(func(k):return k in b.ROUTES and k not in b.roam.MISSIONS),"Local and personal eastern alternatives for "+id)
@@ -32,7 +34,7 @@ func proposals():
 	var seen={}
 	for number in range(1,24):
 		s.reach.seed=number
-		for id in b.IDS:
+		for id in g.People.R.LEGACY:
 			for key in b.options(g,id):
 				if key in b.roam.MISSIONS: seen[key]=true
 	check(seen.size()==b.roam.MISSIONS.size(),"All eight goals can surface across seeds")
@@ -61,10 +63,10 @@ func autonomous():
 	var samples=0
 	var moves=0
 	var active_tactics=0
-	for id in b.IDS: before[id]=b.actor(s,id).pos
+	for id in g.People.R.LEGACY: before[id]=b.actor(s,id).pos
 	for i in 25*560:
 		g.tick(0.04,Vector2.ZERO,false)
-		for id in b.IDS:
+		for id in g.People.R.LEGACY:
 			var a=b.actor(s,id)
 			var f=s.folk[id]
 			var dist=a.pos.distance_to(before[id])
@@ -81,7 +83,7 @@ func autonomous():
 				check(a.pos.distance_to(g.DESK)<=1 and has(f,"east_pier") and has(f,"east_market") and has(f,"east_home"),"Physical stops before return for "+id)
 				check(f.trust.get("smith",0)>0 and f.tool==b.roam.TOOLS[id] and b.roam.account(f)!="","Real encounter, gear and personal memory for "+id)
 		if done.size()==5 and places.has("沉钟地宫"): break
-	for id in b.IDS:
+	for id in g.People.R.LEGACY:
 		var f=s.folk[id]
 		if not done.has(id): print("PENDING ",id," ",f.jobs," ",f.mem.map(func(e):return e.result))
 		fights+=f.mem.filter(func(e):return e.key=="battle" and e.place.x>=80).size()

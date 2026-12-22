@@ -202,7 +202,7 @@ func _draw():
 			var tint=GOLD if team.lead==id else Color("7ff4d3")
 			draw_arc(a.pos*16+Vector2(0,3),10,0.3,PI-0.3,12,INK,2.8)
 			draw_arc(a.pos*16+Vector2(0,3),10,0.3,PI-0.3,12,tint,1.5)
-		actor(a,id)
+		if id not in g.People.R.ISLAND or not g.People.on_duty(g,id): actor(a,id)
 	actor(s.p,"hero")
 	if s.has("econ"):
 		for order in s.econ.orders:
@@ -302,7 +302,7 @@ func actor(a,key):
 	elif mob and a.id=="nightglass": Moon.spirit(self,a,p,c)
 	elif mob and a.get("breed","")=="prism": preload("res://lore_art.gd").prism(self,a,p,c)
 	elif mob and a.get("breed","") in ["moth","bell","warden"]: east.monster(a,p,c)
-	else: draw_texture_rect_region(TEX[key],dest,Rect2(col*16,row*16,16,16),c)
+	else: draw_texture_rect_region(TEX[preload("res://registry.gd").FACE.get(key,key)],dest,Rect2(col*16,row*16,16,16),c)
 	if a.swing>0 and not mob:
 		var angle=a.look.angle()
 		var end=angle+1.25-a.swing*10

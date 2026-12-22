@@ -46,15 +46,15 @@ def digest(path):
 for script, marker in [
     ('echo41_test','PASS echo41'), ('life41_test','PASS life41'),
     ('society40_test','PASS society40 checks=53 errors=0'), ('supply40_test','SUPPLY40 checks=37 failed=0'),
-    ('vocation40_test','VOCATION40 pass=65 fail=0'),
+    ('vocation40_test','VOCATION40 pass=69 fail=0'),
     ('tales32_test','PASS tales32'), ('parley32_test','PARLEY32 pass=49 fail=0'), ('band32_test','BAND32 pass=49 fail=0'),
     ('study31_test','STUDY31 pass=56 fail=0'), ('elements31_test','ELEMENTS31 pass=54 fail=0'),
     ('apprentice31_test','APPRENTICE31 pass=49 fail=0'), ('facts31_test','FACTS31 pass=56 fail=0'),
-    ('terrain30','23 legacy points · 0 failures'), ('reach30_test','REACH30 pass=65 fail=0'), ('roam30_test','ROAM30 pass=42 fail=0'), ('relations231_test','RELATIONS231 pass=38 fail=0'), ('dispatch231_test','DISPATCH231 pass=27 fail=0'), ('party23_test','PARTY23 pass=92 fail=0'), ('phase23_test','PHASE23 pass=69 fail=0'), ('long_walk','PASS long route with supply stops'), ('phase22_test','PHASE22 pass=36 fail=0'), ('vault_test', 'PASS recovery'), ('expedition_test', 'TOTAL pass=97 fail=0'),
+    ('terrain30','23 legacy points · 0 failures'), ('reach30_test','REACH30 pass=65 fail=0'), ('roam30_test','ROAM30 pass=42 fail=0'), ('relations231_test','RELATIONS231 pass=38 fail=0'), ('dispatch231_test','DISPATCH231 pass=27 fail=0'), ('party23_test','PARTY23 pass=92 fail=0'), ('phase23_test','PHASE23 pass=69 fail=0'), ('long_walk','PASS long route with supply stops'), ('phase22_test','PHASE22 pass=40 fail=0'), ('vault_test', 'PASS recovery'), ('expedition_test', 'TOTAL pass=97 fail=0'),
                        ('combat_test', 'COMBAT pass=37 fail=0'),
                        ('experience_test','EXPERIENCE pass=44 fail=0'),
                        ('slot_test','SLOT failures=0'),
-                       ('guild_test','GUILD pass=39 fail=0'), ('chapter_test','CHAPTER pass=84 fail=0'), ('boss_test','BOSS pass=78 fail=0'), ('phase21_test','PHASE21 pass=35 fail=0'), ('network_test', 'Failures: 0')]:
+                       ('guild_test','GUILD pass=43 fail=0'), ('chapter_test','CHAPTER pass=84 fail=0'), ('boss_test','BOSS pass=78 fail=0'), ('phase21_test','PHASE21 pass=39 fail=0'), ('network_test', 'Failures: 0')]:
     test(script, [engine,'--path','game','--headless','--script',f'tests/{script}.gd'], marker)
 test('slow41', [engine,'--path','game','--headless','--script','tests/network_test.gd','--','slow'],'Failures: 0')
 test('race41', [sys.executable,'-B','tools/race41.py'],'PASS Race41 loopback only')

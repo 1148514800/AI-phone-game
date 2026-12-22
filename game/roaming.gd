@@ -5,17 +5,12 @@ const JOBS=["east_pier","east_market","east_home"]
 const SITES={"east_reed":"reed","east_wax":"hive","east_pump":"mill","east_cache":"glade",
 	"east_vault":"vault","east_echo":"rift","east_forge":"smith","east_inn":"inn",
 	"east_pier":"pier","east_market":"smith"}
-const PROFILES={
-	"shi":{"east_reed":"给药箱添一味药","east_cache":"沿着旧树根找药引","east_pump":"替采药人探清水路"},
-	"mi":{"east_wax":"给种匣封蜡","east_reed":"试试能在暗处发芽的种穗","east_echo":"找出地底育苗的旧刻纹"},
-	"wu":{"east_cache":"抢先寻到树洞里的琥珀","east_vault":"查明封库还埋着什么","east_forge":"让铁匠教我磨箭头"},
-	"xia":{"east_pump":"核对风轮和回水管的走向","east_echo":"亲手拓下回声碑","east_vault":"把封库的铸印和水闸比一比"},
-	"tao":{"east_inn":"学一道能带上山的干粮","east_wax":"给药罐换上防潮的封蜡","east_forge":"找铁匠学修汤锅"}}
+const PROFILES=preload("res://registry.gd").ROUTES
 const FINDS={
 	"east_reed":"在鸣铃林割了一束荧穗","east_wax":"在林中蜂巢采到了蜜蜡","east_pump":"在风轮泵画下了水路图",
 	"east_cache":"摸到树洞深处，找到了琥珀","east_vault":"在沉钟地宫拓下了封库铸印","east_echo":"在沉钟地宫拓下了回声碑文",
 	"east_forge":"跟岚铎打铁，锻出了铜钉","east_inn":"在灯岸客栈学做了麦饼"}
-const TOOLS={"shi":"嵌铜短斧","mi":"鸣铃霜杖","wu":"角背猎弓","xia":"刻度勘察刀","tao":"厚底铜锅"}
+const TOOLS=preload("res://registry.gd").TOOL
 
 static func valid(id,f,has_reach):
 	if f.mission in MISSIONS and (not has_reach or not f.mission in PROFILES[id]): return false

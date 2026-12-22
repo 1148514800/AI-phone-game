@@ -71,7 +71,7 @@ func read(path):
 	if data.paid and ("frost" in data.pack or data.desk.count("frost")+data.xia_pack.count("frost")!=1): return {}
 	return data
 
-const OWNERS=["player","shi","mi","wu","tao","xia"]
+const OWNERS=preload("res://registry.gd").OWNERS
 func valid_focus(a):
 	if a.has("evade_end") and (not a.get("evade") is Vector2 or not a.evade.is_finite() or a.evade.length_squared()>1.01): return false
 	for key in ["focus31","spell_ready31","shell_ready","recover32","meal32","evade_cd","evade_end"]:
@@ -134,9 +134,12 @@ func validate_people(d):
 		if mob.id=="briar" and (not mob.has_all(["root_cd","root_warn","patch"]) or not mob.patch is Vector2 or not mob.root_cd is float or not mob.root_warn is float): return false
 	var m=d.market
 	if not m.has_all(["herbs","patch","owner","orders","commission","pocket","elixir","team","track","seq","season","due"]): return false
-	if m.team!="" and (not m.team in ["shi","mi","wu","xia","tao"] or d.joined): return false
+	if m.team!="" and (not m.team in d.folk or d.joined): return false
 	if not m.pocket is Array or not m.patch is int or m.patch<0 or not m.herbs is int: return false
-	for id in ["shi","mi","wu","xia","tao"]:
+	if not d.folk.has_all(preload("res://registry.gd").LEGACY): return false
+	if d.has("roster") and (not d.roster is Array or d.roster.size()!=d.folk.size() or not d.roster.all(func(k):return k in d.folk and d.roster.count(k)==1)): return false
+	for id in d.folk:
+		if id not in preload("res://registry.gd").IDS: return false
 		var f=d.folk.get(id)
 		if not f is Dictionary or not f.has_all(["actor","jobs","mission","at","revision","mem","known","bag","trust","trips","xp","tool","rations","coin","last","origin","phrase","mate","work","stuck","lost"]): return false
 		if f.mission not in Apprentice.ACTIONS and f.mission not in East.MISSIONS and f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false

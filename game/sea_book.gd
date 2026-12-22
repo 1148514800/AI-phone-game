@@ -46,7 +46,7 @@ static func copy(g,id):
 			return ["祭织屋   /   旧织机",["“第一根经线通雪山，最后一根落在海里。”",r.hint(g)],[CLOSE,pursue]]
 		"pool":
 			var left=ceili(c.harvest-s.clock)
-			return ["月盐田",["退潮留下了半透明的结晶。妇人用小竹耙拢盐。","下一次结晶还需 %d 秒"%left if left>0 else "盐能显出旧帆上的笔迹，也能送去灯河。"],[CLOSE] if left>0 else [["收月盐","sea_salt",1]]]
+			return ["月盐田",["退潮留下了半透明的结晶。妇人用小竹耙拢盐。","下一次结晶还需 %d 秒"%left if left>0 else "盐能显出旧帆上的笔迹，也能送去灯河。"],([CLOSE] if left>0 else [["收月盐","sea_salt",1]])+([["寄信卖盐","sea_mail",1]] if c.archive and not s.done.has("sea_mail") and c.salt>int(c.stage==2) else [])]
 		"first","second":
 			return ["双灯龛   /   %s"%C.SITES[op][1],["“日出照南，潮涨照北。”","回到路上，在灯旁按退潮，两次施法相隔别超过 22 秒。" if c.stage>=3 else "祭织屋还保存着让灯亮起的织谱。"],[CLOSE,pursue]]
 		"sail":
@@ -64,5 +64,5 @@ static func copy(g,id):
 		var i=int(op.right(1))
 		var a=c.crew[i]
 		var t=F.CREW[i]
-		return [t[0]+"   /   "+a.job,[t[5],"我想"+t[2]+"。",("上回，"+a.memory[0]+"。" if a.memory else "等我跑完这一趟，再来跟你讲。"),"正往"+C.SITES[a.dest][1]+"   ·   一同歇脚 %d 次"%a.bond],[CLOSE]+([["分一份干粮","sea_friend",1]] if s.food>0 else [])]
+		return [t[0]+"   /   "+a.job,[t[5],"我想"+t[2]+"。",("上回，"+a.memory[0]+"。" if a.memory else "等我跑完这一趟，再来跟你讲。"),"正往"+C.SITES[a.dest][1]+"   ·   一同歇脚 %d 次"%a.bond],[CLOSE,["商量同行","folk_"+a.identity,1]]+([["分一份干粮","sea_friend",1]] if s.food>0 else [])]
 	return ["潮声",[],[CLOSE]]

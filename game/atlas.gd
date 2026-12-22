@@ -448,8 +448,10 @@ func draw(ui):
 	ui.text(right+Vector2(0,456),"追踪人物",22,TINT.person)
 	ui.text(right+Vector2(114,456),"点头像切换路线",19,ui.PALE)
 	var stride=(cw+10)/5.0
-	for j in g.guild.IDS.size():
-		var who=g.guild.IDS[j]
+	ui.game.board.pager(ui,right+Vector2(cw-81,454))
+	var ids=ui.game.board.page_ids()
+	for j in ids.size():
+		var who=ids[j]
 		var r=Rect2(right+Vector2(j*stride,484),Vector2(stride-10,87))
 		var active=k=="person" and m.track==who
 		ui.box(r,Color("3d4259") if active else Color("203f49"),12,TINT.person if active else Color("395a64"),3 if active else 1)
