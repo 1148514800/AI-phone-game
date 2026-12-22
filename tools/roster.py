@@ -40,4 +40,3 @@ with (root / "game/registry.gd").open("w") as f:
     for key,p in people.items():
         print("\t"+emit(key)+":"+emit(p).replace(emit(p[5]),"Vector2("+emit(p[5])[1:-1]+")")+",",file=f)
     print("}",file=f)
-

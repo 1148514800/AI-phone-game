@@ -82,6 +82,8 @@ func tag(id):
 
 func enemy_name(m):
 	if m.id=="nightglass": return "镜魇"
+	if m.id.begins_with("reef_"):
+		return {"reef_eel":"刺鳗","reef_mother":"螯母","reef_manta":"砂鳐","reef_crab":"锈爪蟹"}.get(m.id,"潮兽")
 	match m.get("breed",""):
 		"prism": return "折光兽"
 		"bell": return "守钟兽"
@@ -112,6 +114,7 @@ func _available(g,id):
 	if g.tales.held(g,id) or g.tales.member(g,"player"): return false
 	var s=g.s
 	if id not in IDS or s.p.hp<=0 or g.party.id(g)!="" or g.council.blocked(g,id): return false
+	if g.society.busy(g,id) or g.society.busy(g,"player"): return false
 	var f=s.folk[id]
 	return actor(s,id).hp>0 and not f.lost and f.mate=="" and not pending.has(id) and s.food>=food_needed(g,id)
 
