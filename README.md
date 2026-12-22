@@ -1,8 +1,16 @@
-# 山外旅人 · 盛夏的雪园
+# 山外旅人 · 潮绫群岛
 
-Phase 4.2 内部试玩版 0.4.2 · Android 横屏 · 基于 phase-4.1 的 64441c5
+Phase 5.0 内部试玩版 0.5.0 · Android 横屏 · 基于 phase-4.2 的 daec208
 
-[开发与验收报告](docs/phase42-report.md) · [实测记录](evidence/phase42/) · [Android 构建](docs/android.md) · [网关部署](docs/gateway41.md) · [素材登记](docs/ninja.md) · [上版月弦遗歌](docs/phase41-report.md)
+[开发与验收报告](docs/phase50-report.md) · [实测记录](evidence/phase50/) · [Android 构建](docs/android.md) · [网关部署](docs/gateway41.md) · [素材登记](docs/ninja.md) · [上版月弦遗歌](docs/phase41-report.md)
+
+## 空船归港
+
+三艘空船顺着雪园的水路漂回了白帆渡。当地人把名字织进帆里，可这一次，帆上什么都没有。
+
+初次冒险完成后，点左侧「海图」追踪委托，从折枝驿往南走到渡船。原有旅程和选择跳过引导的玩家也可以直接出海。从灯河镇出发，可沿盐栈东侧的栈桥步行上岛。
+
+[岛民与世界演化](docs/worlds50.md) · [3D 迁移评估](docs/3d50.md) · [4.2 序章](docs/phase42-report.md)
 
 ## 第一封信
 
@@ -10,15 +18,18 @@ Phase 4.2 内部试玩版 0.4.2 · Android 横屏 · 基于 phase-4.1 的 64441c
 
 新旅程可直接跳过引导。已经在路上的旅人可以从暂停菜单「重温序章与引导」，在独立练习中体验开头。退出后回到原旅程，不会带回练习奖励。主线、月弦遗迹、行商、队友与行会仍可自由探索。
 
-本地交付在 `dist/Phase4.2`。源码包不附 APK 或录像。单机可离线游玩，真实模型需配置可信的 HTTPS 游戏网关。
+本地交付在 `dist/Phase5.0`。源码包不附 APK 或录像。单机可离线游玩，真实模型需配置可信的 HTTPS 游戏网关。
 
 ## 工程
+
+- `game/coast.gd` 扩展地形，`sea.gd` 管理委托、区域战斗、贸易和存储，`sea_art.gd` 与 `sea_book.gd` 负责场景和海图。`tidefolk.gd` 管理岛民行动、研究、关系和轮值。
+- 独立 3D 工程在分支 `codex/phase-5.0-3d` 的 `sky/` 目录，使用单独应用标识。
 
 - `game/first_path.gd` 处理序章、回水无声、过路问候与当前目的地，`game/dawn.gd` 绘制开场镜头、场景细节与引导界面。
 - `game/echo.gd` 和 `echo_art.gd` 处理四处遗迹、镜魇、月返、分粮与终章。`life41.gd` 将亲历与传闻、研究实践和行会关系带入人物下一次选择。
 - `game/project.godot` 用 Godot 4.5.1 stable 打开。Windows 构建工具由构建脚本安装到 `tmp/android`。仓库和源码压缩包不含临时工具、开发签名、缓存和存档。
 - `game/main.gd` 路由输入、暂停、音频和界面，`hud.gd` 绘制中文触控界面，`landscape.gd` 绘制图块、人物和效果。
-- `game/valley.gd` 定义地形、碰撞、交互点与导航。世界以格为单位，山谷旧坐标保留，整张导航网格 140 × 132，底图每格 16 像素，HUD 单独布局。
+- `game/valley.gd` 定义地形、碰撞、交互点与导航。世界以格为单位，山谷旧坐标保留，整张导航网格 200 × 132，底图每格 16 像素，HUD 单独布局。
 - `game/supply.gd` 管理生产、报价、运力订单和三家商号的平衡表。`society.gd` 管理个人收入、公共预算、行会、搬运路线和凭据复核。`vocation.gd` 管理五个角色的目标期限，`ledger_ui.gd` 呈现商路和行会。
 - `game/tales.gd` 管理公告、协商承诺、关系、结算和校验。`parley32.gd` 提供双方行动与上下文，`band.gd` 执行小队战斗和互救，`chronicle.gd` 显示委托、组队和风闻录。
 - `game/study.gd` 管理装备和熟练度，`codex.gd` 处理术典与互学，`apprentice.gd` 组织人物成长，`lore_art.gd` 绘制新书页与折光兽。
@@ -29,4 +40,4 @@ Phase 4.2 内部试玩版 0.4.2 · Android 横屏 · 基于 phase-4.1 的 64441c
 
 ## 本地运行
 
-在仓库根目录执行 `godot --path game --import` 后执行 `godot --path game`。回归与录制方法见[开发报告](docs/phase42-report.md)。旧版 `tools/verify.py` 包含 4.1 的验收路径，请勿用它覆盖历史证据。
+在仓库根目录执行 `godot --path game --import` 后执行 `godot --path game`。回归与录制方法见[开发报告](docs/phase50-report.md)。旧版 `tools/verify.py` 包含 4.1 的验收路径，请勿用它覆盖历史证据。

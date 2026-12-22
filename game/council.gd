@@ -58,6 +58,19 @@ func priority(g,id):
 	return 0
 
 var considered={}
+var sea_window=[]
+var sea_headlines={}
+
+func important(g,id):
+	var c=g.s.sea
+	return c.news_at>=0 and g.s.clock-c.news_at<42 and sea_headlines.get(id,-1)<c.news_at and (g.guild.actor(g.s,id).pos.x>=80 or g.party.id(g)==id)
+
+func budget(g,id,rank):
+	# One shared rolling window for background plans only. Reserve two slots
+	# for urgent matters. Explicit player speech uses the foreground lane.
+	sea_window=sea_window.filter(func(stamp):return stamp>g.s.clock-60)
+	if sea_window.size()>=6: return false
+	return sea_window.size()<4 or rank>=5 or important(g,id) or g.guild.actor(g.s,id).hp<40
 
 func dispatch(g,ai,start=""):
 	if not ai.supports_plans: return false
@@ -75,12 +88,14 @@ func dispatch(g,ai,start=""):
 		var f=g.s.folk[id]
 		var rank=vocation.RANK if review==id else priority(g,id)
 		if rank<=0: continue
+		if pool!=null and start=="" and not budget(g,id,rank): continue
 		if rank not in [4,parley.RANK,vocation.RANK] and g.s.clock<field_backoff.get(id,0): continue
 		if rank==1 and considered.get(id,[])==[f.trips,f.mission,f.jobs[0]]: continue
 		ranks[id]=rank
 		order.append(id)
 	order.sort_custom(func(a,b):
 		if ranks[a]!=ranks[b]: return ranks[a]>ranks[b]
+		if important(g,a)!=important(g,b): return important(g,a)
 		return g.s.folk[a].turn<g.s.folk[b].turn)
 	for id in order:
 		var f=g.s.folk[id]
@@ -91,6 +106,9 @@ func dispatch(g,ai,start=""):
 			vocation.expires=g.s.clock+10.0
 		var sent=worker.request_plan(id,g,"",mode)
 		if sent:
+			if pool!=null and start=="":
+				sea_window.append(g.s.clock)
+				if important(g,id): sea_headlines[id]=g.s.sea.news_at
 			if id==review: vocation.next_cloud=g.s.clock+vocation.REVIEW_GAP
 			if pool!=null: pool.dispatched()
 			turn(g,id)
@@ -564,7 +582,7 @@ func local_chat(g,id,line):
 	var ctx=detail(g,id,"chat",line)
 	var opts=ctx.options
 	var action="talk"
-	var text={"shi":"西桥北面有药圃。你别冲太快，我开路。","mi":"我能冻住冲过来的兽。请留些水给种园。","wu":"霜籽谁先找到就归谁。带两块矿石来谈吧。","tao":"没粮了就来柜台。上山之前别把精力用光。","xia":"我想再看看回水铜管，光听说可不算数。"}[id]
+	var text={"shi":"西桥北面有药圃。你别冲太快，我开路。","mi":"我能冻住冲过来的兽。请留些水给种园。","wu":"霜籽谁先找到就归谁。带两块矿石来谈吧。","tao":"没粮了就来柜台。上山之前别把精力用光。","xia":"我想再看看回水铜管，光听说可不算数。"}.get(id,g.guild.PEOPLE[id][2]+"，这是我上路的理由。")
 	var commands={"来找我":"meet_up","一起走":"meet_up","给我送干粮":"share","帮我破防":"break","掩护我":"screen","慢一点":"cautious","快一点":"push","等我":"wait","先去采药":"gather_stop","去采药":"forage","去巡查":"watch"}
 	var clean=line.strip_edges().trim_suffix("。").trim_prefix("请")
 	var experience=b.roam.account(f)
@@ -620,7 +638,7 @@ func local_chat(g,id,line):
 			var stage=f.jobs[0]
 			var next_stop=b.LABEL[stage]
 			var voices={"shi":"走，去%s。我来探路。","mi":"我去%s，先看清路再动身。","wu":"我正赶去%s，可别抢先。","xia":"去%s，得亲眼确认。","tao":"下一站是%s，驿站得备好补给。"}
-			text=voices[id]%next_stop
+			text=voices.get(id,"我正往%s去，等我回港再聊。")%next_stop
 			if stage=="sleep": text="这一趟先歇脚。等会儿再动身。"
 			if stage=="report": text="我要回柜台交差，折枝驿见。"
 			if stage=="buy": text="先买好干粮，再"+b.ROUTES.get(f.mission,"出发")+"。"

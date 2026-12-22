@@ -13,7 +13,7 @@ const SITES={
 	"ember":[Vector2(110,71),"风轮火札","fire"],
 	"moon":[Vector2(59,18),"月弧剑冢","arc"],
 	"sun":[Vector2(124,22),"晴岩封龛","shell"]}
-const START={"mi":"spike","shi":"quake","xia":"spike","tao":"fire","wu":"gale"}
+const START=preload("res://registry.gd").SPELL
 const NEED=3
 const SCHOOLS=["ember","frost","spark","reed","basalt"]
 var selected="fire"
@@ -35,7 +35,7 @@ func setup(g):
 		var f=s.folk[id]
 		if not f.has("study"):
 			f.study=new_profile()
-			f.study.merge({"skills":[START[id]],"credit":3,"gear":[]})
+			f.study.merge({"skills":[START[id]],"credit":3 if id in preload("res://registry.gd").LEGACY else 0,"gear":[]})
 	normalize(g)
 	next_check=0.0
 

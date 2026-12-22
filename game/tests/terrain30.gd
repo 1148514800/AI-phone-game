@@ -10,7 +10,7 @@ func check(ok,msg):
 func _initialize():
 	var m=Valley.new()
 	var home=Vector2i(39,120)
-	check(m.nav.region==Rect2i(0,0,140,132),"navigation bounds")
+	check(m.nav.region==Rect2i(0,0,200,132),"navigation bounds")
 	var points=Reach.HERBS.duplicate()
 	for site in Reach.SITES.values(): points.append(site[0])
 	for guard in Reach.GUARDS: points.append(Vector2(guard[0],guard[1]))
@@ -48,7 +48,7 @@ func _initialize():
 			if not visited.has(q) and m.open(Vector2(q)):
 				visited[q]=true
 				frontier.append(q)
-	for x in range(80,140):
+	for x in range(80,m.EXTENT.x):
 		for y in 132:
 			var q=Vector2i(x,y)
 			check(not m.open(Vector2(q)) or visited.has(q),"unreachable floor "+str(q))

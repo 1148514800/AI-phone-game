@@ -1,0 +1,35 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+VIEW 0
+VIEW 9312
+VIEW 9462
+VIEW 9670
+VIEW 9880
+VIEW 10180
+VIEW 10362
+VIEW 10637
+VIEW 11055
+VIEW 11479
+VIEW 11663
+VIEW 11933
+VIEW 12076
+VIEW 12378
+VIEW 12678
+VIEW 12958
+VIEW 13086
+VIEW 13296
+VIEW 13456
+VIEW 13924
+VIEW 14344
+VIEW 14820
+VIEW 15060
+END 15060
+--------------------------------------------------------------------------------
+Done recording movie at path: ./tmp/tide50.avi
+15064 frames at 30 FPS (movie length: 00:08:22:04), recorded in 00:03:43 (225% of real-time speed).
+CPU render time: 15.08 seconds (average: 1.00 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 42.39 seconds (average: 2.81 ms/frame)
+--------------------------------------------------------------------------------

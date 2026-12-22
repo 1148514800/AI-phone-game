@@ -43,7 +43,7 @@ func careers():
 	var g=fresh()
 	var s=g.s
 	var v=g.council.vocation
-	check(Vocation.valid(s) and s.careers.keys().size()==5,"Five persistent initial aims")
+	check(Vocation.valid(s) and s.careers.keys().size()==g.guild.IDS.size(),"Registered persistent initial aims")
 	for id in g.guild.IDS:
 		check(v.progress(g,id)==0 and v.info(g,id)==g.plan_context(id,"chat","志向").status.career,"Identity, objective and actual counters "+id)
 	var legacy=s.duplicate(true)

@@ -1,6 +1,7 @@
 """Mountain Traveler. One proposal per request. One Uvicorn worker and cost ledger."""
 import asyncio
 import hmac
+import json
 import logging
 import os
 import re
@@ -26,7 +27,7 @@ Action = Literal["follow", "hold", "assist", "rescue", "retreat", "decline",
 Identifier = Annotated[str, Field(min_length=1, max_length=128)]
 MAX_OUTPUT = 240
 MOCK_TOKEN = "mountain-local"
-CAST = {"xia": "夏芒", "mi": "弥朔", "wu": "乌澈", "shi": "石遥", "tao": "陶茵"}
+CAST = {r["id"]: r["name"] for r in json.loads(Path(__file__).with_name("people.json").read_text(encoding="utf-8"))}
 Intent = Annotated[str, Field(pattern="^[a-z][a-z0-9_]{0,31}$")]
 CAREER_CHOICES = {"career_trade", "career_venture", "career_research"}
 

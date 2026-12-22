@@ -42,7 +42,7 @@ func reset(reason):
 
 func prepare(primary):
 	if second.pending.is_empty():
-		for key in ["url","token","mode","model_name","supports_plans","supports_dialog","source","failure"]:
+		for key in ["url","token","mode","model_name","supports_plans","supports_dialog","roster","source","failure"]:
 			second.set(key,primary.get(key))
 
 func active(primary,id):

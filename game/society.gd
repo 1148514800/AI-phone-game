@@ -1,9 +1,9 @@
 extends RefCounted
 # Guild funds, long-lived companies and physical couriers. Every actor has
 # one body. An organisation is a membership, never a second copy of a party.
-const NPC=["shi","mi","wu","xia","tao"]
-const WHO=["shi","mi","wu","xia","tao","player"]
-const BANNER={"shi":"石径社","mi":"青芽团","wu":"远羽团","xia":"星尺社","tao":"暖炉团","player":"旅人团"}
+const NPC=preload("res://registry.gd").IDS
+const WHO=preload("res://registry.gd").OWNERS
+const BANNER=preload("res://registry.gd").BANNER
 const AIM={"venture":"护路清障","trade":"通商备粮","research":"传书研习"}
 var life=preload("res://life41.gd").new()
 var elapsed={}
@@ -24,6 +24,10 @@ func setup(g):
 			q.solo[id]=-1
 		s.society=q
 		q.base=wealth(g)
+	for id in WHO:
+		if not s.society.trips.has(id):
+			for k in ["trips","earned","joined","next","solo"]:
+				s.society[k][id]={"trips":0,"earned":0,"joined":0.0,"next":s.clock+35.0,"solo":-1}[k]
 	life.setup(g)
 	refresh(g)
 
@@ -201,6 +205,7 @@ func prepared(g):
 
 func eligible(g,id):
 	var s=g.s
+	if id in g.People.R.ISLAND and s.clock<s.folk[id].at and s.folk[id].trips==0: return false
 	if id not in NPC or g.tales.held(g,id) or not g.tales.at_rest(g,id): return false
 	if s.clock<s.society.next[id] or id=="xia" and s.sample and not s.paid: return false
 	if s.society.solo[id]==s.folk[id].trips and s.clock<s.society.next[id]+96: return false
@@ -574,7 +579,7 @@ static func valid(s):
 	if not s.has("society"): return not s.has("econ") and not s.has("careers") and s.get("navigation")!="freight"
 	var q=s.society
 	if not s.has("study") or not s.has("reach") or not s.get("folk") is Dictionary: return false
-	for id in NPC:
+	for id in s.folk:
 		if not s.folk.get(id) is Dictionary or not s.folk[id].get("study") is Dictionary: return false
 	if not q is Dictionary or not s.get("econ") is Dictionary or not s.get("saga") is Dictionary: return false
 	for key in ["base","pin","serial","reserve","grants","returns","dividend","simultaneous","max_active"]:
@@ -584,7 +589,7 @@ static func valid(s):
 		if not stamp(q.get(key)): return false
 	for key in ["trips","earned","next","solo","joined"]:
 		if not q.get(key) is Dictionary: return false
-		for id in WHO:
+		for id in s.folk.keys()+["player"]:
 			if key in ["next","joined"]:
 				if not stamp(q[key].get(id)): return false
 			elif not q[key].get(id) is int or q[key][id]<(-1 if key=="solo" else 0): return false
@@ -601,7 +606,7 @@ static func valid(s):
 		if c.get("goal") not in AIM.values() or c.level!=mini(5,1+floori(c.done/2.0)): return false
 		ids.append(c.id)
 		for who in c.members:
-			if who not in WHO or who in roster: return false
+			if who not in s.folk.keys()+["player"] or who in roster: return false
 			roster.append(who)
 	var kitchen=q.get("inn")
 	if not kitchen is Dictionary or not stamp(kitchen.get("next")): return false
@@ -612,7 +617,7 @@ static func valid(s):
 	var bank=ledger.shops+ledger.escrow+ledger.residents+q.reserve+kitchen.cash
 	var earned=0
 	var shipped=0
-	for id in WHO:
+	for id in s.folk.keys()+["player"]:
 		var wallet=s.reach if id=="player" else s.folk[id].study
 		bank+=wallet.credit
 		earned+=q.earned[id]
@@ -638,7 +643,7 @@ static func valid(s):
 			earnings[id]=earnings.get(id,0)+row.payout[id]
 		if total!=row.fee: return false
 		seen.append(row.id)
-	for who in WHO:
+	for who in s.folk.keys()+["player"]:
 		if q.trips[who]<counts.get(who,0) or q.earned[who]<earnings.get(who,0): return false
 		if q.trips[who]>shipped or q.earned[who]>4*q.trips[who]: return false
 		if shipped<=48 and (q.trips[who]!=counts.get(who,0) or q.earned[who]!=earnings.get(who,0)): return false

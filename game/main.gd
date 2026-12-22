@@ -335,6 +335,7 @@ func action(id):
 			show_page("folk_"+board.current if invite else "exchange")
 		return
 	if g.guild.watch!="" and not id in ["guild","watch_end","close"]: return
+	if g.sea.action(self,id): return
 	if g.echo.action(self,id): return
 	if tome.action(self,id): return
 	if g.reach.book.action(self,id): return

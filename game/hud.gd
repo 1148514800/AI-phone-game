@@ -201,6 +201,7 @@ func _draw():
 func guidance():
 	if s.meal_cd<=0 and s.food>0 and (s.energy<24 or s.p.hp<47): return "点干粮同时恢复生命和精力"
 	var mode=game.atlas.kind(g)
+	if mode=="sea": return g.sea.hint(g)
 	if mode=="echo": return "循铃前行 · 靠近后点金色按钮"
 	if mode=="freight": return game.board.ledger.guide(g)
 	if mode=="saga": return game.board.chronicle.guide(g)
@@ -292,11 +293,12 @@ func overlay():
 			button(Vector2(safe+218,241),152,"运单  ›","ledger",false,58)
 			button(Vector2(safe+215,319),138,"传闻","rumors",false,58)
 		else: button(Vector2(safe+210,241),132,"传闻","rumors",false,58)
+	button(Vector2(safe+64,321),128,"海图","sea_book",s.navigation=="sea",58)
 	if s.echo.solved:
 		var r=g.echo
 		var active=r.until>time
 		var cd=ceili(maxf(0,(r.until if active else r.ready)-time))
-		var target=Vector2(safe+64,321)
+		var target=Vector2(safe+64,391)
 		button(target,128,("折返 " if active else "月返 ")+(str(cd) if cd else ""), "echo_cast",active,62)
 	var top=Vector2(center.x,54)
 	box(Rect2(top-Vector2(202,38),Vector2(404,78)),Color("102a35e8"),20,Color("fcdb904d"))
@@ -345,6 +347,7 @@ func overlay():
 			var pos=center+(pt-p)*48-Vector2(0,86)
 			if pos.y>110: text(pos,Valley.POINTS[id][1],19,PAPER,true,true)
 	
+	preload("res://sea_art.gd").overlay(self)
 	input_pad()
 
 func input_pad():
@@ -430,7 +433,7 @@ func title_screen():
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	Dawn.motes(self,game.opening.age,true)
 	var at=Vector2(maxf(288,size.x*0.22),center.y-30)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     4 . 2",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     5 . 0",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
@@ -502,6 +505,7 @@ func dialog():
 		button(origin+Vector2(40+width*(0.5+i%3),height-67-(rows-1-int(i/3))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
+	if id.begins_with("sea_"): return g.sea.UI.copy(g,id)
 	if id.begins_with("first_"): return game.opening.copy(id,game.practice)
 	if id=="rumors" or id.begins_with("echo_"): return g.echo.copy(g,id)
 	if id=="study_lessons" or id.begins_with("rune_"): return game.tome.copy(g,id)

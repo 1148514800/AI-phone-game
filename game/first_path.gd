@@ -38,7 +38,7 @@ static func step(g):
 	if not q.has("cut"):
 		return ["斩开挂着路铃的草绳",POST,"靠近铃架两步内，按住右下「剑」挥斩，拿到路铃","attack","",2]
 	if not q.has("roll"):
-		return ["试一次侧闪",p,"拖动左手选方向，同时点「闪避」。冲出红线就能躲开冲撞","dash","",2]
+		return ["试一次侧闪",p,"左手拖动，右手点「闪避」。也可只点闪避，沿面向冲刺","dash","",2]
 	if not q.has("chart"):
 		return ["在地图上找北门",Vector2(39,114),"点顶部任务栏或右上「地图」，确认北门的方向","map","",3]
 	var beast=g.by_id("gate")
@@ -60,8 +60,8 @@ static func step(g):
 	if not home:
 		if not s.done.has("storm"):
 			return ["开岸边的雷纹宝箱",Valley.POINTS.storm[0],"夏芒说箱里留着一招对付群兽的法术。靠近后打开","use","storm",4]
-		return ["查验山脚的回水铜管",Valley.POINTS.pipe[0],"看铜管往哪儿送水。路上遇敌用连雷，受伤点干粮","use","pipe",5]
-	return ["把拓片交回阿禾手里",g.DESK,"回柜台点「交拓片」，告诉阿禾泉水为什么不来","use","desk",6]
+		return ["查验山脚的回水铜管",Valley.POINTS.pipe[0],"看鱼头朝哪边。紫色的连雷能打群兽，受伤点左下干粮","use","pipe",5]
+	return ["把拓片交回阿禾手里",g.DESK,"回柜台点「交拓片」。找不到路，点顶部目标看金线","use","desk",6]
 
 func tick(app,dt):
 	age+=dt
@@ -93,7 +93,7 @@ func tick(app,dt):
 		seen[id]=s.clock
 		speaker=id
 		greet_until=s.clock+4
-		var line={"xia":"听见水声了吗？我只听见管子里的风。","shi":"我去看看西桥的草药，受了伤别硬撑。","mi":"雪落在苗床上，能保住种子……可这才六月啊。","tao":"井水还够用。出门前记得装满。","wu":"河对岸那口箱子，一到雷雨天就响。"}[id]
+		var line={"xia":"听见水声了吗？我只听见管子里的风。","shi":"我去看看西桥的草药，受了伤别硬撑。","mi":"雪落在苗床上，能保住种子……可这才六月啊。","tao":"井水还够用。出门前记得装满。","wu":"河对岸那口箱子，一到雷雨天就响。"}.get(id,g.guild.PEOPLE[id][2]+"。")
 		if s.p.hp<55: line="你在流血！快吃点干粮，我帮你望风。"
 		elif s.get("first",{}).has("rubbing") and not s.done.has("first_report"): line="铜锈印在你袖口了。快把拓片送回柜台吧。"
 		elif s.done.has("first_report") or s.paid or seen.size()>=5 and s.clock>90:
@@ -214,6 +214,6 @@ func copy(id,practice):
 		"first_end":
 			var choices=[["循铃查遗迹","rumors"],["找人结伴","guild"],["上山找霜晶","close",1]]
 			if practice: choices=[["回到原旅程","return_save",1]]
-			return ["回水无声    /    委托完成",["阿禾在拓片旁画了一朵小雪花。","“替我带一枚山顶水尺上的霜晶回来吧。","我要弄明白，究竟是什么冻住了我们的夏天。”","谢礼已收下    矿石 × 1    干粮 × 2","两块矿石可在柜台强化。往东还有行商和一盏旧灯。" if not practice else "这次练习的收获只留在回忆里。"],choices]
+			return ["回水无声    /    委托完成",["阿禾在拓片旁画了一朵小雪花。","“替我带一枚山顶水尺上的霜晶回来吧。","我要弄明白，究竟是什么冻住了我们的夏天。”","谢礼已收下    矿石 × 1    干粮 × 2","两矿可强化。点「海图」可搭南渡船，往东另有旧灯。" if not practice else "这次练习的收获只留在回忆里。"],choices]
 		"first_menu": return ["盛夏的雪园    /    行路",["委托进度会随旅程保存。可随时收起指引，自由探索。","公会能邀人结伴，传闻记录着古老的铃声。"],[["回到路上","close",1],["手记","journal"],["术典","study_magic"],["公会","guild"],["传闻","rumors"],["退出练习" if practice else "跳过引导","free_walk"]]]
 	return []

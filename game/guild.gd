@@ -1,12 +1,7 @@
 extends RefCounted
 # A plan contains only site jobs. Actions that change ownership require physical contact.
-const IDS=["shi","mi","wu","xia","tao"]
-const PEOPLE={
-	"shi":["石遥","采集者","探明安全的采药路，给驿站带药","熟路，愿意和园艺师分担风险","短斧",Vector2(36,121),2.0],
-	"mi":["弥朔","园艺师","保护育种庭，收集能在雪中萌芽的种子","先备粮再动身，善用霜结","霜杖",Vector2(33,119),4.0],
-	"wu":["乌澈","寻种人","赶在别人之前拿到霜籽","抢先发现，也接受有利交换","猎弓",Vector2(29,120),11.0],
-	"xia":["夏芒","勘察学徒","亲自查证回水停滞的原因","重证据与署名，优先恢复山泉","勘察刀",Vector2(42,118),28.0],
-	"tao":["陶茵","驿站主人","保证驿站的饮水和药品","公平换粮，余粮不足就去井边备餐","汤锅",Vector2(34,118),7.0]}
+const IDS=preload("res://registry.gd").IDS
+const PEOPLE=preload("res://registry.gd").PEOPLE
 const LOC={"meet":Vector2(35,118),"remedy":Vector2(35,118),"supply":Vector2(44,53),"aid":Vector2(35,118),"forage":Vector2(20,95),"survey":Vector2(36,110),"seed":Vector2(52,11),"pipe":Vector2(60,87),
 	"note":Vector2(19,49),"botany":Vector2(44,53),"supplies":Vector2(46,120),"cook":Vector2(35,118),
 	"buy":Vector2(35,118),"report":Vector2(35,118),"sleep":Vector2(35,118),"pair":Vector2(27,111),
@@ -36,14 +31,17 @@ func setup(g):
 	var s=g.s
 	apprentice.register(g)
 	elapsed.clear()
-	if not s.has("folk"):
-		s.folk={}
-		for id in IDS:
+	var initial=not s.has("folk")
+	if initial: s.folk={}
+	s.roster=IDS.duplicate()
+	for id in IDS:
+		if not s.folk.has(id):
 			var d=PEOPLE[id]
 			var a=g.body(g.map.safe(d[5]),90 if id!="shi" else 108)
 			s.folk[id]={"actor":a if id!="xia" else {},"jobs":[],"mission":"","at":s.clock+d[6],"revision":1,
 				"mem":[],"known":[],"bag":[],"trust":{},"trips":0,"xp":0,"tool":d[4],"rations":0,"coin":2,
 				"last":"","origin":"本地","phrase":"","mate":"","work":0.0,"stuck":0.0,"harvest":-1,"lost":false}
+	if initial:
 		s.market={"herbs":0,"patch":3,"owner":"","orders":0,"commission":"","pocket":[],"elixir":false,
 			"team":"","track":"","seq":0,"season":0,"due":s.clock+155}
 		s.folk.tao.rations=6
@@ -413,7 +411,7 @@ func route(g,id):
 	if f.jobs[0] in ["meet","aid"]: return g.s.p.pos
 	if f.jobs[0]=="sleep": at=PEOPLE[id][5]
 	elif f.jobs[0] in ["buy","report","cook"]:
-		at+=Vector2(0.48*(IDS.find(id)-2),0.55)
+		at+=Vector2(0.48*(IDS.find(id)%5-2),0.55)
 	return at if g.map.open(at) else g.map.safe(at)
 
 func finish_escort(g,id):
@@ -548,7 +546,7 @@ func run_job(g,id,dt):
 			remember(g,id,"recover","在驿站用了陶茵的疗伤药","tao",1)
 			f.lost=false
 		a.hp=82 if id=="xia" else (108 if id=="shi" else 90)
-		f.at=s.clock+(10 if f.lost else 18 if id=="tao" else 26)
+		f.at=s.clock+(85 if id in g.People.R.ISLAND else 10 if f.lost else 18 if id=="tao" else 26)
 		f.retry_route=f.lost
 		f.lost=false
 		stop_team(g,id)

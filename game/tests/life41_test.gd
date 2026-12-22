@@ -21,7 +21,7 @@ func reasoning():
 	var q=s.society
 	var life=g.society.life
 	var v=g.council.vocation
-	check(q.life.people.size()==5 and life.line(g,"shi")==g.guild.PEOPLE.shi[2],"Five individual starting purposes")
+	check(q.life.people.size()==g.guild.IDS.size() and life.line(g,"shi")==g.guild.PEOPLE.shi[2],"Registered individual starting purposes")
 	var f=s.folk.shi
 	var initial=life.weigh(g,"shi")
 	s.reach.credit+=f.study.credit
@@ -69,7 +69,7 @@ func reasoning():
 	check(not g.vault.write(bad),"No workshop without books received and consumed")
 	var old=s.duplicate(true)
 	old.society.erase("life")
-	check(g.vault.write(old) and World.new(g.vault.folder).s.society.life.people.size()==5,"Migrate a 4.0 charter without changing wallets")
+	check(g.vault.write(old) and World.new(g.vault.folder).s.society.life.people.size()==g.guild.IDS.size(),"Migrate a 4.0 charter without changing wallets")
 
 func association():
 	var g=fresh()

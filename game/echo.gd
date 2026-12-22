@@ -296,9 +296,9 @@ static func valid(s):
 	var d=s.echo
 	if not d is Dictionary or not d.get("seen") is Array or not d.get("solved") is Dictionary: return false
 	if not d.get("cooldown") is float or not is_finite(d.cooldown) or d.cooldown<0 or d.cooldown>s.clock+10.01: return false
-	if not d.get("friends") is Array or d.friends.size()>5: return false
+	if not d.get("friends") is Array or d.friends.size()>preload("res://registry.gd").IDS.size(): return false
 	for id in d.friends:
-		if id not in ["xia","mi","shi","tao","wu"] or d.friends.count(id)!=1 or not s.done.has("road_meal_"+id): return false
+		if id not in preload("res://registry.gd").IDS or d.friends.count(id)!=1 or not s.done.has("road_meal_"+id): return false
 	if d.get("ending") not in ["","road","song"] or (d.ending!="" and d.solved.size()!=4): return false
 	if d.get("pin") not in SITES and (d.get("pin")!="" or s.get("navigation")=="echo"): return false
 	if d.seen.size()>4: return false

@@ -1,0 +1,4 @@
+MLX 岫 ['book_frost', 'botany', 'east_cache', 'east_pump', 'equip_lens', 'forage', 'research_gale', 'survey'] {"action":"forage","say":"去西桥采药，寻找可能有用的草药。"} {'prompt_tokens': 738, 'completion_tokens': 22} seconds 0.717
+MLX 涟青 ['book_frost', 'botany', 'east_inn', 'east_pump', 'equip_lens', 'forage', 'research_bolt', 'survey'] {"action":"forage","say":"去西桥采药，让盐船不再空返。"} {'prompt_tokens': 738, 'completion_tokens': 23} seconds 0.435
+MLX 砚灯 ['book_ember', 'botany', 'east_echo', 'east_pump', 'equip_lens', 'forage', 'research_spike', 'survey'] {"action":"forage","say":"去西桥采药，准备食物和水。"} {'prompt_tokens': 751, 'completion_tokens': 21} seconds 0.474
+MLX 晚禾 ['book_frost', 'botany', 'east_pump', 'east_wax', 'equip_lens', 'forage', 'research_fire', 'survey'] {"action":"forage","say":"去西桥采药，养活渡口的十二户人家。"} {'prompt_tokens': 721, 'completion_tokens': 25} seconds 0.432

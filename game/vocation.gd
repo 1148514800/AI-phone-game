@@ -2,7 +2,7 @@ extends RefCounted
 # A career changes which legal work a traveller prefers. Progress comes
 # from the authoritative trip, shipment and study records, never a reply.
 const NAMES={"venture":"冒险","trade":"商贸","research":"研究"}
-const START={"shi":"venture","mi":"research","wu":"venture","xia":"research","tao":"trade"}
+const START=preload("res://registry.gd").CAREER
 const GOALS={"venture":"完成行程","trade":"交付运单","research":"增习法术或笔记"}
 const ACTIONS={"career_venture":"venture","career_trade":"trade","career_research":"research"}
 const RANK=6 # A live negotiation ranks above an uncommitted career review.
@@ -24,9 +24,9 @@ func setup(g):
 	if s.has("careers"):
 		for c in s.careers.values():
 			if c.bid_at>0: next_bid=minf(next_bid,c.bid_at)
-		return
-	s.careers={}
+	else: s.careers={}
 	for id in START:
+		if id in s.careers: continue
 		var key=START[id]
 		if key=="research" and capacity(g,id)==0: key="venture"
 		s.careers[id]={"focus":key,"source":"本地","since":s.clock,"due":s.clock+5.0,
@@ -34,8 +34,8 @@ func setup(g):
 
 static func valid(s):
 	if not s.has("careers"): return true # Upgrade a pre-4.0 journey in setup().
-	if not s.careers is Dictionary or s.careers.size()!=START.size(): return false
-	for id in START:
+	if not s.careers is Dictionary or not s.get("folk") is Dictionary or s.careers.size()!=s.folk.size(): return false
+	for id in s.folk:
 		var c=s.careers.get(id)
 		if not c is Dictionary or c.size()!=7 or c.get("focus") not in NAMES: return false
 		if c.get("source") not in ["本地","云端","模拟"]: return false
@@ -84,6 +84,7 @@ func orders(g):
 	return rows
 
 func idle(g,id):
+	if id in g.People.R.ISLAND and g.s.clock<g.s.folk[id].at and g.s.folk[id].trips==0: return false
 	var f=g.s.folk[id]
 	var a=g.guild.actor(g.s,id)
 	return not f.jobs and not f.lost and f.mate=="" and a.hp>=45 and a.hurt<=0 and g.party.id(g)!=id and not g.tales.held(g,id) and not g.council.blocked(g,id) and g.enemy(a.pos,6)==null

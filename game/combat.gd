@@ -484,10 +484,12 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 			_effect(s,"shell",a.pos,0.55,a.look)
 			_label(g,a,"格挡")
 			return "shell"
+		if is_same(a,s.p) and kind=="shot" and s.get("sea",{}).get("wear",false): n=maxi(1,n-4)
 		if who!="" and g.study.equipped(g,who,"guard"): n=maxi(1,n-4)
 		a.hurt=0.78
 		if g.near(a.pos,12): g.sound.emit("hit")
 	else:
+		if a.id=="reef_mother" and s.clock>=a.get("crack",0.0): n=maxi(1,n/4)
 		if a.get("elite",false):
 			n=boss.scale_hit(g,a,n,kind)
 		elif a.get("breed","")=="prism":

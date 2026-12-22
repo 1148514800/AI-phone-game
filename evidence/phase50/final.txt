@@ -1,0 +1,30 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+VIEW 0
+VIEW 12378
+VIEW 12618
+VIEW 12821
+VIEW 12926
+VIEW 13170
+VIEW 13246
+VIEW 13455
+VIEW 13655
+VIEW 14044
+VIEW 14314
+VIEW 14434
+VIEW 14554
+VIEW 15034
+VIEW 15304
+VIEW 15609
+VIEW 15729
+VIEW 15819
+END 15819
+--------------------------------------------------------------------------------
+Done recording movie at path: ./tmp/harbor50.avi
+15823 frames at 30 FPS (movie length: 00:08:47:13), recorded in 00:03:35 (245% of real-time speed).
+CPU render time: 13.68 seconds (average: 0.86 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 40.38 seconds (average: 2.55 ms/frame)
+--------------------------------------------------------------------------------
