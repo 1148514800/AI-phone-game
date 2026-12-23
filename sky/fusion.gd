@@ -1,101 +1,104 @@
 extends RefCounted
 const World=preload("res://expedition.gd")
-const WHO="lian"
-const HOME=Vector2(169,117)
-const LETTER=Vector2(186,115)
+const C=preload("res://coast.gd")
+const R=preload("res://registry.gd")
+const SITES=["port","well","loom","pool","trade","cache","first","second","sail"]
 var g
 var folder
-var spoke=false
-var phase=0
-var last_phase=-1
-var actor_hits=0
-var seen_cast=false
+var nav=""
+var sought=""
+var distance=0.0
+var last=Vector2.ZERO
+var stall=0.0
+var area=""
 
 func open(path):
 	folder=path
 	var vault=preload("res://vault.gd").new(folder)
 	if vault.versions().is_empty():
-		var data=FileAccess.get_file_as_bytes("res://shore51.sav")
+		var data=FileAccess.get_file_as_bytes("res://harbor51.sav")
 		if data.is_empty(): return false
-		var f=FileAccess.open(folder+"/000000000001.sav",FileAccess.WRITE)
-		if not f: return false
-		f.store_buffer(data)
-		f.close()
-	return reload()
-
-func reload():
-	var loaded=World.new(folder)
-	if loaded.vault.damaged or not loaded.s.sea.spawn or loaded.by_id("reef_eel")==null: return false
-	g=loaded
-	spoke=g.party.id(g)==WHO
-	refresh()
+		var file=FileAccess.open(folder+"/000000000001.sav",FileAccess.WRITE)
+		if file==null: return false
+		file.store_buffer(data)
+		file.close()
+	var w=World.new(folder)
+	if w.vault.damaged or not w.s.sea.spawn: return false
+	g=w
+	last=w.s.p.pos
+	nav=""
 	return true
 
-func refresh():
+func person():
+	if sought!="" and g.in_reach(g.guild.actor(g.s,sought).pos,3.2): return sought
+	var near=""
+	var d=3.2
+	for id in R.IDS:
+		var p=g.guild.actor(g.s,id).pos
+		if g.in_reach(p,d):
+			d=g.s.p.pos.distance_to(p)
+			near=id
+	return near
+
+func site():
+	for k in SITES:
+		if g.in_reach(C.at(k),2.4): return k
+	return ""
+
+func target():
+	if nav in R.IDS: return g.guild.actor(g.s,nav).pos
+	if nav in SITES: return C.at(nav)
+	return g.s.p.pos
+
+func order(k):
+	nav=k
+	sought=k if k in R.IDS else ""
+	stall=0
+	print("MAP ",k," from=",g.s.p.pos," at=",int(g.s.clock))
+
+func walk(dt,dir,hit):
 	var s=g.s
-	phase=4 if s.done.has("sea_mail") else 3 if s.sea.archive else 0 if g.party.id(g)!=WHO else 1 if g.by_id("reef_eel").hp>0 else 2
-	if phase!=last_phase:
-		last_phase=phase
-		print("SHORE phase=",phase," clock=",snapped(s.clock,.01)," ally=",g.party.id(g)," hp=",s.p.hp," eel=",g.by_id("reef_eel").hp)
+	if dir.length()>.09: nav=""
+	if nav!="":
+		var p=target()
+		if g.in_reach(p,1.15) or p.x<125 or stall>3.0:
+			print("STOP ",nav," p=",s.p.pos," dist=",s.p.pos.distance_to(p))
+			if nav in R.ISLAND and p.x>=125 and g.People.on_duty(g,nav):
+				g.s.folk[nav].shore.wait=maxf(g.s.folk[nav].shore.wait,s.clock+4.5)
+			if p.x<125: g.notice.emit("已经去了山外，稍后再来找他","")
+			elif stall>3: g.notice.emit("路被挡住，拖动摇杆绕行","")
+			nav=""
+		else:
+			dir=g.map.step_to(s.p.pos,p)
+			stall=stall+dt if last.distance_to(s.p.pos)<dt*.1 else 0.0
+	last=s.p.pos
+	if s.p.pos.x<125.2 and dir.x<0: dir.x=0
+	g.tick(dt,dir,hit)
+	if g.s.p.pos.x<124.5:
+		g.s.p.pos=C.at("port")
+		nav=""
+		g.notice.emit("已乘渡船回到白帆渡","")
+		g.save()
+	var delta=g.s.p.pos.distance_to(last)
+	if delta<1.5: distance+=delta
+	var zone=C.name_of(g.s.p.pos)
+	if area!=zone:
+		area=zone
+		print("REGION ",zone," t=",snapped(g.s.clock,.1))
+
+func use(op):
+	if op=="tide": g.sea.cast(g)
+	elif op=="eat": g.eat()
+	elif op=="leave": g.guild.disband(g)
+	else:
+		var reply=g.Actions.execute(g,op)
+		print("ACT ",op," ",reply)
+		return reply.message
+	return ""
 
 func proof():
-	var st=g.Actions.status(g,WHO)
-	print("PROOF world=",st.world," credit=",st.credit," salt=",st.salt," balance=",st.balance," food=",st.food," xp=",st.person.xp," trust=",st.person.relations.player," archive=",st.archive," closed=",st.closed," ally=",st.ally)
-	print("COMPANION skills=",st.person.skills," gear=",st.person.gear," memory=",st.person.memory.slice(-5)," acted=",actor_hits)
-
-func project(v):
-	return Vector3((v.y-115)*1.65,0,15.6-(v.x-168)*1.67)
-
-func ready_to_use():
-	match phase:
-		0: return g.in_reach(g.s.folk[WHO].actor.pos,3.2)
-		2: return g.in_reach(LETTER,2.4)
-		3: return g.in_reach(HOME,2.4)
-		4: return true
-	return false
-
-func use():
-	var response
-	match phase:
-		0:
-			if not g.in_reach(g.s.folk[WHO].actor.pos,3.2): return "走近戴红围巾的涟青"
-			if not spoke:
-				if not g.council.local_chat(g,WHO,"还记得上次的信吗？"): return "暂时无法交谈"
-				spoke=true
-				return "涟青　我记得，"+g.s.folk[WHO].dialog.back().text.split(" · ")[-1].left(20)
-			response=g.Actions.execute(g,"join",WHO)
-			if response.ok:
-				refresh()
-				return "涟青　我用连雷掩护，你去书房取信！"
-		1: return "我来牵制刺鳗！靠近后用火球或剑。"
-		2: response=g.Actions.execute(g,"read")
-		3: response=g.Actions.execute(g,"mail")
-		4:
-			if not reload(): return "未找到可读的旅程"
-			proof()
-			return "读档成功 · 涟青还记得我们一起救了船员"
-	refresh()
-	if response.ok and phase==4: proof()
-	return response.message if response.message!="" else "暂时无法同行"
-
-func advance(dt,dir,attack):
 	var s=g.s
-	if phase==4: return
-	# Until the meeting the world is paused at the copied checkpoint.
-	if phase==0:
-		var delta=dir*dt*3.65
-		if (s.p.pos+delta).distance_to(s.folk[WHO].actor.pos)<4.0:
-			g.move(s.p,dir,dt*3.65)
-		return
-	if attack: g.Actions.execute(g,"sword")
-	g.tick(dt,dir,false)
-	var actor=s.folk[WHO].actor
-	var active=actor.cast>0 or actor.swing>0
-	if active and not seen_cast:
-		actor_hits+=1
-		print("ALLY act ",actor.pos," cast=",actor.cast," sword=",actor.swing)
-	seen_cast=active
-	refresh()
-
-func save():
-	if g!=null and phase>0: g.save()
+	print("WORLD ",s.world," t=",snapped(s.clock,.1)," pos=",s.p.pos," ally=",g.party.id(g)," health=",s.p.hp," food=",s.food," salt=",s.sea.salt," credit=",s.reach.credit," deliveries=",s.sea.sales," letter=",s.done.has("sea_mail")," wealth=",g.society.wealth(g)," shells=",g.People.shell_total(s)," visits=",s.sea.visits," distance=",int(distance))
+	for id in R.ISLAND:
+		var f=s.folk[id]
+		print(id," ",f.actor.pos," duty=",f.shore.aim," plans=",f.shore.plans," casts=",f.shore.uses," xp=",f.xp," trust=",f.trust.get("player",0)," ",f.mem.slice(-4).map(func(e):return e.result))

@@ -50,7 +50,9 @@ func add(kind,col,at,size,rot=Vector3.ZERO):
 	if mesh not in groups: groups[mesh]=[]
 	groups[mesh].append(Transform3D(Basis.from_euler(rot).scaled_local(size),at))
 
-func bake():
+var sections=[]
+func bake(center=null,extent=Vector2.ZERO):
+	var nodes=[]
 	for m in groups:
 		var batch=MultiMesh.new()
 		batch.transform_format=MultiMesh.TRANSFORM_3D
@@ -60,6 +62,8 @@ func bake():
 		var node=MultiMeshInstance3D.new()
 		root.add_child(node)
 		node.multimesh=batch
+		nodes.append(node)
+	if center!=null: sections.append([center,extent,nodes])
 	groups.clear()
 
 func tree(p,scale_,pink):
@@ -109,7 +113,7 @@ func hall(p,n):
 			add("roof",TEAL if j else DARK,b+Vector3.UP*(3.25+j*.23),Vector3(w+2.5-j*.2,1.55,w+2.5-j*.2)*Vector3(1.4,1,1.15),Vector3(0,PI/4,0))
 	add("cone",GOLD,p+Vector3.UP*(n*2.45+2.1),Vector3(.43,2.2,.43))
 
-func build(scene):
+func build(scene,g):
 	root=scene
 	random.seed=184
 	var env=Environment.new()
@@ -138,45 +142,12 @@ func build(scene):
 	add("box","2fa9b7",Vector3(0,-1.34,0),Vector3(420,.2,420))
 	for i in (20 if economy else 54):
 		var angle=TAU*i/(20 if economy else 54)
-		var p=Vector3(cos(angle),0,sin(angle))*random.randf_range(54,93)
+		var p=Vector3(cos(angle),0,sin(angle))*random.randf_range(108,145)
 		var h=random.randf_range(5,24)
 		add("cone","478194" if i%2 else "59799e",p+Vector3.UP*(h*.5-2),Vector3(22,h,22))
 		if h>15: add("cone","f7ebea",p+Vector3.UP*(h*.87-2),Vector3(6,.27*h,6))
 		add("ball","fff2ec",p+Vector3.UP*random.randf_range(14,31),Vector3(random.randf_range(8,22),2.7,7))
-	for j in 2:
-		var z=10 if j==0 else -12
-		add("box","436574",Vector3(0,-1,z),Vector3(24,1.6,15))
-		add("box","8cbc68",Vector3(0,-.14,z),Vector3(24,.28,15))
-		for i in 13:
-			add("box","deb689",Vector3(0,.014,z-6+i),Vector3(3.75,.024,.93))
-		for i in (21 if economy else 80):
-			var side=1 if i%2 else -1
-			var p=Vector3(random.randf_range(3.7,12)*side,.08,z+random.randf_range(-7,7))
-			add("ball","427f61",p,Vector3(.87,.5,.71))
-			add("ball","ffb0a1" if i%3 else "ffeaa4",p+Vector3(0,.28,0),Vector3(.32,.24,.3))
-		for k in [-1,1]:
-			for i in range(0,5,2 if economy else 1):
-				var pos=Vector3(k*(6.8+i%2*3),0,z-6+i*3.1)
-				tree(pos,random.randf_range(.74,1.4),i%3==0)
-			for a in [-5,0,5]: lantern(Vector3(k*2.48,0,z+a))
-			for i in 13:
-				add("ball","487078",Vector3(k*12,-.6,z-6+i),Vector3(2,1.85,2))
-	for i in 22:
-		add("box","9f5c43" if i%2 else "af7049",Vector3(0,-.09,-5+i*.39),Vector3(5,.21,.37))
-	for k in [-1,1]:
-		for i in range(-5,5):
-			add("box",RED,Vector3(k*2.34,.44,i),Vector3(.21,1.1,.21))
-			add("ball",GOLD,Vector3(k*2.34,1.05,i),Vector3.ONE*.26)
-		for y in [.48,.87]: add("box",RED,Vector3(k*2.34,y,-.5),Vector3(.17,.14,9.5))
-	gate(Vector3(0,0,3.6))
-	gate(Vector3(0,0,-12.4))
-	add("box","436574",Vector3(0,-1,-21),Vector3(13,1.8,7))
-	add("box","8cbc68",Vector3(0,-.14,-21),Vector3(13,.28,7))
-	hall(Vector3(0,0,-23.9),3)
-	hall(Vector3(-9,0,12),1)
-	for i in (30 if economy else 110):
-		var p=Vector3(random.randf_range(-49,49),-1.22,random.randf_range(-47,45))
-		add("box","a4e8df",p,Vector3(random.randf_range(.3,4),.028,.12))
+	land(g)
 	bake()
 
 func person(p,coat,hero):
@@ -218,3 +189,79 @@ func person(p,coat,hero):
 		joints.append_array([leg,arm])
 	part(a,"pole","526448",Vector3(0,.035,0),Vector3(.94,.013,.62))
 	return [a,body,joints]
+
+const C=preload("res://coast.gd")
+var blockers=[]
+static func height(p):
+	return 3.85*smoothstep(113,95,p.y)+.42*smoothstep(173,183,p.x)
+
+static func project(p):
+	return Vector3((p.y-107)*1.95,height(p),(163-p.x)*1.95)
+
+func land(g):
+	var m=g.map
+	for x in range(124,196):
+		for y in range(83,126):
+			var q=Vector2i(x,y)
+			var v=Vector2(q)
+			var p=project(v)
+			if x<132 and (abs(y-118)>3 or x<125): continue
+			var deck=m.bridges.has(q) or x<132
+			if not m.open(v):
+				if m.water.has(q) and random.randf()<.014:
+					add("ball","64ced1",p*Vector3(1,0,1)+Vector3.DOWN*1.21,Vector3(3,.2,.8))
+				continue
+			var path=m.roads.has(q) or deck
+			var col=("bc7853" if x%2 else "d79762") if deck else ("f5ce8e" if path else ["8dbf72","95c875","90c37b"][posmod(13*x+y,3)])
+			var h=height(v)+1.42
+			add("box",col,p-Vector3.UP*h*.5,Vector3(1.96,h,1.96))
+			if deck and (x+y)%4==0 and (not m.open(v+Vector2.RIGHT) or not m.open(v+Vector2.DOWN)):
+				add("pole",DARK,p+Vector3(.68,.22,.68),Vector3(.18,1,.18))
+				add("ball",GOLD,p+Vector3(.68,.81,.68),Vector3.ONE*.28)
+			if path: continue
+			if random.randf()<.13: add("ball","ffedbf",p+Vector3.UP*.12,Vector3(.55,.26,.34))
+			if not m.open(v+Vector2.LEFT) and random.randf()<(.14 if economy else .32) and not m.roads.has(q+Vector2i(1,0)) and not m.walls.has(q+Vector2i(1,0)):
+				var canopy=p+Vector3(0,0,2.43)
+				if m.water.has(Vector2i(x-1,y)):
+					add("ball","85af68",canopy-Vector3.UP*.72,Vector3(3,1.5,3))
+					tree(canopy,random.randf_range(.56,.88),y>101)
+					blockers.append(canopy)
+	bake()
+	for pair in [[150,114],[156,112],[160,118],[170,114],[187,89],[183,114]]:
+		var p=project(Vector2(pair[0],pair[1]))
+		var n=3 if pair[0]==187 else 1
+		for k in n:
+			var b=p+Vector3.UP*k*2.3
+			var deep=5.3-k*.8
+			add("box",DARK,b+Vector3.UP*1.16,Vector3(1.86,2.44,deep))
+			for side in [-1,1]:
+				add("box","f8cc91",b+Vector3(side*.94,1.47,0),Vector3(.04,1.26,deep-.2))
+				for j in 6:
+					add("box","a54636",b+Vector3(side,1.2,(j-2.5)*(deep-.12)/5),Vector3(.12,2.5,.17))
+			for sign_ in [-1,1]:
+				add("box",TEAL,b+Vector3(sign_*.71,2.96,0),Vector3(2.18,.41,deep+1.2),Vector3(0,0,-sign_*.45))
+				add("pole",GOLD,b+Vector3(sign_*1.22,2.04,deep*.43),Vector3(.43,.7,.43))
+		add("box",GOLD,p+Vector3.UP*(n*2.3+1.16),Vector3(.25,.26,6.22))
+		bake(p,Vector2(2.45,3.8))
+	for key in ["port","pool","cache","trade","loom","well","first","second","sail"]:
+		var p=project(C.at(key))
+		if key in ["first","second","sail"]:
+			bake()
+			var gate_at=p+Vector3(0,0,-2.1)
+			gate(gate_at)
+			bake(gate_at,Vector2(4.5,.78))
+		else:
+			lantern(p+Vector3.RIGHT*1.38)
+			add("box",RED,p+Vector3(-1.51,1.52,0),Vector3(.06,3.1,.06))
+			add("box","fff4de",p+Vector3(-1.5,2.28,0),Vector3(.07,1.48,.71))
+			add("box","de575c",p+Vector3(-1.5,2.26,0),Vector3(.1,.38,.38),Vector3(.72,0,0))
+		for j in 16:
+			add("box",GOLD,p+Vector3(cos(j*PI/8)*1.23,.07,sin(j*PI/8)*1.23),Vector3(.14,.09,.14))
+	for i in 8:
+		var p=project(Vector2(169+i%4,119+int(i/4)))
+		add("cone","ffefeb",p+Vector3.UP*.38,Vector3(1.65,.85,1.51))
+	for p in [Vector3(29,-1.2,23),Vector3(40,-1.2,8),Vector3(31,-1.2,-33)]:
+		add("skirt","853e33",p+Vector3.UP*.31,Vector3(3,1.25,7))
+		add("pole",DARK,p+Vector3.UP*3,Vector3(.18,6,.18))
+		add("box",WHITE,p+Vector3.UP*3.7,Vector3(.11,3.8,3.5))
+		add("box",RED,p+Vector3.UP*4,Vector3(.13,1,1),Vector3(.8,0,0))

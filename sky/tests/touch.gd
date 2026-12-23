@@ -32,6 +32,7 @@ func run():
 		if replay:
 			for row in FileAccess.get_file_as_string("res://tests/demo.ndjson").split("\n",false):
 				batch.append(JSON.parse_string(row))
+				if bench and "quick" in OS.get_cmdline_user_args() and batch.size()>=38: break
 		else:
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png(folder+"view.png")

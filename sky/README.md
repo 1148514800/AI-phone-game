@@ -1,27 +1,28 @@
-# 白帆 · 沉书礁
+# 白帆 · 潮绫群岛 5.2
 
-本分支为独立 3D 融合实验，使用分支内的 2D 世界代码。Android 包 org.mountaintraveler.whitesail.fusion 仅含 arm64-v8a。首次启动从随包提供的 2D 测试快照建立专用副本。可离线运行，所有进度都留在实验包内。
+独立实验包 org.mountaintraveler.whitesail.fusion。启动时从随包 5.1 测试旅程建立 archipelago52 副本。第一站是白帆渡。可以追踪人物、邀请同行，在书房取信，也可以先去盐栈或独自上山。
 
-## 运行
-
-在源码根目录运行，准备 Python 3 和 Godot 4.5.1 stable。每次更新 game 或 sky 后重新执行准备步骤。用编辑器直接打开生成的 tmp/white51/project.godot，或执行以下命令。
+在本分支根目录执行以下命令。需要 Python 3 与 Godot 4.5.1 stable，更新 game 或 sky 后重新准备。
 
 ```sh
 python3 sky/prepare.py
-godot --headless --path tmp/white51 --import
-godot --path tmp/white51
+godot --headless --path tmp/harbor52 --import
+godot --path tmp/harbor52
 ```
 
-左侧拖动前进，右侧滑动控制镜头。走近涟青，点「交谈」再点「结伴」。一起穿过鸟居，远处点火球，近身按住斩，紫刺飞来时闪避。走到蓝灯前取信，转身过桥回到月盐邮船寄信卖盐，点「读档」检查结果。完成后可点「重温」新开副本。键盘支持 WASD、J、K、空格、E、R 读档和 C 回正。
-
-## 复现与构建
+## 回放与性能测试
 
 ```sh
-godot --headless --path tmp/white51 --script tests/bridge51.gd -- "$PWD/evidence/phase51/shore51.sav"
-godot --path tmp/white51 --resolution 1280x720 --script tests/touch.gd -- bench
-godot --path tmp/white51 --resolution 1024x576 --fixed-fps 30 --disable-vsync --script tests/touch.gd --write-movie "$PWD/tmp/demo.avi" -- replay
+godot --headless --path tmp/harbor52 --script tests/bridge51.gd -- "$PWD/evidence/phase51/shore51.sav"
+godot --path tmp/harbor52 --resolution 1280x720 --script tests/touch.gd -- bench quick
+godot --path tmp/harbor52 --resolution 1280x720 --script tests/touch.gd -- bench quick low
+godot --path tmp/harbor52 --resolution 1024x576 --fixed-fps 30 --disable-vsync --script tests/touch.gd --write-movie "$PWD/tmp/demo.avi" -- replay
 ```
 
-准备同版 Android 模板、JDK 17、SDK 35 与 Build Tools 35.0.0，在 Godot 配置导出工具路径。按 build.sh 开头设置环境变量，用 MT_EXPECTED_CERT_SHA256 指定证书指纹，执行 `bash sky/build.sh "$PWD/dist/Phase5.1/WhiteSail-3D-5.1.apk"`。不随源码分发签名文件。
+实时时钟测试使用前 38 条操作。已保存的桌面画质偏好优先，查看日志 START quality 确认。完整回放使用固定步长、独立旅程和屏幕触控，录像为离线世界。
 
-[玩法与测量](../docs/fusion51.md) · [共享核心](../docs/architecture51.md) · [验收记录](../evidence/phase51/sky/)
+## Android
+
+使用同版 Android 模板、JDK 17、SDK 35 和 Build Tools 35.0.0，在 Godot 设置导出工具路径。按 build.sh 开头设置环境变量，用 MT_EXPECTED_CERT_SHA256 指定证书指纹，执行 `bash sky/build.sh "$PWD/dist/Phase5.2/WhiteSail-3D-5.2.apk"`。签名文件由构建者保管。
+
+[玩法和性能](../docs/fusion52.md) · [共享人物](../docs/architecture52.md) · [验收报告](../docs/phase52-report.md)

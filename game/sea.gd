@@ -17,6 +17,8 @@ func setup(g):
 		s.sea.merge({"stage":0,"ending":"","salt":0,"harvest":0.0,"tide":0.0,"lamp":0.0,"cape":false,"wear":false,
 			"archive":false,"spawn":false,"pin":"","sales":0,"rest":0.0,"arrived":false,"pupils":0})
 		folk.news(s,"三艘空船漂回白帆渡，帆上结了雪。")
+	if s.sea.stage>=3: g.study.learn(g,"player","tide")
+	s.sea.merge({"patrol":"","patrol_at":s.clock+145.0,"defenses":0})
 	folk.progress=s.clock
 
 func goal(g):
@@ -25,7 +27,8 @@ func goal(g):
 	var k=c.pin
 	if k=="":
 		k=["loom","pool","loom","first","second","sail","loom","cache"][c.stage]
-		if c.stage==7 and c.archive and not s.done.has("sea_mail"): k="pool"
+		if c.patrol!="": k=PATROLS[c.patrol]
+		elif c.stage==7 and c.archive and not s.done.has("sea_mail"): k="pool"
 		elif c.stage==7 and c.archive: k="trade" if c.salt>0 else "pool"
 		if c.stage==5 and g.by_id("reef_mother")!=null and g.by_id("reef_mother").hp>0: return ["用退潮破甲",g.by_id("reef_mother").pos]
 	if k!="trade" and s.p.pos.x<77 and k!="ship": return ["到南渡船乘船",Coast.at("ship")]
@@ -34,6 +37,7 @@ func goal(g):
 func hint(g):
 	var s=g.s
 	var c=s.sea
+	if c.patrol!="" and c.pin=="": return Coast.SITES[PATROLS[c.patrol]][1]+"有魔物阻航 · 可去支援"
 	if c.pin!="": return "海图可随时改回追踪织潮人的委托"
 	if s.p.pos.x<77: return "折枝驿向南 · 乘白帆船渡海"
 	if c.stage==7 and c.archive and not s.done.has("sea_mail"): return "回月盐田寄船员的信 · 带上一包月盐"
@@ -44,10 +48,45 @@ func hint(g):
 	if c.stage==7 and c.archive: return "运盐到灯河盐栈换灯铢 · 海图可追踪渡口"
 	return ["到祭织屋看空船留下的帆","到东边盐田取月盐 · 注意锈爪蟹","带月盐回祭织屋染帆","靠近南灯龛 · 点右侧「退潮」","", "退潮震碎螯母的盐甲，再用火球和剑","到祭织屋告诉大家你的决定","去沉书礁寻找失踪水手的信"][c.stage]
 
+const PATROLS={"reef_manta":"second","reef_crab":"pool","reef_eel":"cache"}
+func patrol(g):
+	var s=g.s
+	var c=s.sea
+	if not s.done.has("rune_sail") or not s.done.has("sea_mail") or not c.spawn: return
+	if c.patrol!="":
+		if g.by_id(c.patrol).hp<=0:
+			var ally=g.party.id(g)
+			c.defenses+=1
+			c.patrol_at=s.clock+104.0
+			c.stock=mini(24,c.stock+2)
+			var report="航路重开 · 盐栈收回两包盐"
+			if g.near(g.by_id(c.patrol).pos,10):
+				s.food+=1
+				report+="，船员送来干粮"
+				if ally!="" and g.party.together(g,6):
+					s.folk[ally].xp+=1
+					g.guild.remember(g,ally,"patrol","与旅人护送盐船归港","player",1)
+			folk.news(s,report,true)
+			c.patrol=""
+			g.save_next=true
+		return
+	if s.clock<c.patrol_at or s.p.pos.x<125: return
+	var id=PATROLS.keys()[c.defenses%PATROLS.size()]
+	var m=g.by_id(id)
+	if not m or g.near(m.home,7): return
+	if m.hp<=0:
+		var hp=FOES[id][2]+mini(60,8*c.defenses)
+		m.clear()
+		m.merge(g.make_enemy(id,Vector2(FOES[id][0],FOES[id][1]),id!="reef_crab",hp))
+	c.patrol=id
+	folk.news(s,Coast.SITES[PATROLS[id]][1]+"有"+g.guild.enemy_name(m)+"阻航，盐船求援",true)
+	g.save_next=true
+
 func tick(g):
 	var s=g.s
 	var c=s.sea
 	folk.tick(g)
+	patrol(g)
 	if c.stage==4 and s.clock>=c.lamp:
 		c.stage=3
 		g.notice.emit("潮水回来了，到南灯龛重试","droplet")
@@ -118,10 +157,11 @@ func ally_tide(g,id,m):
 func cast(g):
 	var s=g.s
 	var c=s.sea
-	if c.stage<3 or s.p.hp<=0: return
+	if (c.stage<3 and "tide" not in s.skills) or s.p.hp<=0: return
 	if c.tide>s.clock or s.energy<18:
 		g.notice.emit("退潮需要 18 精力，歇一会再施法","")
 		return
+	g.study.practice(g,"player","tide")
 	c.tide=s.clock+(3 if s.done.has("sea_codex") else 4)
 	s.energy-=18
 	ring=s.clock+0.75
@@ -174,7 +214,7 @@ func action(app,id):
 		index=(index+1)%4
 		return true
 	if op=="eat" and app.page=="sea_well": op="rest"
-	if op in ["salt","read","sell","mail","rest"]:
+	if op in ["salt","read","sell","mail","rest","first","second","sail"]:
 		var response=g.Actions.execute(g,op)
 		if response.ok: app.show_page("")
 		else: app.toast(response.message,"")
@@ -236,6 +276,7 @@ func action(app,id):
 			msg="接下白帆委托 · "+("先取月盐" if c.stage==1 else "用月盐染帆")
 		elif op=="learn" and k=="loom" and c.stage==2 and c.salt>0:
 			c.stage=3
+			g.study.learn(g,"player","tide")
 			c.salt-=1
 			event="sea_spell"
 			msg="学会退潮 · 在南灯龛前施放"
@@ -261,6 +302,7 @@ static func valid(s):
 	if not s.has("sea"): return s.get("navigation")!="sea"
 	var c=s.sea
 	if not c is Dictionary: return false
+	if c.has("patrol") and (c.patrol not in PATROLS.keys()+[""] or not c.get("defenses") is int or c.defenses<0 or not c.get("patrol_at") is float or not is_finite(c.patrol_at)): return false
 	for k in ["pupils","stage","salt","sales","stock","records","last","turns","fund","ships","lessons","fights","visits"]:
 		if not c.get(k) is int or c[k]<0: return false
 	for k in ["tide","lamp","harvest","shift","rest","news_at"]:

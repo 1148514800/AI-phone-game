@@ -148,7 +148,7 @@ func action(app,id):
 	var key=id.get_slice("_",1)
 	match cmd:
 		"focus":
-			if key in b.NAMES: b.selected=key
+			if key in INFO: b.selected=key
 			if key in b.GEAR: item=key
 		"equip":
 			if key!=item or key not in s.reach.gear or page!=KIT: return true
@@ -218,7 +218,7 @@ func draw(ui):
 	ui.text(o+Vector2(width-218,55),"灯铢  "+str(g.s.reach.credit),21,ui.PAPER,true)
 	ui.round_btn(o+Vector2(width-52,53),30,"close",ui.TEAL)
 	ui.draw_line(o+Vector2(25,101),o+Vector2(width-25,101),Color("83a79d80"),2)
-	var rows=b.NAMES.keys() if magic else ITEMS.keys()
+	var rows=INFO.keys() if magic else ITEMS.keys()
 	var pitch=498.0/rows.size()
 	var active=b.selected if magic else item
 	for i in rows.size():

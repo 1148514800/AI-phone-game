@@ -55,14 +55,14 @@ func total(g,id,key):
 	return int(f.trips)
 
 func capacity(g,id):
-	return maxi(0,2*g.study.NAMES.size()-total(g,id,"research"))
+	return maxi(0,2*g.study.SCHOOLS.size()-total(g,id,"research"))
 
 func focus(g,id):
 	return g.s.get("careers",{}).get(id,{}).get("focus",START.get(id,""))
 
 func target(g,id):
 	var c=g.s.careers[id]
-	if c.focus=="research": return clampi(2*g.study.NAMES.size()-c.baseline,1,CAP)
+	if c.focus=="research": return clampi(2*g.study.SCHOOLS.size()-c.baseline,1,CAP)
 	return CAP
 
 func progress(g,id):

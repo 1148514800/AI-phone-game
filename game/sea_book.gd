@@ -49,8 +49,10 @@ static func copy(g,id):
 			var left=ceili(c.harvest-s.clock)
 			return ["月盐田",["退潮留下了半透明的结晶。妇人用小竹耙拢盐。","下一次结晶还需 %d 秒"%left if left>0 else "盐能显出旧帆上的笔迹，也能送去灯河。"],([CLOSE] if left>0 else [["收月盐","sea_salt",1]])+([["寄信卖盐","sea_mail",1]] if c.archive and not s.done.has("sea_mail") and c.salt>int(c.stage==2) else [])]
 		"first","second":
+			if c.stage==7: return [C.SITES[op][1],["灯托上刻着与雪园相同的双环。","分别拓下南北灯纹，带到天仪比对。"],[CLOSE,["拓印灯纹","sea_"+op,1]]]
 			return ["双灯龛   /   %s"%C.SITES[op][1],["“日出照南，潮涨照北。”","回到路上，在灯旁按退潮，两次施法相隔别超过 22 秒。" if c.stage>=3 else "祭织屋还保存着让灯亮起的织谱。"],[CLOSE,pursue]]
 		"sail":
+			if c.stage==7: return ["潮织天仪",["带来南北灯纹，就能找回潜流的方向。"],[CLOSE,["校准天仪","sea_sail",1]]]
 			if c.stage!=5 or g.by_id("reef_mother").hp>0: return ["潮织天仪",["旧轴空转，海水顺着织线蒸腾。",r.hint(g)],[CLOSE,pursue]]
 			return ["潮织天仪   /   只剩一根经线",["原来天仪一直在给雪园送水，连船也被吸进了逆流。","切断旧线，失踪的水手就能回来。","接去织校，学徒会加快生产，满六户后给驿站送药。","接去盐田，岛民和你能采更多盐，盐船出价更高。","一旦织入，就不能拆下。"],[CLOSE,["开织校","sea_school"],["引去盐田","sea_fleet"]]]
 		"trade":
