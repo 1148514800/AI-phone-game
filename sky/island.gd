@@ -1,5 +1,6 @@
 extends RefCounted
 # Original faceted meshes. Static scenery is batched by primitive and palette.
+var economy=false
 var cache={}
 var groups={}
 var root
@@ -18,8 +19,8 @@ func model(kind,col):
 		"box": m=BoxMesh.new()
 		"ball":
 			m=SphereMesh.new()
-			m.radial_segments=8
-			m.rings=4
+			m.radial_segments=6 if economy else 8
+			m.rings=3 if economy else 4
 		_:
 			m=CylinderMesh.new()
 			m.height=1
@@ -29,7 +30,7 @@ func model(kind,col):
 	var material=StandardMaterial3D.new()
 	material.albedo_color=Color(col)
 	material.roughness=0.94
-	if col in [GOLD,"78ffff","ffeaa4"]:
+	if economy or col in [GOLD,"78ffff","ffeaa4"]:
 		material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.material=material
 	cache[key]=m
@@ -135,8 +136,8 @@ func build(scene):
 	light.light_energy=1.15
 	scene.add_child(light)
 	add("box","2fa9b7",Vector3(0,-1.34,0),Vector3(420,.2,420))
-	for i in 54:
-		var angle=TAU*i/54
+	for i in (20 if economy else 54):
+		var angle=TAU*i/(20 if economy else 54)
 		var p=Vector3(cos(angle),0,sin(angle))*random.randf_range(54,93)
 		var h=random.randf_range(5,24)
 		add("cone","478194" if i%2 else "59799e",p+Vector3.UP*(h*.5-2),Vector3(22,h,22))
@@ -148,13 +149,13 @@ func build(scene):
 		add("box","8cbc68",Vector3(0,-.14,z),Vector3(24,.28,15))
 		for i in 13:
 			add("box","deb689",Vector3(0,.014,z-6+i),Vector3(3.75,.024,.93))
-		for i in 80:
+		for i in (21 if economy else 80):
 			var side=1 if i%2 else -1
 			var p=Vector3(random.randf_range(3.7,12)*side,.08,z+random.randf_range(-7,7))
 			add("ball","427f61",p,Vector3(.87,.5,.71))
 			add("ball","ffb0a1" if i%3 else "ffeaa4",p+Vector3(0,.28,0),Vector3(.32,.24,.3))
 		for k in [-1,1]:
-			for i in 5:
+			for i in range(0,5,2 if economy else 1):
 				var pos=Vector3(k*(6.8+i%2*3),0,z-6+i*3.1)
 				tree(pos,random.randf_range(.74,1.4),i%3==0)
 			for a in [-5,0,5]: lantern(Vector3(k*2.48,0,z+a))
@@ -173,7 +174,7 @@ func build(scene):
 	add("box","8cbc68",Vector3(0,-.14,-21),Vector3(13,.28,7))
 	hall(Vector3(0,0,-23.9),3)
 	hall(Vector3(-9,0,12),1)
-	for i in 110:
+	for i in (30 if economy else 110):
 		var p=Vector3(random.randf_range(-49,49),-1.22,random.randf_range(-47,45))
 		add("box","a4e8df",p,Vector3(random.randf_range(.3,4),.028,.12))
 	bake()

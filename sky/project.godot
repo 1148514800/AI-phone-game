@@ -1,9 +1,9 @@
 config_version=5
 
 [application]
-config/name="白帆试境"
+config/name="白帆 · 沉书礁"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="WhiteSailLab"
+config/custom_user_dir_name="WhiteSailFusion51"
 run/main_scene="res://main.tscn"
 config/icon="res://icon.svg"
 config/features=PackedStringArray("4.5","GL Compatibility")

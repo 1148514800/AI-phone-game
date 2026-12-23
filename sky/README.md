@@ -1,24 +1,27 @@
-# 白帆试境
+# 白帆 · 沉书礁
 
-Godot 4.5.1 独立第三人称实验。打开本目录下的 project.godot 即可运行。安装包仅含 arm64-v8a，包名为 `org.mountaintraveler.whitesail.lab`，不会读写《山外旅人》正式存档。玩法不需要网络，退出后重新开始。
+本分支为独立 3D 融合实验，使用分支内的 2D 世界代码。Android 包 org.mountaintraveler.whitesail.fusion 仅含 arm64-v8a。首次启动从随包提供的 2D 测试快照建立专用副本。可离线运行，所有进度都留在实验包内。
 
-左侧拖动行走，右侧横滑转向、竖滑改变镜头高度，右上角可回正。走近涟青接下任务，穿过鸟居，在 13 步内施放蓝焰，近身按住斩，红圈收拢时闪避。点灯后镜头转向来路。回到涟青身边交付，再用灯铢买米汤。键盘可用 WASD、J、K、空格、E，R 重新开始。电脑也可用鼠标操作屏幕按钮。
+## 运行
 
-- `island.gd` 用几何体和材质构造角色、建筑、海岛与远景。静态元素用 MultiMesh 合批。
-- `main.gd` 负责堆叠动作、相机、输入、敌人预警、任务与小额消费。每三秒输出一次实测平均帧率。
-- `overlay.gd` 负责投影标记、触控面板和攻击预警。
-- `tests/demo.ndjson` 是看图操作积累的触控序列。构建中排除了 tests 目录。
-
-## 复现
-
-在本目录下运行。性能复测按实际时钟发触控，录像按固定步长发触控。实际帧率会影响按键与敌人攻击的相位。
+在源码根目录运行，准备 Python 3 和 Godot 4.5.1 stable。每次更新 game 或 sky 后重新执行准备步骤。用编辑器直接打开生成的 tmp/white51/project.godot，或执行以下命令。
 
 ```sh
-godot --headless --import
-godot --resolution 1280x720 --script tests/touch.gd -- bench
-godot --resolution 1024x576 --fixed-fps 30 --disable-vsync --script tests/touch.gd --write-movie "$PWD/../demo.avi" -- replay
+python3 sky/prepare.py
+godot --headless --path tmp/white51 --import
+godot --path tmp/white51
 ```
 
-构建时安装同版 Android 导出模板、JDK 17、SDK 35 与 Build Tools 35.0.0，在 Godot 配置导出工具路径。按 build.sh 开头设置环境变量，再执行 `bash build.sh`。不分发签名密钥。
+左侧拖动前进，右侧滑动控制镜头。走近涟青，点「交谈」再点「结伴」。一起穿过鸟居，远处点火球，近身按住斩，紫刺飞来时闪避。走到蓝灯前取信，转身过桥回到月盐邮船寄信卖盐，点「读档」检查结果。完成后可点「重温」新开副本。键盘支持 WASD、J、K、空格、E、R 读档和 C 回正。
 
-造型、配色与动作均为本次程序化制作。中文字体及许可、图标、音效、音乐沿用项目 4.2 的本地资源，许可文本随包保留。原型采用规则行为，不包含大模型、多人同步、完整商会或存档系统。
+## 复现与构建
+
+```sh
+godot --headless --path tmp/white51 --script tests/bridge51.gd -- "$PWD/evidence/phase51/shore51.sav"
+godot --path tmp/white51 --resolution 1280x720 --script tests/touch.gd -- bench
+godot --path tmp/white51 --resolution 1024x576 --fixed-fps 30 --disable-vsync --script tests/touch.gd --write-movie "$PWD/tmp/demo.avi" -- replay
+```
+
+准备同版 Android 模板、JDK 17、SDK 35 与 Build Tools 35.0.0，在 Godot 配置导出工具路径。按 build.sh 开头设置环境变量，用 MT_EXPECTED_CERT_SHA256 指定证书指纹，执行 `bash sky/build.sh "$PWD/dist/Phase5.1/WhiteSail-3D-5.1.apk"`。不随源码分发签名文件。
+
+[玩法与测量](../docs/fusion51.md) · [共享核心](../docs/architecture51.md) · [验收记录](../evidence/phase51/sky/)

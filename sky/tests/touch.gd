@@ -19,6 +19,7 @@ func touch(index,x,y,down):
 
 func run():
 	var app=preload("res://main.gd").new()
+	app.slot="user://take-"+Crypto.new().generate_random_bytes(10).hex_encode()
 	var bench="bench" in OS.get_cmdline_user_args()
 	app.recording=not bench
 	root.add_child(app)
@@ -66,6 +67,7 @@ func run():
 			if cmd.size()>5: touch(1,cmd[5],cmd[6],false)
 		if replay: break
 	print("END ",frame)
+	app.proof()
 	app.music.stop()
 	app.queue_free()
 	await process_frame
