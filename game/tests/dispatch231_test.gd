@@ -26,6 +26,7 @@ func _init():
 	var b=g.guild
 	for m in s.monsters: m.hp=0
 	for entry in s.folk.values(): entry.at=200.0
+	for who in s.sea.crew: s.folk[who].shore.review=200.0
 	var f=s.folk.shi
 	f.at=s.clock+2.5
 	check(c.priority(g,"shi")==0,"No premature departure")

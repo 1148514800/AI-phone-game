@@ -1,0 +1,87 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5
+
+START quality=low world=f9eaec57d4edc427bf3bf996
+FPS 113.18 draws=332.0 clock=0 site=
+FPS 120.0 draws=334.0 clock=0 site=
+FPS 120.23 draws=334.0 clock=0 site=
+REGION 白帆渡 t=0.0
+WORLD f9eaec57d4edc427bf3bf996 t=0.0 pos=(151.0, 118.0) ally= health=100 food=3 salt=1 credit=3 deliveries=0 letter=false wealth=2622 shells=2416 visits=0 distance=0
+xiu (150.0, 116.0) duty= plans=0 casts=0 xp=0 trust=0 []
+lian (153.0, 118.0) duty= plans=0 casts=0 xp=0 trust=2 ["港口的孩子让我带一封家书"]
+yan (156.0, 114.0) duty= plans=0 casts=0 xp=0 trust=0 []
+wan (154.0, 120.0) duty= plans=0 casts=0 xp=0 trust=0 []
+FPS 120.0 draws=354.0 clock=2 site=白帆渡
+FPS 119.77 draws=303.0 clock=5 site=白帆渡
+CHOICE lian chat 本地 talk 我在白帆渡，下一站是月盐田。
+FPS 120.0 draws=302.0 clock=5 site=白帆渡
+CHOICE lian chat 本地 ration 收好行粮。
+FPS 120.23 draws=301.0 clock=5 site=白帆渡
+FPS 120.0 draws=302.0 clock=5 site=白帆渡
+FPS 120.0 draws=327.0 clock=6 site=白帆渡
+MAP cache from=(151.0, 118.0) at=6
+FPS 120.0 draws=284.0 clock=8 site=白帆渡
+REGION 月盐浅洲 t=9.2
+FPS 119.78 draws=201.0 clock=11 site=月盐浅洲
+REGION 沉书礁 t=13.0
+FPS 120.23 draws=171.0 clock=14 site=沉书礁
+STOP cache p=(184.9012, 115.2676) dist=1.13094484806061
+ACT read { "ok": true, "message": "书房获救 · 干粮 +2，带信回月盐田", "paid": 0 }
+FPS 119.78 draws=251.0 clock=17 site=沉书礁
+FPS 120.0 draws=211.0 clock=18 site=沉书礁
+MAP pool from=(184.9012, 115.2676) at=18
+REGION 月盐浅洲 t=20.9
+FPS 120.23 draws=249.0 clock=21 site=月盐浅洲
+STOP pool p=(170.1117, 116.7274) dist=1.14466166496277
+FPS 119.99 draws=274.0 clock=24 site=月盐浅洲
+ACT salt { "ok": true, "message": "月盐入袋 · 共 3 包", "paid": 0 }
+FPS 119.78 draws=208.0 clock=27 site=月盐浅洲
+ACT mail { "ok": true, "message": "船信寄出，随船卖盐 · +3 灯铢", "paid": 3 }
+FPS 120.0 draws=244.0 clock=28 site=月盐浅洲
+FPS 120.23 draws=174.0 clock=30 site=月盐浅洲
+MAP first from=(170.1117, 116.7274) at=30
+FPS 119.95 draws=291.0 clock=32 site=月盐浅洲
+STOP first p=(166.2392, 105.0947) dist=1.12056148052216
+ACT first { "ok": true, "message": "南灯纹 · 海雾藏着山泉的刻度", "paid": 0 }
+FPS 119.49 draws=268.0 clock=35 site=月盐浅洲
+FPS 120.22 draws=260.0 clock=38 site=月盐浅洲
+MAP second from=(166.2392, 105.0947) at=39
+REGION 潮织遗庭 t=40.1
+FPS 119.97 draws=247.0 clock=40 site=潮织遗庭
+WORLD f9eaec57d4edc427bf3bf996 t=40.3 pos=(166.0012, 100.3365) ally=lian health=100 food=6 salt=2 credit=5 deliveries=1 letter=true wealth=2622 shells=2416 visits=8 distance=67
+xiu (156.0744, 114.017) duty= plans=1 casts=0 xp=1 trust=0 ["拓印沉书礁织谱 · 循着母亲的旧帆找织谱", "拓下盐封织谱", "从拓印中复原退潮术", "拓印沉书礁织谱告一段落，盐栈余2包"]
+lian (166.0025, 101.7266) duty= plans=0 casts=1 xp=2 trust=5 ["与旅人击退锈爪蟹", "与旅人击退刺鳗", "和旅人在沉书礁取回湿透的船员来信", "南灯纹 · 海雾藏着山泉的刻度"]
+yan (165.0846, 96.00478) duty=lamps plans=3 casts=0 xp=2 trust=0 ["比对双灯，回屋研究 · 与晚禾核对双灯", "晚禾答应共勘", "拓下空心灯芯", "拓下双潮刻度"]
+wan (165.0, 106.4204) duty=lamps plans=2 casts=0 xp=2 trust=0 ["比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定", "拓下空心灯芯", "拓下双潮刻度"]
+STOP second p=(166.0001, 95.13493) dist=1.13493347167969
+ACT second { "ok": true, "message": "北灯纹 · 灯火连向东方天仪", "paid": 0 }
+FPS 119.82 draws=174.0 clock=43 site=潮织遗庭
+MAP sail from=(166.0001, 95.13493) at=43
+FPS 119.96 draws=206.0 clock=44 site=潮织遗庭
+FPS 120.26 draws=194.0 clock=47 site=潮织遗庭
+STOP sail p=(183.8848, 91.27882) dist=1.14952957630157
+FPS 120.0 draws=153.0 clock=50 site=潮织遗庭
+END 9844
+WORLD f9eaec57d4edc427bf3bf996 t=51.3 pos=(186.6416, 90.58962) ally=lian health=100 food=6 salt=2 credit=5 deliveries=1 letter=true wealth=2622 shells=2416 visits=12 distance=94
+xiu (152.5825, 117.0314) duty=lamps plans=4 casts=0 xp=1 trust=0 ["邀请晚禾对照潮灯", "比对双灯，回屋研究 · 两个人能互校刻度", "比对双灯，回屋研究 · 与晚禾核对双灯", "晚禾答应共勘"]
+lian (186.087, 91.84729) duty= plans=0 casts=2 xp=3 trust=6 ["北灯纹 · 灯火连向东方天仪", "对砂鳐施展了连雷", "与旅人击退砂鳐", "与旅人击退螯母"]
+yan (156.1916, 113.9997) duty= plans=3 casts=0 xp=2 trust=0 ["晚禾答应共勘", "拓下空心灯芯", "拓下双潮刻度", "比对双灯，回屋研究告一段落，盐栈余2包"]
+wan (158.6789, 114.0) duty=lamps plans=4 casts=0 xp=2 trust=0 ["比对双灯，回屋研究告一段落，盐栈余2包", "为渡口织户筹粮 · 十二户要开饭，火塘余粮2", "比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定"]
+       83.03 real        14.22 user         4.52 sys
+           342802432  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              164156  page reclaims
+                  48  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   3  messages sent
+                   0  messages received
+                   0  signals received
+                  16  voluntary context switches
+              212202  involuntary context switches
+        234925548664  instructions retired
+         76742602560  cycles elapsed
+           290817392  peak memory footprint

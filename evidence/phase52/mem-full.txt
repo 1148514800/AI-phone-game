@@ -1,0 +1,49 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 108501 Realtime: 108501
+
+** MEMINFO in pid 1990 [org.mountaintraveler.whitesail.fusion] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   104747   104672        0        0   107388   196232   127405    64062
+  Dalvik Heap     1256     1116        0        0     5520     4262     2131     2131
+ Dalvik Other      779      696        0        0     1724
+        Stack      500      500        0        0      512
+       Ashmem        8        0        0        0       20
+    Other dev       20        0       20        0      224
+     .so mmap    54229     1688    50332        0    87896
+    .jar mmap     1212        0        0        0    21140
+    .apk mmap      871        0       52        0    23820
+    .dex mmap     4018        4     4012        0     4092
+    .oat mmap      840        0        4        0    14160
+    .art mmap     1436      808        8        0    20032
+   Other mmap       37       32        0        0      672
+      Unknown     2250     2236        0        0     2688
+        TOTAL   172203   111752    54428        0   172203   200494   129536    66193
+
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     1932                          25552
+         Native Heap:   104672                         107388
+                Code:    56092                         151320
+               Stack:      500                            512
+            Graphics:        0                              0
+       Private Other:     2984
+              System:     6023
+             Unknown:                                    5116
+
+           TOTAL PSS:   172203            TOTAL RSS:   289888      TOTAL SWAP (KB):        0
+
+ Objects
+               Views:        8         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:        4        AssetManagers:        0
+       Local Binders:       10        Proxy Binders:       31
+       Parcel memory:        4         Parcel count:       19
+    Death Recipients:        0      OpenSSL Sockets:        0
+            WebViews:        0
+
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0

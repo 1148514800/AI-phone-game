@@ -1,0 +1,14 @@
+12-23 12:59:55.989  2505  2535 I godot   : wan (165.0001, 101.0372) duty=lamps plans=3 casts=0 xp=2 trust=0 ["比对双灯，回屋研究告一段落，盐栈余2包", "比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定", "从岫听说了盐封织谱"]
+12-23 12:59:58.985  2505  2535 I godot   : FPS 9.97 draws=178.0 clock=67 site=月盐浅洲
+12-23 13:00:02.011  2505  2535 I godot   : FPS 13.55 draws=129.0 clock=70 site=月盐浅洲
+12-23 13:00:05.080  2505  2535 I godot   : FPS 13.36 draws=129.0 clock=70 site=月盐浅洲
+12-23 13:00:08.200  2583  2613 I godot   : Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+12-23 13:00:08.250  2583  2613 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-23 13:00:08.250  2583  2613 E godot   :    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-23 13:00:08.600  2583  2613 I godot   : OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.1 git hash: fbf66f49c7cc)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-23 13:00:08.606  2583  2613 I godot   :
+12-23 13:00:35.834  2698  2728 I godot   : Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+12-23 13:00:35.854  2698  2728 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-23 13:00:35.854  2698  2728 E godot   :    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-23 13:00:36.231  2698  2728 I godot   : OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.1 git hash: fbf66f49c7cc)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-23 13:00:36.236  2698  2728 I godot   :

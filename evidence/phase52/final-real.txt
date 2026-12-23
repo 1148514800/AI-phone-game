@@ -1,0 +1,42 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5
+
+START quality=full world=f9eaec57d4edc427bf3bf996
+PASS real local MLX via gateway
+PASS 3D nearest companion
+CHOICE lian chat 云端 talk 是的，我记住了那封家书。它提醒了我，我们必须找到新的出路，以避免盐船的空返。
+RECEIPT { "request_id": "1276f35fa508cf4b528cbdcc", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 419.0, "completion": 38.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 457.0 } reason= status=涟青 · 本机模型  是的，我记住了那封家书。它提醒了我，我们必须找到新的出路，以避免盐船的空返。
+PASS memory conversation
+CHOICE lian chat 云端 ration 卖给旅人1份行粮，收1灯铢
+RECEIPT { "request_id": "3ad30809e68682bc01b4e010", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 480.0, "completion": 21.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 501.0 } reason= status=涟青 · 本机模型  卖给旅人1份行粮，收1灯铢
+PASS real traded resources
+CHOICE lian chat 云端 suggest 让我们一起前往书房，那里可能有帮助。
+RECEIPT { "request_id": "9262d4247c6a2a0c5118f8bf", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 527.0, "completion": 19.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 546.0 } reason= status=涟青 · 本机模型  让我们一起前往书房，那里可能有帮助。
+MAP cache from=(151.0, 118.0) at=0
+PASS real proposal or acceptance, party formed
+MAP cache from=(151.0, 118.0) at=0
+REGION 白帆渡 t=0.0
+WORLD f9eaec57d4edc427bf3bf996 t=0.0 pos=(151.0304, 118.0) ally=lian health=100 food=4 salt=1 credit=2 deliveries=0 letter=false wealth=2622 shells=2416 visits=0 distance=0
+xiu (150.0, 116.0) duty= plans=0 casts=0 xp=0 trust=0 []
+lian (152.9625, 118.0) duty= plans=0 casts=0 xp=0 trust=4 ["交给旅人一份行粮，收到一灯铢", "请旅人考虑同行去书房", "应邀和旅人同行", "旅人答应了我的书房提议"]
+yan (156.0, 114.0) duty= plans=0 casts=0 xp=0 trust=0 []
+wan (154.0, 120.0) duty= plans=0 casts=0 xp=0 trust=0 []
+FPS 109.23 draws=336.0 clock=0 site=白帆渡
+REGION 月盐浅洲 t=2.8
+FPS 120.2 draws=205.0 clock=3 site=月盐浅洲
+FPS 119.81 draws=202.0 clock=6 site=月盐浅洲
+REGION 沉书礁 t=7.2
+ACT read { "ok": true, "message": "书房获救 · 干粮 +2，带信回月盐田", "paid": 0 }
+PASS combat, tide, rescue and XP
+MAP pool from=(183.7988, 115.89) at=9
+FPS 119.98 draws=318.0 clock=9 site=沉书礁
+REGION 月盐浅洲 t=11.0
+ACT mail { "ok": true, "message": "船信寄出，随船卖盐 · +3 灯铢", "paid": 3 }
+WORLD f9eaec57d4edc427bf3bf996 t=12.6 pos=(171.2338, 116.1698) ally=lian health=100 food=6 salt=0 credit=5 deliveries=1 letter=true wealth=2622 shells=2416 visits=0 distance=45
+xiu (154.0191, 116.0) duty=salvage plans=1 casts=0 xp=0 trust=0 ["拓印沉书礁织谱 · 循着母亲的旧帆找织谱"]
+lian (172.5873, 116.0) duty= plans=0 casts=1 xp=1 trust=5 ["对锈爪蟹施展了风刃", "与旅人击退锈爪蟹", "对刺鳗施展退潮，浸湿了目标", "和旅人在沉书礁取回湿透的船员来信"]
+yan (156.0, 114.0) duty= plans=0 casts=0 xp=0 trust=0 []
+wan (154.0, 120.0) duty= plans=0 casts=0 xp=0 trust=0 []
+RECEIPTS [{ "id": "1276f35fa508cf4b528cbdcc", "actor": "lian", "kind": "chat", "http": 200, "ms": 802, "reason": "ok", "mode": "cloud" }, { "id": "3ad30809e68682bc01b4e010", "actor": "lian", "kind": "chat", "http": 200, "ms": 502, "reason": "ok", "mode": "cloud" }, { "id": "9262d4247c6a2a0c5118f8bf", "actor": "lian", "kind": "chat", "http": 200, "ms": 502, "reason": "ok", "mode": "cloud" }, { "id": "2530cc1265f3f856edef98fa", "actor": "wu", "kind": "field", "http": 502, "ms": 896, "reason": "model_format", "mode": "cloud" }]
+PASS restored ledger, memories and letter
+REAL52 failures=0

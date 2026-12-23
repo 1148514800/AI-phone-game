@@ -1,0 +1,15 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+model xiu xiu salvage reason= receipt={ "request_id": "97867ff31115ad1b24a0765e", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 456.0, "completion": 25.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 481.0 }
+xiu motive=找回母亲留下的织谱 scores={ "salvage": 35, "lamps": 20, "freight": 13, "relief": 16 } preference=salvage choice=salvage why=为渡口织户筹粮，帮助母亲完成织谱。 stops=["cache", "loom"]
+model lian lian salvage reason= receipt={ "request_id": "9b3abaecf0838162c2996b24", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 459.0, "completion": 33.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 492.0 }
+lian motive=让盐船不再空返 scores={ "salvage": 17, "lamps": 14, "freight": 34, "relief": 19 } preference=freight choice=salvage why=为渡口织户筹粮，盐栈余货和盐贝足够，无需再采盐。 stops=["cache", "loom"]
+model yan yan salvage reason= receipt={ "request_id": "4a4159aa597d762a9ac35938", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 460.0, "completion": 23.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 483.0 }
+yan motive=教每条船用退潮术 scores={ "salvage": 20, "lamps": 35, "freight": 10, "relief": 22 } preference=lamps choice=salvage why=我需要帮助，为渡口织户筹粮。 stops=["cache", "loom"]
+model wan wan salvage reason= receipt={ "request_id": "e9e2c9c220f6b5866d1ee4a7", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 461.0, "completion": 26.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 487.0 }
+wan motive=养活渡口的十二户人家 scores={ "salvage": 14, "lamps": 20, "freight": 19, "relief": 34 } preference=relief choice=salvage why=为渡口织户筹粮，先解决燃眉之急。 stops=["cache", "loom"]
+xiu visits=10 lessons=["salvage 决定 · 为渡口织户筹粮，帮助母亲完成织谱。", "salvage 拓印沉书礁织谱告一段落，盐栈余1包", "lamps 比对双灯，回屋研究告一段落，该去休整", "recover 先去米汤摊补给告一段落，盐栈余3包", "lamps 比对双灯，回屋研究告一段落，盐栈余4包"] active=salvage work=[] position=(167.7451, 114.6881)
+lian visits=8 lessons=["salvage 决定 · 为渡口织户筹粮，盐栈余货和盐贝足够，无需再采盐。", "salvage 拓印沉书礁织谱告一段落，盐栈余1包", "freight 采盐后运往盐栈告一段落，盐栈余3包", "freight 采盐后运往盐栈告一段落，盐栈余5包"] active= work=[] position=(149.8626, 118.0237)
+yan visits=12 lessons=["salvage 决定 · 我需要帮助，为渡口织户筹粮。", "salvage 拓印沉书礁织谱告一段落，盐栈余1包", "tutor 在祭织屋教授退潮告一段落，盐栈余1包", "lamps 比对双灯，回屋研究告一段落，盐栈余3包", "lamps 比对双灯，回屋研究告一段落，该去休整", "recover 先去米汤摊补给告一段落，盐栈余5包"] active= work=[] position=(150.286, 118.0495)
+wan visits=8 lessons=["salvage 决定 · 为渡口织户筹粮，先解决燃眉之急。", "lamps 比对双灯，回屋研究告一段落，盐栈余3包", "relief 为渡口织户筹粮告一段落，盐栈余4包"] active=relief work=[] position=(164.4657, 117.0)
+real_selected=4 distinct=1 moved_and_restored=4 teaching=3 deliveries=3

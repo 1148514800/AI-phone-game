@@ -1,0 +1,16 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+model xiu xiu salvage reason= receipt={ "request_id": "bbeeae6c741876e4fc504bdf", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 429.0, "completion": 27.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 456.0 }
+xiu motive=找回母亲留下的织谱 scores={ "salvage": 35, "lamps": 20, "freight": 13, "relief": 16 } preference=salvage choice=salvage why=拓印沉书礁织谱，个人收益预估 35 分 stops=["cache", "loom"]
+model lian xiu salvage reason=模型格式错误 receipt={ "request_id": "bbeeae6c741876e4fc504bdf", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 429.0, "completion": 27.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 456.0 }
+LOCAL lian
+lian motive=让盐船不再空返 scores={ "salvage": 17, "lamps": 14, "freight": 34, "relief": 19 } preference=freight choice=freight why=盐栈余货3，手头4贝 stops=["pool", "trade", "port"]
+model yan yan lamps reason= receipt={ "request_id": "0c59537d0cb4b5f95d1d7706", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 433.0, "completion": 28.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 461.0 }
+yan motive=教每条船用退潮术 scores={ "salvage": 20, "lamps": 35, "freight": 10, "relief": 22 } preference=lamps choice=lamps why=我打算比对双灯，回屋研究，预估收益35分。 stops=["first", "second", "loom"]
+model wan wan relief reason= receipt={ "request_id": "0d0a39c61c3b681f7299f98b", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 434.0, "completion": 26.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 460.0 }
+wan motive=养活渡口的十二户人家 scores={ "salvage": 14, "lamps": 20, "freight": 19, "relief": 34 } preference=relief choice=relief why=为渡口织户筹粮，个人收益预估 34 分 stops=["pool", "trade", "well", "port"]
+xiu visits=10 lessons=["salvage 决定 · 拓印沉书礁织谱，个人收益预估 35 分", "salvage 拓印沉书礁织谱告一段落，盐栈余3包", "lamps 比对双灯，回屋研究告一段落，该去休整", "recover 先去米汤摊补给告一段落，盐栈余5包", "tutor 在祭织屋教授退潮告一段落，盐栈余7包"] active=salvage work=[] position=(159.7354, 115.0)
+lian visits=9 lessons=["freight 采盐后运往盐栈告一段落，盐栈余3包", "freight 采盐后运往盐栈告一段落，盐栈余7包", "tutor 在祭织屋教授退潮告一段落，盐栈余5包"] active=freight work=[] position=(157.0733, 117.0)
+yan visits=13 lessons=["lamps 决定 · 我打算比对双灯，回屋研究，预估收益35分。", "lamps 比对双灯，回屋研究告一段落，盐栈余3包", "lamps 比对双灯，回屋研究告一段落，盐栈余4包", "tutor 在祭织屋教授退潮告一段落，盐栈余5包", "tutor 在祭织屋教授退潮告一段落，盐栈余7包", "lamps 改道 · 受伤或体力不足"] active=recover work=[] position=(162.6604, 113.3345)
+wan visits=9 lessons=["relief 决定 · 为渡口织户筹粮，个人收益预估 34 分", "relief 为渡口织户筹粮告一段落，盐栈余4包", "lamps 比对双灯，回屋研究告一段落，盐栈余5包"] active=lamps work=[] position=(165.0, 105.4051)
+real_selected=3 distinct=4 moved_and_restored=4 teaching=2 deliveries=3

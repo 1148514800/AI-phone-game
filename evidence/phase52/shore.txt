@@ -1,0 +1,21 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS IDs only, one actor and spell list
+PASS 5.1 identity, memories, trust, equipment and tide
+PASS idempotent second load
+PASS reject minted shells
+PASS reject unknown waypoint
+PASS island events cannot mutate a commissioned traveller
+PASS exhaustion causes a recorded replanning
+PASS physically resupplied
+25 yan review 比对双灯，回屋研究告一段落，盐栈余3包
+29 xiu lesson 学会了退潮
+29 yan teach 教会岫退潮
+31 xiu offer 邀请砚灯对照潮灯
+31 xiu pact 砚灯答应共勘
+38 xiu joint 和砚灯合校南灯龛
+95 yan replan 受伤或体力不足，先补给再商量
+PASS self-initiated cooperation without player
+PASS shared skill taught in person
+PASS plans, relationships and memory survive reload
+SHORE52 failures=0

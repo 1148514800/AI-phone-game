@@ -1,0 +1,4 @@
+MLX 岫 ['freight', 'lamps', 'relief', 'salvage'] {"action":"salvage","say":"为渡口织户筹粮，帮助母亲完成织谱。"} {'prompt_tokens': 456, 'completion_tokens': 25} seconds 0.348
+MLX 涟青 ['freight', 'lamps', 'relief', 'salvage'] {"action":"salvage","say":"为渡口织户筹粮，盐栈余货和盐贝足够，无需再采盐。"} {'prompt_tokens': 459, 'completion_tokens': 33} seconds 0.474
+MLX 砚灯 ['freight', 'lamps', 'relief', 'salvage'] {"action":"salvage","say":"我需要帮助，为渡口织户筹粮。"} {'prompt_tokens': 460, 'completion_tokens': 23} seconds 0.401
+MLX 晚禾 ['freight', 'lamps', 'relief', 'salvage'] {"action":"salvage","say":"为渡口织户筹粮，先解决燃眉之急。"} {'prompt_tokens': 461, 'completion_tokens': 26} seconds 0.424

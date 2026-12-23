@@ -1,0 +1,510 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+START quality=full world=f9eaec57d4edc427bf3bf996
+REGION 白帆渡 t=0.0
+WORLD f9eaec57d4edc427bf3bf996 t=0.0 pos=(151.0, 118.0) ally= health=100 food=3 salt=1 credit=3 deliveries=0 letter=false wealth=2622 shells=2416 visits=0 distance=0
+xiu (150.0, 116.0) duty= plans=0 casts=0 xp=0 trust=0 []
+lian (153.0, 118.0) duty= plans=0 casts=0 xp=0 trust=2 ["港口的孩子让我带一封家书"]
+yan (156.0, 114.0) duty= plans=0 casts=0 xp=0 trust=0 []
+wan (154.0, 120.0) duty= plans=0 casts=0 xp=0 trust=0 []
+FPS 143.59 draws=364.0 clock=5 site=白帆渡
+CHOICE lian chat 本地 talk 我在白帆渡，下一站是月盐田。
+CHOICE lian chat 本地 ration 收好行粮。
+MAP cache from=(151.0, 118.0) at=6
+FPS 150.22 draws=331.0 clock=8 site=白帆渡
+REGION 月盐浅洲 t=9.2
+REGION 沉书礁 t=13.1
+STOP cache p=(184.9335, 115.234) dist=1.09186232089996
+ACT read { "ok": true, "message": "书房获救 · 干粮 +2，带信回月盐田", "paid": 0 }
+MAP pool from=(184.9335, 115.234) at=18
+FPS 144.96 draws=299.0 clock=20 site=沉书礁
+REGION 月盐浅洲 t=20.9
+STOP pool p=(170.0067, 116.7542) dist=1.03627109527588
+ACT salt { "ok": true, "message": "月盐入袋 · 共 3 包", "paid": 0 }
+ACT mail { "ok": true, "message": "船信寄出，随船卖盐 · +3 灯铢", "paid": 3 }
+MAP first from=(170.0067, 116.7542) at=30
+FPS 157.99 draws=296.0 clock=32 site=月盐浅洲
+STOP first p=(166.2428, 105.1179) dist=1.14392602443695
+ACT first { "ok": true, "message": "南灯纹 · 海雾藏着山泉的刻度", "paid": 0 }
+MAP second from=(166.2428, 105.1179) at=38
+REGION 潮织遗庭 t=40.1
+WORLD f9eaec57d4edc427bf3bf996 t=40.4 pos=(166.0005, 99.90491) ally=lian health=100 food=6 salt=2 credit=5 deliveries=1 letter=true wealth=2622 shells=2416 visits=8 distance=68
+xiu (156.114, 114.028) duty=tutor plans=2 casts=0 xp=1 trust=0 ["拓下盐封织谱", "从拓印中复原退潮术", "拓印沉书礁织谱告一段落，盐栈余2包", "在祭织屋教授退潮 · 有人还不懂潮纹"]
+lian (166.001, 101.274) duty= plans=0 casts=1 xp=2 trust=5 ["与旅人击退锈爪蟹", "与旅人击退刺鳗", "和旅人在沉书礁取回湿透的船员来信", "南灯纹 · 海雾藏着山泉的刻度"]
+yan (165.0525, 96.37909) duty=lamps plans=3 casts=0 xp=2 trust=0 ["比对双灯，回屋研究 · 与晚禾核对双灯", "晚禾答应共勘", "拓下空心灯芯", "拓下双潮刻度"]
+wan (165.0, 106.5584) duty=lamps plans=2 casts=0 xp=2 trust=0 ["比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定", "拓下空心灯芯", "拓下双潮刻度"]
+STOP second p=(166.0, 95.03828) dist=1.03827667236328
+ACT second { "ok": true, "message": "北灯纹 · 灯火连向东方天仪", "paid": 0 }
+MAP sail from=(166.0, 95.03828) at=43
+FPS 148.21 draws=209.0 clock=43 site=潮织遗庭
+STOP sail p=(183.9488, 91.22911) dist=1.07587122917175
+MAP sail from=(186.4566, 90.68256) at=53
+STOP sail p=(186.1, 90.76028) dist=1.12580788135529
+ACT sail { "ok": true, "message": "双灯纹合拢，潮水重归旧渠 · 干粮 +3", "paid": 0 }
+FPS 156.91 draws=188.0 clock=58 site=潮织遗庭
+WORLD f9eaec57d4edc427bf3bf996 t=60.9 pos=(186.1, 90.76028) ally=lian health=100 food=9 salt=2 credit=5 deliveries=1 letter=true wealth=2622 shells=2416 visits=15 distance=95
+xiu (165.9582, 104.2619) duty=lamps plans=4 casts=0 xp=2 trust=0 ["比对双灯，回屋研究 · 与晚禾核对双灯", "晚禾答应共勘", "拓下空心灯芯", "从砚灯听说了双潮刻度"]
+lian (185.3725, 91.31139) duty= plans=0 casts=2 xp=4 trust=7 ["与旅人击退砂鳐", "对螯母施展了连雷", "与旅人击退螯母", "双灯纹合拢，潮水重归旧渠 · 干粮 +3"]
+yan (165.9761, 104.0981) duty=lamps plans=4 casts=0 xp=2 trust=0 ["拓下双潮刻度", "比对双灯，回屋研究告一段落，盐栈余2包", "比对双灯，回屋研究 · 还需比对灯芯和刻度", "从岫听说了盐封织谱"]
+wan (166.0, 97.34483) duty=lamps plans=4 casts=0 xp=2 trust=0 ["为渡口织户筹粮 · 十二户要开饭，火塘余粮2", "比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定", "从岫听说了盐封织谱"]
+WORLD f9eaec57d4edc427bf3bf996 t=62.7 pos=(186.1, 90.76028) ally=lian health=100 food=9 salt=2 credit=5 deliveries=1 letter=true wealth=2622 shells=2416 visits=16 distance=95
+xiu (165.9998, 100.0225) duty=lamps plans=4 casts=0 xp=2 trust=0 ["比对双灯，回屋研究 · 与晚禾核对双灯", "晚禾答应共勘", "拓下空心灯芯", "从砚灯听说了双潮刻度"]
+lian (185.3725, 91.31139) duty= plans=0 casts=2 xp=4 trust=7 ["与旅人击退砂鳐", "对螯母施展了连雷", "与旅人击退螯母", "双灯纹合拢，潮水重归旧渠 · 干粮 +3"]
+yan (165.9999, 99.85829) duty=lamps plans=4 casts=0 xp=2 trust=0 ["拓下双潮刻度", "比对双灯，回屋研究告一段落，盐栈余2包", "比对双灯，回屋研究 · 还需比对灯芯和刻度", "从岫听说了盐封织谱"]
+wan (166.0, 94.17817) duty=lamps plans=4 casts=0 xp=2 trust=0 ["为渡口织户筹粮 · 十二户要开饭，火塘余粮2", "比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定", "从岫听说了盐封织谱"]
+MAP trade from=(186.1, 90.76028) at=64
+FPS 157.25 draws=298.0 clock=68 site=潮织遗庭
+REGION 月盐浅洲 t=71.6
+REGION 白帆渡 t=75.7
+REGION 灯河栈桥 t=80.8
+FPS 156.79 draws=287.0 clock=84 site=灯河栈桥
+STOP trade p=(127.074, 118.7483) dist=1.10306394100189
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+MAP well from=(127.074, 118.7483) at=90
+WORLD f9eaec57d4edc427bf3bf996 t=90.8 pos=(127.1914, 118.7802) ally=lian health=100 food=9 salt=0 credit=11 deliveries=3 letter=true wealth=2622 shells=2416 visits=25 distance=170
+xiu (151.8911, 118.0079) duty=salvage plans=6 casts=0 xp=2 trust=0 ["比对双灯，回屋研究告一段落，该去休整", "先去米汤摊补给 · 体力不足，先缓一缓", "先去米汤摊补给告一段落，盐栈余2包", "拓印沉书礁织谱 · 循着母亲的旧帆找织谱"]
+lian (128.4473, 118.4912) duty= plans=0 casts=2 xp=4 trust=7 ["与旅人击退砂鳐", "对螯母施展了连雷", "与旅人击退螯母", "双灯纹合拢，潮水重归旧渠 · 干粮 +3"]
+yan (159.5969, 117.0) duty=relief plans=5 casts=0 xp=2 trust=0 ["比对双灯，回屋研究 · 还需比对灯芯和刻度", "从岫听说了盐封织谱", "比对双灯，回屋研究告一段落，盐栈余2包", "为渡口织户筹粮 · 十二户要开饭，火塘余粮3"]
+wan (152.1006, 117.0) duty=relief plans=5 casts=0 xp=2 trust=0 ["接下共同勘灯的约定", "从岫听说了盐封织谱", "比对双灯，回屋研究告一段落，盐栈余2包", "为渡口织户筹粮 · 十二户要开饭，火塘余粮3"]
+REGION 白帆渡 t=95.1
+FPS 147.65 draws=265.0 clock=97 site=白帆渡
+STOP well p=(153.9506, 119.7826) dist=1.07164371013641
+ACT rest { "ok": true, "message": "热米汤暖了身子", "paid": 0 }
+CHOICE lian chat 本地 talk 我跟你走，路上互相照应。
+CHOICE lian chat 本地 ration 收好行粮。
+FPS 158.48 draws=175.0 clock=104 site=白帆渡
+MAP pool from=(153.9506, 119.7826) at=104
+REGION 月盐浅洲 t=106.9
+STOP pool p=(167.9167, 117.2563) dist=1.11318552494049
+ACT salt { "ok": true, "message": "月盐入袋 · 共 2 包", "paid": 0 }
+FPS 150.24 draws=177.0 clock=118 site=月盐浅洲
+MAP xiu from=(167.5681, 117.1637) at=119
+REGION 白帆渡 t=121.7
+STOP xiu p=(160.4205, 114.4261) dist=0.93724358081818
+CHOICE xiu chat 本地 talk 我在月盐浅洲，下一站是南灯龛。
+FPS 145.97 draws=171.0 clock=127 site=白帆渡
+MAP sail from=(160.4205, 114.4261) at=131
+REGION 月盐浅洲 t=131.9
+WORLD f9eaec57d4edc427bf3bf996 t=132.6 pos=(163.1363, 112.259) ally= health=100 food=10 salt=2 credit=10 deliveries=3 letter=true wealth=2622 shells=2416 visits=35 distance=232
+xiu (165.9482, 104.2919) duty=lamps plans=8 casts=0 xp=2 trust=0 ["邀请砚灯对照潮灯", "比对双灯，回屋研究 · 两个人能互校刻度", "比对双灯，回屋研究 · 与砚灯核对双灯", "砚灯答应共勘"]
+lian (155.6468, 119.5334) duty= plans=0 casts=2 xp=4 trust=8 ["与旅人击退螯母", "双灯纹合拢，潮水重归旧渠 · 干粮 +3", "交给旅人一份行粮，收到一灯铢", "旅人提前离开队伍"]
+yan (165.9999, 100.1753) duty=lamps plans=6 casts=0 xp=2 trust=0 ["给灯河送盐，入账1贝", "给余粮最少的织户送了米汤", "比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定"]
+wan (161.1941, 117.0) duty=relief plans=6 casts=0 xp=2 trust=0 ["给灯河送盐，入账1贝", "给余粮最少的织户送了米汤", "为渡口织户筹粮告一段落，盐栈余4包", "为渡口织户筹粮 · 十二户要开饭，火塘余粮3"]
+REGION 潮织遗庭 t=136.1
+FPS 147.2 draws=151.0 clock=139 site=潮织遗庭
+STOP sail p=(183.9368, 91.23433) dist=1.08868896961212
+ACT sail { "ok": false, "message": "已录入旅行手记", "paid": 0 }
+MAP cache from=(183.9368, 91.23433) at=149
+REGION 沉书礁 t=151.9
+FPS 153.91 draws=138.0 clock=153 site=沉书礁
+STOP cache p=(185.7609, 113.8917) dist=1.13378977775574
+MAP pool from=(185.7609, 113.8917) at=160
+REGION 月盐浅洲 t=163.5
+STOP pool p=(170.0121, 116.7517) dist=1.04212582111359
+FPS 149.28 draws=253.0 clock=166 site=月盐浅洲
+ACT salt { "ok": true, "message": "月盐入袋 · 共 4 包", "paid": 0 }
+MAP trade from=(170.0121, 116.7517) at=169
+REGION 白帆渡 t=171.8
+REGION 灯河栈桥 t=176.8
+FPS 147.22 draws=139.0 clock=179 site=灯河栈桥
+STOP trade p=(127.0911, 118.7398) dist=1.12170302867889
+ACT sell { "ok": true, "message": "盐栈收货 · +2 灯铢", "paid": 2 }
+ACT sell { "ok": true, "message": "盐栈收货 · +2 灯铢", "paid": 2 }
+ACT sell { "ok": true, "message": "盐栈收货 · +2 灯铢", "paid": 2 }
+WORLD f9eaec57d4edc427bf3bf996 t=188.1 pos=(127.0911, 118.7398) ally= health=100 food=10 salt=1 credit=16 deliveries=6 letter=true wealth=2622 shells=2416 visits=52 distance=350
+xiu (117.4197, 117.0) duty=salvage plans=9 casts=0 xp=2 trust=0 ["比对双灯，回屋研究告一段落，盐栈余7包", "拓印沉书礁织谱 · 循着母亲的旧帆找织谱", "收到船社出海补贴", "决定在鸣铃林树洞寻宝"]
+lian (166.0, 94.64403) duty=lamps plans=2 casts=2 xp=4 trust=8 ["采盐后运往盐栈告一段落，盐栈余8包", "邀请砚灯对照潮灯", "比对双灯，回屋研究 · 两个人能互校刻度", "砚灯另有安排，改为独行"]
+yan (154.7242, 119.9522) duty=relief plans=7 casts=0 xp=2 trust=0 ["手边的事还没做完", "手边的事还没做完", "给灯河送盐，入账1贝", "给余粮最少的织户送了米汤"]
+wan (165.0, 108.3822) duty=lamps plans=7 casts=0 xp=2 trust=0 ["为渡口织户筹粮告一段落，盐栈余8包", "邀请砚灯对照潮灯", "比对双灯，回屋研究 · 两个人能互校刻度", "砚灯另有安排，改为独行"]
+ACT sell { "ok": true, "message": "盐栈收货 · +2 灯铢", "paid": 2 }
+MAP port from=(127.0911, 118.7398) at=191
+FPS 150.9 draws=280.0 clock=193 site=灯河栈桥
+REGION 白帆渡 t=196.2
+STOP port p=(148.995, 118.2188) dist=1.02853763103485
+MAP second from=(148.995, 118.2188) at=200
+REGION 月盐浅洲 t=204.6
+FPS 144.22 draws=245.0 clock=205 site=月盐浅洲
+REGION 潮织遗庭 t=208.7
+STOP second p=(165.7695, 95.08454) dist=1.10876500606537
+FPS 145.49 draws=114.0 clock=219 site=潮织遗庭
+MAP yan from=(165.7695, 95.08454) at=219
+REGION 月盐浅洲 t=221.2
+REGION 白帆渡 t=225.3
+STOP yan p=(159.1077, 113.9664) dist=1.1208039522171
+FPS 137.46 draws=181.0 clock=229 site=白帆渡
+CHOICE yan chat 本地 talk 我在白帆渡，下一站是南灯龛。
+CHOICE yan chat 本地 ration 收好行粮。
+FPS 142.98 draws=186.0 clock=231 site=白帆渡
+WORLD f9eaec57d4edc427bf3bf996 t=231.6 pos=(159.1077, 113.9664) ally= health=100 food=10 salt=0 credit=17 deliveries=7 letter=true wealth=2622 shells=2416 visits=65 distance=430
+xiu (121.0, 74.79327) duty=salvage plans=9 casts=1 xp=5 trust=0 ["对荧刺蛾施展了风刃", "击退荧刺蛾，获得矿石", "击退铁甲卫，获得矿石", "摸到树洞深处，找到了琥珀"]
+lian (104.7961, 117.8633) duty=freight plans=3 casts=2 xp=4 trust=8 ["晚禾加入涟青社", "比对双灯，回屋研究告一段落，盐栈余14包", "采盐后运往盐栈 · 盐栈余货14，手头6贝", "决定到灯河镇学烤麦饼"]
+yan (161.2783, 113.5296) duty=lamps plans=10 casts=0 xp=2 trust=1 ["共同核对潮纹", "比对双灯，回屋研究告一段落，盐栈余14包", "比对双灯，回屋研究 · 还需比对灯芯和刻度", "交给旅人一份行粮，收到一灯铢"]
+wan (150.3014, 118.0601) duty= plans=10 casts=0 xp=2 trust=0 ["和砚灯合校祭织屋", "比对双灯，回屋研究告一段落，该去休整", "先去米汤摊补给 · 体力不足，先缓一缓", "先去米汤摊补给告一段落，盐栈余14包"]
+MAP second from=(159.1077, 113.9664) at=235
+FPS 144.75 draws=181.0 clock=236 site=白帆渡
+REGION 月盐浅洲 t=236.1
+REGION 潮织遗庭 t=240.1
+STOP second p=(165.7709, 95.08073) dist=1.1047557592392
+FPS 145.53 draws=214.0 clock=250 site=潮织遗庭
+MAP second from=(167.7469, 89.65825) at=250
+STOP second p=(166.2559, 92.90932) dist=1.12029814720154
+FPS 155.37 draws=126.0 clock=262 site=潮织遗庭
+MAP first from=(164.5459, 96.48975) at=262
+REGION 月盐浅洲 t=263.5
+STOP first p=(165.7617, 102.8947) dist=1.13074803352356
+MAP loom from=(165.7617, 102.8947) at=270
+REGION 白帆渡 t=273.8
+FPS 157.57 draws=188.0 clock=274 site=白帆渡
+STOP loom p=(157.042, 113.9975) dist=1.04201054573059
+MAP wan from=(157.042, 113.9975) at=278
+STOP wan p=(154.2736, 116.9922) dist=1.1216584444046
+WORLD f9eaec57d4edc427bf3bf996 t=280.5 pos=(154.2736, 116.9922) ally= health=91 food=11 salt=0 credit=17 deliveries=7 letter=true wealth=2622 shells=2416 visits=74 distance=494
+xiu (60.06853, 118.0) duty=salvage plans=9 casts=1 xp=7 trust=0 ["击退铁甲卫，获得矿石", "摸到树洞深处，找到了琥珀", "用琥珀向岚铎换了口粮和 2 灯铢，换上贝刃", "从隐树洞回驿休整"]
+lian (105.5207, 119.0105) duty=freight plans=3 casts=2 xp=6 trust=8 ["决定到灯河镇学烤麦饼", "用井水备了2份行粮", "在灯河车站吃了一份干粮，接着到灯河镇学烤麦饼", "在灯岸客栈学做了麦饼"]
+yan (98.96303, 118.0) duty= plans=11 casts=0 xp=2 trust=1 ["比对双灯，回屋研究告一段落，该去休整", "先去米汤摊补给 · 体力不足，先缓一缓", "先去米汤摊补给告一段落，盐栈余17包", "决定去鸣铃林测绘风轮泵"]
+wan (153.7826, 118.0007) duty=relief plans=12 casts=0 xp=2 trust=0 ["给灯河送盐，入账1贝", "给余粮最少的织户送了米汤", "为渡口织户筹粮告一段落，盐栈余17包", "为渡口织户筹粮 · 十二户要开饭，火塘余粮3"]
+CHOICE wan chat 本地 talk 我在白帆渡，下一站是月盐田。
+FPS 165.44 draws=131.0 clock=284 site=白帆渡
+MAP pool from=(154.2736, 116.9922) at=286
+REGION 月盐浅洲 t=288.3
+STOP pool p=(167.9009, 117.0) dist=1.09910583496094
+FPS 157.97 draws=188.0 clock=294 site=月盐浅洲
+ACT salt { "ok": true, "message": "月盐入袋 · 共 2 包", "paid": 0 }
+MAP cache from=(167.9009, 117.0) at=299
+REGION 沉书礁 t=301.9
+STOP cache p=(184.9206, 115.2544) dist=1.10900127887726
+FPS 145.33 draws=179.0 clock=306 site=沉书礁
+MAP sail from=(182.6412, 119.3213) at=316
+FPS 144.66 draws=181.0 clock=319 site=沉书礁
+REGION 潮织遗庭 t=321.7
+STOP sail p=(185.0, 92.12933) dist=1.12933349609375
+WORLD f9eaec57d4edc427bf3bf996 t=325.5 pos=(185.0, 92.12933) ally=wan health=91 food=11 salt=2 credit=17 deliveries=7 letter=true wealth=2622 shells=2416 visits=74 distance=559
+xiu (119.2943, 116.0005) duty=salvage plans=9 casts=1 xp=7 trust=0 ["用琥珀向岚铎换了口粮和 2 灯铢，换上贝刃", "从隐树洞回驿休整", "我想专心商贸，交付运单 0/2。盘算时只剩2灯铢，想跑商攒学费", "接下运单7 · 取铜活字 · 灯河铁铺"]
+lian (95.27393, 118.0) duty=freight plans=3 casts=2 xp=8 trust=8 ["在灯河车站吃了一份干粮，接着到灯河镇学烤麦饼", "在灯岸客栈学做了麦饼", "用麦饼向岚铎换了口粮和 2 灯铢，换上撑篙", "从灯岸客栈回驿休整"]
+yan (96.16746, 102.6615) duty= plans=11 casts=0 xp=3 trust=1 ["先去米汤摊补给告一段落，盐栈余17包", "决定去鸣铃林测绘风轮泵", "用井水备了2份行粮", "在灯河车站吃了一份干粮，接着去鸣铃林测绘风轮泵"]
+wan (185.0, 93.409) duty=relief plans=12 casts=0 xp=2 trust=0 ["给余粮最少的织户送了米汤", "为渡口织户筹粮告一段落，盐栈余17包", "为渡口织户筹粮 · 十二户要开饭，火塘余粮3", "应邀和旅人同行"]
+FPS 133.51 draws=200.0 clock=330 site=潮织遗庭
+MAP second from=(185.0, 92.12933) at=330
+STOP second p=(167.0151, 93.75034) dist=1.0453873872757
+FPS 135.82 draws=141.0 clock=340 site=潮织遗庭
+MAP first from=(167.0151, 93.75034) at=340
+REGION 月盐浅洲 t=342.4
+STOP first p=(166.2368, 102.8982) dist=1.12697684764862
+MAP pool from=(166.2368, 102.8982) at=346
+STOP pool p=(168.7716, 115.9502) dist=1.0743213891983
+FPS 130.09 draws=179.0 clock=351 site=月盐浅洲
+ACT salt { "ok": true, "message": "月盐入袋 · 共 4 包", "paid": 0 }
+FPS 135.96 draws=193.0 clock=360 site=月盐浅洲
+MAP trade from=(168.7716, 115.9502) at=361
+REGION 白帆渡 t=364.1
+REGION 灯河栈桥 t=369.1
+WORLD f9eaec57d4edc427bf3bf996 t=370.5 pos=(137.8666, 116.9995) ally=wan health=91 food=11 salt=4 credit=17 deliveries=7 letter=true wealth=2622 shells=2416 visits=78 distance=631
+xiu (185.8149, 115.0481) duty=salvage plans=11 casts=1 xp=8 trust=0 ["拓印沉书礁织谱告一段落，该去休整", "先去米汤摊补给 · 体力不足，先缓一缓", "先去米汤摊补给告一段落，盐栈余18包", "拓印沉书礁织谱 · 循着母亲的旧帆找织谱"]
+lian (65.63799, 119.0) duty=freight plans=3 casts=2 xp=8 trust=8 ["在灯岸客栈学做了麦饼", "用麦饼向岚铎换了口粮和 2 灯铢，换上撑篙", "从灯岸客栈回驿休整", "接下运单10 · 取行粮 · 折枝驿"]
+yan (57.69668, 118.0) duty= plans=11 casts=0 xp=4 trust=1 ["用井水备了2份行粮", "在灯河车站吃了一份干粮，接着去鸣铃林测绘风轮泵", "在风轮泵画下了水路图", "用水路图向岚铎换了口粮和 2 灯铢，换上刻符锤"]
+wan (139.2456, 116.9999) duty=relief plans=12 casts=1 xp=2 trust=0 ["应邀和旅人同行", "对锈爪蟹施展了火球", "对锈爪蟹施展退潮，浸湿了目标", "与旅人击退锈爪蟹"]
+FPS 126.81 draws=178.0 clock=370 site=灯河栈桥
+STOP trade p=(127.0599, 118.7692) dist=1.0847202539444
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+FPS 133.12 draws=178.0 clock=383 site=灯河栈桥
+MAP well from=(133.7533, 116.6611) at=389
+REGION 白帆渡 t=392.5
+FPS 118.16 draws=268.0 clock=393 site=白帆渡
+STOP well p=(153.9846, 119.7492) dist=1.04590392112732
+ACT rest { "ok": true, "message": "热米汤暖了身子", "paid": 0 }
+CHOICE wan chat 本地 talk 我跟你走，路上互相照应。
+FPS 119.94 draws=152.0 clock=402 site=白帆渡
+CHOICE wan chat 本地 ration 收好行粮。
+WORLD f9eaec57d4edc427bf3bf996 t=404.9 pos=(153.9846, 119.7492) ally=wan health=100 food=12 salt=0 credit=28 deliveries=11 letter=true wealth=2622 shells=2416 visits=80 distance=671
+xiu (138.327, 117.0) duty=relief plans=12 casts=1 xp=8 trust=0 ["先去米汤摊补给告一段落，盐栈余18包", "拓印沉书礁织谱 · 循着母亲的旧帆找织谱", "拓印沉书礁织谱告一段落，盐栈余18包", "为渡口织户筹粮 · 十二户要开饭，火塘余粮2"]
+lian (131.6456, 118.0) duty=freight plans=3 casts=2 xp=9 trust=8 ["用麦饼向岚铎换了口粮和 2 灯铢，换上撑篙", "从灯岸客栈回驿休整", "接下运单10 · 取行粮 · 折枝驿", "送达灯河铁铺，实收2灯铢"]
+yan (125.3212, 118.0) duty= plans=11 casts=0 xp=6 trust=1 ["在灯河车站吃了一份干粮，接着去鸣铃林测绘风轮泵", "在风轮泵画下了水路图", "用水路图向岚铎换了口粮和 2 灯铢，换上刻符锤", "从风轮泵回驿，跟陶茵说了沿路见闻"]
+wan (152.6951, 119.5211) duty=relief plans=12 casts=1 xp=2 trust=1 ["对锈爪蟹施展了火球", "对锈爪蟹施展退潮，浸湿了目标", "与旅人击退锈爪蟹", "交给旅人一份行粮，收到一灯铢"]
+FPS 128.4 draws=175.0 clock=406 site=白帆渡
+MAP port from=(153.9846, 119.7492) at=406
+STOP port p=(151.0101, 118.2487) dist=1.04022550582886
+MAP loom from=(151.0101, 118.2487) at=413
+WORLD f9eaec57d4edc427bf3bf996 t=414.0 pos=(151.0856, 118.1534) ally=wan health=100 food=12 salt=0 credit=28 deliveries=11 letter=true wealth=2622 shells=2416 visits=81 distance=674
+xiu (133.049, 119.0) duty=relief plans=12 casts=1 xp=8 trust=0 ["拓印沉书礁织谱 · 循着母亲的旧帆找织谱", "拓印沉书礁织谱告一段落，盐栈余18包", "为渡口织户筹粮 · 十二户要开饭，火塘余粮2", "给灯河送盐，入账2贝"]
+lian (154.2847, 119.8265) duty=freight plans=3 casts=2 xp=9 trust=8 ["用麦饼向岚铎换了口粮和 2 灯铢，换上撑篙", "从灯岸客栈回驿休整", "接下运单10 · 取行粮 · 折枝驿", "送达灯河铁铺，实收2灯铢"]
+yan (154.9608, 114.2542) duty= plans=11 casts=0 xp=6 trust=1 ["在灯河车站吃了一份干粮，接着去鸣铃林测绘风轮泵", "在风轮泵画下了水路图", "用水路图向岚铎换了口粮和 2 灯铢，换上刻符锤", "从风轮泵回驿，跟陶茵说了沿路见闻"]
+wan (152.1097, 118.8743) duty=relief plans=12 casts=1 xp=2 trust=1 ["对锈爪蟹施展了火球", "对锈爪蟹施展退潮，浸湿了目标", "与旅人击退锈爪蟹", "交给旅人一份行粮，收到一灯铢"]
+STOP loom p=(155.017, 114.3377) dist=1.03942477703094
+FPS 135.01 draws=273.0 clock=416 site=白帆渡
+MAP first from=(158.734, 119.1571) at=423
+REGION 月盐浅洲 t=424.3
+FPS 142.38 draws=210.0 clock=428 site=月盐浅洲
+STOP first p=(165.7811, 105.0049) dist=1.02847385406494
+MAP second from=(165.7811, 105.0049) at=433
+REGION 潮织遗庭 t=434.8
+STOP second p=(166.0, 95.04436) dist=1.04435729980469
+FPS 146.04 draws=264.0 clock=441 site=潮织遗庭
+MAP sail from=(166.0013, 91.43741) at=443
+STOP sail p=(183.9479, 91.00002) dist=1.05209350585938
+FPS 143.98 draws=151.0 clock=453 site=潮织遗庭
+MAP cache from=(183.9479, 91.00002) at=453
+REGION 沉书礁 t=455.9
+STOP cache p=(185.763, 113.8978) dist=1.12738609313965
+WORLD f9eaec57d4edc427bf3bf996 t=465.0 pos=(185.763, 113.8978) ally=wan health=100 food=12 salt=0 credit=28 deliveries=11 letter=true wealth=2622 shells=2416 visits=88 distance=759
+xiu (121.3277, 62.86042) duty=lamps plans=13 casts=1 xp=9 trust=0 ["比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定", "决定去隐树洞寻找星砂棱镜", "在隐树洞找到并换上星砂棱镜"]
+lian (149.0184, 117.0) duty=freight plans=5 casts=2 xp=9 trust=8 ["采盐后运往盐栈告一段落，该去休整", "先去米汤摊补给 · 体力不足，先缓一缓", "先去米汤摊补给告一段落，盐栈余15包", "采盐后运往盐栈 · 盐栈余货15，手头8贝"]
+yan (165.0004, 100.2746) duty=lamps plans=13 casts=0 xp=7 trust=1 ["岫答应共勘", "接下运单12 · 取铜活字 · 灯河铁铺", "送达铃禾书坊，实收2灯铢", "上一阶段已达成。我想专心商贸，交付运单 0/2。看过灯河铁铺的矿石运单，想赚运费"]
+wan (185.5421, 112.5623) duty=relief plans=12 casts=1 xp=2 trust=1 ["对锈爪蟹施展了火球", "对锈爪蟹施展退潮，浸湿了目标", "与旅人击退锈爪蟹", "交给旅人一份行粮，收到一灯铢"]
+FPS 147.57 draws=180.0 clock=465 site=沉书礁
+MAP pool from=(185.763, 113.8978) at=469
+REGION 月盐浅洲 t=471.9
+STOP pool p=(170.0112, 116.7522) dist=1.04108679294586
+ACT salt { "ok": true, "message": "月盐入袋 · 共 2 包", "paid": 0 }
+FPS 143.44 draws=247.0 clock=476 site=月盐浅洲
+MAP trade from=(170.0112, 116.7522) at=478
+REGION 白帆渡 t=480.8
+REGION 灯河栈桥 t=485.8
+FPS 145.32 draws=192.0 clock=488 site=灯河栈桥
+STOP trade p=(127.06, 118.7786) dist=1.08284211158752
+ACT sell { "ok": true, "message": "盐栈收货 · +2 灯铢", "paid": 2 }
+ACT sell { "ok": true, "message": "盐栈收货 · +2 灯铢", "paid": 2 }
+MAP port from=(127.06, 118.7786) at=499
+FPS 154.2 draws=268.0 clock=500 site=灯河栈桥
+REGION 白帆渡 t=503.7
+STOP port p=(148.9524, 118.2167) dist=1.06980276107788
+MAP yan from=(148.9524, 118.2167) at=507
+STOP yan p=(146.1234, 118.4725) dist=0.98912709951401
+FPS 147.85 draws=223.0 clock=512 site=白帆渡
+WORLD f9eaec57d4edc427bf3bf996 t=513.0 pos=(146.1234, 118.4725) ally=wan health=100 food=12 salt=0 credit=32 deliveries=13 letter=true wealth=2622 shells=2416 visits=94 distance=845
+xiu (70.57201, 119.0) duty=lamps plans=13 casts=1 xp=9 trust=0 ["接下共同勘灯的约定", "决定去隐树洞寻找星砂棱镜", "在隐树洞找到并换上星砂棱镜", "换装·星砂棱镜后回到折枝驿"]
+lian (131.6952, 117.0) duty=lamps plans=6 casts=2 xp=9 trust=8 ["邀请砚灯对照潮灯", "比对双灯，回屋研究 · 两个人能互校刻度", "砚灯另有安排，改为独行", "决定去读月潭风卷，研究回锋"]
+yan (146.3467, 119.0) duty=relief plans=14 casts=0 xp=7 trust=1 ["比对双灯，回屋研究告一段落，盐栈余11包", "为渡口织户筹粮 · 十二户要开饭，火塘余粮1", "手边的事还没做完", "给灯河送盐，入账1贝"]
+wan (147.4105, 118.3169) duty=relief plans=12 casts=1 xp=2 trust=1 ["对锈爪蟹施展退潮，浸湿了目标", "与旅人击退锈爪蟹", "交给旅人一份行粮，收到一灯铢", "对刺鳗施展了火球"]
+CHOICE wan chat 本地 talk 我跟你走，路上互相照应。
+FPS 159.14 draws=186.0 clock=522 site=白帆渡
+MAP yan from=(146.1234, 118.4725) at=525
+REGION 月盐浅洲 t=529.8
+FPS 153.62 draws=206.0 clock=531 site=月盐浅洲
+STOP yan p=(165.5691, 106.3209) dist=1.06697916984558
+CHOICE yan chat 本地 talk 我正赶来和你会合。碰上你就好。
+CHOICE yan chat 本地 talk 教每条船用退潮术，这是我上路的理由。
+FPS 160.76 draws=186.0 clock=537 site=月盐浅洲
+MAP wan from=(165.5691, 106.3209) at=537
+REGION 白帆渡 t=540.0
+STOP wan p=(153.3736, 118.4874) dist=1.09457564353943
+CHOICE wan chat 本地 talk 我在白帆渡，下一站是月盐田。
+FPS 153.64 draws=183.0 clock=548 site=白帆渡
+WORLD f9eaec57d4edc427bf3bf996 t=548.4 pos=(153.3736, 118.4874) ally=wan health=100 food=12 salt=0 credit=32 deliveries=13 letter=true wealth=2622 shells=2416 visits=96 distance=890
+xiu (123.1984, 116.0004) duty=lamps plans=13 casts=1 xp=9 trust=0 ["在隐树洞找到并换上星砂棱镜", "换装·星砂棱镜后回到折枝驿", "我想专心冒险，完成行程 0/2。看懂风轮与潮水的关系", "接下运单18 · 取术书 · 铃禾书坊"]
+lian (97.99934, 88.689) duty=lamps plans=6 casts=2 xp=10 trust=8 ["砚灯另有安排，改为独行", "决定去读月潭风卷，研究回锋", "掌握风刃的回锋术式", "读了月潭风卷，读懂回锋"]
+yan (136.3587, 116.9999) duty=lamps plans=15 casts=0 xp=7 trust=1 ["比对双灯，回屋研究 · 还需比对灯芯和刻度", "决定去读风轮火札，学火球与进阶术式", "前往旅人身旁，邀请同行", "当面邀请旅人一起行动"]
+wan (155.4365, 119.0) duty=relief plans=12 casts=1 xp=2 trust=1 ["交给旅人一份行粮，收到一灯铢", "对刺鳗施展了火球", "旅人提前离开队伍", "应邀和旅人同行"]
+MAP well from=(153.3736, 118.4874) at=550
+STOP well p=(154.1472, 119.2436) dist=1.13988399505615
+FPS 157.24 draws=186.0 clock=557 site=白帆渡
+ACT rest { "ok": true, "message": "热米汤暖了身子", "paid": 0 }
+MAP loom from=(154.1472, 119.2436) at=562
+STOP loom p=(155.732, 115.1056) dist=1.1375812292099
+FPS 160.27 draws=173.0 clock=570 site=白帆渡
+MAP first from=(155.732, 115.1056) at=570
+REGION 月盐浅洲 t=571.9
+STOP first p=(165.7711, 105.0791) dist=1.10311114788055
+MAP second from=(165.7711, 105.0791) at=577
+REGION 潮织遗庭 t=578.5
+STOP second p=(166.0, 95.11852) dist=1.11852264404297
+FPS 164.37 draws=197.0 clock=581 site=潮织遗庭
+MAP cache from=(165.9993, 100.5289) at=590
+REGION 月盐浅洲 t=591.0
+WORLD f9eaec57d4edc427bf3bf996 t=594.4 pos=(169.7242, 110.9818) ally=wan health=100 food=12 salt=0 credit=32 deliveries=13 letter=true wealth=2622 shells=2416 visits=96 distance=940
+xiu (100.5774, 118.0) duty=lamps plans=13 casts=1 xp=10 trust=0 ["换装·星砂棱镜后回到折枝驿", "我想专心冒险，完成行程 0/2。看懂风轮与潮水的关系", "接下运单18 · 取术书 · 铃禾书坊", "送达折枝驿，实收4灯铢"]
+lian (100.9904, 119.0) duty=lamps plans=6 casts=2 xp=10 trust=8 ["决定去读月潭风卷，研究回锋", "掌握风刃的回锋术式", "读了月潭风卷，读懂回锋", "研究风刃后回到折枝驿"]
+yan (64.58305, 116.0) duty=lamps plans=15 casts=0 xp=8 trust=1 ["决定去读风轮火札，学火球与进阶术式", "前往旅人身旁，邀请同行", "当面邀请旅人一起行动", "读了风轮火札，学会火球，读懂余焰"]
+wan (168.4436, 110.9261) duty=relief plans=12 casts=1 xp=2 trust=1 ["交给旅人一份行粮，收到一灯铢", "对刺鳗施展了火球", "旅人提前离开队伍", "应邀和旅人同行"]
+FPS 165.55 draws=194.0 clock=594 site=月盐浅洲
+REGION 沉书礁 t=596.8
+STOP cache p=(184.9694, 115.0) dist=1.03057861328125
+REGION 月盐浅洲 t=610.1
+FPS 161.52 draws=195.0 clock=611 site=月盐浅洲
+MAP pool from=(175.2397, 114.6842) at=613
+STOP pool p=(170.0729, 116.7479) dist=1.10210502147675
+ACT salt { "ok": true, "message": "月盐入袋 · 共 2 包", "paid": 0 }
+FPS 149.48 draws=190.0 clock=622 site=月盐浅洲
+MAP well from=(170.0729, 116.7479) at=622
+REGION 白帆渡 t=625.2
+STOP well p=(155.8493, 119.4142) dist=1.03172445297241
+ACT rest { "ok": true, "message": "热米汤暖了身子", "paid": 0 }
+FPS 152.3 draws=215.0 clock=632 site=白帆渡
+MAP trade from=(155.8493, 119.4142) at=632
+REGION 灯河栈桥 t=636.1
+STOP trade p=(127.0729, 119.0) dist=1.07293701171875
+ACT sell { "ok": true, "message": "盐栈收货 · +2 灯铢", "paid": 2 }
+WORLD f9eaec57d4edc427bf3bf996 t=645.4 pos=(127.0729, 119.0) ally=wan health=100 food=13 salt=1 credit=34 deliveries=14 letter=true wealth=2622 shells=2416 visits=100 distance=1016
+xiu (155.0419, 119.7373) duty=recover plans=14 casts=1 xp=10 trust=0 ["接下运单18 · 取术书 · 铃禾书坊", "送达折枝驿，实收4灯铢", "比对双灯，回屋研究告一段落，该去休整", "先去米汤摊补给 · 体力不足，先缓一缓"]
+lian (157.2966, 116.9127) duty=lamps plans=6 casts=2 xp=11 trust=8 ["研究风刃后回到折枝驿", "接下运单23 · 取铜活字 · 灯河铁铺", "送达铃禾书坊，实收1灯铢", "上一阶段已达成。我想专心研究，增习法术或笔记 0/2。听说风轮火札有星辉，想去研读"]
+yan (152.8592, 114.341) duty=lamps plans=15 casts=0 xp=8 trust=1 ["当面邀请旅人一起行动", "读了风轮火札，学会火球，读懂余焰", "风轮火札后回到折枝驿", "接下运单24 · 取行粮 · 折枝驿"]
+wan (128.3591, 119.0) duty=relief plans=12 casts=2 xp=3 trust=2 ["应邀和旅人同行", "对刺鳗施展退潮，浸湿了目标", "与旅人击退刺鳗", "与旅人护送盐船归港"]
+ACT sell { "ok": true, "message": "盐栈收货 · +2 灯铢", "paid": 2 }
+FPS 150.46 draws=176.0 clock=647 site=灯河栈桥
+MAP port from=(127.0729, 119.0) at=651
+REGION 白帆渡 t=655.9
+STOP port p=(148.8801, 118.2433) dist=1.14601802825928
+FPS 149.42 draws=278.0 clock=659 site=白帆渡
+WORLD f9eaec57d4edc427bf3bf996 t=661.5 pos=(148.8801, 118.2433) ally=wan health=100 food=13 salt=0 credit=36 deliveries=15 letter=true wealth=2622 shells=2416 visits=103 distance=1038
+xiu (165.9809, 104.0791) duty=lamps plans=15 casts=1 xp=10 trust=0 ["先去米汤摊补给告一段落，盐栈余24包", "邀请涟青对照潮灯", "比对双灯，回屋研究 · 两个人能互校刻度", "涟青另有安排，改为独行"]
+lian (165.0, 104.5304) duty=lamps plans=6 casts=2 xp=11 trust=8 ["送达铃禾书坊，实收1灯铢", "上一阶段已达成。我想专心研究，增习法术或笔记 0/2。听说风轮火札有星辉，想去研读", "涟青社改为传书研习", "手边的事还没做完"]
+yan (95.16454, 117.0) duty=lamps plans=15 casts=0 xp=8 trust=1 ["当面邀请旅人一起行动", "读了风轮火札，学会火球，读懂余焰", "风轮火札后回到折枝驿", "接下运单24 · 取行粮 · 折枝驿"]
+wan (147.6076, 118.3767) duty=relief plans=12 casts=2 xp=3 trust=2 ["应邀和旅人同行", "对刺鳗施展退潮，浸湿了目标", "与旅人击退刺鳗", "与旅人护送盐船归港"]
+WORLD f9eaec57d4edc427bf3bf996 t=661.5 pos=(148.8801, 118.2433) ally=wan health=100 food=13 salt=0 credit=36 deliveries=15 letter=true wealth=2622 shells=2416 visits=103 distance=1038
+xiu (165.9809, 104.0791) duty=lamps plans=15 casts=1 xp=10 trust=0 ["先去米汤摊补给告一段落，盐栈余24包", "邀请涟青对照潮灯", "比对双灯，回屋研究 · 两个人能互校刻度", "涟青另有安排，改为独行"]
+lian (165.0, 104.5304) duty=lamps plans=6 casts=2 xp=11 trust=8 ["送达铃禾书坊，实收1灯铢", "上一阶段已达成。我想专心研究，增习法术或笔记 0/2。听说风轮火札有星辉，想去研读", "涟青社改为传书研习", "手边的事还没做完"]
+yan (95.16454, 117.0) duty=lamps plans=15 casts=0 xp=8 trust=1 ["当面邀请旅人一起行动", "读了风轮火札，学会火球，读懂余焰", "风轮火札后回到折枝驿", "接下运单24 · 取行粮 · 折枝驿"]
+wan (147.6076, 118.3767) duty=relief plans=12 casts=2 xp=3 trust=2 ["应邀和旅人同行", "对刺鳗施展退潮，浸湿了目标", "与旅人击退刺鳗", "与旅人护送盐船归港"]
+FPS 145.99 draws=314.0 clock=663 site=白帆渡
+MAP xiu from=(148.8801, 118.2433) at=664
+REGION 月盐浅洲 t=668.4
+STOP xiu p=(164.9999, 104.4735) dist=1.05371856689453
+CHOICE xiu chat 本地 talk 我在月盐浅洲，下一站是祭织屋。
+FPS 148.4 draws=164.0 clock=674 site=月盐浅洲
+MAP loom from=(164.9999, 104.4735) at=676
+WORLD f9eaec57d4edc427bf3bf996 t=678.5 pos=(164.4456, 111.3569) ally=wan health=100 food=13 salt=0 credit=36 deliveries=15 letter=true wealth=2622 shells=2416 visits=106 distance=1070
+xiu (165.0, 110.1331) duty=lamps plans=15 casts=1 xp=10 trust=0 ["先去米汤摊补给告一段落，盐栈余24包", "邀请涟青对照潮灯", "比对双灯，回屋研究 · 两个人能互校刻度", "涟青另有安排，改为独行"]
+lian (168.2342, 116.9961) duty=freight plans=7 casts=2 xp=11 trust=8 ["涟青社改为传书研习", "手边的事还没做完", "比对双灯，回屋研究告一段落，盐栈余22包", "采盐后运往盐栈 · 盐栈余货22，手头11贝"]
+yan (35.77104, 117.873) duty=lamps plans=15 casts=0 xp=8 trust=1 ["当面邀请旅人一起行动", "读了风轮火札，学会火球，读懂余焰", "风轮火札后回到折枝驿", "接下运单24 · 取行粮 · 折枝驿"]
+wan (165.0, 110.0897) duty=relief plans=12 casts=2 xp=3 trust=2 ["应邀和旅人同行", "对刺鳗施展退潮，浸湿了目标", "与旅人击退刺鳗", "与旅人护送盐船归港"]
+REGION 白帆渡 t=679.7
+FPS 156.26 draws=200.0 clock=680 site=白帆渡
+STOP loom p=(157.1404, 113.9972) dist=1.14036917686462
+MAP well from=(157.1404, 113.9972) at=685
+STOP well p=(155.229, 118.9449) dist=1.07970702648163
+ACT rest { "ok": true, "message": "热米汤暖了身子", "paid": 0 }
+FPS 150.88 draws=150.0 clock=692 site=白帆渡
+MAP lian from=(155.229, 118.9449) at=692
+REGION 灯河栈桥 t=695.9
+STOP lian p=(133.0854, 119.0) dist=1.030029296875
+CHOICE lian chat 本地 talk 我在灯河栈桥，下一站是白帆渡。
+FPS 160.09 draws=144.0 clock=702 site=灯河栈桥
+CHOICE lian chat 本地 ration 收好行粮。
+MAP pool from=(133.0854, 119.0) at=704
+REGION 白帆渡 t=707.3
+FPS 156.73 draws=263.0 clock=709 site=白帆渡
+REGION 月盐浅洲 t=712.2
+STOP pool p=(167.9875, 117.2484) dist=1.04248631000519
+ACT salt { "ok": true, "message": "月盐入袋 · 共 2 包", "paid": 0 }
+WORLD f9eaec57d4edc427bf3bf996 t=720.5 pos=(167.9875, 117.2484) ally=wan health=100 food=14 salt=2 credit=35 deliveries=15 letter=true wealth=2622 shells=2416 visits=111 distance=1142
+xiu (106.3589, 117.9999) duty=salvage plans=16 casts=1 xp=10 trust=0 ["涟青另有安排，改为独行", "比对双灯，回屋研究告一段落，盐栈余22包", "拓印沉书礁织谱 · 循着母亲的旧帆找织谱", "决定去鸣铃林测绘风轮泵"]
+lian (150.1407, 118.0376) duty= plans=8 casts=2 xp=11 trust=9 ["交给旅人一份行粮，收到一灯铢", "采盐后运往盐栈告一段落，该去休整", "先去米汤摊补给 · 体力不足，先缓一缓", "先去米汤摊补给告一段落，盐栈余22包"]
+yan (164.9851, 108.9104) duty=lamps plans=15 casts=0 xp=9 trust=1 ["风轮火札后回到折枝驿", "接下运单24 · 取行粮 · 折枝驿", "送达灯河铁铺，实收3灯铢", "我想专心研究，增习法术或笔记 0/2。教每条船用退潮术"]
+wan (166.7102, 117.4774) duty=relief plans=12 casts=2 xp=3 trust=2 ["应邀和旅人同行", "对刺鳗施展退潮，浸湿了目标", "与旅人击退刺鳗", "与旅人护送盐船归港"]
+MAP first from=(167.9875, 117.2484) at=722
+FPS 149.24 draws=271.0 clock=722 site=月盐浅洲
+STOP first p=(166.2241, 105.0665) dist=1.08983111381531
+MAP second from=(166.2241, 105.0665) at=728
+REGION 潮织遗庭 t=729.2
+STOP second p=(166.0, 95.1056) dist=1.10559844970703
+FPS 145.8 draws=217.0 clock=734 site=潮织遗庭
+MAP sail from=(166.0007, 100.516) at=739
+STOP sail p=(183.9406, 91.2333) dist=1.08478665351868
+FPS 152.66 draws=187.0 clock=748 site=潮织遗庭
+MAP cache from=(183.2814, 84.64783) at=755
+REGION 沉书礁 t=760.1
+FPS 150.0 draws=186.0 clock=760 site=沉书礁
+STOP cache p=(185.7551, 113.9779) dist=1.05103719234467
+MAP pool from=(185.7551, 113.9779) at=768
+WORLD f9eaec57d4edc427bf3bf996 t=769.5 pos=(182.4548, 114.9873) ally=wan health=100 food=15 salt=2 credit=35 deliveries=15 letter=true wealth=2622 shells=2416 visits=117 distance=1232
+xiu (97.7251, 98.3989) duty=salvage plans=16 casts=1 xp=11 trust=0 ["拓印沉书礁织谱 · 循着母亲的旧帆找织谱", "决定去鸣铃林测绘风轮泵", "用井水备了2份行粮", "在灯河车站吃了一份干粮，接着去鸣铃林测绘风轮泵"]
+lian (35.78536, 119.1325) duty=freight plans=9 casts=2 xp=11 trust=9 ["先去米汤摊补给 · 体力不足，先缓一缓", "先去米汤摊补给告一段落，盐栈余22包", "采盐后运往盐栈 · 盐栈余货19，手头12贝", "决定去鸣铃林测绘风轮泵"]
+yan (156.0421, 114.0) duty=recover plans=17 casts=0 xp=9 trust=1 ["比对双灯，回屋研究告一段落，盐栈余21包", "比对双灯，回屋研究 · 还需比对灯芯和刻度", "比对双灯，回屋研究告一段落，该去休整", "先去米汤摊补给 · 体力不足，先缓一缓"]
+wan (183.7467, 114.9162) duty=relief plans=12 casts=3 xp=4 trust=3 ["对砂鳐施展退潮，浸湿了目标", "对砂鳐施展了火球", "与旅人击退砂鳐", "与旅人护送盐船归港"]
+REGION 月盐浅洲 t=771.0
+STOP pool p=(170.0644, 116.767) dist=1.08963298797607
+FPS 152.04 draws=244.0 clock=773 site=月盐浅洲
+ACT salt { "ok": true, "message": "月盐入袋 · 共 4 包", "paid": 0 }
+MAP trade from=(170.0644, 116.767) at=779
+REGION 白帆渡 t=782.0
+FPS 149.2 draws=177.0 clock=785 site=白帆渡
+REGION 灯河栈桥 t=787.0
+STOP trade p=(127.0485, 119.0) dist=1.04852294921875
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+FPS 154.34 draws=180.0 clock=800 site=灯河栈桥
+MAP port from=(127.0485, 119.0) at=802
+REGION 白帆渡 t=806.9
+STOP port p=(148.9561, 118.2153) dist=1.06583654880524
+FPS 151.26 draws=185.0 clock=812 site=白帆渡
+MAP wan from=(148.9561, 118.2153) at=813
+STOP wan p=(148.7187, 118.1618) dist=1.1094616651535
+WORLD f9eaec57d4edc427bf3bf996 t=820.6 pos=(148.7187, 118.1618) ally=wan health=100 food=15 salt=0 credit=47 deliveries=19 letter=true wealth=2622 shells=2416 visits=120 distance=1311
+xiu (35.50132, 117.9201) duty=salvage plans=16 casts=1 xp=12 trust=0 ["用井水备了2份行粮", "在灯河车站吃了一份干粮，接着去鸣铃林测绘风轮泵", "在风轮泵画下了水路图", "用水路图向岚铎换了口粮和 2 灯铢，修好贝刃"]
+lian (110.6474, 114.7992) duty=freight plans=9 casts=2 xp=13 trust=9 ["决定去鸣铃林测绘风轮泵", "用井水备了2份行粮", "在灯河车站吃了一份干粮，接着去鸣铃林测绘风轮泵", "在风轮泵画下了水路图"]
+yan (91.61266, 105.5013) duty=relief plans=18 casts=0 xp=9 trust=1 ["为渡口织户筹粮 · 十二户要开饭，火塘余粮2", "收到船社出海补贴", "决定下沉钟地宫查回声碑", "在灯河车站吃了一份干粮，接着下沉钟地宫查回声碑"]
+wan (147.6609, 118.4963) duty=relief plans=12 casts=3 xp=4 trust=3 ["对砂鳐施展退潮，浸湿了目标", "对砂鳐施展了火球", "与旅人击退砂鳐", "与旅人护送盐船归港"]
+FPS 153.26 draws=125.0 clock=823 site=白帆渡
+CHOICE wan chat 本地 talk 我跟你走，路上互相照应。
+MAP well from=(148.7187, 118.1618) at=825
+STOP well p=(153.9325, 119.7519) dist=1.09596252441406
+ACT rest { "ok": true, "message": "热米汤暖了身子", "paid": 0 }
+FPS 155.79 draws=224.0 clock=832 site=白帆渡
+MAP pool from=(153.9325, 119.7519) at=839
+REGION 月盐浅洲 t=841.6
+STOP pool p=(167.9034, 117.2629) dist=1.12771415710449
+FPS 145.64 draws=192.0 clock=844 site=月盐浅洲
+MAP pool from=(164.6532, 118.8271) at=855
+STOP pool p=(167.994, 117.2422) dist=1.03469061851501
+FPS 148.05 draws=210.0 clock=857 site=月盐浅洲
+ACT salt { "ok": true, "message": "月盐入袋 · 共 2 包", "paid": 0 }
+MAP trade from=(167.994, 117.2422) at=861
+REGION 白帆渡 t=863.5
+WORLD f9eaec57d4edc427bf3bf996 t=865.6 pos=(153.17, 117.0) ally=wan health=100 food=16 salt=2 credit=47 deliveries=19 letter=true wealth=2622 shells=2416 visits=120 distance=1353
+xiu (127.8685, 116.1885) duty=salvage plans=16 casts=1 xp=14 trust=0 ["在风轮泵画下了水路图", "用水路图向岚铎换了口粮和 2 灯铢，修好贝刃", "从风轮泵回驿，跟陶茵说了沿路见闻", "接下运单33 · 取术书 · 铃禾书坊"]
+lian (97.72624, 118.0) duty=freight plans=9 casts=2 xp=15 trust=9 ["在灯河车站吃了一份干粮，接着去鸣铃林测绘风轮泵", "在风轮泵画下了水路图", "用水路图向岚铎换了口粮和 2 灯铢，修好撑篙", "从风轮泵回驿休整"]
+yan (105.9995, 41.81627) duty=relief plans=18 casts=0 xp=10 trust=1 ["收到船社出海补贴", "决定下沉钟地宫查回声碑", "在灯河车站吃了一份干粮，接着下沉钟地宫查回声碑", "在沉钟地宫拓下了回声碑文"]
+wan (154.5499, 117.0) duty=relief plans=12 casts=4 xp=5 trust=4 ["对锈爪蟹施展退潮，浸湿了目标", "对锈爪蟹施展了火球", "与旅人击退锈爪蟹", "与旅人护送盐船归港"]
+REGION 灯河栈桥 t=868.4
+FPS 162.08 draws=184.0 clock=871 site=灯河栈桥
+STOP trade p=(127.0233, 118.7466) dist=1.05416429042816
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+ACT sell { "ok": true, "message": "盐栈收货 · +3 灯铢", "paid": 3 }
+MAP loom from=(127.0233, 118.7466) at=880
+REGION 白帆渡 t=884.9
+FPS 163.87 draws=295.0 clock=885 site=白帆渡
+STOP loom p=(154.9499, 114.2275) dist=1.07444775104523
+MAP first from=(154.9499, 114.2275) at=895
+REGION 月盐浅洲 t=897.2
+FPS 160.19 draws=217.0 clock=898 site=月盐浅洲
+STOP first p=(165.7711, 105.079) dist=1.10303437709808
+MAP port from=(165.7711, 105.079) at=904
+REGION 白帆渡 t=907.5
+STOP port p=(151.1099, 117.7293) dist=1.14244103431702
+FPS 158.18 draws=217.0 clock=911 site=白帆渡
+WORLD f9eaec57d4edc427bf3bf996 t=917.6 pos=(151.1099, 117.7293) ally=wan health=100 food=16 salt=0 credit=53 deliveries=21 letter=true wealth=2622 shells=2416 visits=120 distance=1448
+xiu (117.2953, 118.0) duty=salvage plans=16 casts=1 xp=15 trust=0 ["用水路图向岚铎换了口粮和 2 灯铢，修好贝刃", "从风轮泵回驿，跟陶茵说了沿路见闻", "接下运单33 · 取术书 · 铃禾书坊", "送达折枝驿，实收4灯铢"]
+lian (154.2647, 119.8163) duty=freight plans=9 casts=2 xp=16 trust=9 ["从风轮泵回驿休整", "我想专心商贸，交付运单 0/2。看过灯河铁铺的行粮运单，想赚运费", "接下运单32 · 取铜活字 · 灯河铁铺", "送达铃禾书坊，实收1灯铢"]
+yan (35.56474, 117.8971) duty=relief plans=18 casts=1 xp=13 trust=1 ["对荧刺蛾施展了火球", "击退荧刺蛾，获得矿石", "用碑文向岚铎换了口粮和 2 灯铢，修好刻符锤", "从回声碑回驿休整"]
+wan (152.4575, 117.3995) duty=relief plans=12 casts=4 xp=5 trust=4 ["对锈爪蟹施展退潮，浸湿了目标", "对锈爪蟹施展了火球", "与旅人击退锈爪蟹", "与旅人护送盐船归港"]
+FPS 153.56 draws=256.0 clock=920 site=白帆渡
+WORLD f9eaec57d4edc427bf3bf996 t=920.5 pos=(151.1099, 117.7293) ally=wan health=100 food=16 salt=0 credit=53 deliveries=21 letter=true wealth=2622 shells=2416 visits=120 distance=1448
+xiu (127.7423, 118.0) duty=salvage plans=16 casts=1 xp=15 trust=0 ["用水路图向岚铎换了口粮和 2 灯铢，修好贝刃", "从风轮泵回驿，跟陶茵说了沿路见闻", "接下运单33 · 取术书 · 铃禾书坊", "送达折枝驿，实收4灯铢"]
+lian (161.3893, 119.0345) duty=freight plans=9 casts=2 xp=16 trust=9 ["我想专心商贸，交付运单 0/2。看过灯河铁铺的行粮运单，想赚运费", "接下运单32 · 取铜活字 · 灯河铁铺", "送达铃禾书坊，实收1灯铢", "涟青社改为通商备粮"]
+yan (44.99777, 118.0) duty=relief plans=18 casts=1 xp=13 trust=1 ["对荧刺蛾施展了火球", "击退荧刺蛾，获得矿石", "用碑文向岚铎换了口粮和 2 灯铢，修好刻符锤", "从回声碑回驿休整"]
+wan (152.4575, 117.3995) duty=relief plans=12 casts=4 xp=5 trust=4 ["对锈爪蟹施展退潮，浸湿了目标", "对锈爪蟹施展了火球", "与旅人击退锈爪蟹", "与旅人护送盐船归港"]
+WORLD f9eaec57d4edc427bf3bf996 t=920.5 pos=(151.1099, 117.7293) ally=wan health=100 food=16 salt=0 credit=53 deliveries=21 letter=true wealth=2622 shells=2416 visits=120 distance=1448
+xiu (127.7423, 118.0) duty=salvage plans=16 casts=1 xp=15 trust=0 ["用水路图向岚铎换了口粮和 2 灯铢，修好贝刃", "从风轮泵回驿，跟陶茵说了沿路见闻", "接下运单33 · 取术书 · 铃禾书坊", "送达折枝驿，实收4灯铢"]
+lian (161.3893, 119.0345) duty=freight plans=9 casts=2 xp=16 trust=9 ["我想专心商贸，交付运单 0/2。看过灯河铁铺的行粮运单，想赚运费", "接下运单32 · 取铜活字 · 灯河铁铺", "送达铃禾书坊，实收1灯铢", "涟青社改为通商备粮"]
+yan (44.99777, 118.0) duty=relief plans=18 casts=1 xp=13 trust=1 ["对荧刺蛾施展了火球", "击退荧刺蛾，获得矿石", "用碑文向岚铎换了口粮和 2 灯铢，修好刻符锤", "从回声碑回驿休整"]
+wan (152.4575, 117.3995) duty=relief plans=12 casts=4 xp=5 trust=4 ["对锈爪蟹施展退潮，浸湿了目标", "对锈爪蟹施展了火球", "与旅人击退锈爪蟹", "与旅人护送盐船归港"]
+END 37441
+WORLD f9eaec57d4edc427bf3bf996 t=924.5 pos=(151.1099, 117.7293) ally=wan health=100 food=16 salt=0 credit=53 deliveries=21 letter=true wealth=2622 shells=2416 visits=121 distance=1448
+xiu (141.2225, 118.0) duty=salvage plans=16 casts=1 xp=15 trust=0 ["用水路图向岚铎换了口粮和 2 灯铢，修好贝刃", "从风轮泵回驿，跟陶茵说了沿路见闻", "接下运单33 · 取术书 · 铃禾书坊", "送达折枝驿，实收4灯铢"]
+lian (168.6921, 117.0601) duty=freight plans=9 casts=2 xp=16 trust=9 ["我想专心商贸，交付运单 0/2。看过灯河铁铺的行粮运单，想赚运费", "接下运单32 · 取铜活字 · 灯河铁铺", "送达铃禾书坊，实收1灯铢", "涟青社改为通商备粮"]
+yan (58.3654, 118.0) duty=relief plans=18 casts=1 xp=13 trust=1 ["对荧刺蛾施展了火球", "击退荧刺蛾，获得矿石", "用碑文向岚铎换了口粮和 2 灯铢，修好刻符锤", "从回声碑回驿休整"]
+wan (152.4575, 117.3995) duty=relief plans=12 casts=4 xp=5 trust=4 ["对锈爪蟹施展退潮，浸湿了目标", "对锈爪蟹施展了火球", "与旅人击退锈爪蟹", "与旅人护送盐船归港"]
+--------------------------------------------------------------------------------
+Done recording movie at path: tmp/final52.avi
+37445 frames at 30 FPS (movie length: 00:20:48:05), recorded in 00:04:11 (497% of real-time speed).
+CPU render time: 25.72 seconds (average: 0.69 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 96.61 seconds (average: 2.58 ms/frame)
+--------------------------------------------------------------------------------

@@ -1,0 +1,6 @@
+MLX 岫 ['salvage', 'lamps', 'relief', 'freight'] {"action":"salvage","say":"我打算拓印沉书礁织谱，个人收益预估35分。"}} {'prompt_tokens': 453, 'completion_tokens': 29} seconds 0.374
+WARNING:  gateway status=502 code=model_format elapsed_ms=384
+MLX 涟青 ['freight', 'relief', 'salvage', 'lamps'] {"action":"salvage","say":"我打算拓印沉书礁上的古籍，预估个人收益为17分。这样既能保护文化遗产，又能增加知识，符合我的目标。"} {'prompt_tokens': 456, 'completion_tokens': 44} seconds 0.542
+MLX 砚灯 ['lamps', 'relief', 'salvage', 'freight'] {"action":"salvage","say":"我打算拓印沉书礁织谱，预估个人收益为20分。"} {'prompt_tokens': 457, 'completion_tokens': 30} seconds 0.429
+MLX 晚禾 ['relief', 'lamps', 'freight', 'salvage'] {"action":"salvage","say":"我打算拓印沉书礁上的织谱，预估个人收益为14分。"}} {'prompt_tokens': 458, 'completion_tokens': 31} seconds 0.439
+WARNING:  gateway status=502 code=model_format elapsed_ms=445
