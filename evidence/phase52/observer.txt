@@ -1,0 +1,81 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5
+
+START quality=full world=f9eaec57d4edc427bf3bf996
+MODEL MLX-Qwen2.5-1.5B-4bit
+REGION 白帆渡 t=0.0
+WORLD f9eaec57d4edc427bf3bf996 t=0.0 pos=(151.0, 118.0) ally= health=100 food=3 salt=1 credit=3 deliveries=0 letter=false wealth=2622 shells=2416 visits=0 distance=0
+xiu (150.0, 116.0) duty= plans=0 casts=0 xp=0 trust=0 []
+lian (153.0, 118.0) duty= plans=0 casts=0 xp=0 trust=2 ["港口的孩子让我带一封家书"]
+yan (156.0, 114.0) duty= plans=0 casts=0 xp=0 trust=0 []
+wan (154.0, 120.0) duty= plans=0 casts=0 xp=0 trust=0 []
+FPS 26.81 draws=363.0 clock=2 site=白帆渡
+CHOICE wu field 云端 rally 提议乌澈领队，全队平分？
+FPS 30.0 draws=362.0 clock=5 site=白帆渡
+FPS 30.0 draws=362.0 clock=8 site=白帆渡
+FPS 30.0 draws=362.0 clock=11 site=白帆渡
+FPS 30.0 draws=362.0 clock=14 site=白帆渡
+CHOICE xia field 云端 career_trade 我想专心商贸，交付运单 0/2。我等运单开放再争取。
+FPS 30.0 draws=362.0 clock=17 site=白帆渡
+CHOICE lian field 云端 tutor 在祭织屋教授退潮技能，帮助渡口织户筹粮，为盐船提供额外的粮食，让盐船不再空返。
+FPS 30.0 draws=362.0 clock=20 site=白帆渡
+FPS 30.0 draws=362.0 clock=23 site=白帆渡
+FPS 30.0 draws=362.0 clock=26 site=白帆渡
+FPS 30.0 draws=362.0 clock=29 site=白帆渡
+FPS 30.0 draws=362.0 clock=32 site=白帆渡
+FPS 30.0 draws=362.0 clock=35 site=白帆渡
+CHOICE xiu field 云端 tutor 在祭织屋教授退潮术，希望能帮助更多人。
+FPS 30.0 draws=362.0 clock=38 site=白帆渡
+FPS 30.0 draws=362.0 clock=41 site=白帆渡
+FPS 30.0 draws=362.0 clock=44 site=白帆渡
+FPS 30.0 draws=362.0 clock=48 site=白帆渡
+FPS 30.0 draws=362.0 clock=51 site=白帆渡
+FPS 30.0 draws=362.0 clock=54 site=白帆渡
+FPS 30.0 draws=362.0 clock=57 site=白帆渡
+WORLD f9eaec57d4edc427bf3bf996 t=60.0 pos=(151.0, 118.0) ally= health=100 food=3 salt=1 credit=3 deliveries=0 letter=false wealth=2622 shells=2416 visits=19 distance=0
+xiu (165.9999, 100.2207) duty=lamps plans=3 casts=0 xp=1 trust=0 ["比对双灯，回屋研究 · 两个人能互校刻度", "涟青另有安排，改为独行", "从砚灯听说了空心灯芯", "从砚灯听说了双潮刻度"]
+lian (135.3217, 119.0) duty=freight plans=2 casts=0 xp=0 trust=2 ["采盐后运往盐栈 · 盐栈余货1，手头4贝", "从岫听说了盐封织谱", "手边的事还没做完", "给灯河送盐，入账2贝"]
+yan (165.9855, 104.0606) duty=lamps plans=4 casts=0 xp=2 trust=0 ["拓下空心灯芯", "拓下双潮刻度", "比对双灯，回屋研究告一段落，盐栈余1包", "比对双灯，回屋研究 · 还需比对灯芯和刻度"]
+wan (158.1698, 117.0) duty=relief plans=3 casts=0 xp=2 trust=0 ["拓下双潮刻度", "从拓印中复原退潮术", "比对双灯，回屋研究告一段落，盐栈余1包", "为渡口织户筹粮 · 十二户要开饭，火塘余粮2"]
+FPS 30.0 draws=362.0 clock=60 site=白帆渡
+FPS 30.0 draws=362.0 clock=63 site=白帆渡
+FPS 30.0 draws=362.0 clock=66 site=白帆渡
+CHOICE lian field 云端 relief 为渡口织户筹粮，缓解盐船空返问题。
+FPS 30.0 draws=362.0 clock=69 site=白帆渡
+FPS 30.0 draws=362.0 clock=72 site=白帆渡
+FPS 30.0 draws=362.0 clock=75 site=白帆渡
+FPS 30.0 draws=362.0 clock=78 site=白帆渡
+FPS 30.0 draws=362.0 clock=81 site=白帆渡
+FPS 30.0 draws=362.0 clock=84 site=白帆渡
+FPS 30.0 draws=362.0 clock=87 site=白帆渡
+CHOICE wan field 云端 decline 当前任务是养活渡口的十二户人家，我更关注这个目标。我会先完成这个任务，再考虑其他行程。
+FPS 30.0 draws=336.0 clock=90 site=白帆渡
+FPS 30.0 draws=334.0 clock=93 site=白帆渡
+FPS 30.0 draws=310.0 clock=96 site=白帆渡
+FPS 30.0 draws=313.0 clock=99 site=白帆渡
+FPS 30.0 draws=308.0 clock=102 site=白帆渡
+FPS 30.0 draws=300.0 clock=105 site=白帆渡
+FPS 30.0 draws=300.0 clock=108 site=白帆渡
+FPS 30.0 draws=330.0 clock=111 site=白帆渡
+FPS 30.0 draws=333.0 clock=114 site=白帆渡
+FPS 30.0 draws=331.0 clock=117 site=白帆渡
+CHOICE xiu field 云端 salvage 拓印沉书礁织谱，找回母亲留下的织谱。
+WORLD f9eaec57d4edc427bf3bf996 t=120.1 pos=(151.0, 118.0) ally= health=100 food=3 salt=1 credit=3 deliveries=0 letter=false wealth=2622 shells=2416 visits=44 distance=0
+xiu (158.0312, 114.0) duty=salvage plans=7 casts=0 xp=1 trust=0 ["比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定", "比对双灯，回屋研究告一段落，盐栈余6包", "拓印沉书礁织谱 · 拓印沉书礁织谱，找回母亲留下的织谱。"]
+lian (168.7312, 117.0) duty=freight plans=4 casts=0 xp=0 trust=2 ["给灯河送盐，入账2贝", "给余粮最少的织户送了米汤", "为渡口织户筹粮告一段落，盐栈余6包", "采盐后运往盐栈 · 盐栈余货6，手头7贝"]
+yan (150.1809, 118.0467) duty= plans=5 casts=0 xp=2 trust=0 ["为渡口织户筹粮 · 十二户要开饭，火塘余粮3", "给灯河送盐，入账1贝", "给余粮最少的织户送了米汤", "为渡口织户筹粮告一段落，盐栈余6包"]
+wan (165.0, 104.8866) duty=lamps plans=5 casts=0 xp=2 trust=0 ["邀请岫对照潮灯", "比对双灯，回屋研究 · 两个人能互校刻度", "比对双灯，回屋研究 · 与岫核对双灯", "岫答应共勘"]
+FPS 30.0 draws=369.0 clock=120 site=白帆渡
+FPS 30.0 draws=368.0 clock=123 site=白帆渡
+WORLD f9eaec57d4edc427bf3bf996 t=125.0 pos=(151.0, 118.0) ally= health=100 food=3 salt=1 credit=3 deliveries=0 letter=false wealth=2622 shells=2416 visits=44 distance=0
+xiu (170.8597, 114.9964) duty=salvage plans=7 casts=0 xp=1 trust=0 ["比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定", "比对双灯，回屋研究告一段落，盐栈余6包", "拓印沉书礁织谱 · 拓印沉书礁织谱，找回母亲留下的织谱。"]
+lian (159.6331, 117.0) duty=freight plans=4 casts=0 xp=0 trust=2 ["给灯河送盐，入账2贝", "给余粮最少的织户送了米汤", "为渡口织户筹粮告一段落，盐栈余6包", "采盐后运往盐栈 · 盐栈余货6，手头7贝"]
+yan (153.9329, 117.0078) duty=lamps plans=7 casts=0 xp=2 trust=0 ["邀请晚禾对照潮灯", "比对双灯，回屋研究 · 两个人能互校刻度", "比对双灯，回屋研究 · 与晚禾核对双灯", "晚禾答应共勘"]
+wan (164.9993, 106.8719) duty=lamps plans=6 casts=0 xp=2 trust=0 ["比对双灯，回屋研究 · 与岫核对双灯", "岫答应共勘", "比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定"]
+ACCEPTED [[2, "wu", "field", "rally"], [16, "xia", "field", "career_trade"], [18, "lian", "field", "tutor"], [38, "xiu", "field", "tutor"], [66, "lian", "field", "relief"], [89, "wan", "field", "decline"], [118, "xiu", "field", "salvage"]]
+RECEIPTS [{ "id": "59d9058e821d08d7eb9d0dce", "actor": "wu", "kind": "field", "http": 200, "ms": 839, "reason": "ok", "mode": "cloud" }, { "id": "0340a4ca8af71a904fdd92c8", "actor": "tao", "kind": "field", "http": 502, "ms": 600, "reason": "model_format", "mode": "cloud" }, { "id": "cdecd2428b236ba714334e92", "actor": "xia", "kind": "field", "http": 200, "ms": 669, "reason": "ok", "mode": "cloud" }, { "id": "a49264cdaf198d75f2229805", "actor": "lian", "kind": "field", "http": 200, "ms": 735, "reason": "ok", "mode": "cloud" }, { "id": "c2465ee23d44da1787571a79", "actor": "xiu", "kind": "field", "http": 200, "ms": 602, "reason": "ok", "mode": "cloud" }, { "id": "e3b037d730997a659487855d", "actor": "lian", "kind": "field", "http": 200, "ms": 802, "reason": "ok", "mode": "cloud" }, { "id": "13241c2010761c6d9b393b3a", "actor": "xiu", "kind": "field", "http": 502, "ms": 633, "reason": "model_format", "mode": "cloud" }, { "id": "37487f7c7c88d92a02f0acf3", "actor": "wan", "kind": "field", "http": 200, "ms": 702, "reason": "ok", "mode": "cloud" }, { "id": "a40a3a59e40e62b8cb986a09", "actor": "mi", "kind": "field", "http": 502, "ms": 699, "reason": "model_format", "mode": "cloud" }, { "id": "1de352e2731a34c674703e6d", "actor": "xiu", "kind": "field", "http": 200, "ms": 770, "reason": "ok", "mode": "cloud" }]
+LEDGERS AND RESTORE true
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2514)
+ERROR: 28 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:795)

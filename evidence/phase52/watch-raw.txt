@@ -1,0 +1,14 @@
+MLX 乌澈 ['claim', 'rally', 'teach_gale'] {"action":"rally","say":"感谢陶茵的提议，我们全队平分霜籽，这样既能保证驿站的饮水和药品，也能平衡各方资源。"} {'prompt_tokens': 853, 'completion_tokens': 38} seconds 0.719
+MLX 陶茵 ['agree', 'counter'] {"action":"agree","say":"同意乌澈领队，全队平分。"] {'prompt_tokens': 880, 'completion_tokens': 20} seconds 0.568
+WARNING:  gateway status=502 code=model_format elapsed_ms=570
+MLX 夏芒 ['career_research', 'career_trade', 'career_venture'] {"action":"career_trade","say":"优先争取承运和跑商，接单后还要取货送达，以交两单为目标。"} {'prompt_tokens': 595, 'completion_tokens': 32} seconds 0.562
+MLX 涟青 ['freight', 'tutor', 'relief', 'salvage', 'lamps'] {"action":"tutor","say":"在祭织屋教授退潮技能，帮助渡口织户筹粮，为盐船提供额外的粮食，让盐船不再空返。"} {'prompt_tokens': 408, 'completion_tokens': 42} seconds 0.574
+MLX 岫 ['tandem', 'tutor', 'salvage', 'relief', 'lamps', 'freight'] {"action":"tutor","say":"在祭织屋教授退潮，希望能在复原退潮术的同时，也能学习到更多关于退潮的知识，为未来的工作打下基础。"} {'prompt_tokens': 514, 'completion_tokens': 43} seconds 0.597
+MLX 涟青 ['freight', 'relief', 'salvage', 'lamps'] {"action":"relief","say":"为渡口织户筹粮，以盐栈余货补给，缓解渡口负担。"} {'prompt_tokens': 515, 'completion_tokens': 31} seconds 0.567
+MLX 岫 ['recover'] {"action":"recover","say":"我决定先去米汤摊补给，因为母亲留下的织谱可能藏在米汤摊附近。"]} {'prompt_tokens': 464, 'completion_tokens': 33} seconds 0.519
+WARNING:  gateway status=502 code=model_format elapsed_ms=521
+MLX 晚禾 ['relief', 'freight', 'lamps', 'salvage'] {"action":"decline","say":"当前任务是养活渡口的十二户人家，我更关注这个目标。我会先完成这个任务，再考虑其他行程。"} {'prompt_tokens': 476, 'completion_tokens': 39} seconds 0.584
+MLX 弥朔 ['career_research', 'career_trade', 'career_venture'] {"action":"career_trade","say":"先交两单，接单后取货，待运货物尚未承接。"] {'prompt_tokens': 653, 'completion_tokens': 27} seconds 0.581
+WARNING:  gateway status=502 code=model_format elapsed_ms=584
+MLX 岫 ['salvage', 'relief', 'freight', 'lamps'] {"action":"salvage","say":"我决定先去米汤摊补给，然后去沉书礁拓印母亲留下的织谱。这样既能补充食物，又能完成任务，同时也能帮助渡口织户筹集粮食。"]} {'prompt_tokens': 505, 'completion_tokens': 53} seconds 0.789
+WARNING:  gateway status=502 code=model_format elapsed_ms=797

@@ -1,0 +1,29 @@
+30
+org.mountaintraveler.snowgarden.phase2
+    versionCode=16 minSdk=24 targetSdk=35
+org.mountaintraveler.whitesail.fusion
+    versionCode=16 minSdk=24 targetSdk=35
+dist/Phase5.2/MountainTraveler-Phase5.2.apk
+Performing Streamed Install
+Success
+dist/Phase5.2/WhiteSail-3D-5.2.apk
+Performing Streamed Install
+Success
+org.mountaintraveler.snowgarden.phase2
+    versionCode=16 minSdk=24 targetSdk=35
+org.mountaintraveler.whitesail.fusion
+    versionCode=16 minSdk=24 targetSdk=35
+Starting: Intent { cmp=org.mountaintraveler.whitesail.fusion/com.godot.game.GodotApp }
+Status: ok
+LaunchState: COLD
+Activity: org.mountaintraveler.whitesail.fusion/com.godot.game.GodotApp
+TotalTime: 1032
+WaitTime: 1037
+Complete
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Status: ok
+LaunchState: COLD
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+TotalTime: 909
+WaitTime: 934
+Complete

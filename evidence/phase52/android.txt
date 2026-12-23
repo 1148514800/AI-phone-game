@@ -1,0 +1,84 @@
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+12-23 12:58:19.536  1990  2023 I godot   : Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+12-23 12:58:19.583  1990  2023 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-23 12:58:19.583  1990  2023 E godot   :    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-23 12:58:19.988  1990  2023 I godot   : OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.1 git hash: fbf66f49c7cc)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-23 12:58:20.041  1990  2023 I godot   :
+12-23 12:58:20.511  1990  2023 I godot   : START quality=low world=f9eaec57d4edc427bf3bf996
+12-23 12:58:23.555  1990  2023 I godot   : FPS 9.53 draws=343.0 clock=0 site=
+12-23 12:58:26.571  1990  2023 I godot   : FPS 15.25 draws=344.0 clock=0 site=
+12-23 12:58:29.622  1990  2023 I godot   : FPS 14.42 draws=343.0 clock=0 site=
+12-23 12:58:32.001  1990  2023 I godot   : REGION 白帆渡 t=0.1
+12-23 12:58:32.001  1990  2023 I godot   : WORLD f9eaec57d4edc427bf3bf996 t=0.1 pos=(151.0, 118.0) ally= health=100 food=3 salt=1 credit=3 deliveries=0 letter=false wealth=2622 shells=2416 visits=0 distance=0
+12-23 12:58:32.001  1990  2023 I godot   : xiu (150.0, 116.0) duty= plans=0 casts=0 xp=0 trust=0 []
+12-23 12:58:32.001  1990  2023 I godot   : lian (153.0, 118.0) duty= plans=0 casts=0 xp=0 trust=2 ["港口的孩子让我带一封家书"]
+12-23 12:58:32.001  1990  2023 I godot   : yan (156.0, 114.0) duty= plans=0 casts=0 xp=0 trust=0 []
+12-23 12:58:32.001  1990  2023 I godot   : wan (154.0, 120.0) duty= plans=0 casts=0 xp=0 trust=0 []
+12-23 12:58:32.635  1990  2023 I godot   : FPS 14.27 draws=365.0 clock=0 site=白帆渡
+12-23 12:58:35.668  1990  2023 I godot   : FPS 12.86 draws=314.0 clock=1 site=白帆渡
+12-23 12:58:38.671  1990  2023 I godot   : FPS 15.32 draws=312.0 clock=1 site=白帆渡
+12-23 12:58:41.698  1990  2023 I godot   : FPS 15.2 draws=366.0 clock=2 site=白帆渡
+12-23 12:58:43.099  1990  2023 I godot   : MAP cache from=(151.0, 118.0) at=2
+12-23 12:58:44.723  1990  2023 I godot   : FPS 15.21 draws=318.0 clock=4 site=白帆渡
+12-23 12:58:45.853  1990  2023 I godot   : REGION 月盐浅洲 t=5.6
+12-23 12:58:47.737  1990  2023 I godot   : FPS 16.59 draws=217.0 clock=7 site=月盐浅洲
+12-23 12:58:50.262  1990  2023 I godot   : REGION 沉书礁 t=10.0
+12-23 12:58:50.775  1990  2023 I godot   : FPS 19.09 draws=208.0 clock=10 site=沉书礁
+12-23 12:58:52.590  1990  2023 I godot   : STOP cache p=(184.952, 115.2349) dist=1.07396757602692
+12-23 12:58:53.789  1990  2023 I godot   : FPS 19.9 draws=165.0 clock=13 site=沉书礁
+12-23 12:58:54.796  1990  2023 I godot   : ACT read { "ok": true, "message": "书房获救 · 干粮 +2，带信回月盐田", "paid": 0 }
+12-23 12:58:56.791  1990  2023 I godot   : FPS 19.65 draws=179.0 clock=16 site=沉书礁
+12-23 12:58:59.809  1990  2023 I godot   : FPS 19.55 draws=181.0 clock=19 site=沉书礁
+12-23 12:59:02.827  1990  2023 I godot   : FPS 19.22 draws=140.0 clock=21 site=沉书礁
+12-23 12:59:02.938  1990  2023 I godot   : MAP pool from=(184.952, 115.2349) at=21
+12-23 12:59:05.069  1990  2023 I godot   : REGION 月盐浅洲 t=23.4
+12-23 12:59:05.873  1990  2023 I godot   : FPS 17.07 draws=248.0 clock=24 site=月盐浅洲
+12-23 12:59:07.146  1990  2023 I godot   : STOP pool p=(170.0691, 116.7416) dist=1.09986329078674
+12-23 12:59:08.909  1990  2023 I godot   : FPS 18.11 draws=244.0 clock=27 site=月盐浅洲
+12-23 12:59:11.915  1990  2023 I godot   : ACT mail { "ok": true, "message": "船信寄出，随船卖盐 · +3 灯铢", "paid": 3 }
+12-23 12:59:11.920  1990  2023 I godot   : FPS 17.93 draws=202.0 clock=28 site=月盐浅洲
+12-23 12:59:14.958  1990  2023 I godot   : FPS 18.11 draws=176.0 clock=31 site=月盐浅洲
+12-23 12:59:15.852  1990  2023 I godot   : WORLD f9eaec57d4edc427bf3bf996 t=31.1 pos=(170.0691, 116.7416) ally=lian health=100 food=5 salt=0 credit=6 deliveries=1 letter=true wealth=2622 shells=2416 visits=4 distance=50
+12-23 12:59:15.852  1990  2023 I godot   : xiu (172.8711, 115.0) duty=salvage plans=1 casts=0 xp=1 trust=0 ["拓印沉书礁织谱 · 循着母亲的旧帆找织谱", "拓下盐封织谱"]
+12-23 12:59:15.852  1990  2023 I godot   : lian (171.3653, 116.6291) duty= plans=0 casts=2 xp=1 trust=3 ["与旅人击退锈爪蟹", "对刺鳗施展退潮，浸湿了目标", "与旅人击退刺鳗", "和旅人在沉书礁取回湿透的船员来信"]
+12-23 12:59:15.852  1990  2023 I godot   : yan (164.9978, 107.4235) duty=lamps plans=3 casts=0 xp=0 trust=0 ["邀请晚禾对照潮灯", "比对双灯，回屋研究 · 两个人能互校刻度", "比对双灯，回屋研究 · 与晚禾核对双灯", "晚禾答应共勘"]
+12-23 12:59:15.852  1990  2023 I godot   : wan (166.0033, 101.7373) duty=lamps plans=2 casts=0 xp=1 trust=0 ["为渡口织户筹粮 · 十二户要开饭，火塘余粮2", "比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定", "拓下空心灯芯"]
+12-23 12:59:18.012  1990  2023 I godot   : FPS 18.01 draws=236.0 clock=33 site=月盐浅洲
+12-23 12:59:21.043  1990  2023 I godot   : FPS 15.5 draws=243.0 clock=36 site=月盐浅洲
+12-23 12:59:24.096  1990  2023 I godot   : FPS 16.71 draws=240.0 clock=39 site=月盐浅洲
+12-23 12:59:27.133  1990  2023 I godot   : FPS 17.78 draws=268.0 clock=42 site=月盐浅洲
+12-23 12:59:30.168  1990  2023 I godot   : FPS 17.79 draws=229.0 clock=45 site=月盐浅洲
+12-23 12:59:32.026  1990  2023 I godot   : START quality=full world=f9eaec57d4edc427bf3bf996
+12-23 12:59:32.681  1990  2023 I godot   : REGION 月盐浅洲 t=46.0
+12-23 12:59:32.681  1990  2023 I godot   : WORLD f9eaec57d4edc427bf3bf996 t=46.0 pos=(170.0691, 116.7416) ally=lian health=100 food=5 salt=0 credit=6 deliveries=1 letter=true wealth=2622 shells=2416 visits=11 distance=0
+12-23 12:59:32.681  1990  2023 I godot   : xiu (150.1132, 117.9814) duty= plans=2 casts=0 xp=1 trust=0 ["从拓印中复原退潮术", "拓印沉书礁织谱告一段落，盐栈余2包", "在祭织屋教授退潮 · 有人还不懂潮纹", "在祭织屋教授退潮告一段落，盐栈余2包"]
+12-23 12:59:32.681  1990  2023 I godot   : lian (171.3653, 116.6291) duty= plans=0 casts=2 xp=1 trust=3 ["与旅人击退锈爪蟹", "对刺鳗施展退潮，浸湿了目标", "与旅人击退刺鳗", "和旅人在沉书礁取回湿透的船员来信"]
+12-23 12:59:32.681  1990  2023 I godot   : yan (165.0, 110.6033) duty=lamps plans=3 casts=0 xp=2 trust=0 ["比对双灯，回屋研究 · 与晚禾核对双灯", "晚禾答应共勘", "拓下空心灯芯", "拓下双潮刻度"]
+12-23 12:59:32.681  1990  2023 I godot   : wan (156.1436, 113.9998) duty= plans=2 casts=0 xp=2 trust=0 ["拓下空心灯芯", "拓下双潮刻度", "从拓印中复原退潮术", "比对双灯，回屋研究告一段落，盐栈余2包"]
+12-23 12:59:35.057  1990  2023 I godot   : FPS 13.2 draws=194.0 clock=48 site=月盐浅洲
+12-23 12:59:38.082  1990  2023 I godot   : FPS 16.2 draws=200.0 clock=51 site=月盐浅洲
+12-23 12:59:41.103  1990  2023 I godot   : FPS 16.22 draws=192.0 clock=54 site=月盐浅洲
+12-23 12:59:44.139  1990  2023 I godot   : FPS 16.47 draws=192.0 clock=57 site=月盐浅洲
+12-23 12:59:47.159  1990  2023 I godot   : FPS 16.23 draws=208.0 clock=60 site=月盐浅洲
+12-23 12:59:50.183  1990  2023 I godot   : FPS 16.2 draws=205.0 clock=63 site=月盐浅洲
+12-23 12:59:53.215  1990  2023 I godot   : FPS 16.16 draws=162.0 clock=65 site=月盐浅洲
+12-23 12:59:53.599  1990  2023 I godot   : WORLD f9eaec57d4edc427bf3bf996 t=65.4 pos=(170.0691, 116.7416) ally=lian health=100 food=5 salt=0 credit=6 deliveries=1 letter=true wealth=2622 shells=2416 visits=18 distance=0
+12-23 12:59:53.599  1990  2023 I godot   : xiu (166.0, 94.34921) duty=lamps plans=4 casts=0 xp=2 trust=0 ["比对双灯，回屋研究 · 与晚禾核对双灯", "晚禾答应共勘", "拓下空心灯芯", "从砚灯听说了双潮刻度"]
+12-23 12:59:53.599  1990  2023 I godot   : lian (171.3653, 116.6291) duty= plans=0 casts=2 xp=1 trust=3 ["与旅人击退锈爪蟹", "对刺鳗施展退潮，浸湿了目标", "与旅人击退刺鳗", "和旅人在沉书礁取回湿透的船员来信"]
+12-23 12:59:53.599  1990  2023 I godot   : yan (166.0, 94.33657) duty=lamps plans=4 casts=0 xp=2 trust=0 ["拓下双潮刻度", "比对双灯，回屋研究告一段落，盐栈余2包", "比对双灯，回屋研究 · 还需比对灯芯和刻度", "从岫听说了盐封织谱"]
+12-23 12:59:53.599  1990  2023 I godot   : wan (165.0001, 100.7987) duty=lamps plans=3 casts=0 xp=2 trust=0 ["比对双灯，回屋研究告一段落，盐栈余2包", "比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定", "从岫听说了盐封织谱"]
+12-23 12:59:55.196  2505  2535 I godot   : Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+12-23 12:59:55.219  2505  2535 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-23 12:59:55.219  2505  2535 E godot   :    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-23 12:59:55.535  2505  2535 I godot   : OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.1 git hash: fbf66f49c7cc)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-23 12:59:55.549  2505  2535 I godot   :
+12-23 12:59:55.976  2505  2535 I godot   : START quality=full world=f9eaec57d4edc427bf3bf996
+12-23 12:59:55.988  2505  2535 I godot   : REGION 月盐浅洲 t=65.4
+12-23 12:59:55.988  2505  2535 I godot   : WORLD f9eaec57d4edc427bf3bf996 t=65.4 pos=(170.0691, 116.7416) ally=lian health=100 food=5 salt=0 credit=6 deliveries=1 letter=true wealth=2622 shells=2416 visits=18 distance=0
+12-23 12:59:55.988  2505  2535 I godot   : xiu (166.0, 94.34921) duty=lamps plans=4 casts=0 xp=2 trust=0 ["比对双灯，回屋研究 · 与晚禾核对双灯", "晚禾答应共勘", "拓下空心灯芯", "从砚灯听说了双潮刻度"]
+12-23 12:59:55.988  2505  2535 I godot   : lian (171.3653, 116.6291) duty= plans=0 casts=2 xp=1 trust=3 ["与旅人击退锈爪蟹", "对刺鳗施展退潮，浸湿了目标", "与旅人击退刺鳗", "和旅人在沉书礁取回湿透的船员来信"]
+12-23 12:59:55.988  2505  2535 I godot   : yan (166.0, 94.33657) duty=lamps plans=4 casts=0 xp=2 trust=0 ["拓下双潮刻度", "比对双灯，回屋研究告一段落，盐栈余2包", "比对双灯，回屋研究 · 还需比对灯芯和刻度", "从岫听说了盐封织谱"]
+12-23 12:59:55.989  2505  2535 I godot   : wan (165.0001, 101.0372) duty=lamps plans=3 casts=0 xp=2 trust=0 ["比对双灯，回屋研究告一段落，盐栈余2包", "比对双灯，回屋研究 · 愿意交换手里的拓印", "接下共同勘灯的约定", "从岫听说了盐封织谱"]
+12-23 12:59:58.985  2505  2535 I godot   : FPS 9.97 draws=178.0 clock=67 site=月盐浅洲

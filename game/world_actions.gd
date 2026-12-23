@@ -18,6 +18,33 @@ static func execute(g,op,who=""):
 	var s=g.s
 	var c=s.sea
 	if s.p.hp<=0: return result(false,"先恢复体力")
+	if op=="accept_sail":
+		if who not in s.sea.crew or not g.People.on_duty(g,who) or not g.guild.can_join(g,who): return result(false,"现在不便同行")
+		var f=s.folk[who]
+		if f.shore.ready<=s.clock or f.shore.partner!="": return result(false,"邀约已过期")
+		var old=s.duplicate(true)
+		if not g.guild.join(g,who,0.0,true): return result(false)
+		f.shore.ready=0.0
+		g.guild.remember(g,who,"accept_sail","旅人答应了我的书房提议","player",1)
+		var ok=g.commit(old,"","结伴去海底书房")
+		g.guild.refresh(g)
+		return result(ok,"一起去书房" if ok else "保存失败")
+	if op in ["first","second","sail"] and c.stage==7:
+		if not g.in_reach(Coast.at(op),2.4): return result(false,"靠近石刻")
+		if op=="sail" and (not s.done.has("rune_first") or not s.done.has("rune_second") or g.by_id("reef_mother").hp>0):
+			return result(false,"先拓下南北灯纹，再击退螯母")
+		var event_id="rune_"+op
+		if s.done.has(event_id): return result(false,"已录入旅行手记")
+		var old=s.duplicate(true)
+		var word={"first":"南灯纹 · 海雾藏着山泉的刻度","second":"北灯纹 · 灯火连向东方天仪","sail":"双灯纹合拢，潮水重归旧渠 · 干粮 +3"}[op]
+		if op=="sail": s.food+=3
+		var id=g.party.id(g)
+		if id!="" and g.party.together(g,5):
+			s.folk[id].xp+=1
+			g.guild.remember(g,id,"trace",word,"player",1)
+		var ok=g.commit(old,event_id,word)
+		if not ok: g.guild.refresh(g)
+		return result(ok,word if ok else "保存失败")
 	if op=="join":
 		if who not in g.guild.IDS or g.society.busy(g,who) or g.society.busy(g,"player"): return result(false)
 		return result(g.guild.join(g,who),"与"+g.guild.tag(who)+"结伴")

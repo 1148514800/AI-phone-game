@@ -1,0 +1,4 @@
+MLX 岫 ['salvage', 'lamps', 'relief', 'freight'] {"action":"salvage","say":"拓印沉书礁织谱，寻找母亲留下的织谱。"} {'prompt_tokens': 396, 'completion_tokens': 26} seconds 0.333
+MLX 涟青 ['freight', 'relief', 'salvage', 'lamps'] {"action":"salvage","say":"拓印沉书礁织谱，为渡口织户筹粮。"} {'prompt_tokens': 399, 'completion_tokens': 27} seconds 0.381
+MLX 砚灯 ['lamps', 'relief', 'salvage', 'freight'] {"action":"lamps","say":"比对双灯，回屋研究。"} {'prompt_tokens': 400, 'completion_tokens': 19} seconds 0.331
+MLX 晚禾 ['relief', 'lamps', 'freight', 'salvage'] {"action":"relief","say":"为渡口织户筹粮，确保十二户人家的生活。"} {'prompt_tokens': 401, 'completion_tokens': 24} seconds 0.381

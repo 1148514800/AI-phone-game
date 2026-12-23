@@ -308,8 +308,12 @@ func choose(g,id):
 	if (f.lost or f.get("retry_route",false)) and opts.size()>1: choice=opts.keys()[1]
 	if f.trust.get("mi",0)>0 and opts.has("forage") and g.s.folk.mi.mission=="forage" and g.s.folk.mi.jobs.size(): choice="forage"
 	choice=roam.local_choice(g,id,opts,choice)
+	var voyage=choice
 	choice=apprentice.local_choice(g,id,opts,choice)
 	choice=g.council.vocation.choose(g,id,opts,choice)
+	# Deferred long-term expeditions regain priority after two full seasons of local work.
+	if voyage in roam.MISSIONS and s.market.season>=2 and not f.rounds.has("east_trip") and f.trips>0 and not f.lost and not f.retry_route and actor(s,id).hp>=60 and s.careers[id].source=="本地":
+		choice=voyage
 	var say="我想"+roam.PROFILES[id][choice]+"，准备"+ROUTES[choice]+"。" if choice in roam.MISSIONS else ""
 	if choice in apprentice.ACTIONS: say=opts[choice]+"。"
 	if not accept(g,id,choice,say,"本地"): return

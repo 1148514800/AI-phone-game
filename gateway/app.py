@@ -131,11 +131,27 @@ def messages(ctx):
         system, content = SYSTEM, ctx.model_dump_json(exclude_unset=True)
     else:
         if ctx.status.get("shore") is True:
-            instruction = ("回应旅人message。闲聊选talk。按意愿接受同行选sail_with，改提书房选suggest，拒绝选decline。对方明确买行粮时才可卖给他，成交选ration。"
+            if ctx.kind == "field":
+                # Keep the actual alternatives and their estimated value together.
+                state = dict(ctx.status)
+                scores = state.pop("利弊评分", {})
+                if not isinstance(scores, dict):
+                    scores = {}
+                def benefit(k):
+                    value = scores.get(k)
+                    return value if type(value) is int and -200 <= value <= 200 else 0
+                choices = sorted(ctx.options, key=lambda k: -benefit(k))
+                data = {"name": ctx.name, "traits": ctx.traits, "status": state, "memories": ctx.memories,
+                        "goal": ctx.goal, "options": {k: ctx.options[k] for k in choices}}
+                return [{"role": "system", "content": JOURNEY_SYSTEM +
+                         "结合亲历、复盘与当前目标权衡候选计划。options按本人的价值取向和处境排序，仍可自主选择。"
+                         "遇到同伴邀请可同意或另作安排。只填所选计划的英文代号，用第一人称说具体打算和理由。"},
+                        {"role": "user", "content": json.dumps(data, ensure_ascii=False, separators=(",", ":"))}]
+            instruction = ("你是卖方，旅人是买方。先看message，按实际问题和记忆回答。闲聊选talk；愿意同行选sail_with，改邀书房选suggest；愿卖一份行粮选ration。只允许options内行为，也可拒绝。"
                            if ctx.kind == "chat" else
                            "先回顾复盘，再依性格和当前所需权衡利弊评分（越高越有利），可另做选择。收到同伴提议时独立答复。说出决定和理由。")
             return [{"role": "system", "content": JOURNEY_SYSTEM + instruction +
-                     '格式示例 {"action":"decline","say":"我要先顾好伤员。"} 只输出合法JSON，不加括号或解释。'},
+                     '回复格式 {"action":"选项英文代号","say":"你的回答"}。禁止任何多余字段。'},
                     {"role": "user", "content": ctx.model_dump_json(exclude_unset=True)}]
         social = ctx.kind == "field" and isinstance(ctx.status.get("negotiation"), dict)
         review = ctx.kind == "field" and isinstance(ctx.status.get("horizon"), dict)

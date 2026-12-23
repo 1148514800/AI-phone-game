@@ -1,0 +1,1 @@
+MLX 岫 ['agree', 'reserve'] {"action":"agree","say":"我愿意与晚禾同行，一起勘探潮灯，这样既能完成拓印任务，又能增进彼此的友谊。"} {'prompt_tokens': 478, 'completion_tokens': 35} seconds 0.641

@@ -25,7 +25,7 @@ func play():
 	old.clock=81.0
 	old.pack=["ore0"]
 	old.monsters=old.monsters.slice(0,18)
-	for key in ["econ","society","careers","study","reach","rules21","folk","market","garden","power","spell_cd","spell_total","missiles","effects","hunt","trip","story11","task_id","task_start","save_hint","skills","answered","ai_cool","retreat_armed","hunt_state"]:
+	for key in ["sea","roster","econ","society","careers","study","reach","rules21","folk","market","garden","power","spell_cd","spell_total","missiles","effects","hunt","trip","story11","task_id","task_start","save_hint","skills","answered","ai_cool","retreat_armed","hunt_state"]:
 		old.erase(key)
 	check(app.g.vault.write(old),"write schema 1 test snapshot")
 	app.queue_free()

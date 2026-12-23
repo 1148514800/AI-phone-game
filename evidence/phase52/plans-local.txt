@@ -1,0 +1,19 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+dispatch xiu 北灯熄灭，渡口等着下一艘盐船
+LOCAL xiu
+xiu motive=找回母亲留下的织谱 scores={ "salvage": 35, "lamps": 20, "freight": 13, "relief": 16 } preference=salvage choice=salvage why=循着母亲的旧帆找织谱 stops=["cache", "loom"]
+dispatch lian 北灯熄灭，渡口等着下一艘盐船
+LOCAL lian
+lian motive=让盐船不再空返 scores={ "salvage": 17, "lamps": 14, "freight": 34, "relief": 19 } preference=freight choice=freight why=盐栈余货3，手头4贝 stops=["pool", "trade", "port"]
+dispatch yan 北灯熄灭，渡口等着下一艘盐船
+LOCAL yan
+yan motive=教每条船用退潮术 scores={ "salvage": 20, "lamps": 35, "freight": 10, "relief": 22 } preference=lamps choice=lamps why=还需比对灯芯和刻度 stops=["first", "second", "loom"]
+dispatch wan 北灯熄灭，渡口等着下一艘盐船
+LOCAL wan
+wan motive=养活渡口的十二户人家 scores={ "salvage": 14, "lamps": 20, "freight": 19, "relief": 34 } preference=relief choice=relief why=十二户要开饭，火塘余粮2 stops=["pool", "trade", "well", "port"]
+xiu visits=10 lessons=["salvage 拓印沉书礁织谱告一段落，盐栈余3包", "lamps 比对双灯，回屋研究告一段落，该去休整", "recover 先去米汤摊补给告一段落，盐栈余5包", "tutor 在祭织屋教授退潮告一段落，盐栈余7包"] active=lamps work=[] position=(167.0061, 107.9072)
+lian visits=8 lessons=["freight 采盐后运往盐栈告一段落，盐栈余3包", "freight 采盐后运往盐栈告一段落，盐栈余7包"] active=lamps work=[] position=(159.8004, 113.9528)
+yan visits=13 lessons=["lamps 比对双灯，回屋研究告一段落，盐栈余3包", "lamps 比对双灯，回屋研究告一段落，盐栈余4包", "tutor 在祭织屋教授退潮告一段落，盐栈余5包", "tutor 在祭织屋教授退潮告一段落，盐栈余7包", "lamps 改道 · 受伤或体力不足"] active=recover work=[] position=(162.6604, 113.3345)
+wan visits=8 lessons=["relief 为渡口织户筹粮告一段落，盐栈余4包", "relief 为渡口织户筹粮告一段落，盐栈余6包"] active=lamps work=[] position=(160.468, 114.4205)
+real_selected=0 distinct=4 moved_and_restored=4 teaching=3 deliveries=4

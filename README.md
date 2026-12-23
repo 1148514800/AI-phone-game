@@ -1,14 +1,18 @@
 # 山外旅人 · 潮绫群岛
 
-Phase 5.1 · 0.5.1 · Android 横屏 · 2D 正式线 257b400 与 3D 实验线 b9ad6f6
+Phase 5.2 · 0.5.2 · Android 横屏 · 2D 正式线 codex/phase-5.2 与 3D 实验线 codex/phase-5.2-3d
 
-[开发与验收报告](docs/phase51-report.md) · [实测记录](evidence/phase51/) · [Android 构建](docs/android.md) · [网关部署](docs/gateway41.md) · [素材登记](docs/ninja.md) · [5.0 潮绫群岛](docs/phase50-report.md)
+[开发与验收报告](docs/phase52-report.md) · [实测记录](evidence/phase52/) · [Android 构建](docs/android.md) · [网关部署](docs/gateway41.md) · [素材登记](docs/ninja.md) · [5.0 潮绫群岛](docs/phase50-report.md)
+
+## 白帆来信
+
+船社的四位旅人有自己的行程。有人守灯，有人研究织谱，有人会离岛接运单。打开海图追踪他们，问问下一站，或约他们一起去沉书礁。完成家书和双灯后，留意船队发来的护航请求。
 
 ## 沉书礁的家书
 
 从公会翻到下一页，可以询问岫、涟青、砚灯和晚禾的打算。带队友到沉书礁击退刺鳗，在书房找到船员的信，再带一包多余的盐回月盐田寄信。独立的 3D 实验版从这段委托前的存档副本开始。
 
-[人物注册与模型实测](docs/architecture51.md) · [3D 操作与性能](docs/fusion51.md) · [存档与签名](docs/android.md)
+[人物注册与模型实测](docs/architecture52.md) · [3D 操作与性能](docs/fusion52.md) · [存档与签名](docs/android.md)
 
 ## 空船归港
 
@@ -24,12 +28,12 @@ Phase 5.1 · 0.5.1 · Android 横屏 · 2D 正式线 257b400 与 3D 实验线 b9
 
 新旅程可直接跳过引导。已经在路上的旅人可以从暂停菜单「重温序章与引导」，在独立练习中体验开头。退出后回到原旅程，不会带回练习奖励。主线、月弦遗迹、行商、队友与行会仍可自由探索。
 
-本地交付在 `dist/Phase5.1`。源码包不附 APK 或录像。单机可离线游玩，真实模型需配置可信的 HTTPS 游戏网关。
+本地交付在 `dist/Phase5.2`。源码包不附 APK 或录像。单机可离线游玩，真实模型需配置可信的 HTTPS 游戏网关。
 
 ## 工程
 
 - `game/coast.gd` 扩展地形，`sea.gd` 管理委托、区域战斗、贸易和存储，`sea_art.gd` 与 `sea_book.gd` 负责场景和海图。`tidefolk.gd` 管理岛民行动、研究、关系和轮值。
-- 独立 3D 工程在分支 `codex/phase-5.1-3d` 的 `sky/` 目录。运行 `python3 sky/prepare.py` 后打开 `tmp/white51/project.godot`。
+- 独立 3D 工程在分支 `codex/phase-5.2-3d` 的 `sky/` 目录。运行 `python3 sky/prepare.py` 后打开 `tmp/harbor52/project.godot`。
 
 - `game/first_path.gd` 处理序章、回水无声、过路问候与当前目的地，`game/dawn.gd` 绘制开场镜头、场景细节与引导界面。
 - `game/echo.gd` 和 `echo_art.gd` 处理四处遗迹、镜魇、月返、分粮与终章。`life41.gd` 将亲历与传闻、研究实践和行会关系带入人物下一次选择。
@@ -46,4 +50,4 @@ Phase 5.1 · 0.5.1 · Android 横屏 · 2D 正式线 257b400 与 3D 实验线 b9
 
 ## 本地运行
 
-在仓库根目录执行 `godot --path game --import` 后执行 `godot --path game`。回归与录制方法见[开发报告](docs/phase51-report.md)。旧版 `tools/verify.py` 包含 4.1 的验收路径，请勿用它覆盖历史证据。
+在仓库根目录执行 `godot --path game --import` 后执行 `godot --path game`。回归与录制方法见[开发报告](docs/phase52-report.md)。旧版 `tools/verify.py` 包含 4.1 的验收路径，请勿用它覆盖历史证据。

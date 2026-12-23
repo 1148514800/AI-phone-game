@@ -127,7 +127,6 @@ func dispatch(g,ai,start=""):
 
 func resolved(g,id,kind,ok):
 	current=""
-	if (kind=="field" and id!=vocation.reviewing and Intents.field(g,id)) or (kind=="chat" and Intents.chat(g,id)): return Intents.context(g,id,kind)
 	if kind=="field" and id==vocation.reviewing:
 		vocation.release(id)
 		g.guild.pending.erase(id)
@@ -289,6 +288,7 @@ func detail(g,id,kind,message):
 	var b=g.guild
 	var s=g.s
 	if id not in b.IDS: return {}
+	if (kind=="field" and id!=vocation.reviewing and Intents.field(g,id)) or (kind=="chat" and Intents.chat(g,id)): return Intents.context(g,id,kind,message)
 	if kind=="field" and id==vocation.reviewing: return vocation.context(g,id)
 	var occupied=g.tales.held(g,id)
 	if occupied and kind!="chat":
@@ -647,6 +647,7 @@ func local_chat(g,id,line):
 			var next_stop=b.LABEL[stage]
 			var voices={"shi":"走，去%s。我来探路。","mi":"我去%s，先看清路再动身。","wu":"我正赶去%s，可别抢先。","xia":"去%s，得亲眼确认。","tao":"下一站是%s，驿站得备好补给。"}
 			text=voices.get(id,"我正往%s去，等我回港再聊。")%next_stop
+			if stage=="meet": text="我正赶来和你会合。碰上你就好。"
 			if stage=="sleep": text="这一趟先歇脚。等会儿再动身。"
 			if stage=="report": text="我要回柜台交差，折枝驿见。"
 			if stage=="buy": text="先买好干粮，再"+b.ROUTES.get(f.mission,"出发")+"。"

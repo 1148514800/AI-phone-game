@@ -1,0 +1,5 @@
+MLX 涟青 ['talk'] {"action":"talk","say":"是的，我记住了那封家书。它提醒了我，我们必须找到新的出路，以避免盐船的空返。"} {'prompt_tokens': 419, 'completion_tokens': 38} seconds 0.711
+MLX 涟青 ['ration', 'talk'] {"action":"ration","say":"卖给旅人1份行粮，收1灯铢"} {'prompt_tokens': 480, 'completion_tokens': 21} seconds 0.446
+MLX 涟青 ['sail_with', 'suggest', 'talk'] {"action":"suggest","say":"让我们一起前往书房，那里可能有帮助。"} {'prompt_tokens': 527, 'completion_tokens': 19} seconds 0.462
+MLX 乌澈 ['claim', 'rally', 'teach_gale'] {"action":"rally","say":"感谢陶茵的提议，我们全队平分霜籽，这样既能保证驿站的饮水和药品，也能平衡各方资源。"]} {'prompt_tokens': 852, 'completion_tokens': 38} seconds 0.84
+WARNING:  gateway status=502 code=model_format elapsed_ms=844

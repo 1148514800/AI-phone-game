@@ -1,0 +1,5 @@
+MLX 岫 ['salvage', 'lamps', 'relief', 'freight'] {"action":"salvage","say":"拓印沉书礁织谱，个人收益预估 35 分"} {'prompt_tokens': 429, 'completion_tokens': 27} seconds 0.347
+MLX 涟青 ['freight', 'relief', 'salvage', 'lamps'] {"action":"trade","say":"我打算采盐后运往盐栈，预估个人收益34分。这样既能完成任务，也能增加个人收入。"]} {'prompt_tokens': 432, 'completion_tokens': 37} seconds 0.486
+WARNING:  gateway status=502 code=model_format elapsed_ms=494
+MLX 砚灯 ['lamps', 'relief', 'salvage', 'freight'] {"action":"lamps","say":"我打算比对双灯，回屋研究，预估收益35分。"} {'prompt_tokens': 433, 'completion_tokens': 28} seconds 0.438
+MLX 晚禾 ['relief', 'lamps', 'freight', 'salvage'] {"action":"relief","say":"为渡口织户筹粮，个人收益预估 34 分"} {'prompt_tokens': 434, 'completion_tokens': 26} seconds 0.453

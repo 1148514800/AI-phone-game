@@ -113,7 +113,7 @@ func reroute():
 func migration():
 	var g=game("prior")
 	var old=g.s.duplicate(true)
-	for key in ["society","econ","careers","folk","garden","market"]: old.erase(key)
+	for key in ["sea","roster","society","econ","careers","folk","garden","market"]: old.erase(key)
 	old.schema=2
 	old.monsters=old.monsters.filter(func(m):return not m.id in ["root","briar"])
 	old.skills=["fire","gale"]

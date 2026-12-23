@@ -1,0 +1,39 @@
+echo41_test-game PASS PASS echo41 checks=56 failed=0
+life41_test-game PASS PASS life41 checks=33 errors=0
+society40_test-game PASS PASS society40 checks=53 errors=0
+supply40_test-game PASS SUPPLY40 checks=37 failed=0
+vocation40_test-game PASS VOCATION40 pass=69 fail=0
+tales32_test-game PASS PASS tales32 checks=43 failed=0
+parley32_test-game PASS PARLEY32 pass=49 fail=0
+band32_test-game PASS BAND32 pass=49 fail=0
+study31_test-game PASS STUDY31 pass=57 fail=0
+elements31_test-game PASS ELEMENTS31 pass=54 fail=0
+apprentice31_test-game PASS APPRENTICE31 pass=49 fail=0
+facts31_test-game PASS FACTS31 pass=56 fail=0
+terrain30-game PASS terrain30 · 32 eastern points, 23 legacy points · 0 failures
+reach30_test-game PASS REACH30 pass=65 fail=0
+roam30_test-game PASS ROAM30 pass=42 fail=0
+relations231_test-game PASS RELATIONS231 pass=38 fail=0
+dispatch231_test-game PASS DISPATCH231 pass=27 fail=0
+party23_test-game PASS PARTY23 pass=92 fail=0
+phase23_test-game PASS PHASE23 pass=69 fail=0
+long_walk-game PASS PASS long route with supply stops
+phase22_test-game PASS PHASE22 pass=40 fail=0
+vault_test-game PASS PASS recovery, write rollback, proximity, exchange and replay
+expedition_test-game PASS TOTAL pass=97 fail=0
+combat_test-game PASS COMBAT pass=37 fail=0
+experience_test-game PASS EXPERIENCE pass=44 fail=0
+slot_test-game PASS SLOT failures=0
+guild_test-game PASS GUILD pass=43 fail=0
+chapter_test-game PASS CHAPTER pass=84 fail=0
+boss_test-game PASS BOSS pass=78 fail=0
+phase21_test-game PASS PHASE21 pass=39 fail=0
+network_test-game PASS Mock only, no live model. Failures: 0
+atlas_test-game PASS PASS Atlas navigation 20 passed 0 failed, graphics=false
+first42_test-game PASS FIRST42 failures=0
+sea50_test-game PASS SEA50 failures=0
+choices52-game PASS real_selected=0 distinct=4 moved_and_restored=4 teaching=3 deliveries=4
+shore52-game PASS SHORE52 failures=0
+world50-game PASS WORLD50 failures=0
+bridge51-game PASS BRIDGE51 errors=0
+Failed []
