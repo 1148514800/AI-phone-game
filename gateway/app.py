@@ -130,6 +130,13 @@ def messages(ctx):
     if not isinstance(ctx, JourneyContext):
         system, content = SYSTEM, ctx.model_dump_json(exclude_unset=True)
     else:
+        if ctx.status.get("shore") is True:
+            instruction = ("回应旅人message。闲聊选talk。按意愿接受同行选sail_with，改提书房选suggest，拒绝选decline。对方明确买行粮时才可卖给他，成交选ration。"
+                           if ctx.kind == "chat" else
+                           "先回顾复盘，再依性格和当前所需权衡利弊评分（越高越有利），可另做选择。收到同伴提议时独立答复。说出决定和理由。")
+            return [{"role": "system", "content": JOURNEY_SYSTEM + instruction +
+                     '格式示例 {"action":"decline","say":"我要先顾好伤员。"} 只输出合法JSON，不加括号或解释。'},
+                    {"role": "user", "content": ctx.model_dump_json(exclude_unset=True)}]
         social = ctx.kind == "field" and isinstance(ctx.status.get("negotiation"), dict)
         review = ctx.kind == "field" and isinstance(ctx.status.get("horizon"), dict)
         task = CAREER if review else NEGOTIATION if social else JOURNEY_TASK[ctx.kind]

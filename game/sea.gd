@@ -84,10 +84,36 @@ func nearby(g,rows):
 		var p=Coast.at(k)
 		if g.in_reach(p,2.4): rows.append(["sea_"+k,Coast.SITES[k][1],p])
 	for i in 4:
-		var person=s.sea.crew[i].identity
+		var person=s.sea.crew[i]
 		if not g.People.on_duty(g,person): continue
 		var p=s.folk[person].actor.pos
 		if g.in_reach(p,2.0): rows.append(["sea_talk"+str(i),Folk.CREW[i][0],p])
+
+func ally_tide(g,id,m):
+	var a=g.guild.actor(g.s,id)
+	if "tide" not in g.study.skills(g,id) or a.hp<=0 or a.cast>0 or a.cd>0 or a.get("tide_until",0)>g.s.clock: return false
+	if not m or m.hp<=0 or m.wet>0 or a.pos.distance_to(m.pos)>5.5 or not g.clear(a.pos,m.pos) or a.get("focus31",100)<18: return false
+	a.focus31=a.get("focus31",100.0)-18
+	a.tide_until=g.s.clock+6
+	a.cd=.65
+	a.cast=.32
+	m.wet=4.0
+	if not m.elite:
+		m.frozen=maxf(m.frozen,1.3)
+		m.warn=0.0
+		m.rush=0.0
+	if m.id=="reef_mother":
+		m.crack=g.s.clock+6.5
+		m.foam=0.0
+	center=a.pos
+	ring=g.s.clock+.75
+	if g.near(a.pos,12): g.sound.emit("spell_gale")
+	var f=g.s.folk[id]
+	if f.has("shore"): f.shore.uses+=1
+	g.study.practice(g,id,"tide")
+	g.guild.remember(g,id,"cast_tide","对"+g.guild.enemy_name(m)+"施展退潮，浸湿了目标")
+	g.save_next=true
+	return true
 
 func cast(g):
 	var s=g.s
@@ -147,7 +173,8 @@ func action(app,id):
 	if op=="next":
 		index=(index+1)%4
 		return true
-	if op in ["salt","read","sell","mail"]:
+	if op=="eat" and app.page=="sea_well": op="rest"
+	if op in ["salt","read","sell","mail","rest"]:
 		var response=g.Actions.execute(g,op)
 		if response.ok: app.show_page("")
 		else: app.toast(response.message,"")
@@ -173,15 +200,15 @@ func action(app,id):
 		folk.news(s,msg,true)
 	elif op=="friend":
 		var i=int(app.page.right(1))
-		var a=c.crew[i]
-		if not app.page.begins_with("sea_talk") or not g.in_reach(s.folk[a.identity].actor.pos,2.1) or s.food<=0: return true
+		var who=c.crew[i]
+		var a=s.folk[who].shore
+		if not g.People.on_duty(g,who) or not app.page.begins_with("sea_talk") or not g.in_reach(s.folk[who].actor.pos,2.1) or s.food<=0: return true
 		s.food-=1
-		a.bond+=1
-		g.guild.remember(g,a.identity,"share","旅人在路上分了我一份干粮","player",1)
+		a.shared+=1
+		g.guild.remember(g,who,"share","旅人在路上分了我一份干粮","player",1)
 		a.effort=5
-		folk.note(a,"旅人在路上分了我一份干粮")
-		msg=Folk.CREW[i][0]+"记住了你。"+("送你一包月盐。" if a.bond==2 else "下次一起听潮吧。")
-		if a.bond==2: c.salt+=1
+		msg=Folk.CREW[i][0]+"记住了你。"+("送你一包月盐。" if a.shared==2 else "下次一起听潮吧。")
+		if a.shared==2: c.salt+=1
 	else:
 		var k=app.page.trim_prefix("sea_")
 		if k not in Coast.SITES or not g.in_reach(Coast.at(k),2.4): return true
@@ -201,11 +228,6 @@ func action(app,id):
 			s.navigation="sea" if out else "story"
 			c.pin=""
 			msg="白帆靠岸 · 向东北去祭织屋" if out else "回到折枝驿"
-		elif op=="eat" and k=="well" and s.clock>=c.rest:
-			s.p.hp=100
-			s.energy=100.0
-			c.rest=s.clock+45
-			msg="热米汤暖了身子"
 		elif op=="begin" and k=="loom" and c.stage==0:
 			c.stage=2 if c.salt else 1
 			c.pin=""
@@ -257,7 +279,26 @@ static func valid(s):
 		if i not in [0,1,2,3]: return false
 	for h in c.homes:
 		if not h is Dictionary or not h.has_all(["craft","store","port","work","trained"]) or not h.trained is bool or not h.work is int or not h.store is int or h.port not in [0,1,2,3,4] or h.craft not in [0,1,2]: return false
+	if c.has("shell_total"):
+		if c.crew!=preload("res://registry.gd").ISLAND or not c.get("shell_bank") is int or c.shell_bank<0 or not s.get("folk") is Dictionary: return false
+		for who in c.crew:
+			if not s.folk.get(who) is Dictionary: return false
+			var f=s.folk[who]
+			if not f.get("shells") is int or f.shells<0 or not f.get("shore") is Dictionary: return false
+			var a=f.shore
+			if a.get("dest") not in Coast.SITES or not a.get("steps") is Array or a.steps.size()>6 or not a.steps.all(func(x):return x in Coast.SITES): return false
+			if not a.get("clues") is Array or not a.get("past") is Array or a.past.size()>6: return false
+			if not a.past.all(func(row):return row is String): return false
+			for k in ["aim","job","partner","offer","why"]:
+				if not a.get(k) is String: return false
+			if a.partner not in c.crew+[""] or a.offer not in c.crew+[""]: return false
+			for k in ["shared","visits","salt","effort","fails","plans","offers","uses"]:
+				if not a.get(k) is int: return false
+			for k in ["review","ready","until","wait"]:
+				if not a.get(k) is float or not is_finite(a[k]): return false
+		if preload("res://people.gd").shell_total(s)!=c.shell_total: return false
 	for i in c.crew.size():
+		if c.has("shell_total"): break
 		var a=c.crew[i]
 		if not a is Dictionary or a.get("identity",preload("res://registry.gd").ISLAND[i])!=preload("res://registry.gd").ISLAND[i]: return false
 		if not a is Dictionary or not a.has_all(["pos","dest","level","job","memory","clues","skill","coin","trust","bond","salt","effort","wait","visits","wins"]): return false

@@ -733,7 +733,6 @@ func tick(dt,dir,attack):
 	tales.tick(self,dt)
 	council.vocation.tick(self)
 	guild.tick(self,dt)
-	for a in s.sea.crew: a.pos=s.folk[a.identity].actor.pos
 	if s.joined and s.p.hp>0: companion(dt)
 	combat.tick(self,dt)
 	for m in s.monsters: hostile(m,dt)

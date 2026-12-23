@@ -127,8 +127,8 @@ static func paint(l):
 		var v=l.g.sea.folk.resident_pos(h,i)
 		if l.bounds.has_point(v) and map.open(v) and i%3==s.sea.turns%3: person(l,v*16,i%4,false)
 	for i in 4:
-		var a=s.sea.crew[i]
-		if l.g.People.on_duty(l.g,a.identity) and l.bounds.has_point(a.pos): person(l,(a.pos*16).round(),i,true)
+		var a=s.folk[s.sea.crew[i]].actor
+		if l.g.People.on_duty(l.g,s.sea.crew[i]) and l.bounds.has_point(a.pos): person(l,(a.pos*16).round(),i,true)
 
 static func person(l,p,i,named):
 	var col=[Color("207d93"),RED,Color("544079"),Color("348868")][i]

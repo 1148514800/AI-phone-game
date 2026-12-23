@@ -132,7 +132,7 @@ func state(g,id):
 	if g.council.blocked(g,id) and f.jobs.is_empty(): return "暂不出发"
 	if pending.has(id): return "考虑路线"
 	if id in g.People.R.ISLAND and g.People.on_duty(g,id):
-		var a=g.s.sea.crew[g.People.R.ISLAND.find(id)]
+		var a=f.shore
 		return a.job+" · "+g.sea.Coast.SITES[a.dest][1]
 	if f.jobs.is_empty(): return "暂不出发" if f.last=="decline" else "驿站休整"
 	var task=f.jobs[0]
@@ -832,7 +832,7 @@ func pass_offer(g,id,offer):
 	if ok: g.radio.dismiss_invite(id)
 	return ok
 
-func join(g,id,offer=0.0):
+func join(g,id,offer=0.0,defer_save=false):
 	if not can_join(g,id): return false
 	var s=g.s
 	var f=s.folk[id]
@@ -847,6 +847,9 @@ func join(g,id,offer=0.0):
 	var follow=f.jobs.is_empty()
 	s.market.track="" if follow else id
 	remember(g,id,"join","应邀和旅人同行" if follow else "旅人加入，约好一起回驿","player")
+	if defer_save:
+		refresh(g)
+		return true
 	var ok=g.commit(old,"","与"+tag(id)+"结伴 · "+("一起出发" if follow else "跟上队伍，一起回驿"))
 	refresh(g)
 	if ok:
