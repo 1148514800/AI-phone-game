@@ -17,7 +17,7 @@ var paths={}
 var next=0.0
 var greeting=""
 var until=0.0
-var last_meet=-1
+var last_meet=""
 var progress=0.0
 
 func seed(s):
@@ -39,136 +39,125 @@ func news(s,line,important=false):
 		c.headline=line
 		c.news_at=s.clock
 
-func note(a,line):
-	a.memory.push_front(line)
-	if a.memory.size()>6: a.memory.pop_back()
+const Plan=preload("res://intentions.gd")
 
-func route(g,a):
-	var p=Vector2i(a.pos.round())
-	var end=Vector2i(Coast.at(a.dest))
-	if not paths.has([p,end]):
-		var route_=g.map.nav.get_id_path(p,end)
-		if route_.size()<2: return Vector2(end)
-		for i in route_.size()-1: paths[[route_[i],end]]=Vector2(route_[i+1])
-	return paths[[p,end]]
+func step(g,f,seconds):
+	var a=f.actor
+	var target=Coast.at(f.shore.dest)
+	var budget=seconds*2.65
+	while budget>.001 and a.pos.distance_to(target)>.35:
+		var dir=g.map.step_to(a.pos,target)
+		var stride=minf(.34,budget)
+		g.move(a,dir,stride)
+		budget-=stride
+	return a.pos.distance_to(target)<=.36
 
-func step(g,a,seconds):
-	var budget=seconds*2.15
-	var target=Coast.at(a.dest)
-	while budget>0.001 and a.pos.distance_to(target)>0.1:
-		var q=route(g,a)
-		var dist=a.pos.distance_to(q)
-		if dist<0.001: break
-		a.pos=a.pos.move_toward(q,budget)
-		budget-=dist
-	return a.pos.distance_to(target)<=0.1
-
-func meet(s,i,j):
-	var c=s.sea
-	var a=c.crew[i]
-	var b=c.crew[j]
-	if a.pos.distance_to(b.pos)>4: return
-	if a.dest==b.dest and a.dest=="trade" and c.stock>12:
-		a.trust[j]=maxi(-5,a.trust[j]-2)
-		b.trust[i]=maxi(-5,b.trust[i]-1)
-		note(a,"和"+CREW[j][0]+"抢一桩生意，闹了别扭")
-		return
-	a.trust[j]=mini(12,a.trust[j]+1)
-	b.trust[i]=mini(12,b.trust[i]+1)
-	for key in a.clues:
-		if key not in b.clues:
-			b.clues.append(key)
-			note(b,"从"+CREW[i][0]+"听说了"+key)
-	if a.skill and not b.skill and b.clues.size()>=1:
-		b.skill=true
-		c.lessons+=1
-		news(s,CREW[i][0]+"把退潮术教给了"+CREW[j][0],true)
-	if a.trust[j]>=2 and a.coin>=1 and b.coin>=1 and (i not in c.club or j not in c.club):
-		for v in [i,j]:
-			if v not in c.club:
-				c.club.append(v)
-				c.crew[v].coin-=1
-				c.fund+=1
-		if c.name=="": c.name=["白帆社","循灯会","盐舟盟"][(s.reach.seed+i)%3]
-		news(s,CREW[i][0]+"与"+CREW[j][0]+"共挂"+c.name+"的帆",true)
-
-func arrive(g,i):
+func meet(g,id,peer):
 	var s=g.s
 	var c=s.sea
-	var a=c.crew[i]
-	var id=CREW[i][0]
+	var f=s.folk[id]
+	var p=s.folk[peer]
+	if not g.People.on_duty(g,id) or not g.People.on_duty(g,peer): return
+	if f.actor.pos.distance_to(p.actor.pos)>4 or not g.clear(f.actor.pos,p.actor.pos): return
+	for clue in f.shore.clues:
+		if clue not in p.shore.clues:
+			p.shore.clues.append(clue)
+			g.guild.remember(g,peer,"clue","从"+Plan.R.CAST[id]+"听说了"+clue,id,1)
+	if "tide" in f.study.skills and p.shore.clues and g.study.learn(g,peer,"tide"):
+		c.lessons+=1
+		g.guild.remember(g,peer,"lesson","学会了退潮",id,1)
+		g.guild.remember(g,id,"teach","教会"+Plan.R.CAST[peer]+"退潮",peer,1)
+		news(s,Plan.R.CAST[id]+"把退潮术教给"+Plan.R.CAST[peer],true)
+	if f.shore.partner==peer and p.shore.partner==id and f.shore.dest==p.shore.dest:
+		g.guild.remember(g,id,"joint","和"+Plan.R.CAST[peer]+"合校"+Coast.SITES[f.shore.dest][1],peer,1)
+		g.guild.remember(g,peer,"joint","共同核对潮纹",id,1)
+	if f.trust.get(peer,0)>=2 and p.trust.get(id,0)>=0 and f.shells>0 and p.shells>0:
+		for who in [id,peer]:
+			var idx=c.crew.find(who)
+			if idx not in c.club:
+				if c.name=="": c.name=["白帆社","循灯会","盐舟盟"][(s.reach.seed+idx)%3]
+				c.club.append(idx)
+				s.folk[who].shells-=1
+				c.fund+=1
+				news(s,Plan.R.CAST[who]+"合资加入"+c.name,true)
+
+func decide(g,id):
+	var choice=Plan.favorite(Plan.rank(g,id))
+	Plan.change(g,id,choice,Plan.reason(g,id,choice))
+
+func arrive(g,id):
+	var s=g.s
+	var c=s.sea
+	var f=s.folk[id]
+	var a=f.shore
 	var where=a.dest
+	var who=Plan.R.CAST[id]
 	a.visits+=1
 	c.visits+=1
-	a.wait=s.clock+3.0+(i%3)
-	var roll=posmod(hash([s.reach.seed,a.visits,i,where,c.stock,a.job]),13)
-	var season=weather(s)
-	if season==2 and where in ["first","second","pool","trade"]: a.wait+=5
-	if where in ["first","cache","second"]:
+	a.wait=s.clock+1.8
+	for k in c.crew:
+		if k!=id: meet(g,id,k)
+	if where in Plan.CLUE:
 		a.effort-=1
-		var beast=PREY[roll%3]
 		c.fights+=1
-		if roll<(4 if season==2 else 2) and not a.skill:
-			note(a,"避开了"+beast+"，先去补给")
-			a.dest="well"
+		if weather(s)==2 and "tide" not in f.study.skills and a.partner=="" and a.effort<=1:
+			Plan.fail(g,id,"海雾太浓，单独探礁危险")
 			return
-		a.wins+=1
-		a.level=mini(9,a.level+1)
-		var clue={"first":"空心灯芯","second":"双潮刻度","cache":"盐封织谱"}[where]
+		var clue=Plan.CLUE[where]
 		if clue not in a.clues:
 			a.clues.append(clue)
+			f.xp+=1
 			if clue not in c.known:
-				c.known[clue]=i
-				news(s,id+"在"+Coast.SITES[where][1]+"发现"+clue,true)
-			note(a,"越过"+beast+"，拓下"+clue)
-		else: note(a,"巡礁时驱走了"+beast)
-		a.dest="loom"
+				c.known[clue]=c.crew.find(id)
+				news(s,who+"在"+Coast.SITES[where][1]+"发现"+clue,true)
+			g.guild.remember(g,id,"clue","拓下"+clue)
 	elif where=="pool":
-		a.salt=2 if s.reach.flow!="" or c.ending=="fleet" or i==1 else 1
+		a.salt=2 if s.reach.flow!="" or c.ending=="fleet" or Plan.R.VALUES[id].trade>=8 else 1
 		a.effort-=1
-		a.dest="trade"
-	elif where=="trade":
-		if a.salt:
-			c.ships+=1
-			c.stock=mini(24,c.stock+a.salt)
-			var earned=a.salt+int(season==3)
-			a.coin+=earned
-			note(a,"给灯河送盐，入账%d贝"%earned)
-			if i in c.club and a.coin>12:
-				a.coin-=4
-				c.fund+=4
-			a.salt=0
-			# Salt must be cured for a full three minutes before it reaches the camp.
-			if c.ships%6==0 and s.clock>=180:
-				s.camp_stock=mini(5,s.camp_stock+1) if s.camp_stock<5 else s.camp_stock
-				news(s,"灯河用海盐腌了路粮，送去山间火塘")
-		a.dest="loom"
+	elif where=="trade" and a.salt>0:
+		var earned=a.salt+int(weather(s)==3)
+		if c.shell_bank<earned:
+			Plan.fail(g,id,"盐栈周转金不足，留货")
+			return
+		c.ships+=1
+		c.stock=mini(24,c.stock+a.salt)
+		c.shell_bank-=earned
+		f.shells+=earned
+		a.salt=0
+		g.guild.remember(g,id,"salt","给灯河送盐，入账%d贝"%earned)
+		if c.crew.find(id) in c.club and f.shells>12:
+			f.shells-=4
+			c.fund+=4
+		if c.ships%6==0 and s.clock>=180 and s.camp_stock<5:
+			s.camp_stock+=1
+			news(s,"灯河用海盐腌了路粮，送去山间火塘")
+	elif where=="loom" and a.clues:
+		if (a.clues.size()>1 or Plan.R.VALUES[id].study>=8 or c.ending=="school") and g.study.learn(g,id,"tide"):
+			g.guild.remember(g,id,"learn","从拓印中复原退潮术")
+			news(s,who+"在祭织屋复原退潮术",true)
+		if "tide" in f.study.skills and a.clues.size()>=2: g.study.study_hint(g,id,"tide")
+	elif where=="well":
+		a.effort=4
+		if f.shells>0:
+			f.shells-=1
+			c.shell_bank+=1
+			f.actor.hp=mini(90,f.actor.hp+32)
+			if a.aim=="relief":
+				var h=c.homes.reduce(func(x,y):return x if x.store<y.store else y)
+				h.store=mini(6,h.store+2)
+				g.guild.remember(g,id,"help","给余粮最少的织户送了米汤")
+	if a.steps:
+		a.dest=a.steps.pop_front()
 	else:
-		if where=="loom" and a.clues and not a.skill and (a.clues.size()>1 or i==2 or c.ending=="school"):
-			a.skill=true
-			note(a,"从拓印中复原退潮术")
-			news(s,id+"在祭织屋复原了退潮术",true)
-		if where=="well":
-			a.effort=4
-			if a.coin>0: a.coin-=1
-		if a.effort<=0: a.dest="well"
-		elif a.coin<2 or (season==3 and roll<8) or (i==1 and roll<8) or (c.stock<4 and roll<7): a.dest="pool"
-		elif i==0 and "盐封织谱" not in a.clues: a.dest="cache"
-		elif season==2 and not a.skill and where!="loom": a.dest="loom"
-		elif i==3 and season==1 and where!="port": a.dest="port"
-		elif a.visits%3==0 and where!="port": a.dest="port"
-		else: a.dest=["cache","first","second"][(roll+i+(1 if a.skill else 0))%3]
-	for j in CREW.size():
-		if j!=i: meet(s,i,j)
-	if a.visits>=6 and a.job==CREW[i][3] and (a.skill or a.coin>=7 or i in c.club):
-		var career=ROLES[1 if a.coin>=8 else (3 if a.skill and c.ending=="school" else (roll+i)%4)]
-		a.job=career
-		note(a,"换了行当，如今是"+career)
-		news(s,id+"改行当了"+career,true)
-	if a.job=="盐栈掌柜" and where=="loom" and a.effort>0 and c.stock<16: a.dest="pool"
-	if a.job=="领航员" and where=="port" and a.effort>0: a.dest="second"
-	if a.job=="守灯师" and where=="loom" and a.effort>0 and roll<5: a.dest="first"
-	if a.job=="教习" and where=="port": a.dest="loom"
+		if a.aim!="":
+			var line=Plan.LABEL.get(a.aim,a.aim)+"告一段落，"+("该去休整" if a.effort<=0 else "盐栈余%d包"%c.stock)
+			Plan.recall(a,a.aim+" "+line)
+			g.guild.remember(g,id,"review",line)
+			a.partner=""
+			a.aim=""
+			a.review=s.clock
+		a.wait=s.clock+2.5
+
 
 func shift(g):
 	var s=g.s
@@ -178,18 +167,20 @@ func shift(g):
 		var w=weather(s)
 		var reports=["海路平稳，船队按时归航","季风带来漂木，领航员加紧巡灯","海雾封航，商船晚归","盐荒，灯河盐价上涨"]
 		news(s,reports[w])
-		for i in 4:
-			var a=c.crew[i]
-			for j in 4:
-				if a.trust[j]>0: a.trust[j]=maxi(0,a.trust[j]-2)
-			if c.turns%12==0 and a.skill and i in c.club:
-				var job="教习" if c.ending=="school" and i==2 else ROLES[3 if w==0 and i==2 else (w+i)%3]
+		for i in c.club:
+			var id=c.crew[i]
+			if not g.People.on_duty(g,id): continue
+			var f=s.folk[id]
+			var a=f.shore
+			if c.turns%12==0 and "tide" in f.study.skills:
+				var job="教习" if c.ending=="school" and id=="yan" else ("盐栈掌柜" if a.salt else ("领航员" if a.aim=="salvage" else "守灯师"))
 				if job!=a.job:
 					a.job=job
-					note(a,WEATHER[w]+"，应船社之邀改任"+job)
-					news(s,CREW[i][0]+"换了行当，改任"+job)
+					g.guild.remember(g,id,"work",WEATHER[w]+"，应船社之邀改任"+job)
+					news(s,CREW[i][0]+"改任"+job)
 		if c.fund>=5:
 			c.fund-=5
+			c.shell_bank+=5
 			c.stock=mini(24,c.stock+3)
 			news(s,c.name+"出资修复浮标，三包盐平安到港",true)
 	if c.ending=="school" and c.pupils<12 and c.turns%2==0:
@@ -208,13 +199,16 @@ func shift(g):
 	if c.pupils>=6 and c.turns%6==0: s.market.medicine=mini(6,s.market.medicine+1) if s.market.medicine<6 else s.market.medicine
 	if c.turns%4==0 and c.fund>0 and c.club:
 		var k=c.club[c.turns/4%c.club.size()]
-		c.fund-=1
-		c.crew[k].coin+=1
-		note(c.crew[k],"收到船社出海补贴")
+		var id=c.crew[k]
+		if g.People.on_duty(g,id):
+			c.fund-=1
+			s.folk[id].shells+=1
+			g.guild.remember(g,id,"fund","收到船社出海补贴")
 	if c.turns%5==0 and c.club.size()>1 and c.fund==0:
 		for k in c.club:
-			if c.crew[k].coin>=3:
-				c.crew[k].coin-=1
+			var id=c.crew[k]
+			if g.People.on_duty(g,id) and s.folk[id].shells>=3:
+				s.folk[id].shells-=1
 				c.fund+=1
 
 	for h in c.homes: g.People.act(g,h.identity,"work")
@@ -231,18 +225,23 @@ func tick(g):
 	var elapsed=clampf(s.clock-progress,0,1.5)
 	next=s.clock+period
 	progress=s.clock
-	for i in c.crew.size():
-		var a=c.crew[i]
-		var id=a.identity
-		var f=s.folk[id]
-		a.pos=f.actor.pos
+	for id in c.crew:
 		if not g.People.on_duty(g,id): continue
-		if s.clock>=a.wait and step(g,a,elapsed): arrive(g,i)
-		f.actor.pos=a.pos
-		g.People.relay(g,i)
-		if near and s.clock>=until+6 and a.pos.distance_to(s.p.pos)<3 and (last_meet!=i or s.clock>until+42):
-			last_meet=i
-			greeting=CREW[i][0]+"  ·  "+("又见面了！" if a.bond>0 else "")+("我得去"+Coast.SITES[a.dest][1]+"。" if a.visits else CREW[i][5])
+		var f=s.folk[id]
+		var a=f.shore
+		if a.offer!="" and (not g.People.on_duty(g,a.offer) or s.folk[a.offer].shore.until<s.clock or s.folk[a.offer].shore.partner!=id): a.offer=""
+		if a.partner!="" and (s.clock>a.until or not g.People.on_duty(g,a.partner)): a.partner=""
+		if s.clock<a.wait: continue
+		if a.offer!="" or a.aim=="":
+			decide(g,id)
+			continue
+		if (a.effort<0 or f.actor.hp<32) and a.aim!="recover" and a.dest!="well":
+			Plan.fail(g,id,"受伤或体力不足")
+			continue
+		if step(g,f,elapsed): arrive(g,id)
+		if near and s.clock>=until+6 and f.actor.pos.distance_to(s.p.pos)<3 and (last_meet!=id or s.clock>until+42):
+			last_meet=id
+			greeting=Plan.R.CAST[id]+"  ·  "+a.why+"，去"+Coast.SITES[a.dest][1]+"。"
 			until=s.clock+4
 
 func resident_pos(h,i):

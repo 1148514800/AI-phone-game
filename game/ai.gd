@@ -492,6 +492,11 @@ func invalid_reason(g,r):
 		# Ordinary speech has no authority over the route. The same conversation
 		# can survive a task completing, but never a newer reply or another world.
 		var prior=pending.context.status
+		if prior.get("shore",false)!=live.status.get("shore",false): return "action_changed"
+		if prior.get("shore",false):
+			for k in ["同伴提议","与旅人结伴","随身盐","灯铢","食物"]:
+				if live.status.get(k)!=prior.get(k): return "facts_changed"
+			if r.action=="ration" and pending.context.message.strip_edges() not in ["买一份行粮","我想买一份行粮","一灯铢买一份行粮"]: return "invalid_action"
 		# A strategic decision cannot fall through to an unrelated field
 		# refusal or apply to a new career cycle after a delayed response.
 		if prior.has("horizon") or live.status.has("horizon"):

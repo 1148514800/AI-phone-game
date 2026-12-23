@@ -12,18 +12,19 @@ assert len(set(r["name"] for r in rows)) == len(ids)
 base = [r["id"] for r in rows if r.get("legacy")]
 isles = sorted((r for r in rows if "crew" in r), key=lambda r:r["crew"])
 assert [r["crew"] for r in isles] == list(range(len(isles)))
-fields = "spell career special banner routes tool interests gear purpose color face"
+fields = "values spell career special banner routes tool interests gear purpose color face"
 maps = {f:{} for f in fields.split()}
 people = {}
 for r in rows:
     key = r["id"]
     x,y = r["home"]
-    defaults = dict(spell="fire", career="venture", special="ore", banner=r["name"]+"社",
+    defaults = dict(values={"explore":5,"study":5,"trade":5,"care":5},spell="fire", career="venture", special="ore", banner=r["name"]+"社",
         routes={"east_pump":r["goal"]}, tool=r["weapon"], purpose=r["goal"],
         interests=["fire","bolt","spike","gale","quake"], gear=["guard","lens","trail","shell"],
         color="9ee5ed", face="shi")
     for f in maps:
         maps[f][key] = r.get(f, defaults[f])
+    assert all(type(maps["values"][key][k]) is int and 0<=maps["values"][key][k]<=10 for k in defaults["values"])
     assert maps["face"][key] in base
     assert maps["career"][key] in ("research","venture","trade")
     assert maps["spell"][key] in maps["interests"][key]

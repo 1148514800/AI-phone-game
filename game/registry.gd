@@ -5,6 +5,7 @@ const OWNERS=["shi","mi","wu","xia","tao","xiu","lian","yan","wan","player"]
 const LEGACY=["shi","mi","wu","xia","tao"]
 const ISLAND=["xiu","lian","yan","wan"]
 const CAST={"shi":"石遥","mi":"弥朔","wu":"乌澈","xia":"夏芒","tao":"陶茵","xiu":"岫","lian":"涟青","yan":"砚灯","wan":"晚禾"}
+const VALUES={"shi":{"explore":7,"study":5,"trade":2,"care":6},"mi":{"explore":6,"study":9,"trade":2,"care":4},"wu":{"explore":9,"study":5,"trade":4,"care":4},"xia":{"explore":6,"study":3,"trade":4,"care":10},"tao":{"explore":3,"study":4,"trade":7,"care":10},"xiu":{"explore":10,"study":5,"trade":3,"care":4},"lian":{"explore":4,"study":3,"trade":10,"care":5},"yan":{"explore":5,"study":10,"trade":2,"care":6},"wan":{"explore":3,"study":5,"trade":5,"care":10}}
 const SPELL={"shi":"quake","mi":"spike","wu":"gale","xia":"spike","tao":"fire","xiu":"gale","lian":"bolt","yan":"spike","wan":"fire"}
 const CAREER={"shi":"venture","mi":"research","wu":"venture","xia":"research","tao":"trade","xiu":"venture","lian":"trade","yan":"research","wan":"trade"}
 const SPECIAL={"shi":"ore","mi":"meal","wu":"ore","xia":"book","tao":"meal","xiu":"ore","lian":"meal","yan":"book","wan":"meal"}

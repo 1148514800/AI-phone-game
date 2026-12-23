@@ -39,7 +39,13 @@
       "lens"
     ],
     "purpose": "把采药路上的拦路兽逼退",
-    "color": "aee3a0"
+    "color": "aee3a0",
+    "values": {
+      "explore": 7,
+      "study": 5,
+      "trade": 2,
+      "care": 6
+    }
   },
   {
     "id": "mi",
@@ -79,7 +85,13 @@
       "shell"
     ],
     "purpose": "护住雪园的幼苗",
-    "color": "ffc0a2"
+    "color": "ffc0a2",
+    "values": {
+      "explore": 6,
+      "study": 9,
+      "trade": 2,
+      "care": 4
+    }
   },
   {
     "id": "wu",
@@ -119,7 +131,13 @@
       "guard"
     ],
     "purpose": "在别人之前抢到稀有物资",
-    "color": "a5cfff"
+    "color": "a5cfff",
+    "values": {
+      "explore": 9,
+      "study": 5,
+      "trade": 4,
+      "care": 4
+    }
   },
   {
     "id": "xia",
@@ -161,7 +179,13 @@
       "shell"
     ],
     "purpose": "弄清水闸和地底刻纹的联系",
-    "color": "72e8c9"
+    "color": "72e8c9",
+    "values": {
+      "explore": 6,
+      "study": 3,
+      "trade": 4,
+      "care": 10
+    }
   },
   {
     "id": "tao",
@@ -203,7 +227,13 @@
       "arc"
     ],
     "purpose": "守住驿站的补给线",
-    "color": "ffc977"
+    "color": "ffc977",
+    "values": {
+      "explore": 3,
+      "study": 4,
+      "trade": 7,
+      "care": 10
+    }
   },
   {
     "id": "xiu",
@@ -226,7 +256,13 @@
       "east_cache": "找回母亲留下的织谱",
       "east_pump": "看懂风轮与潮水的关系"
     },
-    "special": "ore"
+    "special": "ore",
+    "values": {
+      "explore": 10,
+      "study": 5,
+      "trade": 3,
+      "care": 4
+    }
   },
   {
     "id": "lian",
@@ -249,7 +285,13 @@
       "east_inn": "让盐船不再空返",
       "east_pump": "看懂风轮与潮水的关系"
     },
-    "special": "meal"
+    "special": "meal",
+    "values": {
+      "explore": 4,
+      "study": 3,
+      "trade": 10,
+      "care": 5
+    }
   },
   {
     "id": "yan",
@@ -272,7 +314,13 @@
       "east_echo": "教每条船用退潮术",
       "east_pump": "看懂风轮与潮水的关系"
     },
-    "special": "book"
+    "special": "book",
+    "values": {
+      "explore": 5,
+      "study": 10,
+      "trade": 2,
+      "care": 6
+    }
   },
   {
     "id": "wan",
@@ -295,6 +343,12 @@
       "east_wax": "养活渡口的十二户人家",
       "east_pump": "看懂风轮与潮水的关系"
     },
-    "special": "meal"
+    "special": "meal",
+    "values": {
+      "explore": 3,
+      "study": 5,
+      "trade": 5,
+      "care": 10
+    }
   }
 ]

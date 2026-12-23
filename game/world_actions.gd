@@ -26,6 +26,15 @@ static func execute(g,op,who=""):
 		if s.roll>0 or s.p.cd>0: return result(false)
 		g.slash(s.p,true)
 		return result(s.p.cd>0)
+	if op=="rest":
+		if not g.in_reach(Coast.at("well"),2.4) or c.rest>s.clock: return result(false,"米汤还在煮，稍后再来")
+		var old=s.duplicate(true)
+		s.p.hp=100
+		s.energy=100.0
+		c.rest=s.clock+45
+		var ok=g.commit(old,"","热米汤暖了身子")
+		if not ok: g.guild.refresh(g)
+		return result(ok,"热米汤暖了身子" if ok else "保存失败")
 	if op not in ["read","sell","mail","salt"]: return result(false)
 	var site={"read":"cache","sell":"trade","mail":"pool","salt":"pool"}[op]
 	if not g.in_reach(Coast.at(site),2.4): return result(false,"再靠近一些")

@@ -31,7 +31,7 @@ static func copy(g,id):
 			return ["岛上来信   /   第 %d 页"%(1+r.history/5),rows,[["较早","sea_older"],BACK,["较新","sea_newer"]]]
 		"crew":
 			var i=r.index
-			var a=c.crew[i]
+			var a=g.People.island(s,i)
 			var t=F.CREW[i]
 			var j=a.trust.find(a.trust.max())
 			var loc=g.map.area(s.folk[a.identity].actor.pos) if not g.People.on_duty(g,a.identity) else C.SITES[a.dest][1]
@@ -63,7 +63,7 @@ static func copy(g,id):
 		"busy": return ["暂时办不到",["上船前先脱离战斗、结束运单和小队任务，等同行者靠岸。","若盐栈拨款不足，等新的货款入账后再来。"],[CLOSE]]
 	if op.begins_with("talk"):
 		var i=int(op.right(1))
-		var a=c.crew[i]
+		var a=g.People.island(s,i)
 		var t=F.CREW[i]
 		return [t[0]+"   /   "+a.job,[t[5],"我想"+t[2]+"。",("上回，"+a.memory[0]+"。" if a.memory else "等我跑完这一趟，再来跟你讲。"),"正往"+C.SITES[a.dest][1]+"   ·   一同歇脚 %d 次"%a.bond],[CLOSE,["商量同行","folk_"+a.identity,1]]+([["分一份干粮","sea_friend",1]] if s.food>0 else [])]
 	return ["潮声",[],[CLOSE]]

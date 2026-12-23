@@ -254,7 +254,9 @@ func cast(g,id,m):
 	var pick=""
 	var dist=a.pos.distance_to(m.pos)
 	var energy=a.get("focus31",100.0)
+	if "tide" in d.skills and g.sea.ally_tide(g,id,m): return true
 	for skill in d.skills:
+		if skill=="tide": continue
 		if dist>g.combat.REACH[skill] or energy<g.combat.cost(g,skill,id): continue
 		if skill==m.get("resist",""): continue
 		var score=12-INTERESTS[id].find(skill)

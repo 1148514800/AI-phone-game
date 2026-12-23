@@ -1,23 +1,32 @@
 extends RefCounted
 const R=preload("res://registry.gd")
-# The old crew array retains sea occupations and salt balances. Guild bodies
-# own movement during combat, contracts, expeditions and follow orders.
+# Sea contains ordered IDs only. Migration consumes legacy crew records once.
 static func setup(g):
 	var s=g.s
+	var c=s.sea
 	for i in R.ISLAND.size():
 		var id=R.ISLAND[i]
-		var a=s.sea.crew[i]
+		var a=c.crew[i]
 		var f=s.folk[id]
+		if a is String: continue
 		if not a.has("identity"):
-			a.identity=id
 			f.actor.pos=a.pos
 			f.xp+=a.wins
 			f.trust.player=clampi(a.bond,0,9)
 			for j in R.ISLAND.size():
 				if j!=i: f.trust[R.ISLAND[j]]=clampi(a.trust[j],-9,9)
-			for j in range(a.memory.size()-1,-1,-1):
-				g.guild.remember(g,id,"tide",a.memory[j])
-		a.merge({"last_note":a.memory.front() if a.memory else "","previous":a.trust.duplicate()})
+		for j in range(a.memory.size()-1,-1,-1):
+			var word=a.memory[j]
+			if not f.mem.any(func(e):return e.result==word): g.guild.remember(g,id,"tide",word)
+		if a.skill: g.study.learn(g,id,"tide")
+		f.shells=a.coin
+		f.shore={"job":a.job,"dest":a.dest,"clues":a.clues,"visits":a.visits,"salt":a.salt,"effort":a.effort,
+			"wait":a.wait,"shared":a.bond,"steps":[],"aim":"","why":"","past":[],"fails":0,"plans":0,
+			"partner":"","until":0.0,"review":s.clock+15+i*3.0,"offer":"","offers":0,"uses":0,"ready":0.0}
+		c.crew[i]=id
+	if not c.has("shell_bank"):
+		c.shell_bank=2400
+		c.shell_total=shell_total(s)
 	for i in s.sea.homes.size():
 		var h=s.sea.homes[i]
 		h.merge({"identity":"home%02d"%i,"memory":[],"relations":{}})
@@ -27,9 +36,9 @@ static func snapshot(g,id):
 		var f=g.s.folk[id]
 		var i=R.ISLAND.find(id)
 		var a=g.guild.actor(g.s,id)
-		return {"id":id,"name":R.CAST[id],"role":R.PEOPLE[id][1],"pos":a.pos,"hp":a.hp,
+		return {"id":id,"name":R.CAST[id],"role":f.shore.job if i>=0 else R.PEOPLE[id][1],"wealth":{"credit":f.study.credit,"shells":f.get("shells",0),"coin":f.coin},"current":g.guild.state(g,id),"pos":a.pos,"hp":a.hp,
 			"memory":f.mem.map(func(m):return m.result),"relations":f.trust.duplicate(),
-			"skills":f.study.skills.duplicate()+ (["tide"] if i>=0 and g.s.sea.crew[i].skill else []),
+			"skills":f.study.skills.duplicate(),
 			"gear":f.study.slots.duplicate(),"actions":["plan","chat","field","party","trade","study"],
 			"tier":"island" if i>=0 else "core","xp":f.xp}
 	for i in g.s.sea.homes.size():
@@ -53,23 +62,20 @@ static func act(g,id,kind,choice="",line="",source="本地"):
 				return true
 	return false
 
-static func on_duty(g,id):
+static func on_duty(g,id,include_pending=false):
 	var f=g.s.folk[id]
-	return not f.jobs and not f.lost and f.actor.hp>0 and not g.tales.held(g,id) and not g.society.busy(g,id) and g.party.id(g)!=id and id not in g.guild.pending and f.actor.pos.x>=122 and f.actor.hurt<=0
+	return not f.jobs and not f.lost and f.actor.hp>0 and not g.tales.held(g,id) and not g.society.busy(g,id) and g.party.id(g)!=id and (include_pending or id not in g.guild.pending) and f.actor.pos.x>=122 and f.actor.hurt<=0 and f.mate=="" and f.refuse<=g.s.clock
 
-static func relay(g,i):
-	var a=g.s.sea.crew[i]
-	var id=R.ISLAND[i]
-	var f=g.s.folk[id]
-	for j in R.ISLAND.size():
-		var diff=a.trust[j]-a.previous[j]
-		if diff!=0:
-			var peer=R.ISLAND[j]
-			f.trust[peer]=clampi(f.trust.get(peer,0)+diff,-9,9)
-			a.previous[j]=a.trust[j]
-	if a.memory and a.last_note!=a.memory.front():
-		a.last_note=a.memory.front()
-		g.guild.remember(g,id,"tide",a.last_note)
-	if a.skill and not "退潮" in f.known:
-		f.known.append("退潮")
-		g.guild.remember(g,id,"tide","已经能读懂退潮的刻度")
+static func shell_total(s):
+	var n=s.sea.shell_bank+s.sea.fund
+	for id in R.ISLAND: n+=s.folk[id].shells
+	return n
+
+static func island(s,i):
+	var id=s.sea.crew[i]
+	var f=s.folk[id]
+	var row=f.shore.duplicate(true)
+	row.merge({"identity":id,"pos":f.actor.pos,"bond":row.shared,"coin":f.shells,"skill":"tide" in f.study.skills,
+		"memory":f.mem.slice(-6).map(func(m):return m.result),"trust":R.ISLAND.map(func(k):return f.trust.get(k,0))})
+	row.memory.reverse()
+	return row

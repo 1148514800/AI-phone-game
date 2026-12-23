@@ -3,6 +3,7 @@ extends RefCounted
 const ORDERS={"assist":"转动绞盘","hold":"原地守位","follow":"回到身边","cover":"攻击威胁","scout":"检查线索","gather":"搜集补给","retreat":"先回驿站","rescue":"救援"}
 const TITLES={"meet_up":"前来会合","push":"赶路","cautious":"谨慎行进","share":"送出干粮","supply":"送粮到火塘","break":"协助破防","screen":"贴身掩护",
 	"survey_stop":"顺道查水槽","gather_stop":"顺道采药","turn_back":"折返休养","decline":"暂缓","talk":"交谈","wait":"原地等候","resume":"继续同行"}
+const Intents=preload("res://intentions.gd")
 var parley=preload("res://parley32.gd").new()
 var vocation=preload("res://vocation.gd").new()
 var scan=0.0
@@ -42,6 +43,7 @@ func priority(g,id):
 	var party=g.party.id(g)==id
 	if not party and f.jobs.is_empty():
 		if s.clock>=f.at and a.hp>=35: return 4
+		if Intents.field(g,id): return 5 if f.shore.offer!="" else 2
 		# An experienced traveller may plan a little before departure.
 		if f.trips>0 and f.at-s.clock<=3 and a.hp>=45: return 3
 		return 0
@@ -125,6 +127,7 @@ func dispatch(g,ai,start=""):
 
 func resolved(g,id,kind,ok):
 	current=""
+	if (kind=="field" and id!=vocation.reviewing and Intents.field(g,id)) or (kind=="chat" and Intents.chat(g,id)): return Intents.context(g,id,kind)
 	if kind=="field" and id==vocation.reviewing:
 		vocation.release(id)
 		g.guild.pending.erase(id)
@@ -402,6 +405,8 @@ func situation(g,id,chat=false):
 			status.current="前往取货" if freight.stage=="pickup" else "运货途中"
 			status.shipment={"编号":freight.id,"提货":g.supply.NAMES[freight.src],"送达":g.supply.NAMES[freight.dst],
 				"货物":g.supply.GOODS[freight.good],"数量":freight.qty,"总运费":freight.fee,"进度":status.current}
+	status.values=g.People.R.VALUES[id]
+	if f.has("shore"): status.reflections=f.shore.past.slice(-2)
 	return parley.annotate(g,id,status,chat)
 
 func team_fact(g,id):
@@ -442,6 +447,7 @@ func log_choice(g,id,kind,choice,source,say,review=false):
 	var b=g.guild
 	var f=s.folk[id]
 	var name_=ORDERS.get(choice.trim_prefix("party_"),TITLES.get(choice,b.ROUTES.get(choice,choice)))
+	if choice in Intents.LABEL: name_=Intents.LABEL[choice]
 	var social=parley.title(g,choice)
 	if social!="": name_=social
 	if review: name_="保留志向" if choice=="decline" else "生涯 · "+vocation.NAMES[vocation.ACTIONS[choice]]
@@ -479,6 +485,8 @@ func apply(g,id,choice,say,source,kind):
 	var b=g.guild
 	if id not in b.IDS: return false
 	var f=s.folk[id]
+	if (kind=="field" and id!=vocation.reviewing and Intents.field(g,id)) or (kind=="chat" and Intents.chat(g,id) and source!="本地"):
+		return Intents.apply(g,id,kind,choice,say,source)
 	if kind=="field" and id==vocation.reviewing:
 		return apply_review(g,id,choice,source)
 	if kind=="field" and parley.held(g,id):
@@ -647,7 +655,7 @@ func local_chat(g,id,line):
 				text="先到"+next_stop+"，然后"+b.ROUTES[f.mission]+"。"
 		elif blocked(g,id): text="刚才说好了，我要再歇一会儿。"
 		elif id in g.People.R.ISLAND and g.People.on_duty(g,id):
-			var a=s.sea.crew[g.People.R.ISLAND.find(id)]
+			var a=f.shore
 			var place=g.sea.Coast.SITES[a.dest][1]
 			text="我在"+g.map.area(f.actor.pos)+"，下一站是"+place+"。" if not g.society.busy(g,id) else b.state(g,id)
 		else: text="我在"+g.map.area(b.actor(s,id).pos)+"歇脚。"+text
