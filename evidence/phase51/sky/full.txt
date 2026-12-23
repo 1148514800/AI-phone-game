@@ -1,0 +1,10 @@
+12-22 23:43:19.181  2712  2742 I godot   : QUALITY full slot=user://copy51
+12-22 23:43:19.181  2712  2742 I godot   : PROOF world=d593cf6ddfb42db913c42180 credit=6 salt=1 balance=2622 food=5 xp=1 trust=3 archive=true closed=true ally=lian
+12-22 23:43:19.181  2712  2742 I godot   : COMPANION skills=["bolt", "gale", "tide"] gear={ "weapon": "", "armor": "", "charm": "lens" } memory=["港口的孩子让我带一封家书", "应邀和旅人同行", "对刺鳗施展了风刃", "与旅人击退刺鳗", "和旅人在沉书礁取回湿透的船员来信"] acted=0
+12-22 23:43:22.214  2712  2742 I godot   : SKY fps=19.45 phase=4 hp=73 energy=100.0 z=13.35 draws=131 static_mib=0.0
+12-22 23:43:25.228  2712  2742 I godot   : SKY fps=24.23 phase=4 hp=73 energy=100.0 z=13.35 draws=131 static_mib=0.0
+12-22 23:43:28.261  2712  2742 I godot   : SKY fps=24.07 phase=4 hp=73 energy=100.0 z=13.35 draws=134 static_mib=0.0
+12-22 23:43:31.295  2712  2742 I godot   : SKY fps=24.06 phase=4 hp=73 energy=100.0 z=13.35 draws=131 static_mib=0.0
+12-22 23:43:34.328  2712  2742 I godot   : SKY fps=24.07 phase=4 hp=73 energy=100.0 z=13.35 draws=130 static_mib=0.0
+12-22 23:43:37.336  2712  2742 I godot   : SKY fps=23.28 phase=4 hp=73 energy=100.0 z=13.35 draws=132 static_mib=0.0
+12-22 23:43:40.377  2712  2742 I godot   : SKY fps=23.02 phase=4 hp=73 energy=100.0 z=13.35 draws=132 static_mib=0.0

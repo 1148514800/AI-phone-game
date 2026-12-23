@@ -15,7 +15,7 @@ import httpx
 import uvicorn
 from fastapi.testclient import TestClient
 
-from .app import create_app
+from .app import CAST, create_app
 from .serve_https import configuration
 from . import test_app as fixtures
 
@@ -114,7 +114,7 @@ class Journeys(unittest.TestCase):
                     h = {"Authorization": "Bearer mountain-local", "x-mountain-nonce": "af" * 12}
                     info = client.get("/v1/status", headers=h).json()
                     self.assertEqual(info["mode"], "mock")
-                    self.assertEqual(len(info["journey"]), 5)
+                    self.assertCountEqual(info["journey"], CAST.keys())
                     data = fixtures.query(client, "mountain-local", actor_id="shi", context=context()).json()
                     self.assertIn(data["action"], context()["allowed"])
                     self.assertNotIn("receipt", data)

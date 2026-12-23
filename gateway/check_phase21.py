@@ -55,7 +55,7 @@ class Decisions(unittest.TestCase):
                 self.assertEqual(messages[-1], speech)
                 self.assertEqual(result.json()["action"], "talk")
                 self.assertEqual(result.json()["actor_id"], actor)
-        self.assertEqual(len(self.logs()), 5)
+        self.assertEqual(len(self.logs()), len(CAST))
         self.assertNotIn("上回你帮我", str(self.logs()))
 
     def test_field_selection_or_decline(self):

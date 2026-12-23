@@ -1,0 +1,18 @@
+MLX 岫 ['book_frost', 'botany', 'east_cache', 'east_pump', 'equip_lens', 'research_gale', 'survey'] {"action":"survey","say":"去北门水槽勘查，寻找母亲留下的织谱。"} {'prompt_tokens': 738, 'completion_tokens': 23} seconds 0.432
+MLX 涟青 ['book_frost', 'botany', 'east_inn', 'east_pump', 'equip_lens', 'research_bolt', 'survey'] {"action":"survey","say":"去北门水槽勘查，看懂风轮与潮水的关系。"} {'prompt_tokens': 738, 'completion_tokens': 25} seconds 0.506
+MLX 砚灯 ['book_ember', 'botany', 'east_echo', 'east_pump', 'equip_lens', 'research_spike', 'survey'] {"action":"decline","say":"我暂不打算前往，先处理当前紧急事务。"]} {'prompt_tokens': 751, 'completion_tokens': 22} seconds 0.402
+WARNING:  gateway status=502 code=model_format elapsed_ms=404
+MLX 晚禾 ['book_frost', 'botany', 'east_pump', 'east_wax', 'equip_lens', 'research_fire', 'survey'] {"action":"survey","say":"去北门水槽勘查，养活渡口的十二户人家。"} {'prompt_tokens': 714, 'completion_tokens': 25} seconds 0.431
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+MLX local xiu sent=true verdict=survey line=去北门水槽勘查，寻找母亲留下的织谱。 reason= receipt={ "request_id": "4e00cfeb10ad60131dc7a55f", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 738.0, "completion": 23.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 761.0 } jobs=["buy", "survey", "report", "sleep"]
+xiu elapsed=53.7000000000005 from=(150.0, 118.0) to=(35.87066, 110.6895) choice=survey arrived=true verified reload=true latest=["陶茵在外，自己打水备饭", "用井水备了2份行粮", "勘查北门水槽"]
+MLX local lian sent=true verdict=survey line=去北门水槽勘查，看懂风轮与潮水的关系。 reason= receipt={ "request_id": "a08d548c61d32990ed49ed1d", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 738.0, "completion": 25.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 763.0 } jobs=["buy", "survey", "report", "sleep"]
+lian elapsed=54.6000000000005 from=(155.0, 120.0) to=(35.87537, 110.6763) choice=survey arrived=true verified reload=true latest=["陶茵在外，自己打水备饭", "用井水备了2份行粮", "勘查北门水槽"]
+MLX local yan sent=true verdict= line= reason=模型格式错误 receipt={  } jobs=[]
+LOCAL recovery yan origin=本地 jobs=["buy", "survey", "report", "sleep"]
+yan elapsed=55.0000000000005 from=(156.0, 114.0) to=(35.87981, 110.5615) choice=survey arrived=true verified reload=true latest=["陶茵在外，自己打水备饭", "用井水备了2份行粮", "勘查北门水槽"]
+MLX local wan sent=true verdict=survey line=去北门水槽勘查，养活渡口的十二户人家。 reason= receipt={ "request_id": "d01fc59784945a44825d6a46", "model": "MLX-Qwen2.5-1.5B-4bit", "prompt": 714.0, "completion": 25.0, "cached": 0.0, "reasoning": 0.0, "charge_nusd": 739.0 } jobs=["buy", "survey", "report", "sleep"]
+wan elapsed=44.2000000000004 from=(126.0, 119.0) to=(36.0, 110.6296) choice=survey arrived=true verified reload=true latest=["陶茵在外，自己打水备饭", "用井水备了2份行粮", "勘查北门水槽"]
+MLX local real inference completed routes=3 / 4
+LOCAL completed after rejection=1
