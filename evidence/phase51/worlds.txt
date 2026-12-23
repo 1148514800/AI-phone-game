@@ -16,7 +16,7 @@ actor=xiu trips=14 skills=["gale", "fire", "bolt", "spike"] gear=["lens", "guard
 actor=lian trips=14 skills=["bolt", "gale", "fire", "spike", "quake"] gear=["lens", "guard"] guild=涟青社 deliveries=13 xp=46 pos=(131.0792, 119.0) jobs=["sleep"]
 actor=yan trips=14 skills=["spike", "fire", "bolt", "gale"] gear=["guard", "lens"] guild= deliveries=12 xp=47 pos=(110.4519, 36.78288) jobs=["book_basalt", "report", "sleep"]
 actor=wan trips=18 skills=["fire", "gale", "bolt", "spike", "quake"] gear=["lens", "guard", "trail"] guild=涟青社 deliveries=15 xp=54 pos=(126.0, 119.0) jobs=[]
-seed=71 elapsed_ms=16359 careers [["领航员", 9, true, 12, 11, [0, 0, 0, 0]], ["守灯师", 6, true, 5, 9, [0, 0, 0, 0]], ["盐栈掌柜", 9, true, 9, 10, [0, 0, 0, 0]], ["领航员", 9, true, 14, 11, [0, 0, 0, 0]]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
+seed=71 elapsed_ms=15880 careers [["领航员", 9, true, 12, 11, [0, 0, 0, 0]], ["守灯师", 6, true, 5, 9, [0, 0, 0, 0]], ["盐栈掌柜", 9, true, 9, 10, [0, 0, 0, 0]], ["领航员", 9, true, 14, 11, [0, 0, 0, 0]]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
 seed=488 sec=300 visits=39 fights=7 local sales=7 relics={ "空心灯芯": 2, "盐封织谱": 0, "双潮刻度": 1 } taught=1 crew=盐舟盟/[3, 1, 0] season=季风 jobs=["教习", "领航员", "教习", "盐栈掌柜"] core commissions=2 economy shifts=8 stock=3 wealth=2622
 seed=488 sec=600 visits=70 fights=10 local sales=12 relics={ "空心灯芯": 2, "盐封织谱": 0, "双潮刻度": 1 } taught=1 crew=盐舟盟/[3, 1, 0] season=海雾 jobs=["教习", "盐栈掌柜", "教习", "守灯师"] core commissions=5 economy shifts=16 stock=4 wealth=2622
 seed=488 sec=900 visits=99 fights=15 local sales=17 relics={ "空心灯芯": 2, "盐封织谱": 0, "双潮刻度": 1 } taught=1 crew=盐舟盟/[3, 1, 0] season=季风 jobs=["守灯师", "盐栈掌柜", "教习", "守灯师"] core commissions=7 economy shifts=24 stock=3 wealth=2622
@@ -33,7 +33,7 @@ actor=xiu trips=14 skills=["gale", "fire", "bolt", "spike"] gear=["lens", "guard
 actor=lian trips=14 skills=["bolt", "fire", "spike", "gale", "quake"] gear=["lens", "guard"] guild= deliveries=13 xp=47 pos=(107.6744, 118.0) jobs=[]
 actor=yan trips=13 skills=["spike", "fire", "bolt", "quake", "gale"] gear=["lens", "guard"] guild= deliveries=12 xp=42 pos=(166.0, 94.0) jobs=[]
 actor=wan trips=18 skills=["fire", "gale", "bolt", "spike"] gear=["lens", "guard"] guild=涟青社 deliveries=14 xp=54 pos=(71.87455, 119.0) jobs=["sleep"]
-seed=488 elapsed_ms=15985 careers [["守灯师", 9, true, 13, 10, [0, 0, 0, 5]], ["盐栈掌柜", 9, true, 9, 8, [0, 0, 0, 0]], ["教习", 9, true, 11, 10, [0, 0, 0, 0]], ["守灯师", 9, true, 14, 9, [5, 0, 0, 0]]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
+seed=488 elapsed_ms=15784 careers [["守灯师", 9, true, 13, 10, [0, 0, 0, 5]], ["盐栈掌柜", 9, true, 9, 8, [0, 0, 0, 0]], ["教习", 9, true, 11, 10, [0, 0, 0, 0]], ["守灯师", 9, true, 14, 9, [5, 0, 0, 0]]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
 seed=9301 sec=300 visits=39 fights=7 local sales=6 relics={ "空心灯芯": 2, "盐封织谱": 0, "双潮刻度": 3 } taught=2 crew=盐舟盟/[1, 2, 0, 3] season=平潮 jobs=["守灯师", "盐栈掌柜", "教习", "守灯师"] core commissions=2 economy shifts=8 stock=2 wealth=2622
 seed=9301 sec=600 visits=72 fights=14 local sales=11 relics={ "空心灯芯": 2, "盐封织谱": 0, "双潮刻度": 3 } taught=2 crew=盐舟盟/[1, 2, 0, 3] season=季风 jobs=["守灯师", "盐栈掌柜", "领航员", "守灯师"] core commissions=5 economy shifts=16 stock=3 wealth=2622
 seed=9301 sec=900 visits=95 fights=16 local sales=17 relics={ "空心灯芯": 2, "盐封织谱": 0, "双潮刻度": 3 } taught=2 crew=盐舟盟/[1, 2, 0, 3] season=平潮 jobs=["盐栈掌柜", "领航员", "守灯师", "盐栈掌柜"] core commissions=7 economy shifts=24 stock=3 wealth=2622
@@ -50,5 +50,5 @@ actor=xiu trips=14 skills=["gale", "fire", "spike", "bolt"] gear=["lens", "guard
 actor=lian trips=12 skills=["bolt", "gale", "fire", "quake", "spike"] gear=["lens", "guard"] guild=涟青社 deliveries=12 xp=38 pos=(49.46394, 118.0) jobs=[]
 actor=yan trips=14 skills=["spike", "fire", "bolt", "gale", "quake"] gear=["lens", "guard"] guild=砚灯社 deliveries=13 xp=48 pos=(155.0, 120.0) jobs=[]
 actor=wan trips=13 skills=["fire", "gale", "bolt"] gear=["lens", "guard"] guild= deliveries=14 xp=46 pos=(27.31252, 48.69157) jobs=["book_frost", "report", "sleep"]
-seed=9301 elapsed_ms=16052 careers [["守灯师", 9, true, 14, 11, [0, 0, 0, 0]], ["盐栈掌柜", 9, true, 10, 13, [0, 0, 1, 0]], ["教习", 9, true, 9, 10, [0, 1, 0, 0]], ["守灯师", 9, true, 16, 9, [0, 0, 0, 0]]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
+seed=9301 elapsed_ms=16062 careers [["守灯师", 9, true, 14, 11, [0, 0, 0, 0]], ["盐栈掌柜", 9, true, 10, 13, [0, 0, 1, 0]], ["教习", 9, true, 9, 10, [0, 1, 0, 0]], ["守灯师", 9, true, 16, 9, [0, 0, 0, 0]]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
 WORLD50 failures=0

@@ -8,7 +8,7 @@
 - `jdk/Contents/Home`、`sdk/platforms/android-35`、`sdk/build-tools/35.0.0` 和 `sdk/platform-tools`
 - 内部测试签名 `debug.keystore`，使用 Android 默认开发别名。签名文件不随源码分发。若需在手机上保留已有进度，请用相同签名覆盖安装，切勿先卸载。
 
-脚本在临时副本中加入连接桥，导入、导出、校验后写入 `dist/Phase5.0/MountainTraveler-Phase5.0.apk`。通过 `adb -s SERIAL install -r dist/Phase5.0/MountainTraveler-Phase5.0.apk` 安装。macOS 产物未启用下文 Windows 旧 x86_64 模拟器专用处理。
+脚本在临时副本中加入连接桥，导入、导出、校验后写入 `dist/Phase5.1/MountainTraveler-Phase5.1.apk`。通过 `adb -s SERIAL install -r dist/Phase5.1/MountainTraveler-Phase5.1.apk` 安装。macOS 产物未启用下文 Windows 旧 x86_64 模拟器专用处理。
 
 ## Windows 构建
 
@@ -32,7 +32,7 @@
 | [Temurin](https://github.com/adoptium/temurin17-binaries/releases/tag/jdk-17.0.21.1%2B2) | OpenJDK 17.0.21.1+2 |
 | [Android SDK](https://developer.android.com/tools/releases/platform-tools) | Platform 35 r2，Build Tools 35.0.0，Platform Tools 37.0.4 |
 
-本工程使用官方预编译模板，导出过程不编译原生库。构建脚本还会将 [安全连接桥](link22.md) 编译成 classes2.dex 加入临时模板，验证 APK 已包含桥和调用脚本。脚本运行资源导入、Release 导出、`apksigner verify`、`zipalign -c -P 16 4` 和 `aapt` 清单检查，最后将签名产物写入 `dist/Phase5.0/MountainTraveler-Phase5.0.apk` 并打印 SHA-256。导出包括授权文本，排除 `game/tests`。使用本地开发签名，仅供内部试玩。与 0.2.0 至 0.4.2 保持同一包名，可覆盖安装。与 0.1.1 共存。后续若希望覆盖本独立试玩包并保留存档，请留存原始 `tmp/android/debug.keystore`，避免将密钥放进源码包。其他机器新生成的开发签名不能直接覆盖原版本。
+本工程使用官方预编译模板，导出过程不编译原生库。构建脚本还会将 [安全连接桥](link22.md) 编译成 classes2.dex 加入临时模板，验证 APK 已包含桥和调用脚本。脚本运行资源导入、Release 导出、`apksigner verify`、`zipalign -c -P 16 4` 和 `aapt` 清单检查，最后将签名产物写入 `dist/Phase5.1/MountainTraveler-Phase5.1.apk` 并打印 SHA-256。导出包括授权文本，排除 `game/tests`。使用本地开发签名，仅供内部试玩。与 0.2.0 至 0.5.0 保持同一包名，仅原签名一致时可覆盖安装。与 0.1.1 共存。后续若希望覆盖本独立试玩包并保留存档，请留存原始 `tmp/android/debug.keystore`，避免将密钥放进源码包。其他机器新生成的开发签名不能直接覆盖原版本。
 
 ### x86_64 模拟器的兼容设置
 
@@ -42,15 +42,30 @@ Windows 默认脚本调用 [compat.py](../tools/compat.py) 在隔离目录创建
 
 ## 安装与验证
 
-APK 包名为 `org.mountaintraveler.snowgarden.phase2`，版本 0.5.0，版本号 14。面向 Android 7.0 及以上、支持 OpenGL ES 3.0 的 ARM64、ARMv7 或 x86_64 设备。最低 API 24，目标 API 35。横屏沉浸模式，仅申请联网权限。
+APK 包名为 `org.mountaintraveler.snowgarden.phase2`，版本 0.5.1，版本号 15。面向 Android 7.0 及以上、支持 OpenGL ES 3.0 的 ARM64、ARMv7 或 x86_64 设备。最低 API 24，目标 API 35。横屏沉浸模式，仅申请联网权限。
 
 在手机上打开 APK 并按系统提示安装，或在已授权的测试设备上使用下列命令。将 `SERIAL` 替换成列表中对应的序列号。
 
 ```powershell
 $adb = ".\tmp\android\sdk\platform-tools\adb.exe"
 & $adb devices -l
-& $adb -s SERIAL install -r .\dist\Phase5.0\MountainTraveler-Phase5.0.apk
+& $adb -s SERIAL install -r .\dist\Phase5.1\MountainTraveler-Phase5.1.apk
 & $adb -s SERIAL shell am start -W -n org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
 ```
 
-检查横屏、刘海避让、双指移动与攻击、中文输入、返回键及切后台暂停、进程结束后重启恢复。测试触控、温升与长时间帧率仍需真实手机，模拟器性能不能作为手机指标。实际验证范围见 [Phase 5.0 开发报告](phase50-report.md)。
+检查横屏、刘海避让、双指移动与攻击、中文输入、返回键及切后台暂停、进程结束后重启恢复。测试触控、温升与长时间帧率仍需真实手机，模拟器性能不能作为手机指标。实际验证范围见 [Phase 5.1 开发报告](phase51-report.md)。
+
+## 5.1 签名与迁移
+
+两端构建脚本支持成组设置 `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`、`GODOT_ANDROID_KEYSTORE_RELEASE_USER` 和 `GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD`。请从私密环境注入已有签名文件的绝对路径、别名和口令。2D 未指定时使用本机测试密钥，Windows 首次构建可能生成新密钥。单靠文件名或别名无法确认兼容。分发前设置 `MT_EXPECTED_CERT_SHA256`，脚本将校验证书指纹，不匹配时停止发布。3D 脚本使用同一检查程序。私钥和密码不随源码分发。
+
+[证书实测](../evidence/phase51/signatures.txt) 按文件区分同名历史构建。以下为开发证书 SHA-256。
+
+| 来源 | 指纹 |
+| --- | --- |
+| 当前 macOS 本地 2.0、2.1、4.1、4.2、5.0 和 5.1 产物 | `6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283` |
+| 本地 1.1 产物及 Windows 2.0、3.1、4.0、4.1 归档记录 | `eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1` |
+
+1. 对照已安装包的 `apksigner verify --print-certs` 结果、包名与版本号。同签 5.0 → 5.1 已在模拟器验证。3D 融合包使用独立包名，与旧实验包、2D 均可共存。
+2. 指纹不同或不明时保留原应用和数据，停止覆盖。不要卸载、降级或清除数据。当前缺少历史 Windows 私钥。可在原开发环境找回密钥并核对指纹后，使用旧证书单独签发同包名升级版。
+3. 若将来需要跨证书迁移，可用旧证书签发带离线导出的过渡版。仅导出旅程快照与校验清单到用户选择的位置，排除连接凭据和密钥。保留原件，核对副本摘要，在可共存的新包的空槽中验证结构、世界编号、队伍、任务和账本，再保存并重启读回。验收前一直保留旧包。这条跨证书途径是方案，当前未提供过渡版。旧包没有导出能力且无法找回私钥时，无法保证迁出 Android 私有目录的存档。

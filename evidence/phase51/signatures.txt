@@ -1,0 +1,48 @@
+dist/Phase1.1/MountainTraveler-Phase1.1.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+dist/Phase2.0/MountainTraveler-Phase2.0.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+dist/Phase2.1/MountainTraveler-Phase2.1.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+dist/Phase4.1/MountainTraveler-Phase4.1.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+dist/Phase4.2/MountainTraveler-Phase4.2.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+dist/Phase5.0/MountainTraveler-Phase5.0.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+dist/Phase5.0/WhiteSail-3D.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+dist/Phase5.1/MountainTraveler-Phase5.1.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+dist/Phase5.1/WhiteSail-3D-5.1.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+zipalign PASS dist/Phase5.1/MountainTraveler-Phase5.1.apk
+package: name='org.mountaintraveler.snowgarden.phase2' versionCode='15' versionName='0.5.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+zipalign PASS dist/Phase5.1/WhiteSail-3D-5.1.apk
+package: name='org.mountaintraveler.whitesail.fusion' versionCode='15' versionName='0.5.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+native-code: 'arm64-v8a'
+evidence/phase20/build.txt:Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+evidence/phase31/build.txt:Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+evidence/phase40/build.txt:Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+evidence/phase41/build.txt:Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+evidence/phase50/signature.txt:Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+evidence/phase50/signature.txt:Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283

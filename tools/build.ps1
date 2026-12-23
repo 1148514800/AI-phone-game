@@ -93,7 +93,17 @@ export/android/debug_keystore_pass = "android"
 if (!(Test-Path -LiteralPath "$ToolRoot\engine\_sc_")) {
     throw 'Use a self-contained Godot 4.5.1 kit. See docs/android.md.'
 }
-if (!(Test-Path -LiteralPath $key)) {
+$aliasName = 'androiddebugkey'
+$keyPassword = 'android'
+if ($env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH -or $env:GODOT_ANDROID_KEYSTORE_RELEASE_USER -or $env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD) {
+    if (!$env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH -or !$env:GODOT_ANDROID_KEYSTORE_RELEASE_USER -or !$env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD) {
+        throw 'Provide the full signing configuration.'
+    }
+    $key = (Resolve-Path -LiteralPath $env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH).Path
+    if (!(Test-Path -LiteralPath $key -PathType Leaf)) { throw 'Missing keystore.' }
+    $aliasName = $env:GODOT_ANDROID_KEYSTORE_RELEASE_USER
+    $keyPassword = $env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD
+} elseif (!(Test-Path -LiteralPath $key)) {
     & "$java\keytool.exe" -genkeypair -keystore $key -alias androiddebugkey -storepass android -keypass android -keyalg RSA -keysize 2048 -dname "CN=Android Debug,O=Android,C=US" -validity 9000
     if ($LASTEXITCODE) { throw 'Cannot create local playtest key.' }
 }
@@ -105,8 +115,8 @@ $vars = @{
     ANDROID_HOME = "$ToolRoot\sdk"
     ANDROID_SDK_ROOT = "$ToolRoot\sdk"
     GODOT_ANDROID_KEYSTORE_RELEASE_PATH = $key.Replace('\', '/')
-    GODOT_ANDROID_KEYSTORE_RELEASE_USER = 'androiddebugkey'
-    GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = 'android'
+    GODOT_ANDROID_KEYSTORE_RELEASE_USER = $aliasName
+    GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = $keyPassword
 }
 $prev = @{}
 foreach ($name in $vars.Keys) {
@@ -135,7 +145,7 @@ try {
     if ($LASTEXITCODE -or !(Test-Path -LiteralPath $tmp)) { throw 'Godot export failed.' }
     & python "$PSScriptRoot\link_build.py" verify $tmp
     if ($LASTEXITCODE) { throw 'Android Keystore bridge missing.' }
-    & "$java\java.exe" -jar "$tools\lib\apksigner.jar" verify --verbose --print-certs $tmp
+    & python "$PSScriptRoot\signature.py" "$java\java.exe" "$tools\lib\apksigner.jar" $tmp
     if ($LASTEXITCODE) { throw 'APK signature verification failed.' }
     & "$tools\zipalign.exe" -c -P 16 4 $tmp
     if ($LASTEXITCODE) { throw 'APK alignment check failed.' }

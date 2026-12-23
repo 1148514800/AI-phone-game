@@ -1,0 +1,17 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS registry size 9
+PASS residents and unknown IDs cannot request plans
+PASS household work deduplicated
+PASS incomplete registered save rejected
+PASS loopback Mock roster
+ask xiu sent
+ask lian sent
+ask yan queued
+ask wan queued
+PASS two in flight, two queued
+PASS one response per islander
+PASS dialogue committed
+PASS new request
+PASS late reply rejected after reload
+ROSTER tests failures=0

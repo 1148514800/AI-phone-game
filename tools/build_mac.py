@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import shutil
 import sys
 from link_build import verify
+from signature import check
 
 root = Path(__file__).resolve().parents[1]
 tools = root / "tmp/android"
@@ -17,9 +18,14 @@ target = root / "dist/Phase5.1/MountainTraveler-Phase5.1.apk"
 
 def build():
     target.parent.mkdir(exist_ok=True, parents=True)
-    env = dict(os.environ, JAVA_HOME=str(jdk), ANDROID_HOME=str(sdk), ANDROID_SDK_ROOT=str(sdk),
-               GODOT_ANDROID_KEYSTORE_RELEASE_PATH=str(tools / "debug.keystore"),
-               GODOT_ANDROID_KEYSTORE_RELEASE_USER="androiddebugkey", GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="android")
+    env = dict(os.environ, JAVA_HOME=str(jdk), ANDROID_HOME=str(sdk), ANDROID_SDK_ROOT=str(sdk))
+    keys = {"GODOT_ANDROID_KEYSTORE_RELEASE_PATH": str(tools / "debug.keystore"),
+            "GODOT_ANDROID_KEYSTORE_RELEASE_USER": "androiddebugkey",
+            "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD": "android"}
+    if not any(k in env for k in keys):
+        env.update(keys)
+    if not all(env.get(k) for k in keys) or not Path(env["GODOT_ANDROID_KEYSTORE_RELEASE_PATH"]).is_file():
+        raise ValueError("Provide the full signing configuration and an existing keystore")
     project = Path(subprocess.check_output([sys.executable, root / "tools/link_build.py", "prepare",
                                             root / "game", tools, "--stock"], text=True).strip())
     with TemporaryDirectory(dir=tools) as tmp:
@@ -27,7 +33,7 @@ def build():
         for args in [["--import"], ["--export-release", "Android", apk]]:
             subprocess.run([godot, "--headless", "--path", project, *args], check=True, env=env)
         verify(apk)
-        subprocess.run([jdk / "bin/java", "-jar", bin_dir / "lib/apksigner.jar", "verify", "--verbose", apk], check=True)
+        check(jdk / "bin/java", bin_dir / "lib/apksigner.jar", apk)
         subprocess.run([bin_dir / "zipalign", "-c", "-P", "16", "4", apk], check=True)
         info = subprocess.check_output([bin_dir / "aapt", "dump", "badging", apk], text=True)
         print(info.splitlines()[0])

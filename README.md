@@ -1,8 +1,14 @@
 # 山外旅人 · 潮绫群岛
 
-Phase 5.0 内部试玩版 0.5.0 · Android 横屏 · 基于 phase-4.2 的 daec208
+Phase 5.1 · 0.5.1 · Android 横屏 · 2D 正式线 257b400 与 3D 实验线 b9ad6f6
 
-[开发与验收报告](docs/phase50-report.md) · [实测记录](evidence/phase50/) · [Android 构建](docs/android.md) · [网关部署](docs/gateway41.md) · [素材登记](docs/ninja.md) · [上版月弦遗歌](docs/phase41-report.md)
+[开发与验收报告](docs/phase51-report.md) · [实测记录](evidence/phase51/) · [Android 构建](docs/android.md) · [网关部署](docs/gateway41.md) · [素材登记](docs/ninja.md) · [5.0 潮绫群岛](docs/phase50-report.md)
+
+## 沉书礁的家书
+
+从公会翻到下一页，可以询问岫、涟青、砚灯和晚禾的打算。带队友到沉书礁击退刺鳗，在书房找到船员的信，再带一包多余的盐回月盐田寄信。独立的 3D 实验版从这段委托前的存档副本开始。
+
+[人物注册与模型实测](docs/architecture51.md) · [3D 操作与性能](docs/fusion51.md) · [存档与签名](docs/android.md)
 
 ## 空船归港
 
@@ -18,26 +24,26 @@ Phase 5.0 内部试玩版 0.5.0 · Android 横屏 · 基于 phase-4.2 的 daec20
 
 新旅程可直接跳过引导。已经在路上的旅人可以从暂停菜单「重温序章与引导」，在独立练习中体验开头。退出后回到原旅程，不会带回练习奖励。主线、月弦遗迹、行商、队友与行会仍可自由探索。
 
-本地交付在 `dist/Phase5.0`。源码包不附 APK 或录像。单机可离线游玩，真实模型需配置可信的 HTTPS 游戏网关。
+本地交付在 `dist/Phase5.1`。源码包不附 APK 或录像。单机可离线游玩，真实模型需配置可信的 HTTPS 游戏网关。
 
 ## 工程
 
 - `game/coast.gd` 扩展地形，`sea.gd` 管理委托、区域战斗、贸易和存储，`sea_art.gd` 与 `sea_book.gd` 负责场景和海图。`tidefolk.gd` 管理岛民行动、研究、关系和轮值。
-- 独立 3D 工程在分支 `codex/phase-5.0-3d` 的 `sky/` 目录，使用单独应用标识。
+- 独立 3D 工程在分支 `codex/phase-5.1-3d` 的 `sky/` 目录。运行 `python3 sky/prepare.py` 后打开 `tmp/white51/project.godot`。
 
 - `game/first_path.gd` 处理序章、回水无声、过路问候与当前目的地，`game/dawn.gd` 绘制开场镜头、场景细节与引导界面。
 - `game/echo.gd` 和 `echo_art.gd` 处理四处遗迹、镜魇、月返、分粮与终章。`life41.gd` 将亲历与传闻、研究实践和行会关系带入人物下一次选择。
-- `game/project.godot` 用 Godot 4.5.1 stable 打开。Windows 构建工具由构建脚本安装到 `tmp/android`。仓库和源码压缩包不含临时工具、开发签名、缓存和存档。
+- `game/project.godot` 用 Godot 4.5.1 stable 打开。Windows 构建工具由构建脚本安装到 `tmp/android`。仓库和源码压缩包不含临时工具、开发签名、缓存和玩家存档。evidence 只包含测试用快照与记录。
 - `game/main.gd` 路由输入、暂停、音频和界面，`hud.gd` 绘制中文触控界面，`landscape.gd` 绘制图块、人物和效果。
 - `game/valley.gd` 定义地形、碰撞、交互点与导航。世界以格为单位，山谷旧坐标保留，整张导航网格 200 × 132，底图每格 16 像素，HUD 单独布局。
-- `game/supply.gd` 管理生产、报价、运力订单和三家商号的平衡表。`society.gd` 管理个人收入、公共预算、行会、搬运路线和凭据复核。`vocation.gd` 管理五个角色的目标期限，`ledger_ui.gd` 呈现商路和行会。
+- `game/supply.gd` 管理生产、报价、运力订单和三家商号的平衡表。`society.gd` 管理个人收入、公共预算、行会、搬运路线和凭据复核。`vocation.gd` 管理注册角色的目标期限，`ledger_ui.gd` 呈现商路和行会。
 - `game/tales.gd` 管理公告、协商承诺、关系、结算和校验。`parley32.gd` 提供双方行动与上下文，`band.gd` 执行小队战斗和互救，`chronicle.gd` 显示委托、组队和风闻录。
 - `game/study.gd` 管理装备和熟练度，`codex.gd` 处理术典与互学，`apprentice.gd` 组织人物成长，`lore_art.gd` 绘制新书页与折光兽。
 - `game/reach.gd` 管理种子、地标、状态和事件，`waybook.gd` 处理远行手册与交易，`roaming.gd` 定义人物远征。东境道路和美术见 `reach_land.gd`、`reach_tiles.gd`、`reach_art.gd`、`reach_sprites.gd`。
-- `game/expedition.gd` 组织远征，`council.gd` 安排模型调用与现场决策，`parley.gd` 显示公会传话，`atlas.gd` 显示目标和路线，`boss.gd` 处理首领阶段，`guild.gd` 调度五人的行程、物资、关系与记忆，`guild_ui.gd` 提供公会和旁观界面，`chapter.gd` 与 `chapter_ui.gd` 处理种园和调水，`party.gd` 统一战斗和互救，`combat.gd` 计算战斗，`spell_art.gd` 绘制法术，`scouting.gd` 处理伙伴的自主行动。它们沿用 `travel.gd` 内的库存、事件、约定和提交逻辑。快照写入见 `vault.gd`。
+- `game/expedition.gd` 组织远征，`council.gd` 安排模型调用与现场决策，`parley.gd` 显示公会传话，`atlas.gd` 显示目标和路线，`boss.gd` 处理首领阶段，`guild.gd` 调度全体冒险者的行程、物资、关系与记忆，`guild_ui.gd` 提供公会和旁观界面，`chapter.gd` 与 `chapter_ui.gd` 处理种园和调水，`party.gd` 统一战斗和互救，`combat.gd` 计算战斗，`spell_art.gd` 绘制法术，`scouting.gd` 处理伙伴的自主行动。它们沿用 `travel.gd` 内的库存、事件、约定和提交逻辑。快照写入见 `vault.gd`。
 - `game/request_pool.gd` 分配两个请求通道与待发消息，`game/ai.gd` 校验协商意向，`road_call.gd` 显示途中行动和会合邀请，`link_session.gd` 管理配对与恢复，`gateway/` 提供可选 FastAPI 服务与独立费用账本。游戏不内置供应商密钥。
 - `game/tests/` 包含逻辑、异常和图形回归。Android 导出排除此目录。仓库根目录保留原始方案和 30 页设计报告。
 
 ## 本地运行
 
-在仓库根目录执行 `godot --path game --import` 后执行 `godot --path game`。回归与录制方法见[开发报告](docs/phase50-report.md)。旧版 `tools/verify.py` 包含 4.1 的验收路径，请勿用它覆盖历史证据。
+在仓库根目录执行 `godot --path game --import` 后执行 `godot --path game`。回归与录制方法见[开发报告](docs/phase51-report.md)。旧版 `tools/verify.py` 包含 4.1 的验收路径，请勿用它覆盖历史证据。

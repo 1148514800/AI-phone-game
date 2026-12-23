@@ -1,0 +1,5 @@
+           TOTAL PSS:   174370            TOTAL RSS:   291036      TOTAL SWAP (KB):        0
+    versionCode=15 minSdk=24 targetSdk=35
+    versionName=0.5.1
+fa3579c9cc66620301a4f7acb8bddb1f1a5feca46b4a6e8682ce917d70cc0336  -
+fa3579c9cc66620301a4f7acb8bddb1f1a5feca46b4a6e8682ce917d70cc0336  dist/Phase5.1/MountainTraveler-Phase5.1.apk

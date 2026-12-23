@@ -1,0 +1,8 @@
+           TOTAL PSS:   162380            TOTAL RSS:   279660      TOTAL SWAP (KB):        0
+    versionCode=15 minSdk=24 targetSdk=35
+    versionName=0.5.1
+           TOTAL PSS:   158789            TOTAL RSS:   275748      TOTAL SWAP (KB):        0
+    versionCode=15 minSdk=24 targetSdk=35
+    versionName=0.5.1
+6883a40f9f6f74a4ef935e4c2a80e37d9064477c872dff9477785908d5e1f131  -
+6883a40f9f6f74a4ef935e4c2a80e37d9064477c872dff9477785908d5e1f131  dist/Phase5.1/WhiteSail-3D-5.1.apk
