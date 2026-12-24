@@ -69,7 +69,10 @@ func meet(g,id,peer):
 		g.guild.remember(g,peer,"lesson","学会了退潮",id,1)
 		g.guild.remember(g,id,"teach","教会"+Plan.R.CAST[peer]+"退潮",peer,1)
 		news(s,Plan.R.CAST[id]+"把退潮术教给"+Plan.R.CAST[peer],true)
-	if f.shore.partner==peer and p.shore.partner==id and f.shore.dest==p.shore.dest:
+	var joint_key=str(f.shore.until,"/",f.shore.dest)
+	if f.shore.partner==peer and p.shore.partner==id and f.shore.dest==p.shore.dest and f.shore.dest in Plan.CLUE and f.arc.joint_key!=joint_key and f.actor.pos.distance_to(Coast.at(f.shore.dest))<2:
+		f.arc.joint_key=joint_key
+		p.arc.joint_key=str(p.shore.until,"/",p.shore.dest)
 		g.guild.remember(g,id,"joint","和"+Plan.R.CAST[peer]+"合校"+Coast.SITES[f.shore.dest][1],peer,1)
 		g.guild.remember(g,peer,"joint","共同核对潮纹",id,1)
 	if f.trust.get(peer,0)>=2 and p.trust.get(id,0)>=0 and f.shells>0 and p.shells>0:
@@ -250,6 +253,8 @@ func tick(g):
 	next=s.clock+period
 	progress=s.clock
 	for id in c.crew:
+		var arc=s.folk[id].arc
+		if arc.state=="waiting" and s.clock>arc.until: g.Agent.Goals.check(g,id,"约定到期，未获回应")
 		if near: g.Agent.encounter(g,id)
 		if not g.People.on_duty(g,id): continue
 		var f=s.folk[id]

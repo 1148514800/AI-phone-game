@@ -51,7 +51,7 @@ func draw(ui):
 		field.position=o+Vector2(44,123)
 		field.size=Vector2(647,61)
 		ui.button(o+Vector2(802,154),188,"发送","send_letter",true,61)
-		var example="离线也能问「你准备去哪」「记得上次吗」，或商量「慢一点」「给我送干粮」。"
+		var example="可以问「到哪一步了」「你为什么去」，或商量「慢一点」「给我送干粮」。"
 		if game.ai.supports_dialog: example="请用自己的话商量。对方可能拒绝，答应的事仍要到现场完成。"
 		if thread.size()>0: example="你刚才说   "+thread.back()["旅人"].left(38)
 		ui.text(o+Vector2(46,215),example,19,ui.PALE,false,false,844)

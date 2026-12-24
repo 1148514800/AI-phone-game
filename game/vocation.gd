@@ -119,6 +119,9 @@ func context(g,id):
 	var phase={"轮次":c.serial,"方向":c.focus,"起点":c.baseline,"进度":info(g,id),
 		"已交运单":total(g,id,"trade"),"已走行程":total(g,id,"venture"),"待运货物":orders(g)}
 	phase["近况"]=g.society.life.line(g,id)
+	if f.has("arc"):
+		phase["阶段实绩"]=f.arc.log.slice(-3)
+		phase["往来与承诺"]=f.arc.bond.slice(-3)
 	phase["当前委托"]=g.s.saga.event.get("title","无")
 	phase["风轮所需"]=g.reach.SITES[g.reach.need(g.s.reach)][1] if g.s.reach.flow=="" else "已修"
 	phase["星辉书页"]=g.study.SITES[g.study.current_site(g)][1]

@@ -1,0 +1,1015 @@
+[
+  {
+    "case": 0.0,
+    "actor": "xiu",
+    "order": "forward",
+    "request_id": "d68ca085739e289c6492c195",
+    "structured": true,
+    "say": "拓取北灯刻度，获得一份新拓印并亲验成果",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "xiu",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "field",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "先耗体力拓北灯，取得新拓印以推进勘潮"
+    },
+    "steps": [
+      "north"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "d68ca085739e289c6492c195",
+      "model": "deepseek-flash",
+      "prompt": 867.0,
+      "completion": 56.0,
+      "cached": 0.0,
+      "reasoning": 0.0,
+      "charge_nusd": 327300.0
+    },
+    "goal": "拓取北灯刻度，获得一份新拓印并亲验成果",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "拓取北灯刻度，获得一份新拓印并亲验成果",
+      "metric": "field",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "先耗体力拓北灯，取得新拓印以推进勘潮",
+      "log": [
+        "达成 · 亲验新拓印 1/1 · 拓取北灯刻度，获得一份新拓印并亲验成果 · 先耗体力拓北灯，取得新拓印以推进勘潮"
+      ],
+      "proof": {
+
+      },
+      "bond": [],
+      "route": "north",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"拓北灯 · 体力3，盐0包，4贝\", \"拓取北灯刻度，获得一份新拓印并亲验成果 · 行程结束 · 达成 · 亲验新拓印 1/1\"]"
+  },
+  {
+    "case": 0.0,
+    "actor": "xiu",
+    "order": "reverse",
+    "request_id": "0e889e630556d64710c4817b",
+    "structured": true,
+    "say": "亲验北灯刻度，补全潮路记录一页",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "xiu",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "field",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "北灯将熄，拓印可验刻度而不靠传闻；体力足、空手也合采盐条件。"
+    },
+    "steps": [
+      "north"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "0e889e630556d64710c4817b",
+      "model": "deepseek-flash",
+      "prompt": 867.0,
+      "completion": 64.0,
+      "cached": 384.0,
+      "reasoning": 0.0,
+      "charge_nusd": 224004.0
+    },
+    "goal": "亲验北灯刻度，补全潮路记录一页",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "亲验北灯刻度，补全潮路记录一页",
+      "metric": "field",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "北灯将熄，拓印可验刻度而不靠传闻；体力足、空手也合采盐条件。",
+      "log": [
+        "达成 · 亲验新拓印 1/1 · 亲验北灯刻度，补全潮路记录一页 · 北灯将熄，拓印可验刻度而不靠传闻；体力足、空手也合采盐条件。"
+      ],
+      "proof": {
+
+      },
+      "bond": [],
+      "route": "north",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"拓北灯 · 体力3，盐0包，4贝\", \"亲验北灯刻度，补全潮路记录一页 · 行程结束 · 达成 · 亲验新拓印 1/1\"]"
+  },
+  {
+    "case": 1.0,
+    "actor": "yan",
+    "order": "forward",
+    "request_id": "f33a30d5ee2b0b9eb31f30f9",
+    "structured": true,
+    "say": "在渡口米汤摊为缺粮户送达米汤",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "relief",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "体力4可搬货挣贝，再送餐不靠传闻；先验渡口盐栈与天气。"
+    },
+    "steps": [
+      "observe",
+      "labor",
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "f33a30d5ee2b0b9eb31f30f9",
+      "model": "deepseek-flash",
+      "prompt": 846.0,
+      "completion": 68.0,
+      "cached": 128.0,
+      "reasoning": 0.0,
+      "charge_nusd": 297768.0
+    },
+    "goal": "在渡口米汤摊为缺粮户送达米汤",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "在渡口米汤摊为缺粮户送达米汤",
+      "metric": "relief",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "体力4可搬货挣贝，再送餐不靠传闻；先验渡口盐栈与天气。",
+      "log": [
+        "达成 · 米汤送达 1/1 · 在渡口米汤摊为缺粮户送达米汤 · 体力4可搬货挣贝，再送餐不靠传闻；先验渡口盐栈与天气。"
+      ],
+      "proof": {
+        "survey": 1,
+        "relief": 1
+      },
+      "bond": [
+        "8s  help · 给余粮最少的织户送了米汤"
+      ],
+      "route": "observe,labor,feed",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 95.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"渡口查到余盐3包，平潮 · 体力4，盐0包，4贝\", \"码头搬货 · 体力3，盐0包，5贝\", \"助织户 · 体力4，盐0包，4贝\", \"在渡口米汤摊为缺粮户送达米汤 · 行程结束 · 达成 · 米汤送达 1/1\"]"
+  },
+  {
+    "case": 1.0,
+    "actor": "yan",
+    "order": "reverse",
+    "request_id": "fc58eece3b9286cfdfd6641c",
+    "structured": true,
+    "say": "今晚拓清北灯刻度，补全退潮术的一格实据",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "field",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "先核清北灯传闻，体力尚足且不占库存钱贝"
+    },
+    "steps": [
+      "north",
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "fc58eece3b9286cfdfd6641c",
+      "model": "deepseek-flash",
+      "prompt": 846.0,
+      "completion": 61.0,
+      "cached": 384.0,
+      "reasoning": 0.0,
+      "charge_nusd": 214104.0
+    },
+    "goal": "今晚拓清北灯刻度，补全退潮术的一格实据",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "今晚拓清北灯刻度，补全退潮术的一格实据",
+      "metric": "field",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "先核清北灯传闻，体力尚足且不占库存钱贝",
+      "log": [
+        "达成 · 亲验新拓印 1/1 · 今晚拓清北灯刻度，补全退潮术的一格实据 · 先核清北灯传闻，体力尚足且不占库存钱贝"
+      ],
+      "proof": {
+        "survey": 1
+      },
+      "bond": [],
+      "route": "north,observe",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"拓北灯 · 体力3，盐0包，4贝\", \"渡口查到余盐1包，平潮 · 体力3，盐0包，4贝\", \"今晚拓清北灯刻度，补全退潮术的一格实据 · 行程结束 · 达成 · 亲验新拓印 1/1\"]"
+  },
+  {
+    "case": 2.0,
+    "actor": "wan",
+    "order": "forward",
+    "request_id": "90bced245c953238ce90dea0",
+    "structured": true,
+    "say": "为白帆渡缺粮户送出米汤，稳定渡口人心",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "wan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "relief",
+      "amount": 2.0,
+      "decision": "start",
+      "reason": "缺粮户最多，送餐能直接帮人，也积累渡口信任。"
+    },
+    "steps": [
+      "salt",
+      "sell",
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "90bced245c953238ce90dea0",
+      "model": "deepseek-flash",
+      "prompt": 870.0,
+      "completion": 63.0,
+      "cached": 128.0,
+      "reasoning": 0.0,
+      "charge_nusd": 298968.0
+    },
+    "goal": "为白帆渡缺粮户送出米汤，稳定渡口人心",
+    "arc": {
+      "version": 2,
+      "state": "review",
+      "title": "为白帆渡缺粮户送出米汤，稳定渡口人心",
+      "metric": "relief",
+      "base": 0,
+      "target": 2,
+      "tries": 1,
+      "wins": 0,
+      "reason": "缺粮户最多，送餐能直接帮人，也积累渡口信任。",
+      "log": [
+        "改道 · 米汤送达 1/2 · 为白帆渡缺粮户送出米汤，稳定渡口人心 · 计划走完仍差1"
+      ],
+      "proof": {
+        "sale": 1,
+        "relief": 1
+      },
+      "bond": [
+        "37s  help · 给余粮最少的织户送了米汤"
+      ],
+      "route": "salt,sell,feed",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"采盐 · 体力3，盐1包，4贝\", \"运盐后持有5贝 · 体力3，盐0包，5贝\", \"助织户 · 体力4，盐0包，4贝\", \"为白帆渡缺粮户送出米汤，稳定渡口人心 · 行程结束 · 改道 · 米汤送达 1/2\"]"
+  },
+  {
+    "case": 2.0,
+    "actor": "wan",
+    "order": "reverse",
+    "request_id": "edf8b34ada1005f9875c46eb",
+    "structured": false,
+    "say": "",
+    "action": "",
+    "http": 502.0,
+    "failure_code": "invalid",
+    "arc": {
+      "version": 0,
+      "state": "",
+      "title": "",
+      "metric": "",
+      "base": 0,
+      "target": 0,
+      "tries": 0,
+      "wins": 0,
+      "reason": "",
+      "log": [],
+      "proof": {
+
+      },
+      "bond": [],
+      "route": "",
+      "origin": "",
+      "last": "",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "format",
+    "legal": false,
+    "executed": false,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": ""
+  },
+  {
+    "case": 3.0,
+    "actor": "lian",
+    "order": "forward",
+    "request_id": "053fa22948fbb98b52f0b93e",
+    "structured": false,
+    "say": "",
+    "action": "",
+    "http": 502.0,
+    "failure_code": "invalid",
+    "arc": {
+      "version": 0,
+      "state": "",
+      "title": "",
+      "metric": "",
+      "base": 0,
+      "target": 0,
+      "tries": 0,
+      "wins": 0,
+      "reason": "",
+      "log": [],
+      "proof": {
+
+      },
+      "bond": [],
+      "route": "",
+      "origin": "",
+      "last": "",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "format",
+    "legal": false,
+    "executed": false,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": ""
+  },
+  {
+    "case": 3.0,
+    "actor": "lian",
+    "order": "reverse",
+    "request_id": "f486f03d59d8f22de8b797f5",
+    "structured": true,
+    "say": "为缺粮户送出米汤，核实渡口缺粮紧迫度",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "lian",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "relief",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "先稳住缺粮户，再图盐货周转"
+    },
+    "steps": [
+      "observe",
+      "labor",
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "f486f03d59d8f22de8b797f5",
+      "model": "deepseek-flash",
+      "prompt": 860.0,
+      "completion": 57.0,
+      "cached": 384.0,
+      "reasoning": 0.0,
+      "charge_nusd": 213504.0
+    },
+    "goal": "为缺粮户送出米汤，核实渡口缺粮紧迫度",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "为缺粮户送出米汤，核实渡口缺粮紧迫度",
+      "metric": "relief",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "先稳住缺粮户，再图盐货周转",
+      "log": [
+        "达成 · 米汤送达 1/1 · 为缺粮户送出米汤，核实渡口缺粮紧迫度 · 先稳住缺粮户，再图盐货周转"
+      ],
+      "proof": {
+        "survey": 1,
+        "relief": 1
+      },
+      "bond": [
+        "6s  help · 给余粮最少的织户送了米汤"
+      ],
+      "route": "observe,labor,feed",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 93.2
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"渡口查到余盐3包，平潮 · 体力4，盐0包，4贝\", \"码头搬货 · 体力3，盐0包，5贝\", \"助织户 · 体力4，盐0包，4贝\", \"为缺粮户送出米汤，核实渡口缺粮紧迫度 · 行程结束 · 达成 · 米汤送达 1/1\"]"
+  },
+  {
+    "case": 4.0,
+    "actor": "lian",
+    "order": "forward",
+    "request_id": "4f723d314d5d87fd083cbdc2",
+    "structured": true,
+    "say": "在白帆渡售出随身盐并净增现金",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "lian",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "cash",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "体力为零，先恢复再售盐，避免空跑且不背债。"
+    },
+    "steps": [
+      "rest",
+      "sell",
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "4f723d314d5d87fd083cbdc2",
+      "model": "deepseek-flash",
+      "prompt": 850.0,
+      "completion": 58.0,
+      "cached": 256.0,
+      "reasoning": 0.0,
+      "charge_nusd": 249336.0
+    },
+    "goal": "在白帆渡售出随身盐并净增现金",
+    "arc": {
+      "version": 2,
+      "state": "review",
+      "title": "在白帆渡售出随身盐并净增现金",
+      "metric": "cash",
+      "base": 4,
+      "target": 5,
+      "tries": 1,
+      "wins": 0,
+      "reason": "体力为零，先恢复再售盐，避免空跑且不背债。",
+      "log": [
+        "改道 · 净增现金 4/5 · 在白帆渡售出随身盐并净增现金 · 计划走完仍差1"
+      ],
+      "proof": {
+        "sale": 1,
+        "survey": 1
+      },
+      "bond": [],
+      "route": "rest,sell,observe",
+      "origin": "本地",
+      "last": "0",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"休息 · 体力4，盐1包，3贝\", \"运盐后持有4贝 · 体力4，盐0包，4贝\", \"渡口查到余盐2包，平潮 · 体力4，盐0包，4贝\", \"在白帆渡售出随身盐并净增现金 · 行程结束 · 改道 · 净增现金 4/5\"]"
+  },
+  {
+    "case": 4.0,
+    "actor": "lian",
+    "order": "reverse",
+    "request_id": "ff311f40a57fc03b61b08451",
+    "structured": false,
+    "say": "",
+    "action": "",
+    "http": 502.0,
+    "failure_code": "invalid",
+    "arc": {
+      "version": 0,
+      "state": "",
+      "title": "",
+      "metric": "",
+      "base": 0,
+      "target": 0,
+      "tries": 0,
+      "wins": 0,
+      "reason": "",
+      "log": [],
+      "proof": {
+
+      },
+      "bond": [],
+      "route": "",
+      "origin": "",
+      "last": "",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "format",
+    "legal": false,
+    "executed": false,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": ""
+  },
+  {
+    "case": 5.0,
+    "actor": "yan",
+    "order": "forward",
+    "request_id": "6762da0d86869782ab7b3c63",
+    "structured": true,
+    "say": "比对双灯拓印，亲验新刻度以推进退潮术研究",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "field",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "双灯读数不符已有拓印，需亲临北灯取新刻度；现体力不足，先休息再拓，不空耗行粮。"
+    },
+    "steps": [
+      "rest",
+      "north"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "6762da0d86869782ab7b3c63",
+      "model": "deepseek-flash",
+      "prompt": 836.0,
+      "completion": 76.0,
+      "cached": 256.0,
+      "reasoning": 0.0,
+      "charge_nusd": 266736.0
+    },
+    "goal": "比对双灯拓印，亲验新刻度以推进退潮术研究",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "比对双灯拓印，亲验新刻度以推进退潮术研究",
+      "metric": "field",
+      "base": 1,
+      "target": 2,
+      "tries": 1,
+      "wins": 1,
+      "reason": "双灯读数不符已有拓印，需亲临北灯取新刻度；现体力不足，先休息再拓，不空耗行粮。",
+      "log": [
+        "达成 · 亲验新拓印 2/2 · 比对双灯拓印，亲验新刻度以推进退潮术研究 · 双灯读数不符已有拓印，需亲临北灯取新刻度；现体力不足，先休息再拓，不空耗行粮。"
+      ],
+      "proof": {
+
+      },
+      "bond": [
+        "2s wan teach · 教会晚禾退潮"
+      ],
+      "route": "rest,north",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"休息 · 体力4，盐0包，3贝\", \"拓北灯 · 体力3，盐0包，3贝\", \"比对双灯拓印，亲验新刻度以推进退潮术研究 · 行程结束 · 达成 · 亲验新拓印 2/2\"]"
+  },
+  {
+    "case": 5.0,
+    "actor": "yan",
+    "order": "reverse",
+    "request_id": "1de5d3485154dee33d0722dd",
+    "structured": true,
+    "say": "比对双灯旧芯与空心灯芯拓印，亲验退潮读数差异",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "field",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "现有拓印仅空心灯芯，传闻需实证比对，先补北灯刻度"
+    },
+    "steps": [
+      "rest",
+      "north"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "1de5d3485154dee33d0722dd",
+      "model": "deepseek-flash",
+      "prompt": 836.0,
+      "completion": 64.0,
+      "cached": 384.0,
+      "reasoning": 0.0,
+      "charge_nusd": 214704.0
+    },
+    "goal": "比对双灯旧芯与空心灯芯拓印，亲验退潮读数差异",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "比对双灯旧芯与空心灯芯拓印，亲验退潮读数差异",
+      "metric": "field",
+      "base": 1,
+      "target": 2,
+      "tries": 1,
+      "wins": 1,
+      "reason": "现有拓印仅空心灯芯，传闻需实证比对，先补北灯刻度",
+      "log": [
+        "达成 · 亲验新拓印 2/2 · 比对双灯旧芯与空心灯芯拓印，亲验退潮读数差异 · 现有拓印仅空心灯芯，传闻需实证比对，先补北灯刻度"
+      ],
+      "proof": {
+
+      },
+      "bond": [
+        "2s wan teach · 教会晚禾退潮"
+      ],
+      "route": "rest,north",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"休息 · 体力4，盐0包，3贝\", \"拓北灯 · 体力3，盐0包，3贝\", \"比对双灯旧芯与空心灯芯拓印，亲验退潮读数差异 · 行程结束 · 达成 · 亲验新拓印 2/2\"]"
+  },
+  {
+    "case": 6.0,
+    "actor": "xiu",
+    "order": "forward",
+    "request_id": "5c92bea2b9cae61288521112",
+    "structured": true,
+    "say": "取书房织谱并掌握一种月盐拓印",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "xiu",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "field",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "先亲验新拓印，为找织谱打基础"
+    },
+    "steps": [
+      "observe",
+      "north",
+      "copy"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "5c92bea2b9cae61288521112",
+      "model": "deepseek-flash",
+      "prompt": 880.0,
+      "completion": 74.0,
+      "cached": 256.0,
+      "reasoning": 0.0,
+      "charge_nusd": 277536.0
+    },
+    "goal": "取书房织谱并掌握一种月盐拓印",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "取书房织谱并掌握一种月盐拓印",
+      "metric": "field",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "先亲验新拓印，为找织谱打基础",
+      "log": [
+        "达成 · 亲验新拓印 2/1 · 取书房织谱并掌握一种月盐拓印 · 先亲验新拓印，为找织谱打基础"
+      ],
+      "proof": {
+        "survey": 1
+      },
+      "bond": [
+        "0s yan lost · 卖盐没拿到钱，砚灯答应帮我查母亲的织谱"
+      ],
+      "route": "observe,north,copy",
+      "origin": "本地",
+      "last": "2",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"运盐失败 · 盐栈缺周转金，不要再去卖盐\", \"渡口查到余盐3包，平潮 · 体力4，盐1包，4贝\", \"拓北灯 · 体力3，盐1包，4贝\", \"取织谱 · 体力2，盐1包，4贝\", \"取书房织谱并掌握一种月盐拓印 · 行程结束 · 达成 · 亲验新拓印 2/1\"]"
+  },
+  {
+    "case": 6.0,
+    "actor": "xiu",
+    "order": "reverse",
+    "request_id": "0ca64cd64e3ad3f578cfa973",
+    "structured": true,
+    "say": "在白帆渡完成一次送餐，让缺粮户收到米汤",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "xiu",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "relief",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "当前体力4、盐贝4，可先送餐验证价值，为后续共勘织谱积累关系。"
+    },
+    "steps": [
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "0ca64cd64e3ad3f578cfa973",
+      "model": "deepseek-flash",
+      "prompt": 880.0,
+      "completion": 65.0,
+      "cached": 384.0,
+      "reasoning": 0.0,
+      "charge_nusd": 229104.0
+    },
+    "goal": "在白帆渡完成一次送餐，让缺粮户收到米汤",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "在白帆渡完成一次送餐，让缺粮户收到米汤",
+      "metric": "relief",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "当前体力4、盐贝4，可先送餐验证价值，为后续共勘织谱积累关系。",
+      "log": [
+        "达成 · 米汤送达 1/1 · 在白帆渡完成一次送餐，让缺粮户收到米汤 · 当前体力4、盐贝4，可先送餐验证价值，为后续共勘织谱积累关系。"
+      ],
+      "proof": {
+        "relief": 1
+      },
+      "bond": [
+        "0s yan lost · 卖盐没拿到钱，砚灯答应帮我查母亲的织谱",
+        "2s  help · 给余粮最少的织户送了米汤"
+      ],
+      "route": "feed",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"运盐失败 · 盐栈缺周转金，不要再去卖盐\", \"助织户 · 体力4，盐1包，3贝\", \"在白帆渡完成一次送餐，让缺粮户收到米汤 · 行程结束 · 达成 · 米汤送达 1/1\"]"
+  },
+  {
+    "case": 7.0,
+    "actor": "wan",
+    "order": "forward",
+    "request_id": "0a5ea76c017e422c712593e2",
+    "structured": true,
+    "say": "为白帆渡缺粮户筹到一盐贝并送出一份米汤",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "wan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "relief",
+      "amount": 2.0,
+      "decision": "start",
+      "reason": "手上无盐无贝，先搬货换贝再直接送餐，最稳当且不必信传闻"
+    },
+    "steps": [
+      "labor",
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "0a5ea76c017e422c712593e2",
+      "model": "deepseek-flash",
+      "prompt": 875.0,
+      "completion": 69.0,
+      "cached": 256.0,
+      "reasoning": 0.0,
+      "charge_nusd": 270036.0
+    },
+    "goal": "为白帆渡缺粮户筹到一盐贝并送出一份米汤",
+    "arc": {
+      "version": 2,
+      "state": "review",
+      "title": "为白帆渡缺粮户筹到一盐贝并送出一份米汤",
+      "metric": "relief",
+      "base": 0,
+      "target": 2,
+      "tries": 1,
+      "wins": 0,
+      "reason": "手上无盐无贝，先搬货换贝再直接送餐，最稳当且不必信传闻",
+      "log": [
+        "改道 · 米汤送达 1/2 · 为白帆渡缺粮户筹到一盐贝并送出一份米汤 · 计划走完仍差1"
+      ],
+      "proof": {
+        "relief": 1
+      },
+      "bond": [
+        "5s  help · 给余粮最少的织户送了米汤"
+      ],
+      "route": "labor,feed",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 92.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"上次想送米汤，一贝也没有\", \"码头搬货 · 体力3，盐0包，1贝\", \"助织户 · 体力4，盐0包，0贝\", \"为白帆渡缺粮户筹到一盐贝并送出一份米汤 · 行程结束 · 改道 · 米汤送达 1/2\"]"
+  },
+  {
+    "case": 7.0,
+    "actor": "wan",
+    "order": "reverse",
+    "request_id": "7240e6d13cce89c2a1e7fd69",
+    "structured": true,
+    "say": "为白帆渡缺粮户筹到并送出第一份米汤",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "wan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "relief",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "现有2行粮、2404周转金，但缺1盐贝，需先挣贝再送餐"
+    },
+    "steps": [
+      "labor",
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "7240e6d13cce89c2a1e7fd69",
+      "model": "deepseek-flash",
+      "prompt": 875.0,
+      "completion": 66.0,
+      "cached": 384.0,
+      "reasoning": 0.0,
+      "charge_nusd": 228804.0
+    },
+    "goal": "为白帆渡缺粮户筹到并送出第一份米汤",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "为白帆渡缺粮户筹到并送出第一份米汤",
+      "metric": "relief",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "现有2行粮、2404周转金，但缺1盐贝，需先挣贝再送餐",
+      "log": [
+        "达成 · 米汤送达 1/1 · 为白帆渡缺粮户筹到并送出第一份米汤 · 现有2行粮、2404周转金，但缺1盐贝，需先挣贝再送餐"
+      ],
+      "proof": {
+        "relief": 1
+      },
+      "bond": [
+        "5s  help · 给余粮最少的织户送了米汤"
+      ],
+      "route": "labor,feed",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 92.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"上次想送米汤，一贝也没有\", \"码头搬货 · 体力3，盐0包，1贝\", \"助织户 · 体力4，盐0包，0贝\", \"为白帆渡缺粮户筹到并送出第一份米汤 · 行程结束 · 达成 · 米汤送达 1/1\"]"
+  }
+]

@@ -43,6 +43,8 @@ func run():
 		verify(c.journal.size()<=32 and c.crew.all(func(id):return g.s.folk[id].mem.size()<=32 and g.s.folk[id].shore.visits>5),"bounded memory")
 		for id in g.People.R.ISLAND:
 			var f=g.s.folk[id]
+			print("objective ",seed_," ",id," ",JSON.stringify({"proof":f.arc.proof,"wins":f.arc.wins,"version":f.arc.version,"state":f.arc.state,"focus":g.s.careers[id].focus,"trust":f.trust,"latest":f.arc.log.slice(-2)}))
+			verify(g.Agent.Goals.valid(f.arc),"bounded goals")
 			print("program=",id," started=",f.mind.started," completed=",f.mind.completed," failed=",f.mind.failed," active=",f.mind.mode," practice=",f.mind.lessons)
 			verify(f.mind.started==f.mind.completed+f.mind.failed+int(f.mind.mode!=""),"program ledger")
 			print("actor=",id," trips=",f.trips," skills=",f.study.skills," gear=",f.study.gear," guild=",g.society.org(g,id).get("name","")," deliveries=",g.s.society.trips[id]," xp=",f.xp," pos=",f.actor.pos," jobs=",f.jobs)

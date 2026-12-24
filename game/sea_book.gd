@@ -49,10 +49,18 @@ static func copy(g,id):
 			var left=ceili(c.harvest-s.clock)
 			return ["月盐田",["退潮留下了半透明的结晶。妇人用小竹耙拢盐。","下一次结晶还需 %d 秒"%left if left>0 else "盐能显出旧帆上的笔迹，也能送去灯河。"],([CLOSE] if left>0 else [["收月盐","sea_salt",1]])+([["寄信卖盐","sea_mail",1]] if c.archive and not s.done.has("sea_mail") and c.salt>int(c.stage==2) else [])]
 		"first","second":
+			if c.stage==7 and s.done.has("rune_"+op):
+				return [C.SITES[op][1],["这处灯纹已拓进旅行手记。",r.hint(g)],[CLOSE]]
 			if c.stage==7: return [C.SITES[op][1],["灯托上刻着与雪园相同的双环。","分别拓下南北灯纹，带到天仪比对。"],[CLOSE,["拓印灯纹","sea_"+op,1]]]
 			return ["双灯龛   /   %s"%C.SITES[op][1],["“日出照南，潮涨照北。”","回到路上，在灯旁按退潮，两次施法相隔别超过 22 秒。" if c.stage>=3 else "祭织屋还保存着让灯亮起的织谱。"],[CLOSE,pursue]]
 		"sail":
-			if c.stage==7: return ["潮织天仪",["带来南北灯纹，就能找回潜流的方向。"],[CLOSE,["校准天仪","sea_sail",1]]]
+			if c.stage==7:
+				if s.done.has("rune_sail"): return ["潮织天仪",["两道刻痕合成了一圈。","水声从旧渠里传来，正往雪园去。"],[CLOSE]]
+				if not s.done.has("rune_first") or not s.done.has("rune_second"):
+					return ["潮织天仪",["两圈刻痕还没有合拢。","沿桥往西，去"+("南" if not s.done.has("rune_first") else "北")+"灯龛拓印。"],[CLOSE]]
+				if g.by_id("reef_mother").hp>0:
+					return ["潮织天仪",["两张拓印都齐了，可螯母还压着旧渠。","回到栈桥，靠近螯母施「退潮」震开盐甲。","趁甲壳裂开，用火球和剑击退它。"],[["返回战斗","close",1]]]
+				return ["潮织天仪",["灯纹合拢，旧渠已畅通。"],[CLOSE,["校准天仪","sea_sail",1]]]
 			if c.stage!=5 or g.by_id("reef_mother").hp>0: return ["潮织天仪",["旧轴空转，海水顺着织线蒸腾。",r.hint(g)],[CLOSE,pursue]]
 			return ["潮织天仪   /   只剩一根经线",["原来天仪一直在给雪园送水，连船也被吸进了逆流。","切断旧线，失踪的水手就能回来。","接去织校，学徒会加快生产，满六户后给驿站送药。","接去盐田，岛民和你能采更多盐，盐船出价更高。","一旦织入，就不能拆下。"],[CLOSE,["开织校","sea_school"],["引去盐田","sea_fleet"]]]
 		"trade":
@@ -72,6 +80,6 @@ static func copy(g,id):
 			var site=C.SITES[f.mind.outing][1]
 			return [t[0]+"   /   一封邀约",["我想去"+site+"核对一份旧拓印。","愿意陪我去一趟吗？也许还能补上潮汐志的缺页。","到达后一起清理附近威胁，查对灯纹或织谱。","拒绝后我也会自己继续。"],[CLOSE,["答应同行","sea_yes"+str(i),1],["改日再约","sea_no"+str(i)]]]
 		if f.mind.mode=="shore":
-			return [t[0]+"   /   "+a.job,[f.mind.goal,"接下来 · "+g.Agent.describe(g,a.identity,f.mind.todo).left(32),"最近 · "+(f.mind.past.back() if f.mind.past else "还在摸索"),"体力 %d   ·   盐贝 %d   ·   月盐 %d"%[a.effort,f.shells,a.salt]],[CLOSE,["商量同行","folk_"+a.identity,1]]+([["分一份干粮","sea_friend",1]] if s.food>0 else [])]
+			return [t[0]+"   /   "+a.job,[g.Agent.Goals.summary(g,a.identity)+"  "+f.mind.goal.left(16),"接下来 · "+g.Agent.describe(g,a.identity,f.mind.todo).left(32),"最近 · "+(f.mind.past.back() if f.mind.past else "还在摸索"),"体力 %d   ·   盐贝 %d   ·   月盐 %d"%[a.effort,f.shells,a.salt]],[CLOSE,["商量同行","folk_"+a.identity,1]]+([["分一份干粮","sea_friend",1]] if s.food>0 else [])]
 		return [t[0]+"   /   "+a.job,[t[5],"我想"+t[2]+"。",("上回，"+a.memory[0]+"。" if a.memory else "等我跑完这一趟，再来跟你讲。"),"正往"+C.SITES[a.dest][1]+"   ·   一同歇脚 %d 次"%a.bond],[CLOSE,["商量同行","folk_"+a.identity,1]]+([["分一份干粮","sea_friend",1]] if s.food>0 else [])]
 	return ["潮声",[],[CLOSE]]

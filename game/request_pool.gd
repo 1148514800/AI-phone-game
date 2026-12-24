@@ -2,7 +2,7 @@ extends RefCounted
 # The server admits two people at once per world. Both use the same
 # validation code, but have independent HTTP lifetimes and request IDs.
 const COOLDOWN=60000
-const MAX_PLANS=5
+const MAX_PLANS=4
 const MAX_QUEUE=3
 var second
 var queue=[]
@@ -42,7 +42,7 @@ func reset(reason):
 
 func prepare(primary):
 	if second.pending.is_empty():
-		for key in ["url","token","mode","model_name","supports_plans","supports_dialog","supports_agents","roster","source","failure"]:
+		for key in ["url","token","mode","model_name","supports_plans","supports_dialog","supports_agents","supports_goals","roster","source","failure"]:
 			second.set(key,primary.get(key))
 
 func active(primary,id):

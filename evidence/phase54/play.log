@@ -1,0 +1,1184 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+play backend=deepseek-flash preview=false
+view 0 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+ledger 2622 shells 2416
+input 0 [2.2]
+input 66 [0.14,"close"]
+view 67 sec=0.0  pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 70 [1.15]
+input 105 [0.45,170.0,570.0,-48.0,-44.0]
+input 119 [0.7]
+input 140 [0.2,"use"]
+view 141 sec=2.5 sea_talk0 pos=(149.7445, 116.849) team= hp=100 food=3 credit=3
+input 146 [3.5]
+view 150 sec=2.5 sea_talk0 pos=(149.7445, 116.849) team= hp=100 food=3 credit=3
+input 251 [0.14,641.0,494.0]
+choice 252 云端 wu field teach_gale 提议乌澈领队，全队平分。乌澈教陶茵风刃？ goal= queue=[]
+http 252 5256e4ba6a7e0500f57a0833 wu field 200 ok 4344ms
+view 252 sec=2.5  pos=(149.7445, 116.849) team=xiu hp=100 food=3 credit=3
+input 255 [1.9]
+choice 268 云端 tao field agree 同意！乌澈领队，全队平分。乌澈教陶茵风刃 goal= queue=[]
+http 268 639049905933f8d53225354a tao field 200 ok 526ms
+view 300 sec=4.1  pos=(149.7445, 116.849) team=xiu hp=100 food=3 credit=3
+input 312 [2.35,170.0,570.0,68.0,1.0,1172.0,605.0]
+input 383 [0.22,1161.0,461.0]
+input 390 [1.7,1169.0,605.0]
+input 441 [0.45]
+view 450 sec=9.1  pos=(158.3823, 116.9758) team=xiu hp=100 food=3 credit=3
+input 455 [2.45,170.0,570.0,70.0,0.0,1172.0,605.0]
+choice 509 云端 xia field career_trade 我想专心商贸，交付运单 0/2。我等运单开放再争取。 goal= queue=[]
+http 509 240daf96f109a6e4b86aeb98 xia field 200 ok 869ms
+input 529 [0.15,"sea_cast"]
+input 534 [1.1,1172.0,605.0]
+input 567 [0.8]
+input 591 [0.15,"use"]
+view 592 sec=13.8 sea_pool pos=(167.3861, 116.9758) team=xiu hp=100 food=3 credit=3
+input 596 [2.0]
+view 600 sec=13.8 sea_pool pos=(167.3861, 116.9758) team=xiu hp=100 food=3 credit=3
+input 656 [0.15,635.0,461.0]
+view 657 sec=13.8  pos=(167.3861, 116.9758) team=xiu hp=100 food=3 credit=3
+input 661 [1.7]
+input 712 [4.05,170.0,570.0,68.0,-4.0,1172.0,605.0]
+view 750 sec=16.9  pos=(172.0016, 116.7044) team=xiu hp=100 food=3 credit=3
+choice 812 云端 lian field compose 我打算采盐。 goal=空手采月盐，使待售新盐增至1份 queue=["salt"]
+http 812 cc91627e6b8092692ad9be85 lian field 200 ok 769ms
+objective 812 lian {"advanced":false,"base":0,"before":0,"bond":[],"last":"0","log":[],"metric":"cargo","origin":"云端","proof":{},"reason":"当前空手且天气平潮，先补上盐货，回款才有着落。","route":"salt","state":"active","target":1,"title":"空手采月盐，使待售新盐增至1份","tries":1,"until":0.0,"version":1,"wage":0.0,"wins":0}
+step 812 lian 云端 #1 pending=["salt"] [] done=0 failed=0
+input 834 [0.8]
+input 858 [0.12,"use"]
+input 862 [0.6]
+input 880 [0.95,170.0,570.0,67.0,-5.0]
+view 900 sec=21.9  pos=(184.6307, 115.9234) team=xiu hp=100 food=3 credit=3
+ledger 2622 shells 2416
+input 909 [2.3]
+input 978 [0.16,"use"]
+view 979 sec=24.5 sea_cache pos=(185.7226, 115.8419) team=xiu hp=100 food=3 credit=3
+input 983 [3.5]
+view 1050 sec=24.5 sea_cache pos=(185.7226, 115.8419) team=xiu hp=100 food=3 credit=3
+input 1088 [0.2,642.0,479.0]
+view 1089 sec=24.6  pos=(185.7226, 115.8419) team=xiu hp=100 food=5 credit=3
+input 1094 [2.1]
+objective 1113 lian {"advanced":true,"base":0,"before":0,"bond":[],"last":"2","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。"],"metric":"cargo","origin":"云端","proof":{},"reason":"当前空手且天气平潮，先补上盐货，回款才有着落。","route":"salt","state":"won","target":1,"title":"空手采月盐，使待售新盐增至1份","tries":1,"until":0.0,"version":2,"wage":0.0,"wins":1}
+step 1113 lian 云端 #3 pending=[] ["采盐 · 体力3，盐2包，4贝", "空手采月盐，使待售新盐增至1份 · 行程结束 · 达成 · 持有新盐 2/1"] done=1 failed=0
+input 1157 [4.25,170.0,570.0,-70.0,4.0,1172.0,605.0]
+view 1200 sec=28.3  pos=(180.4992, 116.1404) team=xiu hp=100 food=5 credit=3
+input 1285 [0.15,"use"]
+view 1286 sec=31.1 sea_pool pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=3
+input 1290 [1.8]
+input 1344 [0.2,834.0,465.0]
+view 1345 sec=31.1  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+view 1350 sec=31.3  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1350 [2.4]
+input 1422 [0.17,"sea_book"]
+view 1423 sec=33.7 sea_book pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1427 [3.2]
+view 1500 sec=33.7 sea_book pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1523 [0.2,1020.0,176.0]
+view 1524 sec=33.7  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1529 [1.0]
+input 1559 [6.0,170.0,570.0,-68.0,2.0,1172.0,605.0]
+view 1650 sec=37.9  pos=(159.107, 117.0562) team=xiu hp=100 food=5 credit=6
+input 1739 [1.0]
+input 1769 [6.2,170.0,570.0,-68.0,4.0]
+view 1800 sec=42.9  pos=(144.5182, 117.596) team=xiu hp=100 food=5 credit=6
+ledger 2622 shells 2416
+choice 1948 云端 wan field compose 我打算码头搬货 → 采盐 → 运盐 → 助织户。 goal=为渡口七户缺粮人家各送一碗米汤 queue=["labor", "salt", "sell", "feed"]
+http 1948 5b7efe671daf62a2936eb44e wan field 200 ok 836ms
+objective 1948 wan {"advanced":false,"base":0,"before":0,"bond":["22s yan pact · 接下共同勘灯的约定"],"last":"0","log":[],"metric":"relief","origin":"云端","proof":{"pact":1},"reason":"先补盐贝，才能为缺粮户送餐","route":"labor,salt,sell,feed","state":"active","target":1,"title":"为渡口七户缺粮人家各送一碗米汤","tries":1,"until":0.0,"version":1,"wage":0.0,"wins":0}
+step 1948 wan 云端 #1 pending=["labor", "salt", "sell", "feed"] [] done=0 failed=0
+view 1950 sec=47.9  pos=(126.2992, 118.6672) team=xiu hp=100 food=5 credit=6
+input 1955 [0.6]
+input 1973 [0.2,"use"]
+view 1974 sec=48.7 sea_trade pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=6
+input 1979 [2.0]
+input 2039 [0.18,895.0,473.0]
+view 2040 sec=48.7  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=9
+input 2044 [2.0]
+choice 2087 云端 yan field compose 我打算访渡口 → 取织谱 → 休息。 goal=亲验新拓印，比对双灯与潮刻 queue=["observe", "copy", "rest"]
+http 2087 9293e066179ffc9c18fbe1c6 yan field 200 ok 769ms
+objective 2087 yan {"advanced":false,"base":2,"before":2,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘"],"last":"0","log":[],"metric":"field","origin":"云端","proof":{"pact":1},"reason":"已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","route":"observe,copy,rest","state":"active","target":3,"title":"亲验新拓印，比对双灯与潮刻","tries":1,"until":0.0,"version":1,"wage":0.0,"wins":0}
+step 2087 yan 云端 #1 pending=["observe", "copy", "rest"] [] done=0 failed=0
+view 2100 sec=50.7  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=9
+input 2104 [0.2,"use"]
+view 2105 sec=50.9 sea_trade pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=9
+input 2110 [1.5]
+input 2155 [0.2,906.0,470.0]
+view 2156 sec=50.9  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+step 2161 wan 云端 #2 pending=["salt", "sell", "feed"] ["码头搬货 · 体力3，盐0包，5贝"] done=0 failed=0
+input 2161 [1.75]
+input 2214 [0.2,"team"]
+view 2215 sec=52.8 folk_xiu pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2220 [3.0]
+view 2250 sec=52.8 folk_xiu pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2310 [0.18,"exchange"]
+view 2311 sec=52.8 exchange pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2315 [2.0]
+input 2375 [0.18,"ask"]
+view 2376 sec=52.9  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2380 [6.0]
+choice 2394 云端 xiu chat talk 随你走，我听你的潮路。 goal= queue=[]
+http 2394 b92af04b6196e3947a13f66c xiu chat 200 ok 629ms
+step 2397 yan 云端 #2 pending=["copy", "rest"] ["渡口查到余盐6包，平潮 · 体力3，盐0包，4贝"] done=0 failed=0
+view 2400 sec=53.7  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+objective 2526 lian {"advanced":false,"base":0,"before":0,"bond":[],"last":"0","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。"],"metric":"field","origin":"本地","proof":{"sale":1},"reason":"找回失落的织谱","route":"copy,north,south,rest","state":"active","target":1,"title":"找回失落的织谱","tries":1,"until":0.0,"version":3,"wage":0.0,"wins":1}
+step 2526 lian 本地 #4 pending=["copy", "north", "south", "rest"] ["采盐 · 体力3，盐2包，4贝", "空手采月盐，使待售新盐增至1份 · 行程结束 · 达成 · 持有新盐 2/1"] done=1 failed=0
+view 2550 sec=58.7  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2560 [0.17,"guild"]
+view 2561 sec=59.0 guild pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2565 [1.1]
+input 2598 [0.16,"roster_next"]
+input 2603 [1.2]
+input 2639 [0.16,"folk_wan"]
+view 2640 sec=59.0 folk_wan pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2644 [2.75]
+view 2700 sec=59.0 folk_wan pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+ledger 2622 shells 2416
+input 2727 [0.17,"observe"]
+view 2728 sec=59.0  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2732 [40.0]
+step 2753 wan 云端 #3 pending=["sell", "feed"] ["码头搬货 · 体力3，盐0包，5贝", "采盐 · 体力2，盐1包，5贝"] done=0 failed=0
+view 2850 sec=63.1  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+view 3000 sec=68.1  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+step 3029 yan 云端 #3 pending=["rest"] ["渡口查到余盐6包，平潮 · 体力3，盐0包，4贝", "取织谱 · 体力2，盐0包，4贝"] done=0 failed=0
+step 3122 lian 本地 #5 pending=["north", "south", "rest"] ["空手采月盐，使待售新盐增至1份 · 行程结束 · 达成 · 持有新盐 2/1", "取织谱 · 体力2，盐0包，6贝"] done=1 failed=0
+view 3150 sec=73.1  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+step 3293 wan 云端 #4 pending=["feed"] ["采盐 · 体力2，盐1包，5贝", "运盐后持有6贝 · 体力2，盐0包，6贝"] done=0 failed=0
+view 3300 sec=78.1  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+objective 3449 yan {"advanced":true,"base":2,"before":2,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘"],"last":"1","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。"],"metric":"field","origin":"云端","proof":{"pact":1,"survey":1},"reason":"已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","route":"observe,copy,rest","state":"won","target":3,"title":"亲验新拓印，比对双灯与潮刻","tries":1,"until":0.0,"version":2,"wage":0.0,"wins":1}
+step 3449 yan 云端 #5 pending=[] ["休息 · 体力4，盐0包，3贝", "亲验新拓印，比对双灯与潮刻 · 行程结束 · 达成 · 亲验新拓印 3/3"] done=1 failed=0
+view 3450 sec=83.1  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+choice 3484 云端 yan field compose 我打算采盐 → 运盐。 goal=采一包月盐并运回盐栈售出，取得回款 queue=["salt", "sell"]
+http 3484 4d58102ea734b6e229110624 yan field 200 ok 1069ms
+objective 3484 yan {"advanced":false,"base":0,"before":0,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘"],"last":"0","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。"],"metric":"sale","origin":"云端","proof":{"pact":1,"survey":1},"reason":"先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","route":"salt,sell","state":"active","target":1,"title":"采一包月盐并运回盐栈售出，取得回款","tries":1,"until":0.0,"version":3,"wage":0.0,"wins":1}
+step 3484 yan 云端 #6 pending=["salt", "sell"] ["休息 · 体力4，盐0包，3贝", "亲验新拓印，比对双灯与潮刻 · 行程结束 · 达成 · 亲验新拓印 3/3"] done=1 failed=0
+view 3600 sec=88.1  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+ledger 2622 shells 2416
+step 3644 lian 本地 #6 pending=["south", "rest"] ["取织谱 · 体力2，盐0包，6贝", "拓北灯 · 体力1，盐0包，6贝"] done=1 failed=0
+step 3656 yan 云端 #7 pending=["sell"] ["亲验新拓印，比对双灯与潮刻 · 行程结束 · 达成 · 亲验新拓印 3/3", "采盐 · 体力3，盐1包，3贝"] done=1 failed=0
+objective 3674 wan {"advanced":true,"base":0,"before":0,"bond":["22s yan pact · 接下共同勘灯的约定","90s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐"],"metric":"relief","origin":"云端","proof":{"pact":1,"relief":1,"sale":1},"reason":"先补盐贝，才能为缺粮户送餐","route":"labor,salt,sell,feed","state":"won","target":1,"title":"为渡口七户缺粮人家各送一碗米汤","tries":1,"until":0.0,"version":2,"wage":141.06666666667,"wins":1}
+step 3674 wan 云端 #6 pending=[] ["助织户 · 体力4，盐0包，5贝", "为渡口七户缺粮人家各送一碗米汤 · 行程结束 · 达成 · 米汤送达 1/1"] done=1 failed=0
+choice 3706 云端 wan field compose 我打算休息 → 采盐 → 运盐 → 助织户。 goal=为渡口余下四户缺粮人家各送一碗米汤 queue=["rest", "salt", "sell", "feed"]
+http 3706 866e9f5c6bbba91554a73de4 wan field 200 ok 769ms
+objective 3706 wan {"advanced":false,"base":1,"before":1,"bond":["22s yan pact · 接下共同勘灯的约定","90s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐"],"metric":"relief","origin":"云端","proof":{"pact":1,"relief":1,"sale":1},"reason":"上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","route":"rest,salt,sell,feed","state":"active","target":2,"title":"为渡口余下四户缺粮人家各送一碗米汤","tries":1,"until":0.0,"version":3,"wage":141.06666666667,"wins":1}
+step 3706 wan 云端 #7 pending=["rest", "salt", "sell", "feed"] ["助织户 · 体力4，盐0包，5贝", "为渡口七户缺粮人家各送一碗米汤 · 行程结束 · 达成 · 米汤送达 1/1"] done=1 failed=0
+step 3719 wan 云端 #8 pending=["salt", "sell", "feed"] ["为渡口七户缺粮人家各送一碗米汤 · 行程结束 · 达成 · 米汤送达 1/1", "休息 · 体力4，盐0包，4贝"] done=1 failed=0
+view 3750 sec=93.1  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+step 3806 lian 本地 #7 pending=["rest"] ["拓北灯 · 体力1，盐0包，6贝", "拓南灯 · 体力0，盐0包，6贝"] done=1 failed=0
+view 3900 sec=98.1  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 3932 [0.18,"watch_end"]
+input 3937 [1.0]
+step 3941 wan 云端 #9 pending=["sell", "feed"] ["休息 · 体力4，盐0包，4贝", "采盐 · 体力3，盐1包，4贝"] done=1 failed=0
+input 3967 [6.35,170.0,570.0,70.0,-2.0]
+view 4050 sec=103.1  pos=(135.7869, 118.4141) team=xiu hp=100 food=5 credit=12
+objective 4094 lian {"advanced":true,"base":0,"before":0,"bond":[],"last":"3","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱"],"metric":"field","origin":"本地","proof":{"sale":1},"reason":"找回失落的织谱","route":"copy,north,south,rest","state":"won","target":1,"title":"找回失落的织谱","tries":1,"until":0.0,"version":4,"wage":0.0,"wins":2}
+step 4094 lian 本地 #9 pending=[] ["休息 · 体力4，盐0包，5贝", "找回失落的织谱 · 行程结束 · 达成 · 亲验新拓印 3/1"] done=2 failed=0
+choice 4122 云端 lian field compose 我打算休息 → 采盐 → 运盐。 goal=采得新盐并售出，推动盐船不空返 queue=["rest", "salt", "sell"]
+http 4122 9b537a4ab200291b05f47f18 lian field 200 ok 770ms
+objective 4122 lian {"advanced":false,"base":1,"before":1,"bond":[],"last":"0","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱"],"metric":"sale","origin":"云端","proof":{"sale":1},"reason":"先补盐货再回款，留住周转余钱","route":"rest,salt,sell","state":"active","target":2,"title":"采得新盐并售出，推动盐船不空返","tries":1,"until":0.0,"version":5,"wage":0.0,"wins":2}
+step 4122 lian 云端 #10 pending=["rest", "salt", "sell"] ["休息 · 体力4，盐0包，5贝", "找回失落的织谱 · 行程结束 · 达成 · 亲验新拓印 3/1"] done=2 failed=0
+step 4136 lian 云端 #11 pending=["salt", "sell"] ["找回失落的织谱 · 行程结束 · 达成 · 亲验新拓印 3/1", "休息 · 体力4，盐0包，4贝"] done=2 failed=0
+input 4158 [0.5]
+input 4173 [4.73,170.0,570.0,68.0,-8.0,1172.0,605.0]
+objective 4199 yan {"advanced":true,"base":0,"before":0,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘"],"last":"1","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。"],"metric":"sale","origin":"云端","proof":{"pact":1,"sale":1,"survey":1},"reason":"先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","route":"salt,sell","state":"won","target":1,"title":"采一包月盐并运回盐栈售出，取得回款","tries":1,"until":0.0,"version":4,"wage":0.0,"wins":2}
+step 4199 yan 云端 #9 pending=[] ["运盐后持有4贝 · 体力3，盐0包，4贝", "采一包月盐并运回盐栈售出，取得回款 · 行程结束 · 达成 · 运盐回款 1/1"] done=2 failed=0
+view 4200 sec=108.1  pos=(152.1852, 117.6546) team=xiu hp=100 food=5 credit=12
+choice 4234 云端 yan field compose 我打算访渡口 → 休息 → 采盐。 goal=亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 queue=["observe", "rest", "salt"]
+http 4234 8d2a444962c870489939a53a yan field 200 ok 836ms
+objective 4234 yan {"advanced":false,"base":1,"before":1,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘"],"last":"0","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。"],"metric":"sale","origin":"云端","proof":{"pact":1,"sale":1,"survey":1},"reason":"盐路已验，转向实证潮刻读数","route":"observe,rest,salt","state":"active","target":2,"title":"亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异","tries":1,"until":0.0,"version":5,"wage":0.0,"wins":2}
+step 4234 yan 云端 #10 pending=["observe", "rest", "salt"] ["运盐后持有4贝 · 体力3，盐0包，4贝", "采一包月盐并运回盐栈售出，取得回款 · 行程结束 · 达成 · 运盐回款 1/1"] done=2 failed=0
+input 4315 [0.6]
+input 4333 [3.2,170.0,570.0,0.0,-70.0,1172.0,605.0]
+view 4350 sec=113.1  pos=(166.0812, 113.9518) team=xiu hp=100 food=5 credit=12
+step 4352 lian 云端 #12 pending=["sell"] ["休息 · 体力4，盐0包，4贝", "采盐 · 体力3，盐2包，4贝"] done=2 failed=0
+input 4429 [0.8]
+input 4453 [0.2,"use"]
+view 4454 sec=116.5 sea_first pos=(166.0812, 104.3402) team=xiu hp=100 food=5 credit=12
+input 4459 [2.2]
+view 4500 sec=116.5 sea_first pos=(166.0812, 104.3402) team=xiu hp=100 food=5 credit=12
+ledger 2622 shells 2416
+input 4525 [0.18,"sea_first"]
+view 4526 sec=116.6  pos=(166.0812, 104.3402) team=xiu hp=100 food=5 credit=12
+input 4530 [1.7]
+step 4556 wan 云端 #10 pending=["feed"] ["采盐 · 体力3，盐1包，4贝", "运盐后持有5贝 · 体力3，盐0包，5贝"] done=1 failed=0
+input 4581 [2.62,170.0,570.0,0.0,-68.0,1172.0,605.0]
+step 4586 yan 云端 #11 pending=["rest", "salt"] ["采一包月盐并运回盐栈售出，取得回款 · 行程结束 · 达成 · 运盐回款 1/1", "渡口查到余盐8包，平潮 · 体力3，盐0包，4贝"] done=2 failed=0
+view 4650 sec=120.7  pos=(166.0812, 95.94521) team=xiu hp=100 food=5 credit=12
+input 4660 [0.6]
+input 4678 [0.15,"use"]
+view 4679 sec=121.6 sea_second pos=(166.0812, 94.72855) team=xiu hp=100 food=5 credit=12
+input 4683 [2.2]
+input 4749 [0.15,"sea_second"]
+view 4750 sec=121.7  pos=(166.0812, 94.72855) team=xiu hp=100 food=5 credit=12
+input 4754 [1.6]
+step 4774 yan 云端 #12 pending=["salt"] ["渡口查到余盐8包，平潮 · 体力3，盐0包，4贝", "休息 · 体力4，盐0包，3贝"] done=2 failed=0
+view 4800 sec=123.3  pos=(166.0812, 94.72855) team=xiu hp=100 food=5 credit=12
+input 4802 [0.86,170.0,570.0,0.0,-69.0]
+input 4828 [0.5]
+input 4843 [4.6,170.0,570.0,69.0,0.0,1172.0,605.0]
+view 4950 sec=128.3  pos=(179.1003, 91.56523) team=xiu hp=84 food=5 credit=12
+input 4981 [0.15,"sea_cast"]
+input 4986 [0.18,"fire"]
+input 4991 [3.6,1172.0,605.0]
+objective 4996 yan {"advanced":false,"base":1,"before":1,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘"],"last":"0","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1"],"metric":"sale","origin":"云端","proof":{"pact":1,"sale":1,"survey":2},"reason":"盐路已验，转向实证潮刻读数","route":"observe,rest,salt","state":"review","target":2,"title":"亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异","tries":1,"until":0.0,"version":6,"wage":0.0,"wins":2}
+step 4996 yan 云端 #14 pending=[] ["采盐 · 体力3，盐1包，3贝", "亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 行程结束 · 改道 · 运盐回款 1/2"] done=3 failed=0
+objective 5008 wan {"advanced":true,"base":1,"before":1,"bond":["22s yan pact · 接下共同勘灯的约定","90s  help · 给余粮最少的织户送了米汤","130s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。"],"metric":"relief","origin":"云端","proof":{"pact":1,"relief":2,"sale":2},"reason":"上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","route":"rest,salt,sell,feed","state":"won","target":2,"title":"为渡口余下四户缺粮人家各送一碗米汤","tries":1,"until":0.0,"version":4,"wage":141.06666666667,"wins":2}
+step 5008 wan 云端 #12 pending=[] ["助织户 · 体力4，盐0包，4贝", "为渡口余下四户缺粮人家各送一碗米汤 · 行程结束 · 达成 · 米汤送达 2/2"] done=2 failed=0
+objective 5035 lian {"advanced":true,"base":1,"before":1,"bond":[],"last":"1","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱","达成 · 运盐回款 2/2 · 采得新盐并售出，推动盐船不空返 · 先补盐货再回款，留住周转余钱"],"metric":"sale","origin":"云端","proof":{"sale":2},"reason":"先补盐货再回款，留住周转余钱","route":"rest,salt,sell","state":"won","target":2,"title":"采得新盐并售出，推动盐船不空返","tries":1,"until":0.0,"version":6,"wage":0.0,"wins":3}
+step 5035 lian 云端 #14 pending=[] ["运盐后持有6贝 · 体力3，盐0包，6贝", "采得新盐并售出，推动盐船不空返 · 行程结束 · 达成 · 运盐回款 2/2"] done=3 failed=0
+objective 5077 wan {"advanced":false,"base":2,"before":2,"bond":["22s yan pact · 接下共同勘灯的约定","90s  help · 给余粮最少的织户送了米汤","130s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":2,"sale":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":3,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":5,"wage":141.06666666667,"wins":2}
+step 5077 wan 本地 #13 pending=["feed"] ["助织户 · 体力4，盐0包，4贝", "为渡口余下四户缺粮人家各送一碗米汤 · 行程结束 · 达成 · 米汤送达 2/2"] done=2 failed=0
+objective 5092 wan {"advanced":true,"base":2,"before":2,"bond":["22s yan pact · 接下共同勘灯的约定","90s  help · 给余粮最少的织户送了米汤","130s  help · 给余粮最少的织户送了米汤","133s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":3,"sale":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":3,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":6,"wage":141.06666666667,"wins":3}
+step 5092 wan 本地 #15 pending=[] ["助织户 · 体力4，盐0包，3贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 3/3"] done=3 failed=0
+input 5099 [0.2,"sea_cast"]
+view 5100 sec=133.3  pos=(182.8721, 91.56523) team=xiu hp=84 food=5 credit=12
+input 5105 [3.2,1172.0,605.0]
+input 5201 [0.18,"fire"]
+input 5206 [1.6,1172.0,605.0]
+view 5250 sec=138.3  pos=(182.8721, 91.56523) team=xiu hp=84 food=5 credit=12
+input 5254 [0.16,"use"]
+view 5255 sec=138.5 sea_sail pos=(182.8721, 91.56523) team=xiu hp=84 food=5 credit=12
+view 5400 sec=138.5 sea_sail pos=(182.8721, 91.56523) team=xiu hp=84 food=5 credit=12
+ledger 2622 shells 2416
+input 5477 [0.18,"sea_sail"]
+http 5478 9806b61ee235829a5bd30c3b yan field 200 expired 7505ms
+view 5478 sec=138.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 5482 [2.5]
+view 5550 sec=140.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 5557 [0.17,"guild"]
+view 5558 sec=141.1 guild pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 5562 [1.1]
+input 5595 [0.16,"folk_yan"]
+view 5596 sec=141.1 folk_yan pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 5600 [2.75]
+input 5683 [0.17,"observe"]
+view 5684 sec=141.2  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 5688 [52.0]
+view 5700 sec=141.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+step 5768 yan 本地 #15 pending=["sell", "feed"] ["采盐 · 体力3，盐1包，3贝", "亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 行程结束 · 改道 · 运盐回款 1/2"] done=3 failed=0
+view 5850 sec=146.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 6000 sec=151.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 6150 sec=156.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+choice 6250 云端 wu field seed 霜籽要紧，先赶过去看看。 goal= queue=[]
+http 6250 e7dae79251e8fac3bf4107b0 wu field 200 ok 1074ms
+step 6269 yan 本地 #16 pending=["feed"] ["亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 行程结束 · 改道 · 运盐回款 1/2", "运盐后持有4贝 · 体力3，盐0包，4贝"] done=3 failed=0
+choice 6291 云端 tao field east_inn 先去镇上学烤麦饼，把干粮备足。 goal= queue=[]
+http 6291 470aef1003747ef3c58cdc2a tao field 200 ok 972ms
+view 6300 sec=161.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+ledger 2622 shells 2416
+objective 6377 wan {"advanced":false,"base":3,"before":3,"bond":["22s yan pact · 接下共同勘灯的约定","90s  help · 给余粮最少的织户送了米汤","130s  help · 给余粮最少的织户送了米汤","133s  help · 给余粮最少的织户送了米汤","135s lian pact · 接下共同勘灯的约定"],"last":"0","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":2,"relief":3,"sale":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":4,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":7,"wage":141.06666666667,"wins":3}
+step 6377 wan 本地 #16 pending=["feed"] ["助织户 · 体力4，盐0包，3贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 3/3"] done=3 failed=0
+view 6450 sec=166.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+objective 6458 wan {"advanced":true,"base":3,"before":3,"bond":["22s yan pact · 接下共同勘灯的约定","90s  help · 给余粮最少的织户送了米汤","130s  help · 给余粮最少的织户送了米汤","133s  help · 给余粮最少的织户送了米汤","135s lian pact · 接下共同勘灯的约定","166s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":2,"relief":4,"sale":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":4,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":8,"wage":141.06666666667,"wins":4}
+step 6458 wan 本地 #18 pending=[] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 4/4"] done=4 failed=0
+objective 6527 wan {"advanced":false,"base":4,"before":4,"bond":["22s yan pact · 接下共同勘灯的约定","90s  help · 给余粮最少的织户送了米汤","130s  help · 给余粮最少的织户送了米汤","133s  help · 给余粮最少的织户送了米汤","135s lian pact · 接下共同勘灯的约定","166s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":2,"relief":4,"sale":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":5,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":9,"wage":141.06666666667,"wins":4}
+step 6527 wan 本地 #19 pending=["feed"] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 4/4"] done=4 failed=0
+objective 6542 wan {"advanced":true,"base":4,"before":4,"bond":["22s yan pact · 接下共同勘灯的约定","90s  help · 给余粮最少的织户送了米汤","130s  help · 给余粮最少的织户送了米汤","133s  help · 给余粮最少的织户送了米汤","135s lian pact · 接下共同勘灯的约定","166s  help · 给余粮最少的织户送了米汤","169s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":2,"relief":5,"sale":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":5,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":10,"wage":141.06666666667,"wins":5}
+step 6542 wan 本地 #21 pending=[] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5"] done=5 failed=0
+view 6600 sec=171.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+choice 6602 云端 wan field compose 我打算访渡口 → 采盐 → 运盐。 goal=运月盐回渡口售出，换回周转现金 queue=["observe", "salt", "sell"]
+http 6602 aac681f71dae3f68b01ae8fb wan field 200 ok 771ms
+objective 6602 wan {"advanced":false,"base":1,"before":1,"bond":["22s yan pact · 接下共同勘灯的约定","90s  help · 给余粮最少的织户送了米汤","130s  help · 给余粮最少的织户送了米汤","133s  help · 给余粮最少的织户送了米汤","135s lian pact · 接下共同勘灯的约定","166s  help · 给余粮最少的织户送了米汤","169s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃"],"metric":"cash","origin":"云端","proof":{"pact":2,"relief":5,"sale":2},"reason":"现有盐贝见底，先采盐变现才守得住织户口粮","route":"observe,salt,sell","state":"active","target":2,"title":"运月盐回渡口售出，换回周转现金","tries":1,"until":0.0,"version":11,"wage":141.06666666667,"wins":5}
+step 6602 wan 云端 #22 pending=["observe", "salt", "sell"] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5"] done=5 failed=0
+objective 6650 yan {"advanced":true,"base":1,"before":1,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","173s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数"],"metric":"sale","origin":"云端","proof":{"pact":1,"relief":1,"sale":2,"survey":2},"reason":"盐路已验，转向实证潮刻读数","route":"observe,rest,salt","state":"won","target":2,"title":"亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异","tries":1,"until":0.0,"version":7,"wage":0.0,"wins":3}
+step 6650 yan 本地 #18 pending=[] ["助织户 · 体力4，盐0包，3贝", "把盐换成生活费 · 行程结束 · 达成 · 运盐回款 2/2"] done=4 failed=0
+objective 6659 lian {"advanced":false,"base":2,"before":2,"bond":["133s wan offer · 邀请晚禾对照潮灯","135s wan pact · 晚禾答应共勘"],"last":"0","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱","达成 · 运盐回款 2/2 · 采得新盐并售出，推动盐船不空返 · 先补盐货再回款，留住周转余钱"],"metric":"sale","origin":"本地","proof":{"pact":1,"sale":2},"reason":"把盐换成生活费","route":"salt,rest,sell,feed","state":"active","target":3,"title":"把盐换成生活费","tries":1,"until":0.0,"version":7,"wage":0.0,"wins":3}
+step 6659 lian 本地 #15 pending=["salt", "rest", "sell", "feed"] ["运盐后持有6贝 · 体力3，盐0包，6贝", "采得新盐并售出，推动盐船不空返 · 行程结束 · 达成 · 运盐回款 2/2"] done=3 failed=0
+step 6674 wan 云端 #23 pending=["salt", "sell"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5", "渡口查到余盐12包，平潮 · 体力4，盐0包，1贝"] done=5 failed=0
+objective 6719 yan {"advanced":false,"base":1,"before":1,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","173s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":1,"sale":2,"survey":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":2,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":8,"wage":0.0,"wins":3}
+step 6719 yan 本地 #19 pending=["feed"] ["助织户 · 体力4，盐0包，3贝", "把盐换成生活费 · 行程结束 · 达成 · 运盐回款 2/2"] done=4 failed=0
+objective 6734 yan {"advanced":true,"base":1,"before":1,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","173s  help · 给余粮最少的织户送了米汤","176s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":2,"sale":2,"survey":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":2,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":9,"wage":0.0,"wins":4}
+step 6734 yan 本地 #21 pending=[] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 2/2"] done=5 failed=0
+view 6750 sec=176.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+objective 6803 yan {"advanced":false,"base":2,"before":2,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","173s  help · 给余粮最少的织户送了米汤","176s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃"],"metric":"sale","origin":"本地","proof":{"pact":1,"relief":2,"sale":2,"survey":2},"reason":"把盐换成生活费","route":"salt,sell","state":"active","target":3,"title":"把盐换成生活费","tries":1,"until":0.0,"version":10,"wage":0.0,"wins":4}
+step 6803 yan 本地 #22 pending=["salt", "sell"] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 2/2"] done=5 failed=0
+step 6824 lian 本地 #16 pending=["rest", "sell", "feed"] ["采得新盐并售出，推动盐船不空返 · 行程结束 · 达成 · 运盐回款 2/2", "采盐 · 体力0，盐2包，6贝"] done=3 failed=0
+view 6900 sec=181.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+step 6941 wan 云端 #24 pending=["sell"] ["渡口查到余盐12包，平潮 · 体力4，盐0包，1贝", "采盐 · 体力3，盐1包，1贝"] done=5 failed=0
+step 6983 yan 本地 #23 pending=["sell"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 2/2", "采盐 · 体力3，盐1包，2贝"] done=5 failed=0
+step 7043 lian 本地 #17 pending=["sell", "feed"] ["采盐 · 体力0，盐2包，6贝", "休息 · 体力4，盐2包，5贝"] done=3 failed=0
+view 7050 sec=186.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 7200 sec=191.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+ledger 2622 shells 2416
+input 7248 [0.18,"watch_end"]
+input 7253 [1.0]
+input 7283 [0.17,"guild"]
+view 7284 sec=194.5 guild pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 7288 [1.1]
+input 7321 [0.16,"folk_lian"]
+view 7322 sec=194.5 folk_lian pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 7326 [2.75]
+view 7350 sec=194.5 folk_lian pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 7409 [0.17,"observe"]
+view 7410 sec=194.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 7414 [54.0]
+view 7500 sec=197.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+step 7553 lian 本地 #18 pending=["feed"] ["休息 · 体力4，盐2包，5贝", "运盐后持有7贝 · 体力4，盐0包，7贝"] done=3 failed=0
+objective 7610 wan {"advanced":false,"base":1,"before":1,"bond":["22s yan pact · 接下共同勘灯的约定","90s  help · 给余粮最少的织户送了米汤","130s  help · 给余粮最少的织户送了米汤","133s  help · 给余粮最少的织户送了米汤","135s lian pact · 接下共同勘灯的约定","166s  help · 给余粮最少的织户送了米汤","169s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1"],"metric":"cash","origin":"云端","proof":{"pact":2,"relief":5,"sale":3,"survey":1},"reason":"现有盐贝见底，先采盐变现才守得住织户口粮","route":"observe,salt,sell","state":"review","target":2,"title":"运月盐回渡口售出，换回周转现金","tries":1,"until":0.0,"version":12,"wage":141.06666666667,"wins":5}
+step 7610 wan 云端 #26 pending=[] ["运盐后持有2贝 · 体力3，盐0包，2贝", "运月盐回渡口售出，换回周转现金 · 行程结束 · 改道 · 净增现金 1/2"] done=6 failed=0
+http 7640 e5dd231064af1f28f59e8372 wan field 502 model_format 699ms
+view 7650 sec=202.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+objective 7652 yan {"advanced":true,"base":2,"before":2,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","173s  help · 给余粮最少的织户送了米汤","176s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费"],"metric":"sale","origin":"本地","proof":{"pact":1,"relief":2,"sale":3,"survey":2},"reason":"把盐换成生活费","route":"salt,sell","state":"won","target":3,"title":"把盐换成生活费","tries":1,"until":0.0,"version":11,"wage":0.0,"wins":5}
+step 7652 yan 本地 #25 pending=[] ["运盐后持有3贝 · 体力3，盐0包，3贝", "把盐换成生活费 · 行程结束 · 达成 · 运盐回款 3/3"] done=6 failed=0
+view 7800 sec=207.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+objective 7931 lian {"advanced":true,"base":2,"before":2,"bond":["133s wan offer · 邀请晚禾对照潮灯","135s wan pact · 晚禾答应共勘","211s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱","达成 · 运盐回款 2/2 · 采得新盐并售出，推动盐船不空返 · 先补盐货再回款，留住周转余钱","达成 · 运盐回款 3/3 · 把盐换成生活费"],"metric":"sale","origin":"本地","proof":{"pact":1,"relief":1,"sale":3},"reason":"把盐换成生活费","route":"salt,rest,sell,feed","state":"won","target":3,"title":"把盐换成生活费","tries":1,"until":0.0,"version":8,"wage":0.0,"wins":4}
+step 7931 lian 本地 #20 pending=[] ["助织户 · 体力4，盐0包，5贝", "把盐换成生活费 · 行程结束 · 达成 · 运盐回款 3/3"] done=4 failed=0
+view 7950 sec=212.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+choice 8038 云端 wan field decline 这次我想先缓一缓。 goal=运月盐回渡口售出，换回周转现金 queue=[]
+http 8038 97d519b8eac360711ab234a4 wan field 200 ok 670ms
+view 8100 sec=217.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+ledger 2622 shells 2416
+choice 8197 云端 lian plan east_pump 去鸣铃林看风轮泵，弄懂潮水再谋盐船回程。 goal=把盐换成生活费 queue=[]
+http 8197 05fed71e052ca9830f180ca9 lian plan 200 ok 704ms
+view 8250 sec=222.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+step 8279 wan 本地 #27 pending=["feed", "salt", "sell"] ["运盐后持有2贝 · 体力3，盐0包，2贝", "运月盐回渡口售出，换回周转现金 · 行程结束 · 改道 · 净增现金 1/2"] done=6 failed=0
+view 8400 sec=227.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 8550 sec=232.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+step 8618 wan 本地 #28 pending=["salt", "sell"] ["运月盐回渡口售出，换回周转现金 · 行程结束 · 改道 · 净增现金 1/2", "助织户 · 体力4，盐0包，0贝"] done=6 failed=0
+view 8700 sec=237.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+step 8840 wan 本地 #29 pending=["sell"] ["助织户 · 体力4，盐0包，0贝", "采盐 · 体力3，盐1包，0贝"] done=6 failed=0
+view 8850 sec=242.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+choice 8857 云端 yan field compose 我打算休息 → 采盐。 goal=先恢复体力，再采一包盐备售 queue=["rest", "salt"]
+http 8857 b5bf2a1f65468163be707b0f yan field 200 ok 904ms
+objective 8857 yan {"advanced":false,"base":0,"before":0,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","173s  help · 给余粮最少的织户送了米汤","176s  help · 给余粮最少的织户送了米汤","204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习"],"last":"0","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费"],"metric":"cargo","origin":"云端","proof":{"pact":1,"relief":2,"sale":3,"survey":2},"reason":"当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","route":"rest,salt","state":"active","target":1,"title":"先恢复体力，再采一包盐备售","tries":1,"until":0.0,"version":12,"wage":0.0,"wins":5}
+step 8857 yan 云端 #26 pending=["rest", "salt"] ["运盐后持有3贝 · 体力3，盐0包，3贝", "把盐换成生活费 · 行程结束 · 达成 · 运盐回款 3/3"] done=6 failed=0
+step 8936 yan 云端 #27 pending=["salt"] ["把盐换成生活费 · 行程结束 · 达成 · 运盐回款 3/3", "休息 · 体力4，盐0包，2贝"] done=6 failed=0
+view 9000 sec=247.5  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+ledger 2622 shells 2416
+input 9034 [0.18,"watch_end"]
+input 9039 [1.0]
+input 9069 [0.17,"guild"]
+view 9070 sec=249.8 guild pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 9074 [1.1]
+input 9107 [0.16,"roster_next"]
+input 9112 [1.2]
+input 9148 [0.16,"folk_wu"]
+view 9149 sec=249.8 folk_wu pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 9150 sec=249.8 folk_wu pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 9153 [2.75]
+input 9236 [0.17,"observe"]
+view 9237 sec=249.8  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 9241 [61.0]
+view 9300 sec=251.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+objective 9322 yan {"advanced":true,"base":0,"before":0,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","173s  help · 给余粮最少的织户送了米汤","176s  help · 给余粮最少的织户送了米汤","204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习"],"last":"1","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。"],"metric":"cargo","origin":"云端","proof":{"pact":1,"relief":2,"sale":3,"survey":2},"reason":"当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","route":"rest,salt","state":"won","target":1,"title":"先恢复体力，再采一包盐备售","tries":1,"until":0.0,"version":13,"wage":0.0,"wins":6}
+step 9322 yan 云端 #29 pending=[] ["采盐 · 体力3，盐1包，2贝", "先恢复体力，再采一包盐备售 · 行程结束 · 达成 · 持有新盐 1/1"] done=7 failed=0
+view 9450 sec=256.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+step 9550 wan 本地 #31 pending=[] ["运盐后持有1贝 · 体力3，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束"] done=7 failed=0
+choice 9581 云端 wan field compose 我打算采盐 → 运盐。 goal=采一包月盐回盐栈售出，换回周转现金 queue=["salt", "sell"]
+http 9581 ef1c92c5e2539bb8fbcf30dc wan field 200 ok 971ms
+objective 9581 wan {"advanced":false,"base":4,"before":4,"bond":["90s  help · 给余粮最少的织户送了米汤","130s  help · 给余粮最少的织户送了米汤","133s  help · 给余粮最少的织户送了米汤","135s lian pact · 接下共同勘灯的约定","166s  help · 给余粮最少的织户送了米汤","169s  help · 给余粮最少的织户送了米汤","234s  help · 给余粮最少的织户送了米汤","240s  work · 海雾，应船社之邀改任守灯师"],"last":"0","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转"],"metric":"sale","origin":"云端","proof":{"pact":2,"relief":6,"sale":4,"survey":1},"reason":"上次售盐只净增1贝，还差1，先把盐卖出周转","route":"salt,sell","state":"active","target":5,"title":"采一包月盐回盐栈售出，换回周转现金","tries":1,"until":0.0,"version":13,"wage":141.06666666667,"wins":5}
+step 9581 wan 云端 #32 pending=["salt", "sell"] ["运盐后持有1贝 · 体力3，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束"] done=7 failed=0
+view 9600 sec=261.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 9750 sec=266.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+choice 9849 云端 tao field rally 提议陶茵领队，全队平分？ goal= queue=[]
+http 9849 174cd24c6be4d5a9eca11b17 tao field 200 ok 1004ms
+view 9900 sec=271.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+ledger 2622 shells 2416
+choice 9994 云端 shi field agree 同意！陶茵领队，全队平分 goal= queue=[]
+http 9994 92c2b29e267cce9d68ad37c6 shi field 200 ok 570ms
+view 10050 sec=276.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+step 10081 wan 云端 #33 pending=["sell"] ["让缺粮的织户有饭吃 · 行程结束", "采盐 · 体力2，盐1包，1贝"] done=7 failed=0
+view 10200 sec=281.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 10350 sec=286.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 10500 sec=291.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+objective 10621 wan {"advanced":true,"base":4,"before":4,"bond":["90s  help · 给余粮最少的织户送了米汤","130s  help · 给余粮最少的织户送了米汤","133s  help · 给余粮最少的织户送了米汤","135s lian pact · 接下共同勘灯的约定","166s  help · 给余粮最少的织户送了米汤","169s  help · 给余粮最少的织户送了米汤","234s  help · 给余粮最少的织户送了米汤","240s  work · 海雾，应船社之邀改任守灯师"],"last":"1","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转"],"metric":"sale","origin":"云端","proof":{"pact":2,"relief":6,"sale":5,"survey":1},"reason":"上次售盐只净增1贝，还差1，先把盐卖出周转","route":"salt,sell","state":"won","target":5,"title":"采一包月盐回盐栈售出，换回周转现金","tries":1,"until":0.0,"version":14,"wage":141.06666666667,"wins":6}
+step 10621 wan 云端 #35 pending=[] ["运盐后持有2贝 · 体力2，盐0包，2贝", "采一包月盐回盐栈售出，换回周转现金 · 行程结束 · 达成 · 运盐回款 5/5"] done=8 failed=0
+view 10650 sec=296.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 10800 sec=301.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+ledger 2622 shells 2416
+view 10950 sec=306.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+choice 11069 云端 wan plan east_wax 鸣铃林采蜜蜡，经灯河换粮救渡口。 goal=采一包月盐回盐栈售出，换回周转现金 queue=[]
+http 11069 bbdb54bd2f04c5dd8868a70f wan plan 200 ok 906ms
+input 11071 [0.18,"watch_end"]
+input 11076 [1.0]
+view 11100 sec=311.9  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 11106 [0.17,"guild"]
+view 11107 sec=312.1 guild pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 11111 [1.1]
+input 11144 [0.16,"folk_tao"]
+view 11145 sec=312.1 folk_tao pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 11149 [2.75]
+input 11232 [0.17,"observe"]
+view 11233 sec=312.2  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 11237 [51.0]
+view 11250 sec=312.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 11400 sec=317.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 11550 sec=322.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+choice 11613 云端 shi field east_pump 去鸣铃林测绘风轮泵，探清水路。 goal= queue=[]
+http 11613 89df94ae8fe8f81efffb8007 shi field 200 ok 605ms
+view 11700 sec=327.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+ledger 2622 shells 2416
+choice 11744 云端 xia field note 先翻旧维护簿，查回水停滞证据。 goal= queue=[]
+http 11744 c86d23fd262f6fc7e0d585a3 xia field 200 ok 571ms
+view 11850 sec=332.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 12000 sec=337.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 12150 sec=342.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+choice 12180 云端 lian field career_trade 我想专心商贸，交付运单 0/2。已接第12单，先去取货。 goal=把盐换成生活费 queue=[]
+http 12180 e93adad838608246760f88b4 lian field 200 ok 538ms
+view 12300 sec=347.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 12450 sec=352.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+view 12600 sec=357.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+ledger 2622 shells 2416
+view 12750 sec=362.7  pos=(182.8721, 91.56523) team=xiu hp=84 food=8 credit=12
+input 12767 [0.18,"watch_end"]
+input 12772 [1.0]
+input 12802 [4.6,170.0,570.0,-68.0,0.0,1172.0,605.0]
+view 12900 sec=367.7  pos=(170.9481, 91.56523) team=xiu hp=84 food=8 credit=12
+input 12940 [0.6]
+input 12958 [6.68,170.0,570.0,0.0,68.0,1172.0,605.0]
+view 13050 sec=372.7  pos=(166.0812, 102.7585) team=xiu hp=84 food=9 credit=12
+input 13158 [0.8]
+input 13182 [0.83,170.0,570.0,68.0,1.0]
+view 13200 sec=377.7  pos=(168.271, 115.9306) team=xiu hp=84 food=9 credit=12
+input 13207 [0.8]
+input 13231 [0.16,"use"]
+view 13232 sec=378.8 sea_pool pos=(169.1227, 115.9431) team=xiu hp=84 food=9 credit=12
+input 13236 [2.0]
+input 13296 [0.16,"sea_salt"]
+view 13297 sec=378.8  pos=(169.1227, 115.9431) team=xiu hp=84 food=9 credit=12
+input 13301 [1.6]
+input 13349 [5.15,170.0,570.0,-68.0,4.0,1172.0,605.0]
+view 13350 sec=380.6  pos=(169.0012, 115.9502) team=xiu hp=84 food=9 credit=12
+view 13500 sec=385.6  pos=(150.7822, 117.0214) team=xiu hp=84 food=9 credit=12
+ledger 2622 shells 2416
+input 13504 [1.0]
+input 13534 [0.17,"guild"]
+view 13535 sec=386.7 guild pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 13539 [1.1]
+input 13572 [0.16,"folk_shi"]
+view 13573 sec=386.7 folk_shi pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 13577 [2.75]
+view 13650 sec=386.7 folk_shi pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 13660 [0.17,"observe"]
+view 13661 sec=386.7  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 13665 [52.0]
+choice 13748 云端 tao field east_wax 去采蜜蜡，给药罐封口防潮再返。 goal= queue=[]
+http 13748 0118f902ce603d5382d6b59b tao field 200 ok 705ms
+view 13800 sec=391.4  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 13950 sec=396.4  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 14100 sec=401.4  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 14250 sec=406.4  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 14400 sec=411.4  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+ledger 2622 shells 2416
+view 14550 sec=416.4  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+choice 14679 云端 wan field decline 我先不改志向，仍以商贸为主。 goal=采一包月盐回盐栈售出，换回周转现金 queue=[]
+http 14679 a045096f1f3e25be8889408f wan field 200 ok 937ms
+view 14700 sec=421.4  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 14850 sec=426.4  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 15000 sec=431.4  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 15150 sec=436.4  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 15225 [0.18,"watch_end"]
+input 15230 [1.0]
+input 15260 [0.17,"guild"]
+view 15261 sec=440.0 guild pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 15265 [1.1]
+input 15298 [0.16,"folk_mi"]
+view 15299 sec=440.0 folk_mi pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 15300 sec=440.0 folk_mi pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+ledger 2622 shells 2416
+input 15303 [2.75]
+input 15386 [0.17,"observe"]
+view 15387 sec=440.1  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 15391 [55.0]
+view 15450 sec=442.2  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 15600 sec=447.2  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+choice 15628 云端 lian field compose 我打算采盐 → 运盐。 goal=先采一包月盐，再到盐栈售出，净增现金1贝 queue=["salt", "sell"]
+http 15628 a5a81982e1ba3a0c535750b5 lian field 200 ok 1604ms
+objective 15628 lian {"advanced":false,"base":8,"before":8,"bond":["133s wan offer · 邀请晚禾对照潮灯","135s wan pact · 晚禾答应共勘","211s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱","达成 · 运盐回款 2/2 · 采得新盐并售出，推动盐船不空返 · 先补盐货再回款，留住周转余钱","达成 · 运盐回款 3/3 · 把盐换成生活费"],"metric":"cash","origin":"云端","proof":{"pact":1,"relief":1,"sale":4},"reason":"盐荒时先备盐再售，保住周转余钱","route":"salt,sell","state":"active","target":9,"title":"先采一包月盐，再到盐栈售出，净增现金1贝","tries":1,"until":0.0,"version":9,"wage":0.0,"wins":4}
+step 15628 lian 云端 #21 pending=["salt", "sell"] ["助织户 · 体力4，盐0包，5贝", "把盐换成生活费 · 行程结束 · 达成 · 运盐回款 3/3"] done=4 failed=0
+view 15750 sec=452.2  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+step 15858 lian 云端 #22 pending=["sell"] ["把盐换成生活费 · 行程结束 · 达成 · 运盐回款 3/3", "采盐 · 体力2，盐2包，8贝"] done=4 failed=0
+view 15900 sec=457.2  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+choice 15927 云端 mi field rally 提议弥朔领队，全队平分？ goal= queue=[]
+http 15927 c8cb25071d46d6bd90502e7f mi field 200 ok 937ms
+choice 15978 云端 xia field agree 同意！弥朔领队，全队平分 goal= queue=[]
+http 15978 d545c57c1e7bcab565f53d79 xia field 200 ok 1171ms
+view 16050 sec=462.2  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 16200 sec=467.2  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+ledger 2622 shells 2416
+view 16350 sec=472.2  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+objective 16398 lian {"advanced":true,"base":8,"before":8,"bond":["133s wan offer · 邀请晚禾对照潮灯","135s wan pact · 晚禾答应共勘","211s  help · 给余粮最少的织户送了米汤"],"last":"3","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱","达成 · 运盐回款 2/2 · 采得新盐并售出，推动盐船不空返 · 先补盐货再回款，留住周转余钱","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 净增现金 11/9 · 先采一包月盐，再到盐栈售出，净增现金1贝 · 盐荒时先备盐再售，保住周转余钱"],"metric":"cash","origin":"云端","proof":{"pact":1,"relief":1,"sale":5},"reason":"盐荒时先备盐再售，保住周转余钱","route":"salt,sell","state":"won","target":9,"title":"先采一包月盐，再到盐栈售出，净增现金1贝","tries":1,"until":0.0,"version":10,"wage":0.0,"wins":5}
+step 16398 lian 云端 #24 pending=[] ["运盐后持有11贝 · 体力2，盐0包，11贝", "先采一包月盐，再到盐栈售出，净增现金1贝 · 行程结束 · 达成 · 净增现金 11/9"] done=5 failed=0
+choice 16479 云端 lian field compose 我打算采盐 → 运盐。 goal=先采一包月盐再到盐栈售出，净增现金1贝 queue=["salt", "sell"]
+http 16479 cadb6ae6a3ebe59f729cc8de lian field 200 ok 905ms
+objective 16479 lian {"advanced":false,"base":11,"before":11,"bond":["133s wan offer · 邀请晚禾对照潮灯","135s wan pact · 晚禾答应共勘","211s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱","达成 · 运盐回款 2/2 · 采得新盐并售出，推动盐船不空返 · 先补盐货再回款，留住周转余钱","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 净增现金 11/9 · 先采一包月盐，再到盐栈售出，净增现金1贝 · 盐荒时先备盐再售，保住周转余钱"],"metric":"cash","origin":"云端","proof":{"pact":1,"relief":1,"sale":5},"reason":"现有11贝周转，先补盐货再回款，避免空手空返","route":"salt,sell","state":"active","target":12,"title":"先采一包月盐再到盐栈售出，净增现金1贝","tries":1,"until":0.0,"version":11,"wage":0.0,"wins":5}
+step 16479 lian 云端 #25 pending=["salt", "sell"] ["运盐后持有11贝 · 体力2，盐0包，11贝", "先采一包月盐，再到盐栈售出，净增现金1贝 · 行程结束 · 达成 · 净增现金 11/9"] done=5 failed=0
+view 16500 sec=477.2  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 16650 sec=482.2  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 16800 sec=487.2  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+objective 16869 wan {"advanced":false,"base":6,"before":6,"bond":["133s  help · 给余粮最少的织户送了米汤","135s lian pact · 接下共同勘灯的约定","166s  help · 给余粮最少的织户送了米汤","169s  help · 给余粮最少的织户送了米汤","234s  help · 给余粮最少的织户送了米汤","240s  work · 海雾，应船社之邀改任守灯师","462s yan pass · 手边的事还没做完","483s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 为渡口七户缺粮人家各送一碗米汤 · 先补盐贝，才能为缺粮户送餐","达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转"],"metric":"relief","origin":"本地","proof":{"pact":2,"pass":1,"relief":6,"sale":6,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":7,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":15,"wage":141.06666666667,"wins":6}
+step 16869 wan 本地 #36 pending=["feed"] ["运盐后持有2贝 · 体力2，盐0包，2贝", "采一包月盐回盐栈售出，换回周转现金 · 行程结束 · 达成 · 运盐回款 5/5"] done=8 failed=0
+objective 16938 wan {"advanced":true,"base":6,"before":6,"bond":["135s lian pact · 接下共同勘灯的约定","166s  help · 给余粮最少的织户送了米汤","169s  help · 给余粮最少的织户送了米汤","234s  help · 给余粮最少的织户送了米汤","240s  work · 海雾，应船社之邀改任守灯师","462s yan pass · 手边的事还没做完","483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":2,"pass":1,"relief":7,"sale":6,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":7,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":16,"wage":141.06666666667,"wins":7}
+step 16938 wan 本地 #38 pending=[] ["助织户 · 体力4，盐0包，3贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 7/7"] done=9 failed=0
+view 16950 sec=492.2  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+objective 16968 yan {"advanced":false,"base":3,"before":3,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","173s  help · 给余粮最少的织户送了米汤","176s  help · 给余粮最少的织户送了米汤","204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行"],"last":"0","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。"],"metric":"sale","origin":"本地","proof":{"pact":1,"pass":1,"relief":2,"sale":3,"survey":2},"reason":"把盐换成生活费","route":"sell,feed","state":"active","target":4,"title":"把盐换成生活费","tries":1,"until":0.0,"version":14,"wage":0.0,"wins":6}
+step 16968 yan 本地 #30 pending=["sell", "feed"] ["先恢复体力，再采一包盐备售 · 行程结束 · 达成 · 持有新盐 1/1", "晚禾暂时不能共勘，另找时间"] done=7 failed=0
+step 16980 lian 云端 #26 pending=["sell"] ["先采一包月盐，再到盐栈售出，净增现金1贝 · 行程结束 · 达成 · 净增现金 11/9", "采盐 · 体力1，盐2包，11贝"] done=5 failed=0
+objective 17004 wan {"advanced":false,"base":7,"before":7,"bond":["135s lian pact · 接下共同勘灯的约定","166s  help · 给余粮最少的织户送了米汤","169s  help · 给余粮最少的织户送了米汤","234s  help · 给余粮最少的织户送了米汤","240s  work · 海雾，应船社之邀改任守灯师","462s yan pass · 手边的事还没做完","483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 2/2 · 为渡口余下四户缺粮人家各送一碗米汤 · 上轮已送七户，现余四户；先恢复体力再取盐贝送餐。","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":2,"pass":1,"relief":7,"sale":6,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":8,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":17,"wage":141.06666666667,"wins":7}
+step 17004 wan 本地 #39 pending=["feed"] ["助织户 · 体力4，盐0包，3贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 7/7"] done=9 failed=0
+objective 17019 wan {"advanced":true,"base":7,"before":7,"bond":["166s  help · 给余粮最少的织户送了米汤","169s  help · 给余粮最少的织户送了米汤","234s  help · 给余粮最少的织户送了米汤","240s  work · 海雾，应船社之邀改任守灯师","462s yan pass · 手边的事还没做完","483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":2,"pass":1,"relief":8,"sale":6,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":8,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":18,"wage":141.06666666667,"wins":8}
+step 17019 wan 本地 #41 pending=[] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 8/8"] done=10 failed=0
+input 17041 [0.18,"watch_end"]
+input 17046 [1.0]
+input 17076 [0.17,"guild"]
+view 17077 sec=496.4 guild pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 17081 [1.1]
+view 17100 sec=496.4 guild pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+ledger 2622 shells 2416
+input 17114 [0.16,"folk_xia"]
+view 17115 sec=496.4 folk_xia pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 17119 [2.75]
+input 17202 [0.17,"observe"]
+view 17203 sec=496.4  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 17207 [51.0]
+view 17250 sec=498.0  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 17400 sec=503.0  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+step 17463 yan 本地 #31 pending=["feed"] ["晚禾暂时不能共勘，另找时间", "运盐后持有3贝 · 体力1，盐0包，3贝"] done=7 failed=0
+http 17481 980bc9716c38c51d1a23d705 wan field 200 facts_changed 1133ms
+view 17550 sec=508.0  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+objective 17646 lian {"advanced":false,"base":11,"before":11,"bond":["133s wan offer · 邀请晚禾对照潮灯","135s wan pact · 晚禾答应共勘","211s  help · 给余粮最少的织户送了米汤","480s  work · 季风，应船社之邀改任盐栈掌柜"],"last":"-2","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱","达成 · 运盐回款 2/2 · 采得新盐并售出，推动盐船不空返 · 先补盐货再回款，留住周转余钱","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 净增现金 11/9 · 先采一包月盐，再到盐栈售出，净增现金1贝 · 盐荒时先备盐再售，保住周转余钱","改道 · 净增现金 9/12 · 先采一包月盐再到盐栈售出，净增现金1贝 · 计划走完仍差3"],"metric":"cash","origin":"云端","proof":{"pact":1,"relief":1,"sale":6},"reason":"现有11贝周转，先补盐货再回款，避免空手空返","route":"salt,sell","state":"review","target":12,"title":"先采一包月盐再到盐栈售出，净增现金1贝","tries":1,"until":0.0,"version":12,"wage":0.0,"wins":5}
+step 17646 lian 云端 #28 pending=[] ["运盐后持有9贝 · 体力1，盐0包，9贝", "先采一包月盐再到盐栈售出，净增现金1贝 · 行程结束 · 改道 · 净增现金 9/12"] done=6 failed=0
+view 17700 sec=513.0  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+objective 17842 yan {"advanced":true,"base":3,"before":3,"bond":["22s wan pact · 晚禾答应共勘","173s  help · 给余粮最少的织户送了米汤","176s  help · 给余粮最少的织户送了米汤","204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费"],"metric":"sale","origin":"本地","proof":{"pact":1,"pass":1,"relief":3,"sale":4,"survey":2},"reason":"把盐换成生活费","route":"sell,feed","state":"won","target":4,"title":"把盐换成生活费","tries":1,"until":0.0,"version":15,"wage":0.0,"wins":7}
+step 17842 yan 本地 #33 pending=[] ["助织户 · 体力4，盐0包，2贝", "把盐换成生活费 · 行程结束 · 达成 · 运盐回款 4/4"] done=8 failed=0
+view 17850 sec=518.0  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+choice 17871 云端 yan field compose 我打算采盐 → 运盐。 goal=先恢复体力，再采盐一包并售出以净增现金 queue=["salt", "sell"]
+http 17871 82145c24de189d26f60eb7d9 yan field 200 ok 941ms
+objective 17871 yan {"advanced":false,"base":2,"before":2,"bond":["22s wan pact · 晚禾答应共勘","173s  help · 给余粮最少的织户送了米汤","176s  help · 给余粮最少的织户送了米汤","204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 亲验新拓印 3/3 · 亲验新拓印，比对双灯与潮刻 · 已有空心灯芯和双潮刻度拓片，应先亲自对照验证再收入。","达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费"],"metric":"cash","origin":"云端","proof":{"pact":1,"pass":1,"relief":3,"sale":4,"survey":2},"reason":"体力已满但空手，需先采盐再售出才能净增现金","route":"salt,sell","state":"active","target":3,"title":"先恢复体力，再采盐一包并售出以净增现金","tries":1,"until":0.0,"version":16,"wage":0.0,"wins":7}
+step 17871 yan 云端 #34 pending=["salt", "sell"] ["助织户 · 体力4，盐0包，2贝", "把盐换成生活费 · 行程结束 · 达成 · 运盐回款 4/4"] done=8 failed=0
+choice 17967 云端 wan plan east_wax 走东路经灯河镇，采蜜蜡好养活渡口。 goal=让缺粮的织户有饭吃 queue=[]
+http 17967 49de8e0bc4882d507db9ea3f wan plan 200 ok 710ms
+view 18000 sec=523.0  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+ledger 2622 shells 2416
+step 18048 yan 云端 #35 pending=["sell"] ["把盐换成生活费 · 行程结束 · 达成 · 运盐回款 4/4", "采盐 · 体力3，盐1包，2贝"] done=8 failed=0
+view 18150 sec=528.0  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+choice 18271 云端 tao field watch 先去巡查北门，看岩背兽动静。 goal= queue=[]
+http 18271 0f51571bca02848613b14651 tao field 200 ok 639ms
+view 18300 sec=533.0  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 18450 sec=538.0  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+objective 18591 yan {"advanced":true,"base":2,"before":2,"bond":["22s wan pact · 晚禾答应共勘","173s  help · 给余粮最少的织户送了米汤","176s  help · 给余粮最少的织户送了米汤","204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费","达成 · 净增现金 3/3 · 先恢复体力，再采盐一包并售出以净增现金 · 体力已满但空手，需先采盐再售出才能净增现金"],"metric":"cash","origin":"云端","proof":{"pact":1,"pass":1,"relief":3,"sale":5,"survey":2},"reason":"体力已满但空手，需先采盐再售出才能净增现金","route":"salt,sell","state":"won","target":3,"title":"先恢复体力，再采盐一包并售出以净增现金","tries":1,"until":0.0,"version":17,"wage":0.0,"wins":8}
+step 18591 yan 云端 #37 pending=[] ["运盐后持有3贝 · 体力3，盐0包，3贝", "先恢复体力，再采盐一包并售出以净增现金 · 行程结束 · 达成 · 净增现金 3/3"] done=9 failed=0
+view 18600 sec=543.0  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 18737 [0.18,"watch_end"]
+input 18742 [1.0]
+view 18750 sec=548.0  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 18772 [0.14,"team"]
+view 18773 sec=548.7 folk_xiu pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 18776 [2.0]
+input 18836 [0.17,"exchange"]
+view 18837 sec=548.7 exchange pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 18841 [1.8]
+input 18895 [0.18,"follow_up"]
+view 18896 sec=548.7  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+view 18900 sec=548.9  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+ledger 2622 shells 2416
+input 18900 [5.2]
+choice 18913 云端 xiu chat talk 潮路有变时，我信你的判断。 goal= queue=[]
+http 18913 af5885ff887f4f8c4a862c7f xiu chat 200 ok 595ms
+view 19050 sec=553.9  pos=(150.2964, 117.0499) team=xiu hp=84 food=9 credit=12
+input 19056 [1.56,170.0,570.0,59.0,36.0]
+input 19103 [1.0]
+input 19133 [0.16,"use"]
+view 19134 sec=556.6 sea_well pos=(155.1781, 120.0287) team=xiu hp=84 food=9 credit=12
+input 19138 [2.2]
+view 19200 sec=556.6 sea_well pos=(155.1781, 120.0287) team=xiu hp=84 food=9 credit=12
+input 19204 [0.2,"sea_eat"]
+view 19205 sec=556.7  pos=(155.1781, 120.0287) team=xiu hp=100 food=9 credit=12
+input 19210 [2.0]
+input 19270 [1.6,170.0,570.0,-66.0,-25.0]
+input 19318 [0.6]
+input 19336 [6.46,170.0,570.0,-69.0,2.0]
+view 19350 sec=561.5  pos=(148.0138, 118.0093) team=xiu hp=100 food=9 credit=12
+view 19500 sec=566.5  pos=(129.772, 118.538) team=xiu hp=100 food=9 credit=12
+input 19530 [1.6]
+input 19578 [0.14,"use"]
+view 19579 sec=569.1 sea_trade pos=(126.1236, 118.6437) team=xiu hp=100 food=9 credit=12
+input 19582 [2.2]
+input 19648 [0.18,"sea_sell"]
+view 19649 sec=569.1  pos=(126.1236, 118.6437) team=xiu hp=100 food=9 credit=14
+view 19650 sec=569.2  pos=(126.1236, 118.6437) team=xiu hp=100 food=9 credit=14
+input 19653 [1.6]
+input 19701 [0.15,"team"]
+view 19702 sec=570.9 folk_xiu pos=(126.1236, 118.6437) team=xiu hp=100 food=9 credit=14
+input 19706 [2.5]
+input 19781 [0.16,"separate"]
+view 19782 sec=570.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+input 19786 [2.0]
+view 19800 sec=571.5  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+ledger 2622 shells 2416
+input 19846 [0.17,"guild"]
+view 19847 sec=573.0 guild pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+input 19851 [1.1]
+input 19884 [0.16,"roster_next"]
+input 19889 [1.2]
+input 19925 [0.16,"folk_xiu"]
+view 19926 sec=573.0 folk_xiu pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+input 19930 [2.75]
+view 19950 sec=573.0 folk_xiu pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+input 20013 [0.17,"observe"]
+view 20014 sec=573.1  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+input 20018 [53.0]
+view 20100 sec=575.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+view 20250 sec=580.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+http 20265 fc58fce980cb2d7ac6929961 xiu field 200 invalid_action 966ms
+view 20400 sec=585.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+choice 20530 云端 tao field career_trade 我想专心商贸，交付运单 0/2。 goal= queue=[]
+http 20530 e0157ec0f2f3f510f6554a15 tao field 200 ok 641ms
+view 20550 sec=590.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+view 20700 sec=595.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+ledger 2622 shells 2416
+choice 20727 云端 xia field pipe 先查回水铜管，留存刻度证据。 goal= queue=[]
+http 20727 3cd97e70116c626df18e67d1 xia field 200 ok 1043ms
+view 20850 sec=600.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+view 21000 sec=605.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+choice 21069 云端 tao plan compose 我打算到铁铺付 4 灯铢购买寻迹铃 → 到灯河镇学锻造。 goal=请铁匠收我为徒，为驿站备好修汤锅的手艺和一口新锅 queue=["east_forge"]
+http 21069 dd52f67d06b5e622e3a6f44b tao plan 200 ok 976ms
+objective 21069 tao {"advanced":false,"base":2,"before":2,"bond":[],"last":"0","log":[],"metric":"skill","origin":"云端","proof":{},"reason":"驿站饮水和药品靠锅煮，学修锅比囤粮更长久","route":"equip_trail,east_forge","state":"active","target":3,"title":"请铁匠收我为徒，为驿站备好修汤锅的手艺和一口新锅","tries":1,"until":0.0,"version":1,"wage":0.0,"wins":0}
+step 21069 tao 云端 #1 pending=["east_forge"] [] done=0 failed=0
+view 21150 sec=610.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+view 21300 sec=615.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+view 21450 sec=620.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+objective 21559 xiu {"advanced":false,"base":1,"before":1,"bond":["2s player help · 旅人答应一同查访海底书房","21s player expedition · 和旅人实地核对盐封织谱","598s lian pact · 接下共同勘灯的约定"],"last":"0","log":[],"metric":"field","origin":"本地","proof":{"expedition":1,"pact":1},"reason":"研究北灯","route":"north,study,south","state":"active","target":2,"title":"研究北灯","tries":1,"until":0.0,"version":1,"wage":0.0,"wins":0}
+step 21559 xiu 本地 #1 pending=["north", "study", "south"] [] done=0 failed=0
+view 21600 sec=625.9  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+ledger 2622 shells 2416
+input 21608 [0.18,"watch_end"]
+input 21613 [1.0]
+input 21643 [0.17,"guild"]
+view 21644 sec=627.4 guild pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+input 21648 [1.1]
+input 21681 [0.16,"folk_wan"]
+view 21682 sec=627.4 folk_wan pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+input 21686 [2.75]
+view 21750 sec=627.4 folk_wan pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+input 21769 [0.17,"observe"]
+view 21770 sec=627.4  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+input 21774 [59.0]
+view 21900 sec=631.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+view 22050 sec=636.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+step 22087 xiu 本地 #2 pending=["study", "south"] ["拓北灯 · 体力3，盐0包，3贝"] done=0 failed=0
+view 22200 sec=641.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+view 22350 sec=646.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+step 22444 xiu 本地 #3 pending=["south"] ["拓北灯 · 体力3，盐0包，3贝", "研潮纹 · 体力3，盐0包，3贝"] done=0 failed=0
+view 22500 sec=651.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+ledger 2622 shells 2416
+view 22650 sec=656.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+objective 22689 xiu {"advanced":true,"base":1,"before":1,"bond":["2s player help · 旅人答应一同查访海底书房","21s player expedition · 和旅人实地核对盐封织谱","598s lian pact · 接下共同勘灯的约定"],"last":"2","log":["达成 · 亲验新拓印 3/2 · 研究北灯"],"metric":"field","origin":"本地","proof":{"expedition":1,"pact":1},"reason":"研究北灯","route":"north,study,south","state":"won","target":2,"title":"研究北灯","tries":1,"until":0.0,"version":2,"wage":0.0,"wins":1}
+step 22689 xiu 本地 #5 pending=[] ["拓南灯 · 体力2，盐0包，3贝", "研究北灯 · 行程结束 · 达成 · 亲验新拓印 3/2"] done=1 failed=0
+choice 22722 云端 wu field rally 提议乌澈领队，全队平分？ goal= queue=[]
+http 22722 ddc63fe6f0963df434dc6b23 wu field 200 ok 842ms
+choice 22756 云端 tao field agree 同意！乌澈领队，全队平分 goal=请铁匠收我为徒，为驿站备好修汤锅的手艺和一口新锅 queue=["east_forge"]
+http 22756 ef9e9e8438e81f1f54b2c114 tao field 200 ok 508ms
+view 22800 sec=661.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+view 22950 sec=666.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+view 23100 sec=671.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+view 23250 sec=676.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+view 23400 sec=681.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+ledger 2622 shells 2416
+input 23544 [0.18,"watch_end"]
+input 23549 [1.0]
+view 23550 sec=686.7  pos=(126.1236, 118.6437) team= hp=100 food=9 credit=14
+input 23579 [6.55,170.0,570.0,68.0,-2.0]
+choice 23643 云端 lian field compose 我打算采盐 → 运盐 → 码头搬货。 goal=先采一包月盐再到盐栈售出，净增现金1贝 queue=["salt", "sell", "labor"]
+http 23643 9373890d1be42e7888dcca37 lian field 200 ok 808ms
+objective 23643 lian {"advanced":false,"base":11,"before":8,"bond":["133s wan offer · 邀请晚禾对照潮灯","135s wan pact · 晚禾答应共勘","211s  help · 给余粮最少的织户送了米汤","480s  work · 季风，应船社之邀改任盐栈掌柜","597s xiu offer · 邀请岫对照潮灯","598s xiu pact · 岫答应共勘","635s xiu teach · 教会岫退潮","661s xiu pact · 接下共同勘灯的约定"],"last":"-2","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱","达成 · 运盐回款 2/2 · 采得新盐并售出，推动盐船不空返 · 先补盐货再回款，留住周转余钱","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 净增现金 11/9 · 先采一包月盐，再到盐栈售出，净增现金1贝 · 盐荒时先备盐再售，保住周转余钱","改道 · 净增现金 9/12 · 先采一包月盐再到盐栈售出，净增现金1贝 · 计划走完仍差3"],"metric":"cash","origin":"云端","proof":{"pact":3,"relief":1,"sale":6},"reason":"体力2够采盐搬货，先小额回款，并留周转金保退路。","route":"salt,sell,labor","state":"active","target":12,"title":"先采一包月盐再到盐栈售出，净增现金1贝","tries":2,"until":0.0,"version":13,"wage":0.0,"wins":5}
+step 23643 lian 云端 #29 pending=["salt", "sell", "labor"] ["运盐后持有9贝 · 体力1，盐0包，9贝", "先采一包月盐再到盐栈售出，净增现金1贝 · 行程结束 · 改道 · 净增现金 9/12"] done=6 failed=0
+view 23700 sec=691.7  pos=(140.8387, 118.2108) team= hp=100 food=9 credit=14
+input 23776 [0.8]
+input 23800 [0.15,"use"]
+view 23801 sec=695.1 sea_port pos=(150.0813, 117.9388) team= hp=100 food=9 credit=14
+input 23805 [2.4]
+view 23850 sec=695.1 sea_port pos=(150.0813, 117.9388) team= hp=100 food=9 credit=14
+input 23877 [0.18,"sea_board"]
+view 23878 sec=695.1  pos=(40.0, 124.0) team= hp=100 food=9 credit=14
+input 23882 [1.9]
+step 23910 lian 云端 #30 pending=["sell", "labor"] ["先采一包月盐再到盐栈售出，净增现金1贝 · 行程结束 · 改道 · 净增现金 9/12", "采盐 · 体力1，盐2包，8贝"] done=6 failed=0
+input 23939 [0.16,"map"]
+view 23940 sec=697.1 map pos=(40.0, 124.0) team= hp=100 food=9 credit=14
+input 23944 [3.7]
+view 24000 sec=697.1 map pos=(40.0, 124.0) team= hp=100 food=9 credit=14
+input 24055 [0.17,"close"]
+view 24056 sec=697.2  pos=(40.0, 124.0) team= hp=100 food=9 credit=14
+input 24060 [1.2]
+choice 24122 云端 mi field career_trade 我想专心商贸，交付运单 0/2。已接第29单，先去取货。 goal= queue=[]
+http 24122 bf6234edaa76a33af5b16f7e mi field 200 ok 807ms
+input 24145 [1.65,170.0,570.0,32.0,-64.0]
+view 24150 sec=700.3  pos=(40.27206, 123.4559) team= hp=100 food=9 credit=14
+input 24195 [0.5]
+view 24300 sec=705.3  pos=(42.72064, 118.5587) team= hp=100 food=9 credit=14
+ledger 2622 shells 2416
+input 24354 [0.16,"use"]
+view 24355 sec=707.1 invite pos=(42.72064, 118.5587) team= hp=100 food=9 credit=14
+view 24450 sec=707.1 invite pos=(42.72064, 118.5587) team= hp=100 food=9 credit=14
+input 24506 [0.2,"join"]
+view 24507 sec=707.1  pos=(42.72064, 118.5587) team=xia hp=100 food=9 credit=14
+input 24512 [1.4]
+input 24554 [0.25,"map"]
+view 24555 sec=708.7 map pos=(42.72064, 118.5587) team=xia hp=100 food=9 credit=14
+view 24600 sec=708.7 map pos=(42.72064, 118.5587) team=xia hp=100 food=9 credit=14
+view 24750 sec=708.7 map pos=(42.72064, 118.5587) team=xia hp=100 food=9 credit=14
+input 24750 [0.16,"close"]
+view 24751 sec=708.7  pos=(42.72064, 118.5587) team=xia hp=100 food=9 credit=14
+input 24755 [0.6]
+input 24773 [1.38,170.0,570.0,-39.0,-59.0]
+input 24814 [0.23,"fire"]
+input 24821 [1.1,170.0,570.0,0.0,-68.0,1172.0,605.0]
+input 24854 [0.17,"sea_cast"]
+input 24859 [2.2,1172.0,605.0]
+choice 24876 云端 wu plan compose 我打算勘查北门水槽。 goal=在折枝驿勘查北门水槽以取得霜籽线索 queue=[]
+http 24876 008107097fe76af8991dce6d wu plan 200 ok 1042ms
+objective 24876 wu {"advanced":false,"base":1,"before":1,"bond":[],"last":"0","log":[],"metric":"skill","origin":"云端","proof":{},"reason":"先摸清北门水槽的水路，可能藏在风卷回锋术式之外的新线索里。","route":"survey","state":"active","target":2,"title":"在折枝驿勘查北门水槽以取得霜籽线索","tries":1,"until":0.0,"version":1,"wage":0.0,"wins":0}
+step 24876 wu 云端 #1 pending=[] [] done=0 failed=0
+step 24892 lian 云端 #31 pending=["labor"] ["采盐 · 体力1，盐2包，8贝", "运盐后持有9贝 · 体力1，盐0包，9贝"] done=6 failed=0
+objective 24892 wan {"advanced":false,"base":8,"before":8,"bond":["169s  help · 给余粮最少的织户送了米汤","234s  help · 给余粮最少的织户送了米汤","240s  work · 海雾，应船社之邀改任守灯师","462s yan pass · 手边的事还没做完","483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定"],"last":"0","log":["达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":3,"pass":1,"relief":8,"sale":7,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":9,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":19,"wage":141.06666666667,"wins":8}
+step 24892 wan 本地 #42 pending=["feed"] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 8/8"] done=10 failed=0
+view 24900 sec=713.7  pos=(39.96983, 110.3825) team=xia hp=100 food=9 credit=14
+objective 24984 wan {"advanced":true,"base":8,"before":8,"bond":["234s  help · 给余粮最少的织户送了米汤","240s  work · 海雾，应船社之邀改任守灯师","462s yan pass · 手边的事还没做完","483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定","716s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃","达成 · 米汤送达 9/9 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":3,"pass":1,"relief":9,"sale":7,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":9,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":20,"wage":141.06666666667,"wins":9}
+step 24984 wan 本地 #44 pending=[] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 9/9"] done=11 failed=0
+choice 25014 云端 wan field compose 我打算采盐 → 助织户。 goal=让缺粮的织户有饭吃 queue=["salt", "feed"]
+http 25014 4c7e9caf90da52e4cc21ebee wan field 200 ok 874ms
+objective 25014 wan {"advanced":false,"base":9,"before":9,"bond":["234s  help · 给余粮最少的织户送了米汤","240s  work · 海雾，应船社之邀改任守灯师","462s yan pass · 手边的事还没做完","483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定","716s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃","达成 · 米汤送达 9/9 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"云端","proof":{"pact":3,"pass":1,"relief":9,"sale":7,"survey":1},"reason":"体力尚足，先采盐送餐，周转金够用。","route":"salt,feed","state":"active","target":10,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":21,"wage":141.06666666667,"wins":9}
+step 25014 wan 云端 #45 pending=["salt", "feed"] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 9/9"] done=11 failed=0
+view 25050 sec=718.7  pos=(39.96983, 110.3825) team=xia hp=100 food=9 credit=14
+input 25060 [0.18,"use"]
+input 25065 [0.6]
+input 25083 [1.57,170.0,570.0,0.0,-68.0,1172.0,605.0]
+input 25130 [0.16,"fire"]
+input 25135 [0.5]
+objective 25197 lian {"advanced":true,"base":11,"before":8,"bond":["133s wan offer · 邀请晚禾对照潮灯","135s wan pact · 晚禾答应共勘","211s  help · 给余粮最少的织户送了米汤","480s  work · 季风，应船社之邀改任盐栈掌柜","597s xiu offer · 邀请岫对照潮灯","598s xiu pact · 岫答应共勘","635s xiu teach · 教会岫退潮","661s xiu pact · 接下共同勘灯的约定"],"last":"0","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱","达成 · 运盐回款 2/2 · 采得新盐并售出，推动盐船不空返 · 先补盐货再回款，留住周转余钱","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 净增现金 11/9 · 先采一包月盐，再到盐栈售出，净增现金1贝 · 盐荒时先备盐再售，保住周转余钱","改道 · 净增现金 9/12 · 先采一包月盐再到盐栈售出，净增现金1贝 · 计划走完仍差3","改道 · 净增现金 11/12 · 先采一包月盐再到盐栈售出，净增现金1贝 · 计划走完仍差1"],"metric":"cash","origin":"云端","proof":{"pact":3,"relief":1,"sale":7},"reason":"体力2够采盐搬货，先小额回款，并留周转金保退路。","route":"salt,sell,labor","state":"review","target":12,"title":"先采一包月盐再到盐栈售出，净增现金1贝","tries":2,"until":0.0,"version":14,"wage":813.600000000006,"wins":5}
+step 25197 lian 云端 #33 pending=[] ["码头搬货 · 体力0，盐0包，11贝", "先采一包月盐再到盐栈售出，净增现金1贝 · 行程结束 · 改道 · 净增现金 11/12"] done=7 failed=0
+step 25197 wan 云端 #46 pending=["feed"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 9/9", "采盐 · 体力3，盐1包，1贝"] done=11 failed=0
+view 25200 sec=723.7  pos=(39.96983, 105.6781) team=xia hp=100 food=9 credit=14
+ledger 2622 shells 2416
+input 25311 [0.2,1041.0,502.0]
+input 25317 [0.7]
+input 25338 [1.95,170.0,570.0,0.0,-68.0,1172.0,605.0]
+view 25350 sec=728.7  pos=(39.96983, 105.6781) team=xia hp=100 food=9 credit=14
+input 25397 [0.2,"fire"]
+input 25403 [0.7]
+objective 25411 wan {"advanced":true,"base":9,"before":9,"bond":["240s  work · 海雾，应船社之邀改任守灯师","462s yan pass · 手边的事还没做完","483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定","716s  help · 给余粮最少的织户送了米汤","730s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃","达成 · 米汤送达 9/9 · 让缺粮的织户有饭吃","达成 · 米汤送达 10/10 · 让缺粮的织户有饭吃 · 体力尚足，先采盐送餐，周转金够用。"],"metric":"relief","origin":"云端","proof":{"pact":3,"pass":1,"relief":10,"sale":7,"survey":1},"reason":"体力尚足，先采盐送餐，周转金够用。","route":"salt,feed","state":"won","target":10,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":22,"wage":141.06666666667,"wins":10}
+step 25411 wan 云端 #48 pending=[] ["助织户 · 体力4，盐1包，0贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 10/10"] done=12 failed=0
+input 25424 [0.16,"use"]
+missing tap use
+choice 25477 云端 yan field compose 我打算采盐 → 运盐。 goal=采一包月盐，再售出以净增现金 queue=["salt", "sell"]
+http 25477 e4b931d7b356a2fc9a8c7107 yan field 200 ok 1172ms
+objective 25477 yan {"advanced":false,"base":3,"before":3,"bond":["176s  help · 给余粮最少的织户送了米汤","204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤","635s wan offer · 邀请晚禾对照潮灯","635s wan pact · 晚禾答应共勘"],"last":"0","log":["达成 · 运盐回款 1/1 · 采一包月盐并运回盐栈售出，取得回款 · 先采盐再售出，周转金足且体力可支撑，能验证盐路回款。","改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费","达成 · 净增现金 3/3 · 先恢复体力，再采盐一包并售出以净增现金 · 体力已满但空手，需先采盐再售出才能净增现金"],"metric":"cash","origin":"云端","proof":{"pact":2,"pass":1,"relief":3,"sale":5,"survey":2},"reason":"体力仅1且空手，要先采盐再售出；盐荒时库存19，售盐有回款可能","route":"salt,sell","state":"active","target":4,"title":"采一包月盐，再售出以净增现金","tries":1,"until":0.0,"version":18,"wage":0.0,"wins":8}
+step 25477 yan 云端 #38 pending=["salt", "sell"] ["运盐后持有3贝 · 体力3，盐0包，3贝", "先恢复体力，再采盐一包并售出以净增现金 · 行程结束 · 达成 · 净增现金 3/3"] done=9 failed=0
+view 25500 sec=733.7  pos=(39.96983, 105.6781) team=xia hp=100 food=9 credit=14
+objective 25502 wan {"advanced":false,"base":10,"before":10,"bond":["240s  work · 海雾，应船社之邀改任守灯师","462s yan pass · 手边的事还没做完","483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定","716s  help · 给余粮最少的织户送了米汤","730s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃","达成 · 米汤送达 9/9 · 让缺粮的织户有饭吃","达成 · 米汤送达 10/10 · 让缺粮的织户有饭吃 · 体力尚足，先采盐送餐，周转金够用。"],"metric":"relief","origin":"本地","proof":{"pact":3,"pass":1,"relief":10,"sale":7,"survey":1},"reason":"让缺粮的织户有饭吃","route":"sell,feed,labor","state":"active","target":11,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":23,"wage":141.06666666667,"wins":10}
+step 25502 wan 本地 #49 pending=["sell", "feed", "labor"] ["助织户 · 体力4，盐1包，0贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 10/10"] done=12 failed=0
+input 25620 [0.32,170.0,570.0,-68.0,0.0]
+input 25630 [0.22,"ice"]
+input 25637 [0.5]
+view 25650 sec=738.7  pos=(38.75317, 105.6781) team=xia hp=100 food=9 credit=14
+input 25652 [0.24,"ice"]
+missing tap ice
+step 25655 yan 云端 #39 pending=["sell"] ["先恢复体力，再采盐一包并售出以净增现金 · 行程结束 · 达成 · 净增现金 3/3", "采盐 · 体力0，盐1包，3贝"] done=9 failed=0
+input 25659 [0.5]
+input 25674 [2.08,170.0,570.0,0.0,-68.0,1172.0,605.0]
+input 25736 [0.16,"use"]
+view 25737 sec=741.6 storm pos=(38.75317, 98.13479) team=xia hp=100 food=9 credit=14
+view 25800 sec=741.6 storm pos=(38.75317, 98.13479) team=xia hp=100 food=9 credit=14
+view 25950 sec=741.6 storm pos=(38.75317, 98.13479) team=xia hp=100 food=9 credit=14
+input 26072 [0.16,"close"]
+view 26073 sec=741.6  pos=(38.75317, 98.13479) team=xia hp=100 food=9 credit=14
+input 26077 [0.8]
+view 26100 sec=742.5  pos=(38.75317, 98.13479) team=xia hp=100 food=9 credit=14
+ledger 2622 shells 2416
+input 26101 [0.15,"bolt"]
+input 26106 [0.6]
+input 26124 [1.3,170.0,570.0,0.0,-68.0,1172.0,605.0]
+input 26163 [1.8]
+step 26174 wan 本地 #50 pending=["feed", "labor"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 10/10", "运盐后持有2贝 · 体力4，盐0包，2贝"] done=12 failed=0
+input 26217 [0.17,"guild"]
+view 26218 sec=746.4 guild pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 26222 [1.1]
+view 26250 sec=746.4 guild pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 26255 [0.16,"folk_yan"]
+view 26256 sec=746.4 folk_yan pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 26260 [2.75]
+input 26343 [0.17,"observe"]
+view 26344 sec=746.4  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 26348 [47.0]
+view 26400 sec=748.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 26550 sec=753.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+objective 26635 yan {"advanced":true,"base":3,"before":3,"bond":["176s  help · 给余粮最少的织户送了米汤","204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤","635s wan offer · 邀请晚禾对照潮灯","635s wan pact · 晚禾答应共勘"],"last":"2","log":["改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费","达成 · 净增现金 3/3 · 先恢复体力，再采盐一包并售出以净增现金 · 体力已满但空手，需先采盐再售出才能净增现金","达成 · 净增现金 5/4 · 采一包月盐，再售出以净增现金 · 体力仅1且空手，要先采盐再售出；盐荒时库存19，售盐有回款可能"],"metric":"cash","origin":"云端","proof":{"pact":2,"pass":1,"relief":3,"sale":6,"survey":2},"reason":"体力仅1且空手，要先采盐再售出；盐荒时库存19，售盐有回款可能","route":"salt,sell","state":"won","target":4,"title":"采一包月盐，再售出以净增现金","tries":1,"until":0.0,"version":19,"wage":0.0,"wins":9}
+step 26635 yan 云端 #41 pending=[] ["运盐后持有5贝 · 体力0，盐0包，5贝", "采一包月盐，再售出以净增现金 · 行程结束 · 达成 · 净增现金 5/4"] done=10 failed=0
+choice 26666 云端 yan field compose 我打算休息。 goal=恢复并保持满体力，为再次出航做准备 queue=["rest"]
+http 26666 a7c80a251ac855213ba295b3 yan field 200 ok 908ms
+objective 26666 yan {"advanced":false,"base":0,"before":0,"bond":["176s  help · 给余粮最少的织户送了米汤","204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤","635s wan offer · 邀请晚禾对照潮灯","635s wan pact · 晚禾答应共勘"],"last":"0","log":["改道 · 运盐回款 1/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 计划走完仍差1","达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费","达成 · 净增现金 3/3 · 先恢复体力，再采盐一包并售出以净增现金 · 体力已满但空手，需先采盐再售出才能净增现金","达成 · 净增现金 5/4 · 采一包月盐，再售出以净增现金 · 体力仅1且空手，要先采盐再售出；盐荒时库存19，售盐有回款可能"],"metric":"rest","origin":"云端","proof":{"pact":2,"pass":1,"relief":3,"sale":6,"survey":2},"reason":"体力为零且空手，先恢复体力才能在盐荒中采盐周转","route":"rest","state":"active","target":1,"title":"恢复并保持满体力，为再次出航做准备","tries":1,"until":0.0,"version":20,"wage":0.0,"wins":9}
+step 26666 yan 云端 #42 pending=["rest"] ["运盐后持有5贝 · 体力0，盐0包，5贝", "采一包月盐，再售出以净增现金 · 行程结束 · 达成 · 净增现金 5/4"] done=10 failed=0
+step 26666 wan 本地 #51 pending=["labor"] ["运盐后持有2贝 · 体力4，盐0包，2贝", "助织户 · 体力4，盐0包，1贝"] done=12 failed=0
+view 26700 sec=758.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+objective 26757 wan {"advanced":true,"base":10,"before":10,"bond":["462s yan pass · 手边的事还没做完","483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定","716s  help · 给余粮最少的织户送了米汤","730s  help · 给余粮最少的织户送了米汤","757s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃","达成 · 米汤送达 9/9 · 让缺粮的织户有饭吃","达成 · 米汤送达 10/10 · 让缺粮的织户有饭吃 · 体力尚足，先采盐送餐，周转金够用。","达成 · 米汤送达 11/11 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":3,"pass":1,"relief":11,"sale":8,"survey":1},"reason":"让缺粮的织户有饭吃","route":"sell,feed,labor","state":"won","target":11,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":24,"wage":850.199999999973,"wins":11}
+step 26757 wan 本地 #53 pending=[] ["码头搬货 · 体力3，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 11/11"] done=13 failed=0
+choice 26778 云端 wan plan east_pump 去鸣铃林测绘风轮泵，备粮再返驿。 goal=让缺粮的织户有饭吃 queue=[]
+http 26778 5c2527946f6439d787bd1a94 wan plan 200 ok 707ms
+view 26850 sec=763.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 27000 sec=768.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+ledger 2622 shells 2416
+objective 27001 yan {"advanced":true,"base":0,"before":0,"bond":["176s  help · 给余粮最少的织户送了米汤","204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤","635s wan offer · 邀请晚禾对照潮灯","635s wan pact · 晚禾答应共勘"],"last":"4","log":["达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费","达成 · 净增现金 3/3 · 先恢复体力，再采盐一包并售出以净增现金 · 体力已满但空手，需先采盐再售出才能净增现金","达成 · 净增现金 5/4 · 采一包月盐，再售出以净增现金 · 体力仅1且空手，要先采盐再售出；盐荒时库存19，售盐有回款可能","达成 · 恢复体力 4/1 · 恢复并保持满体力，为再次出航做准备 · 体力为零且空手，先恢复体力才能在盐荒中采盐周转"],"metric":"rest","origin":"云端","proof":{"pact":2,"pass":1,"relief":3,"sale":6,"survey":2},"reason":"体力为零且空手，先恢复体力才能在盐荒中采盐周转","route":"rest","state":"won","target":1,"title":"恢复并保持满体力，为再次出航做准备","tries":1,"until":0.0,"version":21,"wage":0.0,"wins":10}
+step 27001 yan 云端 #44 pending=[] ["休息 · 体力4，盐0包，4贝", "恢复并保持满体力，为再次出航做准备 · 行程结束 · 达成 · 恢复体力 4/1"] done=11 failed=0
+choice 27028 云端 mi field botany 先采寒苔，补足手头药材。 goal= queue=[]
+http 27028 bf0080ec963e36fa5ca90a5b mi field 200 ok 941ms
+objective 27093 yan {"advanced":false,"base":3,"before":3,"bond":["176s  help · 给余粮最少的织户送了米汤","204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤","635s wan offer · 邀请晚禾对照潮灯","635s wan pact · 晚禾答应共勘"],"last":"0","log":["达成 · 运盐回款 2/2 · 亲自对照空心灯芯与双潮刻度拓片，确认潮刻退潮术的刻度差异 · 盐路已验，转向实证潮刻读数","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费","达成 · 净增现金 3/3 · 先恢复体力，再采盐一包并售出以净增现金 · 体力已满但空手，需先采盐再售出才能净增现金","达成 · 净增现金 5/4 · 采一包月盐，再售出以净增现金 · 体力仅1且空手，要先采盐再售出；盐荒时库存19，售盐有回款可能","达成 · 恢复体力 4/1 · 恢复并保持满体力，为再次出航做准备 · 体力为零且空手，先恢复体力才能在盐荒中采盐周转"],"metric":"relief","origin":"本地","proof":{"pact":2,"pass":1,"relief":3,"sale":6,"survey":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":4,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":22,"wage":0.0,"wins":10}
+step 27093 yan 本地 #45 pending=["feed"] ["休息 · 体力4，盐0包，4贝", "恢复并保持满体力，为再次出航做准备 · 行程结束 · 达成 · 恢复体力 4/1"] done=11 failed=0
+step 27117 tao 云端 #2 pending=[] ["已完成换装·寻迹铃 · 6次返程"] done=0 failed=0
+objective 27123 yan {"advanced":true,"base":3,"before":3,"bond":["204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤","635s wan offer · 邀请晚禾对照潮灯","635s wan pact · 晚禾答应共勘","772s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费","达成 · 净增现金 3/3 · 先恢复体力，再采盐一包并售出以净增现金 · 体力已满但空手，需先采盐再售出才能净增现金","达成 · 净增现金 5/4 · 采一包月盐，再售出以净增现金 · 体力仅1且空手，要先采盐再售出；盐荒时库存19，售盐有回款可能","达成 · 恢复体力 4/1 · 恢复并保持满体力，为再次出航做准备 · 体力为零且空手，先恢复体力才能在盐荒中采盐周转","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":2,"pass":1,"relief":4,"sale":6,"survey":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":4,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":23,"wage":0.0,"wins":11}
+step 27123 yan 本地 #47 pending=[] ["助织户 · 体力4，盐0包，3贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 4/4"] done=12 failed=0
+view 27150 sec=773.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+objective 27215 yan {"advanced":false,"base":4,"before":4,"bond":["204s wan offer · 邀请晚禾对照潮灯","240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤","635s wan offer · 邀请晚禾对照潮灯","635s wan pact · 晚禾答应共勘","772s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费","达成 · 净增现金 3/3 · 先恢复体力，再采盐一包并售出以净增现金 · 体力已满但空手，需先采盐再售出才能净增现金","达成 · 净增现金 5/4 · 采一包月盐，再售出以净增现金 · 体力仅1且空手，要先采盐再售出；盐荒时库存19，售盐有回款可能","达成 · 恢复体力 4/1 · 恢复并保持满体力，为再次出航做准备 · 体力为零且空手，先恢复体力才能在盐荒中采盐周转","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":2,"pass":1,"relief":4,"sale":6,"survey":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":5,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":24,"wage":0.0,"wins":11}
+step 27215 yan 本地 #48 pending=["feed"] ["助织户 · 体力4，盐0包，3贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 4/4"] done=12 failed=0
+objective 27245 yan {"advanced":true,"base":4,"before":4,"bond":["240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤","635s wan offer · 邀请晚禾对照潮灯","635s wan pact · 晚禾答应共勘","772s  help · 给余粮最少的织户送了米汤","776s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费","达成 · 净增现金 3/3 · 先恢复体力，再采盐一包并售出以净增现金 · 体力已满但空手，需先采盐再售出才能净增现金","达成 · 净增现金 5/4 · 采一包月盐，再售出以净增现金 · 体力仅1且空手，要先采盐再售出；盐荒时库存19，售盐有回款可能","达成 · 恢复体力 4/1 · 恢复并保持满体力，为再次出航做准备 · 体力为零且空手，先恢复体力才能在盐荒中采盐周转","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":2,"pass":1,"relief":5,"sale":6,"survey":2},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":5,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":25,"wage":0.0,"wins":12}
+step 27245 yan 本地 #50 pending=[] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5"] done=13 failed=0
+choice 27277 云端 yan field compose 我打算采盐 → 运盐。 goal=采盐后售出，净增现金1贝 queue=["salt", "sell"]
+http 27277 14210e475873a5de43cc1840 yan field 200 ok 775ms
+objective 27277 yan {"advanced":false,"base":2,"before":2,"bond":["240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤","635s wan offer · 邀请晚禾对照潮灯","635s wan pact · 晚禾答应共勘","772s  help · 给余粮最少的织户送了米汤","776s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费","达成 · 净增现金 3/3 · 先恢复体力，再采盐一包并售出以净增现金 · 体力已满但空手，需先采盐再售出才能净增现金","达成 · 净增现金 5/4 · 采一包月盐，再售出以净增现金 · 体力仅1且空手，要先采盐再售出；盐荒时库存19，售盐有回款可能","达成 · 恢复体力 4/1 · 恢复并保持满体力，为再次出航做准备 · 体力为零且空手，先恢复体力才能在盐荒中采盐周转","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃"],"metric":"cash","origin":"云端","proof":{"pact":2,"pass":1,"relief":5,"sale":6,"survey":2},"reason":"体力满且空手，先采盐再出售，可验证现金是否净增","route":"salt,sell","state":"active","target":3,"title":"采盐后售出，净增现金1贝","tries":1,"until":0.0,"version":26,"wage":0.0,"wins":12}
+step 27277 yan 云端 #51 pending=["salt", "sell"] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5"] done=13 failed=0
+view 27300 sec=778.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 27450 sec=783.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+step 27459 yan 云端 #52 pending=["sell"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5", "采盐 · 体力3，盐1包，2贝"] done=13 failed=0
+view 27600 sec=788.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 27750 sec=793.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 27758 [0.18,"watch_end"]
+input 27763 [1.0]
+input 27793 [0.17,"guild"]
+view 27794 sec=794.7 guild pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 27798 [1.1]
+input 27831 [0.16,"folk_lian"]
+view 27832 sec=794.7 folk_lian pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 27836 [2.75]
+view 27900 sec=794.7 folk_lian pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+ledger 2622 shells 2416
+input 27919 [0.17,"observe"]
+view 27920 sec=794.8  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 27924 [47.0]
+view 28050 sec=799.1  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+objective 28103 yan {"advanced":true,"base":2,"before":2,"bond":["240s  work · 海雾，靠自己的手艺改任教习","462s wan offer · 邀请晚禾对照潮灯","462s wan pass · 晚禾另有安排，改为独行","517s  help · 给余粮最少的织户送了米汤","635s wan offer · 邀请晚禾对照潮灯","635s wan pact · 晚禾答应共勘","772s  help · 给余粮最少的织户送了米汤","776s  help · 给余粮最少的织户送了米汤"],"last":"2","log":["达成 · 持有新盐 1/1 · 先恢复体力，再采一包盐备售 · 当前体力仅1且空手，先休息再采盐，避免带疲劳下盐路。","达成 · 运盐回款 4/4 · 把盐换成生活费","达成 · 净增现金 3/3 · 先恢复体力，再采盐一包并售出以净增现金 · 体力已满但空手，需先采盐再售出才能净增现金","达成 · 净增现金 5/4 · 采一包月盐，再售出以净增现金 · 体力仅1且空手，要先采盐再售出；盐荒时库存19，售盐有回款可能","达成 · 恢复体力 4/1 · 恢复并保持满体力，为再次出航做准备 · 体力为零且空手，先恢复体力才能在盐荒中采盐周转","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃","达成 · 净增现金 4/3 · 采盐后售出，净增现金1贝 · 体力满且空手，先采盐再出售，可验证现金是否净增"],"metric":"cash","origin":"云端","proof":{"pact":2,"pass":1,"relief":5,"sale":7,"survey":2},"reason":"体力满且空手，先采盐再出售，可验证现金是否净增","route":"salt,sell","state":"won","target":3,"title":"采盐后售出，净增现金1贝","tries":1,"until":0.0,"version":27,"wage":0.0,"wins":13}
+step 28103 yan 云端 #54 pending=[] ["运盐后持有4贝 · 体力3，盐0包，4贝", "采盐后售出，净增现金1贝 · 行程结束 · 达成 · 净增现金 4/3"] done=14 failed=0
+objective 28131 wu {"advanced":false,"base":1,"before":1,"bond":[],"last":"0","log":["改道 · 新增技能 1/2 · 在折枝驿勘查北门水槽以取得霜籽线索 · 计划走完仍差1"],"metric":"skill","origin":"云端","proof":{},"reason":"先摸清北门水槽的水路，可能藏在风卷回锋术式之外的新线索里。","route":"survey","state":"review","target":2,"title":"在折枝驿勘查北门水槽以取得霜籽线索","tries":1,"until":0.0,"version":2,"wage":0.0,"wins":0}
+step 28131 wu 云端 #2 pending=[] ["已完成北门浅槽 · 6次返程", "在折枝驿勘查北门水槽以取得霜籽线索 · 行程结束 · 改道 · 新增技能 1/2"] done=1 failed=0
+view 28200 sec=804.1  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 28350 sec=809.1  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+choice 28464 云端 yan field career_research 我想专心研究，增习法术或笔记 0/2。 goal=采盐后售出，净增现金1贝 queue=[]
+http 28464 ef5a34f63768fb5c51e85357 yan field 200 ok 808ms
+view 28500 sec=814.1  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+choice 28585 云端 yan plan book_spark 去读回声雷谱，兼学退潮术教船。 goal=采盐后售出，净增现金1贝 queue=[]
+http 28585 a171df56cd1dab96278a817e yan plan 200 ok 607ms
+view 28650 sec=819.1  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 28800 sec=824.1  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+ledger 2622 shells 2416
+view 28950 sec=829.1  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 29100 sec=834.1  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 29250 sec=839.1  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 29334 [0.18,"watch_end"]
+input 29339 [1.0]
+input 29369 [0.17,"guild"]
+view 29370 sec=843.1 guild pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 29374 [1.1]
+view 29400 sec=843.1 guild pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 29407 [0.16,"roster_next"]
+input 29412 [1.2]
+input 29448 [0.16,"folk_tao"]
+view 29449 sec=843.1 folk_tao pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 29453 [2.75]
+input 29536 [0.17,"observe"]
+view 29537 sec=843.1  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 29541 [56.0]
+view 29550 sec=843.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 29700 sec=848.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+ledger 2622 shells 2416
+choice 29735 云端 lian field compose 我打算采盐 → 运盐。 goal=先采一包月盐再到盐栈售出，补足净增现金1贝的缺口 queue=["salt", "sell"]
+http 29735 893cce18def71243532422cf lian field 200 ok 1007ms
+objective 29735 lian {"advanced":false,"base":11,"before":10,"bond":["133s wan offer · 邀请晚禾对照潮灯","135s wan pact · 晚禾答应共勘","211s  help · 给余粮最少的织户送了米汤","480s  work · 季风，应船社之邀改任盐栈掌柜","597s xiu offer · 邀请岫对照潮灯","598s xiu pact · 岫答应共勘","635s xiu teach · 教会岫退潮","661s xiu pact · 接下共同勘灯的约定"],"last":"0","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱","达成 · 运盐回款 2/2 · 采得新盐并售出，推动盐船不空返 · 先补盐货再回款，留住周转余钱","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 净增现金 11/9 · 先采一包月盐，再到盐栈售出，净增现金1贝 · 盐荒时先备盐再售，保住周转余钱","改道 · 净增现金 9/12 · 先采一包月盐再到盐栈售出，净增现金1贝 · 计划走完仍差3","改道 · 净增现金 11/12 · 先采一包月盐再到盐栈售出，净增现金1贝 · 计划走完仍差1"],"metric":"cash","origin":"云端","proof":{"pact":3,"relief":1,"sale":7},"reason":"体力4可先采盐，留足周转金再售，避免重蹈差一贝的覆辙。","route":"salt,sell","state":"active","target":12,"title":"先采一包月盐再到盐栈售出，净增现金1贝","tries":3,"until":0.0,"version":15,"wage":813.600000000006,"wins":5}
+step 29735 lian 云端 #34 pending=["salt", "sell"] ["码头搬货 · 体力0，盐0包，11贝", "先采一包月盐再到盐栈售出，净增现金1贝 · 行程结束 · 改道 · 净增现金 11/12"] done=7 failed=0
+view 29850 sec=853.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+step 29948 lian 云端 #35 pending=["sell"] ["先采一包月盐再到盐栈售出，净增现金1贝 · 行程结束 · 改道 · 净增现金 11/12", "采盐 · 体力3，盐2包，10贝"] done=7 failed=0
+view 30000 sec=858.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 30150 sec=863.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+choice 30186 云端 shi field rally 提议石遥领队，全队平分？ goal= queue=[]
+http 30186 ca1ad768a9c840efee36823a shi field 200 ok 641ms
+choice 30258 云端 tao field agree 同意！石遥领队，全队平分 goal=请铁匠收我为徒，为驿站备好修汤锅的手艺和一口新锅 queue=[]
+http 30258 adf10372b4fec88a8d417927 tao field 200 ok 609ms
+view 30300 sec=868.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 30450 sec=873.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+objective 30466 lian {"advanced":false,"base":11,"before":10,"bond":["133s wan offer · 邀请晚禾对照潮灯","135s wan pact · 晚禾答应共勘","211s  help · 给余粮最少的织户送了米汤","480s  work · 季风，应船社之邀改任盐栈掌柜","597s xiu offer · 邀请岫对照潮灯","598s xiu pact · 岫答应共勘","635s xiu teach · 教会岫退潮","661s xiu pact · 接下共同勘灯的约定"],"last":"-2","log":["达成 · 持有新盐 2/1 · 空手采月盐，使待售新盐增至1份 · 当前空手且天气平潮，先补上盐货，回款才有着落。","达成 · 亲验新拓印 3/1 · 找回失落的织谱","达成 · 运盐回款 2/2 · 采得新盐并售出，推动盐船不空返 · 先补盐货再回款，留住周转余钱","达成 · 运盐回款 3/3 · 把盐换成生活费","达成 · 净增现金 11/9 · 先采一包月盐，再到盐栈售出，净增现金1贝 · 盐荒时先备盐再售，保住周转余钱","改道 · 净增现金 9/12 · 先采一包月盐再到盐栈售出，净增现金1贝 · 计划走完仍差3","改道 · 净增现金 11/12 · 先采一包月盐再到盐栈售出，净增现金1贝 · 计划走完仍差1","暂缓 · 净增现金 9/12 · 先采一包月盐再到盐栈售出，净增现金1贝 · 计划走完仍差3"],"metric":"cash","origin":"云端","proof":{"pact":3,"relief":1,"sale":8},"reason":"体力4可先采盐，留足周转金再售，避免重蹈差一贝的覆辙。","route":"salt,sell","state":"paused","target":12,"title":"先采一包月盐再到盐栈售出，净增现金1贝","tries":0,"until":964.066666666536,"version":16,"wage":813.600000000006,"wins":5}
+step 30466 lian 云端 #37 pending=[] ["运盐后持有9贝 · 体力3，盐0包，9贝", "先采一包月盐再到盐栈售出，补足净增现金1贝的缺口 · 行程结束 · 暂缓 · 净增现金 9/12"] done=8 failed=0
+step 30558 lian 本地 #38 pending=["salt", "sell"] ["运盐后持有9贝 · 体力3，盐0包，9贝", "先采一包月盐再到盐栈售出，补足净增现金1贝的缺口 · 行程结束 · 暂缓 · 净增现金 9/12"] done=8 failed=0
+view 30600 sec=878.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+ledger 2622 shells 2416
+choice 30624 云端 mi field career_trade 我想专心商贸，交付运单 0/2。 goal= queue=[]
+http 30624 b842d319edbaca1bfa0b8b5a mi field 200 ok 643ms
+view 30750 sec=883.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 30900 sec=888.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+step 31046 lian 本地 #39 pending=["sell"] ["先采一包月盐再到盐栈售出，补足净增现金1贝的缺口 · 行程结束 · 暂缓 · 净增现金 9/12", "采盐 · 体力2，盐2包，10贝"] done=8 failed=0
+view 31050 sec=893.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 31200 sec=898.5  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 31221 [0.18,"watch_end"]
+input 31226 [1.0]
+input 31256 [0.17,"guild"]
+view 31257 sec=900.4 guild pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 31261 [1.1]
+input 31294 [0.16,"folk_wu"]
+view 31295 sec=900.4 folk_wu pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 31299 [2.75]
+view 31350 sec=900.4 folk_wu pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 31382 [0.17,"observe"]
+view 31383 sec=900.4  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 31387 [40.0]
+view 31500 sec=904.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+ledger 2622 shells 2416
+objective 31599 xiu {"advanced":false,"base":0,"before":0,"bond":["2s player help · 旅人答应一同查访海底书房","21s player expedition · 和旅人实地核对盐封织谱","598s lian pact · 接下共同勘灯的约定","660s lian offer · 邀请涟青对照潮灯","661s lian pact · 涟青答应共勘"],"last":"0","log":["达成 · 亲验新拓印 3/2 · 研究北灯"],"metric":"sale","origin":"本地","proof":{"expedition":1,"pact":2},"reason":"把盐换成生活费","route":"salt,sell","state":"active","target":1,"title":"把盐换成生活费","tries":1,"until":0.0,"version":3,"wage":0.0,"wins":1}
+step 31599 xiu 本地 #6 pending=["salt", "sell"] ["拓南灯 · 体力2，盐0包，3贝", "研究北灯 · 行程结束 · 达成 · 亲验新拓印 3/2"] done=1 failed=0
+view 31650 sec=909.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+step 31690 lian 本地 #41 pending=[] ["运盐后持有9贝 · 体力2，盐0包，9贝", "把盐换成生活费 · 行程结束"] done=9 failed=0
+view 31800 sec=914.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+step 31812 xiu 本地 #7 pending=["sell"] ["研究北灯 · 行程结束 · 达成 · 亲验新拓印 3/2", "采盐 · 体力3，盐1包，2贝"] done=1 failed=0
+view 31950 sec=919.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 32100 sec=924.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+view 32250 sec=929.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+choice 32263 云端 wan field compose 我打算休息 → 采盐 → 助织户。 goal=让缺粮的织户有饭吃 queue=["rest", "salt", "feed"]
+http 32263 826651235d7636c6051fc7e5 wan field 200 ok 672ms
+objective 32263 wan {"advanced":false,"base":11,"before":11,"bond":["462s yan pass · 手边的事还没做完","483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定","716s  help · 给余粮最少的织户送了米汤","730s  help · 给余粮最少的织户送了米汤","757s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["改道 · 净增现金 1/2 · 运月盐回渡口售出，换回周转现金 · 计划走完仍差1","改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃","达成 · 米汤送达 9/9 · 让缺粮的织户有饭吃","达成 · 米汤送达 10/10 · 让缺粮的织户有饭吃 · 体力尚足，先采盐送餐，周转金够用。","达成 · 米汤送达 11/11 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"云端","proof":{"pact":3,"pass":1,"relief":11,"sale":8,"survey":1},"reason":"先恢复体力，再采盐送餐，周转金够用。","route":"rest,salt,feed","state":"active","target":12,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":25,"wage":850.199999999973,"wins":11}
+step 32263 wan 云端 #54 pending=["rest", "salt", "feed"] ["码头搬货 · 体力3，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 11/11"] done=13 failed=0
+objective 32331 xiu {"advanced":true,"base":0,"before":0,"bond":["2s player help · 旅人答应一同查访海底书房","21s player expedition · 和旅人实地核对盐封织谱","598s lian pact · 接下共同勘灯的约定","660s lian offer · 邀请涟青对照潮灯","661s lian pact · 涟青答应共勘"],"last":"1","log":["达成 · 亲验新拓印 3/2 · 研究北灯","达成 · 运盐回款 1/1 · 把盐换成生活费"],"metric":"sale","origin":"本地","proof":{"expedition":1,"pact":2,"sale":1},"reason":"把盐换成生活费","route":"salt,sell","state":"won","target":1,"title":"把盐换成生活费","tries":1,"until":0.0,"version":4,"wage":0.0,"wins":2}
+step 32331 xiu 本地 #9 pending=[] ["运盐后持有4贝 · 体力3，盐0包，4贝", "把盐换成生活费 · 行程结束 · 达成 · 运盐回款 1/1"] done=2 failed=0
+choice 32361 云端 xiu field compose 我打算访渡口 → 采盐 → 运盐。 goal=再运一批新盐回款并攒下1贝净现金 queue=["observe", "salt", "sell"]
+http 32361 67c56b295b2fe4b3312e1127 xiu field 200 ok 943ms
+objective 32361 xiu {"advanced":false,"base":4,"before":4,"bond":["2s player help · 旅人答应一同查访海底书房","21s player expedition · 和旅人实地核对盐封织谱","598s lian pact · 接下共同勘灯的约定","660s lian offer · 邀请涟青对照潮灯","661s lian pact · 涟青答应共勘"],"last":"0","log":["达成 · 亲验新拓印 3/2 · 研究北灯","达成 · 运盐回款 1/1 · 把盐换成生活费"],"metric":"cash","origin":"云端","proof":{"expedition":1,"pact":2,"sale":1},"reason":"盐荒时盐栈有需求，先采盐再售卖，体力与周转金都够。","route":"observe,salt,sell","state":"active","target":5,"title":"再运一批新盐回款并攒下1贝净现金","tries":1,"until":0.0,"version":5,"wage":0.0,"wins":2}
+step 32361 xiu 云端 #10 pending=["observe", "salt", "sell"] ["运盐后持有4贝 · 体力3，盐0包，4贝", "把盐换成生活费 · 行程结束 · 达成 · 运盐回款 1/1"] done=2 failed=0
+view 32400 sec=934.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+ledger 2622 shells 2416
+view 32550 sec=939.3  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 32587 [0.18,"watch_end"]
+input 32592 [1.0]
+input 32622 [0.18,"map"]
+view 32623 sec=941.7 map pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 32627 [5.5]
+view 32700 sec=941.7 map pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 32792 [0.17,"close"]
+view 32793 sec=941.8  pos=(38.75317, 93.67371) team=xia hp=100 food=9 credit=14
+input 32797 [1.48,170.0,570.0,69.0,1.0,1172.0,605.0]
+step 32806 xiu 云端 #11 pending=["salt", "sell"] ["把盐换成生活费 · 行程结束 · 达成 · 运盐回款 1/1", "渡口查到余盐4包，盐荒 · 体力3，盐0包，4贝"] done=2 failed=0
+input 32841 [0.18,"bolt"]
+input 32846 [4.65,170.0,570.0,65.0,-22.0,1172.0,605.0]
+view 32850 sec=943.7  pos=(39.35931, 93.64725) team=xia hp=100 food=9 credit=14
+choice 32973 云端 wu field career_research 我想专心研究，增习法术或笔记 0/2。 goal=在折枝驿勘查北门水槽以取得霜籽线索 queue=[]
+http 32973 8ab0f657d140eb0237e4a7bc wu field 200 ok 775ms
+input 32986 [0.17,"fire"]
+input 32991 [0.86,170.0,570.0,4.0,-68.0,1172.0,605.0]
+view 33000 sec=948.7  pos=(39.35931, 93.64725) team=xia hp=100 food=9 credit=14
+input 33017 [0.25,"use"]
+missing tap use
+step 33080 xiu 云端 #12 pending=["sell"] ["渡口查到余盐4包，盐荒 · 体力3，盐0包，4贝", "采盐 · 体力2，盐1包，4贝"] done=2 failed=0
+view 33150 sec=953.7  pos=(39.35931, 93.64725) team=xia hp=100 food=9 credit=14
+view 33300 sec=958.7  pos=(39.35931, 93.64725) team=xia hp=100 food=9 credit=14
+ledger 2622 shells 2416
+input 33318 [1.15,170.0,570.0,1.0,68.0]
+input 33353 [0.51,170.0,570.0,68.0,1.0]
+input 33368 [0.17,"use"]
+missing tap use
+view 33450 sec=963.7  pos=(41.23357, 97.9318) team=xia hp=100 food=9 credit=14
+input 33557 [0.9,170.0,570.0,68.0,-6.0]
+input 33584 [2.26,170.0,570.0,0.0,-68.0,1172.0,605.0]
+step 33599 wan 云端 #55 pending=["salt", "feed"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 11/11", "休息 · 体力4，盐0包，2贝"] done=13 failed=0
+view 33600 sec=968.7  pos=(44.34428, 96.66988) team=xia hp=100 food=9 credit=14
+objective 33629 xiu {"advanced":true,"base":4,"before":4,"bond":["2s player help · 旅人答应一同查访海底书房","21s player expedition · 和旅人实地核对盐封织谱","598s lian pact · 接下共同勘灯的约定","660s lian offer · 邀请涟青对照潮灯","661s lian pact · 涟青答应共勘"],"last":"1","log":["达成 · 亲验新拓印 3/2 · 研究北灯","达成 · 运盐回款 1/1 · 把盐换成生活费","达成 · 净增现金 5/5 · 再运一批新盐回款并攒下1贝净现金 · 盐荒时盐栈有需求，先采盐再售卖，体力与周转金都够。"],"metric":"cash","origin":"云端","proof":{"expedition":1,"pact":2,"sale":2,"survey":1},"reason":"盐荒时盐栈有需求，先采盐再售卖，体力与周转金都够。","route":"observe,salt,sell","state":"won","target":5,"title":"再运一批新盐回款并攒下1贝净现金","tries":1,"until":0.0,"version":6,"wage":0.0,"wins":3}
+step 33629 xiu 云端 #14 pending=[] ["运盐后持有5贝 · 体力2，盐0包，5贝", "再运一批新盐回款并攒下1贝净现金 · 行程结束 · 达成 · 净增现金 5/5"] done=3 failed=0
+input 33652 [0.18,"map"]
+view 33653 sec=970.4 map pos=(44.34428, 96.66988) team=xia hp=100 food=9 credit=14
+view 33750 sec=970.4 map pos=(44.34428, 96.66988) team=xia hp=100 food=9 credit=14
+input 33851 [0.14,"close"]
+choice 33852 云端 xiu plan east_cache 经灯河镇备粮，去鸣铃林树洞找回织谱。 goal=再运一批新盐回款并攒下1贝净现金 queue=[]
+http 33852 661e8dd9b3c3691af4f60736 xiu plan 200 ok 7443ms
+view 33852 sec=970.4  pos=(44.34428, 96.66988) team=xia hp=100 food=9 credit=14
+input 33855 [1.6,170.0,570.0,68.0,1.0]
+view 33900 sec=972.0  pos=(49.81857, 96.75021) team=xia hp=100 food=9 credit=14
+input 33903 [4.1,170.0,570.0,52.0,-48.0,1172.0,605.0]
+step 34011 wan 云端 #56 pending=["feed"] ["休息 · 体力4，盐0包，2贝", "采盐 · 体力3，盐1包，2贝"] done=13 failed=0
+input 34026 [0.15,"bolt"]
+input 34031 [0.15,"use"]
+view 34032 sec=976.4 pipe pos=(61.17987, 86.60473) team=xia hp=100 food=9 credit=14
+view 34050 sec=976.4 pipe pos=(61.17987, 86.60473) team=xia hp=100 food=9 credit=14
+view 34200 sec=976.4 pipe pos=(61.17987, 86.60473) team=xia hp=100 food=9 credit=14
+ledger 2622 shells 2416
+input 34271 [0.16,"close"]
+view 34272 sec=976.4  pos=(61.17987, 86.60473) team=xia hp=100 food=9 credit=14
+input 34276 [1.2]
+input 34312 [0.16,"map"]
+view 34313 sec=977.8 map pos=(61.17987, 86.60473) team=xia hp=100 food=9 credit=14
+view 34350 sec=977.8 map pos=(61.17987, 86.60473) team=xia hp=100 food=9 credit=14
+view 34500 sec=977.8 map pos=(61.17987, 86.60473) team=xia hp=100 food=9 credit=14
+input 34501 [0.16,"close"]
+view 34502 sec=977.8  pos=(61.17987, 86.60473) team=xia hp=100 food=9 credit=14
+input 34506 [1.9,170.0,570.0,-41.0,-65.0,1172.0,605.0]
+input 34563 [1.1,170.0,570.0,-5.0,-70.0,1172.0,605.0]
+input 34596 [0.17,"use"]
+view 34597 sec=980.9 valve pos=(57.19394, 76.73447) team=xia hp=100 food=9 credit=14
+view 34650 sec=980.9 valve pos=(57.19394, 76.73447) team=xia hp=100 food=9 credit=14
+input 34795 [0.2,"assist"]
+view 34796 sec=981.0  pos=(57.19394, 76.73447) team=xia hp=100 food=9 credit=14
+view 34800 sec=981.1  pos=(57.19394, 76.73447) team=xia hp=100 food=9 credit=14
+input 34801 [4.1]
+objective 34853 wan {"advanced":true,"base":11,"before":11,"bond":["483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定","716s  help · 给余粮最少的织户送了米汤","730s  help · 给余粮最少的织户送了米汤","757s  help · 给余粮最少的织户送了米汤","982s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃","达成 · 米汤送达 9/9 · 让缺粮的织户有饭吃","达成 · 米汤送达 10/10 · 让缺粮的织户有饭吃 · 体力尚足，先采盐送餐，周转金够用。","达成 · 米汤送达 11/11 · 让缺粮的织户有饭吃","达成 · 米汤送达 12/12 · 让缺粮的织户有饭吃 · 先恢复体力，再采盐送餐，周转金够用。"],"metric":"relief","origin":"云端","proof":{"pact":3,"pass":1,"relief":12,"sale":8,"survey":1},"reason":"先恢复体力，再采盐送餐，周转金够用。","route":"rest,salt,feed","state":"won","target":12,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":26,"wage":850.199999999973,"wins":12}
+step 34853 wan 云端 #58 pending=[] ["助织户 · 体力4，盐1包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 12/12"] done=14 failed=0
+http 34908 c9514499f74814eeff6e14e3 wan field 200 invalid_action 1667ms
+input 34924 [0.17,"map"]
+view 34925 sec=985.2 map pos=(57.19394, 76.73447) team=xia hp=81 food=9 credit=14
+view 34950 sec=985.2 map pos=(57.19394, 76.73447) team=xia hp=81 food=9 credit=14
+view 35100 sec=985.2 map pos=(57.19394, 76.73447) team=xia hp=81 food=9 credit=14
+ledger 2622 shells 2416
+input 35105 [0.14,"close"]
+view 35106 sec=985.3  pos=(57.19394, 76.73447) team=xia hp=81 food=9 credit=14
+input 35109 [0.2,"fire"]
+input 35115 [0.2,"bolt"]
+input 35121 [3.4,1172.0,605.0]
+objective 35125 wan {"advanced":false,"base":12,"before":12,"bond":["483s  help · 给余粮最少的织户送了米汤","491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定","716s  help · 给余粮最少的织户送了米汤","730s  help · 给余粮最少的织户送了米汤","757s  help · 给余粮最少的织户送了米汤","982s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["改换方向 · 运月盐回渡口售出，换回周转现金 → 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃","达成 · 米汤送达 9/9 · 让缺粮的织户有饭吃","达成 · 米汤送达 10/10 · 让缺粮的织户有饭吃 · 体力尚足，先采盐送餐，周转金够用。","达成 · 米汤送达 11/11 · 让缺粮的织户有饭吃","达成 · 米汤送达 12/12 · 让缺粮的织户有饭吃 · 先恢复体力，再采盐送餐，周转金够用。"],"metric":"relief","origin":"本地","proof":{"pact":3,"pass":1,"relief":12,"sale":8,"survey":1},"reason":"让缺粮的织户有饭吃","route":"sell,feed","state":"active","target":13,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":27,"wage":850.199999999973,"wins":12}
+step 35125 wan 本地 #59 pending=["sell", "feed"] ["助织户 · 体力4，盐1包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 12/12"] done=14 failed=0
+objective 35207 tao {"advanced":false,"base":2,"before":2,"bond":[],"last":"0","log":["改道 · 新增技能 2/3 · 请铁匠收我为徒，为驿站备好修汤锅的手艺和一口新锅 · 计划走完仍差1"],"metric":"skill","origin":"云端","proof":{},"reason":"驿站饮水和药品靠锅煮，学修锅比囤粮更长久","route":"equip_trail,east_forge","state":"review","target":3,"title":"请铁匠收我为徒，为驿站备好修汤锅的手艺和一口新锅","tries":1,"until":0.0,"version":2,"wage":0.0,"wins":0}
+step 35207 tao 云端 #3 pending=[] ["已完成灯河铁铺 · 8次返程", "请铁匠收我为徒，为驿站备好修汤锅的手艺和一口新锅 · 行程结束 · 改道 · 新增技能 2/3"] done=1 failed=0
+input 35223 [0.15,"eat"]
+input 35228 [1.7,1172.0,605.0]
+http 35234 39bb7075642fa4e968e38875 tao plan 200 facts_changed 900ms
+view 35250 sec=990.1  pos=(57.19394, 76.73447) team=xia hp=100 food=8 credit=14
+input 35279 [0.16,"use"]
+view 35400 sec=995.1  pos=(57.19394, 76.73447) team=xia hp=100 food=8 credit=14
+step 35461 wan 本地 #60 pending=["feed"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 12/12", "运盐后持有2贝 · 体力4，盐0包，2贝"] done=14 failed=0
+input 35464 [0.77,170.0,570.0,-70.0,1.0]
+input 35487 [2.92,170.0,570.0,0.0,-68.0,1172.0,605.0]
+view 35550 sec=1000.1  pos=(54.39589, 69.10953) team=xia hp=100 food=8 credit=14
+input 35575 [0.17,"fire"]
+input 35580 [0.22,"bolt"]
+input 35587 [1.4,1172.0,605.0]
+input 35629 [0.2,"map"]
+view 35630 sec=1002.7 map pos=(54.39589, 66.06788) team=xia hp=100 food=8 credit=14
+view 35700 sec=1002.7 map pos=(54.39589, 66.06788) team=xia hp=100 food=8 credit=14
+input 35807 [0.17,"close"]
+view 35808 sec=1002.7  pos=(54.39589, 66.06788) team=xia hp=100 food=8 credit=14
+input 35812 [6.1,170.0,570.0,0.0,-68.0,1172.0,605.0]
+view 35850 sec=1004.1  pos=(54.39589, 61.44458) team=xia hp=100 food=8 credit=14
+choice 35946 云端 shi field forage 先过西桥采药，路上多留意兽踪。 goal= queue=[]
+http 35946 b941edf0228c0a5f1b88c7fd shi field 200 ok 745ms
+input 35995 [0.16,"fire"]
+view 36000 sec=1009.1  pos=(54.39589, 43.80301) team=xia hp=91 food=8 credit=14
+ledger 2622 shells 2416
+input 36000 [2.0,170.0,570.0,-33.0,-65.0,1172.0,605.0]
+objective 36005 wan {"advanced":true,"base":12,"before":12,"bond":["491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定","716s  help · 给余粮最少的织户送了米汤","730s  help · 给余粮最少的织户送了米汤","757s  help · 给余粮最少的织户送了米汤","982s  help · 给余粮最少的织户送了米汤","1009s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃","达成 · 米汤送达 9/9 · 让缺粮的织户有饭吃","达成 · 米汤送达 10/10 · 让缺粮的织户有饭吃 · 体力尚足，先采盐送餐，周转金够用。","达成 · 米汤送达 11/11 · 让缺粮的织户有饭吃","达成 · 米汤送达 12/12 · 让缺粮的织户有饭吃 · 先恢复体力，再采盐送餐，周转金够用。","达成 · 米汤送达 13/13 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":3,"pass":1,"relief":13,"sale":9,"survey":1},"reason":"让缺粮的织户有饭吃","route":"sell,feed","state":"won","target":13,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":28,"wage":850.199999999973,"wins":13}
+step 36005 wan 本地 #62 pending=[] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 13/13"] done=15 failed=0
+choice 36036 云端 wan field compose 我打算休息 → 采盐 → 运盐 → 助织户。 goal=让缺粮的织户有饭吃 queue=["rest", "salt", "sell", "feed"]
+http 36036 1dd204efda1a2a3edb43e908 wan field 200 ok 809ms
+objective 36036 wan {"advanced":false,"base":13,"before":13,"bond":["491s  help · 给余粮最少的织户送了米汤","494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定","716s  help · 给余粮最少的织户送了米汤","730s  help · 给余粮最少的织户送了米汤","757s  help · 给余粮最少的织户送了米汤","982s  help · 给余粮最少的织户送了米汤","1009s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 运盐回款 5/5 · 采一包月盐回盐栈售出，换回周转现金 · 上次售盐只净增1贝，还差1，先把盐卖出周转","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃","达成 · 米汤送达 9/9 · 让缺粮的织户有饭吃","达成 · 米汤送达 10/10 · 让缺粮的织户有饭吃 · 体力尚足，先采盐送餐，周转金够用。","达成 · 米汤送达 11/11 · 让缺粮的织户有饭吃","达成 · 米汤送达 12/12 · 让缺粮的织户有饭吃 · 先恢复体力，再采盐送餐，周转金够用。","达成 · 米汤送达 13/13 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"云端","proof":{"pact":3,"pass":1,"relief":13,"sale":9,"survey":1},"reason":"先采盐换贝，再送一碗米汤给缺粮户。","route":"rest,salt,sell,feed","state":"active","target":14,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":29,"wage":850.199999999973,"wins":13}
+step 36036 wan 云端 #63 pending=["rest", "salt", "sell", "feed"] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 13/13"] done=15 failed=0
+input 36060 [0.2,"bolt"]
+step 36066 wan 云端 #64 pending=["salt", "sell", "feed"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 13/13", "休息 · 体力4，盐0包，0贝"] done=15 failed=0
+input 36066 [0.17,"map"]
+view 36067 sec=1011.3 map pos=(51.09106, 37.29384) team=xia hp=91 food=8 credit=14
+view 36150 sec=1011.3 map pos=(51.09106, 37.29384) team=xia hp=91 food=8 credit=14
+input 36274 [0.16,"close"]
+view 36275 sec=1011.4  pos=(51.09106, 37.29384) team=xia hp=91 food=8 credit=14
+input 36279 [1.44,170.0,570.0,-5.0,-68.0,1172.0,605.0]
+view 36300 sec=1012.2  pos=(50.90369, 34.74567) team=xia hp=91 food=8 credit=14
+input 36322 [1.85,170.0,570.0,-47.0,-53.0,1172.0,605.0]
+input 36378 [0.17,"fire"]
+input 36383 [3.75,170.0,570.0,-21.0,-66.0,1172.0,605.0]
+view 36450 sec=1017.2  pos=(43.71519, 19.21047) team=xia hp=91 food=8 credit=14
+step 36487 wan 云端 #65 pending=["sell", "feed"] ["休息 · 体力4，盐0包，0贝", "采盐 · 体力3，盐1包，0贝"] done=15 failed=0
+input 36496 [0.2,"bolt"]
+input 36502 [1.0,1172.0,605.0]
+input 36532 [0.18,"use"]
+view 36533 sec=1019.9 pressure pos=(42.01834, 13.87725) team=xia hp=82 food=8 credit=14
+view 36600 sec=1019.9 pressure pos=(42.01834, 13.87725) team=xia hp=82 food=8 credit=14
+view 36750 sec=1019.9 pressure pos=(42.01834, 13.87725) team=xia hp=82 food=8 credit=14
+input 36793 [0.16,"close"]
+view 36794 sec=1020.0  pos=(42.01834, 13.87725) team=xia hp=82 food=8 credit=14
+input 36798 [0.19,"eat"]
+input 36804 [0.18,"fire"]
+input 36809 [0.22,"bolt"]
+input 36816 [2.6,1172.0,605.0]
+input 36894 [0.17,"use"]
+view 36895 sec=1023.3 pressure pos=(42.01834, 13.87725) team=xia hp=100 food=7 credit=14
+view 36900 sec=1023.3 pressure pos=(42.01834, 13.87725) team=xia hp=100 food=7 credit=14
+ledger 2622 shells 2416
+view 37050 sec=1023.3 pressure pos=(42.01834, 13.87725) team=xia hp=100 food=7 credit=14
+input 37072 [0.16,"close"]
+view 37073 sec=1023.3  pos=(42.01834, 13.87725) team=xia hp=100 food=7 credit=14
+input 37077 [1.0,1172.0,605.0]
+view 37200 sec=1027.6  pos=(42.01834, 13.87725) team=xia hp=100 food=7 credit=14
+input 37271 [1.78,170.0,570.0,-43.0,50.0,1172.0,605.0]
+input 37324 [0.18,"bolt"]
+input 37329 [1.33,170.0,570.0,-48.0,51.0,1172.0,605.0]
+view 37350 sec=1032.6  pos=(36.06273, 20.62682) team=xia hp=91 food=7 credit=14
+input 37369 [0.22,"ice"]
+missing tap ice
+input 37376 [1.2,1172.0,605.0]
+choice 37412 云端 yan field career_trade 我想专心商贸，交付运单 0/2。 goal=采盐后售出，净增现金1贝 queue=[]
+http 37412 eb8901aded12f308bc8866ee yan field 200 ok 1478ms
+step 37445 wan 云端 #66 pending=["feed"] ["采盐 · 体力3，盐1包，0贝", "运盐后持有1贝 · 体力3，盐0包，1贝"] done=15 failed=0
+view 37500 sec=1037.6  pos=(34.47841, 22.31019) team=xia hp=91 food=7 credit=14
+input 37574 [0.18,"use"]
+input 37579 [3.1,170.0,570.0,43.0,-51.0,1172.0,605.0]
+choice 37582 云端 shi field rally 提议石遥领队，全队平分？ goal= queue=[]
+http 37582 8296b9e4ae42f545e3da9a34 shi field 200 ok 1275ms
+view 37650 sec=1042.6  pos=(40.04668, 15.70594) team=xia hp=91 food=7 credit=14
+input 37672 [0.16,"bolt"]
+input 37677 [0.19,"use"]
+view 37678 sec=1043.5 frost pos=(41.77206, 13.65956) team=xia hp=91 food=7 credit=14
+view 37800 sec=1043.5 frost pos=(41.77206, 13.65956) team=xia hp=91 food=7 credit=14
+ledger 2622 shells 2416
+input 37841 [0.17,"take"]
+view 37842 sec=1043.5 result pos=(41.77206, 13.65956) team=xia hp=91 food=7 credit=14
+input 37846 [1.8]
+input 37900 [0.15,"map"]
+missing tap map
+input 37905 [0.2,"close"]
+view 37906 sec=1043.5  pos=(41.77206, 13.65956) team=xia hp=91 food=7 credit=14
+choice 37925 云端 mi field agree 同意！石遥领队，全队平分 goal= queue=[]
+http 37925 7049e18bfee53063e0435706 mi field 200 ok 635ms
+view 37950 sec=1045.0  pos=(41.77206, 13.65956) team=xia hp=91 food=7 credit=14
+objective 38039 wan {"advanced":true,"base":13,"before":13,"bond":["494s  help · 给余粮最少的织户送了米汤","635s yan pact · 接下共同勘灯的约定","716s  help · 给余粮最少的织户送了米汤","730s  help · 给余粮最少的织户送了米汤","757s  help · 给余粮最少的织户送了米汤","982s  help · 给余粮最少的织户送了米汤","1009s  help · 给余粮最少的织户送了米汤","1047s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃","达成 · 米汤送达 8/8 · 让缺粮的织户有饭吃","达成 · 米汤送达 9/9 · 让缺粮的织户有饭吃","达成 · 米汤送达 10/10 · 让缺粮的织户有饭吃 · 体力尚足，先采盐送餐，周转金够用。","达成 · 米汤送达 11/11 · 让缺粮的织户有饭吃","达成 · 米汤送达 12/12 · 让缺粮的织户有饭吃 · 先恢复体力，再采盐送餐，周转金够用。","达成 · 米汤送达 13/13 · 让缺粮的织户有饭吃","达成 · 米汤送达 14/14 · 让缺粮的织户有饭吃 · 先采盐换贝，再送一碗米汤给缺粮户。"],"metric":"relief","origin":"云端","proof":{"pact":3,"pass":1,"relief":14,"sale":10,"survey":1},"reason":"先采盐换贝，再送一碗米汤给缺粮户。","route":"rest,salt,sell,feed","state":"won","target":14,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":30,"wage":850.199999999973,"wins":14}
+step 38039 wan 云端 #68 pending=[] ["助织户 · 体力4，盐0包，0贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 14/14"] done=16 failed=0
+choice 38065 云端 wan plan east_wax 进鸣铃林采蜜蜡，换粮养渡口。 goal=让缺粮的织户有饭吃 queue=[]
+http 38065 aaa41fdd7c23e93c29606ca5 wan plan 200 ok 876ms
+input 38065 [1.58,170.0,570.0,-68.0,1.0]
+view 38100 sec=1050.0  pos=(37.51429, 13.72217) team=xia hp=91 food=7 credit=14
+input 38112 [0.18,"use"]
+view 38113 sec=1050.4 garden_gate pos=(36.05448, 13.74364) team=xia hp=91 food=7 credit=14
+view 38250 sec=1050.4 garden_gate pos=(36.05448, 13.74364) team=xia hp=91 food=7 credit=14
+view 38400 sec=1050.4 garden_gate pos=(36.05448, 13.74364) team=xia hp=91 food=7 credit=14
+view 38550 sec=1050.4 garden_gate pos=(36.05448, 13.74364) team=xia hp=91 food=7 credit=14
+player_events ["sea_promise", "sea_spell", "sea_verdict", "sea_cloak", "sea_archive", "sea_mail", "rune_first", "rune_second", "rune_sail", "team1", "storm", "pipe", "valve", "sample"]
+end frames=38700 wall_ms=1290105 world_sec=1050.36666666638 ledger=2622 shells=2416 save=true reload=true
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/godblack/Desktop/AI-phone-game/tmp/final54.avi
+38719 frames at 30 FPS (movie length: 00:21:30:19), recorded in 00:21:31 (99% of real-time speed).
+CPU render time: 46.76 seconds (average: 1.21 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 113.09 seconds (average: 2.92 ms/frame)
+--------------------------------------------------------------------------------
+WARNING: 4 RIDs of type "CanvasItem" were leaked.
+     at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2678)
+ERROR: 9 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: Texture with GL ID of 41: leaked 2492 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 42: leaked 860 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 43: leaked 644 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 44: leaked 460 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 45: leaked 676 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 46: leaked 1076 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 47: leaked 1376 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 48: leaked 2628 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 49: leaked 12280 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2514)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:795)

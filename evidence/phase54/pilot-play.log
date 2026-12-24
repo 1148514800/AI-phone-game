@@ -1,0 +1,479 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+play backend=deepseek-flash preview=false
+view 0 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+ledger 2622 shells 2416
+input 0 [2.2]
+input 66 [0.14,"close"]
+view 67 sec=0.0  pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 70 [1.15]
+input 105 [0.45,170.0,570.0,-48.0,-44.0]
+input 119 [0.7]
+input 140 [0.2,"use"]
+view 141 sec=2.5 sea_talk0 pos=(149.7445, 116.849) team= hp=100 food=3 credit=3
+input 146 [3.5]
+view 150 sec=2.5 sea_talk0 pos=(149.7445, 116.849) team= hp=100 food=3 credit=3
+input 251 [0.14,641.0,494.0]
+choice 252 云端 wu field rally 提议乌澈领队，全队平分？ goal= queue=[]
+http 252 958d2cfc1aee3a525b3c1dc1 wu field 200 ok 4342ms
+view 252 sec=2.5  pos=(149.7445, 116.849) team=xiu hp=100 food=3 credit=3
+input 255 [1.9]
+choice 273 云端 tao field agree 同意！乌澈领队，全队平分 goal= queue=[]
+http 273 5206efe785d1265fe1a991b9 tao field 200 ok 693ms
+view 300 sec=4.1  pos=(149.7445, 116.849) team=xiu hp=100 food=3 credit=3
+input 312 [2.35,170.0,570.0,68.0,1.0,1172.0,605.0]
+input 383 [0.22,1161.0,461.0]
+input 390 [1.7,1169.0,605.0]
+input 441 [0.45]
+view 450 sec=9.1  pos=(158.3823, 116.9758) team=xiu hp=100 food=3 credit=3
+input 455 [2.45,170.0,570.0,70.0,0.0,1172.0,605.0]
+choice 507 云端 xia field career_research 我想专心研究，增习法术或笔记 0/2。 goal= queue=[]
+http 507 a2bc52a34cda192f1e06779c xia field 200 ok 804ms
+input 529 [0.15,"sea_cast"]
+input 534 [1.1,1172.0,605.0]
+input 567 [0.8]
+input 591 [0.15,"use"]
+view 592 sec=13.8 sea_pool pos=(167.3861, 116.9758) team=xiu hp=100 food=3 credit=3
+input 596 [2.0]
+view 600 sec=13.8 sea_pool pos=(167.3861, 116.9758) team=xiu hp=100 food=3 credit=3
+input 656 [0.15,635.0,461.0]
+view 657 sec=13.8  pos=(167.3861, 116.9758) team=xiu hp=100 food=3 credit=3
+input 661 [1.7]
+input 712 [4.05,170.0,570.0,68.0,-4.0,1172.0,605.0]
+view 750 sec=16.9  pos=(172.0016, 116.7044) team=xiu hp=100 food=3 credit=3
+http 814 a9fe47adc503db38a4a80136 lian field 502 model_format 833ms
+input 834 [0.8]
+input 858 [0.12,"use"]
+input 862 [0.6]
+input 880 [0.95,170.0,570.0,67.0,-5.0]
+view 900 sec=21.9  pos=(184.6307, 115.9234) team=xiu hp=100 food=3 credit=3
+ledger 2622 shells 2416
+input 909 [2.3]
+input 978 [0.16,"use"]
+view 979 sec=24.5 sea_cache pos=(185.7226, 115.8419) team=xiu hp=100 food=3 credit=3
+input 983 [3.5]
+view 1050 sec=24.5 sea_cache pos=(185.7226, 115.8419) team=xiu hp=100 food=3 credit=3
+input 1088 [0.2,642.0,479.0]
+view 1089 sec=24.6  pos=(185.7226, 115.8419) team=xiu hp=100 food=5 credit=3
+input 1094 [2.1]
+input 1157 [4.25,170.0,570.0,-70.0,4.0,1172.0,605.0]
+http 1200 e5d3bcd4088c650be5e6efce lian field 502 model_format 833ms
+view 1200 sec=28.3  pos=(180.4992, 116.1404) team=xiu hp=100 food=5 credit=3
+input 1285 [0.15,"use"]
+view 1286 sec=31.1 sea_pool pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=3
+input 1290 [1.8]
+input 1344 [0.2,834.0,465.0]
+view 1345 sec=31.1  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+view 1350 sec=31.3  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1350 [2.4]
+input 1422 [0.17,"sea_book"]
+view 1423 sec=33.7 sea_book pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1427 [3.2]
+view 1500 sec=33.7 sea_book pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1523 [0.2,1020.0,176.0]
+view 1524 sec=33.7  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1529 [1.0]
+input 1559 [6.0,170.0,570.0,-68.0,2.0,1172.0,605.0]
+view 1650 sec=37.9  pos=(159.107, 117.0562) team=xiu hp=100 food=5 credit=6
+input 1739 [1.0]
+input 1769 [6.2,170.0,570.0,-68.0,4.0]
+view 1800 sec=42.9  pos=(144.5182, 117.596) team=xiu hp=100 food=5 credit=6
+ledger 2622 shells 2416
+view 1950 sec=47.9  pos=(126.2992, 118.6672) team=xiu hp=100 food=5 credit=6
+http 1955 e8ecb4b8ca17d18de360d23e wan field 502 model_format 1066ms
+input 1955 [0.6]
+objective 1957 wan {"base":0,"bond":["22s yan pact · 接下共同勘灯的约定"],"last":"0","log":[],"metric":"relief","origin":"本地","proof":{"pact":1},"reason":"让缺粮的织户有饭吃","route":"feed,copy,salt,sell","state":"active","target":1,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":1,"wage":0.0,"wins":0}
+step 1957 wan 本地 #1 pending=["feed", "copy", "salt", "sell"] [] done=0 failed=0
+input 1973 [0.2,"use"]
+view 1974 sec=48.7 sea_trade pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=6
+input 1979 [2.0]
+input 2039 [0.18,895.0,473.0]
+view 2040 sec=48.7  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=9
+input 2044 [2.0]
+view 2100 sec=50.7  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=9
+step 2104 wan 本地 #2 pending=["copy", "salt", "sell"] ["助织户 · 体力4，盐0包，3贝"] done=0 failed=0
+input 2104 [0.2,"use"]
+view 2105 sec=50.9 sea_trade pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=9
+input 2110 [1.5]
+input 2155 [0.2,906.0,470.0]
+view 2156 sec=50.9  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2161 [1.75]
+objective 2188 yan {"base":0,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘"],"last":"0","log":[],"metric":"relief","origin":"本地","proof":{"pact":1},"reason":"找回失落的织谱","route":"copy,feed,salt,sell","state":"active","target":1,"title":"找回失落的织谱","tries":1,"until":0.0,"version":1,"wage":0.0,"wins":0}
+step 2188 yan 本地 #1 pending=["copy", "feed", "salt", "sell"] [] done=0 failed=0
+input 2214 [0.2,"team"]
+view 2215 sec=52.8 folk_xiu pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2220 [3.0]
+view 2250 sec=52.8 folk_xiu pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+view 2400 sec=52.8 folk_xiu pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2488 [0.18,"exchange"]
+view 2489 sec=52.8 exchange pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2493 [2.0]
+view 2550 sec=52.8 exchange pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2553 [0.18,"ask"]
+view 2554 sec=52.9  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2558 [6.0]
+choice 2567 云端 xiu chat talk 跟你走，去哪儿由你定。 goal= queue=[]
+http 2567 efb6f7026db23c0a2f4a590f xiu chat 200 ok 458ms
+view 2700 sec=57.7  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+ledger 2622 shells 2416
+input 2738 [0.15,"guild"]
+view 2739 sec=59.0 guild pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2743 [2.0]
+input 2803 [0.14,"roster_next"]
+input 2807 [1.8]
+view 2850 sec=59.0 guild pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2861 [0.14,"folk_wan"]
+view 2862 sec=59.0 folk_wan pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2865 [3.0]
+input 2955 [0.14,"observe"]
+view 2956 sec=59.0  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 2959 [40.0]
+view 3000 sec=60.5  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+step 3092 yan 本地 #2 pending=["feed", "salt", "sell"] ["取织谱 · 体力2，盐0包，4贝"] done=0 failed=0
+step 3125 wan 本地 #3 pending=["salt", "sell"] ["助织户 · 体力4，盐0包，3贝", "取织谱 · 体力3，盐0包，3贝"] done=0 failed=0
+view 3150 sec=65.5  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+view 3300 sec=70.5  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+step 3371 wan 本地 #4 pending=["sell"] ["取织谱 · 体力3，盐0包，3贝", "采盐 · 体力2，盐1包，2贝"] done=0 failed=0
+view 3450 sec=75.5  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+step 3512 yan 本地 #3 pending=["salt", "sell"] ["取织谱 · 体力2，盐0包，4贝", "助织户 · 体力4，盐0包，3贝"] done=0 failed=0
+view 3600 sec=80.5  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+ledger 2622 shells 2416
+step 3728 yan 本地 #4 pending=["sell"] ["助织户 · 体力4，盐0包，3贝", "采盐 · 体力3，盐1包，3贝"] done=0 failed=0
+choice 3730 云端 shi field career_venture 我想专心冒险，完成行程 1/2。 goal= queue=[]
+http 3730 948e77613f8508dae3314c71 shi field 200 ok 805ms
+view 3750 sec=85.5  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+view 3900 sec=90.5  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+objective 3920 wan {"base":0,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":1,"sale":1},"reason":"让缺粮的织户有饭吃","route":"feed,copy,salt,sell","state":"won","target":1,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":2,"wage":0.0,"wins":1}
+step 3920 wan 本地 #6 pending=[] ["运盐后持有4贝 · 体力2，盐0包，4贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 1/1"] done=1 failed=0
+http 3950 77f753f9b0a7e95d8e4c4d41 wan field 200 facts_changed 800ms
+objective 3989 wan {"base":1,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":1,"sale":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":2,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":3,"wage":0.0,"wins":1}
+step 3989 wan 本地 #7 pending=["feed"] ["运盐后持有4贝 · 体力2，盐0包，4贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 1/1"] done=1 failed=0
+view 4050 sec=95.5  pos=(125.6919, 118.7029) team=xiu hp=100 food=5 credit=12
+input 4159 [0.16,"watch_end"]
+input 4164 [1.0]
+input 4194 [6.35,170.0,570.0,70.0,-2.0]
+view 4200 sec=100.5  pos=(126.4217, 118.682) team=xiu hp=100 food=5 credit=12
+objective 4271 yan {"base":0,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","77s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":1,"sale":1},"reason":"找回失落的织谱","route":"copy,feed,salt,sell","state":"won","target":1,"title":"找回失落的织谱","tries":1,"until":0.0,"version":2,"wage":0.0,"wins":1}
+step 4271 yan 本地 #6 pending=[] ["运盐后持有4贝 · 体力3，盐0包，4贝", "找回失落的织谱 · 行程结束 · 达成 · 米汤送达 1/1"] done=1 failed=0
+choice 4301 云端 yan field compose 我打算访渡口。 goal=查清渡口盐栈库存与天气，为退潮术教学积累实证 queue=["observe"]
+http 4301 18103c032e81c817f326cad8 yan field 200 ok 871ms
+objective 4301 yan {"base":0,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","77s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱"],"metric":"survey","origin":"云端","proof":{"pact":1,"relief":1,"sale":1},"reason":"织谱已达成，转向港情实查以验证退潮术所需潮候","route":"observe","state":"active","target":1,"title":"查清渡口盐栈库存与天气，为退潮术教学积累实证","tries":1,"until":0.0,"version":3,"wage":0.0,"wins":1}
+step 4301 yan 云端 #7 pending=["observe"] ["运盐后持有4贝 · 体力3，盐0包，4贝", "找回失落的织谱 · 行程结束 · 达成 · 米汤送达 1/1"] done=1 failed=0
+objective 4325 wan {"base":1,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":2,"sale":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":2,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":4,"wage":0.0,"wins":2}
+step 4325 wan 本地 #9 pending=[] ["助织户 · 体力4，盐0包，3贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 2/2"] done=2 failed=0
+view 4350 sec=105.5  pos=(144.6657, 118.1602) team=xiu hp=100 food=5 credit=12
+input 4385 [1.0]
+objective 4394 wan {"base":2,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":2,"sale":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":3,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":5,"wage":0.0,"wins":2}
+step 4394 wan 本地 #10 pending=["feed"] ["助织户 · 体力4，盐0包，3贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 2/2"] done=2 failed=0
+objective 4409 wan {"base":2,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤","107s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":3,"sale":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":3,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":6,"wage":0.0,"wins":3}
+step 4409 wan 本地 #12 pending=[] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 3/3"] done=3 failed=0
+input 4415 [4.15,170.0,570.0,68.0,-8.0,1172.0,605.0]
+view 4500 sec=110.5  pos=(159.1936, 116.8303) team=xiu hp=100 food=5 credit=12
+ledger 2622 shells 2416
+http 4501 9c794efaa233b67f5361771a wan field 502 model_format 932ms
+objective 4502 wan {"base":3,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤","107s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":3,"sale":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":4,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":7,"wage":0.0,"wins":3}
+step 4502 wan 本地 #13 pending=["feed"] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 3/3"] done=3 failed=0
+objective 4517 wan {"base":3,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤","107s  help · 给余粮最少的织户送了米汤","111s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":4,"sale":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":4,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":8,"wage":0.0,"wins":4}
+step 4517 wan 本地 #15 pending=[] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 4/4"] done=4 failed=0
+input 4540 [1.0]
+input 4570 [3.14,170.0,570.0,0.0,-70.0,1172.0,605.0]
+objective 4583 yan {"base":0,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","77s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱","达成 · 实查港情 1/1 · 查清渡口盐栈库存与天气，为退潮术教学积累实证 · 织谱已达成，转向港情实查以验证退潮术所需潮候"],"metric":"survey","origin":"云端","proof":{"pact":1,"relief":1,"sale":1,"survey":1},"reason":"织谱已达成，转向港情实查以验证退潮术所需潮候","route":"observe","state":"won","target":1,"title":"查清渡口盐栈库存与天气，为退潮术教学积累实证","tries":1,"until":0.0,"version":4,"wage":0.0,"wins":2}
+step 4583 yan 云端 #9 pending=[] ["渡口查到余盐9包，平潮 · 体力3，盐0包，4贝", "查清渡口盐栈库存与天气，为退潮术教学积累实证 · 行程结束 · 达成 · 实查港情 1/1"] done=2 failed=0
+objective 4586 wan {"base":4,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤","107s  help · 给余粮最少的织户送了米汤","111s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":4,"sale":1},"reason":"让缺粮的织户有饭吃","route":"feed,salt,sell","state":"active","target":5,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":9,"wage":0.0,"wins":4}
+step 4586 wan 本地 #16 pending=["feed", "salt", "sell"] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 4/4"] done=4 failed=0
+step 4601 wan 本地 #17 pending=["salt", "sell"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 4/4", "助织户 · 体力4，盐0包，0贝"] done=4 failed=0
+view 4650 sec=115.5  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 4664 [0.8]
+input 4688 [0.2,"use"]
+view 4689 sec=116.8 folk_xiu pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 4694 [3.0]
+input 4784 [0.21,"close"]
+view 4785 sec=116.8  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 4790 [0.6]
+view 4800 sec=117.3  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 4808 [2.6,170.0,570.0,0.0,-68.0,1172.0,605.0]
+input 4886 [0.6]
+input 4904 [0.15,"use"]
+view 4905 sec=120.8 folk_xiu pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 4909 [3.0]
+view 4950 sec=120.8 folk_xiu pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 4999 [0.15,"close"]
+view 5000 sec=120.8  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 5004 [1.0]
+step 5014 wan 本地 #18 pending=["sell"] ["助织户 · 体力4，盐0包，0贝", "采盐 · 体力3，盐1包，0贝"] done=4 failed=0
+input 5034 [0.19,"guild"]
+view 5035 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 5040 [1.3]
+input 5079 [0.16,"roster_next"]
+input 5084 [1.2]
+view 5100 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 5120 [0.19,"folk_yan"]
+missing tap folk_yan
+input 5126 [3.4]
+input 5228 [0.17,"observe"]
+missing tap observe
+input 5233 [46.0]
+view 5250 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+view 5400 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+ledger 2622 shells 2416
+view 5550 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+view 5700 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+view 5850 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+view 6000 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+view 6150 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+view 6300 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+ledger 2622 shells 2416
+view 6450 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+view 6600 sec=121.9 guild pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 6613 [0.2,"watch_end"]
+missing tap watch_end
+input 6619 [1.0]
+input 6649 [0.16,"roster_next"]
+input 6654 [1.2]
+input 6690 [0.16,"folk_yan"]
+view 6691 sec=121.9 folk_yan pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 6695 [2.75]
+view 6750 sec=121.9 folk_yan pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 6778 [0.17,"observe"]
+view 6779 sec=122.0  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+input 6783 [43.0]
+choice 6811 云端 wu field teach_gale 提议乌澈领队，全队平分。乌澈教陶茵风刃？ goal= queue=[]
+http 6811 f0c77de2ff0dca131fe0dea0 wu field 200 ok 1062ms
+choice 6843 云端 tao field agree 同意！乌澈领队，全队平分。乌澈教陶茵风刃 goal= queue=[]
+http 6843 1ee1c4e1463d6808635cf658 tao field 200 ok 672ms
+view 6900 sec=126.0  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+view 7050 sec=131.0  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+view 7200 sec=136.0  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+ledger 2622 shells 2416
+objective 7301 wan {"base":4,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤","107s  help · 给余粮最少的织户送了米汤","111s  help · 给余粮最少的织户送了米汤","113s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":5,"sale":2},"reason":"让缺粮的织户有饭吃","route":"feed,salt,sell","state":"won","target":5,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":10,"wage":0.0,"wins":5}
+step 7301 wan 本地 #20 pending=[] ["运盐后持有1贝 · 体力3，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5"] done=5 failed=0
+choice 7328 云端 wu plan compose 我打算勘查北门水槽。 goal=在霜籽成熟前完成一次北门水槽勘测，核实首枚霜籽的生长条件与可采时机。 queue=[]
+http 7328 64327c63b2db822222dca16e wu plan 200 ok 1105ms
+objective 7328 wu {"base":1,"bond":[],"last":"0","log":[],"metric":"trip","origin":"云端","proof":{},"reason":"现有情报不足，先用低风险勘测摸清北门水槽，避免为抢先而空耗行粮与体力。","route":"survey","state":"active","target":2,"title":"在霜籽成熟前完成一次北门水槽勘测，核实首枚霜籽的生长条件与可采时机。","tries":1,"until":0.0,"version":1,"wage":0.0,"wins":0}
+step 7328 wu 云端 #1 pending=[] [] done=0 failed=0
+view 7350 sec=141.0  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+objective 7370 wan {"base":5,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤","107s  help · 给余粮最少的织户送了米汤","111s  help · 给余粮最少的织户送了米汤","113s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":5,"sale":2},"reason":"让缺粮的织户有饭吃","route":"feed,salt,sell","state":"active","target":6,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":11,"wage":0.0,"wins":5}
+step 7370 wan 本地 #21 pending=["feed", "salt", "sell"] ["运盐后持有1贝 · 体力3，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5"] done=5 failed=0
+http 7477 f736845d60340d6a8dda976c yan field 502 model_format 933ms
+view 7500 sec=146.0  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+objective 7505 yan {"base":1,"bond":["22s wan offer · 邀请晚禾对照潮灯","22s wan pact · 晚禾答应共勘","77s  help · 给余粮最少的织户送了米汤","115s lian offer · 邀请涟青对照潮灯","115s lian pact · 涟青答应共勘","126s lian joint · 共同核对潮纹","131s lian joint · 共同核对潮纹","143s lian joint · 共同核对潮纹"],"last":"0","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱","达成 · 实查港情 1/1 · 查清渡口盐栈库存与天气，为退潮术教学积累实证 · 织谱已达成，转向港情实查以验证退潮术所需潮候"],"metric":"relief","origin":"本地","proof":{"joint":3,"pact":2,"relief":1,"sale":1,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":2,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":5,"wage":0.0,"wins":2}
+step 7505 yan 本地 #10 pending=["feed"] ["渡口查到余盐9包，平潮 · 体力3，盐0包，4贝", "查清渡口盐栈库存与天气，为退潮术教学积累实证 · 行程结束 · 达成 · 实查港情 1/1"] done=2 failed=0
+objective 7586 yan {"base":1,"bond":["22s wan pact · 晚禾答应共勘","77s  help · 给余粮最少的织户送了米汤","115s lian offer · 邀请涟青对照潮灯","115s lian pact · 涟青答应共勘","126s lian joint · 共同核对潮纹","131s lian joint · 共同核对潮纹","143s lian joint · 共同核对潮纹","148s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱","达成 · 实查港情 1/1 · 查清渡口盐栈库存与天气，为退潮术教学积累实证 · 织谱已达成，转向港情实查以验证退潮术所需潮候","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"joint":3,"pact":2,"relief":2,"sale":1,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":2,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":6,"wage":0.0,"wins":3}
+step 7586 yan 本地 #12 pending=[] ["助织户 · 体力4，盐0包，3贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 2/2"] done=3 failed=0
+view 7650 sec=151.0  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+objective 7655 yan {"base":2,"bond":["22s wan pact · 晚禾答应共勘","77s  help · 给余粮最少的织户送了米汤","115s lian offer · 邀请涟青对照潮灯","115s lian pact · 涟青答应共勘","126s lian joint · 共同核对潮纹","131s lian joint · 共同核对潮纹","143s lian joint · 共同核对潮纹","148s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱","达成 · 实查港情 1/1 · 查清渡口盐栈库存与天气，为退潮术教学积累实证 · 织谱已达成，转向港情实查以验证退潮术所需潮候","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"joint":3,"pact":2,"relief":2,"sale":1,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":3,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":7,"wage":0.0,"wins":3}
+step 7655 yan 本地 #13 pending=["feed"] ["助织户 · 体力4，盐0包，3贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 2/2"] done=3 failed=0
+objective 7670 yan {"base":2,"bond":["77s  help · 给余粮最少的织户送了米汤","115s lian offer · 邀请涟青对照潮灯","115s lian pact · 涟青答应共勘","126s lian joint · 共同核对潮纹","131s lian joint · 共同核对潮纹","143s lian joint · 共同核对潮纹","148s  help · 给余粮最少的织户送了米汤","151s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱","达成 · 实查港情 1/1 · 查清渡口盐栈库存与天气，为退潮术教学积累实证 · 织谱已达成，转向港情实查以验证退潮术所需潮候","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"joint":3,"pact":2,"relief":3,"sale":1,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":3,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":8,"wage":0.0,"wins":4}
+step 7670 yan 本地 #15 pending=[] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 3/3"] done=4 failed=0
+step 7709 wan 本地 #22 pending=["salt", "sell"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5", "助织户 · 体力4，盐0包，0贝"] done=5 failed=0
+objective 7739 yan {"base":3,"bond":["77s  help · 给余粮最少的织户送了米汤","115s lian offer · 邀请涟青对照潮灯","115s lian pact · 涟青答应共勘","126s lian joint · 共同核对潮纹","131s lian joint · 共同核对潮纹","143s lian joint · 共同核对潮纹","148s  help · 给余粮最少的织户送了米汤","151s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱","达成 · 实查港情 1/1 · 查清渡口盐栈库存与天气，为退潮术教学积累实证 · 织谱已达成，转向港情实查以验证退潮术所需潮候","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"joint":3,"pact":2,"relief":3,"sale":1,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":4,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":9,"wage":0.0,"wins":4}
+step 7739 yan 本地 #16 pending=["feed"] ["助织户 · 体力4，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 3/3"] done=4 failed=0
+objective 7754 yan {"base":3,"bond":["115s lian offer · 邀请涟青对照潮灯","115s lian pact · 涟青答应共勘","126s lian joint · 共同核对潮纹","131s lian joint · 共同核对潮纹","143s lian joint · 共同核对潮纹","148s  help · 给余粮最少的织户送了米汤","151s  help · 给余粮最少的织户送了米汤","154s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱","达成 · 实查港情 1/1 · 查清渡口盐栈库存与天气，为退潮术教学积累实证 · 织谱已达成，转向港情实查以验证退潮术所需潮候","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"joint":3,"pact":2,"relief":4,"sale":1,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":4,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":10,"wage":0.0,"wins":5}
+step 7754 yan 本地 #18 pending=[] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 4/4"] done=5 failed=0
+objective 7796 lian {"base":0,"bond":["115s yan pact · 接下共同勘灯的约定","126s yan joint · 和砚灯合校南灯龛","131s yan joint · 和砚灯合校北灯龛","143s yan joint · 和砚灯合校祭织屋"],"last":"0","log":[],"metric":"relief","origin":"本地","proof":{"joint":3,"pact":1,"sale":2},"reason":"把盐换成生活费","route":"salt,sell,feed,copy","state":"active","target":1,"title":"把盐换成生活费","tries":1,"until":0.0,"version":1,"wage":0.0,"wins":0}
+step 7796 lian 本地 #1 pending=["salt", "sell", "feed", "copy"] [] done=0 failed=0
+view 7800 sec=156.0  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+objective 7823 yan {"base":4,"bond":["115s lian offer · 邀请涟青对照潮灯","115s lian pact · 涟青答应共勘","126s lian joint · 共同核对潮纹","131s lian joint · 共同核对潮纹","143s lian joint · 共同核对潮纹","148s  help · 给余粮最少的织户送了米汤","151s  help · 给余粮最少的织户送了米汤","154s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱","达成 · 实查港情 1/1 · 查清渡口盐栈库存与天气，为退潮术教学积累实证 · 织谱已达成，转向港情实查以验证退潮术所需潮候","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"joint":3,"pact":2,"relief":4,"sale":1,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed,salt,sell","state":"active","target":5,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":11,"wage":0.0,"wins":5}
+step 7823 yan 本地 #19 pending=["feed", "salt", "sell"] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 4/4"] done=5 failed=0
+step 7838 yan 本地 #20 pending=["salt", "sell"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 4/4", "助织户 · 体力4，盐0包，0贝"] done=5 failed=0
+step 7931 wan 本地 #23 pending=["sell"] ["助织户 · 体力4，盐0包，0贝", "采盐 · 体力3，盐1包，1贝"] done=5 failed=0
+view 7950 sec=161.0  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+step 8021 lian 本地 #2 pending=["sell", "feed", "copy"] ["采盐 · 体力3，盐2包，6贝"] done=0 failed=0
+step 8057 yan 本地 #21 pending=["sell"] ["助织户 · 体力4，盐0包，0贝", "采盐 · 体力3，盐1包，0贝"] done=5 failed=0
+input 8073 [0.18,"watch_end"]
+choice 8077 云端 xia field career_trade 我想专心商贸，交付运单 0/2。已接第6单，先去取货。 goal= queue=[]
+http 8077 6b08d792ef1c5b1ee1160f1e xia field 200 ok 671ms
+input 8078 [1.0]
+view 8100 sec=166.0  pos=(164.027, 110.6651) team=xiu hp=100 food=5 credit=12
+ledger 2622 shells 2416
+input 8108 [0.54,170.0,570.0,68.0,0.0]
+input 8124 [1.0]
+input 8154 [1.7,170.0,570.0,0.0,-68.0,1172.0,605.0]
+input 8205 [0.24,"sea_cast"]
+input 8212 [1.8,1172.0,605.0]
+view 8250 sec=171.0  pos=(165.9738, 104.4601) team=xiu hp=100 food=5 credit=12
+input 8266 [0.2,"use"]
+view 8267 sec=171.5 sea_first pos=(165.9738, 104.4601) team=xiu hp=100 food=5 credit=12
+input 8272 [2.6]
+input 8350 [0.17,"close"]
+view 8351 sec=171.6  pos=(165.9738, 104.4601) team=xiu hp=100 food=5 credit=12
+input 8355 [0.4]
+input 8367 [2.7,170.0,570.0,0.0,-68.0,1172.0,605.0]
+view 8400 sec=173.2  pos=(165.9738, 100.4451) team=xiu hp=100 food=5 credit=12
+input 8448 [2.0,1172.0,605.0]
+input 8508 [0.2,"use"]
+view 8509 sec=176.8 sea_second pos=(165.9738, 94.60518) team=xiu hp=100 food=5 credit=12
+input 8514 [2.6]
+view 8550 sec=176.8 sea_second pos=(165.9738, 94.60518) team=xiu hp=100 food=5 credit=12
+input 8592 [0.17,"close"]
+view 8593 sec=176.8  pos=(165.9738, 94.60518) team=xiu hp=100 food=5 credit=12
+input 8597 [0.6]
+objective 8642 wan {"base":5,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤","107s  help · 给余粮最少的织户送了米汤","111s  help · 给余粮最少的织户送了米汤","113s  help · 给余粮最少的织户送了米汤","152s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 6/6 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":6,"sale":3},"reason":"让缺粮的织户有饭吃","route":"feed,salt,sell","state":"won","target":6,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":12,"wage":0.0,"wins":6}
+step 8642 wan 本地 #25 pending=[] ["运盐后持有2贝 · 体力3，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 6/6"] done=6 failed=0
+http 8676 2d2d07effc3ee1e1c9e78001 wan field 502 model_format 933ms
+view 8700 sec=180.4  pos=(165.9738, 94.60518) team=xiu hp=100 food=5 credit=12
+objective 8711 wan {"base":6,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤","107s  help · 给余粮最少的织户送了米汤","111s  help · 给余粮最少的织户送了米汤","113s  help · 给余粮最少的织户送了米汤","152s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 6/6 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":6,"sale":3},"reason":"让缺粮的织户有饭吃","route":"feed","state":"active","target":7,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":13,"wage":0.0,"wins":6}
+step 8711 wan 本地 #26 pending=["feed"] ["运盐后持有2贝 · 体力3，盐0包，2贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 6/6"] done=6 failed=0
+step 8732 lian 本地 #3 pending=["feed", "copy"] ["采盐 · 体力3，盐2包，6贝", "运盐后持有8贝 · 体力3，盐0包，8贝"] done=0 failed=0
+input 8742 [0.19,"use"]
+view 8743 sec=181.8 sea_second pos=(165.9738, 94.60518) team=xiu hp=100 food=5 credit=12
+view 8850 sec=181.8 sea_second pos=(165.9738, 94.60518) team=xiu hp=100 food=5 credit=12
+input 8995 [0.16,"sea_second"]
+view 8996 sec=181.8  pos=(165.9738, 94.60518) team=xiu hp=100 food=5 credit=12
+view 9000 sec=182.0  pos=(165.9738, 94.60518) team=xiu hp=100 food=5 credit=12
+ledger 2622 shells 2416
+input 9000 [1.7]
+objective 9021 yan {"base":4,"bond":["115s lian pact · 涟青答应共勘","126s lian joint · 共同核对潮纹","131s lian joint · 共同核对潮纹","143s lian joint · 共同核对潮纹","148s  help · 给余粮最少的织户送了米汤","151s  help · 给余粮最少的织户送了米汤","154s  help · 给余粮最少的织户送了米汤","157s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱","达成 · 实查港情 1/1 · 查清渡口盐栈库存与天气，为退潮术教学积累实证 · 织谱已达成，转向港情实查以验证退潮术所需潮候","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"joint":3,"pact":2,"relief":5,"sale":2,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed,salt,sell","state":"won","target":5,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":12,"wage":0.0,"wins":6}
+step 9021 yan 本地 #23 pending=[] ["运盐后持有1贝 · 体力3，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5"] done=6 failed=0
+input 9051 [2.55,170.0,570.0,0.0,69.0,1172.0,605.0]
+http 9066 e4b07f08f828acb7a0bf2a5e yan field 502 model_format 1000ms
+objective 9090 yan {"base":5,"bond":["115s lian pact · 涟青答应共勘","126s lian joint · 共同核对潮纹","131s lian joint · 共同核对潮纹","143s lian joint · 共同核对潮纹","148s  help · 给余粮最少的织户送了米汤","151s  help · 给余粮最少的织户送了米汤","154s  help · 给余粮最少的织户送了米汤","157s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 找回失落的织谱 · 找回失落的织谱","达成 · 实查港情 1/1 · 查清渡口盐栈库存与天气，为退潮术教学积累实证 · 织谱已达成，转向港情实查以验证退潮术所需潮候","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"joint":3,"pact":2,"relief":5,"sale":2,"survey":1},"reason":"让缺粮的织户有饭吃","route":"feed,salt,sell","state":"active","target":6,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":13,"wage":0.0,"wins":6}
+step 9090 yan 本地 #24 pending=["feed", "salt", "sell"] ["运盐后持有1贝 · 体力3，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5"] done=6 failed=0
+input 9128 [1.0]
+view 9150 sec=187.0  pos=(165.9738, 103.9735) team=xiu hp=100 food=5 credit=12
+input 9158 [0.16,"use"]
+view 9159 sec=187.2 sea_first pos=(165.9738, 103.9735) team=xiu hp=100 food=5 credit=12
+input 9163 [2.2]
+input 9229 [0.17,"sea_first"]
+view 9230 sec=187.3  pos=(165.9738, 103.9735) team=xiu hp=100 food=5 credit=12
+input 9234 [1.8]
+input 9288 [3.4,170.0,570.0,0.0,-69.0]
+view 9300 sec=189.6  pos=(165.9738, 102.5135) team=xiu hp=100 food=5 credit=12
+objective 9374 wan {"base":6,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤","107s  help · 给余粮最少的织户送了米汤","111s  help · 给余粮最少的织户送了米汤","113s  help · 给余粮最少的织户送了米汤","152s  help · 给余粮最少的织户送了米汤","192s  help · 给余粮最少的织户送了米汤"],"last":"1","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 6/6 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":7,"sale":3},"reason":"让缺粮的织户有饭吃","route":"feed","state":"won","target":7,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":14,"wage":0.0,"wins":7}
+step 9374 wan 本地 #28 pending=[] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 7/7"] done=7 failed=0
+input 9390 [0.5]
+input 9405 [5.05,170.0,570.0,69.0,0.0,1172.0,605.0]
+step 9434 lian 本地 #4 pending=["copy"] ["运盐后持有8贝 · 体力3，盐0包，8贝", "助织户 · 体力4，盐0包，7贝"] done=0 failed=0
+objective 9443 wan {"base":7,"bond":["22s yan pact · 接下共同勘灯的约定","50s  help · 给余粮最少的织户送了米汤","104s  help · 给余粮最少的织户送了米汤","107s  help · 给余粮最少的织户送了米汤","111s  help · 给余粮最少的织户送了米汤","113s  help · 给余粮最少的织户送了米汤","152s  help · 给余粮最少的织户送了米汤","192s  help · 给余粮最少的织户送了米汤"],"last":"0","log":["达成 · 米汤送达 1/1 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 2/2 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 3/3 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 4/4 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 5/5 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 6/6 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃","达成 · 米汤送达 7/7 · 让缺粮的织户有饭吃 · 让缺粮的织户有饭吃"],"metric":"relief","origin":"本地","proof":{"pact":1,"relief":7,"sale":3},"reason":"让缺粮的织户有饭吃","route":"feed,salt,sell","state":"active","target":8,"title":"让缺粮的织户有饭吃","tries":1,"until":0.0,"version":15,"wage":0.0,"wins":7}
+step 9443 wan 本地 #29 pending=["feed", "salt", "sell"] ["助织户 · 体力4，盐0包，1贝", "让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 7/7"] done=7 failed=0
+view 9450 sec=194.6  pos=(171.4491, 91.56353) team=xiu hp=100 food=5 credit=12
+step 9458 wan 本地 #30 pending=["salt", "sell"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 7/7", "助织户 · 体力4，盐0包，0贝"] done=7 failed=0
+step 9500 yan 本地 #25 pending=["salt", "sell"] ["让缺粮的织户有饭吃 · 行程结束 · 达成 · 米汤送达 5/5", "助织户 · 体力4，盐0包，0贝"] done=6 failed=0
+input 9557 [1.0]
+input 9587 [0.2,"sea_cast"]
+input 9593 [1.0,1172.0,605.0]
+view 9600 sec=199.6  pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+input 9623 [0.19,"use"]
+view 9624 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 9750 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+input 9780 [0.18,"sea_sail"]
+input 9785 [1.4]
+input 9827 [0.16,"fire"]
+missing tap fire
+input 9832 [2.9,1172.0,605.0]
+view 9900 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+ledger 2622 shells 2416
+input 9919 [0.17,"sea_cast"]
+missing tap sea_cast
+input 9924 [1.3,1172.0,605.0]
+input 9963 [0.17,"guild"]
+missing tap guild
+input 9968 [1.1]
+input 10001 [0.16,"roster_next"]
+missing tap roster_next
+input 10006 [1.2]
+input 10042 [0.16,"folk_wu"]
+missing tap folk_wu
+input 10047 [2.75]
+view 10050 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+input 10130 [0.17,"observe"]
+missing tap observe
+input 10135 [49.0]
+view 10200 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 10350 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 10500 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 10650 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 10800 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+ledger 2622 shells 2416
+view 10950 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 11100 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 11250 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 11400 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 11550 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+input 11605 [0.18,"watch_end"]
+missing tap watch_end
+input 11610 [1.0]
+input 11640 [0.17,"guild"]
+missing tap guild
+input 11645 [1.1]
+input 11678 [0.16,"folk_tao"]
+missing tap folk_tao
+input 11683 [2.75]
+view 11700 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+ledger 2622 shells 2416
+input 11766 [0.17,"observe"]
+missing tap observe
+input 11771 [43.0]
+view 11850 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 12000 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 12150 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 12300 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 12450 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 12600 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+ledger 2622 shells 2416
+view 12750 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 12900 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 13050 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+input 13061 [0.18,"watch_end"]
+missing tap watch_end
+input 13066 [1.0]
+input 13096 [0.17,"guild"]
+missing tap guild
+input 13101 [1.1]
+input 13134 [0.16,"folk_shi"]
+missing tap folk_shi
+input 13139 [2.75]
+view 13200 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+input 13222 [0.17,"observe"]
+missing tap observe
+input 13227 [52.0]
+view 13350 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 13500 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+ledger 2622 shells 2416
+view 13650 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 13800 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 13950 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 14100 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 14250 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 14400 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+ledger 2622 shells 2416
+view 14550 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+view 14700 sec=200.4 sea_sail pos=(184.4682, 91.56353) team=xiu hp=84 food=5 credit=12
+input 14787 [0.18,"watch_end"]
+missing tap watch_end
+input 14792 [1.0]
+end frames=14822 wall_ms=494140 world_sec=200.366666666665 ledger=2622 shells=2416 save=true reload=true
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/godblack/Desktop/AI-phone-game/tmp/cloud54.avi
+14842 frames at 30 FPS (movie length: 00:08:14:22), recorded in 00:08:15 (99% of real-time speed).
+CPU render time: 23.98 seconds (average: 1.62 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 46.21 seconds (average: 3.11 ms/frame)
+--------------------------------------------------------------------------------
+WARNING: 4 RIDs of type "CanvasItem" were leaked.
+     at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2678)
+ERROR: 9 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: Texture with GL ID of 41: leaked 2492 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 42: leaked 860 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 43: leaked 644 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 44: leaked 460 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 45: leaked 676 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 46: leaked 1076 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 47: leaked 1376 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 48: leaked 2628 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 49: leaked 12280 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2514)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:795)

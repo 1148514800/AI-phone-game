@@ -44,7 +44,7 @@ func priority(g,id):
 	if not party and f.jobs.is_empty():
 		if f.mind.mode!="" or s.clock<f.mind.retry_at: return 0
 		if s.clock>=f.at and a.hp>=35: return 4
-		if Intents.field(g,id): return 5 if f.shore.offer!="" or (s.p.pos.x>=122 and f.mind.started==0) else 2
+		if Intents.field(g,id): return 5 if f.arc.state=="review" or f.shore.offer!="" or (s.p.pos.x>=122 and f.mind.started==0) else 2
 		# An experienced traveller may plan a little before departure.
 		if f.trips>0 and f.at-s.clock<=3 and a.hp>=45: return 3
 		return 0
@@ -621,6 +621,10 @@ func local_chat(g,id,line):
 			text="好，我来"+ORDERS.get(action.trim_prefix("party_"),TITLES.get(action,b.ROUTES.get(action,action)))+"。"
 			if action.begins_with("invite_"): text="我先来找你，一起去"+b.LABEL[action.trim_prefix("invite_")]+"吗？"
 		else: text="现在办不到。"+("我得先休息。" if blocked(g,id) else "我眼下在"+b.state(g,id)+"。")
+	elif f.has("arc") and f.arc.state!="" and mentions(clean,["到哪一步","进度","达成","办得怎样","卡在"]):
+		text=g.Agent.Goals.summary(g,id)+"。"+(f.arc.log.back().right(35) if f.arc.state=="review" and f.arc.log else "我想"+f.arc.title.left(32))
+	elif f.has("arc") and f.arc.state=="active" and g.party.id(g)!=id and mentions(clean,["为什么","打算","下一步"]):
+		text=f.arc.reason.left(44)+"。我眼下在"+b.state(g,id)+"。"
 	elif ctx.status.has("career") and mentions(clean,["志向","生涯","职业","长期","将来","以后想"]):
 		text=ctx.status.career+"。"+ctx.status.motive
 	elif mentions(clean,["几单","运费","收入","行会","团资"]) and ctx.status.has("society"):

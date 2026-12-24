@@ -178,6 +178,13 @@ static func context(g,id,kind,message=""):
 			state["旅人已查书房"]=s.sea.archive
 			state["船员信已寄"]=s.done.has("sea_mail")
 			state["同行目的地"]=C.SITES[f.mind.trail][1] if f.mind.trail!="" else "随旅人自由探索"
+	if f.arc.state!="" or f.arc.bond:
+		state["近期约定和经历"]=f.arc.bond.slice(-3)
+		state["阶段进度"]=g.Agent.Goals.summary(g,id)
+		if g.party.id(g)!=id and f.arc.state=="active":
+			state["打算的原因"]=f.arc.reason
+			state["余下步骤"]=g.Agent.describe(g,id,f.mind.todo)
+		state["复盘依据"]=f.arc.log.slice(-2)
 	if f.mind.heard: state["待核对的传闻"]=f.mind.heard.duplicate()
 	if s.sea.news_at>=0 and s.clock-s.sea.news_at<42: state["刚收到的潮报"]=s.sea.headline
 	return {"name":R.CAST[id],"goal":R.PEOPLE[id][2],"traits":R.PEOPLE[id][3],"revision":f.revision,"options":options,

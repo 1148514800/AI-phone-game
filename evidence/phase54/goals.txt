@@ -1,0 +1,49 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS old save no manufactured outcomes
+PASS non-authoritative contract relief
+PASS non-authoritative contract relief
+PASS non-authoritative contract mint
+PASS non-authoritative contract cash
+PASS non-authoritative contract cash
+PASS reject broken state
+PASS reject broken proof
+PASS reject broken target
+PASS reject broken bond
+PASS reject broken wage
+PASS reject broken log
+PASS reject broken tries
+PASS first leg
+PASS route ended but goal pending
+PASS save retains partial delivery
+PASS cannot shift baseline
+PASS repetition is productive only with proof
+PASS cannot blindly repeat
+PASS earn and deliver
+PASS two receipts and wage cooldown
+PASS wage and relief conserved
+PASS new cash goal
+PASS pause without mutation
+PASS pause persisted
+PASS available partner
+PASS consult
+PASS no success on unilateral offer
+PASS real refusal
+PASS no false relationship
+PASS abandon with reason
+PASS rumor is not an accepted invitation
+PASS second proposal
+PASS mutual agreement counts
+PASS pact durable
+PASS no relearning finished skill
+PASS practice starts
+PASS mastery retires practice
+PASS mastery reload
+PASS alternate route 0
+PASS alternate route 1
+PASS alternate route 2
+PASS stall has a ceiling
+PASS prepare revision
+PASS intent explicitly revised
+PASS revision preserves reason
+GOALS54 failures=0

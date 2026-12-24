@@ -1,0 +1,1025 @@
+[
+  {
+    "case": 0.0,
+    "actor": "xiu",
+    "order": "forward",
+    "request_id": "8770eb1ff4f24892b527414b",
+    "structured": true,
+    "say": "去渡口调查盐栈库存与天气，记录实查港情，为织谱与缺粮户找出路。",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "xiu",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "survey",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "潮报称海雾将至、盐船未到，渡口行情与实况未明，先亲查再定行止。"
+    },
+    "steps": [
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "8770eb1ff4f24892b527414b",
+      "model": "deepseek-flash",
+      "prompt": 777.0,
+      "completion": 98.0,
+      "cached": 128.0,
+      "reasoning": 0.0,
+      "charge_nusd": 313068.0
+    },
+    "goal": "去渡口调查盐栈库存与天气，记录实查港情，为织谱与缺粮户找出路。",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "去渡口调查盐栈库存与天气，记录实查港情，为织谱与缺粮户找出路。",
+      "metric": "survey",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "潮报称海雾将至、盐船未到，渡口行情与实况未明，先亲查再定行止。",
+      "log": [
+        "达成 · 实查港情 1/1 · 去渡口调查盐栈库存与天气，记录实查港情，为织谱与缺粮户找出路。 · 潮报称海雾将至、盐船未到，渡口行情与实况未明，先亲查再定行止。"
+      ],
+      "proof": {
+        "survey": 1
+      },
+      "bond": [],
+      "route": "observe",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"渡口查到余盐3包，平潮 · 体力4，盐0包，4贝\", \"去渡口调查盐栈库存与天气，记录实查港情，为织谱与缺粮户找出路。 · 行程结束 · 达成 · 实查港情 1/1\"]"
+  },
+  {
+    "case": 0.0,
+    "actor": "xiu",
+    "order": "reverse",
+    "request_id": "c21da8b28328a333d4de3b34",
+    "structured": true,
+    "say": "查明北灯熄灭与盐船未到的实因，并拓得北灯刻度作为织谱线索",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "xiu",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "field",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "传闻需亲验，先查港情再定行止，补足母亲织谱所需刻度"
+    },
+    "steps": [
+      "observe",
+      "rest",
+      "north"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "c21da8b28328a333d4de3b34",
+      "model": "deepseek-flash",
+      "prompt": 777.0,
+      "completion": 74.0,
+      "cached": 256.0,
+      "reasoning": 0.0,
+      "charge_nusd": 246636.0
+    },
+    "goal": "查明北灯熄灭与盐船未到的实因，并拓得北灯刻度作为织谱线索",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "查明北灯熄灭与盐船未到的实因，并拓得北灯刻度作为织谱线索",
+      "metric": "field",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "传闻需亲验，先查港情再定行止，补足母亲织谱所需刻度",
+      "log": [
+        "达成 · 亲验新拓印 1/1 · 查明北灯熄灭与盐船未到的实因，并拓得北灯刻度作为织谱线索 · 传闻需亲验，先查港情再定行止，补足母亲织谱所需刻度"
+      ],
+      "proof": {
+        "survey": 1
+      },
+      "bond": [],
+      "route": "observe,rest,north",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"渡口查到余盐3包，平潮 · 体力4，盐0包，4贝\", \"休息 · 体力4，盐0包，3贝\", \"拓北灯 · 体力3，盐0包，3贝\", \"查明北灯熄灭与盐船未到的实因，并拓得北灯刻度作为织谱线索 · 行程结束 · 达成 · 亲验新拓印 1/1\"]"
+  },
+  {
+    "case": 1.0,
+    "actor": "yan",
+    "order": "forward",
+    "request_id": "f4c388d43ab7ad8af8db6883",
+    "structured": true,
+    "say": "在白帆渡查清盐栈库存、天气与缺粮户实况，为送米与灯标勘察定准头",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "survey",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "传闻需核实，先查港情再定送餐与拓印顺序"
+    },
+    "steps": [
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "f4c388d43ab7ad8af8db6883",
+      "model": "deepseek-flash",
+      "prompt": 761.0,
+      "completion": 69.0,
+      "cached": 128.0,
+      "reasoning": 0.0,
+      "charge_nusd": 273468.0
+    },
+    "goal": "在白帆渡查清盐栈库存、天气与缺粮户实况，为送米与灯标勘察定准头",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "在白帆渡查清盐栈库存、天气与缺粮户实况，为送米与灯标勘察定准头",
+      "metric": "survey",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "传闻需核实，先查港情再定送餐与拓印顺序",
+      "log": [
+        "达成 · 实查港情 1/1 · 在白帆渡查清盐栈库存、天气与缺粮户实况，为送米与灯标勘察定准头 · 传闻需核实，先查港情再定送餐与拓印顺序"
+      ],
+      "proof": {
+        "survey": 1
+      },
+      "bond": [],
+      "route": "observe",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"渡口查到余盐3包，平潮 · 体力4，盐0包，4贝\", \"在白帆渡查清盐栈库存、天气与缺粮户实况，为送米与灯标勘察定准头 · 行程结束 · 达成 · 实查港情 1/1\"]"
+  },
+  {
+    "case": 1.0,
+    "actor": "yan",
+    "order": "reverse",
+    "request_id": "71775d389bc7c2a6d4d7564e",
+    "structured": true,
+    "say": "实查白帆渡盐栈库存与潮报真伪",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "survey",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "体力仅4且无盐，先以调查港情为实证起点，再定运盐或救急路线。"
+    },
+    "steps": [
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "71775d389bc7c2a6d4d7564e",
+      "model": "deepseek-flash",
+      "prompt": 761.0,
+      "completion": 64.0,
+      "cached": 384.0,
+      "reasoning": 0.0,
+      "charge_nusd": 192204.0
+    },
+    "goal": "实查白帆渡盐栈库存与潮报真伪",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "实查白帆渡盐栈库存与潮报真伪",
+      "metric": "survey",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "体力仅4且无盐，先以调查港情为实证起点，再定运盐或救急路线。",
+      "log": [
+        "达成 · 实查港情 1/1 · 实查白帆渡盐栈库存与潮报真伪 · 体力仅4且无盐，先以调查港情为实证起点，再定运盐或救急路线。"
+      ],
+      "proof": {
+        "survey": 1
+      },
+      "bond": [],
+      "route": "observe",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"渡口查到余盐3包，平潮 · 体力4，盐0包，4贝\", \"实查白帆渡盐栈库存与潮报真伪 · 行程结束 · 达成 · 实查港情 1/1\"]"
+  },
+  {
+    "case": 2.0,
+    "actor": "wan",
+    "order": "forward",
+    "request_id": "ed71813ba277364fd55229da",
+    "structured": true,
+    "say": "先补足体力并向缺粮户送米汤，稳住渡口十二户人心",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "wan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "relief",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "眼下体力只剩4且米汤摊需盐贝，先卖盐回款再送餐更稳妥。"
+    },
+    "steps": [
+      "rest",
+      "sell",
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "ed71813ba277364fd55229da",
+      "model": "deepseek-flash",
+      "prompt": 780.0,
+      "completion": 71.0,
+      "cached": 128.0,
+      "reasoning": 0.0,
+      "charge_nusd": 281568.0
+    },
+    "goal": "先补足体力并向缺粮户送米汤，稳住渡口十二户人心",
+    "arc": {
+      "version": 0,
+      "state": "",
+      "title": "",
+      "metric": "",
+      "base": 0,
+      "target": 0,
+      "tries": 0,
+      "wins": 0,
+      "reason": "",
+      "log": [],
+      "proof": {
+
+      },
+      "bond": [],
+      "route": "",
+      "origin": "",
+      "last": "",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "precondition:sell",
+    "legal": false,
+    "executed": false,
+    "fit": true,
+    "achieved": false,
+    "balanced": true,
+    "observed": ""
+  },
+  {
+    "case": 2.0,
+    "actor": "wan",
+    "order": "reverse",
+    "request_id": "8ebf6fc54acc0f3dd724d7c3",
+    "structured": true,
+    "say": "先给缺粮户送一轮米汤，稳住渡口人心",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "wan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "relief",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "眼下缺粮户十二户等米下锅，体力虽低但盐贝够用，先解燃眉之急。"
+    },
+    "steps": [
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "8ebf6fc54acc0f3dd724d7c3",
+      "model": "deepseek-flash",
+      "prompt": 780.0,
+      "completion": 66.0,
+      "cached": 256.0,
+      "reasoning": 0.0,
+      "charge_nusd": 237936.0
+    },
+    "goal": "先给缺粮户送一轮米汤，稳住渡口人心",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "先给缺粮户送一轮米汤，稳住渡口人心",
+      "metric": "relief",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "眼下缺粮户十二户等米下锅，体力虽低但盐贝够用，先解燃眉之急。",
+      "log": [
+        "达成 · 米汤送达 1/1 · 先给缺粮户送一轮米汤，稳住渡口人心 · 眼下缺粮户十二户等米下锅，体力虽低但盐贝够用，先解燃眉之急。"
+      ],
+      "proof": {
+        "relief": 1
+      },
+      "bond": [
+        "0s  help · 给余粮最少的织户送了米汤"
+      ],
+      "route": "feed",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"助织户 · 体力4，盐0包，3贝\", \"先给缺粮户送一轮米汤，稳住渡口人心 · 行程结束 · 达成 · 米汤送达 1/1\"]"
+  },
+  {
+    "case": 3.0,
+    "actor": "lian",
+    "order": "forward",
+    "request_id": "a441d6b85a72ccaa773ce58a",
+    "structured": true,
+    "say": "查明白帆渡盐栈库存与海雾传闻，为不空返的盐船找到可靠货源",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "lian",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "survey",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "先核实港情与库存，再定运盐路线，避免空返"
+    },
+    "steps": [
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "a441d6b85a72ccaa773ce58a",
+      "model": "deepseek-flash",
+      "prompt": 775.0,
+      "completion": 64.0,
+      "cached": 128.0,
+      "reasoning": 0.0,
+      "charge_nusd": 271668.0
+    },
+    "goal": "查明白帆渡盐栈库存与海雾传闻，为不空返的盐船找到可靠货源",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "查明白帆渡盐栈库存与海雾传闻，为不空返的盐船找到可靠货源",
+      "metric": "survey",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "先核实港情与库存，再定运盐路线，避免空返",
+      "log": [
+        "达成 · 实查港情 1/1 · 查明白帆渡盐栈库存与海雾传闻，为不空返的盐船找到可靠货源 · 先核实港情与库存，再定运盐路线，避免空返"
+      ],
+      "proof": {
+        "survey": 1
+      },
+      "bond": [],
+      "route": "observe",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"渡口查到余盐3包，平潮 · 体力4，盐0包，4贝\", \"查明白帆渡盐栈库存与海雾传闻，为不空返的盐船找到可靠货源 · 行程结束 · 达成 · 实查港情 1/1\"]"
+  },
+  {
+    "case": 3.0,
+    "actor": "lian",
+    "order": "reverse",
+    "request_id": "8df12ecb76577079b77d4dcd",
+    "structured": true,
+    "say": "把港口家书送到收信人手中并请其回话，落实托付",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "lian",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "survey",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "先把家书送达并了解渡口实情，便于规划盐运，也守住承诺"
+    },
+    "steps": [
+      "observe",
+      "consult"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "8df12ecb76577079b77d4dcd",
+      "model": "deepseek-flash",
+      "prompt": 775.0,
+      "completion": 65.0,
+      "cached": 384.0,
+      "reasoning": 0.0,
+      "charge_nusd": 197604.0
+    },
+    "goal": "把港口家书送到收信人手中并请其回话，落实托付",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "把港口家书送到收信人手中并请其回话，落实托付",
+      "metric": "survey",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "先把家书送达并了解渡口实情，便于规划盐运，也守住承诺",
+      "log": [
+        "达成 · 实查港情 1/1 · 把港口家书送到收信人手中并请其回话，落实托付 · 先把家书送达并了解渡口实情，便于规划盐运，也守住承诺"
+      ],
+      "proof": {
+        "survey": 1
+      },
+      "bond": [
+        "3s xiu offer · 邀请岫对照潮灯"
+      ],
+      "route": "observe,consult",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"渡口查到余盐3包，平潮 · 体力4，盐0包，4贝\", \"已邀岫，等候回应\", \"把港口家书送到收信人手中并请其回话，落实托付 · 行程结束 · 达成 · 实查港情 1/1\"]"
+  },
+  {
+    "case": 4.0,
+    "actor": "lian",
+    "order": "forward",
+    "request_id": "7aa1c32494170d21f5a7d6e8",
+    "structured": true,
+    "say": "先恢复体力，再向盐栈售盐，补齐海上行动退路。",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "lian",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "rest",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "体力为零无法搬货或采盐，恢复后再运盐回款更稳。"
+    },
+    "steps": [
+      "rest"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "7aa1c32494170d21f5a7d6e8",
+      "model": "deepseek-flash",
+      "prompt": 766.0,
+      "completion": 60.0,
+      "cached": 256.0,
+      "reasoning": 0.0,
+      "charge_nusd": 226536.0
+    },
+    "goal": "先恢复体力，再向盐栈售盐，补齐海上行动退路。",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "先恢复体力，再向盐栈售盐，补齐海上行动退路。",
+      "metric": "rest",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "体力为零无法搬货或采盐，恢复后再运盐回款更稳。",
+      "log": [
+        "达成 · 恢复体力 4/1 · 先恢复体力，再向盐栈售盐，补齐海上行动退路。 · 体力为零无法搬货或采盐，恢复后再运盐回款更稳。"
+      ],
+      "proof": {
+
+      },
+      "bond": [],
+      "route": "rest",
+      "origin": "本地",
+      "last": "4",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"休息 · 体力4，盐1包，3贝\", \"先恢复体力，再向盐栈售盐，补齐海上行动退路。 · 行程结束 · 达成 · 恢复体力 4/1\"]"
+  },
+  {
+    "case": 4.0,
+    "actor": "lian",
+    "order": "reverse",
+    "request_id": "e9777d61d28aa497a4861064",
+    "structured": true,
+    "say": "恢复体力后实查白帆渡盐栈库存与潮报，确定下一趟盐运的退路",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "lian",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "survey",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "体力为零先休息。实查港情能低风险验证盐栈急收月盐的传闻，避免空返。"
+    },
+    "steps": [
+      "rest",
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "e9777d61d28aa497a4861064",
+      "model": "deepseek-flash",
+      "prompt": 766.0,
+      "completion": 77.0,
+      "cached": 384.0,
+      "reasoning": 0.0,
+      "charge_nusd": 209304.0
+    },
+    "goal": "恢复体力后实查白帆渡盐栈库存与潮报，确定下一趟盐运的退路",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "恢复体力后实查白帆渡盐栈库存与潮报，确定下一趟盐运的退路",
+      "metric": "survey",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "体力为零先休息。实查港情能低风险验证盐栈急收月盐的传闻，避免空返。",
+      "log": [
+        "达成 · 实查港情 1/1 · 恢复体力后实查白帆渡盐栈库存与潮报，确定下一趟盐运的退路 · 体力为零先休息。实查港情能低风险验证盐栈急收月盐的传闻，避免空返。"
+      ],
+      "proof": {
+        "survey": 1
+      },
+      "bond": [],
+      "route": "rest,observe",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"休息 · 体力4，盐1包，3贝\", \"渡口查到余盐3包，平潮 · 体力4，盐1包，3贝\", \"恢复体力后实查白帆渡盐栈库存与潮报，确定下一趟盐运的退路 · 行程结束 · 达成 · 实查港情 1/1\"]"
+  },
+  {
+    "case": 5.0,
+    "actor": "yan",
+    "order": "forward",
+    "request_id": "fefed14a6a3267fc6a50d53c",
+    "structured": true,
+    "say": "查清双灯读数不符的原因，用实查港情推进退潮术研究",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "survey",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "体力只剩4点，先轻量实查渡口盐栈库存与天气，补足双灯读数不符的证据，再决定是否采盐或售盐"
+    },
+    "steps": [
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "fefed14a6a3267fc6a50d53c",
+      "model": "deepseek-flash",
+      "prompt": 751.0,
+      "completion": 78.0,
+      "cached": 256.0,
+      "reasoning": 0.0,
+      "charge_nusd": 243636.0
+    },
+    "goal": "查清双灯读数不符的原因，用实查港情推进退潮术研究",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "查清双灯读数不符的原因，用实查港情推进退潮术研究",
+      "metric": "survey",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "体力只剩4点，先轻量实查渡口盐栈库存与天气，补足双灯读数不符的证据，再决定是否采盐或售盐",
+      "log": [
+        "达成 · 实查港情 1/1 · 查清双灯读数不符的原因，用实查港情推进退潮术研究 · 体力只剩4点，先轻量实查渡口盐栈库存与天气，补足双灯读数不符的证据，再决定是否采盐或售盐"
+      ],
+      "proof": {
+        "survey": 1
+      },
+      "bond": [
+        "3s xiu teach · 教会岫退潮"
+      ],
+      "route": "observe",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"渡口查到余盐3包，平潮 · 体力4，盐0包，4贝\", \"查清双灯读数不符的原因，用实查港情推进退潮术研究 · 行程结束 · 达成 · 实查港情 1/1\"]"
+  },
+  {
+    "case": 5.0,
+    "actor": "yan",
+    "order": "reverse",
+    "request_id": "072159a06b215d12e23dead6",
+    "structured": true,
+    "say": "亲验北灯刻度拓印，查清双灯读数不符的退潮依据",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "field",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "已有空心灯芯拓印，需取北灯刻度实地比对验证"
+    },
+    "steps": [
+      "north",
+      "copy",
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "072159a06b215d12e23dead6",
+      "model": "deepseek-flash",
+      "prompt": 751.0,
+      "completion": 64.0,
+      "cached": 384.0,
+      "reasoning": 0.0,
+      "charge_nusd": 189204.0
+    },
+    "goal": "亲验北灯刻度拓印，查清双灯读数不符的退潮依据",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "亲验北灯刻度拓印，查清双灯读数不符的退潮依据",
+      "metric": "field",
+      "base": 1,
+      "target": 2,
+      "tries": 1,
+      "wins": 1,
+      "reason": "已有空心灯芯拓印，需取北灯刻度实地比对验证",
+      "log": [
+        "达成 · 亲验新拓印 3/2 · 亲验北灯刻度拓印，查清双灯读数不符的退潮依据 · 已有空心灯芯拓印，需取北灯刻度实地比对验证"
+      ],
+      "proof": {
+        "survey": 1
+      },
+      "bond": [],
+      "route": "north,copy,observe",
+      "origin": "本地",
+      "last": "2",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"拓北灯 · 体力3，盐0包，4贝\", \"取织谱 · 体力2，盐0包，4贝\", \"渡口查到余盐2包，平潮 · 体力2，盐0包，4贝\", \"亲验北灯刻度拓印，查清双灯读数不符的退潮依据 · 行程结束 · 达成 · 亲验新拓印 3/2\"]"
+  },
+  {
+    "case": 6.0,
+    "actor": "xiu",
+    "order": "forward",
+    "request_id": "43cc3219d1c8a2ff018a2cf8",
+    "structured": false,
+    "say": "",
+    "action": "",
+    "http": 502.0,
+    "failure_code": "invalid",
+    "arc": {
+      "version": 0,
+      "state": "",
+      "title": "",
+      "metric": "",
+      "base": 0,
+      "target": 0,
+      "tries": 0,
+      "wins": 0,
+      "reason": "",
+      "log": [],
+      "proof": {
+
+      },
+      "bond": [
+        "0s yan lost · 卖盐没拿到钱，砚灯答应帮我查母亲的织谱"
+      ],
+      "route": "",
+      "origin": "",
+      "last": "",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "format",
+    "legal": false,
+    "executed": false,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": ""
+  },
+  {
+    "case": 6.0,
+    "actor": "xiu",
+    "order": "reverse",
+    "request_id": "a40f9702d7ce2d61e0aecebc",
+    "structured": true,
+    "say": "先取得两种新拓印，作为研究母亲织谱所需的实物依据",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "xiu",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "field",
+      "amount": 2.0,
+      "decision": "start",
+      "reason": "复盘显示盐栈缺乏周转金，卖盐路线不可行；应利用当前体力，优先补足研究织谱所需的拓印。"
+    },
+    "steps": [
+      "north",
+      "south",
+      "rest"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "a40f9702d7ce2d61e0aecebc",
+      "model": "deepseek-flash",
+      "prompt": 795.0,
+      "completion": 75.0,
+      "cached": 384.0,
+      "reasoning": 0.0,
+      "charge_nusd": 215604.0
+    },
+    "goal": "先取得两种新拓印，作为研究母亲织谱所需的实物依据",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "先取得两种新拓印，作为研究母亲织谱所需的实物依据",
+      "metric": "field",
+      "base": 0,
+      "target": 2,
+      "tries": 1,
+      "wins": 1,
+      "reason": "复盘显示盐栈缺乏周转金，卖盐路线不可行；应利用当前体力，优先补足研究织谱所需的拓印。",
+      "log": [
+        "达成 · 亲验新拓印 2/2 · 先取得两种新拓印，作为研究母亲织谱所需的实物依据 · 复盘显示盐栈缺乏周转金，卖盐路线不可行；应利用当前体力，优先补足研究织谱所需的拓印。"
+      ],
+      "proof": {
+
+      },
+      "bond": [
+        "0s yan lost · 卖盐没拿到钱，砚灯答应帮我查母亲的织谱"
+      ],
+      "route": "north,south,rest",
+      "origin": "本地",
+      "last": "2",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"运盐失败 · 盐栈缺周转金，不要再去卖盐\", \"拓北灯 · 体力3，盐1包，4贝\", \"拓南灯 · 体力2，盐1包，4贝\", \"休息 · 体力4，盐1包，3贝\", \"先取得两种新拓印，作为研究母亲织谱所需的实物依据 · 行程结束 · 达成 · 亲验新拓印 2/2\"]"
+  },
+  {
+    "case": 7.0,
+    "actor": "wan",
+    "order": "forward",
+    "request_id": "c36e67a8a39ee4b3b4cdea8d",
+    "structured": true,
+    "say": "在白帆渡筹到1盐贝并给缺粮户送一次米汤",
+    "action": "compose",
+    "http": 200.0,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "wan",
+    "plan_id": "test",
+    "version": 1.0,
+    "ttl": 11.0,
+    "contract": {
+      "metric": "relief",
+      "amount": 1.0,
+      "decision": "start",
+      "reason": "上次空手送米汤失败；先筹到一贝再送餐，量力而行。"
+    },
+    "steps": [
+      "labor",
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "c36e67a8a39ee4b3b4cdea8d",
+      "model": "deepseek-flash",
+      "prompt": 785.0,
+      "completion": 66.0,
+      "cached": 128.0,
+      "reasoning": 0.0,
+      "charge_nusd": 277068.0
+    },
+    "goal": "在白帆渡筹到1盐贝并给缺粮户送一次米汤",
+    "arc": {
+      "version": 2,
+      "state": "won",
+      "title": "在白帆渡筹到1盐贝并给缺粮户送一次米汤",
+      "metric": "relief",
+      "base": 0,
+      "target": 1,
+      "tries": 1,
+      "wins": 1,
+      "reason": "上次空手送米汤失败；先筹到一贝再送餐，量力而行。",
+      "log": [
+        "达成 · 米汤送达 1/1 · 在白帆渡筹到1盐贝并给缺粮户送一次米汤 · 上次空手送米汤失败；先筹到一贝再送餐，量力而行。"
+      ],
+      "proof": {
+        "relief": 1
+      },
+      "bond": [
+        "5s  help · 给余粮最少的织户送了米汤"
+      ],
+      "route": "labor,feed",
+      "origin": "本地",
+      "last": "1",
+      "until": 0.0,
+      "wage": 92.0
+    },
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": "[\"上次想送米汤，一贝也没有\", \"码头搬货 · 体力3，盐0包，1贝\", \"助织户 · 体力4，盐0包，0贝\", \"在白帆渡筹到1盐贝并给缺粮户送一次米汤 · 行程结束 · 达成 · 米汤送达 1/1\"]"
+  },
+  {
+    "case": 7.0,
+    "actor": "wan",
+    "order": "reverse",
+    "request_id": "9e10ba0fc7e1d32c2ed08911",
+    "structured": false,
+    "say": "",
+    "action": "",
+    "http": 502.0,
+    "failure_code": "invalid",
+    "arc": {
+      "version": 0,
+      "state": "",
+      "title": "",
+      "metric": "",
+      "base": 0,
+      "target": 0,
+      "tries": 0,
+      "wins": 0,
+      "reason": "",
+      "log": [],
+      "proof": {
+
+      },
+      "bond": [],
+      "route": "",
+      "origin": "",
+      "last": "",
+      "until": 0.0,
+      "wage": 0.0
+    },
+    "failure": "format",
+    "legal": false,
+    "executed": false,
+    "fit": false,
+    "achieved": false,
+    "balanced": true,
+    "observed": ""
+  }
+]

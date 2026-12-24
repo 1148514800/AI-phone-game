@@ -167,6 +167,8 @@ func overlay(ui):
 		ui.box(Rect2(o-Vector2(410,42),Vector2(820,84)),ui.PANEL,18)
 		var steps=itinerary(b,f)
 		if f.jobs and f.jobs[0]=="meet": steps.push_front(b.LABEL.meet)
+		if f.mind.mode=="shore" and g.People.on_duty(g,id,true):
+			steps=f.mind.todo.map(func(k):return g.Agent.LABEL[k])
 		var route="  ›  ".join(steps) if steps and a.hp>0 else b.state(g,id)
 		var team=s.get("saga",{}).get("team",{})
 		if team and id in team.ids: route=chronicle.watch_line(g,team)
@@ -175,7 +177,10 @@ func overlay(ui):
 			if job: route=ledger.route_line(g,job)
 		ui.text(o-Vector2(0,15),route,21,ACCENT[id],true,false,770)
 		var last=f.mem.back().result if f.mem.size() else b.PEOPLE[id][2]
-		ui.text(o+Vector2(0,16),"最近  ·  "+last,19,ui.PAPER,true,false,760)
+		var detail="最近  ·  "+last
+		if f.arc.state in ["active","review","waiting","paused"] and g.party.id(g)!=id:
+			detail=g.Agent.Goals.summary(g,id)+"  ·  "+f.arc.reason.left(20)
+		ui.text(o+Vector2(0,16),detail,19,ui.PAPER,true,false,760)
 		ui.button(Vector2(ui.size.x-ui.safe-88,ui.low-34),172,"公会","guild")
 	else:
 		var inviting=chronicle.inviting(g)
@@ -302,6 +307,8 @@ func copy(g,id):
 		goal=("打算 · " if active else "暂缓 · ")+f.mind.goal.left(30)
 		var todo=g.Agent.describe(g,who,f.mind.todo)
 		if active and todo!="": plan=(("当前 "+plan+"，随后 ") if f.mind.mode=="guild" else "")+todo
+	if f.arc.metric!="" and (f.mind.mode!="" or f.arc.state in ["waiting","review","paused","won"]):
+		goal=g.Agent.Goals.summary(g,who)+"  心愿 "+f.arc.title.left(14)
 	var lines=[goal,plan.left(38),
 		"%s   生命 %d   口粮 %d   铜钱 %d   灯铢 %d   历练 %d"%[f.tool,a.hp,f.rations,f.coin,p.credit,f.xp],
 		"、".join(learned)+"   ·   "+("、".join(gear) if gear else "暂无装备"),
@@ -309,7 +316,11 @@ func copy(g,id):
 	if pack: lines[4]+="   "+"、".join(pack.slice(-2))
 	var memo=b.recall(g,who,f.mission,"player",2)
 	var last=b.roam.account(f)
-	if f.mind.past and f.mind.mode!="": lines.append("上次 · "+f.mind.past.back().left(30))
+	if f.arc.state=="active" and f.arc.reason!=f.arc.title:
+		lines.append("缘由 · "+f.arc.reason.left(30))
+	elif f.arc.state in ["paused","review","waiting"] and f.arc.log:
+		lines.append("复盘 · "+f.arc.log.back().right(30))
+	elif f.mind.past and f.mind.mode!="": lines.append("上次 · "+f.mind.past.back().left(30))
 	elif last!="": lines.append(("“我"+last+"。”") if near else "远行见闻   "+last)
 	elif f.phrase!="": lines.append("“"+f.phrase.left(32)+("…" if f.phrase.length()>32 else "")+"”")
 	elif f.mem.size(): lines.append("刚才   "+f.mem.back().result)

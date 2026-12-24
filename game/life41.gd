@@ -141,6 +141,14 @@ func weigh(g,id):
 		score.venture+=mini(5,practice.get("copy",0)+int(v_.explore>=8)*2)
 		score.trade+=mini(5,practice.get("sell",0)+int(v_.trade>=8)*2)
 		score.research+=mini(5,practice.get("study",0)+int(v_.study>=8)*2)
+	if f.has("arc"):
+		var proof=f.arc.proof
+		if proof.get("expedition",0)>0:
+			score.venture+=mini(4,proof.expedition*2)
+			if score.venture>=5: reason.venture="和旅人核过潮纹，还想多走几处"
+		if proof.get("joint",0)>0 and v.capacity(g,id)>0:
+			score.research+=mini(4,proof.joint)
+			reason.research="合校过潮灯，想从实地的读数再走一步"
 	if charter:
 		var aim=g.society.AIM.find_key(charter.goal)
 		score[aim]+=1

@@ -4,6 +4,7 @@ const ACTIONS=["decline","follow","hold","retreat","rescue","assist","scout","ga
 const CAST=preload("res://registry.gd").CAST
 var roster=[]
 var supports_agents=false
+var supports_goals=false
 const TARGETED=["scout","gather","cover"]
 const EVENT_COOLDOWN=12000 # Wall time in ms, unaffected by accelerated game clocks.
 const HTTP_GRACE_MS=500 # Time reserved for final main-loop validation.
@@ -94,7 +95,7 @@ func cancel_actor(id):
 
 func origin_label():
 	if mode=="mock": return "模拟"
-	return "本机模型" if model_name.begins_with("MLX-") else "云端"
+	return "云端"
 
 func status_text():
 	var wait=rate_left()
@@ -260,6 +261,9 @@ func connected(result,status,_headers,body,sent):
 		identifier.compile("^[A-Za-z0-9_./:@+-]{1,96}$")
 		if identifier.search(info.model) and not info.model.begins_with("sk-"):
 			model_name=info.model
+	if info.mode=="cloud" and model_name.to_upper().begins_with("MLX-"):
+		return offline("旧本机模型已停用，请连接云端网关")
+	supports_goals=info.get("goals54",false)==true and info.mode=="cloud"
 	supports_agents=info.get("agent53",false)==true and info.mode=="cloud"
 	mode=info.mode
 	source="mock" if mode=="mock" else "configured"
@@ -276,7 +280,7 @@ func request_plan(id,g,message="",kind="plan"):
 	elif not ready_for_plan():
 		return false
 	var data=g.plan_context(id,kind,message)
-	if supports_agents and g.s.has("folk"): data=g.Agent.context(g,id,kind,data)
+	if supports_agents and g.s.has("folk"): data=g.Agent.context(g,id,kind,data,supports_goals)
 	if data.is_empty() or data.options.is_empty() or data.options.has("decline") or data.name!=CAST[id]: return false
 	if data.status.has("conversation"):
 		var origin=origin_label()
@@ -489,11 +493,17 @@ func invalid_reason(g,r):
 	if not r.get("source") is String or r.source!=mode or not mode in ["mock","cloud"]: return "bad_source"
 	if mode=="mock" and r.size()!=10: return "bad_envelope"
 	var program=pending.context.get("status",{}).get("agent53",false) and r.get("action")=="compose"
+	var enhanced=program and pending.context.status.get("agent54",false)
 	if program:
-		if mode!="cloud" or not r.get("steps") is Array or not r.steps or r.steps.size()>5: return "invalid_action"
+		if mode!="cloud" or not r.get("steps") is Array or (not enhanced and not r.steps) or r.steps.size()>5: return "invalid_action"
+		if enhanced:
+			var state=pending.context.status
+			if not g.Agent.Goals.admissible(r.get("contract"),state.stage,state.metrics,r.steps): return "invalid_action"
+			var why=r.contract.reason
+			if not safe_line(why) or "sk-" in why.to_lower() or (token.length()>=8 and token in why): return "invalid_text"
 		for k in r.steps:
 			if not k is String or not k in pending.context.status.tools or r.steps.count(k)!=1: return "invalid_action"
-	if mode=="cloud" and (r.size()!=(12 if program else 11) or not valid_receipt(r.get("receipt"))): return "bad_receipt"
+	if mode=="cloud" and (r.size()!=(13 if enhanced else 12 if program else 11) or not valid_receipt(r.get("receipt"))): return "bad_receipt"
 	if not r.get("action") is String or r.action not in pending.context.allowed: return "invalid_action"
 	if not r.get("say") is String or not safe_line(r.say) or "sk-" in r.say.to_lower() or (token.length()>=8 and token in r.say): return "invalid_text"
 	if pending.context.trigger=="journey":
@@ -501,11 +511,11 @@ func invalid_reason(g,r):
 		var kind=pending.context.get("kind","plan")
 		var live=g.plan_context(who,kind,pending.context.get("message",""))
 		if pending.context.status.get("agent53",false):
-			live=g.Agent.context(g,who,kind,live)
+			live=g.Agent.context(g,who,kind,live,pending.context.status.get("agent54",false))
 			if not live.get("status",{}).get("agent53",false) or live.revision!=pending.version: return "plan_changed"
-			for field in ["version","盐栈库存","缺粮户","tools","盐贝","体力","随身盐","法术","拓印","生命","关系","所在","行粮","铜钱","周转金","天气"]:
+			for field in ["退潮熟练度","stage","metrics","共勘对象","船社会费","搬货轮休","version","盐栈库存","缺粮户","tools","盐贝","体力","随身盐","法术","拓印","生命","关系","所在","行粮","铜钱","周转金","天气"]:
 				if live.status.get(field)!=pending.context.status.get(field): return "facts_changed"
-			if program and g.s.folk[who].has("shore") and not g.Agent.feasible(g,who,r.steps): return "invalid_action"
+			if program and r.steps and g.s.folk[who].has("shore") and not g.Agent.feasible(g,who,r.steps): return "invalid_action"
 		if live.is_empty() or live.name!=pending.context.name: return "action_changed"
 		# Ordinary speech has no authority over the route. The same conversation
 		# can survive a task completing, but never a newer reply or another world.
@@ -578,7 +588,7 @@ func poll(g):
 	clear_channel()
 	if accept and journey:
 		if r.action=="compose" and q.context.status.get("agent53",false):
-			accept=g.Agent.begin(g,actor,r.say,r.steps,origin_label())
+			accept=g.Agent.begin(g,actor,r.say,r.steps,origin_label(),r.get("contract",{}))
 		else: accept=g.accept_plan(actor,r.action,r.say,origin_label(),kind)
 		if not accept:
 			reason="save_failed" if g.s.has("folk") and g.vault.failed else "commit_failed"

@@ -111,6 +111,64 @@ class GatewayTests(unittest.TestCase):
         self.assertEqual(captured[0]["memories"], [past[1]])
         self.assertEqual(captured[0]["status"]["长期愿望"], ctx["goal"])
 
+    def test_effects_respect_current_cooldowns(self):
+        sample = Path(__file__).resolve().parents[1] / "evidence/phase54/inputs.json"
+        ctx = json.loads(sample.read_text(encoding="utf-8"))[7]["input"]
+        state = ctx["status"]
+        state["tools"].pop("labor")
+        state["stage"].update(state="review",metric="relief",amount=1,previous="labor,feed")
+        captured=[]
+        def backend(req):
+            captured.append(json.loads(json.loads(req.content)["messages"][-1]["content"])["现况"])
+            return cloud_reply(dict(goal="救济织户",metric="relief",amount=1,decision="continue",
+                                    reason="先解决资金问题",steps=["salt","sell","feed"]))
+        with self.fixture(backend) as c:
+            self.assertEqual(query(c,actor_id="wan",context=ctx).status_code,200)
+        view=captured[0]
+        self.assertEqual(view["能直接促成各项成果的工具"]["cash"],["sell"])
+        self.assertEqual(view["本次不可再用的旧工具"],["labor"])
+        self.assertNotIn("start",view["本轮允许的decision"])
+
+    def test_goal_contract_and_partial_execution(self):
+        sample = Path(__file__).resolve().parents[1] / "evidence/phase54/inputs.json"
+        ctx = json.loads(sample.read_text(encoding="utf-8"))[7]["input"]
+        state = ctx["status"]
+        proposal = dict(goal="筹钱送米汤", metric="relief", amount=2, reason="缺粮户等我",
+                        decision="start", steps=["labor","feed"])
+        replies = []
+        def backend(_):
+            return cloud_reply(replies.pop(0))
+
+        with self.fixture(backend) as c:
+            bad = dict(ctx, status=dict(state,metrics={"instant":"虚假结算"}))
+            self.assertEqual(query(c, actor_id="wan", context=bad).status_code,422)
+            for i,(fields,code) in enumerate([
+                ({},200),({"amount":True},502),({"amount":0},502),({"steps":[]},502),
+                ({"decision":"continue"},502),({"reason":"渡口"+ALICE},502),
+                ({"trust":9},502),({"steps":["labor","labor"]},502),
+                ({"metric":"unknown"},502),({"steps":["mint"]},502),
+            ]):
+                replies.append(dict(proposal, **fields))
+                r=query(c, actor_id="wan", context=ctx,request_id=f"step{i}")
+                self.assertEqual(r.status_code,code)
+                self.assertNotIn(ALICE,r.text)
+                if code==200:
+                    self.assertEqual(r.json()["contract"]["metric"],"relief")
+            stage = state["stage"]
+            stage.update(state="review",metric="relief",amount=2,previous="labor,feed")
+            proposal.update(decision="continue")
+            for i,(fields,code) in enumerate([
+                ({},502),({"steps":["salt","sell","feed"]},200),
+                ({"steps":["feed"],"amount":1},502),
+                ({"decision":"pause","steps":[]},200),
+                ({"decision":"abandon","steps":[]},200),
+                ({"decision":"revise","metric":"cash","steps":["labor"]},200)
+            ]):
+                replies.append(dict(proposal, **fields))
+                r=query(c, actor_id="wan", context=ctx,request_id=f"retry{i}")
+                self.assertEqual(r.status_code,code)
+        self.assertEqual(len(self.rows()),16)
+
     def test_agent_program_contract(self):
         inputs = Path(__file__).resolve().parents[1] / "evidence/phase53/inputs.json"
         ctx = json.loads(inputs.read_text(encoding="utf-8"))[0]["input"]

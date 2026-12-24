@@ -1,0 +1,129 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+story 71 t=24 yan review 比对双灯，回屋研究告一段落，盐栈余3包
+story 71 t=27 xiu review 拓印沉书礁织谱告一段落，盐栈余3包
+story 71 t=28 yan teach 教会岫退潮
+story 71 t=30 xiu offer 邀请砚灯对照潮灯
+story 71 t=30 xiu pact 砚灯答应共勘
+story 71 t=30 yan pact 接下共同勘灯的约定
+story 71 t=37 xiu joint 和砚灯合校南灯龛
+story 71 t=37 yan joint 共同核对潮纹
+story 71 t=77 lian offer 邀请岫对照潮灯
+story 71 t=90 yan teach 教会晚禾退潮
+story 71 t=240 lian work 海雾，应船社之邀改任盐栈掌柜
+seed=71 sec=300 visits=70 fights=21 local sales=7 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1] season=海雾 jobs=["勘潮", "盐栈掌柜", "刻符", "织帆"] core commissions=3 economy shifts=8 stock=2 wealth=2622
+story 71 t=480 yan work 季风，靠自己的手艺改任教习
+seed=71 sec=600 visits=106 fights=27 local sales=15 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1] season=海雾 jobs=["勘潮", "盐栈掌柜", "教习", "织帆"] core commissions=5 economy shifts=16 stock=3 wealth=2622
+seed=71 sec=900 visits=141 fights=35 local sales=22 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1] season=盐荒 jobs=["勘潮", "盐栈掌柜", "教习", "织帆"] core commissions=8 economy shifts=24 stock=3 wealth=2622
+story 71 t=1017 yan pass 晚禾另有安排，改为独行
+story 71 t=1017 wan pass 手边的事还没做完
+seed=71 sec=1200 visits=174 fights=41 local sales=30 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1] season=季风 jobs=["勘潮", "盐栈掌柜", "教习", "守灯师"] core commissions=10 economy shifts=33 stock=3 wealth=2622
+story 71 t=1448 lian replan 心愿 把盐换成生活费 · 改道，路线中断或负伤，先休整 · 改道 · 运盐回款 0/1
+seed=71 sec=1500 visits=206 fights=47 local sales=37 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1, 2] season=海雾 jobs=["勘潮", "盐栈掌柜", "教习", "守灯师"] core commissions=12 economy shifts=41 stock=3 wealth=2622
+story 71 t=1530 lian replan 受伤或体力不足，先补给再商量
+seed=71 sec=1800 visits=238 fights=53 local sales=45 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1, 2] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=14 economy shifts=49 stock=2 wealth=2622
+seed=71 sec=2100 visits=283 fights=69 local sales=47 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1, 2, 0] season=季风 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=15 economy shifts=58 stock=3 wealth=2622
+seed=71 sec=2400 visits=321 fights=75 local sales=53 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1, 2, 0] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=16 economy shifts=66 stock=2 wealth=2622
+seed=71 sec=2700 visits=351 fights=81 local sales=60 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1, 2, 0] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=18 economy shifts=74 stock=3 wealth=2622
+seed=71 sec=3000 visits=393 fights=91 local sales=67 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1, 2, 0] season=盐荒 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=20 economy shifts=83 stock=2 wealth=2622
+seed=71 sec=3300 visits=428 fights=101 local sales=73 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1, 2, 0] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=22 economy shifts=91 stock=3 wealth=2622
+seed=71 sec=3600 visits=465 fights=111 local sales=76 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[3, 1, 2, 0] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=22 economy shifts=99 stock=1 wealth=2622
+objective 71 xiu {"focus":"trade","latest":["阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":2,"pact":13,"pass":1,"relief":8,"sale":15,"survey":5,"teach":1},"state":"won","trust":{"lian":4,"player":0,"smith":7,"tao":1,"wan":5,"yan":9},"version":54,"wins":27}
+program=xiu started=27 completed=27 failed=0 active= practice={ "practice": 2, "feed": 8, "salt": 12, "rest": 4, "sell": 12, "observe": 5 }
+actor=xiu trips=14 skills=["gale", "tide", "fire", "spike", "bolt"] gear=["lens", "guard"] guild=涟青社 deliveries=13 xp=51 pos=(104.212, 92.06657) jobs=["east_market", "east_home", "sleep"]
+objective 71 lian {"focus":"trade","latest":["阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":1,"pact":7,"pass":3,"relief":1,"sale":30},"state":"won","trust":{"player":0,"smith":9,"tao":2,"wan":5,"xiu":5,"yan":0},"version":50,"wins":22}
+program=lian started=25 completed=22 failed=3 active= practice={ "salt": 22, "sell": 22, "copy": 1, "feed": 1, "practice": 1, "rest": 4 }
+actor=lian trips=14 skills=["bolt", "tide", "fire", "quake", "gale"] gear=["lens", "guard"] guild= deliveries=14 xp=53 pos=(97.00139, 101.4484) jobs=["report", "sleep"]
+objective 71 yan {"focus":"trade","latest":["阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃","阶段达成 · 实查港情 1/1 · 心愿 探听行情"],"proof":{"joint":4,"pact":8,"pass":4,"relief":8,"sale":11,"survey":5,"teach":2},"state":"won","trust":{"lian":0,"player":0,"smith":7,"tao":1,"wan":6,"xiu":9},"version":40,"wins":20}
+program=yan started=20 completed=20 failed=0 active= practice={ "practice": 3, "rest": 1, "copy": 1, "feed": 8, "salt": 7, "sell": 7, "observe": 5 }
+actor=yan trips=12 skills=["spike", "tide", "fire", "bolt", "gale", "quake"] gear=["lens", "guard"] guild= deliveries=12 xp=44 pos=(130.8382, 118.0) jobs=["sleep"]
+objective 71 wan {"focus":"trade","latest":["阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃","阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃"],"proof":{"joint":3,"pact":12,"pass":2,"relief":24,"sale":20},"state":"active","trust":{"lian":5,"player":0,"smith":8,"tao":1,"xiu":5,"yan":9},"version":49,"wins":24}
+program=wan started=25 completed=23 failed=1 active=shore practice={ "feed": 24, "north": 1, "south": 1, "salt": 11, "sell": 11, "practice": 1, "rest": 5, "labor": 4 }
+actor=wan trips=17 skills=["fire", "tide", "bolt", "spike", "gale", "quake"] gear=["lens", "guard", "trail"] guild=涟青社 deliveries=15 xp=54 pos=(144.4569, 118.0) jobs=[]
+events seed=71 memories={ "review": 184, "teach": 3, "offer": 25, "pact": 40, "joint": 10, "work": 4, "pass": 10, "replan": 7 }
+seed=71 elapsed_ms=22230 careers [["领航员", 63, 3, 1, 8, 6], ["盐栈掌柜", 53, 1, 1, 10, 4], ["教习", 55, 1, 1, 3, 3], ["守灯师", 57, 3, 0, 0, 12]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
+story 488 t=24 yan review 比对双灯，回屋研究告一段落，盐栈余3包
+story 488 t=27 xiu review 拓印沉书礁织谱告一段落，盐栈余3包
+story 488 t=28 yan teach 教会岫退潮
+story 488 t=30 xiu offer 邀请砚灯对照潮灯
+story 488 t=30 xiu pact 砚灯答应共勘
+story 488 t=30 yan pact 接下共同勘灯的约定
+story 488 t=37 xiu joint 和砚灯合校南灯龛
+story 488 t=37 yan joint 共同核对潮纹
+story 488 t=77 lian offer 邀请岫对照潮灯
+story 488 t=88 xiu teach 教会涟青退潮
+story 488 t=212 lian replan 心愿 把盐换成生活费 · 改道，路线中断或负伤，先休整 · 阶段达成 · 运盐回款 1/1
+story 488 t=240 lian work 季风，应船社之邀改任盐栈掌柜
+seed=488 sec=300 visits=66 fights=18 local sales=8 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=季风 jobs=["勘潮", "盐栈掌柜", "刻符", "织帆"] core commissions=2 economy shifts=8 stock=3 wealth=2622
+story 488 t=480 yan work 盐荒，靠自己的手艺改任教习
+seed=488 sec=600 visits=107 fights=25 local sales=17 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=海雾 jobs=["勘潮", "盐栈掌柜", "教习", "织帆"] core commissions=5 economy shifts=16 stock=3 wealth=2622
+story 488 t=731 lian replan 心愿 把盐换成生活费 · 改道，路线中断或负伤，先休整 · 改道 · 运盐回款 0/1
+seed=488 sec=900 visits=134 fights=30 local sales=23 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=季风 jobs=["勘潮", "盐栈掌柜", "教习", "织帆"] core commissions=7 economy shifts=24 stock=3 wealth=2622
+story 488 t=1192 xiu pass 砚灯另有安排，改为独行
+story 488 t=1192 yan pass 手边的事还没做完
+seed=488 sec=1200 visits=170 fights=37 local sales=28 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3, 2] season=季风 jobs=["领航员", "盐栈掌柜", "教习", "织帆"] core commissions=8 economy shifts=33 stock=2 wealth=2622
+seed=488 sec=1500 visits=204 fights=44 local sales=36 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3, 2] season=季风 jobs=["领航员", "盐栈掌柜", "教习", "织帆"] core commissions=11 economy shifts=41 stock=4 wealth=2622
+seed=488 sec=1800 visits=242 fights=51 local sales=42 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3, 2] season=季风 jobs=["领航员", "盐栈掌柜", "教习", "织帆"] core commissions=12 economy shifts=49 stock=3 wealth=2622
+seed=488 sec=2100 visits=284 fights=62 local sales=50 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3, 2] season=季风 jobs=["领航员", "盐栈掌柜", "教习", "织帆"] core commissions=14 economy shifts=58 stock=2 wealth=2622
+seed=488 sec=2400 visits=324 fights=76 local sales=53 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3, 2] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "织帆"] core commissions=17 economy shifts=66 stock=3 wealth=2622
+seed=488 sec=2700 visits=361 fights=81 local sales=62 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3, 2] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "织帆"] core commissions=18 economy shifts=74 stock=3 wealth=2622
+seed=488 sec=3000 visits=398 fights=89 local sales=68 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3, 2] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "织帆"] core commissions=19 economy shifts=83 stock=3 wealth=2622
+seed=488 sec=3300 visits=434 fights=92 local sales=77 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3, 2] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "盐栈掌柜"] core commissions=20 economy shifts=91 stock=2 wealth=2622
+seed=488 sec=3600 visits=461 fights=98 local sales=83 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3, 2] season=季风 jobs=["领航员", "盐栈掌柜", "教习", "盐栈掌柜"] core commissions=22 economy shifts=99 stock=2 wealth=2622
+objective 488 xiu {"focus":"venture","latest":["阶段达成 · 实查港情 1/1 · 心愿 探听行情","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":5,"pact":13,"pass":4,"relief":4,"sale":11,"survey":5,"teach":1},"state":"active","trust":{"lian":7,"player":0,"smith":7,"tao":1,"wan":3,"yan":9},"version":45,"wins":21}
+program=xiu started=23 completed=21 failed=1 active=shore practice={ "practice": 2, "feed": 4, "salt": 11, "rest": 3, "sell": 11, "observe": 5 }
+actor=xiu trips=13 skills=["gale", "tide", "fire", "spike", "bolt"] gear=["lens", "guard"] guild=岫社 deliveries=13 xp=47 pos=(146.5225, 119.0) jobs=[]
+objective 488 lian {"focus":"trade","latest":["阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":2,"pact":6,"pass":3,"relief":1,"sale":30},"state":"won","trust":{"player":0,"smith":9,"tao":3,"wan":0,"xiu":9,"yan":2},"version":44,"wins":21}
+program=lian started=22 completed=20 failed=2 active= practice={ "salt": 21, "sell": 21, "copy": 1, "feed": 1, "rest": 5, "practice": 1 }
+actor=lian trips=15 skills=["bolt", "tide", "fire", "gale", "spike"] gear=["lens", "guard"] guild=涟青社 deliveries=15 xp=54 pos=(66.56326, 118.0) jobs=["sleep"]
+objective 488 yan {"focus":"venture","latest":["阶段达成 · 实查港情 1/1 · 心愿 探听行情","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":4,"pact":11,"pass":2,"relief":8,"sale":17,"survey":6,"teach":2},"state":"won","trust":{"lian":2,"player":0,"smith":7,"tao":3,"wan":5,"xiu":9},"version":52,"wins":26}
+program=yan started=26 completed=26 failed=0 active= practice={ "practice": 3, "rest": 4, "copy": 1, "feed": 8, "salt": 12, "sell": 13, "observe": 6 }
+actor=yan trips=13 skills=["spike", "tide", "fire", "bolt", "gale", "quake"] gear=["lens", "guard"] guild=岫社 deliveries=12 xp=45 pos=(135.1217, 118.6139) jobs=["sleep"]
+objective 488 wan {"focus":"trade","latest":["阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃","阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃"],"proof":{"joint":1,"pact":6,"pass":1,"relief":32,"sale":25},"state":"active","trust":{"lian":0,"player":0,"smith":9,"tao":2,"xiu":3,"yan":8},"version":69,"wins":33}
+program=wan started=35 completed=30 failed=4 active=shore practice={ "feed": 32, "salt": 18, "sell": 18, "practice": 3, "labor": 6, "rest": 1 }
+actor=wan trips=14 skills=["fire", "tide", "spike", "gale", "bolt"] gear=["lens", "guard"] guild= deliveries=14 xp=52 pos=(151.6254, 119.0) jobs=[]
+events seed=488 memories={ "review": 181, "teach": 3, "offer": 24, "pact": 36, "joint": 12, "replan": 9, "work": 4, "pass": 10 }
+seed=488 elapsed_ms=25483 careers [["领航员", 62, 1, 2, 3, 6], ["盐栈掌柜", 49, 2, 0, 11, 5], ["教习", 58, 0, 0, 3, 12], ["盐栈掌柜", 56, 0, 0, 1, 1]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
+story 9301 t=24 yan review 比对双灯，回屋研究告一段落，盐栈余3包
+story 9301 t=27 xiu review 拓印沉书礁织谱告一段落，盐栈余3包
+story 9301 t=28 yan teach 教会岫退潮
+story 9301 t=30 xiu offer 邀请砚灯对照潮灯
+story 9301 t=30 xiu pact 砚灯答应共勘
+story 9301 t=30 yan pact 接下共同勘灯的约定
+story 9301 t=37 xiu joint 和砚灯合校南灯龛
+story 9301 t=37 yan joint 共同核对潮纹
+story 9301 t=77 lian offer 邀请岫对照潮灯
+story 9301 t=104 xiu teach 教会涟青退潮
+story 9301 t=240 lian work 平潮，应船社之邀改任盐栈掌柜
+seed=9301 sec=300 visits=67 fights=18 local sales=8 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3] season=平潮 jobs=["勘潮", "盐栈掌柜", "刻符", "织帆"] core commissions=2 economy shifts=8 stock=2 wealth=2622
+story 9301 t=371 xiu replan 受伤或体力不足，先补给再商量
+story 9301 t=434 xiu pass 涟青另有安排，改为独行
+story 9301 t=434 lian pass 手边的事还没做完
+story 9301 t=480 wan work 盐荒，应船社之邀改任守灯师
+seed=9301 sec=600 visits=105 fights=22 local sales=18 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3, 2] season=季风 jobs=["勘潮", "盐栈掌柜", "刻符", "守灯师"] core commissions=5 economy shifts=16 stock=3 wealth=2622
+story 9301 t=687 lian replan 心愿 把盐换成生活费 · 改道，路线中断或负伤，先休整 · 改道 · 运盐回款 0/1
+seed=9301 sec=900 visits=131 fights=30 local sales=23 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3, 2] season=平潮 jobs=["勘潮", "盐栈掌柜", "刻符", "守灯师"] core commissions=7 economy shifts=24 stock=2 wealth=2622
+seed=9301 sec=1200 visits=170 fights=43 local sales=29 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3, 2] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=8 economy shifts=33 stock=1 wealth=2622
+seed=9301 sec=1500 visits=217 fights=49 local sales=35 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3, 2] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=8 economy shifts=41 stock=2 wealth=2622
+seed=9301 sec=1800 visits=255 fights=62 local sales=40 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3, 2] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=9 economy shifts=49 stock=2 wealth=2622
+seed=9301 sec=2100 visits=295 fights=74 local sales=46 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3, 2] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=12 economy shifts=58 stock=3 wealth=2622
+seed=9301 sec=2400 visits=327 fights=78 local sales=52 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3, 2] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=13 economy shifts=66 stock=2 wealth=2622
+seed=9301 sec=2700 visits=362 fights=86 local sales=60 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3, 2] season=盐荒 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=15 economy shifts=74 stock=3 wealth=2622
+seed=9301 sec=3000 visits=397 fights=95 local sales=67 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3, 2] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=17 economy shifts=83 stock=3 wealth=2622
+seed=9301 sec=3300 visits=433 fights=103 local sales=75 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3, 2] season=盐荒 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=19 economy shifts=91 stock=3 wealth=2622
+seed=9301 sec=3600 visits=466 fights=107 local sales=83 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=2 crew=盐舟盟/[1, 3, 2] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=20 economy shifts=99 stock=2 wealth=2622
+objective 9301 xiu {"focus":"venture","latest":["阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":5,"pact":14,"pass":6,"relief":4,"sale":15,"survey":3,"teach":1},"state":"won","trust":{"lian":4,"player":0,"smith":6,"tao":3,"wan":6,"yan":9},"version":48,"wins":23}
+program=xiu started=24 completed=23 failed=1 active= practice={ "practice": 3, "feed": 4, "salt": 14, "sell": 14, "rest": 2, "observe": 3 }
+actor=xiu trips=14 skills=["gale", "tide", "fire", "bolt", "spike"] gear=["lens", "guard"] guild=岫社 deliveries=13 xp=48 pos=(103.592, 119.0) jobs=["east_pier", "east_pump", "east_market", "east_home", "sleep"]
+objective 9301 lian {"focus":"trade","latest":["改道 · 运盐回款 0/1 · 心愿 把盐换成生活费 · 路线中断或负伤，先休整","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":1,"pact":3,"pass":6,"relief":1,"sale":33},"state":"active","trust":{"player":0,"smith":7,"tao":1,"wan":0,"xiu":5,"yan":1},"version":57,"wins":24}
+program=lian started=29 completed=24 failed=4 active=shore practice={ "salt": 24, "sell": 24, "copy": 1, "feed": 1, "practice": 1, "rest": 7 }
+actor=lian trips=13 skills=["bolt", "tide", "fire", "quake", "spike"] gear=["lens", "guard"] guild= deliveries=14 xp=48 pos=(156.2467, 113.9998) jobs=[]
+objective 9301 yan {"focus":"research","latest":["阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":4,"pact":11,"pass":3,"relief":10,"sale":14,"survey":4,"teach":1},"state":"won","trust":{"lian":1,"player":0,"smith":8,"tao":3,"wan":4,"xiu":9},"version":54,"wins":26}
+program=yan started=27 completed=26 failed=1 active= practice={ "practice": 3, "rest": 2, "copy": 1, "feed": 10, "salt": 11, "sell": 12, "observe": 4 }
+actor=yan trips=16 skills=["spike", "tide", "fire", "bolt", "gale", "quake"] gear=["lens", "guard"] guild= deliveries=12 xp=53 pos=(144.6167, 119.0) jobs=["sleep"]
+objective 9301 wan {"focus":"trade","latest":["阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃","阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃"],"proof":{"pact":10,"pass":1,"relief":23,"sale":21},"state":"won","trust":{"lian":0,"player":0,"smith":9,"xiu":6,"yan":7},"version":50,"wins":24}
+program=wan started=25 completed=24 failed=1 active= practice={ "feed": 23, "salt": 11, "sell": 12, "practice": 2, "labor": 4, "rest": 2 }
+actor=wan trips=14 skills=["fire", "tide", "bolt", "quake", "spike"] gear=["lens", "guard"] guild=涟青社 deliveries=14 xp=52 pos=(155.0224, 119.8693) jobs=[]
+events seed=9301 memories={ "review": 188, "teach": 2, "offer": 28, "pact": 38, "joint": 10, "work": 4, "replan": 10, "pass": 16 }
+seed=9301 elapsed_ms=26168 careers [["领航员", 68, 3, 1, 7, 11], ["盐栈掌柜", 49, 0, 0, 9, 4], ["教习", 63, 5, 2, 3, 8], ["守灯师", 55, 1, 0, 1, 5]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
+WORLD50 failures=0

@@ -1,0 +1,539 @@
+[
+  {
+    "case": 0,
+    "actor": "xiu",
+    "order": "forward",
+    "request_id": "8770eb1ff4f24892b527414b",
+    "structured": true,
+    "say": "去渡口调查盐栈库存与天气，记录实查港情，为织谱与缺粮户找出路。",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "xiu",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "survey",
+      "amount": 1,
+      "decision": "start",
+      "reason": "潮报称海雾将至、盐船未到，渡口行情与实况未明，先亲查再定行止。"
+    },
+    "steps": [
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "8770eb1ff4f24892b527414b",
+      "model": "deepseek-flash",
+      "prompt": 777,
+      "completion": 98,
+      "cached": 128,
+      "reasoning": 0,
+      "charge_nusd": 313068
+    },
+    "goal": "去渡口调查盐栈库存与天气，记录实查港情，为织谱与缺粮户找出路。"
+  },
+  {
+    "case": 1,
+    "actor": "yan",
+    "order": "forward",
+    "request_id": "f4c388d43ab7ad8af8db6883",
+    "structured": true,
+    "say": "在白帆渡查清盐栈库存、天气与缺粮户实况，为送米与灯标勘察定准头",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "survey",
+      "amount": 1,
+      "decision": "start",
+      "reason": "传闻需核实，先查港情再定送餐与拓印顺序"
+    },
+    "steps": [
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "f4c388d43ab7ad8af8db6883",
+      "model": "deepseek-flash",
+      "prompt": 761,
+      "completion": 69,
+      "cached": 128,
+      "reasoning": 0,
+      "charge_nusd": 273468
+    },
+    "goal": "在白帆渡查清盐栈库存、天气与缺粮户实况，为送米与灯标勘察定准头"
+  },
+  {
+    "case": 2,
+    "actor": "wan",
+    "order": "forward",
+    "request_id": "ed71813ba277364fd55229da",
+    "structured": true,
+    "say": "先补足体力并向缺粮户送米汤，稳住渡口十二户人心",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "wan",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "relief",
+      "amount": 1,
+      "decision": "start",
+      "reason": "眼下体力只剩4且米汤摊需盐贝，先卖盐回款再送餐更稳妥。"
+    },
+    "steps": [
+      "rest",
+      "sell",
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "ed71813ba277364fd55229da",
+      "model": "deepseek-flash",
+      "prompt": 780,
+      "completion": 71,
+      "cached": 128,
+      "reasoning": 0,
+      "charge_nusd": 281568
+    },
+    "goal": "先补足体力并向缺粮户送米汤，稳住渡口十二户人心"
+  },
+  {
+    "case": 3,
+    "actor": "lian",
+    "order": "forward",
+    "request_id": "a441d6b85a72ccaa773ce58a",
+    "structured": true,
+    "say": "查明白帆渡盐栈库存与海雾传闻，为不空返的盐船找到可靠货源",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "lian",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "survey",
+      "amount": 1,
+      "decision": "start",
+      "reason": "先核实港情与库存，再定运盐路线，避免空返"
+    },
+    "steps": [
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "a441d6b85a72ccaa773ce58a",
+      "model": "deepseek-flash",
+      "prompt": 775,
+      "completion": 64,
+      "cached": 128,
+      "reasoning": 0,
+      "charge_nusd": 271668
+    },
+    "goal": "查明白帆渡盐栈库存与海雾传闻，为不空返的盐船找到可靠货源"
+  },
+  {
+    "case": 4,
+    "actor": "lian",
+    "order": "forward",
+    "request_id": "7aa1c32494170d21f5a7d6e8",
+    "structured": true,
+    "say": "先恢复体力，再向盐栈售盐，补齐海上行动退路。",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "lian",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "rest",
+      "amount": 1,
+      "decision": "start",
+      "reason": "体力为零无法搬货或采盐，恢复后再运盐回款更稳。"
+    },
+    "steps": [
+      "rest"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "7aa1c32494170d21f5a7d6e8",
+      "model": "deepseek-flash",
+      "prompt": 766,
+      "completion": 60,
+      "cached": 256,
+      "reasoning": 0,
+      "charge_nusd": 226536
+    },
+    "goal": "先恢复体力，再向盐栈售盐，补齐海上行动退路。"
+  },
+  {
+    "case": 5,
+    "actor": "yan",
+    "order": "forward",
+    "request_id": "fefed14a6a3267fc6a50d53c",
+    "structured": true,
+    "say": "查清双灯读数不符的原因，用实查港情推进退潮术研究",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "survey",
+      "amount": 1,
+      "decision": "start",
+      "reason": "体力只剩4点，先轻量实查渡口盐栈库存与天气，补足双灯读数不符的证据，再决定是否采盐或售盐"
+    },
+    "steps": [
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "fefed14a6a3267fc6a50d53c",
+      "model": "deepseek-flash",
+      "prompt": 751,
+      "completion": 78,
+      "cached": 256,
+      "reasoning": 0,
+      "charge_nusd": 243636
+    },
+    "goal": "查清双灯读数不符的原因，用实查港情推进退潮术研究"
+  },
+  {
+    "case": 6,
+    "actor": "xiu",
+    "order": "forward",
+    "request_id": "43cc3219d1c8a2ff018a2cf8",
+    "structured": false,
+    "say": "",
+    "action": "",
+    "http": 502,
+    "failure_code": "invalid"
+  },
+  {
+    "case": 7,
+    "actor": "wan",
+    "order": "forward",
+    "request_id": "c36e67a8a39ee4b3b4cdea8d",
+    "structured": true,
+    "say": "在白帆渡筹到1盐贝并给缺粮户送一次米汤",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "wan",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "relief",
+      "amount": 1,
+      "decision": "start",
+      "reason": "上次空手送米汤失败；先筹到一贝再送餐，量力而行。"
+    },
+    "steps": [
+      "labor",
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "c36e67a8a39ee4b3b4cdea8d",
+      "model": "deepseek-flash",
+      "prompt": 785,
+      "completion": 66,
+      "cached": 128,
+      "reasoning": 0,
+      "charge_nusd": 277068
+    },
+    "goal": "在白帆渡筹到1盐贝并给缺粮户送一次米汤"
+  },
+  {
+    "case": 0,
+    "actor": "xiu",
+    "order": "reverse",
+    "request_id": "c21da8b28328a333d4de3b34",
+    "structured": true,
+    "say": "查明北灯熄灭与盐船未到的实因，并拓得北灯刻度作为织谱线索",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "xiu",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "field",
+      "amount": 1,
+      "decision": "start",
+      "reason": "传闻需亲验，先查港情再定行止，补足母亲织谱所需刻度"
+    },
+    "steps": [
+      "observe",
+      "rest",
+      "north"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "c21da8b28328a333d4de3b34",
+      "model": "deepseek-flash",
+      "prompt": 777,
+      "completion": 74,
+      "cached": 256,
+      "reasoning": 0,
+      "charge_nusd": 246636
+    },
+    "goal": "查明北灯熄灭与盐船未到的实因，并拓得北灯刻度作为织谱线索"
+  },
+  {
+    "case": 1,
+    "actor": "yan",
+    "order": "reverse",
+    "request_id": "71775d389bc7c2a6d4d7564e",
+    "structured": true,
+    "say": "实查白帆渡盐栈库存与潮报真伪",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "survey",
+      "amount": 1,
+      "decision": "start",
+      "reason": "体力仅4且无盐，先以调查港情为实证起点，再定运盐或救急路线。"
+    },
+    "steps": [
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "71775d389bc7c2a6d4d7564e",
+      "model": "deepseek-flash",
+      "prompt": 761,
+      "completion": 64,
+      "cached": 384,
+      "reasoning": 0,
+      "charge_nusd": 192204
+    },
+    "goal": "实查白帆渡盐栈库存与潮报真伪"
+  },
+  {
+    "case": 2,
+    "actor": "wan",
+    "order": "reverse",
+    "request_id": "8ebf6fc54acc0f3dd724d7c3",
+    "structured": true,
+    "say": "先给缺粮户送一轮米汤，稳住渡口人心",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "wan",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "relief",
+      "amount": 1,
+      "decision": "start",
+      "reason": "眼下缺粮户十二户等米下锅，体力虽低但盐贝够用，先解燃眉之急。"
+    },
+    "steps": [
+      "feed"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "8ebf6fc54acc0f3dd724d7c3",
+      "model": "deepseek-flash",
+      "prompt": 780,
+      "completion": 66,
+      "cached": 256,
+      "reasoning": 0,
+      "charge_nusd": 237936
+    },
+    "goal": "先给缺粮户送一轮米汤，稳住渡口人心"
+  },
+  {
+    "case": 3,
+    "actor": "lian",
+    "order": "reverse",
+    "request_id": "8df12ecb76577079b77d4dcd",
+    "structured": true,
+    "say": "把港口家书送到收信人手中并请其回话，落实托付",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "lian",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "survey",
+      "amount": 1,
+      "decision": "start",
+      "reason": "先把家书送达并了解渡口实情，便于规划盐运，也守住承诺"
+    },
+    "steps": [
+      "observe",
+      "consult"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "8df12ecb76577079b77d4dcd",
+      "model": "deepseek-flash",
+      "prompt": 775,
+      "completion": 65,
+      "cached": 384,
+      "reasoning": 0,
+      "charge_nusd": 197604
+    },
+    "goal": "把港口家书送到收信人手中并请其回话，落实托付"
+  },
+  {
+    "case": 4,
+    "actor": "lian",
+    "order": "reverse",
+    "request_id": "e9777d61d28aa497a4861064",
+    "structured": true,
+    "say": "恢复体力后实查白帆渡盐栈库存与潮报，确定下一趟盐运的退路",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "lian",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "survey",
+      "amount": 1,
+      "decision": "start",
+      "reason": "体力为零先休息。实查港情能低风险验证盐栈急收月盐的传闻，避免空返。"
+    },
+    "steps": [
+      "rest",
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "e9777d61d28aa497a4861064",
+      "model": "deepseek-flash",
+      "prompt": 766,
+      "completion": 77,
+      "cached": 384,
+      "reasoning": 0,
+      "charge_nusd": 209304
+    },
+    "goal": "恢复体力后实查白帆渡盐栈库存与潮报，确定下一趟盐运的退路"
+  },
+  {
+    "case": 5,
+    "actor": "yan",
+    "order": "reverse",
+    "request_id": "072159a06b215d12e23dead6",
+    "structured": true,
+    "say": "亲验北灯刻度拓印，查清双灯读数不符的退潮依据",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "yan",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "field",
+      "amount": 1,
+      "decision": "start",
+      "reason": "已有空心灯芯拓印，需取北灯刻度实地比对验证"
+    },
+    "steps": [
+      "north",
+      "copy",
+      "observe"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "072159a06b215d12e23dead6",
+      "model": "deepseek-flash",
+      "prompt": 751,
+      "completion": 64,
+      "cached": 384,
+      "reasoning": 0,
+      "charge_nusd": 189204
+    },
+    "goal": "亲验北灯刻度拓印，查清双灯读数不符的退潮依据"
+  },
+  {
+    "case": 6,
+    "actor": "xiu",
+    "order": "reverse",
+    "request_id": "a40f9702d7ce2d61e0aecebc",
+    "structured": true,
+    "say": "先取得两种新拓印，作为研究母亲织谱所需的实物依据",
+    "action": "compose",
+    "http": 200,
+    "world_id": "contrast54",
+    "save_epoch": "epoch",
+    "actor_id": "xiu",
+    "plan_id": "test",
+    "version": 1,
+    "ttl": 11,
+    "contract": {
+      "metric": "field",
+      "amount": 2,
+      "decision": "start",
+      "reason": "复盘显示盐栈缺乏周转金，卖盐路线不可行；应利用当前体力，优先补足研究织谱所需的拓印。"
+    },
+    "steps": [
+      "north",
+      "south",
+      "rest"
+    ],
+    "source": "cloud",
+    "receipt": {
+      "request_id": "a40f9702d7ce2d61e0aecebc",
+      "model": "deepseek-flash",
+      "prompt": 795,
+      "completion": 75,
+      "cached": 384,
+      "reasoning": 0,
+      "charge_nusd": 215604
+    },
+    "goal": "先取得两种新拓印，作为研究母亲织谱所需的实物依据"
+  },
+  {
+    "case": 7,
+    "actor": "wan",
+    "order": "reverse",
+    "request_id": "9e10ba0fc7e1d32c2ed08911",
+    "structured": false,
+    "say": "",
+    "action": "",
+    "http": 502,
+    "failure_code": "invalid"
+  }
+]

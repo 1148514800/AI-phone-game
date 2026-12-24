@@ -147,6 +147,7 @@ func remember(g,id,key,words,peer="",delta=0,source="亲历",where=null):
 	if peer!="":
 		f.trust[peer]=clampi(f.trust.get(peer,0)+delta,-9,9)
 	var p=actor(s,id).pos if where==null else where
+	g.Agent.Goals.event(g,id,key,words,peer,source)
 	var e={"serial":s.market.seq,"key":key,"who":id,"peer":peer,"place":p.round(),"time":int(s.clock),"result":words,"source":source,"weight":abs(delta)+int(key in ["seed","water","report","lost","first","deal"])}
 	if key in roam.MISSIONS or key in apprentice.ACTIONS or key=="master": e.weight+=2
 	f.mem.append(e)

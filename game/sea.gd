@@ -30,6 +30,11 @@ func goal(g):
 		if c.patrol!="": k=PATROLS[c.patrol]
 		elif c.stage==7 and c.archive and not s.done.has("sea_mail"): k="pool"
 		elif c.stage==7 and c.archive: k="trade" if c.salt>0 else "pool"
+		if c.stage==7 and not s.done.has("rune_sail") and (s.done.has("rune_first") or s.done.has("rune_second")):
+			if not s.done.has("rune_second"): k="second"
+			elif not s.done.has("rune_first"): k="first"
+			elif g.by_id("reef_mother").hp>0: return ["退潮破甲",g.by_id("reef_mother").pos]
+			else: k="sail"
 		if c.stage==5 and g.by_id("reef_mother")!=null and g.by_id("reef_mother").hp>0: return ["用退潮破甲",g.by_id("reef_mother").pos]
 	if k!="trade" and s.p.pos.x<77 and k!="ship": return ["到南渡船乘船",Coast.at("ship")]
 	return [Coast.SITES[k][1],Coast.at(k)]
@@ -43,6 +48,10 @@ func hint(g):
 	if c.patrol!="" and c.pin=="": return Coast.SITES[PATROLS[c.patrol]][1]+"有魔物阻航 · 可去支援"
 	if c.pin!="": return "海图可随时改回追踪织潮人的委托"
 	if s.p.pos.x<77: return "折枝驿向南 · 乘白帆船渡海"
+	if c.stage==7 and not s.done.has("rune_sail") and (s.done.has("rune_first") or s.done.has("rune_second")):
+		if not s.done.has("rune_second"): return "沿栈桥向北 · 拓北灯纹"
+		if not s.done.has("rune_first"): return "沿栈桥向南 · 拓南灯纹"
+		return "接近螯母，用退潮破甲再挥剑" if g.by_id("reef_mother").hp>0 else "沿北灯东桥前往天仪，校准双环"
 	if c.stage==7 and c.archive and not s.done.has("sea_mail"): return "回月盐田寄船员的信 · 带上一包月盐"
 	if c.stage==7 and c.archive and c.salt>0: return "带月盐去灯河盐栈 · 雪园主线可在海图行装里切回"
 	if s.p.pos.x<132: return "灯河盐栈往东 · 沿栈桥上岛"

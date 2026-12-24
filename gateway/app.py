@@ -14,9 +14,9 @@ from typing import Annotated, Literal
 
 import httpx
 if __package__:
-    from . import agent53
+    from . import agent53, goals54
 else:
-    import agent53
+    import agent53, goals54
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
@@ -79,6 +79,8 @@ class Query(BaseModel):
                     or len(ctx.allowed) != len(ctx.options) + 1
                     or set(ctx.allowed) != set(ctx.options) | {"decline"}):
                 raise ValueError("journey identity or actions changed")
+            if ctx.status.get("agent54") is True:
+                goals54.validate(ctx.status)
             if ctx.status.get("agent53") is True:
                 tools = ctx.status.get("tools")
                 if (ctx.kind not in ("plan","field") or set(ctx.options) != {"compose"}
@@ -142,7 +144,7 @@ def messages(ctx):
         system, content = SYSTEM, ctx.model_dump_json(exclude_unset=True)
     else:
         if ctx.status.get("agent53") is True:
-            return agent53.messages(ctx)
+            return goals54.messages(ctx) if ctx.status.get("agent54") is True else agent53.messages(ctx)
         if ctx.status.get("shore") is True:
             if ctx.kind == "field":
                 state = dict(ctx.status)
@@ -150,10 +152,11 @@ def messages(ctx):
                 if state.get("同伴提议") and "reserve" in ctx.options:
                     peer = state["同伴提议"]
                     state["邀约条件"] = {
+                        "对邀请者的实际信任(-9至9)": state.get("关系", {}).get(peer,0) if isinstance(state.get("关系"),dict) and isinstance(peer,str) else 0,
                         "邀请者": CAST.get(peer) if isinstance(peer, str) else "",
                         "共勘": "两人改道去双灯，耗两点体力，能相互照应、共享拓印，可能错过卖盐时机。",
                         "独行": "保留自己的行程和卖盐机会，独自探礁要自行应对海雾。",
-                        "选择依据": "回想与这个人上次合作是否可靠。比较两种方案的具体得失和手头任务，再答复。",
+                        "选择依据": "随身盐为0就是空手，盐栈库存不归你。回想与这个人上次合作是否可靠。比较两种方案的具体得失和手头任务，再答复。",
                     }
                 data = {"name": ctx.name, "traits": ctx.traits, "status": state, "memories": ctx.memories,
                         "allowed": ctx.allowed,
@@ -271,6 +274,8 @@ def parse_choice(reply, allowed, ctx=None):
     if choice["finish_reason"] != "stop":
         raise ModelError("model_truncated" if choice["finish_reason"] == "length" else "model_format")
     if isinstance(ctx, JourneyContext) and ctx.status.get("agent53") is True:
+        if ctx.status.get("agent54") is True:
+            return goals54.decode(choice["message"]["content"], ctx.status, safe_line)
         return agent53.decode(choice["message"]["content"], ctx.status["tools"], safe_line)
     p = Proposal.model_validate_json(choice["message"]["content"])
     if p.action not in allowed:
@@ -464,7 +469,8 @@ async def run_plan(cfg, db, client, name, limits, q, start):
                     raise ValueError("empty completion")
                 code = "model_format"
                 answer = parse_choice(reply, q.context.allowed, q.context)
-                if cfg.key in answer["say"] or limits.token.get_secret_value() in answer["say"]:
+                lines = (answer["say"], answer.get("contract", {}).get("reason", ""))
+                if any(cfg.key in text or limits.token.get_secret_value() in text for text in lines):
                     raise ModelError("model_text")
             else:
                 await asyncio.sleep(cfg.delay)
@@ -550,7 +556,7 @@ def create_app(env=None, *, transport=None):
             raise HTTPException(422, "invalid nonce")
         return {"protocol": 2, "nonce": nonce, "mode": "cloud" if cfg.cloud else "mock",
                 "actions": list(MOCK), "journey": list(CAST), "model": model,
-                "journey_kinds": list(JOURNEY_TASK), "agent53": cfg.cloud}
+                "journey_kinds": list(JOURNEY_TASK), "agent53": cfg.cloud, "goals54": cfg.cloud}
 
     @app.post("/v1/plan")
     async def plan(request: Request):
