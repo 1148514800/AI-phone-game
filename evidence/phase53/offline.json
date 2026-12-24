@@ -1,0 +1,258 @@
+[
+  {
+    "case": 0.0,
+    "id": "xiu",
+    "order": [
+      "consult",
+      "copy",
+      "feed",
+      "north",
+      "observe",
+      "rest",
+      "salt",
+      "sell",
+      "south",
+      "study"
+    ],
+    "trial": 0.0,
+    "goal": "找回失落的织谱",
+    "steps": [
+      "copy",
+      "north",
+      "study",
+      "south"
+    ],
+    "ms": 0.092,
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"取织谱 · 体力3，盐0包，4贝\", \"拓北灯 · 体力2，盐0包，4贝\", \"研潮纹 · 体力2，盐0包，4贝\", \"拓南灯 · 体力1，盐0包，4贝\", \"找回失落的织谱 · 行程结束\"]"
+  },
+  {
+    "case": 1.0,
+    "id": "yan",
+    "order": [
+      "consult",
+      "copy",
+      "feed",
+      "north",
+      "observe",
+      "rest",
+      "salt",
+      "sell",
+      "south",
+      "study"
+    ],
+    "trial": 0.0,
+    "goal": "研究北灯",
+    "steps": [
+      "north",
+      "south",
+      "copy",
+      "feed"
+    ],
+    "ms": 0.08,
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"拓北灯 · 体力3，盐0包，4贝\", \"拓南灯 · 体力2，盐0包，4贝\", \"取织谱 · 体力1，盐0包，4贝\", \"助织户 · 体力4，盐0包，3贝\", \"研究北灯 · 行程结束\"]"
+  },
+  {
+    "case": 2.0,
+    "id": "wan",
+    "order": [
+      "consult",
+      "copy",
+      "feed",
+      "north",
+      "observe",
+      "rest",
+      "salt",
+      "sell",
+      "south",
+      "study"
+    ],
+    "trial": 0.0,
+    "goal": "让缺粮的织户有饭吃",
+    "steps": [
+      "feed",
+      "north",
+      "south",
+      "study"
+    ],
+    "ms": 0.082,
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"助织户 · 体力4，盐0包，3贝\", \"拓北灯 · 体力3，盐0包，3贝\", \"拓南灯 · 体力2，盐0包，3贝\", \"研潮纹 · 体力2，盐0包，3贝\", \"让缺粮的织户有饭吃 · 行程结束\"]"
+  },
+  {
+    "case": 3.0,
+    "id": "lian",
+    "order": [
+      "consult",
+      "copy",
+      "feed",
+      "north",
+      "observe",
+      "rest",
+      "salt",
+      "sell",
+      "south",
+      "study"
+    ],
+    "trial": 0.0,
+    "goal": "把盐换成生活费",
+    "steps": [
+      "salt",
+      "sell",
+      "copy",
+      "north"
+    ],
+    "ms": 0.085,
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"采盐 · 体力3，盐2包，4贝\", \"运盐后持有6贝 · 体力3，盐0包，6贝\", \"取织谱 · 体力2，盐0包，6贝\", \"拓北灯 · 体力1，盐0包，6贝\", \"把盐换成生活费 · 行程结束\"]"
+  },
+  {
+    "case": 4.0,
+    "id": "lian",
+    "order": [
+      "consult",
+      "copy",
+      "feed",
+      "north",
+      "observe",
+      "rest",
+      "salt",
+      "sell",
+      "south",
+      "study"
+    ],
+    "trial": 0.0,
+    "goal": "把盐换成生活费",
+    "steps": [
+      "rest",
+      "sell",
+      "copy",
+      "north"
+    ],
+    "ms": 0.076,
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"休息 · 体力4，盐1包，3贝\", \"运盐后持有4贝 · 体力4，盐0包，4贝\", \"取织谱 · 体力3，盐0包，4贝\", \"拓北灯 · 体力2，盐0包，4贝\", \"把盐换成生活费 · 行程结束\"]"
+  },
+  {
+    "case": 5.0,
+    "id": "yan",
+    "order": [
+      "consult",
+      "copy",
+      "feed",
+      "north",
+      "observe",
+      "rest",
+      "salt",
+      "sell",
+      "south",
+      "study"
+    ],
+    "trial": 0.0,
+    "goal": "复原退潮术",
+    "steps": [
+      "north",
+      "copy",
+      "feed",
+      "study"
+    ],
+    "ms": 0.082,
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"拓北灯 · 体力3，盐0包，4贝\", \"取织谱 · 体力2，盐0包，4贝\", \"助织户 · 体力4，盐0包，3贝\", \"研潮纹 · 体力4，盐0包，3贝\", \"复原退潮术 · 行程结束\"]"
+  },
+  {
+    "case": 6.0,
+    "id": "xiu",
+    "order": [
+      "consult",
+      "copy",
+      "feed",
+      "north",
+      "observe",
+      "rest",
+      "salt",
+      "sell",
+      "south",
+      "study"
+    ],
+    "trial": 0.0,
+    "goal": "找回失落的织谱",
+    "steps": [
+      "copy",
+      "north",
+      "study",
+      "south"
+    ],
+    "ms": 0.08,
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"运盐失败 · 盐栈缺周转金，不要再去卖盐\", \"取织谱 · 体力3，盐1包，4贝\", \"拓北灯 · 体力2，盐1包，4贝\", \"研潮纹 · 体力2，盐1包，4贝\", \"拓南灯 · 体力1，盐1包，4贝\", \"找回失落的织谱 · 行程结束\"]"
+  },
+  {
+    "case": 7.0,
+    "id": "wan",
+    "order": [
+      "consult",
+      "copy",
+      "feed",
+      "north",
+      "observe",
+      "rest",
+      "salt",
+      "sell",
+      "south",
+      "study"
+    ],
+    "trial": 0.0,
+    "goal": "让缺粮的织户有饭吃",
+    "steps": [
+      "salt",
+      "sell",
+      "feed",
+      "north"
+    ],
+    "ms": 0.083,
+    "failure": "",
+    "legal": true,
+    "executed": true,
+    "fit": true,
+    "achieved": true,
+    "balanced": true,
+    "observed": "[\"上次想送米汤，一贝也没有\", \"采盐 · 体力3，盐1包，0贝\", \"运盐后持有1贝 · 体力3，盐0包，1贝\", \"助织户 · 体力4，盐0包，0贝\", \"拓北灯 · 体力3，盐0包，0贝\", \"让缺粮的织户有饭吃 · 行程结束\"]"
+  }
+]

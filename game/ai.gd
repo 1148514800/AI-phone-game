@@ -3,6 +3,7 @@ extends Node
 const ACTIONS=["decline","follow","hold","retreat","rescue","assist","scout","gather","cover"]
 const CAST=preload("res://registry.gd").CAST
 var roster=[]
+var supports_agents=false
 const TARGETED=["scout","gather","cover"]
 const EVENT_COOLDOWN=12000 # Wall time in ms, unaffected by accelerated game clocks.
 const HTTP_GRACE_MS=500 # Time reserved for final main-loop validation.
@@ -91,6 +92,10 @@ func cancel_actor(id):
 		if pool.second.pending.get("actor_id","")==id: pool.second.invalidate()
 		pool.queue=pool.queue.filter(func(e):return e.actor!=id)
 
+func origin_label():
+	if mode=="mock": return "模拟"
+	return "本机模型" if model_name.begins_with("MLX-") else "云端"
+
 func status_text():
 	var wait=rate_left()
 	if mode!="" and wait>0: return "模型限流 %d秒"%ceili(wait/1000.0)
@@ -98,8 +103,8 @@ func status_text():
 	match source:
 		"checking": return "正在验证网关"
 		"mock": return "模拟 Mock"
-		"configured": return "云端已配置 · 未调用"
-		"cloud": return "真实云端"
+		"configured": return origin_label()+"已配置 · 未调用"
+		"cloud": return "真实"+origin_label()
 		"fallback": return "规则 · "+failure
 	return "本地规则"
 
@@ -255,6 +260,7 @@ func connected(result,status,_headers,body,sent):
 		identifier.compile("^[A-Za-z0-9_./:@+-]{1,96}$")
 		if identifier.search(info.model) and not info.model.begins_with("sk-"):
 			model_name=info.model
+	supports_agents=info.get("agent53",false)==true and info.mode=="cloud"
 	mode=info.mode
 	source="mock" if mode=="mock" else "configured"
 
@@ -270,9 +276,10 @@ func request_plan(id,g,message="",kind="plan"):
 	elif not ready_for_plan():
 		return false
 	var data=g.plan_context(id,kind,message)
+	if supports_agents and g.s.has("folk"): data=g.Agent.context(g,id,kind,data)
 	if data.is_empty() or data.options.is_empty() or data.options.has("decline") or data.name!=CAST[id]: return false
 	if data.status.has("conversation"):
-		var origin="云端" if mode=="cloud" else "模拟"
+		var origin=origin_label()
 		data.status.conversation=data.status.conversation.filter(func(row):return row.get("来源","")==origin)
 	if data.options.has("talk")!=(kind=="chat"): return false
 	if g.s.has("sea") and (g.council.important(g,id) or (kind=="chat" and g.s.sea.headline!="" and ("海" in message or "船" in message or "盐" in message))):
@@ -481,21 +488,33 @@ func invalid_reason(g,r):
 		if r[k]!=pending[k]: return "bad_envelope"
 	if not r.get("source") is String or r.source!=mode or not mode in ["mock","cloud"]: return "bad_source"
 	if mode=="mock" and r.size()!=10: return "bad_envelope"
-	if mode=="cloud" and (r.size()!=11 or not valid_receipt(r.get("receipt"))): return "bad_receipt"
+	var program=pending.context.get("status",{}).get("agent53",false) and r.get("action")=="compose"
+	if program:
+		if mode!="cloud" or not r.get("steps") is Array or not r.steps or r.steps.size()>5: return "invalid_action"
+		for k in r.steps:
+			if not k is String or not k in pending.context.status.tools or r.steps.count(k)!=1: return "invalid_action"
+	if mode=="cloud" and (r.size()!=(12 if program else 11) or not valid_receipt(r.get("receipt"))): return "bad_receipt"
 	if not r.get("action") is String or r.action not in pending.context.allowed: return "invalid_action"
 	if not r.get("say") is String or not safe_line(r.say) or "sk-" in r.say.to_lower() or (token.length()>=8 and token in r.say): return "invalid_text"
 	if pending.context.trigger=="journey":
 		var who=pending.actor_id
 		var kind=pending.context.get("kind","plan")
 		var live=g.plan_context(who,kind,pending.context.get("message",""))
+		if pending.context.status.get("agent53",false):
+			live=g.Agent.context(g,who,kind,live)
+			if not live.get("status",{}).get("agent53",false) or live.revision!=pending.version: return "plan_changed"
+			for field in ["version","盐栈库存","缺粮户","tools","盐贝","体力","随身盐","法术","拓印","生命","关系","所在","行粮","铜钱","周转金","天气"]:
+				if live.status.get(field)!=pending.context.status.get(field): return "facts_changed"
+			if program and g.s.folk[who].has("shore") and not g.Agent.feasible(g,who,r.steps): return "invalid_action"
 		if live.is_empty() or live.name!=pending.context.name: return "action_changed"
 		# Ordinary speech has no authority over the route. The same conversation
 		# can survive a task completing, but never a newer reply or another world.
 		var prior=pending.context.status
 		if prior.get("shore",false)!=live.status.get("shore",false): return "action_changed"
 		if prior.get("shore",false):
-			for k in ["同伴提议","与旅人结伴","随身盐","灯铢","食物"]:
+			for k in ["同伴提议","与旅人结伴","随身盐","灯铢","食物","旅人已查书房","船员信已寄","同行目的地","已掌握的线索"]:
 				if live.status.get(k)!=prior.get(k): return "facts_changed"
+			if r.action=="sail_with" and not g.council.Intents.invited(pending.context.message): return "invalid_action"
 			if r.action=="ration" and pending.context.message.strip_edges() not in ["买一份行粮","我想买一份行粮","一灯铢买一份行粮"]: return "invalid_action"
 		# A strategic decision cannot fall through to an unrelated field
 		# refusal or apply to a new career cycle after a delayed response.
@@ -558,7 +577,9 @@ func poll(g):
 	var accept=reason==""
 	clear_channel()
 	if accept and journey:
-		accept=g.accept_plan(actor,r.action,r.say,"模拟" if r.source=="mock" else "云端",kind)
+		if r.action=="compose" and q.context.status.get("agent53",false):
+			accept=g.Agent.begin(g,actor,r.say,r.steps,origin_label())
+		else: accept=g.accept_plan(actor,r.action,r.say,origin_label(),kind)
 		if not accept:
 			reason="save_failed" if g.s.has("folk") and g.vault.failed else "commit_failed"
 	if accept and not journey and r.action!="decline" and not g.order(r.action):
@@ -578,7 +599,7 @@ func poll(g):
 		last_receipt=r.get("receipt",{}).duplicate()
 		if journey:
 			if kind=="chat" and g.has_method("remember_turn"):
-				g.remember_turn(actor,question,g.s.folk[actor].dialog.back().text,"模拟" if source=="mock" else "云端")
+				g.remember_turn(actor,question,g.s.folk[actor].dialog.back().text,origin_label())
 			plan_resolved.emit(actor,kind,true)
 			return
 		if r.action=="decline":
@@ -587,7 +608,7 @@ func poll(g):
 			g.s.ai_cool=maxf(g.s.ai_cool,g.s.clock+32.0)
 			g.scout.offer_until=g.s.clock
 			g.save_next=true
-		reply.emit(("模拟提议" if source=="mock" else "云端提议")+" · "+r.say)
+		reply.emit((origin_label()+"提议")+" · "+r.say)
 		return
 	if reason=="auth": offline("令牌失效")
 	elif reason=="quota": offline("额度用尽")

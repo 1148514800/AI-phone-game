@@ -42,8 +42,9 @@ func priority(g,id):
 	if s.has("careers") and s.careers[id].bid_at>s.clock: return 0
 	var party=g.party.id(g)==id
 	if not party and f.jobs.is_empty():
+		if f.mind.mode!="" or s.clock<f.mind.retry_at: return 0
 		if s.clock>=f.at and a.hp>=35: return 4
-		if Intents.field(g,id): return 5 if f.shore.offer!="" else 2
+		if Intents.field(g,id): return 5 if f.shore.offer!="" or (s.p.pos.x>=122 and f.mind.started==0) else 2
 		# An experienced traveller may plan a little before departure.
 		if f.trips>0 and f.at-s.clock<=3 and a.hp>=45: return 3
 		return 0
@@ -86,6 +87,7 @@ func dispatch(g,ai,start=""):
 	var review=vocation.candidate(g) if start=="" and pool!=null and worker.supports_dialog else ""
 	for id in g.guild.IDS:
 		if start!="" and start!=id: continue
+		if g.s.clock<g.s.folk[id].mind.retry_at: continue
 		if pool!=null and pool.active(ai,id): continue
 		var f=g.s.folk[id]
 		var rank=vocation.RANK if review==id else priority(g,id)
@@ -127,6 +129,10 @@ func dispatch(g,ai,start=""):
 
 func resolved(g,id,kind,ok):
 	current=""
+	if kind!="chat" and id in g.s.folk:
+		var mind=g.s.folk[id].mind
+		mind.cloud_errors=0 if ok else mini(3,mind.cloud_errors+1)
+		if mind.cloud_errors>=2: mind.retry_at=g.s.clock+120.0
 	if kind=="field" and id==vocation.reviewing:
 		vocation.release(id)
 		g.guild.pending.erase(id)
@@ -448,6 +454,7 @@ func log_choice(g,id,kind,choice,source,say,review=false):
 	var f=s.folk[id]
 	var name_=ORDERS.get(choice.trim_prefix("party_"),TITLES.get(choice,b.ROUTES.get(choice,choice)))
 	if choice in Intents.LABEL: name_=Intents.LABEL[choice]
+	if choice=="compose": name_="自主计划"
 	var social=parley.title(g,choice)
 	if social!="": name_=social
 	if review: name_="保留志向" if choice=="decline" else "生涯 · "+vocation.NAMES[vocation.ACTIONS[choice]]
@@ -458,7 +465,7 @@ func log_choice(g,id,kind,choice,source,say,review=false):
 	if choice.begins_with("invite_"): name_="邀你去"+b.LABEL[choice.trim_prefix("invite_")]
 	var text=say.left(80)
 	f.brief=name_
-	if source=="云端": f.clouds+=1
+	if source in ["云端","本机模型"]: f.clouds+=1
 	if choice!="talk" and not (review and choice=="decline"):
 		f.origin=source
 		f.decision=choice
@@ -477,7 +484,7 @@ func broadcast(g,id,kind,choice,source,say):
 	applied.emit(id,kind,choice,source,text)
 	if b.watch==id or (b.watch=="" and g.near(b.actor(s,id).pos,7)):
 		b.announce(g,id,text)
-	if kind=="chat" or source in ["云端","模拟"]:
+	if kind=="chat" or source in ["云端","本机模型","模拟"]:
 		g.radio.show(g,id,source,text,name_,9.0 if kind=="chat" else 6.2,kind=="chat")
 
 func apply(g,id,choice,say,source,kind):

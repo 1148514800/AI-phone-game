@@ -77,7 +77,7 @@ func draw(ui):
 		if not listing and line.length()>35: ui.text(at+Vector2(0,61),line.substr(35),20,ui.PAPER)
 	if records.is_empty():
 		ui.text(o+Vector2(470,306),"还没有传话记录" if listing else ui.g.guild.PEOPLE[who][2],25,ui.PAPER,true)
-		ui.text(o+Vector2(470,354),"云端决策和本地传话会在这里留档。" if listing else "可以先问问对方打算去哪里。",20,ui.PALE,true)
+		ui.text(o+Vector2(470,354),"模型决策和本地传话会在这里留档。" if listing else "可以先问问对方打算去哪里。",20,ui.PALE,true)
 	ui.button(o+Vector2(180,531),266,"返回公会" if listing else "查看行程","guild" if listing else "letter_back")
 	ui.button(o+Vector2(466,531),266,"伙伴连接","network")
 	if not listing:

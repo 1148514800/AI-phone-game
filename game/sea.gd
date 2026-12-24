@@ -37,6 +37,9 @@ func goal(g):
 func hint(g):
 	var s=g.s
 	var c=s.sea
+	var ally=g.party.id(g)
+	if ally in c.crew and c.pin!="" and s.folk[ally].mind.trail==c.pin:
+		return "与"+g.guild.tag(ally)+"去"+Coast.SITES[c.pin][1]+"查对拓印，击退附近魔物"
 	if c.patrol!="" and c.pin=="": return Coast.SITES[PATROLS[c.patrol]][1]+"有魔物阻航 · 可去支援"
 	if c.pin!="": return "海图可随时改回追踪织潮人的委托"
 	if s.p.pos.x<77: return "折枝驿向南 · 乘白帆船渡海"
@@ -126,7 +129,8 @@ func nearby(g,rows):
 		var person=s.sea.crew[i]
 		if not g.People.on_duty(g,person): continue
 		var p=s.folk[person].actor.pos
-		if g.in_reach(p,2.0): rows.append(["sea_talk"+str(i),Folk.CREW[i][0],p])
+		if g.Agent.invitation(g,person): rows.push_front(["sea_talk"+str(i),Folk.CREW[i][0]+"的邀请",p])
+		elif g.in_reach(p,2.0): rows.append(["sea_talk"+str(i),Folk.CREW[i][0],p])
 
 func ally_tide(g,id,m):
 	var a=g.guild.actor(g.s,id)
@@ -200,6 +204,11 @@ func action(app,id):
 	var s=g.s
 	var c=s.sea
 	var op=id.trim_prefix("sea_")
+	if op.begins_with("yes") or op.begins_with("no"):
+		var seat=op.right(1)
+		if seat in ["0","1","2","3"] and app.page=="sea_talk"+seat and g.Agent.answer(g,c.crew[int(seat)],op.begins_with("yes")): app.show_page("")
+		else: app.toast("邀约已过期或当前不能结伴","")
+		return true
 	if op=="cast":
 		if app.page=="": cast(g)
 		return true

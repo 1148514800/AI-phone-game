@@ -131,6 +131,7 @@ func state(g,id):
 	if offered(g,id): return "邀你同行"
 	if g.council.blocked(g,id) and f.jobs.is_empty(): return "暂不出发"
 	if pending.has(id): return "考虑路线"
+	if f.mind.mode=="shore" and g.People.on_duty(g,id): return g.Agent.LABEL[f.mind.todo[0]]
 	if id in g.People.R.ISLAND and g.People.on_duty(g,id):
 		var a=f.shore
 		return a.job+" · "+g.sea.Coast.SITES[a.dest][1]
@@ -290,12 +291,14 @@ func accept(g,id,choice,say,source,save_now=true):
 func choose(g,id):
 	var s=g.s
 	var f=s.folk[id]
+	if f.mind.mode=="shore" and g.People.on_duty(g,id): return
 	if s.clock<f.at or g.council.blocked(g,id) or (id=="xia" and (s.joined or s.clock<s.get("decline_until",0.0))): return
 	if pending.has(id):
 		if s.clock<pending[id]: return
 		pending.erase(id)
 		f.revision+=1
 	else:
+		if g.Agent.resume_guild(g,id): return
 		if options(g,id).is_empty():
 			f.at=s.clock+9.0
 			return
@@ -342,6 +345,7 @@ func reset_xia(g):
 	refresh(g)
 
 func advance(g,f):
+	g.Agent.delivered(g,f)
 	if f.jobs[0]=="meet":
 		f.invite_until=0.0
 		f.meet_deadline=0.0
@@ -400,6 +404,7 @@ func stop_team(g,id):
 func fail(g,id,reason):
 	var s=g.s
 	var f=s.folk[id]
+	if f.mind.mode!="": g.Agent.finish(g,id,reason)
 	close_pair(g,id)
 	remember(g,id,"lost",reason)
 	f.lost=true

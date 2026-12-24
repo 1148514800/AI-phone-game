@@ -1,0 +1,108 @@
+play backend=MLX-Qwen3-4B-Instruct-2507-4bit preview=false
+view 0 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+ledger 2622 shells 2416
+input 0 [2.2]
+input 66 [0.14,"close"]
+view 67 sec=0.0  pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 70 [1.15]
+input 105 [0.45,170.0,570.0,-48.0,-44.0]
+input 119 [0.7]
+input 140 [0.2,"use"]
+view 141 sec=2.5 sea_talk0 pos=(149.7445, 116.849) team= hp=100 food=3 credit=3
+input 146 [3.5]
+view 150 sec=2.5 sea_talk0 pos=(149.7445, 116.849) team= hp=100 food=3 credit=3
+input 251 [0.14,641.0,494.0]
+choice 252 本机模型 wu field claim 提议乌澈领队拿两份，其他人各一份？ goal= queue=[]
+http 252 wu field 200 ok 4341ms
+view 252 sec=2.5  pos=(149.7445, 116.849) team=xiu hp=100 food=3 credit=3
+input 255 [1.9]
+choice 298 本机模型 tao field counter 改成乌澈领队，全队平分？ goal= queue=[]
+http 298 tao field 200 ok 1527ms
+view 300 sec=4.1  pos=(149.7445, 116.849) team=xiu hp=100 food=3 credit=3
+input 312 [2.35,170.0,570.0,68.0,1.0,1172.0,605.0]
+input 383 [0.22,1161.0,461.0]
+input 390 [1.7,1169.0,605.0]
+input 441 [0.45]
+view 450 sec=9.1  pos=(158.3823, 116.9758) team=xiu hp=100 food=3 credit=3
+input 455 [2.45,170.0,570.0,70.0,0.0,1172.0,605.0]
+input 529 [0.15,"sea_cast"]
+choice 530 本机模型 wu field agree 同意！乌澈领队，全队平分 goal= queue=[]
+http 530 wu field 200 ok 1570ms
+input 534 [1.1,1172.0,605.0]
+input 567 [0.8]
+input 591 [0.15,"use"]
+view 592 sec=13.8 sea_pool pos=(167.3861, 116.9758) team=xiu hp=100 food=3 credit=3
+input 596 [2.0]
+view 600 sec=13.8 sea_pool pos=(167.3861, 116.9758) team=xiu hp=100 food=3 credit=3
+input 656 [0.15,635.0,461.0]
+view 657 sec=13.8  pos=(167.3861, 116.9758) team=xiu hp=100 food=3 credit=3
+input 661 [1.7]
+choice 695 本机模型 xia field career_research 我想专心研究，增习法术或笔记 0/2。 goal= queue=[]
+http 695 xia field 200 ok 1265ms
+input 712 [4.05,170.0,570.0,68.0,-4.0,1172.0,605.0]
+view 750 sec=16.9  pos=(172.0016, 116.7044) team=xiu hp=100 food=3 credit=3
+input 834 [0.8]
+input 858 [0.12,"use"]
+input 862 [0.6]
+input 880 [0.95,170.0,570.0,67.0,-5.0]
+choice 892 本机模型 lian field compose 我打算访渡口 → 采盐 → 运盐 → 助织户 → 约共勘。 goal=确保盐船不再空返，优先保障盐的稳定供应 queue=["observe", "salt", "sell", "feed", "consult"]
+http 892 lian field 200 ok 1637ms
+step 892 lian 本机模型 #1 pending=["observe", "salt", "sell", "feed", "consult"] [] done=0 failed=0
+view 900 sec=21.9  pos=(184.6307, 115.9234) team=xiu hp=100 food=3 credit=3
+ledger 2622 shells 2416
+input 909 [2.3]
+step 934 lian 本机模型 #2 pending=["salt", "sell", "feed", "consult"] ["渡口查到余盐1包，平潮 · 体力4，盐0包，4贝"] done=0 failed=0
+input 978 [0.16,"use"]
+view 979 sec=24.5 sea_cache pos=(185.7226, 115.8419) team=xiu hp=100 food=3 credit=3
+input 983 [3.5]
+view 1050 sec=24.5 sea_cache pos=(185.7226, 115.8419) team=xiu hp=100 food=3 credit=3
+input 1088 [0.2,642.0,479.0]
+view 1089 sec=24.6  pos=(185.7226, 115.8419) team=xiu hp=100 food=5 credit=3
+input 1094 [2.1]
+input 1157 [4.25,170.0,570.0,-70.0,4.0,1172.0,605.0]
+view 1200 sec=28.3  pos=(180.4992, 116.1404) team=xiu hp=100 food=5 credit=3
+input 1285 [0.15,"use"]
+view 1286 sec=31.1 sea_pool pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=3
+input 1290 [1.8]
+input 1344 [0.2,834.0,465.0]
+view 1345 sec=31.1  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+view 1350 sec=31.3  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1350 [2.4]
+step 1364 lian 本机模型 #3 pending=["sell", "feed", "consult"] ["渡口查到余盐1包，平潮 · 体力4，盐0包，4贝", "采盐 · 体力3，盐2包，4贝"] done=0 failed=0
+input 1422 [0.17,"sea_book"]
+view 1423 sec=33.7 sea_book pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1427 [3.2]
+view 1500 sec=33.7 sea_book pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1523 [0.2,1020.0,176.0]
+view 1524 sec=33.7  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1529 [0.75]
+input 1552 [0.2,"team"]
+view 1553 sec=34.7 folk_xiu pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1558 [1.1]
+input 1591 [0.2,"exchange"]
+view 1592 sec=34.7 exchange pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1597 [1.1]
+input 1630 [0.2,"ask"]
+view 1631 sec=34.7  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1636 [6.5]
+view 1650 sec=35.3  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+choice 1680 本机模型 xiu chat talk 随你探查海底书房 goal= queue=[]
+http 1680 xiu chat 200 ok 1662ms
+view 1800 sec=40.3  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+ledger 2622 shells 2416
+input 1831 [0.2,"team"]
+view 1832 sec=41.4 folk_xiu pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1837 [0.9]
+input 1864 [0.2,"exchange"]
+view 1865 sec=41.4 exchange pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1870 [2.6]
+input 1948 [0.2,"close"]
+view 1949 sec=41.4  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+view 1950 sec=41.4  pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+input 1954 [0.5]
+input 1969 [0.2,"pause"]
+view 1970 sec=42.1 pause pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+view 2100 sec=42.1 pause pos=(170.1738, 116.7306) team=xiu hp=100 food=5 credit=6
+end frames=2160 wall_ms=72082 world_sec=42.066666666669 ledger=2622 shells=2416 save=true reload=true
+CPU render time: 3.17 seconds (average: 1.45 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)

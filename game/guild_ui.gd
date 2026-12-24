@@ -228,7 +228,7 @@ func panel(ui):
 		ui.text(c,b.tag(id),26,tint,true)
 		ui.text(c+Vector2(0,34),b.state(g,id),20,ui.PAPER,true,false,161)
 		ui.text(c+Vector2(0,69),g.map.area(b.actor(s,id).pos),18,ui.PALE,true)
-		var detail="与你同行" if companion else "云端 · %d 次"%f.clouds if f.clouds else "传话  ›"
+		var detail="与你同行" if companion else "模型 · %d 次"%f.clouds if f.clouds else "传话  ›"
 		if grouped: detail="小队领队" if team.lead==id else "小队队员"
 		ui.text(c+Vector2(0,104),detail,19,tint,true)
 	ui.button(o+Vector2(641,447),252,"小队委托 · 邀请" if chronicle.inviting(g) else "小队委托  ›","saga",true,60)
@@ -297,14 +297,20 @@ func copy(g,id):
 	var gear=[]
 	for item in p.slots.values():
 		if item!="": gear.append(g.study.GEAR[item])
-	var lines=[goal,plan,
+	if f.mind.mode!="":
+		var active=f.mind.mode=="guild" or g.People.on_duty(g,who)
+		goal=("打算 · " if active else "暂缓 · ")+f.mind.goal.left(30)
+		var todo=g.Agent.describe(g,who,f.mind.todo)
+		if active and todo!="": plan=(("当前 "+plan+"，随后 ") if f.mind.mode=="guild" else "")+todo
+	var lines=[goal,plan.left(38),
 		"%s   生命 %d   口粮 %d   铜钱 %d   灯铢 %d   历练 %d"%[f.tool,a.hp,f.rations,f.coin,p.credit,f.xp],
 		"、".join(learned)+"   ·   "+("、".join(gear) if gear else "暂无装备"),
 		"对你 %+d    对%s %+d    已归来 %d 次   ·   %s"%[f.trust.get("player",0)+(s.trust if who=="xia" else 0),b.tag(buddy),f.trust.get(buddy,0),f.trips,f.origin]]
 	if pack: lines[4]+="   "+"、".join(pack.slice(-2))
 	var memo=b.recall(g,who,f.mission,"player",2)
 	var last=b.roam.account(f)
-	if last!="": lines.append(("“我"+last+"。”") if near else "远行见闻   "+last)
+	if f.mind.past and f.mind.mode!="": lines.append("上次 · "+f.mind.past.back().left(30))
+	elif last!="": lines.append(("“我"+last+"。”") if near else "远行见闻   "+last)
 	elif f.phrase!="": lines.append("“"+f.phrase.left(32)+("…" if f.phrase.length()>32 else "")+"”")
 	elif f.mem.size(): lines.append("刚才   "+f.mem.back().result)
 	if f.mem and f.mem.back().key in b.apprentice.ACTIONS:

@@ -1,0 +1,7 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+MLX-Qwen3-4B-Instruct-2507-4bit t=147.933333333334 party=xiu question=你准备去哪儿？
+facts ["和旅人实地核对盐封织谱", "和旅人在沉书礁取回湿透的船员来信", "与旅人击退螯母"] archive=true delivered=true current=随旅人自由探索
+action=talk answer=随你去往未知的潮岸。 failure=
+reply and reload=true
+MLX 岫 ['talk'] {"action":"talk","say":"随你去往未知的潮岸。"} {'prompt_tokens': 566, 'completion_tokens': 18} seconds 0.806

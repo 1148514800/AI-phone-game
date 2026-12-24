@@ -1,0 +1,618 @@
+[
+  {
+    "case": 0,
+    "id": "lian",
+    "input": {
+      "name": "涟青",
+      "goal": "让盐船不再空返",
+      "traits": "先算退路，守信重诺",
+      "options": {
+        "agree": "应约同行勘灯 · 岫",
+        "reserve": "婉拒，保留原计划 · 岫"
+      },
+      "memories": [
+        "亲历 · 港口的孩子让我带一封家书",
+        "亲历 · 岫在浓雾中救了我和盐船"
+      ],
+      "status": {
+        "shore": true,
+        "life": 90,
+        "actual_partner": "",
+        "destination": "pool",
+        "route": [],
+        "职业": "行商",
+        "体力": 4,
+        "价值": {
+          "explore": 4,
+          "study": 3,
+          "trade": 10,
+          "care": 5
+        },
+        "处境": "平潮",
+        "盐栈余货": 3,
+        "食物": 2,
+        "盐贝": 4,
+        "灯铢": 0,
+        "随身盐": 0,
+        "技能": [
+          "连雷",
+          "风刃",
+          "退潮"
+        ],
+        "穿戴": {
+          "weapon": "",
+          "armor": "",
+          "charm": "lens"
+        },
+        "关系": {
+          "player": 2,
+          "xiu": 4,
+          "yan": 0,
+          "wan": 0
+        },
+        "与旅人结伴": false,
+        "任务": "考虑新行程",
+        "复盘": [],
+        "商议对象": "xiu",
+        "利弊评分": {
+          "agree": 19,
+          "reserve": 10
+        },
+        "同伴提议": "xiu",
+        "conversation": []
+      },
+      "kind": "field",
+      "protocol": 2,
+      "trigger": "journey",
+      "allowed": [
+        "agree",
+        "reserve",
+        "decline"
+      ]
+    },
+    "offline": {
+      "action": "agree",
+      "say": "愿意交换手里的拓印"
+    },
+    "local_us": 7
+  },
+  {
+    "case": 1,
+    "id": "lian",
+    "input": {
+      "name": "涟青",
+      "goal": "让盐船不再空返",
+      "traits": "先算退路，守信重诺",
+      "options": {
+        "agree": "应约同行勘灯 · 岫",
+        "reserve": "婉拒，保留原计划 · 岫"
+      },
+      "memories": [
+        "亲历 · 港口的孩子让我带一封家书",
+        "亲历 · 岫在浓雾中救了我和盐船"
+      ],
+      "status": {
+        "shore": true,
+        "life": 90,
+        "actual_partner": "",
+        "destination": "pool",
+        "route": [],
+        "职业": "行商",
+        "体力": 4,
+        "价值": {
+          "explore": 4,
+          "study": 3,
+          "trade": 10,
+          "care": 5
+        },
+        "处境": "平潮",
+        "盐栈余货": 3,
+        "食物": 2,
+        "盐贝": 4,
+        "灯铢": 0,
+        "随身盐": 1,
+        "技能": [
+          "连雷",
+          "风刃",
+          "退潮"
+        ],
+        "穿戴": {
+          "weapon": "",
+          "armor": "",
+          "charm": "lens"
+        },
+        "关系": {
+          "player": 2,
+          "xiu": 4,
+          "yan": 0,
+          "wan": 0
+        },
+        "与旅人结伴": false,
+        "任务": "考虑新行程",
+        "复盘": [],
+        "商议对象": "xiu",
+        "利弊评分": {
+          "agree": 19,
+          "reserve": 19
+        },
+        "同伴提议": "xiu",
+        "conversation": []
+      },
+      "kind": "field",
+      "protocol": 2,
+      "trigger": "journey",
+      "allowed": [
+        "agree",
+        "reserve",
+        "decline"
+      ]
+    },
+    "offline": {
+      "action": "agree",
+      "say": "愿意交换手里的拓印"
+    },
+    "local_us": 6
+  },
+  {
+    "case": 2,
+    "id": "lian",
+    "input": {
+      "name": "涟青",
+      "goal": "让盐船不再空返",
+      "traits": "先算退路，守信重诺",
+      "options": {
+        "agree": "应约同行勘灯 · 岫",
+        "reserve": "婉拒，保留原计划 · 岫"
+      },
+      "memories": [
+        "亲历 · 港口的孩子让我带一封家书",
+        "亲历 · 岫上次失约，害我误了交货"
+      ],
+      "status": {
+        "shore": true,
+        "life": 90,
+        "actual_partner": "",
+        "destination": "pool",
+        "route": [],
+        "职业": "行商",
+        "体力": 4,
+        "价值": {
+          "explore": 4,
+          "study": 3,
+          "trade": 10,
+          "care": 5
+        },
+        "处境": "平潮",
+        "盐栈余货": 3,
+        "食物": 2,
+        "盐贝": 4,
+        "灯铢": 0,
+        "随身盐": 0,
+        "技能": [
+          "连雷",
+          "风刃",
+          "退潮"
+        ],
+        "穿戴": {
+          "weapon": "",
+          "armor": "",
+          "charm": "lens"
+        },
+        "关系": {
+          "player": 2,
+          "xiu": -3,
+          "yan": 0,
+          "wan": 0
+        },
+        "与旅人结伴": false,
+        "任务": "考虑新行程",
+        "复盘": [],
+        "商议对象": "xiu",
+        "利弊评分": {
+          "agree": -2,
+          "reserve": 10
+        },
+        "同伴提议": "xiu",
+        "conversation": []
+      },
+      "kind": "field",
+      "protocol": 2,
+      "trigger": "journey",
+      "allowed": [
+        "agree",
+        "reserve",
+        "decline"
+      ]
+    },
+    "offline": {
+      "action": "reserve",
+      "say": "手边的事还没做完"
+    },
+    "local_us": 6
+  },
+  {
+    "case": 3,
+    "id": "lian",
+    "input": {
+      "name": "涟青",
+      "goal": "让盐船不再空返",
+      "traits": "先算退路，守信重诺",
+      "options": {
+        "agree": "应约同行勘灯 · 岫",
+        "reserve": "婉拒，保留原计划 · 岫"
+      },
+      "memories": [
+        "亲历 · 港口的孩子让我带一封家书",
+        "亲历 · 岫上次失约，害我误了交货"
+      ],
+      "status": {
+        "shore": true,
+        "life": 90,
+        "actual_partner": "",
+        "destination": "pool",
+        "route": [],
+        "职业": "行商",
+        "体力": 4,
+        "价值": {
+          "explore": 4,
+          "study": 3,
+          "trade": 10,
+          "care": 5
+        },
+        "处境": "平潮",
+        "盐栈余货": 3,
+        "食物": 2,
+        "盐贝": 4,
+        "灯铢": 0,
+        "随身盐": 1,
+        "技能": [
+          "连雷",
+          "风刃",
+          "退潮"
+        ],
+        "穿戴": {
+          "weapon": "",
+          "armor": "",
+          "charm": "lens"
+        },
+        "关系": {
+          "player": 2,
+          "xiu": -3,
+          "yan": 0,
+          "wan": 0
+        },
+        "与旅人结伴": false,
+        "任务": "考虑新行程",
+        "复盘": [],
+        "商议对象": "xiu",
+        "利弊评分": {
+          "agree": -2,
+          "reserve": 19
+        },
+        "同伴提议": "xiu",
+        "conversation": []
+      },
+      "kind": "field",
+      "protocol": 2,
+      "trigger": "journey",
+      "allowed": [
+        "agree",
+        "reserve",
+        "decline"
+      ]
+    },
+    "offline": {
+      "action": "reserve",
+      "say": "手边的事还没做完"
+    },
+    "local_us": 6
+  },
+  {
+    "case": 4,
+    "id": "lian",
+    "input": {
+      "name": "涟青",
+      "goal": "让盐船不再空返",
+      "traits": "先算退路，守信重诺",
+      "options": {
+        "agree": "应约同行勘灯 · 砚灯",
+        "reserve": "婉拒，保留原计划 · 砚灯"
+      },
+      "memories": [
+        "亲历 · 港口的孩子让我带一封家书",
+        "亲历 · 砚灯在浓雾中救了我和盐船"
+      ],
+      "status": {
+        "shore": true,
+        "life": 90,
+        "actual_partner": "",
+        "destination": "pool",
+        "route": [],
+        "职业": "行商",
+        "体力": 4,
+        "价值": {
+          "explore": 4,
+          "study": 3,
+          "trade": 10,
+          "care": 5
+        },
+        "处境": "平潮",
+        "盐栈余货": 3,
+        "食物": 2,
+        "盐贝": 4,
+        "灯铢": 0,
+        "随身盐": 0,
+        "技能": [
+          "连雷",
+          "风刃",
+          "退潮"
+        ],
+        "穿戴": {
+          "weapon": "",
+          "armor": "",
+          "charm": "lens"
+        },
+        "关系": {
+          "player": 2,
+          "xiu": 0,
+          "yan": 4,
+          "wan": 0
+        },
+        "与旅人结伴": false,
+        "任务": "考虑新行程",
+        "复盘": [],
+        "商议对象": "yan",
+        "利弊评分": {
+          "agree": 19,
+          "reserve": 10
+        },
+        "同伴提议": "yan",
+        "conversation": []
+      },
+      "kind": "field",
+      "protocol": 2,
+      "trigger": "journey",
+      "allowed": [
+        "agree",
+        "reserve",
+        "decline"
+      ]
+    },
+    "offline": {
+      "action": "agree",
+      "say": "愿意交换手里的拓印"
+    },
+    "local_us": 6
+  },
+  {
+    "case": 5,
+    "id": "lian",
+    "input": {
+      "name": "涟青",
+      "goal": "让盐船不再空返",
+      "traits": "先算退路，守信重诺",
+      "options": {
+        "agree": "应约同行勘灯 · 砚灯",
+        "reserve": "婉拒，保留原计划 · 砚灯"
+      },
+      "memories": [
+        "亲历 · 港口的孩子让我带一封家书",
+        "亲历 · 砚灯在浓雾中救了我和盐船"
+      ],
+      "status": {
+        "shore": true,
+        "life": 90,
+        "actual_partner": "",
+        "destination": "pool",
+        "route": [],
+        "职业": "行商",
+        "体力": 4,
+        "价值": {
+          "explore": 4,
+          "study": 3,
+          "trade": 10,
+          "care": 5
+        },
+        "处境": "平潮",
+        "盐栈余货": 3,
+        "食物": 2,
+        "盐贝": 4,
+        "灯铢": 0,
+        "随身盐": 1,
+        "技能": [
+          "连雷",
+          "风刃",
+          "退潮"
+        ],
+        "穿戴": {
+          "weapon": "",
+          "armor": "",
+          "charm": "lens"
+        },
+        "关系": {
+          "player": 2,
+          "xiu": 0,
+          "yan": 4,
+          "wan": 0
+        },
+        "与旅人结伴": false,
+        "任务": "考虑新行程",
+        "复盘": [],
+        "商议对象": "yan",
+        "利弊评分": {
+          "agree": 19,
+          "reserve": 19
+        },
+        "同伴提议": "yan",
+        "conversation": []
+      },
+      "kind": "field",
+      "protocol": 2,
+      "trigger": "journey",
+      "allowed": [
+        "agree",
+        "reserve",
+        "decline"
+      ]
+    },
+    "offline": {
+      "action": "agree",
+      "say": "愿意交换手里的拓印"
+    },
+    "local_us": 5
+  },
+  {
+    "case": 6,
+    "id": "lian",
+    "input": {
+      "name": "涟青",
+      "goal": "让盐船不再空返",
+      "traits": "先算退路，守信重诺",
+      "options": {
+        "agree": "应约同行勘灯 · 砚灯",
+        "reserve": "婉拒，保留原计划 · 砚灯"
+      },
+      "memories": [
+        "亲历 · 港口的孩子让我带一封家书",
+        "亲历 · 砚灯上次失约，害我误了交货"
+      ],
+      "status": {
+        "shore": true,
+        "life": 90,
+        "actual_partner": "",
+        "destination": "pool",
+        "route": [],
+        "职业": "行商",
+        "体力": 4,
+        "价值": {
+          "explore": 4,
+          "study": 3,
+          "trade": 10,
+          "care": 5
+        },
+        "处境": "平潮",
+        "盐栈余货": 3,
+        "食物": 2,
+        "盐贝": 4,
+        "灯铢": 0,
+        "随身盐": 0,
+        "技能": [
+          "连雷",
+          "风刃",
+          "退潮"
+        ],
+        "穿戴": {
+          "weapon": "",
+          "armor": "",
+          "charm": "lens"
+        },
+        "关系": {
+          "player": 2,
+          "xiu": 0,
+          "yan": -3,
+          "wan": 0
+        },
+        "与旅人结伴": false,
+        "任务": "考虑新行程",
+        "复盘": [],
+        "商议对象": "yan",
+        "利弊评分": {
+          "agree": -2,
+          "reserve": 10
+        },
+        "同伴提议": "yan",
+        "conversation": []
+      },
+      "kind": "field",
+      "protocol": 2,
+      "trigger": "journey",
+      "allowed": [
+        "agree",
+        "reserve",
+        "decline"
+      ]
+    },
+    "offline": {
+      "action": "reserve",
+      "say": "手边的事还没做完"
+    },
+    "local_us": 6
+  },
+  {
+    "case": 7,
+    "id": "lian",
+    "input": {
+      "name": "涟青",
+      "goal": "让盐船不再空返",
+      "traits": "先算退路，守信重诺",
+      "options": {
+        "agree": "应约同行勘灯 · 砚灯",
+        "reserve": "婉拒，保留原计划 · 砚灯"
+      },
+      "memories": [
+        "亲历 · 港口的孩子让我带一封家书",
+        "亲历 · 砚灯上次失约，害我误了交货"
+      ],
+      "status": {
+        "shore": true,
+        "life": 90,
+        "actual_partner": "",
+        "destination": "pool",
+        "route": [],
+        "职业": "行商",
+        "体力": 4,
+        "价值": {
+          "explore": 4,
+          "study": 3,
+          "trade": 10,
+          "care": 5
+        },
+        "处境": "平潮",
+        "盐栈余货": 3,
+        "食物": 2,
+        "盐贝": 4,
+        "灯铢": 0,
+        "随身盐": 1,
+        "技能": [
+          "连雷",
+          "风刃",
+          "退潮"
+        ],
+        "穿戴": {
+          "weapon": "",
+          "armor": "",
+          "charm": "lens"
+        },
+        "关系": {
+          "player": 2,
+          "xiu": 0,
+          "yan": -3,
+          "wan": 0
+        },
+        "与旅人结伴": false,
+        "任务": "考虑新行程",
+        "复盘": [],
+        "商议对象": "yan",
+        "利弊评分": {
+          "agree": -2,
+          "reserve": 19
+        },
+        "同伴提议": "yan",
+        "conversation": []
+      },
+      "kind": "field",
+      "protocol": 2,
+      "trigger": "journey",
+      "allowed": [
+        "agree",
+        "reserve",
+        "decline"
+      ]
+    },
+    "offline": {
+      "action": "reserve",
+      "say": "手边的事还没做完"
+    },
+    "local_us": 6
+  }
+]

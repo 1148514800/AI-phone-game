@@ -93,6 +93,75 @@ class GatewayTests(unittest.TestCase):
             self.assertEqual(r.status_code, 413)
         self.assertEqual(self.rows(), [])
 
+    def test_active_party_does_not_inherit_abandoned_solo_route(self):
+        captured = []
+        def backend(req):
+            captured.append(json.loads(json.loads(req.content)["messages"][-1]["content"]))
+            return cloud_reply(dict(action="talk", say="我和你同行。"))
+        past = ["旅人答应一同查访海底书房", "已实地核对织谱"]
+        state = {"shore": True, "与旅人结伴": True, "同行目的地": "随旅人自由探索",
+                 "destination": "cache", "route": ["loom"], "与旅人最近的经历": past}
+        ctx = dict(kind="chat", protocol=2, trigger="journey", name="岫", goal="找织谱", traits="独立",
+                   options={"talk":"交谈"}, allowed=["talk","decline"], memories=past,
+                   message="你准备去哪儿？", status=state)
+        with self.fixture(backend) as c:
+            self.assertEqual(query(c, actor_id="xiu", context=ctx).status_code, 200)
+        self.assertEqual(captured[0]["goal"], state["同行目的地"])
+        self.assertNotIn("destination", captured[0]["status"])
+        self.assertEqual(captured[0]["memories"], [past[1]])
+        self.assertEqual(captured[0]["status"]["长期愿望"], ctx["goal"])
+
+    def test_agent_program_contract(self):
+        inputs = Path(__file__).resolve().parents[1] / "evidence/phase53/inputs.json"
+        ctx = json.loads(inputs.read_text(encoding="utf-8"))[0]["input"]
+        sent = []
+
+        def backend(req):
+            messages = json.loads(req.content)["messages"]
+            sent.append(json.loads(messages[-1]["content"]))
+            return cloud_reply(dict(goal="找回失落的织谱", steps=["copy", "north", "study"]))
+
+        with self.fixture(backend) as c:
+            self.assertEqual(query(c, actor_id="yan", context=ctx).status_code, 422)
+            for bad in [dict(ctx, kind="chat"), dict(ctx, status=dict(ctx["status"], tools={})),
+                        dict(ctx, options={"mint":"造钱"}, allowed=["mint","decline"])]:
+                self.assertEqual(query(c, actor_id="xiu", context=bad).status_code, 422)
+            ok = query(c, actor_id="xiu", context=ctx)
+            self.assertEqual(ok.status_code, 200, ok.text)
+            self.assertEqual(ok.json()["action"], "compose")
+            self.assertEqual(ok.json()["steps"], ["copy", "north", "study"])
+            self.assertEqual(sent[0]["可用工具"], ctx["status"]["tools"])
+            self.assertNotIn("offline", sent[0])
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(len(self.rows()), 1)
+
+    def test_agent_malformed_charged_once(self):
+        inputs = Path(__file__).resolve().parents[1] / "evidence/phase53/inputs.json"
+        ctx = json.loads(inputs.read_text(encoding="utf-8"))[0]["input"]
+        invalid = [
+            '{"goal":"去看海","steps":["copy"],"steps":["sell"]}',
+            '{"goal":"去看海","steps":["copy","copy"]}',
+            '{"goal":"去看海","steps":["sell"],"money":1}',
+            '{"goal":"去看海","steps":["join_player"]}',
+            '{"goal":"去看海","steps":[null]}',
+            '{"goal":"去看海","steps":["feed","rest","salt","sell","north","copy"]}',
+            '{"goal":"sk-secret 出海","steps":[]}',
+            '{"goal":"任务完成","steps":["copy"]}',
+        ]
+
+        def backend(_):
+            result = cloud_reply().json()
+            result["choices"][0]["message"]["content"] = invalid.pop()
+            return httpx.Response(200, json=result)
+
+        with self.fixture(backend) as c:
+            for i in range(len(invalid)):
+                r = query(c, actor_id="xiu", context=ctx, request_id="invalid"+str(i))
+                self.assertEqual(r.status_code, 502, r.text)
+            self.assertFalse(invalid)
+        self.assertEqual(len(self.rows()), 8)
+        self.assertTrue(all(r["charge_nusd"] > 0 for r in self.rows()))
+
     def test_cloud_contract_and_usage(self):
         def upstream(req):
             self.assertEqual(req.headers["authorization"], "Bearer fake-key")

@@ -38,7 +38,7 @@ static func valid(s):
 	for id in s.folk:
 		var c=s.careers.get(id)
 		if not c is Dictionary or c.size()!=7 or c.get("focus") not in NAMES: return false
-		if c.get("source") not in ["本地","云端","模拟"]: return false
+		if c.get("source") not in ["本地","云端","本机模型","模拟"]: return false
 		for key in ["since","due","bid_at"]:
 			if typeof(c.get(key)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(c[key]) or c[key]<0: return false
 		if c.since>s.clock or c.due<c.since: return false
@@ -84,6 +84,7 @@ func orders(g):
 	return rows
 
 func idle(g,id):
+	if g.s.folk[id].get("mind",{}).get("mode","")!="": return false
 	if id in g.People.R.ISLAND and g.s.clock<g.s.folk[id].at and g.s.folk[id].trips==0: return false
 	var f=g.s.folk[id]
 	var a=g.guild.actor(g.s,id)

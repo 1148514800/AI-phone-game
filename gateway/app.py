@@ -13,6 +13,10 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 import httpx
+if __package__:
+    from . import agent53
+else:
+    import agent53
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
@@ -75,6 +79,13 @@ class Query(BaseModel):
                     or len(ctx.allowed) != len(ctx.options) + 1
                     or set(ctx.allowed) != set(ctx.options) | {"decline"}):
                 raise ValueError("journey identity or actions changed")
+            if ctx.status.get("agent53") is True:
+                tools = ctx.status.get("tools")
+                if (ctx.kind not in ("plan","field") or set(ctx.options) != {"compose"}
+                        or not isinstance(tools, dict) or not 1 <= len(tools) <= 16
+                        or any(not re.fullmatch(r"[a-z][a-z0-9_]{0,31}", k)
+                               or not isinstance(v, str) or not 1 <= len(v) <= 240 for k,v in tools.items())):
+                    raise ValueError("invalid tool manifest")
             if ctx.kind == "chat":
                 if not ctx.message.strip() or "talk" not in ctx.options:
                     raise ValueError("dialogue requires a question and a speech-only choice")
@@ -130,26 +141,48 @@ def messages(ctx):
     if not isinstance(ctx, JourneyContext):
         system, content = SYSTEM, ctx.model_dump_json(exclude_unset=True)
     else:
+        if ctx.status.get("agent53") is True:
+            return agent53.messages(ctx)
         if ctx.status.get("shore") is True:
             if ctx.kind == "field":
-                # Keep the actual alternatives and their estimated value together.
                 state = dict(ctx.status)
-                scores = state.pop("利弊评分", {})
-                if not isinstance(scores, dict):
-                    scores = {}
-                def benefit(k):
-                    value = scores.get(k)
-                    return value if type(value) is int and -200 <= value <= 200 else 0
-                choices = sorted(ctx.options, key=lambda k: -benefit(k))
+                state.pop("利弊评分", None)
+                if state.get("同伴提议") and "reserve" in ctx.options:
+                    peer = state["同伴提议"]
+                    state["邀约条件"] = {
+                        "邀请者": CAST.get(peer) if isinstance(peer, str) else "",
+                        "共勘": "两人改道去双灯，耗两点体力，能相互照应、共享拓印，可能错过卖盐时机。",
+                        "独行": "保留自己的行程和卖盐机会，独自探礁要自行应对海雾。",
+                        "选择依据": "回想与这个人上次合作是否可靠。比较两种方案的具体得失和手头任务，再答复。",
+                    }
                 data = {"name": ctx.name, "traits": ctx.traits, "status": state, "memories": ctx.memories,
-                        "goal": ctx.goal, "options": {k: ctx.options[k] for k in choices}}
+                        "allowed": ctx.allowed,
+                        "goal": ctx.goal, "options": ctx.options}
                 return [{"role": "system", "content": JOURNEY_SYSTEM +
-                         "结合亲历、复盘与当前目标权衡候选计划。options按本人的价值取向和处境排序，仍可自主选择。"
-                         "遇到同伴邀请可同意或另作安排。只填所选计划的英文代号，用第一人称说具体打算和理由。"},
+                         "结合亲历、复盘与当前目标权衡候选计划。选项没有优先顺序。"
+                         "收到同伴邀请时根据体力、信任和手上货物决定。say 和 action 的意图必须一致。"},
                         {"role": "user", "content": json.dumps(data, ensure_ascii=False, separators=(",", ":"))}]
-            instruction = ("你是卖方，旅人是买方。先看message，按实际问题和记忆回答。闲聊选talk；愿意同行选sail_with，改邀书房选suggest；愿卖一份行粮选ration。只允许options内行为，也可拒绝。"
-                           if ctx.kind == "chat" else
-                           "先回顾复盘，再依性格和当前所需权衡利弊评分（越高越有利），可另做选择。收到同伴提议时独立答复。说出决定和理由。")
+            instruction = "结合记忆回答 message。根据当前处境决定是否接受，不能替旅人行动。只用 options 中的动作或 decline。"
+            if ctx.status.get("与旅人结伴"):
+                instruction += "你已和旅人结伴。过去的地点与长远目标都不是当前行程。对下一步的问题，以现在的同行约定为准。"
+                if ctx.status.get("同行目的地"):
+                    # The island itinerary is suspended while following the player.
+                    state = dict(ctx.status)
+                    state.pop("route", None)
+                    state.pop("destination", None)
+                    state.pop("任务", None)
+                    state["长期愿望"] = ctx.goal
+                    def current(line):
+                        return not (isinstance(line, str) and "旅人答应一同查访" in line)
+                    history = state.get("与旅人最近的经历")
+                    if isinstance(history, list):
+                        state["与旅人最近的经历"] = list(filter(current, history))
+                    ctx = ctx.model_copy(update={"goal": state["同行目的地"], "status": state,
+                                                "memories": list(filter(current, ctx.memories))})
+            if "talk" in ctx.options:
+                instruction += "闲聊、回忆和询问打算时选 talk。"
+            if "ration" in ctx.options:
+                instruction += "旅人是买方。愿意卖出行粮时选 ration。"
             return [{"role": "system", "content": JOURNEY_SYSTEM + instruction +
                      '回复格式 {"action":"选项英文代号","say":"你的回答"}。禁止任何多余字段。'},
                     {"role": "user", "content": ctx.model_dump_json(exclude_unset=True)}]
@@ -233,10 +266,12 @@ class ModelError(ValueError):
     pass
 
 
-def parse_choice(reply, allowed):
+def parse_choice(reply, allowed, ctx=None):
     choice = reply["choices"][0]
     if choice["finish_reason"] != "stop":
         raise ModelError("model_truncated" if choice["finish_reason"] == "length" else "model_format")
+    if isinstance(ctx, JourneyContext) and ctx.status.get("agent53") is True:
+        return agent53.decode(choice["message"]["content"], ctx.status["tools"], safe_line)
     p = Proposal.model_validate_json(choice["message"]["content"])
     if p.action not in allowed:
         raise ModelError("model_action")
@@ -260,6 +295,8 @@ MOCK = {
 
 def mock_choice(ctx):
     if isinstance(ctx, JourneyContext):
+        if ctx.status.get("agent53") is True:
+            return {"action": "decline", "say": "模拟连接不生成自主计划。"}
         if ctx.kind == "chat":
             return {"action": "talk", "say": "我听见了，先说说你的打算吧。"}
         # Last listed legal alternative makes it possible to test non-default routes.
@@ -426,7 +463,7 @@ async def run_plan(cfg, db, client, name, limits, q, start):
                 if usage.completion == 0:
                     raise ValueError("empty completion")
                 code = "model_format"
-                answer = parse_choice(reply, q.context.allowed)
+                answer = parse_choice(reply, q.context.allowed, q.context)
                 if cfg.key in answer["say"] or limits.token.get_secret_value() in answer["say"]:
                     raise ModelError("model_text")
             else:
@@ -513,7 +550,7 @@ def create_app(env=None, *, transport=None):
             raise HTTPException(422, "invalid nonce")
         return {"protocol": 2, "nonce": nonce, "mode": "cloud" if cfg.cloud else "mock",
                 "actions": list(MOCK), "journey": list(CAST), "model": model,
-                "journey_kinds": list(JOURNEY_TASK)}
+                "journey_kinds": list(JOURNEY_TASK), "agent53": cfg.cloud}
 
     @app.post("/v1/plan")
     async def plan(request: Request):

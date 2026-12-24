@@ -67,5 +67,11 @@ static func copy(g,id):
 		var i=int(op.right(1))
 		var a=g.People.island(s,i)
 		var t=F.CREW[i]
+		var f=s.folk[a.identity]
+		if g.Agent.invitation(g,a.identity):
+			var site=C.SITES[f.mind.outing][1]
+			return [t[0]+"   /   一封邀约",["我想去"+site+"核对一份旧拓印。","愿意陪我去一趟吗？也许还能补上潮汐志的缺页。","到达后一起清理附近威胁，查对灯纹或织谱。","拒绝后我也会自己继续。"],[CLOSE,["答应同行","sea_yes"+str(i),1],["改日再约","sea_no"+str(i)]]]
+		if f.mind.mode=="shore":
+			return [t[0]+"   /   "+a.job,[f.mind.goal,"接下来 · "+g.Agent.describe(g,a.identity,f.mind.todo).left(32),"最近 · "+(f.mind.past.back() if f.mind.past else "还在摸索"),"体力 %d   ·   盐贝 %d   ·   月盐 %d"%[a.effort,f.shells,a.salt]],[CLOSE,["商量同行","folk_"+a.identity,1]]+([["分一份干粮","sea_friend",1]] if s.food>0 else [])]
 		return [t[0]+"   /   "+a.job,[t[5],"我想"+t[2]+"。",("上回，"+a.memory[0]+"。" if a.memory else "等我跑完这一趟，再来跟你讲。"),"正往"+C.SITES[a.dest][1]+"   ·   一同歇脚 %d 次"%a.bond],[CLOSE,["商量同行","folk_"+a.identity,1]]+([["分一份干粮","sea_friend",1]] if s.food>0 else [])]
 	return ["潮声",[],[CLOSE]]

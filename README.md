@@ -1,8 +1,14 @@
 # 山外旅人 · 潮绫群岛
 
-Phase 5.2 · 0.5.2 · Android 横屏 · 2D 正式线 codex/phase-5.2 与 3D 实验线 codex/phase-5.2-3d
+Phase 5.3 · 0.5.3 · Android 横屏 · 2D 正式线 `codex/phase-5.3`
 
-[开发与验收报告](docs/phase52-report.md) · [实测记录](evidence/phase52/) · [Android 构建](docs/android.md) · [网关部署](docs/gateway41.md) · [素材登记](docs/ninja.md) · [5.0 潮绫群岛](docs/phase50-report.md)
+[开发与验收](docs/phase53-report.md) · [模型对照](docs/models53.md) · [人物计划与存档](docs/agent53.md) · [实测记录](evidence/phase53/) · [Android 构建](docs/android.md) · [网关部署](docs/gateway41.md) · [素材登记](docs/ninja.md) · [5.2 记录](docs/phase52-report.md)
+
+## 潮汐志上的空白
+
+白帆渡有人正赶往海底书房，有人想去灯龛比对拓印。看见邀约时靠近对方，点右下角的人名。答应同行后，跟着海图箭头走到约定地点，在同伴身边清掉附近的威胁。选择「改日再约」也能继续自己的旅程。公会中能查看同伴的去向。
+
+单机默认使用离线规则。真实模型可在「暂停 → 伙伴连接」接入。5.3 使用新版网关协商组合计划能力，保留旧网关的单项提议。官方 2D 安装包中没有模型权重或云端密钥。3D 实验停留在 5.2 分支。
 
 ## 白帆来信
 
@@ -28,7 +34,7 @@ Phase 5.2 · 0.5.2 · Android 横屏 · 2D 正式线 codex/phase-5.2 与 3D 实�
 
 新旅程可直接跳过引导。已经在路上的旅人可以从暂停菜单「重温序章与引导」，在独立练习中体验开头。退出后回到原旅程，不会带回练习奖励。主线、月弦遗迹、行商、队友与行会仍可自由探索。
 
-本地交付在 `dist/Phase5.2`。源码包不附 APK 或录像。单机可离线游玩，真实模型需配置可信的 HTTPS 游戏网关。
+本地交付在 `dist/Phase5.3`。源码包不附 APK 或录像。单机可离线游玩，真实模型需配置可信的 HTTPS 游戏网关。
 
 ## 工程
 

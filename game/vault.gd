@@ -141,7 +141,9 @@ func validate_people(d):
 	for id in d.folk:
 		if id not in preload("res://registry.gd").IDS: return false
 		var f=d.folk.get(id)
-		if not f is Dictionary or not f.has_all(["actor","jobs","mission","at","revision","mem","known","bag","trust","trips","xp","tool","rations","coin","last","origin","phrase","mate","work","stuck","lost"]): return false
+		if not f is Dictionary or not preload("res://agent53.gd").valid(f) or not f.has_all(["actor","jobs","mission","at","revision","mem","known","bag","trust","trips","xp","tool","rations","coin","last","origin","phrase","mate","work","stuck","lost"]): return false
+		for queued in f.get("mind",{}).get("todo",[]):
+			if f.mind.mode=="guild" and queued not in Apprentice.ACTIONS and queued not in East.MISSIONS and queued not in ["sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		if f.mission not in Apprentice.ACTIONS and f.mission not in East.MISSIONS and f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		if not f.trust is Dictionary or not f.mate in ["","shi","mi"]: return false
 		for k in ["mem","known","bag","jobs"]:

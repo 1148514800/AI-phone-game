@@ -1,0 +1,423 @@
+extends RefCounted
+# Capabilities, never rewards or coordinates, cross the language boundary.
+const R=preload("res://registry.gd")
+const C=preload("res://coast.gd")
+const SITE={"north":"second","south":"first","copy":"cache","study":"loom","salt":"pool","sell":"trade","rest":"well","feed":"well","consult":"port","observe":"port"}
+const TOOLS={"north":"拓北灯刻度，耗1体力","south":"拓南灯灯芯，耗1体力","copy":"取书房织谱，耗1体力","study":"在祭织屋研究，需至少两种拓印","salt":"采月盐，需空手，耗1体力","sell":"去盐栈售盐，需持盐且有周转金","rest":"米汤摊恢复至4体力","feed":"在米汤摊为缺粮户送餐，需1盐贝","consult":"邀请另一位岛民共勘，仅限末步","observe":"去渡口调查盐栈库存与天气"}
+const CLUES={"north":"双潮刻度","south":"空心灯芯","copy":"盐封织谱"}
+const LABEL={"north":"拓北灯","south":"拓南灯","copy":"取织谱","study":"研潮纹","salt":"采盐","sell":"运盐","rest":"休息","feed":"助织户","consult":"约共勘","observe":"访渡口"}
+const MAX_STEPS=5
+
+static func init(g):
+	for id in g.s.folk:
+		var f=g.s.folk[id]
+		if not f.has("mind"):
+			f.mind={"version":0,"goal":"","mode":"","todo":[],"past":[],"failed":0,"completed":0,
+				"blocked":0.0,"last":"","step_at":0.0,"offers":0,"invited":0.0,"outing":"","trail":"",
+				"attempts":0,"lessons":{},"cloud_errors":0,"retry_at":0.0,"started":0,"source":"","confirmed":false,"heard":{}}
+
+static func valid(f):
+	if not f.has("mind"): return true
+	var m=f.mind
+	if not m is Dictionary or m.get("mode") not in ["","shore","guild"]: return false
+	for k in ["version","failed","completed","attempts","offers","cloud_errors","started"]:
+		if not m.get(k) is int or m[k]<0: return false
+	for k in ["step_at","blocked","retry_at","invited"]:
+		if not m.get(k) is float or not is_finite(m[k]): return false
+	for k in ["goal","last","outing","trail","source"]:
+		if not m.get(k) is String or m[k].length()>120: return false
+	if not m.get("confirmed") is bool or not m.get("heard") is Dictionary: return false
+	for clue in m.heard:
+		if not clue in CLUES.values() or not m.heard[clue] in R.ISLAND or not clue in f.get("shore",{}).get("clues",[]): return false
+	if not m.get("todo") is Array or m.todo.size()>MAX_STEPS or not m.get("past") is Array or m.past.size()>6: return false
+	if not m.get("lessons") is Dictionary or not m.past.all(func(x):return x is String and x.length()<=120): return false
+	for k in m.lessons:
+		if not k in TOOLS or not m.lessons[k] is int or m.lessons[k]<0: return false
+	for k in m.todo:
+		if not k is String or k.length()>32 or m.todo.count(k)>1: return false
+	if m.outing not in ["","cache","first","second"] or m.trail not in ["","cache","first","second"]: return false
+	if m.mode=="shore":
+		if not f.get("shore") is Dictionary or f.shore.get("aim")!="compose" or not m.todo or not m.todo.all(func(k):return k in SITE): return false
+		if SITE[m.todo[0]]!=f.shore.get("dest"): return false
+	elif f.has("shore") and (not f.shore is Dictionary or f.shore.get("aim")=="compose" or m.mode=="guild"): return false
+	if m.mode!="" and (m.goal.length()<2 or m.goal.length()>64 or m.version==0): return false
+	return m.mode!="" or m.todo.is_empty()
+
+static func recall(f):
+	var rows=f.mem.duplicate()
+	rows.sort_custom(func(x,y):
+		var a=x.weight*3+int(x.key in ["replan","pact","help","expedition","lost"])*5+int(x.serial>f.mem.back().serial-12)*4
+		var b=y.weight*3+int(y.key in ["replan","pact","help","expedition","lost"])*5+int(y.serial>f.mem.back().serial-12)*4
+		return a>b if a!=b else x.serial>y.serial)
+	return rows.slice(0,4).map(func(e):return str(e.source)+" · "+str(e.result).left(58))
+
+static func tools(g,id):
+	var out=TOOLS.duplicate()
+	if g.council.Intents.peer(g,id)=="" or g.s.folk[id].shore.until>g.s.clock: out.erase("consult")
+	return out
+
+static func context(g,id,kind,data):
+	if data.is_empty() or kind=="chat": return data
+	var f=g.s.folk[id]
+	var m=f.mind
+	if g.s.clock<m.retry_at or m.mode!="": return data
+	var actions={}
+	var state={"agent53":true,"version":m.version,"经历复盘":m.past.slice(-3),"价值":R.VALUES[id],
+		"关系":f.trust.duplicate(),"生命":g.guild.actor(g.s,id).hp,"长期方向":g.council.vocation.focus(g,id),
+		"行粮":f.rations,"法术":f.study.skills.map(func(k):return g.study.NAMES[k])}
+	if kind=="field" and data.status.get("shore",false) and f.shore.offer=="" and f.shore.partner=="":
+		var a=f.shore
+		var c=g.s.sea
+		actions=tools(g,id)
+		state.merge({"shore":true,"所在":g.map.area(f.actor.pos),"体力":a.effort,"拓印":a.clues.duplicate(),"职业":a.job,
+			"随身盐":a.salt,"盐贝":f.shells,"盐栈库存":c.stock,"周转金":c.shell_bank,
+			"天气":g.sea.Folk.WEATHER[g.sea.Folk.weather(g.s)],"缺粮户":c.homes.filter(func(h):return h.store<3).size()})
+		if m.heard: state["其中为转述，待实地核对"]=m.heard.duplicate()
+		if g.s.clock-c.news_at<42: state["潮报（传闻）"]=c.headline
+	elif kind=="plan" and not f.has("shore"):
+		var opts=g.guild.options(g,id)
+		for k in opts:
+			if data.options.has(k) and actions.size()<10: actions[k]=opts[k]
+		state.merge({"所在":g.map.area(g.guild.actor(g.s,id).pos),"铜钱":f.coin,"药草":g.s.market.herbs,"足迹":f.known.slice(-5)})
+	else: return data
+	if not actions: return data
+	state.tools=actions
+	return {"name":R.CAST[id],"goal":R.PEOPLE[id][2],"traits":R.PEOPLE[id][3],"status":state,
+		"options":{"compose":"自主规划"},"revision":data.revision,"memories":recall(f)}
+
+static func feasible(g,id,steps):
+	if not steps is Array or steps.is_empty() or steps.size()>MAX_STEPS: return false
+	var f=g.s.folk[id]
+	var a=f.shore
+	var salt=a.salt
+	var funds=f.shells
+	var stamina=a.effort
+	var clues=a.clues.duplicate()
+	for k in steps:
+		if not k is String or not k in TOOLS or steps.count(k)!=1: return false
+		if k=="rest":
+			stamina=4
+			funds=maxi(0,funds-1)
+		if k=="salt":
+			if salt>0: return false
+			salt=2 if g.s.reach.flow!="" or g.s.sea.ending=="fleet" or R.VALUES[id].trade>=8 else 1
+		if k in CLUES or k=="salt":
+			if stamina<=0: return false
+			stamina-=1
+		if k in CLUES and CLUES[k] not in clues: clues.append(CLUES[k])
+		if k=="study" and clues.size()<2: return false
+		if k=="sell":
+			var pay=salt+int(g.sea.Folk.weather(g.s)==3)
+			if salt<=0 or g.s.sea.shell_bank<pay: return false
+			funds+=pay
+			salt=0
+		if k=="feed":
+			if funds<=0 or not g.s.sea.homes.any(func(h):return h.store<6): return false
+			funds-=1
+		if k=="consult" and (a.until>g.s.clock or steps.back()!=k or g.council.Intents.peer(g,id)==""): return false
+	return true
+
+static func trace(f,line):
+	var m=f.mind
+	m.past.append(line.left(120))
+	if m.past.size()>6: m.past.pop_front()
+
+static func describe(g,id,steps):
+	return " → ".join(steps.map(func(k):return LABEL.get(k,g.guild.ROUTES.get(k,k))))
+
+static func begin(g,id,goal,steps,source):
+	var f=g.s.folk[id]
+	var m=f.mind
+	if m.mode!="" or g.s.clock<m.blocked or not goal is String or goal.strip_edges().length()<2 or goal.length()>64: return false
+	if not steps is Array or not steps or steps.size()>MAX_STEPS: return false
+	var island=f.has("shore")
+	if island:
+		if not g.People.on_duty(g,id,true) or g.s.clock>=f.at or f.shore.aim!="" or f.shore.offer!="" or f.shore.partner!="" or not feasible(g,id,steps): return false
+	else:
+		var c=g.guild.context(g,id)
+		if c.is_empty(): return false
+		for k in steps:
+			if not k is String or k not in c.options or steps.count(k)>1: return false
+	var old=g.s.duplicate(true) if source!="本地" or not island else {}
+	var line="我打算"+describe(g,id,steps)+"。"
+	g.guild.pending.erase(id)
+	m.version+=1
+	m.todo=steps.duplicate()
+	m.goal=goal
+	m.source=source
+	m.started+=1
+	m.mode="shore" if island else "guild"
+	m.step_at=g.s.clock
+	m.confirmed=false
+	m.cloud_errors=0
+	if island:
+		var a=f.shore
+		a.dest=SITE[m.todo.front()]
+		a.aim="compose"
+		a.steps=[]
+		a.why=goal
+		a.wait=g.s.clock+.45
+		a.plans+=1
+		f.revision+=1
+		f.agenda+=1
+	else:
+		var k=m.todo.pop_front()
+		if not g.guild.accept(g,id,k,line,source,false):
+			g.s=old
+			g.guild.refresh(g)
+			return false
+		m.last=k
+	g.guild.remember(g,id,"purpose",goal+" · "+line)
+	if source!="本地":
+		g.council.log_choice(g,id,"field" if island else "plan","compose",source,line)
+		if not g.save():
+			g.s=old
+			g.guild.refresh(g)
+			return false
+		g.council.broadcast(g,id,"field" if island else "plan","compose",source,line)
+	g.save_next=true
+	return true
+
+static func finish(g,id,error=""):
+	var f=g.s.folk[id]
+	var m=f.mind
+	if m.mode=="": return
+	if m.mode=="shore" and f.shore.aim=="compose":
+		f.shore.aim=""
+		f.shore.steps=[]
+		f.shore.review=g.s.clock
+		f.shore.wait=g.s.clock+2.2
+	m.mode=""
+	m.todo=[]
+	m.version+=1
+	f.revision+=1
+	var line=m.goal.left(40)
+	if error!="":
+		m.failed+=1
+		m.attempts=mini(3,m.attempts+1)
+		m.blocked=g.s.clock+(55.0 if m.attempts>=2 else 1.0)
+		line+=" · 改道，"+error
+	else:
+		m.completed+=1
+		m.attempts=0
+		line+=" · 行程结束"
+	trace(f,line)
+	g.guild.remember(g,id,"replan" if error!="" else "review",line)
+	g.save_next=true
+
+static func delivered(g,f):
+	# A courier or team can replace f.mission during rest. Record the actual
+	# successful handoff now while the corresponding job is still present.
+	var m=f.mind
+	if m.mode!="guild" or m.confirmed or f.mission!=m.last or not f.jobs: return
+	var receipt={"remedy":"remedy","sleep":"sleep","supplies":"cook"}.get(m.last,"east_home" if m.last in g.guild.roam.MISSIONS else "report")
+	if f.jobs[0]!=receipt: return
+	m.confirmed=true
+	trace(f,"已完成"+g.guild.LABEL.get(m.last,m.last)+" · "+str(f.trips)+"次返程")
+
+static func resume_guild(g,id):
+	var f=g.s.folk[id]
+	var m=f.mind
+	if m.mode!="guild": return false
+	if not m.confirmed:
+		finish(g,id,"上一站未能完成")
+		return false
+	if m.todo.is_empty():
+		finish(g,id)
+		return false
+	var k=m.todo.front()
+	if not g.guild.context(g,id).get("options",{}).has(k) or not g.guild.accept(g,id,k,m.goal,m.source,false):
+		finish(g,id,"下一站条件已改变")
+		return false
+	m.last=m.todo.pop_front()
+	m.confirmed=false
+	m.step_at=g.s.clock
+	m.version+=1
+	return true
+
+# Forward construction using current needs. A delivery can finance a meal or
+# investigation. New information invalidates the suffix, never the receipts.
+static func local(g,id):
+	var s=g.s
+	var f=s.folk[id]
+	var a=f.shore
+	var m=f.mind
+	var v=R.VALUES[id]
+	var seq=[]
+	var clues=a.clues.duplicate()
+	var energy=a.effort
+	var income=f.shells
+	var salt=a.salt
+	var needs=s.sea.homes.any(func(h):return h.store<3)
+	var aims={"salt":"给盐栈补货","sell":"把盐换成生活费","feed":"让缺粮的织户有饭吃","study":"复原退潮术","copy":"找回失落的织谱","north":"研究北灯","south":"研究南灯","rest":"补充体力","observe":"探听行情","consult":"找人一起查灯"}
+	var goal=""
+	for i in 4:
+		var scores={"observe":2}
+		if energy<=0 or (i==0 and f.actor.hp<40): scores.rest=65
+		if salt>0 and s.sea.shell_bank>=salt+1: scores.sell=52
+		if energy>0:
+			if salt==0 and not seq.has("sell") and s.sea.shell_bank>=3:
+				scores.salt=v.trade*2+int(s.sea.stock<5)*7+int(income==0)*22
+			for k in CLUES:
+				scores[k]=(v.explore*2 if k=="copy" else v.study*2)+int(CLUES[k] not in clues)*13
+				if CLUES[k] in clues: scores[k]-=8
+				if m.heard.has(CLUES[k]): scores[k]+=10+int(v.explore>=8)*5
+				if "tide" not in f.study.skills and energy<3 and g.sea.Folk.weather(s)==2: scores[k]-=26
+		if income>0 and needs: scores.feed=v.care*2+9
+		if clues.size()>=2: scores.study=v.study*2+int(not "tide" in f.study.skills)*16
+		if s.clock>=a.until and g.council.Intents.peer(g,id)!="": scores.consult=v.study+v.explore+f.trust.values().count(3)
+		for k in scores:
+			scores[k]-=mini(9,m.lessons.get(k,0))
+			if k==m.last: scores[k]-=7
+			if m.attempts and k==m.last: scores[k]-=22
+		for k in seq: scores.erase(k)
+		if scores.is_empty(): break
+		var key=str(g.council.Intents.favorite(scores))
+		if i>0 and scores[key]<10: break
+		if not feasible(g,id,seq+[key]): break
+		seq.append(key)
+		if goal=="" or goal==aims.rest or goal==aims.salt and key=="sell" or key=="feed" and v.care>=8 or key=="study" and v.study>=8: goal=aims[key]
+		if key=="consult" or key=="observe": break
+		if key=="rest":
+			energy=4
+			income=maxi(0,income-1)
+		if key in CLUES or key=="salt": energy-=1
+		if key in CLUES and CLUES[key] not in clues: clues.append(CLUES[key])
+		if key=="salt": salt=1
+		if key=="sell":
+			income+=salt
+			salt=0
+		if key=="feed": income-=1
+	return {"goal":goal,"steps":seq}
+
+static func progress(g,id,elapsed):
+	var s=g.s
+	var f=s.folk[id]
+	var m=f.mind
+	var a=f.shore
+	var k=m.todo.front()
+	if s.clock-m.step_at>55 or (f.actor.hp<32 and k!="rest"):
+		finish(g,id,"路线中断或负伤，先休整")
+		return
+	if k in CLUES and s.sea.spawn and f.actor.pos.y<=106 and g.guild.battle(g,id,elapsed): return
+	if not g.sea.folk.step(g,f,elapsed): return
+	if not feasible(g,id,[k]):
+		m.last=k
+		finish(g,id,LABEL[k]+"条件已变化，保留手里的货物与拓印")
+		return
+	var had=f.shells
+	var stock=0
+	if k=="feed":
+		for h in s.sea.homes: stock+=h.store
+	var detail=LABEL[k]
+	if k=="observe":
+		detail="渡口查到余盐%d包，%s"%[s.sea.stock,g.sea.Folk.WEATHER[g.sea.Folk.weather(s)]]
+	if k=="consult":
+		var sent=g.council.Intents.change(g,id,"tandem","找熟悉潮纹的同伴互校")
+		if sent:
+			m.last=k
+			m.lessons[k]=m.lessons.get(k,0)+1
+			trace(f,"已邀"+R.CAST[a.partner]+"，等候回应")
+		finish(g,id,"" if sent else "没有找到空闲的同伴")
+		return
+	g.sea.folk.arrive(g,id,k)
+	if m.mode!="shore": return
+	if k=="feed":
+		for h in s.sea.homes: stock-=h.store
+		if stock>=0 or f.shells!=had-1:
+			finish(g,id,"没有送达织户")
+			return
+	if k=="sell":
+		if a.salt or f.shells<=had and s.sea.crew.find(id) not in s.sea.club:
+			finish(g,id,"未收到货款")
+			return
+		detail="运盐后持有%d贝"%f.shells
+	if k=="salt" and not a.salt or k=="study" and not "tide" in f.study.skills or k in CLUES and not CLUES[k] in a.clues:
+		finish(g,id,"未能验证"+detail)
+		return
+	m.lessons[k]=m.lessons.get(k,0)+1
+	m.last=m.todo.pop_front()
+	m.step_at=s.clock
+	m.version+=1
+	f.revision+=1
+	trace(f,detail+" · 体力%d，盐%d包，%d贝"%[a.effort,a.salt,f.shells])
+	for peer in s.sea.crew:
+		if peer!=id: g.sea.folk.meet(g,id,peer)
+	if m.todo: a.dest=SITE[m.todo[0]]
+	else: finish(g,id)
+	g.save_next=true
+
+static func career(f,id):
+	var v=R.VALUES[id]
+	var n=f.mind.lessons
+	var scores={"领航员":v.explore+mini(12,n.get("copy",0)*2),"盐栈掌柜":v.trade+mini(12,n.get("sell",0)*2),
+		"教习":v.study+mini(12,n.get("study",0)*2),"守灯师":v.care+mini(12,n.get("feed",0)*2)}
+	if f.shells<=1: scores["盐栈掌柜"]+=4
+	if "tide" in f.study.skills and "tide" in f.study.notes: scores["教习"]+=3
+	var best=f.shore.job
+	for role in scores:
+		if scores[role]>scores.get(best,-1)+int(best in scores): best=role
+	return best
+
+static func invitation(g,id):
+	var f=g.s.folk[id]
+	var m=f.mind
+	if not g.guild.can_join(g,id) or not g.People.on_duty(g,id): return false
+	if f.trust.get("player",0)<0 or f.shore.partner!="" or f.shore.offer!="" or f.actor.hp<45: return false
+	if m.outing!="" and m.invited>g.s.clock and m.outing==f.shore.dest: return true
+	return false
+
+static func encounter(g,id):
+	var f=g.s.folk[id]
+	var m=f.mind
+	if m.trail!="":
+		if g.party.id(g)!=id:
+			if g.s.sea.pin==m.trail: g.s.sea.pin=""
+			m.trail=""
+		elif g.party.together(g,4) and g.in_reach(C.at(m.trail),2.5) and g.enemy(g.s.p.pos,4)==null:
+			var clue=g.council.Intents.CLUE[m.trail]
+			if m.heard.erase(clue):
+				f.xp+=1
+			if not clue in f.shore.clues:
+				f.shore.clues.append(clue)
+				f.xp+=1
+			if not g.s.sea.known.has(clue): g.s.sea.known[clue]=g.s.sea.crew.find(id)
+			g.guild.remember(g,id,"expedition","和旅人实地核对"+clue,"player",1)
+			g.sea.folk.news(g.s,g.guild.tag(id)+"与旅人补录"+clue,true)
+			g.notice.emit("共同发现 · "+clue+"，已写入潮汐志","seal")
+			if g.s.sea.pin==m.trail: g.s.sea.pin=""
+			m.trail=""
+			g.save_next=true
+		return
+	if g.s.clock<m.invited or not g.People.on_duty(g,id) or g.party.id(g)!="" or not g.in_reach(f.actor.pos,3.2): return
+	if not g.guild.can_join(g,id) or f.shore.effort<=0 or f.shore.partner!="" or f.shore.offer!="" or f.trust.get("player",0)<0 or f.actor.hp<45: return
+	var target=f.shore.dest
+	if target not in ["cache","first","second"] or (g.council.Intents.CLUE[target] in f.shore.clues and not g.council.Intents.CLUE[target] in m.heard): return
+	m.outing=target
+	m.invited=g.s.clock+18
+	m.offers+=1
+	f.shore.wait=maxf(f.shore.wait,g.s.clock+5)
+	g.guild.announce(g,id,"我要去"+C.SITES[target][1]+"拓印，能和我同行吗？")
+	g.notice.emit(g.guild.tag(id)+"邀你去"+C.SITES[target][1]+" · 靠近交谈","click")
+
+static func answer(g,id,yes):
+	if not invitation(g,id): return false
+	var f=g.s.folk[id]
+	var m=f.mind
+	var before=g.s.duplicate(true)
+	if yes:
+		if not g.guild.join(g,id,0.0,true): return false
+		m.trail=m.outing
+		f.shore.ready=0.0
+		g.s.sea.pin=m.trail
+		g.s.navigation="sea"
+	g.guild.remember(g,id,"help","旅人答应一同查访"+C.SITES[m.outing][1] if yes else "旅人这次没空，改为独自调查","player")
+	m.outing=""
+	m.invited=g.s.clock+80
+	f.shore.wait=g.s.clock+1.0
+	if g.save():
+		g.notice.emit("已结伴，沿海图标记前进" if yes else "我先走一步，路上见。","click")
+		return true
+	g.s=before
+	g.guild.refresh(g)
+	return false

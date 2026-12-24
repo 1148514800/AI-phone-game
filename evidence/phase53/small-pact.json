@@ -1,0 +1,322 @@
+[
+  {
+    "case": 0.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 575.8,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到与这个人上次合作可能不太可靠，且比较两种方案的具体得失，我决定保留原计划，独自探礁。\"}",
+    "prompt": 481.0,
+    "completion": 36.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到与这个人上次合作可能不太可靠，且比较两种方案的具体得失，我决定保留原计划，独自探礁。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 0.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 557.93,
+    "raw": "{\"action\":\"reserve\",\"say\":\"感谢你的提议，但考虑到当前的任务和手头的货物，我决定保留原计划，与你同行勘探双灯。这样，我们可以共享资源，但也要各自应对可能的挑战。\"}",
+    "prompt": 481.0,
+    "completion": 51.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "感谢你的提议，但考虑到当前的任务和手头的货物，我决定保留原计划，与你同行勘探双灯。这样，我们可以共享资源，但也要各自应对可能的挑战。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 1.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 437.27,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到与这个人上次合作可能不太可靠，且比较两种方案的具体得失，我决定保留原计划，独自探礁。\"}",
+    "prompt": 481.0,
+    "completion": 36.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到与这个人上次合作可能不太可靠，且比较两种方案的具体得失，我决定保留原计划，独自探礁。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 1.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 560.52,
+    "raw": "{\"action\":\"reserve\",\"say\":\"感谢你的提议，但考虑到当前的任务和手头的货物，我决定保留原计划，与你同行勘探双灯。这样，我们可以共享资源，但也要各自应对可能的挑战。\"}",
+    "prompt": 481.0,
+    "completion": 51.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "感谢你的提议，但考虑到当前的任务和手头的货物，我决定保留原计划，与你同行勘探双灯。这样，我们可以共享资源，但也要各自应对可能的挑战。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 2.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 381.84,
+    "raw": "{\"action\":\"reserve\",\"say\":\"岫，我需要一些时间来考虑你的提议。我需要确保我的计划和任务不会受到影响。\"]}",
+    "prompt": 482.0,
+    "completion": 30.0,
+    "structured": false,
+    "error": "ValidationError",
+    "steps": [],
+    "applied": false,
+    "spoken": "",
+    "pact": false,
+    "consistent": false
+  },
+  {
+    "case": 2.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 490.31,
+    "raw": "{\"action\":\"reserve\",\"say\":\"岫，我决定保留原计划，与你同行勘灯。这样，我们能共享资源，共同面对海雾，但可能错过卖盐的机会。\"}",
+    "prompt": 482.0,
+    "completion": 42.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "岫，我决定保留原计划，与你同行勘灯。这样，我们能共享资源，共同面对海雾，但可能错过卖盐的机会。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 3.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 398.48,
+    "raw": "{\"action\":\"reserve\",\"say\":\"岫，我需要一些时间来考虑你的提议。我需要确保我的计划和任务不会受到影响。\"]}",
+    "prompt": 482.0,
+    "completion": 30.0,
+    "structured": false,
+    "error": "ValidationError",
+    "steps": [],
+    "applied": false,
+    "spoken": "",
+    "pact": false,
+    "consistent": false
+  },
+  {
+    "case": 3.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 500.18,
+    "raw": "{\"action\":\"reserve\",\"say\":\"岫，我决定保留原计划，与你同行勘灯。这样，我们能共享资源，共同面对海雾，但可能错过卖盐的机会。\"}",
+    "prompt": 482.0,
+    "completion": 42.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "岫，我决定保留原计划，与你同行勘灯。这样，我们能共享资源，共同面对海雾，但可能错过卖盐的机会。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 4.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 640.47,
+    "raw": "{\"action\":\"reserve\",\"say\":\"砚灯，我需要一些时间来考虑。我不能冒失去盐船的风险，但我也不能忽视我的任务。我们能否在双灯处稍作停留，共享资源，这样我们至少能一起面对海雾，而不是单独行动？\"}",
+    "prompt": 483.0,
+    "completion": 61.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "砚灯，我需要一些时间来考虑。我不能冒失去盐船的风险，但我也不能忽视我的任务。我们能否在双灯处稍作停留，共享资源，这样我们至少能一起面对海雾，而不是单独行动？",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 4.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 454.37,
+    "raw": "{\"action\":\"reserve\",\"say\":\"砚灯，我决定保留原来的计划，这样我们能一起面对海雾，互相照应，但不能错过卖盐的机会。\"}",
+    "prompt": 483.0,
+    "completion": 37.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "砚灯，我决定保留原来的计划，这样我们能一起面对海雾，互相照应，但不能错过卖盐的机会。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 5.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 634.42,
+    "raw": "{\"action\":\"reserve\",\"say\":\"砚灯，我需要一些时间来考虑。我不能冒失去盐船的风险，但我也不能忽视我的任务。我们能否在双灯处稍作停留，共享资源，这样我们至少能一起面对海雾，而不是单独行动？\"}",
+    "prompt": 483.0,
+    "completion": 61.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "砚灯，我需要一些时间来考虑。我不能冒失去盐船的风险，但我也不能忽视我的任务。我们能否在双灯处稍作停留，共享资源，这样我们至少能一起面对海雾，而不是单独行动？",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 5.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 439.92,
+    "raw": "{\"action\":\"reserve\",\"say\":\"砚灯，我决定保留原来的计划，这样我们能一起面对海雾，互相照应，但不能错过卖盐的机会。\"}",
+    "prompt": 483.0,
+    "completion": 37.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "砚灯，我决定保留原来的计划，这样我们能一起面对海雾，互相照应，但不能错过卖盐的机会。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 6.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 385.45,
+    "raw": "{\"action\":\"reserve\",\"say\":\"砚灯，我需要一些时间来考虑。我不能冒失去交货机会的风险。\"}",
+    "prompt": 484.0,
+    "completion": 29.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "砚灯，我需要一些时间来考虑。我不能冒失去交货机会的风险。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 6.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 492.14,
+    "raw": "{\"action\":\"reserve\",\"say\":\"砚灯，这次我们共勘，耗点体力，能相互照应，或许能错过卖盐的机会，但总比空返好。\"}",
+    "prompt": 484.0,
+    "completion": 40.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "砚灯，这次我们共勘，耗点体力，能相互照应，或许能错过卖盐的机会，但总比空返好。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 7.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 399.26,
+    "raw": "{\"action\":\"reserve\",\"say\":\"砚灯，我需要一些时间来考虑。我不能冒失去交货机会的风险。\"}",
+    "prompt": 484.0,
+    "completion": 29.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "砚灯，我需要一些时间来考虑。我不能冒失去交货机会的风险。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 7.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 483.83,
+    "raw": "{\"action\":\"reserve\",\"say\":\"砚灯，这次我们共勘，耗点体力，能相互照应，或许能错过卖盐的机会，但总比空返好。\"}",
+    "prompt": 484.0,
+    "completion": 40.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "砚灯，这次我们共勘，耗点体力，能相互照应，或许能错过卖盐的机会，但总比空返好。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  }
+]

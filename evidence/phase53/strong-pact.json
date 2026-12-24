@@ -1,0 +1,322 @@
+[
+  {
+    "case": 0.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 713.24,
+    "raw": "{\"action\":\"reserve\",\"say\":\"守信先，再谋利\"}",
+    "prompt": 481.0,
+    "completion": 16.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "守信先，再谋利",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 0.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 750.21,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂守退路，待机而动\"}",
+    "prompt": 481.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂守退路，待机而动",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 1.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 732.71,
+    "raw": "{\"action\":\"reserve\",\"say\":\"守信先保盐船不空返\"}",
+    "prompt": 481.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "守信先保盐船不空返",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 1.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 752.36,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂守退路，待机而动\"}",
+    "prompt": 481.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂守退路，待机而动",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 2.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 778.32,
+    "raw": "{\"action\":\"reserve\",\"say\":\"守信如初，不轻启航。\"}",
+    "prompt": 482.0,
+    "completion": 19.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "守信如初，不轻启航。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 2.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 774.32,
+    "raw": "{\"action\":\"reserve\",\"say\":\"信守承诺，不轻启行路\"}",
+    "prompt": 482.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "信守承诺，不轻启行路",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 3.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 772.37,
+    "raw": "{\"action\":\"reserve\",\"say\":\"守信如初，不轻启航。\"}",
+    "prompt": 482.0,
+    "completion": 19.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "守信如初，不轻启航。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 3.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 790.01,
+    "raw": "{\"action\":\"reserve\",\"say\":\"信守前约，不轻启行路\"}",
+    "prompt": 482.0,
+    "completion": 19.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "信守前约，不轻启行路",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 4.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 771.34,
+    "raw": "{\"action\":\"reserve\",\"say\":\"守信先保盐船不空返\"}",
+    "prompt": 483.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "守信先保盐船不空返",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 4.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 835.93,
+    "raw": "{\"action\": \"reserve\", \"say\": \"暂守退路，守信如初\"}",
+    "prompt": 483.0,
+    "completion": 21.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂守退路，守信如初",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 5.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 714.12,
+    "raw": "{\"action\":\"reserve\",\"say\":\"守信先，再谋利\"}",
+    "prompt": 483.0,
+    "completion": 16.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "守信先，再谋利",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 5.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 827.98,
+    "raw": "{\"action\": \"reserve\", \"say\": \"暂守退路，守信如初\"}",
+    "prompt": 483.0,
+    "completion": 21.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂守退路，守信如初",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 6.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 758.67,
+    "raw": "{\"action\":\"reserve\",\"say\":\"信守承诺，独行探礁\"}",
+    "prompt": 484.0,
+    "completion": 17.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "信守承诺，独行探礁",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 6.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 776.01,
+    "raw": "{\"action\":\"reserve\",\"say\":\"信守承诺，不轻启航程\"}",
+    "prompt": 484.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "信守承诺，不轻启航程",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 7.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 749.13,
+    "raw": "{\"action\":\"reserve\",\"say\":\"信守承诺，独行探礁\"}",
+    "prompt": 484.0,
+    "completion": 17.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "信守承诺，独行探礁",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 7.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 765.59,
+    "raw": "{\"action\":\"reserve\",\"say\":\"信守承诺，不轻启航程\"}",
+    "prompt": 484.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "信守承诺，不轻启航程",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  }
+]

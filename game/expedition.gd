@@ -2,6 +2,7 @@ extends "res://travel.gd"
 const Valley=preload("res://valley.gd")
 var map=Valley.new()
 const Actions=preload("res://world_actions.gd")
+const Agent=preload("res://agent53.gd")
 const People=preload("res://people.gd")
 var sea=preload("res://sea.gd").new()
 var echo=preload("res://echo.gd").new()
@@ -79,6 +80,7 @@ func _init(path="user://journey"):
 	council.vocation.setup(self)
 	sea.setup(self)
 	People.setup(self)
+	Agent.init(self)
 	guild.refresh(self)
 
 func make_enemy(id,pos,thorn,hp=0,elite=false):
@@ -323,7 +325,10 @@ func nearby():
 	return list
 
 func site_weight(key):
-	if key.begins_with("sea_talk"): return 2.3
+	if key.begins_with("sea_talk"):
+		var index=int(key.trim_prefix("sea_talk"))
+		if index>=0 and index<s.sea.crew.size() and Agent.invitation(self,s.sea.crew[index]): return -6.0
+		return 2.3
 	if key.begins_with("sea_") and s.navigation=="sea": return -1.5
 	if key.begins_with("echo_") and s.navigation=="echo" and key=="echo_"+s.echo.pin: return -3.0
 	if key=="freight": return -3.5

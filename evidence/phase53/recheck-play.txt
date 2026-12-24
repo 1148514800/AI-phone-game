@@ -1,0 +1,88 @@
+play backend=MLX-Qwen3-4B-Instruct-2507-4bit preview=false
+view 0 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+ledger 2622 shells 2416
+input 0 [2.2]
+input 66 [0.14,"close"]
+input 70 [1.15]
+input 105 [0.45,170.0,570.0,-48.0,-44.0]
+input 119 [0.7]
+input 140 [0.2,"use"]
+missing tap use
+input 146 [3.5]
+view 150 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 251 [0.14,641.0,494.0]
+input 255 [1.9]
+view 300 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 312 [2.35,170.0,570.0,68.0,1.0,1172.0,605.0]
+input 383 [0.22,1161.0,461.0]
+input 390 [1.7,1169.0,605.0]
+input 441 [0.45]
+view 450 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 455 [2.45,170.0,570.0,70.0,0.0,1172.0,605.0]
+input 529 [0.15,"sea_cast"]
+missing tap sea_cast
+input 534 [1.1,1172.0,605.0]
+input 567 [0.8]
+input 591 [0.15,"use"]
+missing tap use
+input 596 [2.0]
+view 600 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 656 [0.15,635.0,461.0]
+input 661 [1.7]
+input 712 [4.05,170.0,570.0,68.0,-4.0,1172.0,605.0]
+view 750 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 834 [0.8]
+input 858 [0.12,"use"]
+missing tap use
+input 862 [0.6]
+input 880 [0.95,170.0,570.0,67.0,-5.0]
+view 900 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+ledger 2622 shells 2416
+input 909 [2.3]
+input 978 [0.16,"use"]
+missing tap use
+input 983 [3.5]
+view 1050 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 1088 [0.2,642.0,479.0]
+input 1094 [2.1]
+input 1157 [4.25,170.0,570.0,-70.0,4.0,1172.0,605.0]
+view 1200 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 1285 [0.15,"use"]
+missing tap use
+input 1290 [1.8]
+input 1344 [0.2,834.0,465.0]
+view 1350 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 1350 [2.4]
+input 1422 [0.17,"sea_book"]
+missing tap sea_book
+input 1427 [3.2]
+view 1500 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 1523 [0.2,1020.0,176.0]
+input 1529 [0.75]
+input 1552 [0.2,"team"]
+missing tap team
+input 1558 [1.1]
+input 1591 [0.2,"exchange"]
+missing tap exchange
+input 1597 [1.1]
+input 1630 [0.2,"ask"]
+missing tap ask
+input 1636 [6.5]
+view 1650 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+view 1800 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+ledger 2622 shells 2416
+input 1831 [0.2,"team"]
+missing tap team
+input 1837 [0.9]
+input 1864 [0.2,"exchange"]
+missing tap exchange
+input 1870 [2.6]
+input 1948 [0.2,"close"]
+view 1950 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+input 1954 [0.5]
+input 1969 [0.2,"pause"]
+missing tap pause
+view 2100 sec=0.0 pause pos=(151.0, 118.0) team= hp=100 food=3 credit=3
+end frames=2160 wall_ms=72078 world_sec=0.0 ledger=2622 shells=2416 save=true reload=true
+CPU render time: 3.71 seconds (average: 1.71 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)

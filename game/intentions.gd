@@ -16,7 +16,7 @@ static func peer(g,id):
 		if k==id or not g.People.on_duty(g,k): continue
 		var other=g.s.folk[k]
 		var b=other.shore
-		if b.partner!="" or b.offer!="" or b.effort<=0 or other.actor.hp<38: continue
+		if other.mind.mode!="" or b.partner!="" or b.offer!="" or b.effort<=0 or other.actor.hp<38: continue
 		var value=f.trust.get(k,0)*2+int(("tide" in f.study.skills)!=("tide" in other.study.skills))*4-int(other.actor.pos.distance_to(f.actor.pos)/12)
 		if value>rank:
 			best=k
@@ -30,6 +30,7 @@ static func rank(g,id):
 	var v=R.VALUES[id]
 	var fog=g.sea.Folk.weather(s)==2
 	if a.offer!="":
+		if a.effort<2 or f.actor.hp<38: return {"reserve":1}
 		var friend=f.trust.get(a.offer,0)
 		return {"agree":v.study+v.explore+friend*3,"reserve":v.trade+int(a.salt>0)*9+int(a.effort<2)*9}
 	if a.effort<=0 or f.actor.hp<38: return {"recover":100}
@@ -92,7 +93,7 @@ static func change(g,id,choice,why):
 		set_route(g,id,"lamps",why)
 	elif choice in ["agree","reserve"]:
 		var other=a.offer
-		if other=="" or not g.People.on_duty(g,other): return false
+		if other=="" or not g.People.on_duty(g,other) or choice not in rank(g,id): return false
 		var b=s.folk[other].shore
 		if b.partner!=id or b.until<s.clock: return false
 		a.offer=""
@@ -110,6 +111,8 @@ static func change(g,id,choice,why):
 			a.until=s.clock+60.0
 			a.review=s.clock+40.0
 			g.guild.remember(g,other,"pass",R.CAST[id]+"另有安排，改为独行",id)
+			g.Agent.trace(s.folk[other],R.CAST[id]+"暂时不能共勘，另找时间")
+			b.until=s.clock+45.0
 			g.guild.remember(g,id,"pass",why,other)
 	else:
 		if choice not in ROUTES: return false
@@ -119,6 +122,8 @@ static func change(g,id,choice,why):
 static func fail(g,id,line):
 	var f=g.s.folk[id]
 	var a=f.shore
+	if a.aim=="compose":
+		g.Agent.finish(g,id,line)
 	recall(a,a.aim+" 改道 · "+line)
 	a.fails+=1
 	a.partner=""
@@ -132,10 +137,15 @@ static func fail(g,id,line):
 static func field(g,id):
 	if id not in R.ISLAND or not g.People.on_duty(g,id,true): return false
 	var a=g.s.folk[id].shore
-	return g.s.clock>=a.review and (a.offer!="" or a.aim=="") and g.s.clock<g.s.folk[id].at
+	return g.s.clock>=g.s.folk[id].mind.blocked and g.s.folk[id].mind.mode=="" and g.s.clock>=a.review and (a.offer!="" or a.aim=="") and g.s.clock<g.s.folk[id].at
 
 static func chat(g,id):
 	return id in R.ISLAND and g.s.p.pos.x>=122 and g.in_reach(g.s.folk[id].actor.pos,3.2) and (g.People.on_duty(g,id,true) or g.party.id(g)==id)
+
+static func invited(message):
+	var line=message.strip_edges().trim_suffix("。").trim_suffix("！").trim_suffix("？").trim_suffix("?")
+	if line=="" or ["不","别","拒绝","取消","假如","如果","是否","听说","有没有","以前","曾经","上次","为什么","他说","你们"].any(func(k):return k in line): return false
+	return ["和我一起","跟我一起","我们一起","一起去","一起出发","一起冒险","和我同行","跟我同行","和我组队","加入我的队伍","一起组队","一起结伴","邀请你","请你护航","和我结伴","来跟我"].any(func(k):return line.begins_with(k)) or line in ["同行","组队","结伴","结伴同行","愿意和我一起吗","要一起出发吗"]
 
 static func context(g,id,kind,message=""):
 	var f=g.s.folk[id]
@@ -147,7 +157,7 @@ static func context(g,id,kind,message=""):
 	if kind=="chat":
 		options.talk="回应或商量，不改行程"
 		if g.party.id(g)=="" and not g.society.busy(g,"player") and not g.tales.member(g,"player") and a.partner=="":
-			if message=="" or (["一起","同行","结伴","组队","护航","加入"].any(func(k):return k in message) and not ["不","别","拒绝","取消"].any(func(k):return k in message)):
+			if message=="" or invited(message):
 				options.sail_with=LABEL.sail_with
 			if message=="" or ["建议","计划","一起","冒险","结伴","去哪","同行"].any(func(k):return k in message): options.suggest=LABEL.suggest
 		if f.rations>0 and s.reach.credit>=1 and message.strip_edges() in ["","买一份行粮","我想买一份行粮","一灯铢买一份行粮"]: options.ration="卖给旅人1份行粮，收1灯铢"
@@ -155,14 +165,23 @@ static func context(g,id,kind,message=""):
 		weights=rank(g,id)
 		for key in weights: options[key]=LABEL[key]+(" · "+R.CAST[friend] if key in ["agree","reserve","tandem"] and friend!="" else "")
 	var state={"shore":true,"life":f.actor.hp,"actual_partner":a.partner,"destination":a.dest,"route":a.steps.duplicate(),
-		"职业":a.job,"价值":R.VALUES[id],"处境":g.sea.Folk.WEATHER[g.sea.Folk.weather(s)],"盐栈余货":s.sea.stock,
+		"职业":a.job,"体力":a.effort,"价值":R.VALUES[id],"处境":g.sea.Folk.WEATHER[g.sea.Folk.weather(s)],"盐栈余货":s.sea.stock,
 		"食物":f.rations,"盐贝":f.shells,"灯铢":f.study.credit,"随身盐":a.salt,"技能":f.study.skills.map(func(k):return g.study.NAMES[k]),
-		"穿戴":f.study.slots.duplicate(),"关系":f.trust.duplicate(),"与旅人结伴":g.party.id(g)==id,"任务":LABEL.get(a.aim,"考虑新行程"),
+		"穿戴":f.study.slots.duplicate(),"关系":f.trust.duplicate(),"与旅人结伴":g.party.id(g)==id,"任务":f.mind.goal if f.mind.mode=="shore" else LABEL.get(a.aim,"考虑新行程"),
 		"复盘":a.past.slice(-2),"商议对象":friend,"利弊评分":weights,"同伴提议":a.offer,
 		"conversation":g.radio.context(id)}
+	if kind=="chat":
+		state["所在"]=C.name_of(f.actor.pos)
+		state["已掌握的线索"]=a.clues.duplicate()
+		state["与旅人最近的经历"]=f.mem.filter(func(e):return e.peer=="player").slice(-3).map(func(e):return e.result)
+		if g.party.id(g)==id:
+			state["旅人已查书房"]=s.sea.archive
+			state["船员信已寄"]=s.done.has("sea_mail")
+			state["同行目的地"]=C.SITES[f.mind.trail][1] if f.mind.trail!="" else "随旅人自由探索"
+	if f.mind.heard: state["待核对的传闻"]=f.mind.heard.duplicate()
 	if s.sea.news_at>=0 and s.clock-s.sea.news_at<42: state["刚收到的潮报"]=s.sea.headline
 	return {"name":R.CAST[id],"goal":R.PEOPLE[id][2],"traits":R.PEOPLE[id][3],"revision":f.revision,"options":options,
-		"memories":f.mem.slice(-4).map(func(e):return e.result),"status":state}
+		"memories":g.Agent.recall(f),"status":state}
 
 static func apply(g,id,kind,choice,line,source):
 	var s=g.s
@@ -170,6 +189,8 @@ static func apply(g,id,kind,choice,line,source):
 	var a=f.shore
 	var data=context(g,id,kind)
 	if choice!="decline" and not data.options.has(choice): return false
+	if choice in ["agree","reserve","tandem","suggest","sail_with","ration","decline"]:
+		line={"agree":"我愿意一起去核对双灯。","reserve":"我还得忙手里的事，这次先不去了。","tandem":"我想找人一起核对灯纹。","suggest":"去书房找船员吧，你愿意同行吗？","sail_with":"一起出发，路上互相照应。","ration":"一灯铢一份行粮，收好。","decline":"这次我想先缓一缓。"}[choice]
 	var prior=s.duplicate(true)
 	g.guild.pending.erase(id)
 	if choice=="sail_with":

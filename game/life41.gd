@@ -135,6 +135,12 @@ func weigh(g,id):
 			score.research+=3
 			reason.research=g.study.NAMES[key]+"已练熟，还缺进阶笔记"
 			break
+	if id in g.People.R.ISLAND and f.mind.completed:
+		var practice=f.mind.lessons
+		var v_=g.People.R.VALUES[id]
+		score.venture+=mini(5,practice.get("copy",0)+int(v_.explore>=8)*2)
+		score.trade+=mini(5,practice.get("sell",0)+int(v_.trade>=8)*2)
+		score.research+=mini(5,practice.get("study",0)+int(v_.study>=8)*2)
 	if charter:
 		var aim=g.society.AIM.find_key(charter.goal)
 		score[aim]+=1

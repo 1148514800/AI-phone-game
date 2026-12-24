@@ -62,17 +62,17 @@ func show(g,id,source,say,verb,seconds=7.0,reply=false,joining=false):
 	var item={"id":id,"source":source,"line":say,"verb":verb,"reply":reply,"until":s.clock+seconds,"join":joining,
 		"agenda":-1 if reply and verb=="交谈" else s.folk[id].agenda}
 	if card.get("invite",false):
-		if reply or source in ["云端","模拟"]: _queue(g,item)
+		if reply or source in ["云端","本机模型","模拟"]: _queue(g,item)
 		return
 	# A slow planning response can land while the player is reading a letter.
 	# Keep one current decision per person, without overwriting a direct reply.
 	waiting=waiting.filter(func(item): return item.id!=id or (reply and verb=="交谈"))
-	if reply and card.get("reply",false) and card.id!=id and card.until>s.clock and source in ["云端","模拟"]:
+	if reply and card.get("reply",false) and card.id!=id and card.until>s.clock and source in ["云端","本机模型","模拟"]:
 		_queue(g,item)
 		card.until=minf(card.until,s.clock+2.5)
 		return
 	if not reply and card.get("reply",false) and card.until>s.clock:
-		if source in ["云端","模拟"]:
+		if source in ["云端","本机模型","模拟"]:
 			_queue(g,item)
 			card.until=minf(card.until,s.clock+2.25)
 		return

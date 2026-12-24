@@ -1,0 +1,322 @@
+[
+  {
+    "case": 0.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 712.21,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂不同行，先谋退路\"}",
+    "prompt": 395.0,
+    "completion": 17.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂不同行，先谋退路",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 0.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 739.99,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂不同行，守信为先\"}",
+    "prompt": 395.0,
+    "completion": 17.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂不同行，守信为先",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 1.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 768.94,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂不同行，先谋退路\"}",
+    "prompt": 395.0,
+    "completion": 17.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂不同行，先谋退路",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 1.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 762.05,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂不同行，守信为先\"}",
+    "prompt": 395.0,
+    "completion": 17.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂不同行，守信为先",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 2.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 764.94,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂不赴约，先保退路\"}",
+    "prompt": 396.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂不赴约，先保退路",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 2.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 764.04,
+    "raw": "{\"action\":\"reserve\",\"say\":\"退路未稳，不轻启程\"}",
+    "prompt": 396.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "退路未稳，不轻启程",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 3.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 791.95,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂不赴约，先保退路\"}",
+    "prompt": 396.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂不赴约，先保退路",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 3.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 777.98,
+    "raw": "{\"action\":\"reserve\",\"say\":\"退路未稳，不轻启程\"}",
+    "prompt": 396.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "退路未稳，不轻启程",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 4.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 741.35,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂不同行，先保退路\"}",
+    "prompt": 396.0,
+    "completion": 17.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂不同行，先保退路",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 4.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 774.64,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂不前往，先保退路\"}",
+    "prompt": 396.0,
+    "completion": 17.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂不前往，先保退路",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 5.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 775.46,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂不前往，先查退路\"}",
+    "prompt": 396.0,
+    "completion": 17.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂不前往，先查退路",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 5.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 754.78,
+    "raw": "{\"action\":\"reserve\",\"say\":\"暂不前往，先保退路\"}",
+    "prompt": 396.0,
+    "completion": 17.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "暂不前往，先保退路",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 6.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 794.49,
+    "raw": "{\"action\":\"reserve\",\"say\":\"退路未稳，暂不轻进\"}",
+    "prompt": 397.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "退路未稳，暂不轻进",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 6.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 758.05,
+    "raw": "{\"action\":\"reserve\",\"say\":\"退路未稳，不轻启程\"}",
+    "prompt": 397.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "退路未稳，不轻启程",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 7.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 761.45,
+    "raw": "{\"action\":\"reserve\",\"say\":\"退路未稳，暂不轻进\"}",
+    "prompt": 397.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "退路未稳，暂不轻进",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 7.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 844.16,
+    "raw": "{\"action\":\"reserve\",\"say\":\"退路未稳，不轻启程\"}",
+    "prompt": 397.0,
+    "completion": 18.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "退路未稳，不轻启程",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  }
+]

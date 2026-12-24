@@ -1,0 +1,20 @@
+MLX 乌澈 ['claim', 'rally', 'teach_gale'] {"action":"rally","say":"感谢陶茵的提议，我们全队平分霜籽，这样既能保证驿站的饮水和药品，也能平衡各方资源。"} {'prompt_tokens': 853, 'completion_tokens': 38} seconds 0.646
+MLX 陶茵 ['agree', 'counter'] {"action":"agree","say":"同意乌澈领队，全队平分。"] {'prompt_tokens': 882, 'completion_tokens': 20} seconds 0.451
+WARNING:  gateway status=502 code=model_format elapsed_ms=453
+MLX 夏芒 ['career_research', 'career_trade', 'career_venture'] {"action":"career_trade","say":"优先争取承运和跑商，接单后还要取货送达，以交两单为目标。"} {'prompt_tokens': 595, 'completion_tokens': 32} seconds 0.477
+MLX 涟青 ['consult', 'copy', 'feed', 'north', 'observe', 'rest', 'salt', 'sell', 'south', 'study'] {"goal":"让盐船不再空返","steps":["north","feed","north","salt","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north","north"," {'prompt_tokens': 455, 'completion_tokens': 240} seconds 2.278
+WARNING:  gateway status=502 code=model_truncated elapsed_ms=2280
+MLX 涟青 ['copy', 'feed', 'north', 'observe', 'rest', 'salt', 'sell', 'south', 'study'] ```json
+{
+  "goal": "让盐船不再空返",
+  "steps": ["north", "study", "salt", "north", "south"]
+}
+``` {'prompt_tokens': 475, 'completion_tokens': 38} seconds 0.483
+WARNING:  gateway status=502 code=model_format elapsed_ms=485
+MLX 砚灯 ['copy', 'feed', 'north', 'observe', 'rest', 'salt', 'sell', 'south', 'study'] ```json
+{
+  "goal": "教每条船用退潮术",
+  "steps": ["north", "study", "south"]
+}
+``` {'prompt_tokens': 526, 'completion_tokens': 34} seconds 0.463
+WARNING:  gateway status=502 code=model_format elapsed_ms=465

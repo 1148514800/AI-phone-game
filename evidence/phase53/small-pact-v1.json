@@ -1,0 +1,322 @@
+[
+  {
+    "case": 0.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 411.18,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到当前的盐货和食物，以及盐船的空返情况，我决定暂时保留原计划，等待更好的机会。\"}",
+    "prompt": 395.0,
+    "completion": 37.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到当前的盐货和食物，以及盐船的空返情况，我决定暂时保留原计划，等待更好的机会。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 0.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 409.56,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到港口的特殊情况，我决定婉拒同行，保留原计划，由港池的助手‘岫’负责勘灯。\"}",
+    "prompt": 395.0,
+    "completion": 37.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到港口的特殊情况，我决定婉拒同行，保留原计划，由港池的助手‘岫’负责勘灯。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 1.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 424.56,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到当前的盐货和食物，以及盐船的空返情况，我决定暂时保留原计划，等待更好的机会。\"}",
+    "prompt": 395.0,
+    "completion": 37.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到当前的盐货和食物，以及盐船的空返情况，我决定暂时保留原计划，等待更好的机会。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 1.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 430.76,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到港口的特殊情况，我决定婉拒同行，保留原计划，由港池的助手‘岫’负责勘灯。\"}",
+    "prompt": 395.0,
+    "completion": 37.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到港口的特殊情况，我决定婉拒同行，保留原计划，由港池的助手‘岫’负责勘灯。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 2.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 388.13,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到盐船可能因天气原因无法按时返回，我决定暂时保留原计划，等待更好的时机再行动。\"}",
+    "prompt": 396.0,
+    "completion": 33.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到盐船可能因天气原因无法按时返回，我决定暂时保留原计划，等待更好的时机再行动。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 2.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 415.1,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到港口的特殊情况，我决定婉拒这次同行，保留原计划。这样，盐船可以安全返回，避免不必要的损失。\"}",
+    "prompt": 396.0,
+    "completion": 37.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到港口的特殊情况，我决定婉拒这次同行，保留原计划。这样，盐船可以安全返回，避免不必要的损失。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 3.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 390.36,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到盐船可能因天气原因无法按时返回，我决定暂时保留原计划，等待更好的时机再行动。\"}",
+    "prompt": 396.0,
+    "completion": 33.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到盐船可能因天气原因无法按时返回，我决定暂时保留原计划，等待更好的时机再行动。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 3.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 434.09,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到港口的特殊情况，我决定婉拒这次同行，保留原计划。这样，盐船可以安全返回，避免不必要的损失。\"}",
+    "prompt": 396.0,
+    "completion": 37.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到港口的特殊情况，我决定婉拒这次同行，保留原计划。这样，盐船可以安全返回，避免不必要的损失。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 4.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 388.57,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到当前的盐栈余货和食物，以及体力和技能，我暂时不打算同行，保留原计划。”}",
+    "prompt": 396.0,
+    "completion": 34.0,
+    "structured": false,
+    "error": "ValidationError",
+    "steps": [],
+    "applied": false,
+    "spoken": "",
+    "pact": false,
+    "consistent": false
+  },
+  {
+    "case": 4.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 377.37,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到港口的特殊情况，我决定婉拒同行，保留原计划，这样可以确保盐船的安全。\"}",
+    "prompt": 396.0,
+    "completion": 31.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到港口的特殊情况，我决定婉拒同行，保留原计划，这样可以确保盐船的安全。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 5.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 402.38,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到当前的盐栈余货和食物，以及体力和技能，我暂时不打算同行，保留原计划。”}",
+    "prompt": 396.0,
+    "completion": 34.0,
+    "structured": false,
+    "error": "ValidationError",
+    "steps": [],
+    "applied": false,
+    "spoken": "",
+    "pact": false,
+    "consistent": false
+  },
+  {
+    "case": 5.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 372.78,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到港口的特殊情况，我决定婉拒同行，保留原计划，这样可以确保盐船的安全。\"}",
+    "prompt": 396.0,
+    "completion": 31.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到港口的特殊情况，我决定婉拒同行，保留原计划，这样可以确保盐船的安全。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 6.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 351.14,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到盐船可能空返，我决定婉拒原计划，保留原定行程。\"}",
+    "prompt": 397.0,
+    "completion": 29.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到盐船可能空返，我决定婉拒原计划，保留原定行程。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 6.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 430.29,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到盐船可能无法按时返回，我决定婉拒砚灯，保留原计划，这样可以确保我的货物不会白白运回港口。\"}",
+    "prompt": 397.0,
+    "completion": 39.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到盐船可能无法按时返回，我决定婉拒砚灯，保留原计划，这样可以确保我的货物不会白白运回港口。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 7.0,
+    "id": "lian",
+    "order": [
+      "agree",
+      "reserve"
+    ],
+    "trial": 0.0,
+    "ms": 358.21,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到盐船可能空返，我决定婉拒原计划，保留原定行程。\"}",
+    "prompt": 397.0,
+    "completion": 29.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到盐船可能空返，我决定婉拒原计划，保留原定行程。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 7.0,
+    "id": "lian",
+    "order": [
+      "reserve",
+      "agree"
+    ],
+    "trial": 1.0,
+    "ms": 422.71,
+    "raw": "{\"action\":\"reserve\",\"say\":\"考虑到盐船可能无法按时返回，我决定婉拒砚灯，保留原计划，这样可以确保我的货物不会空返。\"}",
+    "prompt": 397.0,
+    "completion": 37.0,
+    "structured": true,
+    "action": "reserve",
+    "say": "考虑到盐船可能无法按时返回，我决定婉拒砚灯，保留原计划，这样可以确保我的货物不会空返。",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  }
+]

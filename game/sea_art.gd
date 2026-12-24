@@ -144,7 +144,14 @@ static func person(l,p,i,named):
 	for x in [-3,2]: rect(l,p,x,-13,1,2,INK)
 	poly(l,p,[[-10,-15],[0,-22],[10,-15]],GOLD if named else Color("e2ad65"))
 	rect(l,p,-9,-16,18,2,col)
-	if named: l.mark(p-Vector2(0,25),JADE)
+	if named:
+		var id=l.g.s.sea.crew[i]
+		if l.g.Agent.invitation(l.g,id):
+			var at=p-Vector2(0,30+dy)
+			l.draw_circle(at,6,INK)
+			rect(l,at,-1,-4,2,5,GOLD)
+			rect(l,at,-1,2,2,2,GOLD)
+		else: l.mark(p-Vector2(0,25),JADE)
 
 static func beast(l,a,p,tint):
 	var queen=a.id=="reef_mother"

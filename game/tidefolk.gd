@@ -62,7 +62,8 @@ func meet(g,id,peer):
 	for clue in f.shore.clues:
 		if clue not in p.shore.clues:
 			p.shore.clues.append(clue)
-			g.guild.remember(g,peer,"clue","从"+Plan.R.CAST[id]+"听说了"+clue,id,1)
+			p.mind.heard[clue]=id
+			g.guild.remember(g,peer,"clue","从"+Plan.R.CAST[id]+"听说了"+clue,id,1,"传闻")
 	if "tide" in f.study.skills and p.shore.clues and g.study.learn(g,peer,"tide"):
 		c.lessons+=1
 		g.guild.remember(g,peer,"lesson","学会了退潮",id,1)
@@ -74,7 +75,20 @@ func meet(g,id,peer):
 	if f.trust.get(peer,0)>=2 and p.trust.get(id,0)>=0 and f.shells>0 and p.shells>0:
 		for who in [id,peer]:
 			var idx=c.crew.find(who)
-			if idx not in c.club:
+			var member=s.folk[who]
+			var other=peer if who==id else id
+			var reserve=2 if member.shore.salt>0 or member.shore.effort<=1 else 1
+			var reciprocal=member.trust.get(other,0)>0 and s.folk[other].trust.get(who,0)>0
+			# Shared hull repairs matter to regular traders and carers. Someone
+			# studying alone has more to lose by committing to a route.
+			var values=Plan.R.VALUES[who]
+			var practice=member.mind.lessons
+			var stake=values.trade+values.care+mini(3,practice.get("sell",0))
+			stake+=mini(3,member.trust.get(other,0))+int(c.stock<3)*2
+			if g.council.vocation.focus(g,who)=="trade": stake+=4
+			var cost=7+maxi(values.explore,values.study)+int(member.shells<=reserve+1)
+			var wants=reciprocal and stake>=cost
+			if idx not in c.club and wants and member.shells>reserve:
 				if c.name=="": c.name=["白帆社","循灯会","盐舟盟"][(s.reach.seed+idx)%3]
 				c.club.append(idx)
 				s.folk[who].shells-=1
@@ -82,10 +96,14 @@ func meet(g,id,peer):
 				news(s,Plan.R.CAST[who]+"合资加入"+c.name,true)
 
 func decide(g,id):
+	var f=g.s.folk[id]
 	var choice=Plan.favorite(Plan.rank(g,id))
+	if f.shore.plans>=2 and f.shore.aim=="" and f.shore.partner=="" and choice not in ["tandem","agree","reserve","recover"] and g.s.clock>=f.mind.blocked and g.s.clock+25<f.at:
+		var plan=g.Agent.local(g,id)
+		if g.Agent.begin(g,id,plan.goal,plan.steps,"本地"): return
 	Plan.change(g,id,choice,Plan.reason(g,id,choice))
 
-func arrive(g,id):
+func arrive(g,id,tool=""):
 	var s=g.s
 	var c=s.sea
 	var f=s.folk[id]
@@ -95,8 +113,10 @@ func arrive(g,id):
 	a.visits+=1
 	c.visits+=1
 	a.wait=s.clock+1.8
-	for k in c.crew:
-		if k!=id: meet(g,id,k)
+	# New tool receipts are verified before conversations and membership fees.
+	if tool=="":
+		for k in c.crew:
+			if k!=id: meet(g,id,k)
 	if where in Plan.CLUE:
 		a.effort-=1
 		c.fights+=1
@@ -104,6 +124,9 @@ func arrive(g,id):
 			Plan.fail(g,id,"海雾太浓，单独探礁危险")
 			return
 		var clue=Plan.CLUE[where]
+		if f.mind.heard.erase(clue):
+			f.xp+=1
+			g.guild.remember(g,id,"clue","实地核对了传来的"+clue)
 		if clue not in a.clues:
 			a.clues.append(clue)
 			f.xp+=1
@@ -142,10 +165,11 @@ func arrive(g,id):
 			f.shells-=1
 			c.shell_bank+=1
 			f.actor.hp=mini(90,f.actor.hp+32)
-			if a.aim=="relief":
+			if a.aim=="relief" or tool=="feed":
 				var h=c.homes.reduce(func(x,y):return x if x.store<y.store else y)
 				h.store=mini(6,h.store+2)
 				g.guild.remember(g,id,"help","给余粮最少的织户送了米汤")
+	if tool!="": return
 	if a.steps:
 		a.dest=a.steps.pop_front()
 	else:
@@ -167,16 +191,16 @@ func shift(g):
 		var w=weather(s)
 		var reports=["海路平稳，船队按时归航","季风带来漂木，领航员加紧巡灯","海雾封航，商船晚归","盐荒，灯河盐价上涨"]
 		news(s,reports[w])
-		for i in c.club:
+		for i in c.crew.size():
 			var id=c.crew[i]
 			if not g.People.on_duty(g,id): continue
 			var f=s.folk[id]
 			var a=f.shore
-			if c.turns%12==0 and "tide" in f.study.skills:
-				var job="教习" if c.ending=="school" and id=="yan" else ("盐栈掌柜" if a.salt else ("领航员" if a.aim=="salvage" else "守灯师"))
+			if c.turns%12==0 and "tide" in f.study.skills and (i in c.club or f.mind.completed>=3):
+				var job=g.Agent.career(f,id)
 				if job!=a.job:
 					a.job=job
-					g.guild.remember(g,id,"work",WEATHER[w]+"，应船社之邀改任"+job)
+					g.guild.remember(g,id,"work",WEATHER[w]+("，应船社之邀改任" if i in c.club else "，靠自己的手艺改任")+job)
 					news(s,CREW[i][0]+"改任"+job)
 		if c.fund>=5:
 			c.fund-=5
@@ -226,12 +250,16 @@ func tick(g):
 	next=s.clock+period
 	progress=s.clock
 	for id in c.crew:
+		if near: g.Agent.encounter(g,id)
 		if not g.People.on_duty(g,id): continue
 		var f=s.folk[id]
 		var a=f.shore
 		if a.offer!="" and (not g.People.on_duty(g,a.offer) or s.folk[a.offer].shore.until<s.clock or s.folk[a.offer].shore.partner!=id): a.offer=""
 		if a.partner!="" and (s.clock>a.until or not g.People.on_duty(g,a.partner)): a.partner=""
 		if s.clock<a.wait: continue
+		if f.mind.mode=="shore":
+			g.Agent.progress(g,id,elapsed)
+			continue
 		if a.offer!="" or a.aim=="":
 			decide(g,id)
 			continue
