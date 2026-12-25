@@ -170,7 +170,9 @@ func arrive(g,id,tool=""):
 			f.actor.hp=mini(90,f.actor.hp+32)
 			if a.aim=="relief" or tool=="feed":
 				var h=c.homes.reduce(func(x,y):return x if x.store<y.store else y)
+				if h.store>=6: return
 				h.store=mini(6,h.store+2)
+				g.Agent.Goals.count(f,"relief")
 				g.guild.remember(g,id,"help","给余粮最少的织户送了米汤")
 	if tool!="": return
 	if a.steps:

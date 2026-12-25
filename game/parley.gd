@@ -15,6 +15,13 @@ func action(app,id):
 			if line.is_empty() or line.to_lower().contains("sk-") or (ai.token!="" and line.contains(ai.token)):
 				app.toast("请填写给人物的话，勿输入密钥或令牌。","")
 				return true
+			if line.trim_suffix("。") in ["我来送粮","我给你送干粮","我想帮忙","需要帮忙吗","需要帮忙吗？"]:
+				var t=g.Social.page(g,"meal/"+who)
+				if t:
+					app.board.stories.cursor=s.annals.pages.find(t)
+					app.board.stories.offset=0
+					app.show_page("story55")
+					return true
 			var state=ai.pool.ask(ai,g,who,line) if ai.supports_dialog else "local"
 			if state=="limited":
 				app.toast(ai.status_text()+"，请稍后再发。","")
@@ -53,7 +60,8 @@ func draw(ui):
 		ui.button(o+Vector2(802,154),188,"发送","send_letter",true,61)
 		var example="可以问「到哪一步了」「你为什么去」，或商量「慢一点」「给我送干粮」。"
 		if game.ai.supports_dialog: example="请用自己的话商量。对方可能拒绝，答应的事仍要到现场完成。"
-		if thread.size()>0: example="你刚才说   "+thread.back()["旅人"].left(38)
+		if ui.g.Social.page(ui.g,"meal/"+who): example="对方正在求粮。发送「我来送粮」查看约定，再决定是否答应。"
+		elif thread.size()>0: example="你刚才说   "+thread.back()["旅人"].left(38)
 		ui.text(o+Vector2(46,215),example,19,ui.PALE,false,false,844)
 	var count=4 if listing else 2
 	for i in range(count):

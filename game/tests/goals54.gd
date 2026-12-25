@@ -86,9 +86,8 @@ func run():
 	for attempt in 3:
 		var steps=[["observe"],["salt"],["rest"]][attempt]
 		var c=contract("cash",3,"start" if attempt==0 else "continue")
-		check(A.begin(g,"xiu","想攒三贝",steps,"测试",c),"alternate route "+str(attempt))
-		walk(g,"xiu")
-	check(f.arc.wins==0 and f.arc.state=="paused" and f.mind.retry_at>g.s.clock and f.shells<=old_money,"stall has a ceiling")
+		check(not A.begin(g,"xiu","想攒三贝",steps,"测试",c),"reject route without income "+str(attempt))
+	check(f.arc.wins==0 and f.arc.state=="" and f.shells==old_money,"no stalled goal or cost")
 	g=fixture()
 	f=g.s.folk.xiu
 	check(A.begin(g,"xiu","挣两贝",["labor"],"测试",contract("cash",2)),"prepare revision")

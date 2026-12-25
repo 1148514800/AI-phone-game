@@ -5,6 +5,7 @@ const CAST=preload("res://registry.gd").CAST
 var roster=[]
 var supports_agents=false
 var supports_goals=false
+var handshake_quota=""
 const TARGETED=["scout","gather","cover"]
 const EVENT_COOLDOWN=12000 # Wall time in ms, unaffected by accelerated game clocks.
 const HTTP_GRACE_MS=500 # Time reserved for final main-loop validation.
@@ -119,7 +120,7 @@ func plan_label():
 	if mode=="": return "填域名和令牌，或在下栏粘贴连接码"
 	var scope="%d 人交谈与规划"%roster.size() if supports_dialog else "%d 人规划"%roster.size() if supports_plans else "仅夏芒"
 	var provider="模拟 Mock" if mode=="mock" else model_name
-	return scope+(" · "+provider.left(28) if provider!="" else "")
+	return scope+(" · "+provider.left(23) if provider!="" else "")+handshake_quota
 
 func invalidate(reason="cancelled"):
 	if pool!=null: pool.reset(reason)
@@ -193,6 +194,7 @@ func configure(endpoint,key):
 		for c in key.to_utf32_buffer().to_int32_array():
 			if c<33 or c>126: return false
 	invalidate()
+	handshake_quota=""
 	outcomes.clear()
 	trouble=0
 	if url!=endpoint:
@@ -263,6 +265,9 @@ func connected(result,status,_headers,body,sent):
 			model_name=info.model
 	if info.mode=="cloud" and model_name.to_upper().begins_with("MLX-"):
 		return offline("旧本机模型已停用，请连接云端网关")
+	var quota=info.get("quota")
+	if info.mode=="cloud" and quota is Dictionary and typeof(quota.get("calls")) in [TYPE_FLOAT,TYPE_INT] and typeof(quota.get("micro_usd")) in [TYPE_FLOAT,TYPE_INT]:
+		handshake_quota=" · 连接时余 %d 次 / $%.4f"%[quota.calls,quota.micro_usd/1000000.0]
 	supports_goals=info.get("goals54",false)==true and info.mode=="cloud"
 	supports_agents=info.get("agent53",false)==true and info.mode=="cloud"
 	mode=info.mode
@@ -282,6 +287,9 @@ func request_plan(id,g,message="",kind="plan"):
 	var data=g.plan_context(id,kind,message)
 	if supports_agents and g.s.has("folk"): data=g.Agent.context(g,id,kind,data,supports_goals)
 	if data.is_empty() or data.options.is_empty() or data.options.has("decline") or data.name!=CAST[id]: return false
+	if supports_goals and g.s.has("annals"):
+		data.goal=g.s.annals.people[id].purpose
+		if not data.status.has("horizon"): data.status.social55=g.Social.context(g,id)
 	if data.status.has("conversation"):
 		var origin=origin_label()
 		data.status.conversation=data.status.conversation.filter(func(row):return row.get("来源","")==origin)
@@ -513,8 +521,12 @@ func invalid_reason(g,r):
 		if pending.context.status.get("agent53",false):
 			live=g.Agent.context(g,who,kind,live,pending.context.status.get("agent54",false))
 			if not live.get("status",{}).get("agent53",false) or live.revision!=pending.version: return "plan_changed"
-			for field in ["退潮熟练度","stage","metrics","共勘对象","船社会费","搬货轮休","version","盐栈库存","缺粮户","tools","盐贝","体力","随身盐","法术","拓印","生命","关系","所在","行粮","铜钱","周转金","天气"]:
+			for field in ["caps","social55","退潮熟练度","stage","metrics","共勘对象","船社会费","搬货轮休","version","盐栈库存","缺粮户","tools","盐贝","体力","随身盐","法术","拓印","生命","关系","所在","行粮","铜钱","周转金","天气"]:
 				if live.status.get(field)!=pending.context.status.get(field): return "facts_changed"
+			if enhanced and r.steps and live.status.has("caps"):
+				var c=r.contract
+				if c.decision in ["start","revise"] and c.amount>live.status.caps.get(c.metric,0): return "invalid_action"
+				if not g.Social.reaches(g,who,c,r.steps): return "invalid_action"
 			if program and r.steps and g.s.folk[who].has("shore") and not g.Agent.feasible(g,who,r.steps): return "invalid_action"
 		if live.is_empty() or live.name!=pending.context.name: return "action_changed"
 		# Ordinary speech has no authority over the route. The same conversation

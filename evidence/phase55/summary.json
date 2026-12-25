@@ -1,0 +1,161 @@
+{
+  "total": {
+    "count": 156,
+    "gateway": {
+      "ok": 143,
+      "invalid": 13
+    },
+    "p50_ms": 672.5,
+    "p95_ms": 1247,
+    "unknown": 0,
+    "prompt": 200321,
+    "cached": 30464,
+    "completion": 6948,
+    "reasoning": 0,
+    "charge_nusd": 59477484
+  },
+  "client": {
+    "interrupted.log": {
+      "reasons": {
+        "ok": 55,
+        "facts_changed": 1,
+        "model_format": 10,
+        "invalid_action": 4
+      },
+      "actors": {
+        "wu": 8,
+        "tao": 8,
+        "xia": 6,
+        "wan": 15,
+        "yan": 11,
+        "xiu": 6,
+        "lian": 7,
+        "mi": 5,
+        "shi": 4
+      },
+      "decisions": {
+        "teach_gale": 1,
+        "counter": 2,
+        "agree": 3,
+        "career_research": 3,
+        "compose": 19,
+        "talk": 2,
+        "book_frost": 2,
+        "rally": 2,
+        "east_pump": 2,
+        "watch": 2,
+        "survey": 3,
+        "note": 2,
+        "career_trade": 3,
+        "east_inn": 1,
+        "career_venture": 1,
+        "equip_blade": 1,
+        "teach_fire": 1,
+        "east_vault": 1,
+        "teach_spike": 1,
+        "east_wax": 2,
+        "teach_quake": 1
+      }
+    },
+    "cloud-pairs.txt": {
+      "reasons": {
+        "model_format": 1,
+        "ok": 11
+      },
+      "actors": {
+        "xiu": 12
+      },
+      "decisions": {}
+    },
+    "play.log": {
+      "reasons": {
+        "ok": 63,
+        "model_format": 2,
+        "facts_changed": 3,
+        "invalid_action": 5,
+        "plan_changed": 1
+      },
+      "actors": {
+        "wu": 2,
+        "xia": 10,
+        "lian": 9,
+        "xiu": 6,
+        "yan": 8,
+        "wan": 17,
+        "tao": 6,
+        "mi": 8,
+        "shi": 8
+      },
+      "decisions": {
+        "rally": 4,
+        "career_research": 5,
+        "compose": 18,
+        "talk": 2,
+        "agree": 5,
+        "east_wax": 2,
+        "career_trade": 4,
+        "career_venture": 5,
+        "east_pump": 2,
+        "barter": 1,
+        "equip_trail": 1,
+        "east_vault": 1,
+        "research_spike": 1,
+        "research_quake": 1,
+        "east_forge": 1,
+        "survey": 2,
+        "pipe": 1,
+        "east_cache": 1,
+        "garden": 1,
+        "reserve": 1,
+        "forage": 2,
+        "watch": 1,
+        "push": 1
+      }
+    }
+  },
+  "cloud-pairs.txt": {
+    "count": 12,
+    "gateway": {
+      "invalid": 1,
+      "ok": 11
+    },
+    "p50_ms": 746.0,
+    "p95_ms": 1320,
+    "unknown": 0,
+    "prompt": 13763,
+    "cached": 2560,
+    "completion": 637,
+    "reasoning": 0,
+    "charge_nusd": 4140660
+  },
+  "interrupted.log": {
+    "count": 70,
+    "gateway": {
+      "ok": 60,
+      "invalid": 10
+    },
+    "p50_ms": 733.5,
+    "p95_ms": 1263,
+    "unknown": 0,
+    "prompt": 86876,
+    "cached": 13824,
+    "completion": 3231,
+    "reasoning": 0,
+    "charge_nusd": 25875744
+  },
+  "play.log": {
+    "count": 74,
+    "gateway": {
+      "ok": 72,
+      "invalid": 2
+    },
+    "p50_ms": 599.0,
+    "p95_ms": 1189,
+    "unknown": 0,
+    "prompt": 99682,
+    "cached": 14080,
+    "completion": 3080,
+    "reasoning": 0,
+    "charge_nusd": 29461080
+  }
+}

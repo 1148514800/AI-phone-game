@@ -58,15 +58,26 @@ class Ledger:
                 PRIMARY KEY(account, request_id)
             )""")
 
+    @staticmethod
+    def totals(db, name):
+        return db.execute("""
+            SELECT count(*), coalesce(sum(coalesce(charge_nusd,reserve_nusd)),0)
+            FROM calls WHERE account=?""", (name,)).fetchone()
+
+    def remaining(self, name, limits):
+        # Display only. Admission rechecks in the reservation transaction.
+        with closing(sqlite3.connect(self.path, timeout=0.5)) as db:
+            calls, spent = self.totals(db, name)
+        return {"calls": max(0, limits.calls - calls),
+                "micro_usd": max(0, limits.budget_micro_usd - (spent + 999) // 1000)}
+
     def reserve(self, name: str, limits: Account, rid: str, model: str, amount: int):
         # Prevent two requests passing the same remaining-balance check.
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             if db.execute("SELECT 1 FROM calls WHERE account=? AND request_id=?", (name, rid)).fetchone():
                 raise HTTPException(409, "duplicate request")
-            calls, spent = db.execute("""
-                SELECT count(*), coalesce(sum(coalesce(charge_nusd,reserve_nusd)),0)
-                FROM calls WHERE account=?""", (name,)).fetchone()
+            calls, spent = self.totals(db, name)
             if calls >= limits.calls or spent + amount > limits.budget_micro_usd * 1000:
                 raise HTTPException(429, "account quota exhausted")
             db.execute("INSERT INTO calls(account,request_id,model,reserve_nusd) VALUES(?,?,?,?)",

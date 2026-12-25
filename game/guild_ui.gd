@@ -2,6 +2,7 @@ extends RefCounted
 const BASE_FACES={"shi":preload("res://actors/shi_face.png"),"mi":preload("res://actors/mi_face.png"),"wu":preload("res://actors/wu_face.png"),"tao":preload("res://actors/tao_face.png"),"xia":preload("res://actors/xia_face.png")}
 var ACCENT={}
 var FACES={}
+var stories=preload("res://story_ui55.gd").new()
 var roster_page=0
 const Registry=preload("res://registry.gd")
 
@@ -24,6 +25,7 @@ var chronicle=preload("res://chronicle.gd").new()
 var ledger=preload("res://ledger_ui.gd").new()
 
 func action(app,id):
+	if id.begins_with("story_"): return stories.action(app,id)
 	if id=="roster_next":
 		roster_page=(roster_page+1)%ceili(Registry.IDS.size()/5.0)
 		return true
@@ -215,8 +217,10 @@ func panel(ui):
 		ui.button(o+Vector2(482,49),222,"行会商路  ›","ledger",true,64)
 	ui.text(o+Vector2(776,49),ui.game.ai.status_text(),18,ui.JADE,true,false,320)
 	ui.round_btn(o+Vector2(1003,50),31,"close",ui.TEAL,0.92)
-	ui.text(o+Vector2(43,98),"点头像传话或旁观。行会商路可送货，小队委托可组队。",20,ui.PALE)
+	ui.text(o+Vector2(43,98),"点头像传话或旁观。查看见闻，回应伙伴的求助。",20,ui.PALE)
 	var team=s.get("saga",{}).get("team",{})
+	var waiting=s.annals.pages.any(func(r):return r.kind=="求援" and r.state in ["open","pledged"])
+	ui.button(o+Vector2(680,96),192,"见闻 · 有人求助" if waiting else "人间见闻","story_aid" if waiting else "story_open",true,46)
 	pager(ui,o+Vector2(900,96))
 	var people=page_ids()
 	for j in people.size():
@@ -368,6 +372,15 @@ func copy(g,id):
 	if opts.size()>6: opts.erase(["返回公会","guild"])
 	if opts.size()>6: opts.erase(["旁观行程","observe"])
 	if opts.size()>6: opts.erase(["取消追踪" if m.track==who else "追踪位置","track"])
+	if s.has("annals"):
+		var wish=s.annals.people[who]
+		var short_wish=wish.purpose if wish.purpose.length()<=28 else wish.purpose.left(27)+"…"
+		if wish.purpose not in lines[0]:
+			if lines.size()<7: lines.append("心愿 · "+short_wish)
+			elif f.mind.mode=="" and journey=="" and life.apart<=0 and not b.apprentice.away(f):
+				lines[0]="心愿 · "+short_wish
+			elif f.arc.metric!="" and f.mind.mode!="":
+				lines[0]=g.Agent.Goals.summary(g,who)+"  ·  "+(wish.purpose if wish.purpose.length()<=17 else wish.purpose.left(16)+"…")
 	while lines.size()>7: lines.remove_at(6)
 	return [d[0]+"   /   "+d[1]+"   ·   "+g.map.area(a.pos),lines,opts]
 

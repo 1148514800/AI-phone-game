@@ -1,0 +1,11 @@
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+12-24 22:47:23.222  1659  1791 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-24 22:47:23.222  1659  1791 E godot   :    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-24 22:47:33.315  2113  2143 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-24 22:47:33.315  2113  2143 E godot   :    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-24 22:49:55.657  2507  2539 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-24 22:49:55.657  2507  2539 E godot   :    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-24 22:50:41.958  2724  2755 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-24 22:50:41.958  2724  2755 E godot   :    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)

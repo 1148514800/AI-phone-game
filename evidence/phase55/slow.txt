@@ -1,0 +1,48 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS real party formed using isolated save
+Normal Mock delay_ms=1040
+PASS four Uvicorn Mock endpoints listening on loopback
+PASS reject URL credentials, plain HTTP, provider key and header injection
+PASS bad account rejected before plan
+PASS authenticated mock handshake
+PASS invalid replacement preserves last connection
+PASS cancel pending handshake
+PASS HTTP response cached while paused, world untouched
+PASS wrong JSON types rejected in all ten response fields
+PASS mock cannot self-label as cloud
+PASS isolated usage validator binds typed counters to exact request
+PASS normal Chinese allowed, fabricated handoff blocked
+PASS genuine questions about progress pass local filtering
+PASS counterfeit settlement and markup cannot piggyback on questions
+PASS resume consumes exactly one intent
+PASS companion reached valve, turned handle and opened bridge
+PASS arm cancellation probe
+PASS automatic event cannot preempt explicit chat
+PASS request still pending before cancellation
+PASS HTTP 409 busy while cancelled actor still running, no order applied
+PASS gateway completed cancelled work and released actor (1049 ms)
+PASS in-flight cancellation
+PASS reload drops queued intent
+PASS revalidation preserves newer local order
+PASS illegal action
+PASS wrong version
+PASS timeout with active movement and save (7542 ms)
+PASS connection refused, current plan preserved
+PASS offline questions and negations never issue orders
+PASS offline local rule action
+PASS automatic decline retains plan for eight game seconds
+PASS real-time event cooldown prevents repeated requests
+PASS manual chat bypasses event cooldown
+PASS manual command accepted during cooldown
+PASS stale scout target is rejected
+PASS Mock scout proposal triggers plan but not receipt
+PASS Mock scout real path, evidence and restart
+PASS stale gather target is rejected
+PASS Mock gather proposal triggers plan but not receipt
+PASS Mock gather real path, evidence and restart
+PASS cover plan does not inflict damage before local execution
+PASS Mock cover inflicts real damage and records event
+PASS request goal changes from water investigation to active bounty
+PASS Mock subprocesses closed
+Mock only, no live model. Failures: 0

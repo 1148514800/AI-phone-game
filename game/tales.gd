@@ -194,6 +194,8 @@ func release(g):
 	var s=g.s
 	var q=s.saga
 	if not q.dialog: return
+	var pending=g.Social.page(g,"team/"+str(q.serial))
+	if pending and pending.state=="open": g.Social.outcome(g,pending,"expired","商议中止，未订立约定")
 	for id in [q.dialog.a,q.dialog.b]:
 		s.folk[id].agenda+=1
 		g.guild.pending.erase(id)
@@ -207,6 +209,7 @@ func advance_dialog(g,dt):
 	var a=g.guild.actor(s,d.a)
 	var b=g.guild.actor(s,d.b)
 	if s.clock>=d.until or a.hp<35 or b.hp<35 or g.council.blocked(g,d.a) or g.council.blocked(g,d.b):
+		g.Social.outcome(g,g.Social.page(g,"team/"+str(s.saga.serial)),"expired","商议中止，未订立约定")
 		log_event(g,"商议中止，未订立约定")
 		release(g)
 		return
@@ -237,6 +240,10 @@ func answer(g,id,choice,say,source):
 	g.council.log_choice(g,id,"field",choice,source,body)
 	log_event(g,g.guild.tag(id)+" → "+g.guild.tag(peer)+" · "+body,source,id)
 	s.folk[id].agenda+=1
+	var thread=g.Social.start(g,"team/"+str(q.event.serial),"委托",[d.a,d.b],q.event.title+" · "+q.event.why)
+	var agreement=g.guild.tag(id)+" → "+g.guild.tag(peer)+" · "+body
+	if choice=="decline": g.Social.outcome(g,thread,"refused",agreement)
+	else: g.Social.add(g,thread,agreement,"pledged" if choice=="agree" else "open",id,source)
 	if choice=="decline":
 		s.folk[id].refuse=s.clock+35
 		g.guild.remember(g,id,"refusal","未与"+g.guild.tag(peer)+"结伴",peer)
@@ -252,6 +259,7 @@ func answer(g,id,choice,say,source):
 				return false
 			p.focus_skill=key
 			taught(g,d.a,d.b,key)
+			g.Social.add(g,thread,g.guild.tag(d.b)+"当场学会了"+g.study.NAMES[key],"",d.b)
 			g.guild.remember(g,d.b,"lesson","向"+g.guild.tag(d.a)+"学会"+g.study.NAMES[key],d.a,1)
 			g.guild.remember(g,d.a,"lesson","教会"+g.guild.tag(d.b)+g.study.NAMES[key],d.b,1)
 		elif d.offer=="barter":
@@ -259,6 +267,7 @@ func answer(g,id,choice,say,source):
 			p.rations+=1
 			f.coin+=1
 			p.coin-=1
+			g.Social.add(g,thread,g.guild.tag(d.b)+"付一枚铜钱，收到一份行粮","",d.b)
 			for who in [d.a,d.b]:
 				var other=d.b if who==d.a else d.a
 				var give="1份干粮" if who==d.a else "1枚铜钱"
@@ -339,6 +348,7 @@ func abandon(g):
 		t.hits.erase("player")
 		g.s.saga.refused=g.s.saga.serial
 		for who in t.ids: g.s.folk[who].agenda+=1
+		g.Social.add(g,g.Social.page(g,"team/"+str(g.s.saga.serial)),"旅人离开小队，其余人继续","", "player")
 		log_event(g,"旅人离开小队，其余人继续原计划")
 
 func command(g,op):
@@ -356,6 +366,7 @@ func command(g,op):
 		for id in t.ids: s.folk[id].agenda+=1
 		s.navigation="saga"
 		msg="加入"+g.guild.tag(t.lead)+"的小队 · 跟上领队"
+		g.Social.add(g,g.Social.page(g,"team/"+str(q.serial)),msg,"","player")
 		log_event(g,"旅人加入"+g.guild.tag(t.lead)+"的小队","现场","player")
 	elif op=="decline" and t and not t.player and t.phase!="return" and q.refused!=q.serial:
 		q.refused=q.serial
@@ -509,6 +520,13 @@ func finish(g,won):
 	else:
 		log_event(g,"队伍解散 · "+e.title+"仍可接取","公会")
 		q.seek=s.clock+20
+	var thread=g.Social.page(g,"team/"+str(e.serial))
+	if thread:
+		var paid=together and not ids.is_empty() and ids.all(func(w):return awards.has(w))
+		var sums=[]
+		for who in awards: sums.append(g.guild.tag(who)+str(awards[who]))
+		var receipt="分得灯铢 · "+"、".join(sums) if sums else "未能共同交差"
+		g.Social.outcome(g,thread,"kept" if paid else "failed",e.title+" · "+receipt)
 	for id in ids:
 		var f=s.folk[id]
 		f.agenda+=1

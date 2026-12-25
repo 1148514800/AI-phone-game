@@ -91,6 +91,13 @@ static func sense(g,id,state):
 		state["退潮熟练度"]=f.study.xp.get("tide",0)
 		state["搬货轮休"]=f.arc.wage>g.s.clock
 	state.metrics=options(g,id,state.tools)
+	if g.s.has("annals"):
+		state.social55=g.Social.context(g,id)
+		state.caps=g.Social.caps(g,id,state.tools)
+		for k in state.metrics.keys():
+			if k not in state.caps or not g.Social.meaningful(g,id,k):
+				state.metrics.erase(k)
+				state.caps.erase(k)
 	state.stage={"version":a.version,"state":a.state,"goal":a.title,"metric":a.metric,"amount":a.target-a.base,"attempts":a.tries,
 		"advanced":a.advanced,"progress":summary(g,id),"previous":a.route,"reason":a.reason,"history":a.log.slice(-3),"promises":a.bond.slice(-4)}
 	if a.state in OPEN: state.metrics[a.metric]=NAMES[a.metric]
@@ -112,10 +119,13 @@ static func start(g,id,title,steps,origin,c):
 	var metric=""
 	var keep=false
 	if c:
-		var state={"tools":g.Agent.tools(g,id) if f.has("shore") else {}}
+		var state={"tools":g.Agent.tools(g,id) if f.has("shore") else g.guild.options(g,id)}
 		sense(g,id,state)
 		if not admissible(c,state.stage,state.metrics,steps): return false
 		metric=c.metric
+		if state.has("caps") and steps:
+			if c.decision in ["start","revise"] and c.amount>state.caps.get(metric,0): return false
+			if not g.Social.reaches(g,id,c,steps): return false
 		keep=c.decision in ["continue","pause","abandon"]
 		if c.decision=="revise": note(a.log,"改换方向 · "+a.title+" → "+title+" · "+c.reason)
 	else:
@@ -148,6 +158,7 @@ static func start(g,id,title,steps,origin,c):
 		a.metric=metric
 		a.title=title
 		a.last="0"
+	if g.s.has("annals") and (not keep or not g.s.annals.people[id].has("pending")): g.Social.stamp(g,id,a)
 	a.version+=1
 	a.origin=origin
 	a.reason=c.get("reason",title)
@@ -173,8 +184,12 @@ static func check(g,id,error=""):
 	var actual=value(g,id,a.metric)
 	a.advanced=actual>a.before and error==""
 	if actual>=a.target:
-		a.state="won"
-		a.wins+=1
+		if not g.s.has("annals") or g.Social.certify(g,id,a,actual):
+			a.state="won"
+			a.wins+=1
+		else:
+			a.state="abandoned"
+			error="行动完成，未推进志向或现实需要"
 	elif a.metric=="pact" and f.shore.partner!="" and error=="":
 		a.state="waiting"
 		a.until=f.shore.until

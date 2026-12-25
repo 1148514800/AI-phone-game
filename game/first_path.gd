@@ -215,5 +215,5 @@ func copy(id,practice):
 			var choices=[["循铃查遗迹","rumors"],["找人结伴","guild"],["上山找霜晶","close",1]]
 			if practice: choices=[["回到原旅程","return_save",1]]
 			return ["回水无声    /    委托完成",["阿禾在拓片旁画了一朵小雪花。","“替我带一枚山顶水尺上的霜晶回来吧。","我要弄明白，究竟是什么冻住了我们的夏天。”","谢礼已收下    矿石 × 1    干粮 × 2","两矿可强化。点「海图」可搭南渡船，往东另有旧灯。" if not practice else "这次练习的收获只留在回忆里。"],choices]
-		"first_menu": return ["盛夏的雪园    /    行路",["委托进度会随旅程保存。可随时收起指引，自由探索。","公会能邀人结伴，传闻记录着古老的铃声。"],[["回到路上","close",1],["手记","journal"],["术典","study_magic"],["公会","guild"],["传闻","rumors"],["退出练习" if practice else "跳过引导","free_walk"]]]
+		"first_menu": return ["盛夏的雪园    /    行路",["委托进度会随旅程保存。可随时收起指引，自由探索。","公会里可以邀人同行，打开「人间见闻」能回应求助。"],[["回到路上","close",1],["手记","journal"],["术典","study_magic"],["公会","guild"],["传闻","rumors"],["退出练习" if practice else "跳过引导","free_walk"]]]
 	return []

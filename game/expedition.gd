@@ -2,6 +2,7 @@ extends "res://travel.gd"
 const Valley=preload("res://valley.gd")
 var map=Valley.new()
 const Actions=preload("res://world_actions.gd")
+const Social=preload("res://social55.gd")
 const Agent=preload("res://agent53.gd")
 const People=preload("res://people.gd")
 var sea=preload("res://sea.gd").new()
@@ -81,6 +82,7 @@ func _init(path="user://journey"):
 	sea.setup(self)
 	People.setup(self)
 	Agent.init(self)
+	Social.setup(self)
 	guild.refresh(self)
 
 func make_enemy(id,pos,thorn,hp=0,elite=false):
@@ -738,6 +740,7 @@ func tick(dt,dir,attack):
 	tales.tick(self,dt)
 	council.vocation.tick(self)
 	guild.tick(self,dt)
+	Social.tick(self)
 	if s.joined and s.p.hp>0: companion(dt)
 	combat.tick(self,dt)
 	for m in s.monsters: hostile(m,dt)

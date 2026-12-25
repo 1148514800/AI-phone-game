@@ -495,7 +495,7 @@ func apply(g,id,choice,say,source,kind):
 	if (kind=="field" and id!=vocation.reviewing and Intents.field(g,id)) or (kind=="chat" and Intents.chat(g,id) and source!="本地"):
 		return Intents.apply(g,id,kind,choice,say,source)
 	if kind=="field" and id==vocation.reviewing:
-		return apply_review(g,id,choice,source)
+		return apply_review(g,id,choice,source,say)
 	if kind=="field" and parley.held(g,id):
 		if not parley.options(g,id).has(choice): return false
 		var terms=parley.spoken(g,id,choice,say)
@@ -567,13 +567,13 @@ func apply(g,id,choice,say,source,kind):
 	broadcast(g,id,kind,choice,source,say)
 	return true
 
-func apply_review(g,id,choice,source):
+func apply_review(g,id,choice,source,intent=""):
 	var ctx=vocation.context(g,id)
 	if ctx.is_empty() or (choice!="decline" and choice not in ctx.options): return false
 	var old=g.s.duplicate(true)
 	var f=g.s.folk[id]
 	var key=vocation.ACTIONS.get(choice,"")
-	var text=vocation.decide(g,id,key,source)
+	var text=vocation.decide(g,id,key,source,"",intent)
 	g.guild.pending.erase(id)
 	if key!="":
 		f.agenda+=1
@@ -621,6 +621,10 @@ func local_chat(g,id,line):
 			text="好，我来"+ORDERS.get(action.trim_prefix("party_"),TITLES.get(action,b.ROUTES.get(action,action)))+"。"
 			if action.begins_with("invite_"): text="我先来找你，一起去"+b.LABEL[action.trim_prefix("invite_")]+"吗？"
 		else: text="现在办不到。"+("我得先休息。" if blocked(g,id) else "我眼下在"+b.state(g,id)+"。")
+	elif mentions(clean,["最近怎么样","新鲜事","约定","梦想","近况"]):
+		var life=g.Social.context(g,id)
+		var part=life["尚未解决"]+life["重要亲历"]
+		text=(part[0]+"。" if part else "")+"我的打算是"+life["人生志向"]
 	elif f.has("arc") and f.arc.state!="" and mentions(clean,["到哪一步","进度","达成","办得怎样","卡在"]):
 		text=g.Agent.Goals.summary(g,id)+"。"+(f.arc.log.back().right(35) if f.arc.state=="review" and f.arc.log else "我想"+f.arc.title.left(32))
 	elif f.has("arc") and f.arc.state=="active" and g.party.id(g)!=id and mentions(clean,["为什么","打算","下一步"]):

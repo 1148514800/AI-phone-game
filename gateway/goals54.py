@@ -19,6 +19,9 @@ class Goal(BaseModel):
 
 def validate(state):
     metrics, stage = state.get("metrics"), state.get("stage")
+    if "caps" in state and (not isinstance(state["caps"], dict) or
+            any(k not in METRICS or type(v) is not int or not 1 <= v <= 3 for k, v in state["caps"].items())):
+        raise ValueError("invalid metric bounds")
     if (state.get("agent53") is not True or not isinstance(metrics, dict) or not metrics
             or not set(metrics) <= METRICS or not isinstance(stage, dict)
             or not isinstance(stage.get("state"), str)
@@ -34,6 +37,11 @@ def messages(ctx):
     data = {"人物":ctx.name, "性格":ctx.traits, "人生追求":ctx.goal,
             "记忆":ctx.memories, "现况":state}
     # Looking at a price board is information gathering, not a life goal.
+    if "caps" in state:
+        state["规划要求"] = ("上一回执只证明对应指标。售盐不等于公会交差。目标不要写多个承诺或超出数量。"
+                         "岛上的cash只看盐贝。采盐售盐的货款是盐贝，不能写成灯铢或铜钱。""优先推进人生志向，写明如何推进或解决什么当下难题。只把亲历视作事实。"
+                         "start或revise的metric须在metrics及caps中，amount不得超过caps对应数字。"
+                         "续行保留原数量，若已经不可达可改换指标或暂缓。")
     if state.get("shore"):
         state["metrics"] = dict(state["metrics"])
         if state["stage"].get("metric") != "survey":
@@ -73,6 +81,9 @@ def decode(content,state,safe):
     p = Goal.model_validate(json.loads(content,object_pairs_hook=unique))
     stage = state["stage"]
     if (any(not safe(t) or "sk-" in t.lower() for t in (p.goal,p.reason))
+            or (state.get("shore") and "caps" in state and p.metric in ("cash","sale")
+                and any(unit in p.goal for unit in ("灯铢","铜钱")))
+            or ("caps" in state and p.decision in ("start", "revise") and p.amount > state["caps"].get(p.metric,0))
             or p.metric not in state["metrics"] or len(p.steps)!=len(set(p.steps))
             or any(k not in state["tools"] for k in p.steps)
             or (stage["state"] in OPEN) == (p.decision == "start")

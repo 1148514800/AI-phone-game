@@ -1,0 +1,3913 @@
+{
+  "1": [
+    {
+      "actor": "",
+      "at": 2,
+      "prev": 0,
+      "seq": 1,
+      "source": "现场",
+      "status": "open",
+      "text": "山道运粮 · 火塘存粮2份，护送驿站补给",
+      "frame": 252,
+      "cast": [
+        "wu",
+        "tao"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "wu",
+      "at": 2,
+      "prev": 1,
+      "seq": 2,
+      "source": "云端",
+      "status": "open",
+      "text": "乌澈 → 陶茵 · 提议乌澈领队，全队平分。乌澈教陶茵风刃？",
+      "frame": 252,
+      "cast": [
+        "wu",
+        "tao"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "tao",
+      "at": 3,
+      "prev": 2,
+      "seq": 3,
+      "source": "云端",
+      "status": "open",
+      "text": "陶茵 → 乌澈 · 改成乌澈领队拿两份，其他人各一份。乌澈教陶茵风刃？",
+      "frame": 278,
+      "cast": [
+        "wu",
+        "tao"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "wu",
+      "at": 10,
+      "prev": 3,
+      "seq": 4,
+      "source": "云端",
+      "status": "pledged",
+      "text": "乌澈 → 陶茵 · 同意！乌澈领队拿两份，其他人各一份。乌澈教陶茵风刃",
+      "frame": 500,
+      "cast": [
+        "wu",
+        "tao"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "",
+      "at": 59,
+      "prev": 4,
+      "seq": 11,
+      "source": "现场",
+      "status": "kept",
+      "text": "山道运粮 · 分得灯铢 · 乌澈4、陶茵2",
+      "frame": 2754,
+      "cast": [
+        "wu",
+        "tao"
+      ],
+      "kind": "委托"
+    }
+  ],
+  "5": [
+    {
+      "actor": "",
+      "at": 21,
+      "prev": 0,
+      "seq": 5,
+      "source": "现场",
+      "status": "open",
+      "text": "岫 · 和旅人实地核对盐封织谱",
+      "frame": 895,
+      "cast": [
+        "xiu",
+        "player"
+      ],
+      "kind": "相遇"
+    },
+    {
+      "actor": "xiu",
+      "at": 21,
+      "prev": 5,
+      "seq": 6,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于沉书礁",
+      "frame": 895,
+      "cast": [
+        "xiu",
+        "player"
+      ],
+      "kind": "相遇"
+    }
+  ],
+  "7": [
+    {
+      "actor": "",
+      "at": 22,
+      "prev": 0,
+      "seq": 7,
+      "source": "现场",
+      "status": "open",
+      "text": "砚灯想和晚禾对照潮灯",
+      "frame": 904,
+      "cast": [
+        "yan",
+        "wan"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "wan",
+      "at": 22,
+      "prev": 7,
+      "seq": 8,
+      "source": "现场",
+      "status": "pledged",
+      "text": "晚禾接受，共赴双灯",
+      "frame": 904,
+      "cast": [
+        "yan",
+        "wan"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "",
+      "at": 92,
+      "prev": 8,
+      "seq": 22,
+      "source": "现场",
+      "status": "expired",
+      "text": "时限已过，未确认共同成果",
+      "frame": 3739,
+      "cast": [
+        "yan",
+        "wan"
+      ],
+      "kind": "勘灯"
+    }
+  ],
+  "9": [
+    {
+      "actor": "",
+      "at": 30,
+      "prev": 0,
+      "seq": 9,
+      "source": "现场",
+      "status": "open",
+      "text": "夏芒途中断粮，求一份行粮",
+      "frame": 1260,
+      "cast": [
+        "xia"
+      ],
+      "kind": "求援"
+    },
+    {
+      "actor": "",
+      "at": 36,
+      "prev": 9,
+      "seq": 10,
+      "source": "现场",
+      "status": "resolved",
+      "text": "夏芒已补齐口粮，撤回求助",
+      "frame": 1600,
+      "cast": [
+        "xia"
+      ],
+      "kind": "求援"
+    }
+  ],
+  "12": [
+    {
+      "actor": "",
+      "at": 60,
+      "prev": 0,
+      "seq": 12,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 2761,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "tao",
+      "at": 60,
+      "prev": 12,
+      "seq": 13,
+      "source": "现场",
+      "status": "pledged",
+      "text": "陶茵接单前往灯河铁铺",
+      "frame": 2761,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 82,
+      "prev": 13,
+      "seq": 16,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付行粮 · 运费3灯铢",
+      "frame": 3427,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "14": [
+    {
+      "actor": "",
+      "at": 62,
+      "prev": 0,
+      "seq": 14,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 2821,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "wu",
+      "at": 62,
+      "prev": 14,
+      "seq": 15,
+      "source": "现场",
+      "status": "pledged",
+      "text": "乌澈接单前往灯河铁铺",
+      "frame": 2821,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 83,
+      "prev": 15,
+      "seq": 17,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付矿石 · 运费4灯铢",
+      "frame": 3468,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "18": [
+    {
+      "actor": "",
+      "at": 84,
+      "prev": 0,
+      "seq": 18,
+      "source": "现场",
+      "status": "open",
+      "text": "取术书 · 铃禾书坊 · 运费4",
+      "frame": 3486,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "shi",
+      "at": 84,
+      "prev": 18,
+      "seq": 19,
+      "source": "现场",
+      "status": "pledged",
+      "text": "石遥接单前往折枝驿",
+      "frame": 3486,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 133,
+      "prev": 19,
+      "seq": 36,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付术书 · 运费4灯铢",
+      "frame": 5098,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "20": [
+    {
+      "actor": "",
+      "at": 92,
+      "prev": 0,
+      "seq": 20,
+      "source": "现场",
+      "status": "open",
+      "text": "给种匣封蜡",
+      "frame": 3739,
+      "cast": [
+        "mi"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "mi",
+      "at": 92,
+      "prev": 20,
+      "seq": 21,
+      "source": "本地",
+      "status": "resolved",
+      "text": "弥朔 · 把未知术式变成可用的知识 → 走出一条安全的远行路",
+      "frame": 3739,
+      "cast": [
+        "mi"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "23": [
+    {
+      "actor": "",
+      "at": 94,
+      "prev": 0,
+      "seq": 23,
+      "source": "现场",
+      "status": "open",
+      "text": "取铜活字 · 灯河铁铺 · 运费2",
+      "frame": 3789,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "mi",
+      "at": 94,
+      "prev": 23,
+      "seq": 24,
+      "source": "现场",
+      "status": "pledged",
+      "text": "弥朔接单前往铃禾书坊",
+      "frame": 3789,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 120,
+      "prev": 24,
+      "seq": 29,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付铜活字 · 运费2灯铢",
+      "frame": 4640,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "25": [
+    {
+      "actor": "",
+      "at": 107,
+      "prev": 0,
+      "seq": 25,
+      "source": "现场",
+      "status": "open",
+      "text": "听说雪园霜简有星辉，想去研读",
+      "frame": 4197,
+      "cast": [
+        "tao"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "tao",
+      "at": 107,
+      "prev": 25,
+      "seq": 26,
+      "source": "本地",
+      "status": "resolved",
+      "text": "陶茵 · 让货物和周转金都能回港 → 把未知术式变成可用的知识",
+      "frame": 4197,
+      "cast": [
+        "tao"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "27": [
+    {
+      "actor": "",
+      "at": 116,
+      "prev": 0,
+      "seq": 27,
+      "source": "现场",
+      "status": "open",
+      "text": "岫 · 南灯纹 · 海雾藏着山泉的刻度",
+      "frame": 4526,
+      "cast": [
+        "xiu",
+        "player"
+      ],
+      "kind": "相遇"
+    },
+    {
+      "actor": "xiu",
+      "at": 116,
+      "prev": 27,
+      "seq": 28,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于月盐浅洲",
+      "frame": 4526,
+      "cast": [
+        "xiu",
+        "player"
+      ],
+      "kind": "相遇"
+    }
+  ],
+  "30": [
+    {
+      "actor": "",
+      "at": 121,
+      "prev": 0,
+      "seq": 30,
+      "source": "现场",
+      "status": "open",
+      "text": "岫 · 北灯纹 · 灯火连向东方天仪",
+      "frame": 4750,
+      "cast": [
+        "xiu",
+        "player"
+      ],
+      "kind": "相遇"
+    },
+    {
+      "actor": "xiu",
+      "at": 121,
+      "prev": 30,
+      "seq": 31,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于潮织遗庭",
+      "frame": 4750,
+      "cast": [
+        "xiu",
+        "player"
+      ],
+      "kind": "相遇"
+    }
+  ],
+  "32": [
+    {
+      "actor": "",
+      "at": 123,
+      "prev": 0,
+      "seq": 32,
+      "source": "现场",
+      "status": "open",
+      "text": "乌澈 · 接受邀请加入暖炉团",
+      "frame": 4792,
+      "cast": [
+        "wu",
+        "tao"
+      ],
+      "kind": "行会"
+    },
+    {
+      "actor": "wu",
+      "at": 123,
+      "prev": 32,
+      "seq": 33,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于折枝驿",
+      "frame": 4792,
+      "cast": [
+        "wu",
+        "tao"
+      ],
+      "kind": "行会"
+    }
+  ],
+  "34": [
+    {
+      "actor": "",
+      "at": 125,
+      "prev": 0,
+      "seq": 34,
+      "source": "现场",
+      "status": "open",
+      "text": "砚灯想和晚禾对照潮灯",
+      "frame": 4873,
+      "cast": [
+        "yan",
+        "wan"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "wan",
+      "at": 125,
+      "prev": 34,
+      "seq": 35,
+      "source": "现场",
+      "status": "pledged",
+      "text": "晚禾接受，共赴双灯",
+      "frame": 4876,
+      "cast": [
+        "yan",
+        "wan"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "",
+      "at": 133,
+      "prev": 35,
+      "seq": 37,
+      "source": "现场",
+      "status": "kept",
+      "text": "晚禾和砚灯实地核灯，约定兑现",
+      "frame": 5098,
+      "cast": [
+        "yan",
+        "wan"
+      ],
+      "kind": "勘灯"
+    }
+  ],
+  "38": [
+    {
+      "actor": "",
+      "at": 138,
+      "prev": 0,
+      "seq": 38,
+      "source": "现场",
+      "status": "open",
+      "text": "岫 · 双灯纹合拢，潮水重归旧渠 · 干粮 +3",
+      "frame": 5344,
+      "cast": [
+        "xiu",
+        "player"
+      ],
+      "kind": "相遇"
+    },
+    {
+      "actor": "xiu",
+      "at": 138,
+      "prev": 38,
+      "seq": 39,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于潮织遗庭",
+      "frame": 5344,
+      "cast": [
+        "xiu",
+        "player"
+      ],
+      "kind": "相遇"
+    }
+  ],
+  "40": [
+    {
+      "actor": "",
+      "at": 153,
+      "prev": 0,
+      "seq": 40,
+      "source": "现场",
+      "status": "open",
+      "text": "铃林扫潮 · 风轮未复，荧刺蛾沿营地扩散",
+      "frame": 6450,
+      "cast": [
+        "mi",
+        "shi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "mi",
+      "at": 153,
+      "prev": 40,
+      "seq": 41,
+      "source": "云端",
+      "status": "open",
+      "text": "弥朔 → 石遥 · 提议弥朔领队，全队平分？",
+      "frame": 6450,
+      "cast": [
+        "mi",
+        "shi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "shi",
+      "at": 163,
+      "prev": 41,
+      "seq": 48,
+      "source": "云端",
+      "status": "pledged",
+      "text": "石遥 → 弥朔 · 同意！弥朔领队，全队平分",
+      "frame": 6777,
+      "cast": [
+        "mi",
+        "shi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "",
+      "at": 232,
+      "prev": 48,
+      "seq": 60,
+      "source": "现场",
+      "status": "kept",
+      "text": "铃林扫潮 · 分得灯铢 · 弥朔4、石遥4",
+      "frame": 8957,
+      "cast": [
+        "mi",
+        "shi"
+      ],
+      "kind": "委托"
+    }
+  ],
+  "42": [
+    {
+      "actor": "",
+      "at": 153,
+      "prev": 0,
+      "seq": 42,
+      "source": "现场",
+      "status": "open",
+      "text": "晚禾 · 接受邀请加入涟青社",
+      "frame": 6452,
+      "cast": [
+        "wan",
+        "lian"
+      ],
+      "kind": "行会"
+    },
+    {
+      "actor": "wan",
+      "at": 153,
+      "prev": 42,
+      "seq": 43,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于白帆渡",
+      "frame": 6452,
+      "cast": [
+        "wan",
+        "lian"
+      ],
+      "kind": "行会"
+    }
+  ],
+  "44": [
+    {
+      "actor": "",
+      "at": 155,
+      "prev": 0,
+      "seq": 44,
+      "source": "现场",
+      "status": "open",
+      "text": "看过铃林扫潮的悬赏，想去护路",
+      "frame": 6532,
+      "cast": [
+        "xia"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "xia",
+      "at": 155,
+      "prev": 44,
+      "seq": 45,
+      "source": "本地",
+      "status": "resolved",
+      "text": "夏芒 · 先把冰锥练熟、换到蜜蜡巢再谈新术 → 走出一条安全的远行路",
+      "frame": 6532,
+      "cast": [
+        "xia"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "46": [
+    {
+      "actor": "",
+      "at": 156,
+      "prev": 0,
+      "seq": 46,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 6566,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "xia",
+      "at": 156,
+      "prev": 46,
+      "seq": 47,
+      "source": "现场",
+      "status": "pledged",
+      "text": "夏芒接单前往灯河铁铺",
+      "frame": 6566,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 179,
+      "prev": 47,
+      "seq": 49,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付矿石 · 运费4灯铢",
+      "frame": 7248,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "50": [
+    {
+      "actor": "",
+      "at": 221,
+      "prev": 0,
+      "seq": 50,
+      "source": "现场",
+      "status": "open",
+      "text": "取铜活字 · 灯河铁铺 · 运费2",
+      "frame": 8628,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "lian",
+      "at": 221,
+      "prev": 50,
+      "seq": 51,
+      "source": "现场",
+      "status": "pledged",
+      "text": "涟青接单前往铃禾书坊",
+      "frame": 8628,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 236,
+      "prev": 51,
+      "seq": 63,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付铜活字 · 运费2灯铢",
+      "frame": 9094,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "52": [
+    {
+      "actor": "",
+      "at": 224,
+      "prev": 0,
+      "seq": 52,
+      "source": "现场",
+      "status": "open",
+      "text": "风刃已练熟，还缺进阶笔记",
+      "frame": 8732,
+      "cast": [
+        "wu"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "wu",
+      "at": 224,
+      "prev": 52,
+      "seq": 53,
+      "source": "本地",
+      "status": "resolved",
+      "text": "乌澈 · 走出一条安全的远行路 → 把未知术式变成可用的知识",
+      "frame": 8732,
+      "cast": [
+        "wu"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "54": [
+    {
+      "actor": "",
+      "at": 225,
+      "prev": 0,
+      "seq": 54,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 8749,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "wu",
+      "at": 225,
+      "prev": 54,
+      "seq": 55,
+      "source": "现场",
+      "status": "pledged",
+      "text": "乌澈接单前往灯河铁铺",
+      "frame": 8749,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 247,
+      "prev": 55,
+      "seq": 64,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付行粮 · 运费3灯铢",
+      "frame": 9418,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "56": [
+    {
+      "actor": "",
+      "at": 229,
+      "prev": 0,
+      "seq": 56,
+      "source": "现场",
+      "status": "open",
+      "text": "取术书 · 铃禾书坊 · 运费4",
+      "frame": 8870,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "tao",
+      "at": 229,
+      "prev": 56,
+      "seq": 57,
+      "source": "现场",
+      "status": "pledged",
+      "text": "陶茵接单前往折枝驿",
+      "frame": 8870,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 276,
+      "prev": 57,
+      "seq": 68,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付术书 · 运费4灯铢",
+      "frame": 10454,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "58": [
+    {
+      "actor": "",
+      "at": 232,
+      "prev": 0,
+      "seq": 58,
+      "source": "现场",
+      "status": "open",
+      "text": "石遥 · 接受邀请加入青芽团",
+      "frame": 8957,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "行会"
+    },
+    {
+      "actor": "shi",
+      "at": 232,
+      "prev": 58,
+      "seq": 59,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于折枝驿",
+      "frame": 8957,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "行会"
+    }
+  ],
+  "61": [
+    {
+      "actor": "",
+      "at": 233,
+      "prev": 0,
+      "seq": 61,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 8991,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "shi",
+      "at": 233,
+      "prev": 61,
+      "seq": 62,
+      "source": "现场",
+      "status": "pledged",
+      "text": "石遥、弥朔接单前往灯河铁铺",
+      "frame": 8991,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 254,
+      "prev": 62,
+      "seq": 65,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付矿石 · 运费4灯铢 · 成为长期搭档",
+      "frame": 9788,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "66": [
+    {
+      "actor": "",
+      "at": 260,
+      "prev": 0,
+      "seq": 66,
+      "source": "现场",
+      "status": "open",
+      "text": "砚灯想和晚禾对照潮灯",
+      "frame": 9954,
+      "cast": [
+        "yan",
+        "wan"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "wan",
+      "at": 260,
+      "prev": 66,
+      "seq": 67,
+      "source": "现场",
+      "status": "pledged",
+      "text": "晚禾接受，共赴双灯",
+      "frame": 9954,
+      "cast": [
+        "yan",
+        "wan"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "",
+      "at": 330,
+      "prev": 67,
+      "seq": 81,
+      "source": "现场",
+      "status": "expired",
+      "text": "时限已过，未确认共同成果",
+      "frame": 12190,
+      "cast": [
+        "yan",
+        "wan"
+      ],
+      "kind": "勘灯"
+    }
+  ],
+  "69": [
+    {
+      "actor": "",
+      "at": 284,
+      "prev": 0,
+      "seq": 69,
+      "source": "现场",
+      "status": "open",
+      "text": "给种匣封蜡",
+      "frame": 10684,
+      "cast": [
+        "mi"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "mi",
+      "at": 284,
+      "prev": 69,
+      "seq": 70,
+      "source": "本地",
+      "status": "resolved",
+      "text": "弥朔 · 走出一条安全的远行路 → 带领伙伴一起兑现委托",
+      "frame": 10684,
+      "cast": [
+        "mi"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "71": [
+    {
+      "actor": "",
+      "at": 302,
+      "prev": 0,
+      "seq": 71,
+      "source": "现场",
+      "status": "open",
+      "text": "西桥护药 · 驿站只剩1份药，清出药圃补药",
+      "frame": 11219,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "shi",
+      "at": 302,
+      "prev": 71,
+      "seq": 72,
+      "source": "本地",
+      "status": "open",
+      "text": "石遥 → 弥朔 · 提议石遥领队，全队平分。石遥教弥朔地脉？",
+      "frame": 11219,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "mi",
+      "at": 306,
+      "prev": 72,
+      "seq": 73,
+      "source": "本地",
+      "status": "pledged",
+      "text": "弥朔 → 石遥 · 同意！石遥领队，全队平分。石遥教弥朔地脉",
+      "frame": 11339,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "",
+      "at": 340,
+      "prev": 73,
+      "seq": 84,
+      "source": "现场",
+      "status": "kept",
+      "text": "西桥护药 · 分得灯铢 · 石遥3、弥朔3",
+      "frame": 12504,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "委托"
+    }
+  ],
+  "74": [
+    {
+      "actor": "",
+      "at": 311,
+      "prev": 0,
+      "seq": 74,
+      "source": "现场",
+      "status": "open",
+      "text": "取铜活字 · 灯河铁铺 · 运费2",
+      "frame": 11504,
+      "cast": [
+        "wan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "wan",
+      "at": 311,
+      "prev": 74,
+      "seq": 75,
+      "source": "现场",
+      "status": "pledged",
+      "text": "晚禾接单前往铃禾书坊",
+      "frame": 11504,
+      "cast": [
+        "wan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 326,
+      "prev": 75,
+      "seq": 80,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付铜活字 · 运费2灯铢",
+      "frame": 12071,
+      "cast": [
+        "wan"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "76": [
+    {
+      "actor": "",
+      "at": 315,
+      "prev": 0,
+      "seq": 76,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 11750,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "tao",
+      "at": 315,
+      "prev": 76,
+      "seq": 77,
+      "source": "现场",
+      "status": "pledged",
+      "text": "陶茵接单前往灯河铁铺",
+      "frame": 11750,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 335,
+      "prev": 77,
+      "seq": 82,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付行粮 · 运费3灯铢",
+      "frame": 12338,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "78": [
+    {
+      "actor": "",
+      "at": 317,
+      "prev": 0,
+      "seq": 78,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 11810,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "xia",
+      "at": 317,
+      "prev": 78,
+      "seq": 79,
+      "source": "现场",
+      "status": "pledged",
+      "text": "夏芒接单前往灯河铁铺",
+      "frame": 11810,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 340,
+      "prev": 79,
+      "seq": 83,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付矿石 · 运费4灯铢",
+      "frame": 12492,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "85": [
+    {
+      "actor": "",
+      "at": 341,
+      "prev": 0,
+      "seq": 85,
+      "source": "现场",
+      "status": "open",
+      "text": "取术书 · 铃禾书坊 · 运费4",
+      "frame": 12530,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "shi",
+      "at": 341,
+      "prev": 85,
+      "seq": 86,
+      "source": "现场",
+      "status": "pledged",
+      "text": "石遥、弥朔接单前往折枝驿",
+      "frame": 12530,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 388,
+      "prev": 86,
+      "seq": 93,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付术书 · 运费4灯铢",
+      "frame": 14404,
+      "cast": [
+        "shi",
+        "mi"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "87": [
+    {
+      "actor": "",
+      "at": 365,
+      "prev": 0,
+      "seq": 87,
+      "source": "现场",
+      "status": "open",
+      "text": "冰锥已练熟，还缺进阶笔记",
+      "frame": 13240,
+      "cast": [
+        "xia"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "xia",
+      "at": 365,
+      "prev": 87,
+      "seq": 88,
+      "source": "本地",
+      "status": "resolved",
+      "text": "夏芒 · 走出一条安全的远行路 → 把未知术式变成可用的知识",
+      "frame": 13240,
+      "cast": [
+        "xia"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "89": [
+    {
+      "actor": "",
+      "at": 387,
+      "prev": 0,
+      "seq": 89,
+      "source": "现场",
+      "status": "open",
+      "text": "盘算时只剩2灯铢，想跑商攒学费",
+      "frame": 14384,
+      "cast": [
+        "yan"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "yan",
+      "at": 387,
+      "prev": 89,
+      "seq": 90,
+      "source": "本地",
+      "status": "resolved",
+      "text": "砚灯 · 把未知术式变成可用的知识 → 守住同行者和织户的补给",
+      "frame": 14384,
+      "cast": [
+        "yan"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "91": [
+    {
+      "actor": "",
+      "at": 387,
+      "prev": 0,
+      "seq": 91,
+      "source": "现场",
+      "status": "open",
+      "text": "取铜活字 · 灯河铁铺 · 运费2",
+      "frame": 14394,
+      "cast": [
+        "yan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "yan",
+      "at": 387,
+      "prev": 91,
+      "seq": 92,
+      "source": "现场",
+      "status": "pledged",
+      "text": "砚灯接单前往铃禾书坊",
+      "frame": 14394,
+      "cast": [
+        "yan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 404,
+      "prev": 92,
+      "seq": 96,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付铜活字 · 运费2灯铢",
+      "frame": 15036,
+      "cast": [
+        "yan"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "94": [
+    {
+      "actor": "",
+      "at": 402,
+      "prev": 0,
+      "seq": 94,
+      "source": "现场",
+      "status": "open",
+      "text": "冰锥已练熟，还缺进阶笔记",
+      "frame": 14960,
+      "cast": [
+        "mi"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "mi",
+      "at": 402,
+      "prev": 94,
+      "seq": 95,
+      "source": "本地",
+      "status": "resolved",
+      "text": "弥朔 · 带领伙伴一起兑现委托 → 把未知术式变成可用的知识",
+      "frame": 14960,
+      "cast": [
+        "mi"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "97": [
+    {
+      "actor": "",
+      "at": 414,
+      "prev": 0,
+      "seq": 97,
+      "source": "现场",
+      "status": "open",
+      "text": "赶在别人之前拿到霜籽",
+      "frame": 15320,
+      "cast": [
+        "wu"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "wu",
+      "at": 414,
+      "prev": 97,
+      "seq": 98,
+      "source": "本地",
+      "status": "resolved",
+      "text": "乌澈 · 把未知术式变成可用的知识 → 走出一条安全的远行路",
+      "frame": 15320,
+      "cast": [
+        "wu"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "99": [
+    {
+      "actor": "",
+      "at": 415,
+      "prev": 0,
+      "seq": 99,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 15360,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "wu",
+      "at": 415,
+      "prev": 99,
+      "seq": 100,
+      "source": "现场",
+      "status": "pledged",
+      "text": "乌澈接单前往灯河铁铺",
+      "frame": 15360,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 437,
+      "prev": 100,
+      "seq": 105,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付矿石 · 运费4灯铢",
+      "frame": 16003,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "101": [
+    {
+      "actor": "",
+      "at": 419,
+      "prev": 0,
+      "seq": 101,
+      "source": "现场",
+      "status": "open",
+      "text": "取术书 · 铃禾书坊 · 运费4",
+      "frame": 15480,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "lian",
+      "at": 419,
+      "prev": 101,
+      "seq": 102,
+      "source": "现场",
+      "status": "pledged",
+      "text": "涟青接单前往折枝驿",
+      "frame": 15480,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 452,
+      "prev": 102,
+      "seq": 109,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付术书 · 运费4灯铢",
+      "frame": 16585,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "103": [
+    {
+      "actor": "",
+      "at": 431,
+      "prev": 0,
+      "seq": 103,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 15840,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "shi",
+      "at": 431,
+      "prev": 103,
+      "seq": 104,
+      "source": "现场",
+      "status": "pledged",
+      "text": "石遥接单前往灯河铁铺",
+      "frame": 15840,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 451,
+      "prev": 104,
+      "seq": 108,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付行粮 · 运费3灯铢",
+      "frame": 16564,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "106": [
+    {
+      "actor": "",
+      "at": 447,
+      "prev": 0,
+      "seq": 106,
+      "source": "现场",
+      "status": "open",
+      "text": "取铜活字 · 灯河铁铺 · 运费2",
+      "frame": 16446,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "xia",
+      "at": 447,
+      "prev": 106,
+      "seq": 107,
+      "source": "现场",
+      "status": "pledged",
+      "text": "夏芒接单前往铃禾书坊",
+      "frame": 16446,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 471,
+      "prev": 107,
+      "seq": 115,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付铜活字 · 运费2灯铢",
+      "frame": 17160,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "110": [
+    {
+      "actor": "",
+      "at": 454,
+      "prev": 0,
+      "seq": 110,
+      "source": "现场",
+      "status": "open",
+      "text": "给药罐换上防潮的封蜡",
+      "frame": 16646,
+      "cast": [
+        "tao"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "tao",
+      "at": 454,
+      "prev": 110,
+      "seq": 111,
+      "source": "本地",
+      "status": "resolved",
+      "text": "陶茵 · 冰锥尚未练熟，先研读霜扇再谈运货 → 走出一条安全的远行路",
+      "frame": 16646,
+      "cast": [
+        "tao"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "112": [
+    {
+      "actor": "",
+      "at": 467,
+      "prev": 0,
+      "seq": 112,
+      "source": "现场",
+      "status": "open",
+      "text": "铃林扫潮 · 风轮未复，荧刺蛾沿营地扩散",
+      "frame": 17028,
+      "cast": [
+        "wu",
+        "tao"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "wu",
+      "at": 467,
+      "prev": 112,
+      "seq": 113,
+      "source": "云端",
+      "status": "open",
+      "text": "乌澈 → 陶茵 · 提议乌澈领队，全队平分？",
+      "frame": 17028,
+      "cast": [
+        "wu",
+        "tao"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "tao",
+      "at": 471,
+      "prev": 113,
+      "seq": 114,
+      "source": "本地",
+      "status": "pledged",
+      "text": "陶茵 → 乌澈 · 同意！乌澈领队，全队平分",
+      "frame": 17147,
+      "cast": [
+        "wu",
+        "tao"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "",
+      "at": 537,
+      "prev": 114,
+      "seq": 123,
+      "source": "现场",
+      "status": "kept",
+      "text": "铃林扫潮 · 分得灯铢 · 乌澈2、陶茵2、石遥2、晚禾2 · 成为长期搭档",
+      "frame": 19263,
+      "cast": [
+        "wu",
+        "tao"
+      ],
+      "kind": "委托"
+    }
+  ],
+  "116": [
+    {
+      "actor": "",
+      "at": 515,
+      "prev": 0,
+      "seq": 116,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 18613,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "mi",
+      "at": 515,
+      "prev": 116,
+      "seq": 117,
+      "source": "现场",
+      "status": "pledged",
+      "text": "弥朔接单前往灯河铁铺",
+      "frame": 18613,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 535,
+      "prev": 117,
+      "seq": 118,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付行粮 · 运费3灯铢",
+      "frame": 19204,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "121": [
+    {
+      "actor": "",
+      "at": 537,
+      "prev": 0,
+      "seq": 121,
+      "source": "现场",
+      "status": "open",
+      "text": "石遥 · 晚禾抢先清敌 · 铃林扫潮",
+      "frame": 19263,
+      "cast": [
+        "shi",
+        "wan"
+      ],
+      "kind": "相遇"
+    },
+    {
+      "actor": "shi",
+      "at": 537,
+      "prev": 121,
+      "seq": 122,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于折枝驿",
+      "frame": 19263,
+      "cast": [
+        "shi",
+        "wan"
+      ],
+      "kind": "相遇"
+    }
+  ],
+  "119": [
+    {
+      "actor": "",
+      "at": 537,
+      "prev": 0,
+      "seq": 119,
+      "source": "现场",
+      "status": "open",
+      "text": "陶茵 · 晚禾抢先清敌 · 铃林扫潮",
+      "frame": 19263,
+      "cast": [
+        "tao",
+        "wan"
+      ],
+      "kind": "相遇"
+    },
+    {
+      "actor": "tao",
+      "at": 537,
+      "prev": 119,
+      "seq": 120,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于折枝驿",
+      "frame": 19263,
+      "cast": [
+        "tao",
+        "wan"
+      ],
+      "kind": "相遇"
+    }
+  ],
+  "124": [
+    {
+      "actor": "",
+      "at": 537,
+      "prev": 0,
+      "seq": 124,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 19278,
+      "cast": [
+        "tao",
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "tao",
+      "at": 537,
+      "prev": 124,
+      "seq": 125,
+      "source": "现场",
+      "status": "pledged",
+      "text": "陶茵、乌澈接单前往灯河铁铺",
+      "frame": 19278,
+      "cast": [
+        "tao",
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 557,
+      "prev": 125,
+      "seq": 130,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付矿石 · 运费4灯铢",
+      "frame": 20530,
+      "cast": [
+        "tao",
+        "wu"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "126": [
+    {
+      "actor": "",
+      "at": 539,
+      "prev": 0,
+      "seq": 126,
+      "source": "现场",
+      "status": "open",
+      "text": "取术书 · 铃禾书坊 · 运费4",
+      "frame": 19339,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "shi",
+      "at": 539,
+      "prev": 126,
+      "seq": 127,
+      "source": "现场",
+      "status": "pledged",
+      "text": "石遥接单前往折枝驿",
+      "frame": 19339,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 581,
+      "prev": 127,
+      "seq": 136,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付术书 · 运费4灯铢",
+      "frame": 21654,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "128": [
+    {
+      "actor": "",
+      "at": 552,
+      "prev": 0,
+      "seq": 128,
+      "source": "现场",
+      "status": "open",
+      "text": "取铜活字 · 灯河铁铺 · 运费2",
+      "frame": 20246,
+      "cast": [
+        "wan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "wan",
+      "at": 552,
+      "prev": 128,
+      "seq": 129,
+      "source": "现场",
+      "status": "pledged",
+      "text": "晚禾接单前往铃禾书坊",
+      "frame": 20246,
+      "cast": [
+        "wan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 559,
+      "prev": 129,
+      "seq": 131,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付铜活字 · 运费2灯铢",
+      "frame": 20583,
+      "cast": [
+        "wan"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "132": [
+    {
+      "actor": "",
+      "at": 573,
+      "prev": 0,
+      "seq": 132,
+      "source": "现场",
+      "status": "open",
+      "text": "弥朔 · 青芽团改为传书研习",
+      "frame": 21146,
+      "cast": [
+        "mi"
+      ],
+      "kind": "行会"
+    },
+    {
+      "actor": "mi",
+      "at": 573,
+      "prev": 132,
+      "seq": 133,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于折枝驿",
+      "frame": 21146,
+      "cast": [
+        "mi"
+      ],
+      "kind": "行会"
+    }
+  ],
+  "134": [
+    {
+      "actor": "",
+      "at": 574,
+      "prev": 0,
+      "seq": 134,
+      "source": "现场",
+      "status": "open",
+      "text": "岫 · 旅人提前离开队伍",
+      "frame": 21275,
+      "cast": [
+        "xiu",
+        "player"
+      ],
+      "kind": "相遇"
+    },
+    {
+      "actor": "xiu",
+      "at": 574,
+      "prev": 134,
+      "seq": 135,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于灯河镇",
+      "frame": 21275,
+      "cast": [
+        "xiu",
+        "player"
+      ],
+      "kind": "相遇"
+    }
+  ],
+  "137": [
+    {
+      "actor": "",
+      "at": 584,
+      "prev": 0,
+      "seq": 137,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 21725,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "xia",
+      "at": 584,
+      "prev": 137,
+      "seq": 138,
+      "source": "现场",
+      "status": "pledged",
+      "text": "夏芒接单前往灯河铁铺",
+      "frame": 21725,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 606,
+      "prev": 138,
+      "seq": 147,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付行粮 · 运费3灯铢",
+      "frame": 22398,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "139": [
+    {
+      "actor": "",
+      "at": 587,
+      "prev": 0,
+      "seq": 139,
+      "source": "现场",
+      "status": "open",
+      "text": "晚禾 · 教会岫退潮",
+      "frame": 21829,
+      "cast": [
+        "wan",
+        "xiu"
+      ],
+      "kind": "相遇"
+    },
+    {
+      "actor": "wan",
+      "at": 587,
+      "prev": 139,
+      "seq": 140,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于白帆渡",
+      "frame": 21829,
+      "cast": [
+        "wan",
+        "xiu"
+      ],
+      "kind": "相遇"
+    }
+  ],
+  "141": [
+    {
+      "actor": "",
+      "at": 588,
+      "prev": 0,
+      "seq": 141,
+      "source": "现场",
+      "status": "open",
+      "text": "陶茵 · 暖炉团改为护路清障",
+      "frame": 21844,
+      "cast": [
+        "tao"
+      ],
+      "kind": "行会"
+    },
+    {
+      "actor": "tao",
+      "at": 588,
+      "prev": 141,
+      "seq": 142,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于折枝驿",
+      "frame": 21844,
+      "cast": [
+        "tao"
+      ],
+      "kind": "行会"
+    }
+  ],
+  "143": [
+    {
+      "actor": "",
+      "at": 606,
+      "prev": 0,
+      "seq": 143,
+      "source": "现场",
+      "status": "open",
+      "text": "砚灯想和岫对照潮灯",
+      "frame": 22379,
+      "cast": [
+        "yan",
+        "xiu"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "xiu",
+      "at": 606,
+      "prev": 143,
+      "seq": 144,
+      "source": "现场",
+      "status": "pledged",
+      "text": "岫接受，共赴双灯",
+      "frame": 22382,
+      "cast": [
+        "yan",
+        "xiu"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "",
+      "at": 677,
+      "prev": 144,
+      "seq": 162,
+      "source": "现场",
+      "status": "expired",
+      "text": "时限已过，未确认共同成果",
+      "frame": 24634,
+      "cast": [
+        "yan",
+        "xiu"
+      ],
+      "kind": "勘灯"
+    }
+  ],
+  "145": [
+    {
+      "actor": "",
+      "at": 606,
+      "prev": 0,
+      "seq": 145,
+      "source": "现场",
+      "status": "open",
+      "text": "取铜活字 · 灯河铁铺 · 运费2",
+      "frame": 22390,
+      "cast": [
+        "yan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "yan",
+      "at": 606,
+      "prev": 145,
+      "seq": 146,
+      "source": "现场",
+      "status": "pledged",
+      "text": "砚灯接单前往铃禾书坊",
+      "frame": 22390,
+      "cast": [
+        "yan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 621,
+      "prev": 146,
+      "seq": 150,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付铜活字 · 运费2灯铢",
+      "frame": 22852,
+      "cast": [
+        "yan"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "148": [
+    {
+      "actor": "",
+      "at": 617,
+      "prev": 0,
+      "seq": 148,
+      "source": "现场",
+      "status": "open",
+      "text": "晚禾想和岫对照潮灯",
+      "frame": 22729,
+      "cast": [
+        "wan",
+        "xiu"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "",
+      "at": 617,
+      "prev": 148,
+      "seq": 149,
+      "source": "现场",
+      "status": "refused",
+      "text": "岫另有打算，未成约",
+      "frame": 22732,
+      "cast": [
+        "wan",
+        "xiu"
+      ],
+      "kind": "勘灯"
+    }
+  ],
+  "151": [
+    {
+      "actor": "",
+      "at": 630,
+      "prev": 0,
+      "seq": 151,
+      "source": "现场",
+      "status": "open",
+      "text": "看过折枝驿的术书运单，想赚运费",
+      "frame": 23105,
+      "cast": [
+        "xia"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "xia",
+      "at": 630,
+      "prev": 151,
+      "seq": 152,
+      "source": "本地",
+      "status": "resolved",
+      "text": "夏芒 · 把未知术式变成可用的知识 → 让货物和周转金都能回港",
+      "frame": 23105,
+      "cast": [
+        "xia"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "153": [
+    {
+      "actor": "",
+      "at": 655,
+      "prev": 0,
+      "seq": 153,
+      "source": "现场",
+      "status": "open",
+      "text": "看过山道运粮的悬赏，想去护路",
+      "frame": 23994,
+      "cast": [
+        "tao"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "tao",
+      "at": 655,
+      "prev": 153,
+      "seq": 154,
+      "source": "本地",
+      "status": "resolved",
+      "text": "陶茵 · 走出一条安全的远行路 → 带领伙伴一起兑现委托",
+      "frame": 23994,
+      "cast": [
+        "tao"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "155": [
+    {
+      "actor": "",
+      "at": 656,
+      "prev": 0,
+      "seq": 155,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 24029,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "tao",
+      "at": 656,
+      "prev": 155,
+      "seq": 156,
+      "source": "现场",
+      "status": "pledged",
+      "text": "陶茵接单前往灯河铁铺",
+      "frame": 24029,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 675,
+      "prev": 156,
+      "seq": 161,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付行粮 · 运费3灯铢",
+      "frame": 24583,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "157": [
+    {
+      "actor": "",
+      "at": 665,
+      "prev": 0,
+      "seq": 157,
+      "source": "现场",
+      "status": "open",
+      "text": "涟青想和岫对照潮灯",
+      "frame": 24276,
+      "cast": [
+        "lian",
+        "xiu"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "xiu",
+      "at": 665,
+      "prev": 157,
+      "seq": 158,
+      "source": "现场",
+      "status": "pledged",
+      "text": "岫接受，共赴双灯",
+      "frame": 24279,
+      "cast": [
+        "lian",
+        "xiu"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "",
+      "at": 736,
+      "prev": 158,
+      "seq": 176,
+      "source": "现场",
+      "status": "expired",
+      "text": "时限已过，未确认共同成果",
+      "frame": 27336,
+      "cast": [
+        "lian",
+        "xiu"
+      ],
+      "kind": "勘灯"
+    }
+  ],
+  "159": [
+    {
+      "actor": "",
+      "at": 667,
+      "prev": 0,
+      "seq": 159,
+      "source": "现场",
+      "status": "open",
+      "text": "取术书 · 铃禾书坊 · 运费4",
+      "frame": 24331,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "lian",
+      "at": 667,
+      "prev": 159,
+      "seq": 160,
+      "source": "现场",
+      "status": "pledged",
+      "text": "涟青接单前往折枝驿",
+      "frame": 24331,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 699,
+      "prev": 160,
+      "seq": 165,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付术书 · 运费4灯铢",
+      "frame": 25842,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "163": [
+    {
+      "actor": "",
+      "at": 695,
+      "prev": 0,
+      "seq": 163,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 25722,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "shi",
+      "at": 695,
+      "prev": 163,
+      "seq": 164,
+      "source": "现场",
+      "status": "pledged",
+      "text": "石遥接单前往灯河铁铺",
+      "frame": 25722,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 714,
+      "prev": 164,
+      "seq": 170,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付矿石 · 运费4灯铢",
+      "frame": 26491,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "166": [
+    {
+      "actor": "",
+      "at": 705,
+      "prev": 0,
+      "seq": 166,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 26218,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "xia",
+      "at": 705,
+      "prev": 166,
+      "seq": 167,
+      "source": "现场",
+      "status": "pledged",
+      "text": "夏芒接单前往灯河铁铺",
+      "frame": 26218,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 727,
+      "prev": 167,
+      "seq": 175,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付行粮 · 运费3灯铢",
+      "frame": 27080,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "168": [
+    {
+      "actor": "",
+      "at": 711,
+      "prev": 0,
+      "seq": 168,
+      "source": "现场",
+      "status": "open",
+      "text": "山道运粮 · 火塘存粮2份，护送驿站补给",
+      "frame": 26392,
+      "cast": [
+        "tao",
+        "mi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "tao",
+      "at": 711,
+      "prev": 168,
+      "seq": 169,
+      "source": "云端",
+      "status": "open",
+      "text": "陶茵 → 弥朔 · 提议陶茵领队，全队平分。陶茵教弥朔火球？",
+      "frame": 26392,
+      "cast": [
+        "tao",
+        "mi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "mi",
+      "at": 720,
+      "prev": 169,
+      "seq": 171,
+      "source": "云端",
+      "status": "open",
+      "text": "弥朔 → 陶茵 · 改成陶茵领队拿两份，其他人各一份。陶茵教弥朔火球？",
+      "frame": 26862,
+      "cast": [
+        "tao",
+        "mi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "tao",
+      "at": 721,
+      "prev": 171,
+      "seq": 174,
+      "source": "云端",
+      "status": "pledged",
+      "text": "陶茵 → 弥朔 · 同意！陶茵领队拿两份，其他人各一份。陶茵教弥朔火球",
+      "frame": 26903,
+      "cast": [
+        "tao",
+        "mi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "",
+      "at": 762,
+      "prev": 174,
+      "seq": 184,
+      "source": "现场",
+      "status": "kept",
+      "text": "山道运粮 · 分得灯铢 · 陶茵4、弥朔2",
+      "frame": 29011,
+      "cast": [
+        "tao",
+        "mi"
+      ],
+      "kind": "委托"
+    }
+  ],
+  "172": [
+    {
+      "actor": "",
+      "at": 721,
+      "prev": 0,
+      "seq": 172,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 26898,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "wu",
+      "at": 721,
+      "prev": 172,
+      "seq": 173,
+      "source": "现场",
+      "status": "pledged",
+      "text": "乌澈接单前往灯河铁铺",
+      "frame": 26898,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 741,
+      "prev": 173,
+      "seq": 179,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付矿石 · 运费4灯铢",
+      "frame": 27491,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "177": [
+    {
+      "actor": "",
+      "at": 738,
+      "prev": 0,
+      "seq": 177,
+      "source": "现场",
+      "status": "open",
+      "text": "地脉已练熟，还缺进阶笔记",
+      "frame": 27397,
+      "cast": [
+        "shi"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "shi",
+      "at": 738,
+      "prev": 177,
+      "seq": 178,
+      "source": "本地",
+      "status": "resolved",
+      "text": "石遥 · 走出一条安全的远行路 → 把未知术式变成可用的知识",
+      "frame": 27397,
+      "cast": [
+        "shi"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "180": [
+    {
+      "actor": "",
+      "at": 758,
+      "prev": 0,
+      "seq": 180,
+      "source": "现场",
+      "status": "open",
+      "text": "看过灯河铁铺的行粮运单，想赚运费",
+      "frame": 28762,
+      "cast": [
+        "wan"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "wan",
+      "at": 758,
+      "prev": 180,
+      "seq": 181,
+      "source": "本地",
+      "status": "resolved",
+      "text": "晚禾 · 让货物和周转金都能回港 → 守住同行者和织户的补给",
+      "frame": 28762,
+      "cast": [
+        "wan"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "182": [
+    {
+      "actor": "",
+      "at": 759,
+      "prev": 0,
+      "seq": 182,
+      "source": "现场",
+      "status": "open",
+      "text": "取术书 · 铃禾书坊 · 运费4",
+      "frame": 28928,
+      "cast": [
+        "wan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "wan",
+      "at": 759,
+      "prev": 182,
+      "seq": 183,
+      "source": "现场",
+      "status": "pledged",
+      "text": "晚禾接单前往折枝驿",
+      "frame": 28928,
+      "cast": [
+        "wan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 785,
+      "prev": 183,
+      "seq": 193,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付术书 · 运费4灯铢",
+      "frame": 29705,
+      "cast": [
+        "wan"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "185": [
+    {
+      "actor": "",
+      "at": 763,
+      "prev": 0,
+      "seq": 185,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 29049,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "mi",
+      "at": 763,
+      "prev": 185,
+      "seq": 186,
+      "source": "现场",
+      "status": "pledged",
+      "text": "弥朔接单前往灯河铁铺",
+      "frame": 29049,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 782,
+      "prev": 186,
+      "seq": 191,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付行粮 · 运费3灯铢",
+      "frame": 29597,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "187": [
+    {
+      "actor": "",
+      "at": 765,
+      "prev": 0,
+      "seq": 187,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 29110,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "tao",
+      "at": 765,
+      "prev": 187,
+      "seq": 188,
+      "source": "现场",
+      "status": "pledged",
+      "text": "陶茵接单前往灯河铁铺",
+      "frame": 29110,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 783,
+      "prev": 188,
+      "seq": 192,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付矿石 · 运费4灯铢",
+      "frame": 29643,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "189": [
+    {
+      "actor": "",
+      "at": 768,
+      "prev": 0,
+      "seq": 189,
+      "source": "现场",
+      "status": "open",
+      "text": "风刃已练熟，还缺进阶笔记",
+      "frame": 29193,
+      "cast": [
+        "wu"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "wu",
+      "at": 768,
+      "prev": 189,
+      "seq": 190,
+      "source": "本地",
+      "status": "resolved",
+      "text": "乌澈 · 先跑完两趟，探路顺手记下风轮所需 → 把亲自学会的法术教给同伴",
+      "frame": 29193,
+      "cast": [
+        "wu"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "194": [
+    {
+      "actor": "",
+      "at": 804,
+      "prev": 0,
+      "seq": 194,
+      "source": "现场",
+      "status": "open",
+      "text": "取术书 · 铃禾书坊 · 运费4",
+      "frame": 30259,
+      "cast": [
+        "xiu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "xiu",
+      "at": 804,
+      "prev": 194,
+      "seq": 195,
+      "source": "现场",
+      "status": "pledged",
+      "text": "岫接单前往折枝驿",
+      "frame": 30259,
+      "cast": [
+        "xiu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 838,
+      "prev": 195,
+      "seq": 199,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付术书 · 运费4灯铢",
+      "frame": 31420,
+      "cast": [
+        "xiu"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "196": [
+    {
+      "actor": "",
+      "at": 830,
+      "prev": 0,
+      "seq": 196,
+      "source": "现场",
+      "status": "open",
+      "text": "铃林扫潮 · 风轮未复，荧刺蛾沿营地扩散",
+      "frame": 31183,
+      "cast": [
+        "mi",
+        "shi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "mi",
+      "at": 830,
+      "prev": 196,
+      "seq": 197,
+      "source": "云端",
+      "status": "open",
+      "text": "弥朔 → 石遥 · 提议弥朔领队，全队平分。弥朔教石遥冰锥？",
+      "frame": 31183,
+      "cast": [
+        "mi",
+        "shi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "shi",
+      "at": 834,
+      "prev": 197,
+      "seq": 198,
+      "source": "本地",
+      "status": "pledged",
+      "text": "石遥 → 弥朔 · 同意！弥朔领队，全队平分。弥朔教石遥冰锥",
+      "frame": 31303,
+      "cast": [
+        "mi",
+        "shi"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "",
+      "at": 900,
+      "prev": 198,
+      "seq": 206,
+      "source": "现场",
+      "status": "kept",
+      "text": "铃林扫潮 · 分得灯铢 · 弥朔3、石遥3、陶茵2",
+      "frame": 33458,
+      "cast": [
+        "mi",
+        "shi"
+      ],
+      "kind": "委托"
+    }
+  ],
+  "202": [
+    {
+      "actor": "",
+      "at": 886,
+      "prev": 0,
+      "seq": 202,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 33027,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "wu",
+      "at": 886,
+      "prev": 202,
+      "seq": 203,
+      "source": "现场",
+      "status": "pledged",
+      "text": "乌澈接单前往灯河铁铺",
+      "frame": 33027,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 905,
+      "prev": 203,
+      "seq": 209,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付矿石 · 运费4灯铢",
+      "frame": 33603,
+      "cast": [
+        "wu"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "200": [
+    {
+      "actor": "",
+      "at": 886,
+      "prev": 0,
+      "seq": 200,
+      "source": "现场",
+      "status": "open",
+      "text": "乌澈 · 先跑完两趟，探路顺手记下风轮所需 → 把亲自学会的法术教给同伴",
+      "frame": 33027,
+      "cast": [
+        "wu"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "wu",
+      "at": 886,
+      "prev": 200,
+      "seq": 201,
+      "source": "云端",
+      "status": "resolved",
+      "text": "乌澈 · 把亲自学会的法术教给同伴 → 让货物和周转金都能回港",
+      "frame": 33027,
+      "cast": [
+        "wu"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "204": [
+    {
+      "actor": "",
+      "at": 894,
+      "prev": 0,
+      "seq": 204,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 33275,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "xia",
+      "at": 894,
+      "prev": 204,
+      "seq": 205,
+      "source": "现场",
+      "status": "pledged",
+      "text": "夏芒接单前往灯河铁铺",
+      "frame": 33275,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 917,
+      "prev": 205,
+      "seq": 216,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付行粮 · 运费3灯铢",
+      "frame": 34069,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "207": [
+    {
+      "actor": "",
+      "at": 902,
+      "prev": 0,
+      "seq": 207,
+      "source": "现场",
+      "status": "open",
+      "text": "取铜活字 · 灯河铁铺 · 运费2",
+      "frame": 33517,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "shi",
+      "at": 902,
+      "prev": 207,
+      "seq": 208,
+      "source": "现场",
+      "status": "pledged",
+      "text": "石遥接单前往铃禾书坊",
+      "frame": 33517,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 924,
+      "prev": 208,
+      "seq": 219,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付铜活字 · 运费2灯铢",
+      "frame": 34282,
+      "cast": [
+        "shi"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "210": [
+    {
+      "actor": "",
+      "at": 907,
+      "prev": 0,
+      "seq": 210,
+      "source": "现场",
+      "status": "open",
+      "text": "冰锥已练熟，还缺进阶笔记",
+      "frame": 33665,
+      "cast": [
+        "mi"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "mi",
+      "at": 907,
+      "prev": 210,
+      "seq": 211,
+      "source": "本地",
+      "status": "resolved",
+      "text": "弥朔 · 冰锥已熟，先寻进阶笔记再动身。 → 把亲自学会的法术教给同伴",
+      "frame": 33665,
+      "cast": [
+        "mi"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "212": [
+    {
+      "actor": "",
+      "at": 910,
+      "prev": 0,
+      "seq": 212,
+      "source": "现场",
+      "status": "open",
+      "text": "合校过潮灯，想从实地的读数再走一步",
+      "frame": 33756,
+      "cast": [
+        "yan"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "yan",
+      "at": 910,
+      "prev": 212,
+      "seq": 213,
+      "source": "本地",
+      "status": "resolved",
+      "text": "砚灯 · 守住同行者和织户的补给 → 把未知术式变成可用的知识",
+      "frame": 33756,
+      "cast": [
+        "yan"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "214": [
+    {
+      "actor": "",
+      "at": 916,
+      "prev": 0,
+      "seq": 214,
+      "source": "现场",
+      "status": "open",
+      "text": "岫想和砚灯对照潮灯",
+      "frame": 34059,
+      "cast": [
+        "xiu",
+        "yan"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "",
+      "at": 916,
+      "prev": 214,
+      "seq": 215,
+      "source": "现场",
+      "status": "refused",
+      "text": "砚灯另有打算，未成约",
+      "frame": 34059,
+      "cast": [
+        "xiu",
+        "yan"
+      ],
+      "kind": "勘灯"
+    }
+  ],
+  "217": [
+    {
+      "actor": "",
+      "at": 917,
+      "prev": 0,
+      "seq": 217,
+      "source": "现场",
+      "status": "open",
+      "text": "涟青想和砚灯对照潮灯",
+      "frame": 34089,
+      "cast": [
+        "lian",
+        "yan"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "",
+      "at": 917,
+      "prev": 217,
+      "seq": 218,
+      "source": "现场",
+      "status": "refused",
+      "text": "砚灯另有打算，未成约",
+      "frame": 34089,
+      "cast": [
+        "lian",
+        "yan"
+      ],
+      "kind": "勘灯"
+    }
+  ],
+  "220": [
+    {
+      "actor": "",
+      "at": 933,
+      "prev": 0,
+      "seq": 220,
+      "source": "现场",
+      "status": "open",
+      "text": "乌澈 · 离开暖炉团 · 想专心商贸，与宗旨不合",
+      "frame": 34564,
+      "cast": [
+        "wu"
+      ],
+      "kind": "行会"
+    },
+    {
+      "actor": "wu",
+      "at": 933,
+      "prev": 220,
+      "seq": 221,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于折枝驿",
+      "frame": 34564,
+      "cast": [
+        "wu"
+      ],
+      "kind": "行会"
+    }
+  ],
+  "222": [
+    {
+      "actor": "",
+      "at": 937,
+      "prev": 0,
+      "seq": 222,
+      "source": "现场",
+      "status": "open",
+      "text": "取术书 · 铃禾书坊 · 运费4",
+      "frame": 34671,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "lian",
+      "at": 937,
+      "prev": 222,
+      "seq": 223,
+      "source": "现场",
+      "status": "pledged",
+      "text": "涟青接单前往折枝驿",
+      "frame": 34671,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 971,
+      "prev": 223,
+      "seq": 229,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付术书 · 运费4灯铢",
+      "frame": 35706,
+      "cast": [
+        "lian"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "224": [
+    {
+      "actor": "",
+      "at": 939,
+      "prev": 0,
+      "seq": 224,
+      "source": "现场",
+      "status": "open",
+      "text": "取铜活字 · 灯河铁铺 · 运费2",
+      "frame": 34732,
+      "cast": [
+        "yan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "yan",
+      "at": 939,
+      "prev": 224,
+      "seq": 225,
+      "source": "现场",
+      "status": "pledged",
+      "text": "砚灯接单前往铃禾书坊",
+      "frame": 34732,
+      "cast": [
+        "yan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 955,
+      "prev": 225,
+      "seq": 228,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付铜活字 · 运费2灯铢",
+      "frame": 35206,
+      "cast": [
+        "yan"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "226": [
+    {
+      "actor": "",
+      "at": 941,
+      "prev": 0,
+      "seq": 226,
+      "source": "现场",
+      "status": "open",
+      "text": "冰锥已练熟，还缺进阶笔记",
+      "frame": 34797,
+      "cast": [
+        "xia"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "xia",
+      "at": 941,
+      "prev": 226,
+      "seq": 227,
+      "source": "本地",
+      "status": "resolved",
+      "text": "夏芒 · 让货物和周转金都能回港 → 把未知术式变成可用的知识",
+      "frame": 34797,
+      "cast": [
+        "xia"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "230": [
+    {
+      "actor": "",
+      "at": 973,
+      "prev": 0,
+      "seq": 230,
+      "source": "现场",
+      "status": "open",
+      "text": "山道运粮 · 火塘存粮2份，护送驿站补给",
+      "frame": 35763,
+      "cast": [
+        "shi",
+        "wu"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "shi",
+      "at": 973,
+      "prev": 230,
+      "seq": 231,
+      "source": "云端",
+      "status": "open",
+      "text": "石遥 → 乌澈 · 提议石遥领队，全队平分。石遥教乌澈地脉？",
+      "frame": 35763,
+      "cast": [
+        "shi",
+        "wu"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "wu",
+      "at": 977,
+      "prev": 231,
+      "seq": 232,
+      "source": "本地",
+      "status": "pledged",
+      "text": "乌澈 → 石遥 · 同意！石遥领队，全队平分。石遥教乌澈地脉",
+      "frame": 35883,
+      "cast": [
+        "shi",
+        "wu"
+      ],
+      "kind": "委托"
+    },
+    {
+      "actor": "",
+      "at": 1020,
+      "prev": 232,
+      "seq": 240,
+      "source": "现场",
+      "status": "kept",
+      "text": "山道运粮 · 分得灯铢 · 石遥3、乌澈3",
+      "frame": 37160,
+      "cast": [
+        "shi",
+        "wu"
+      ],
+      "kind": "委托"
+    }
+  ],
+  "233": [
+    {
+      "actor": "",
+      "at": 987,
+      "prev": 0,
+      "seq": 233,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 36184,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "tao",
+      "at": 987,
+      "prev": 233,
+      "seq": 234,
+      "source": "现场",
+      "status": "pledged",
+      "text": "陶茵接单前往灯河铁铺",
+      "frame": 36184,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 1005,
+      "prev": 234,
+      "seq": 235,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付行粮 · 运费3灯铢",
+      "frame": 36724,
+      "cast": [
+        "tao"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "236": [
+    {
+      "actor": "",
+      "at": 1007,
+      "prev": 0,
+      "seq": 236,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 36789,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "mi",
+      "at": 1007,
+      "prev": 236,
+      "seq": 237,
+      "source": "现场",
+      "status": "pledged",
+      "text": "弥朔接单前往灯河铁铺",
+      "frame": 36789,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 1025,
+      "prev": 237,
+      "seq": 243,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付矿石 · 运费4灯铢",
+      "frame": 37333,
+      "cast": [
+        "mi"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "238": [
+    {
+      "actor": "",
+      "at": 1020,
+      "prev": 0,
+      "seq": 238,
+      "source": "现场",
+      "status": "open",
+      "text": "乌澈 · 接受邀请加入青芽团",
+      "frame": 37160,
+      "cast": [
+        "wu",
+        "mi"
+      ],
+      "kind": "行会"
+    },
+    {
+      "actor": "wu",
+      "at": 1020,
+      "prev": 238,
+      "seq": 239,
+      "source": "现场",
+      "status": "resolved",
+      "text": "记录于折枝驿",
+      "frame": 37160,
+      "cast": [
+        "wu",
+        "mi"
+      ],
+      "kind": "行会"
+    }
+  ],
+  "241": [
+    {
+      "actor": "",
+      "at": 1021,
+      "prev": 0,
+      "seq": 241,
+      "source": "现场",
+      "status": "open",
+      "text": "取术书 · 铃禾书坊 · 运费4",
+      "frame": 37212,
+      "cast": [
+        "shi",
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "shi",
+      "at": 1021,
+      "prev": 241,
+      "seq": 242,
+      "source": "现场",
+      "status": "pledged",
+      "text": "石遥、乌澈接单前往折枝驿",
+      "frame": 37212,
+      "cast": [
+        "shi",
+        "wu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 1063,
+      "prev": 242,
+      "seq": 257,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付术书 · 运费4灯铢 · 成为长期搭档",
+      "frame": 38464,
+      "cast": [
+        "shi",
+        "wu"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "244": [
+    {
+      "actor": "",
+      "at": 1041,
+      "prev": 0,
+      "seq": 244,
+      "source": "现场",
+      "status": "open",
+      "text": "风刃已练熟，还缺进阶笔记",
+      "frame": 37786,
+      "cast": [
+        "xiu"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "xiu",
+      "at": 1041,
+      "prev": 244,
+      "seq": 245,
+      "source": "本地",
+      "status": "resolved",
+      "text": "岫 · 走出一条安全的远行路 → 把未知术式变成可用的知识",
+      "frame": 37786,
+      "cast": [
+        "xiu"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "246": [
+    {
+      "actor": "",
+      "at": 1042,
+      "prev": 0,
+      "seq": 246,
+      "source": "现场",
+      "status": "open",
+      "text": "取铜活字 · 灯河铁铺 · 运费2",
+      "frame": 37817,
+      "cast": [
+        "xiu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "xiu",
+      "at": 1042,
+      "prev": 246,
+      "seq": 247,
+      "source": "现场",
+      "status": "pledged",
+      "text": "岫接单前往铃禾书坊",
+      "frame": 37817,
+      "cast": [
+        "xiu"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "",
+      "at": 1057,
+      "prev": 247,
+      "seq": 256,
+      "source": "现场",
+      "status": "kept",
+      "text": "交付铜活字 · 运费2灯铢",
+      "frame": 38265,
+      "cast": [
+        "xiu"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "248": [
+    {
+      "actor": "",
+      "at": 1043,
+      "prev": 0,
+      "seq": 248,
+      "source": "现场",
+      "status": "open",
+      "text": "看过灯河铁铺的行粮运单，想赚运费",
+      "frame": 37847,
+      "cast": [
+        "wan"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "wan",
+      "at": 1043,
+      "prev": 248,
+      "seq": 249,
+      "source": "本地",
+      "status": "resolved",
+      "text": "晚禾 · 守住同行者和织户的补给 → 让货物和周转金都能回港",
+      "frame": 37847,
+      "cast": [
+        "wan"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "250": [
+    {
+      "actor": "",
+      "at": 1044,
+      "prev": 0,
+      "seq": 250,
+      "source": "现场",
+      "status": "open",
+      "text": "取行粮 · 折枝驿 · 运费3",
+      "frame": 37878,
+      "cast": [
+        "wan"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "wan",
+      "at": 1044,
+      "prev": 250,
+      "seq": 251,
+      "source": "现场",
+      "status": "pledged",
+      "text": "晚禾接单前往灯河铁铺",
+      "frame": 37878,
+      "cast": [
+        "wan"
+      ],
+      "kind": "运单"
+    }
+  ],
+  "252": [
+    {
+      "actor": "",
+      "at": 1052,
+      "prev": 0,
+      "seq": 252,
+      "source": "现场",
+      "status": "open",
+      "text": "涟青想和砚灯对照潮灯",
+      "frame": 38115,
+      "cast": [
+        "lian",
+        "yan"
+      ],
+      "kind": "勘灯"
+    },
+    {
+      "actor": "yan",
+      "at": 1052,
+      "prev": 252,
+      "seq": 253,
+      "source": "现场",
+      "status": "pledged",
+      "text": "砚灯接受，共赴双灯",
+      "frame": 38115,
+      "cast": [
+        "lian",
+        "yan"
+      ],
+      "kind": "勘灯"
+    }
+  ],
+  "254": [
+    {
+      "actor": "",
+      "at": 1052,
+      "prev": 0,
+      "seq": 254,
+      "source": "现场",
+      "status": "open",
+      "text": "给种匣封蜡",
+      "frame": 38122,
+      "cast": [
+        "mi"
+      ],
+      "kind": "转折"
+    },
+    {
+      "actor": "mi",
+      "at": 1052,
+      "prev": 254,
+      "seq": 255,
+      "source": "本地",
+      "status": "resolved",
+      "text": "弥朔 · 把亲自学会的法术教给同伴 → 带领伙伴一起兑现委托",
+      "frame": 38122,
+      "cast": [
+        "mi"
+      ],
+      "kind": "转折"
+    }
+  ],
+  "258": [
+    {
+      "actor": "",
+      "at": 1064,
+      "prev": 0,
+      "seq": 258,
+      "source": "现场",
+      "status": "open",
+      "text": "取矿石 · 折枝驿 · 运费4",
+      "frame": 38483,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    },
+    {
+      "actor": "xia",
+      "at": 1064,
+      "prev": 258,
+      "seq": 259,
+      "source": "现场",
+      "status": "pledged",
+      "text": "夏芒接单前往灯河铁铺",
+      "frame": 38483,
+      "cast": [
+        "xia"
+      ],
+      "kind": "运单"
+    }
+  ]
+}

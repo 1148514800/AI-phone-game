@@ -48,6 +48,9 @@ func line(g,id):
 
 func talk(g,id):
 	if id not in PEOPLE: return ""
+	if g.s.has("annals") and g.s.folk[id].rations==0:
+		var aid=g.Social.page(g,"meal/"+id)
+		if aid: return "等你送粮" if aid.state=="pledged" else "有多的干粮吗？"
 	var order=g.society.assignment(g,id)
 	if order:
 		if g.echo.meeting(g,id) and g.s.food>0: return "送货中 · 可分粮结缘"
@@ -99,6 +102,27 @@ func weigh(g,id):
 	var score={"venture":1,"trade":0,"research":0}
 	var reason={"venture":g.guild.PEOPLE[id][2],"trade":"想靠运费补足旅资","research":g.guild.apprentice.PURPOSE[id]}
 	score[v.START[id]]+=3
+	if g.s.has("annals") and s.clock>=110.0:
+		var lived=g.s.annals.people[id].scores
+		# A stack of routine bills says little about whether someone enjoys trading.
+		# A signed field report, a lesson or a shared rescue carries personal weight.
+		var values=g.People.R.VALUES[id]
+		score.trade+=mini(3,lived.get("trade",0))*values.trade/6
+		score.venture+=mini(3,lived.get("venture",0))*values.explore/5
+		score.research+=mini(3,lived.get("research",0))*values.study/5
+		if lived.get("mentor",0)>0:
+			score.research+=mini(5,lived.mentor+values.study/3)
+			reason.research="教过同伴，想把自己的术式再磨熟些"
+		if lived.get("care",0)>=2 and values.care>=8:
+			score.trade+=3
+			reason.trade="分过粮，想把补给线维持下去"
+		if lived.get("lead",0)>=2:
+			score.venture+=mini(3,values.explore/3)
+		if f.has("arc") and f.arc.proof.get("joint",0)>0:
+			score.research+=mini(4,values.study/2)
+		if f.has("arc") and f.arc.proof.get("pass",0)>f.arc.proof.get("joint",0):
+			score.venture+=mini(4,values.explore/2)
+			reason.venture="约人核灯未成，想先自己探路"
 	var route=priority_route(g,id)
 	if route!="" and route not in f.known:
 		score.venture+=4
@@ -177,7 +201,7 @@ func affinity(g,a,b):
 	if fa.trust.get(b,0)<0 or fb.trust.get(a,0)<0: return -100
 	var rel=g.s.saga.links.get(a+"_"+b,{})
 	var trust=mini(4,fa.trust.get(b,0)+fb.trust.get(a,0))
-	var score=trust+mini(3,rel.get("shared",0))-mini(4,rel.get("rival",0))
+	var score=trust+g.Social.reliability(g,a,b)+mini(3,rel.get("shared",0))-mini(4,rel.get("rival",0))
 	if g.s.careers[a].focus==g.s.careers[b].focus: score+=6
 	if rel.get("deals",0) and "trade" in [g.s.careers[a].focus,g.s.careers[b].focus]: score+=2
 	if rel.get("mentor",[]) and g.s.careers[a].focus=="research": score+=3
@@ -254,6 +278,10 @@ func parting(g,c,id):
 func contest(g,o,winner,other):
 	var d=g.s.society.life
 	d.contests+=1
+	var text=g.guild.tag(other)+"与"+g.guild.tag(winner)+"争取运单，"+g.guild.tag(winner)+"获托"
+	g.Social.add(g,g.Social.page(g,"ship/"+str(o.id)),text)
+	var contest=g.Social.start(g,"bid/"+str(o.id),"竞争",[winner,other],text)
+	g.Social.add(g,contest,"争的是"+g.supply.GOODS[o.good]+" · 运单%d"%o.id,"resolved",winner)
 	for pair in [[winner,other],[other,winner]]:
 		g.tales.link(g,pair[0],pair[1]).rival+=1
 	g.society.entry(g,g.guild.tag(other)+"和"+g.guild.tag(winner)+"竞接第%d单，"%o.id+g.guild.tag(winner)+"接下"+g.supply.GOODS[o.good])

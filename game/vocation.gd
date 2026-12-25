@@ -118,6 +118,7 @@ func context(g,id):
 	var d=b.PEOPLE[id]
 	var phase={"轮次":c.serial,"方向":c.focus,"起点":c.baseline,"进度":info(g,id),
 		"已交运单":total(g,id,"trade"),"已走行程":total(g,id,"venture"),"待运货物":orders(g)}
+	phase["人生"]=g.Social.context(g,id)
 	phase["近况"]=g.society.life.line(g,id)
 	if f.has("arc"):
 		phase["阶段实绩"]=f.arc.log.slice(-3)
@@ -138,7 +139,7 @@ func context(g,id):
 func suggest(g,id):
 	return g.society.life.weigh(g,id)[0]
 
-func decide(g,id,key,source,why=""):
+func decide(g,id,key,source,why="",intent=""):
 	var c=g.s.careers[id]
 	var finished=progress(g,id)>=target(g,id)
 	var changed=key!=c.focus
@@ -147,6 +148,7 @@ func decide(g,id,key,source,why=""):
 	if key=="":
 		# Declining a review only postpones the question.
 		return "我先不改志向，仍以"+NAMES[c.focus]+"为主。"
+	g.Social.review(g,id,key,source,intent if intent else why)
 	g.society.life.record(g,id,key,source,why)
 	c.bid_at=0.0
 	if changed or finished:
@@ -192,6 +194,8 @@ func tick(g):
 	# A busy or disconnected channel never suspends the local simulation.
 	for id in g.guild.IDS:
 		if id==reviewing or id in g.guild.pending or g.s.clock<deadline(g,id)+LOCAL_GRACE: continue
+		var life=g.s.annals.people[id]
+		if life.source=="云端" and g.s.clock-life.last<240 and not g.s.folk[id].lost: continue
 		if not idle(g,id): continue
 		var plan=g.society.life.weigh(g,id)
 		decide(g,id,plan[0],"本地",plan[1])

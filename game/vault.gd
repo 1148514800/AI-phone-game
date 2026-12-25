@@ -136,6 +136,7 @@ func validate_people(d):
 	if not m.has_all(["herbs","patch","owner","orders","commission","pocket","elixir","team","track","seq","season","due"]): return false
 	if m.team!="" and (not m.team in d.folk or d.joined): return false
 	if not m.pocket is Array or not m.patch is int or m.patch<0 or not m.herbs is int: return false
+	if not preload("res://social55.gd").valid(d): return false
 	if not d.folk.has_all(preload("res://registry.gd").LEGACY): return false
 	if d.has("roster") and (not d.roster is Array or d.roster.size()!=d.folk.size() or not d.roster.all(func(k):return k in d.folk and d.roster.count(k)==1)): return false
 	for id in d.folk:

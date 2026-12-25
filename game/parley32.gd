@@ -101,7 +101,7 @@ func local_choice(g,id):
 	var f=s.folk[id]
 	var p=s.folk[peer]
 	var rel=link(g,id,peer)
-	var trust=f.trust.get(peer,0)
+	var trust=f.trust.get(peer,0)+g.Social.reliability(g,id,peer)
 	var wary=trust<0 or rel.get("rival",0)>rel.get("shared",0)
 	if trust<=-3 or g.guild.actor(s,id).hp<35: return "decline"
 	if d.step=="open":
@@ -123,7 +123,7 @@ func link(g,id,peer):
 
 func relationship(g,id,peer):
 	var rel=link(g,id,peer)
-	return {"信任":g.s.folk[id].trust.get(peer,0),"共同行程":rel.get("shared",0),"交易":rel.get("deals",0),
+	return {"共同约定":g.Social.tie(g,id,peer),"信任":g.s.folk[id].trust.get(peer,0),"共同行程":rel.get("shared",0),"交易":rel.get("deals",0),
 		"竞争":rel.get("rival",0),"向对方学过":rel.get("mentor",[]).map(func(k):return g.study.NAMES.get(k,k)),
 		"教过对方":link(g,peer,id).get("mentor",[]).map(func(k):return g.study.NAMES.get(k,k))}
 

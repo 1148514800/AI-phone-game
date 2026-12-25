@@ -104,6 +104,8 @@ func create(g,id):
 	if q.groups.any(func(x):return x.name==c.name): c.name+=str(c.id)
 	q.groups.append(c)
 	q.joined[id]=g.s.clock
+	var founding=g.Social.start(g,"org/"+str(c.id),"行会",[id],g.guild.tag(id)+"成立"+c.name)
+	g.Social.add(g,founding,"宗旨 · "+c.goal,"resolved",id)
 	entry(g,g.guild.tag(id)+"成立"+c.name+"，目标 · "+c.goal)
 	return c
 
@@ -221,7 +223,9 @@ func helper(g,id):
 		if g.s.folk[x].trust.get(id,0)<0: continue
 		var dist=g.guild.actor(g.s,x).pos.distance_to(g.guild.actor(g.s,id).pos)
 		if dist>12: continue
-		var score=12-dist+g.s.folk[id].trust.get(x,0)
+		var history=g.Social.reliability(g,id,x)
+		if history<=-3: continue
+		var score=12-dist+g.s.folk[id].trust.get(x,0)+history
 		if score>best:
 			best=score
 			peer=x
@@ -254,6 +258,8 @@ func bid(g,id):
 	var second=helper(g,id)
 	if second!="" and pick.fee>=3: group_ids.append(second)
 	if not g.supply.claim(g,pick.id,group_ids): return false
+	var thread=g.Social.start(g,"ship/"+str(pick.id),"运单",group_ids,shipment(g,pick)+" · 运费%d"%pick.fee)
+	g.Social.add(g,thread,"、".join(group_ids.map(g.guild.tag))+"接单前往"+g.supply.NAMES[pick.dst],"pledged",id)
 	refresh(g)
 	var names=[]
 	for who in group_ids:
@@ -296,6 +302,10 @@ func pay(g,o):
 			g.tales.link(g,id,other).shared+=1
 			g.guild.remember(g,id,"convoy","与"+g.guild.tag(other)+"合运"+g.supply.GOODS[o.good],other,1)
 		g.guild.remember(g,id,"shipping","送达"+g.supply.NAMES[o.dst]+"，实收%d灯铢"%value)
+	var amounts=[]
+	for who in o.crew: amounts.append(g.guild.tag(who)+str(rewards.get(who,0)))
+	if cut: amounts.append(c.name+str(cut))
+	g.Social.add(g,g.Social.page(g,"ship/"+str(o.id)),"灯铢分配 · "+"、".join(amounts))
 	if c: award(g,c)
 	life.unpack(g,o)
 	var receipt={"id":o.id,"at":s.clock,"crew":o.crew.duplicate(),"src":o.src,"dst":o.dst,"qty":o.qty,"good":o.good,
@@ -497,6 +507,7 @@ func _settle(g,o,success):
 	else:
 		if not g.supply.cancel(g,o.id): return
 		entry(g,"运单%d 未能交货，已退还托管物"%o.id)
+	g.Social.outcome(g,g.Social.page(g,"ship/"+str(o.id)),"kept" if success else "failed","交付"+g.supply.GOODS[o.good]+" · 运费%d灯铢"%o.fee if success else "运单撤销，退还托管物")
 	unpin(g,o.id)
 	elapsed.erase(o.id)
 	for id in roster:

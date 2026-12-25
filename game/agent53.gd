@@ -95,7 +95,9 @@ static func context(g,id,kind,data,enhanced=false):
 	else: return data
 	if not actions: return data
 	state.tools=actions
-	if enhanced: Goals.sense(g,id,state)
+	if enhanced:
+		Goals.sense(g,id,state)
+		if not state.metrics: return data
 	return {"name":R.CAST[id],"goal":R.PEOPLE[id][2],"traits":R.PEOPLE[id][3],"status":state,
 		"options":{"compose":"自主规划"},"revision":data.revision,"memories":recall(f)}
 
@@ -321,7 +323,10 @@ static func local(g,id):
 		if energy>0 and clues.size()>=2 and "tide" in f.study.skills and f.study.xp.get("tide",0)<g.study.NEED:
 			scores.practice=v.study*2+int("tide" in f.study.notes)*4
 		if s.clock>=a.until and g.council.Intents.peer(g,id)!="": scores.consult=v.study+v.explore+f.trust.values().count(3)
+		var goal_tools={"venture":["copy","north","south"],"mentor":["consult","practice","study"],"lead":["consult"],"care":["feed","labor"],"trade":["salt","sell"],"research":["north","south","practice","study"]}
+		var intent=s.annals.people[id]
 		for k in scores:
+			if intent.epoch and k in goal_tools[intent.role]: scores[k]+=6
 			scores[k]-=mini(9,m.lessons.get(k,0))
 			if k==m.last: scores[k]-=7
 			if m.attempts and k==m.last: scores[k]-=22
@@ -405,7 +410,6 @@ static func progress(g,id,elapsed):
 		if stock>=0 or f.shells!=had-1:
 			finish(g,id,"没有送达织户")
 			return
-		Goals.count(f,"relief")
 	if k=="sell":
 		if a.salt or f.shells<=had and s.sea.crew.find(id) not in s.sea.club:
 			finish(g,id,"未收到货款")
@@ -483,6 +487,7 @@ static func encounter(g,id):
 	m.outing=target
 	m.invited=g.s.clock+18
 	m.offers+=1
+	g.Social.start(g,"outing/"+id,"同行",[id,"player"],g.guild.tag(id)+"邀旅人一同查访"+C.SITES[target][1],18.0)
 	f.shore.wait=maxf(f.shore.wait,g.s.clock+5)
 	g.guild.announce(g,id,"我要去"+C.SITES[target][1]+"拓印，能和我同行吗？")
 	g.notice.emit(g.guild.tag(id)+"邀你去"+C.SITES[target][1]+" · 靠近交谈","click")
@@ -498,6 +503,11 @@ static func answer(g,id,yes):
 		f.shore.ready=0.0
 		g.s.sea.pin=m.trail
 		g.s.navigation="sea"
+	var thread=g.Social.page(g,"outing/"+id)
+	if yes and thread:
+		g.Social.add(g,thread,"旅人接受，按海图出发","pledged","player")
+		thread.until=g.s.clock+300
+	elif thread: g.Social.outcome(g,thread,"refused","旅人没有同行，自己去查访")
 	g.guild.remember(g,id,"help","旅人答应一同查访"+C.SITES[m.outing][1] if yes else "旅人这次没空，改为独自调查","player")
 	m.outing=""
 	m.invited=g.s.clock+80

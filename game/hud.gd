@@ -511,6 +511,7 @@ func copy(id):
 	if id=="study_lessons" or id.begins_with("rune_"): return game.tome.copy(g,id)
 	if id.begins_with("way_"): return g.reach.book.copy(g,id)
 	if id.begins_with("garden_"): return g.chapter.copy(g,id)
+	if id=="story55": return game.board.stories.copy(g)
 	if id.begins_with("folk_") or id=="quests": return game.board.copy(g,id)
 	var opts=[]
 	var clues=int(s.done.has("pipe"))+int(s.done.has("note"))

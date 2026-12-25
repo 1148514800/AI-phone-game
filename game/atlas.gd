@@ -59,7 +59,14 @@ static func goal(g,key):
 		"study": return g.study.goal(g)
 		"east": return g.reach.goal(g)
 		"team": return g.guild.goal(g)
-		"person": return ["去找"+g.guild.tag(m.track),g.guild.actor(s,m.track).pos]
+		"person":
+			var person=g.guild.actor(s,m.track)
+			if s.has("annals"):
+				var meal=g.Social.page(g,"meal/"+m.track)
+				if meal and meal.state=="pledged":
+					var hint="见闻交粮" if g.in_reach(person.pos,3.2) else "送粮给"+g.guild.tag(m.track)
+					return [hint+" · %d秒"%maxi(0,ceili(meal.until-s.clock)),person.pos]
+			return ["去找"+g.guild.tag(m.track),person.pos]
 		"quest":
 			if m.commission=="herb":
 				if "herb" in m.pocket: return ["去柜台交药",g.DESK]

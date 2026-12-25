@@ -241,6 +241,43 @@ class GatewayTests(unittest.TestCase):
         self.assertNotIn(ALICE, str(list(row)))
         self.assertNotIn(CONTEXT["message"], str(list(row)))
 
+    def test_island_income_is_shells(self):
+        from . import goals54
+        state = {"metrics":{"cash":"净增现金"}, "shore":True, "tools":{"sell":"售盐"},
+                 "stage":{"state":""}, "caps":{"cash":2}}
+        proposal = dict(goal="售盐换回一盐贝", metric="cash", amount=1,
+                        reason="需要周转", decision="start", steps=["sell"])
+        result = goals54.decode(json.dumps(proposal), state, lambda _: True)
+        self.assertEqual(result["contract"]["metric"], "cash")
+        for currency in ("灯铢","铜钱"):
+            proposal["goal"] = "售盐换回一"+currency
+            with self.assertRaises(ValueError):
+                goals54.decode(json.dumps(proposal), state, lambda _: True)
+
+    def test_social_bounds_and_quota_isolation(self):
+        sample = Path(__file__).resolve().parents[1] / "evidence/phase54/inputs.json"
+        ctx = json.loads(sample.read_text(encoding="utf-8"))[7]["input"]
+        state = ctx["status"]
+        state.update(caps={"relief": 1}, social55={"人生志向":"保障织户补给"})
+        proposal = dict(goal="筹钱送米汤", metric="relief", amount=2, reason="织户缺粮",
+                        decision="start", steps=["labor","feed"])
+        with self.fixture(lambda _: cloud_reply(proposal)) as c:
+            def quota(token):
+                headers = {"Authorization": f"Bearer {token}", "x-mountain-nonce": "af"*12}
+                return c.get("/v1/status", headers=headers).json()["quota"]
+            start = quota(ALICE)
+            other = quota(BOB)
+            self.assertEqual(query(c, actor_id="wan", context=ctx, request_id="excess").status_code, 502)
+            self.assertEqual(quota(ALICE)["calls"], start["calls"]-1)
+            self.assertLess(quota(ALICE)["micro_usd"], start["micro_usd"])
+            self.assertEqual(quota(BOB), other)
+            proposal["amount"] = 1
+            self.assertEqual(query(c, actor_id="wan", context=ctx, request_id="ok").status_code, 200)
+            for value in (True, -1, 0, 4, "1"):
+                state["caps"]["relief"] = value
+                self.assertEqual(query(c, actor_id="wan", context=ctx).status_code, 422)
+            self.assertEqual(len(self.rows()), 2)
+
     def test_handshake_auth_integrity_no_bill(self):
         headers = {"Authorization": f"Bearer {ALICE}", "x-mountain-nonce": "9d"*12}
         with self.fixture(lambda _: self.fail("handshake must be free")) as c:
@@ -249,6 +286,9 @@ class GatewayTests(unittest.TestCase):
             info = c.get("/v1/status", headers=headers).json()
             self.assertEqual((info["nonce"],info["protocol"],info["mode"]), ("9d"*12,2,"cloud"))
             self.assertIn("gather", info["actions"])
+            self.assertTrue(info["social55"])
+            self.assertGreater(info["quota"]["calls"], 0)
+            self.assertEqual(set(info["quota"]), {"calls","micro_usd"})
             self.assertNotIn("fake-key", str(info))
             self.assertNotIn(ALICE, str(info))
         self.assertFalse(self.rows())

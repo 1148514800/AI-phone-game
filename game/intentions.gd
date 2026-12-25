@@ -17,7 +17,7 @@ static func peer(g,id):
 		var other=g.s.folk[k]
 		var b=other.shore
 		if other.mind.mode!="" or b.partner!="" or b.offer!="" or b.effort<=0 or other.actor.hp<38: continue
-		var value=f.trust.get(k,0)*2+int(("tide" in f.study.skills)!=("tide" in other.study.skills))*4-int(other.actor.pos.distance_to(f.actor.pos)/12)
+		var value=g.Social.reliability(g,id,k)+f.trust.get(k,0)*2+int(("tide" in f.study.skills)!=("tide" in other.study.skills))*4-int(other.actor.pos.distance_to(f.actor.pos)/12)
 		if value>rank:
 			best=k
 			rank=value
@@ -31,7 +31,7 @@ static func rank(g,id):
 	var fog=g.sea.Folk.weather(s)==2
 	if a.offer!="":
 		if a.effort<2 or f.actor.hp<38: return {"reserve":1}
-		var friend=f.trust.get(a.offer,0)
+		var friend=f.trust.get(a.offer,0)+g.Social.reliability(g,id,a.offer)
 		return {"agree":v.study+v.explore+friend*3,"reserve":v.trade+int(a.salt>0)*9+int(a.effort<2)*9}
 	if a.effort<=0 or f.actor.hp<38: return {"recover":100}
 	var need=int(s.sea.stock<5)*4+int(g.sea.Folk.weather(s)==3)*6

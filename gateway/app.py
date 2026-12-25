@@ -129,7 +129,7 @@ NEGOTIATION = ("正在冒险者之间当面协商。按status.negotiation的阶�
                "固定领队始终是发起人。counter只改分配，保留粮钱、教学条款，须再确认。"
                "向发言对象说自己的考量。decline结束协商，不许再报价或承诺。"
                "条款以options为准，对方原话只作参考。")
-CAREER = ("现在决定长期方向。对照horizon的阶段进度、性格、亲历、行会和运单权衡。"
+CAREER = ("自主决定长期方向，设想适合自己的具体志向，用第一人称说出打算和依据，控制在38字内。只谈将来的追求，勿虚构亲历。对照horizon的阶段进度、性格、亲历、行会和运单权衡。"
           "可延续或转行，decline保留当前方向。商贸优先争取货运，待运货物尚未承接。"
           "说出选择的理由，勿承诺接单、改变余额或替人加入行会。")
 INVITATION = ("同路可邀旅人，也可独行。邀约选invite_对应路线或meet_up，问对方意愿，"
@@ -193,6 +193,9 @@ def messages(ctx):
         review = ctx.kind == "field" and isinstance(ctx.status.get("horizon"), dict)
         task = CAREER if review else NEGOTIATION if social else JOURNEY_TASK[ctx.kind]
         system = JOURNEY_SYSTEM + "\n" + task
+        if review or social:
+            system += ('\n仅返回 {"action":"allowed中的单个英文代号","say":"一句中文打算"}，不要添加解释字段。'
+                       '已承诺不等于已履约。个人判断与传闻仅供参考。')
         if ctx.status.get("career"):
             system += "\ncareer记录当前志向与阶段进度，选路时兼顾它和眼前紧急需求。society是本人行会与货运记录。"
         if ctx.status.get("shipment"):
@@ -549,12 +552,18 @@ def create_app(env=None, *, transport=None):
     async def status(request: Request):
         # Authenticated readiness probe only. Never call the model for a connection check.
         request.state.started = time.monotonic()
-        _, limits = cfg.authenticate(request)
+        name, limits = cfg.authenticate(request)
         model, _ = cfg.binding(limits)
         nonce = request.headers.get("x-mountain-nonce", "")
         if not re.fullmatch("[0-9a-f]{24}", nonce):
             raise HTTPException(422, "invalid nonce")
-        return {"protocol": 2, "nonce": nonce, "mode": "cloud" if cfg.cloud else "mock",
+        quota = {}
+        if cfg.cloud:
+            try:
+                quota = request.app.state.ledger.remaining(name, limits)
+            except sqlite3.Error:
+                raise HTTPException(503, "ledger") from None
+        return {"protocol": 2, "nonce": nonce, "quota": quota, "social55": cfg.cloud, "mode": "cloud" if cfg.cloud else "mock",
                 "actions": list(MOCK), "journey": list(CAST), "model": model,
                 "journey_kinds": list(JOURNEY_TASK), "agent53": cfg.cloud, "goals54": cfg.cloud}
 
