@@ -1,0 +1,5 @@
+choice 1584 本地 xiu chat talk 我跟你走，路上互相照应。 goal= queue=[]
+choice 4428 本地 xiu chat talk 小螺重返浅湾。船灯熄灭时，海底亮了起来。我想再试试退潮。 goal= queue=[]
+choice 12796 本地 xiu chat talk 刚才说的是交谈。找回母亲留下的织谱，所以我得留心物资和路况。 goal= queue=[]
+choice 16863 本地 xiu chat talk 新一代钟蛾衔着荧穗，把花粉带回了铃林。我想再试试风刃。 goal= queue=[]
+end frames=18450 wall_ms=118754 world_sec=403.366666666779 ledger=2622 shells=2416 save=true reload=true

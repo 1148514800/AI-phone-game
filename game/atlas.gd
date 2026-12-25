@@ -1,8 +1,8 @@
 extends RefCounted
 # Navigation is shared by the HUD and the paused map. Selection never signs
 # a contract, teleports anyone, or ends a party just to view a different route.
-const TINT={"sea":Color("8ff4dd"),"echo":Color("aaefff"),"freight":Color("ffd279"),"saga":Color("ffb375"),"study":Color("9bf0ff"),"east":Color("ffad77"),"story":Color("ffcf67"),"quest":Color("75eac9"),"hunt":Color("ff9280"),"person":Color("d9baff"),"team":Color("8bddff")}
-const KIND={"sea":"潮绫","echo":"传闻","freight":"商路","saga":"小队","study":"研习","east":"远行","story":"主线","quest":"委托","hunt":"悬赏","person":"追踪","team":"同行"}
+const TINT={"wild":Color("90f3db"),"sea":Color("8ff4dd"),"echo":Color("aaefff"),"freight":Color("ffd279"),"saga":Color("ffb375"),"study":Color("9bf0ff"),"east":Color("ffad77"),"story":Color("ffcf67"),"quest":Color("75eac9"),"hunt":Color("ff9280"),"person":Color("d9baff"),"team":Color("8bddff")}
+const KIND={"wild":"寻迹","sea":"潮绫","echo":"传闻","freight":"商路","saga":"小队","study":"研习","east":"远行","story":"主线","quest":"委托","hunt":"悬赏","person":"追踪","team":"同行"}
 const PLAYER=Color("76ecff")
 const PAPER=Color("fff4d7")
 const NAVY=Color("0d2633")
@@ -32,6 +32,7 @@ static func kind(g):
 	if preload("res://first_path.gd").focus(g): return "story"
 	var m=g.s.market
 	var explicit=g.s.get("navigation","auto")
+	if explicit=="wild" and g.s.wild.pin!="": return "wild"
 	if explicit=="sea": return "sea"
 	if explicit=="echo" and g.s.echo.pin!="": return "echo"
 	if explicit=="freight" and g.s.society.pin: return "freight"
@@ -52,6 +53,7 @@ static func goal(g,key):
 	var s=g.s
 	var m=s.market
 	match key:
+		"wild": return g.wild.aim(g,s.wild.pin)
 		"sea": return g.sea.goal(g)
 		"echo": return g.echo.goal(g)
 		"freight": return g.society.goal(g)
@@ -123,6 +125,7 @@ func action(app,id):
 	return true
 
 func destination(g,k,p):
+	if k=="wild": return g.wild.aim(g,g.s.wild.pin)[0]
 	if preload("res://first_path.gd").focus(g): return target(g)[0]
 	if k=="sea": return g.sea.goal(g)[0]
 	if k=="echo": return g.echo.goal(g)[0]
@@ -385,6 +388,7 @@ func choose(ui,r,key,words,selected,button):
 	ui.hits.append([r,button])
 
 func hint(g,k):
+	if k=="wild": return g.wild.hint(g,g.s.wild.pin)
 	if path.is_empty(): return "通路已变，先寻找附近的安全落脚点"
 	if last_walk<=2:
 		if k=="person" or k=="team": return "就在身旁，回到旅途后可与对方互动"

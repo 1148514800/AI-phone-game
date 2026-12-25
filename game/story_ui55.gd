@@ -4,9 +4,14 @@ var cursor=0
 var offset=0
 var bound=0
 
+func ordered(g):
+	var pages=g.s.annals.pages.duplicate()
+	var important=pages.filter(func(t):return t.kind in ["转折","遗迹","勘灯","同行"] or t.state=="broken" or "player" in t.ids or t.kind=="求援" and t.state in ["open","pledged"])
+	return important+pages.filter(func(t):return t not in important)
+
 func action(app,id):
 	var g=app.g
-	var pages=g.s.annals.pages
+	var pages=ordered(g)
 	var op=id.trim_prefix("story_")
 	offset=offset+4 if op=="more" else 0
 	match op:
@@ -33,7 +38,7 @@ func action(app,id):
 	return true
 
 func copy(g):
-	var pages=g.s.annals.pages
+	var pages=ordered(g)
 	if not pages:
 		return ["人间见闻",["驿站的信差还在路上。","伙伴们谈妥的约定、途中求助和归来后的分账都会记在这里。"],[["回公会","guild"]]]
 	cursor=clampi(cursor,0,pages.size()-1)

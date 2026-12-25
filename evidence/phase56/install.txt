@@ -1,0 +1,46 @@
+    versionCode=19 minSdk=24 targetSdk=35
+    versionName=0.5.5
+Performing Streamed Install
+Success
+    versionCode=20 minSdk=24 targetSdk=35
+    versionName=0.5.6
+18156
+  bash arg: -p
+  bash arg: org.mountaintraveler.snowgarden.phase2
+  bash arg: 1
+Events injected: 1
+## Network stats: elapsed time=7ms (0ms mobile, 0ms wifi, 7ms not connected)
+    versionCode=20 minSdk=24 targetSdk=35
+    versionName=0.5.6
+Performing Streamed Install
+Success
+    versionCode=20 minSdk=24 targetSdk=35
+    versionName=0.5.6
+18156
+  bash arg: -p
+  bash arg: org.mountaintraveler.snowgarden.phase2
+  bash arg: 1
+Events injected: 1
+## Network stats: elapsed time=9ms (0ms mobile, 0ms wifi, 9ms not connected)
+    versionCode=20 minSdk=24 targetSdk=35
+    versionName=0.5.6
+Performing Streamed Install
+Success
+    versionCode=20 minSdk=24 targetSdk=35
+    versionName=0.5.6
+  bash arg: -p
+  bash arg: org.mountaintraveler.snowgarden.phase2
+  bash arg: 1
+Events injected: 1
+## Network stats: elapsed time=18ms (0ms mobile, 0ms wifi, 18ms not connected)
+    versionCode=20 minSdk=24 targetSdk=35
+    versionName=0.5.6
+Performing Streamed Install
+Success
+    versionCode=20 minSdk=24 targetSdk=35
+    versionName=0.5.6
+  bash arg: -p
+  bash arg: org.mountaintraveler.snowgarden.phase2
+  bash arg: 1
+Events injected: 1
+## Network stats: elapsed time=148ms (0ms mobile, 0ms wifi, 148ms not connected)

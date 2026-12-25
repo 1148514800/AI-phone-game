@@ -202,4 +202,6 @@ static func overlay(ui):
 		var v=C.at(k)
 		if v.distance_to(ui.p)<6:
 			var z=ui.center+(v-ui.p)*48-Vector2(0,94)
-			if z.y>153 and z.y<575: ui.text(z,C.SITES[k][1],19,IVORY,true,true)
+			if z.y<165 or z.y>550 or z.x<ui.safe+296 or z.x>ui.size.x-ui.safe-210: continue
+			if z.distance_to(ui.center)<92 or g.guild.IDS.any(func(who):return z.distance_to(ui.center+(g.guild.actor(s,who).pos-ui.p)*48-Vector2(0,52))<74): continue
+			ui.text(z,C.SITES[k][1],20,IVORY,true,true)

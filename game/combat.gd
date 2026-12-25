@@ -25,7 +25,7 @@ func _effect(s, kind, pos, span, ray=Vector2.ZERO):
 # NPCs on their own may fight ordinary enemies, never finish a bounty or
 # steal the first encounter. Apply the same filter to every collateral hit.
 func _eligible(m,solo):
-	return m.hp>0 and not (solo and (m.get("elite",false) or m.get("starter",false) or m.id in ["briar","spectrum","nightglass"]))
+	return m.hp>0 and not (solo and (m.get("elite",false) or m.has("wild") or m.get("starter",false) or m.id in ["briar","spectrum","nightglass"]))
 
 func _target(g, at, reach, skip=[], favor_wet=false, solo=false):
 	var pick=null
@@ -429,6 +429,11 @@ func slash(g,a,is_player):
 	if hit!=null:
 		var v=a.pos.direction_to(hit.pos)
 		if not v.is_zero_approx(): a.look=v
+		if is_player and finisher and s.wild.worn=="chime":
+			s.dodge=maxf(0,s.dodge-.65)
+			for shot in s.shots.duplicate():
+				if g.in_reach(shot.pos,4): s.shots.erase(shot)
+			_effect(s,"gust",a.pos,.48,a.look)
 		if gauntlet: s.energy=minf(100.0,s.energy+6.0)
 		a.next_cut=s.clock+1.02
 		a.combo=combo
@@ -489,6 +494,22 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 		a.hurt=0.78
 		if g.near(a.pos,12): g.sound.emit("hit")
 	else:
+		if a.has("wild") and a.pulse>0 and a.frozen<=0:
+			if kind=="bolt" and a.wild=="foam" or kind=="gale" and a.wild=="chime" or kind=="finish" and a.wild=="rill":
+				a.pulse=0.0
+				_interrupt(a,.7)
+				_label(g,a,"破势")
+			else: n=maxi(1,roundi(n*.56))
+		if a.has("wild") and caster in s.folk:
+			if not a.has("hits56"): a.hits56=[]
+			if caster not in a.hits56: a.hits56.append(caster)
+		if is_player and kind=="fire" and a.frozen>0 and s.wild.worn=="rill":
+			a.frozen=0.0
+			s.energy=minf(100,s.energy+15)
+			_label(g,a,"汽爆")
+			_effect(s,"shatter",a.pos,.46)
+			for other in s.monsters:
+				if other!=a and other.hp>0 and other.pos.distance_to(a.pos)<3.5 and g.clear(a.pos,other.pos): harm(g,other,18,true,"steam")
 		if a.id=="reef_mother" and s.clock>=a.get("crack",0.0): n=maxi(1,n/4)
 		if a.get("elite",false):
 			n=boss.scale_hit(g,a,n,kind)
@@ -538,6 +559,9 @@ func hostile(g,m,dt):
 				_deal(g,{"who":m.get("ember_who","player"),"solo":m.get("ember_solo",false)},m,5,"ember")
 				if m.hp<=0: return
 	if m.get("elite",false) and boss.update(g,m,dt): return
+	if m.has("wild"):
+		g.wild.wave(g,m,dt)
+		if m.pulse>0: return
 	if m.frozen>0: return
 	if m.get("stagger",0.0)>0:
 		m.stagger-=dt
@@ -551,7 +575,7 @@ func hostile(g,m,dt):
 		if m.stomp<=0: _stomp(g,m)
 		return
 	var a=boss.pick(g,m)
-	if not elite and not starter and m.id not in ["briar","nightglass"]:
+	if not elite and not starter and not m.has("wild") and m.id not in ["briar","nightglass"]:
 		for person in g.guild.contacts(g):
 			if person.hp<=0 or person.pos.y>106: continue
 			if m.pos.distance_squared_to(person.pos)<minf(40.0,m.pos.distance_squared_to(a.pos)): a=person

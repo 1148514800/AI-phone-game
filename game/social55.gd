@@ -3,7 +3,7 @@ extends RefCounted
 const R=preload("res://registry.gd")
 const TITLES={"venture":"走出一条安全的远行路","trade":"让货物和周转金都能回港","research":"把未知术式变成可用的知识","mentor":"把亲自学会的法术教给同伴","lead":"带领伙伴一起兑现委托","care":"守住同行者和织户的补给"}
 const STATES=["open","pledged","kept","failed","expired","broken","refused","resolved"]
-const KINDS=["勘灯","委托","运单","行会","求援","转折","竞争","相遇","同行","约定"]
+const KINDS=["遗迹","勘灯","委托","运单","行会","求援","转折","竞争","相遇","同行","约定"]
 const DIM={"venture":["field","trip","pact"],"trade":["sale","cash","trip"],"research":["practice","field","skill","tide"],"mentor":["practice","pact","skill","field","tide"],"lead":["pact","trip","field"],"care":["relief","trip","food"]}
 
 static func setup(g):
@@ -85,9 +85,19 @@ static func credit(g,id,role,n=1):
 	p.scores[role]=p.scores.get(role,0)+n
 	if p.role==role: p.points+=n
 
+static func willing(g,id,other,r):
+	if id=="player": return false
+	var f=g.s.folk[id]
+	var trust=f.trust.get(other,0)
+	var role=g.s.annals.people[id].role
+	var shared=int(other in g.s.folk and g.s.annals.people[other].role==role)
+	var cost=2+r.broken*2+mini(2,r.failed)+int(f.rations==0)
+	return trust>=0 and mini(r.kept,4)+trust+shared+int(R.VALUES[id].care>=8)>cost
+
 static func outcome(g,t,status,detail,culprit=""):
 	if not t or t.state not in ["open","pledged"]: return
 	if status in ["kept","broken","failed"] and t.state!="pledged": return
+	if status=="kept" and t.kind=="勘灯" and (not "first" in t.get("lamps",[]) or not "second" in t.get("lamps",[])): return
 	var a=g.s.annals
 	var parties=t.ids.duplicate()
 	var impact=""
@@ -100,7 +110,8 @@ static func outcome(g,t,status,detail,culprit=""):
 		r[status]+=1
 		r.serial=a.serial+1
 		if status=="kept":
-			r.partners=r.kept>=2+r.broken*2
+			r.choices={x:willing(g,x,y,r),y:willing(g,y,x,r)}
+			r.partners=r.kept>=2 and r.choices[x] and r.choices[y]
 			credit(g,x,"lead")
 			credit(g,y,"lead")
 		if status=="broken":
@@ -137,7 +148,7 @@ static func context(g,id):
 		var relation=tie(g,id,other)
 		if relation:
 			partners.append({"姓名":g.guild.tag(other),"守约":relation.kept,"撤约":relation.broken,"搭档":relation.partners,"最近":relation.get("last",{}).get("text","")})
-	return {"人生志向":p.purpose,"最初心愿":R.PEOPLE[id][2],"承诺记录":partners.slice(0,3),"上次回执":p.get("receipt",{}),"个人判断":p.why,"志向来源":p.source,"实绩":p.points,"方向":p.role,"阶段贡献":p.wins,
+	return {"实地见闻":g.wild.testimony(g,id) if g.s.has("wild") else [],"人生志向":p.purpose,"最初心愿":R.PEOPLE[id][2],"承诺记录":partners.slice(0,3),"上次回执":p.get("receipt",{}),"个人判断":p.why,"志向来源":p.source,"实绩":p.points,"方向":p.role,"阶段贡献":p.wins,
 		"重要亲历":recall(g,id),"尚未解决":live.slice(0,3),"上一次转折":p.turns.slice(-1)}
 
 static func review(g,id,focus,source,why):
@@ -202,8 +213,17 @@ static func witness(g,id,key,words,peer,source):
 		elif key=="pact" and t and t.state=="open":
 			t.until=f.shore.until
 			add(g,t,g.guild.tag(id)+"接受，共赴双灯","pledged",id)
-		elif key=="joint" and t and t.state=="pledged":
-			outcome(g,t,"kept",g.guild.tag(id)+"和"+g.guild.tag(peer)+"实地核灯，约定兑现")
+		elif key=="joint" and t and t.state=="pledged" and s.clock<t.until:
+			var spot=f.shore.dest
+			var other=s.folk[peer]
+			if spot not in ["first","second"] or other.shore.dest!=spot or other.shore.partner!=id or f.shore.partner!=peer: return
+			var at=preload("res://coast.gd").at(spot)
+			if f.actor.pos.distance_to(at)>=2 or other.actor.pos.distance_to(at)>=2: return
+			if not t.has("lamps"): t.lamps=[]
+			if spot in t.lamps: return
+			t.lamps.append(spot)
+			add(g,t,"两人在"+("南" if spot=="first" else "北")+"灯龛对照刻度 · %d/2"%t.lamps.size(),"",id)
+			if t.lamps.size()==2: outcome(g,t,"kept","双灯均已实地合校，约定兑现")
 		elif key=="pass" and t: outcome(g,t,"refused",g.guild.tag(t.ids[1])+"另有打算，未成约")
 	if key=="charter" and not words.begins_with("接受"): return
 	if key=="expedition" and page(g,"outing/"+id):
@@ -235,7 +255,7 @@ static func tick(g):
 			if s.folk[who].rations>0:
 				add(g,t,g.guild.tag(who)+"已补齐口粮，撤回求助","resolved")
 				continue
-			if t.state=="open" and s.clock-t.events[0].at>10:
+			if s.clock-t.events[0].at>10:
 				if help_near(g,t,who): continue
 		if t.kind=="勘灯" and t.state=="pledged" and s.clock<t.until:
 			for who in t.ids:
@@ -356,9 +376,12 @@ static func certify(g,id,a,actual):
 	var p=g.s.annals.people[id]
 	var b=p.get("pending",{})
 	if not b: return a.metric not in ["survey","cargo"] and actual>=a.target # Existing 5.4 contract
-	if b.metric!=a.metric or b.target!=a.target or not b.need: return false
+	if actual<a.target or b.metric!=a.metric or b.target!=a.target or not b.need: return false
 	p.receipt={"at":int(g.s.clock),"metric":a.metric,"base":a.base,"target":a.target,"actual":actual,"role":b.role,"origin":a.origin}
-	if p.role==b.role and a.metric in DIM[p.role]: p.wins+=1
+	var advances=p.role==b.role and p.epoch==b.get("epoch",-1) and a.metric in DIM[p.role] and a.metric not in ["food","pact"] and actual>=a.target
+	p.receipt["long_term"]=advances
+	if advances: p.wins+=1
+	p.erase("pending")
 	return true
 
 static func can_learn(g,id,k):
@@ -432,11 +455,13 @@ static func valid(s):
 		if not r is Dictionary or not r.get("partners") is bool: return false
 		for k in ["kept","failed","expired","refused","broken","serial"]:
 			if not r.get(k) is int or r[k]<0: return false
+		if r.has("choices") and (not r.choices is Dictionary or r.choices.size()!=2 or not r.choices.keys().all(func(id):return id in peers and r.choices[id] is bool)): return false
 		if r.has("last") and (not history_valid(r.last,a.serial+1) or r.last.seq!=r.serial): return false
 	var seen={}
 	var active={}
 	for t in a.pages:
 		if not t is Dictionary or t.get("kind") not in KINDS or t.get("state") not in STATES or not t.get("key") is String: return false
+		if t.has("lamps") and (t.kind!="勘灯" or not t.lamps is Array or t.lamps.size()>2 or not t.lamps.all(func(k):return k in ["first","second"] and t.lamps.count(k)==1)): return false
 		if not t.get("ids") is Array or not t.ids or not t.ids.all(func(id):return id=="player" or id in s.folk): return false
 		if not t.get("events") is Array or not t.events or t.events.size()>12 or not t.get("until") is float or not is_finite(t.until): return false
 		if t.has("prior") and (not t.get("id") is int or not history_valid(t.prior,t.id)): return false

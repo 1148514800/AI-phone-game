@@ -181,11 +181,14 @@ func _draw():
 			draw_arc(spot,21+sin(t*3),start,start+0.78,8,Color(tint,0.8),1.4)
 	freight_badge=Vector2.ZERO
 	if s.has("econ"): freight_site(s)
+	g.wild.draw(self)
 	for m in s.monsters:
 		if m.hp<=0 or not bounds.has_point(m.pos): continue
 		if m.warn>0:
 			var start=m.pos*16
 			var end=start+m.aim*16*m.get("reach",10.3 if m.thorn else 6.0)
+			if m.thorn and m.get("fan",false):
+				for angle in [-.285,.285]: draw_line(start,start+(end-start).rotated(angle),Color("ff8357ad"),4)
 			draw_line(start,end,Color("ff532f66"),13.0)
 			draw_line(start,end,Color("fff0b2"),1.0)
 			draw_arc(start,13,0,TAU*(1-m.warn/(m.get("tell",0.8)+0.01)),24,Color("ffcf55"),2)

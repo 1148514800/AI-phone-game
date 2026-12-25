@@ -184,7 +184,7 @@ func _draw():
 		if lesson: Dawn.trail(self,lesson)
 		else:
 			g.radio.draw(self)
-			if game.opening.overheard(g) and g.scout.speech_until<=time and g.guild.watch=="":
+			if time>=g.wild.until and game.opening.overheard(g) and g.scout.speech_until<=time and g.guild.watch=="":
 				text(center+Vector2(0,100),game.opening.greeting,20,JADE,true,true,530)
 	else: dialog()
 	if g.vault.failed and lesson: text(Vector2(center.x,242),"未能保存，请检查存储空间",20,GOLD,true,true)
@@ -201,6 +201,12 @@ func _draw():
 func guidance():
 	if s.meal_cd<=0 and s.food>0 and (s.energy<24 or s.p.hp<47): return "点干粮同时恢复生命和精力"
 	var mode=game.atlas.kind(g)
+	if mode=="wild":
+		var k=s.wild.pin
+		if s.wild.trails[k].step==3 and g.near(g.target()[1],9):
+			var mob=g.by_id("wild_"+k)
+			return g.wild.NAME[k]+"  %d · "%mob.hp+g.wild.hint(g,k)
+		return g.wild.hint(g,k)
 	if mode=="sea": return g.sea.hint(g)
 	if mode=="echo": return "循铃前行 · 靠近后点金色按钮"
 	if mode=="freight": return game.board.ledger.guide(g)
@@ -249,7 +255,7 @@ func spell_key(at,id):
 	if s.spell_cd>0:
 		draw_arc(at,r-1,-PI/2,-PI/2+TAU*(1-s.spell_cd/s.spell_total),40,GOLD,5)
 	if g.study.advanced(g,"player",id): draw_arc(at,r+2,0,TAU,40,GOLD,3,true)
-	text(at+Vector2(0,r-15),data[0]+" "+str(g.combat.cost(g,id)),16,PAPER,true,true)
+	text(at+Vector2(0,r-15),data[0]+" "+str(g.combat.cost(g,id)),18,PAPER,true,true)
 
 func vitals():
 	var o=Vector2(safe,16)
@@ -286,14 +292,18 @@ func overlay():
 		var leader=g.guild.actor(s,name_)
 		avatar(Vector2(safe+35,144),game.board.FACES[name_],leader.hp,108 if name_=="shi" else 82 if name_=="xia" else 90,g.guild.tag(name_)+(" · 领路" if s.folk[name_].jobs else " · 同行"),true)
 	else: avatar(Vector2(safe+35,144),XIA,s.x.hp,82,"夏芒 · "+(MODES.get(s.mode,"同行") if s.joined else "在外" if s.folk.xia.jobs.size() else "邀约"),true)
-	if game.ai.party_busy(): button(Vector2(safe+102,242),201,"取消协商","cancel",false,57)
+	var compact=g.enemy(p,7)!=null or s.navigation=="wild" and p.distance_to(g.target()[1])<=9
+	if compact and not game.ai.party_busy():
+		button(Vector2(safe+64,241),128,"寻迹","trails56",s.navigation=="wild",58)
+	elif game.ai.party_busy(): button(Vector2(safe+102,242),201,"取消协商","cancel",false,57)
 	else:
 		button(Vector2(safe+64,241),128,"术典","study_magic",false,58)
 		if s.has("econ") and (s.navigation=="freight" or g.society.busy(g,"player")):
 			button(Vector2(safe+218,241),152,"运单  ›","ledger",false,58)
 			button(Vector2(safe+215,319),138,"传闻","rumors",false,58)
 		else: button(Vector2(safe+210,241),132,"传闻","rumors",false,58)
-	button(Vector2(safe+64,321),128,"海图","sea_book",s.navigation=="sea",58)
+	if not compact and s.navigation!="freight" and not g.society.busy(g,"player"): button(Vector2(safe+210,321),132,"寻迹","trails56",s.navigation=="wild",58)
+	if not compact: button(Vector2(safe+64,321),128,"海图","sea_book",s.navigation=="sea",58)
 	if s.echo.solved:
 		var r=g.echo
 		var active=r.until>time
@@ -322,6 +332,7 @@ func overlay():
 	hits.append([Rect2(top-Vector2(202,38),Vector2(404,78)),"map"])
 	if game.remaining<=0 and g.combat.boss.nearby(g)==null:
 		var hint=guidance()
+		if time<g.wild.until and not g.radio.active(g): hint=g.wild.line
 		if hint!="":
 			var w=font.get_string_size(hint,0,-1,21).x+52
 			box(Rect2(center.x-w/2,111,w,45),PANEL,17,Color("ffcf7760"))
@@ -345,7 +356,7 @@ func overlay():
 		var pt=Valley.POINTS[id][0]
 		if pt.distance_to(p)<6 and not (id in Valley.CHESTS and s.done.has(id)):
 			var pos=center+(pt-p)*48-Vector2(0,86)
-			if pos.y>110: text(pos,Valley.POINTS[id][1],19,PAPER,true,true)
+			if pos.y>157 and pos.x>safe+290 and pos.x<size.x-safe-205 and pos.distance_to(center)>86: text(pos,Valley.POINTS[id][1],20,PAPER,true,true)
 	
 	preload("res://sea_art.gd").overlay(self)
 	input_pad()
@@ -365,6 +376,8 @@ func input_pad():
 func combat_pad(a):
 	round_btn(a,66,"attack",RUST,1.32,game.held>=0)
 	round_btn(a+Vector2(-141,21),47,"dash",PANEL,1,s.dodge>0)
+	if not lesson:
+		text(a+Vector2(-141,50),"闪避",18,PAPER,true,true)
 	if lesson:
 		text(a+Vector2(0,40),"剑 · 按住",18,PAPER,true,true)
 		text(a+Vector2(-141,49),"闪避",17,PAPER,true,true)
@@ -378,7 +391,7 @@ func combat_pad(a):
 	var index=g.ford_index()
 	var vent=g.in_reach(Valley.POINTS.vent[0],3.5) and not s.sample
 	var wet=g.enemy(p,7 if s.upgrade=="water" else 5,true)
-	if index>=0 or vent or (p.y<106 and g.enemy(p,7)!=null):
+	if index>=0 or vent or g.enemy(p,7)!=null:
 		var ice=(s.trough.has(index) and not s.ice.has(index)) if index>=0 else (s.get("primed",false) if vent else wet!=null)
 		var at=a+Vector2(-132,-216 if s.study.quick.size()>=2 else -102)
 		round_btn(at,45,"ice" if ice else "water",Color("4677a0") if ice else Color("1f808b"))
@@ -433,7 +446,7 @@ func title_screen():
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	Dawn.motes(self,game.opening.age,true)
 	var at=Vector2(maxf(288,size.x*0.22),center.y-30)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     5 . 1",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     5 . 6",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
@@ -505,6 +518,7 @@ func dialog():
 		button(origin+Vector2(40+width*(0.5+i%3),height-67-(rows-1-int(i/3))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
+	if id=="trails56" or id.begins_with("relic_"): return g.wild.copy(g,id)
 	if id.begins_with("sea_"): return g.sea.UI.copy(g,id)
 	if id.begins_with("first_"): return game.opening.copy(id,game.practice)
 	if id=="rumors" or id.begins_with("echo_"): return g.echo.copy(g,id)

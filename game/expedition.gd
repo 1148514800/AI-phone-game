@@ -24,6 +24,7 @@ var society=preload("res://society.gd").new()
 var tales=preload("res://tales.gd").new()
 var band=preload("res://band.gd").new()
 var party=preload("res://party.gd").new()
+var wild=preload("res://relics56.gd").new()
 var plan_request:Callable
 
 func meet(share: bool,limit: int):
@@ -83,6 +84,7 @@ func _init(path="user://journey"):
 	People.setup(self)
 	Agent.init(self)
 	Social.setup(self)
+	wild.setup(self)
 	guild.refresh(self)
 
 func make_enemy(id,pos,thorn,hp=0,elite=false):
@@ -186,6 +188,7 @@ func unseal(key):
 		panel.emit(key)
 
 func on_kill(m,is_player,caster=""):
+	if m.has("wild"): return wild.fell(self,m)
 	if m.id=="nightglass":
 		m.glass_warn=0.0
 		record("nightglass","击退镜魇，逆水镜露出了鳞片",together(),m.pos)
@@ -312,6 +315,7 @@ func nearby():
 	society.nearby(self,list)
 	echo.nearby(self,list)
 	sea.nearby(self,list)
+	wild.nearby(self,list)
 	var who=party.id(self)
 	var aid_key=""
 	if who!="" and party.member(self).hp<=0:
@@ -327,6 +331,7 @@ func nearby():
 	return list
 
 func site_weight(key):
+	if key.begins_with("relic_"): return -3.5
 	if key.begins_with("sea_talk"):
 		var index=int(key.trim_prefix("sea_talk"))
 		if index>=0 and index<s.sea.crew.size() and Agent.invitation(self,s.sea.crew[index]): return -6.0
@@ -341,7 +346,7 @@ func site_weight(key):
 
 func interact(key):
 	if s.p.hp<=0 or not nearby().any(func(a):return a[0]==key): return
-	if key.begins_with("sea_"):
+	if key.begins_with("relic_") or key.begins_with("sea_"):
 		panel.emit(key)
 		return
 	if key=="freight": return society.command(self,"handoff")
@@ -581,6 +586,8 @@ func dodge(dir):
 	if s.dodge>0 or s.energy<cost or s.p.hp<=0: return
 	s.dodge=0.82 if s.field_kit else 1.2
 	s.roll=0.26
+	if s.wild.worn=="foam":
+		s.p.foam56=true
 	s.dash=dir.normalized() if dir.length()>0.15 else s.p.look
 	s.energy-=cost
 	s.recover_delay=maxf(s.recover_delay,0.9)
@@ -704,6 +711,13 @@ func tick(dt,dir,attack):
 		if s.vent_time==0: notice.emit("泄压冰封融化了，西南的槽可以再次蓄水","")
 	resources(dt,dir)
 	for key in ["roll","dodge"]: s[key]=maxf(0,s[key]-dt)
+	if s.roll<=0 and s.p.get("foam56",false):
+		s.p.foam56=false
+		combat._effect(s,"snow",s.p.pos,.36)
+		for target in s.monsters:
+			if target.hp>0 and in_reach(target.pos,2.8):
+				target.wet=4.0
+				if not target.elite: combat._interrupt(target,.22)
 	for a in [s.p,s.x]+s.monsters:
 		for k in ["cd","swing","cast","hurt"]: a[k]=maxf(0,a[k]-dt)
 	for i in s.ice.keys():
@@ -741,6 +755,7 @@ func tick(dt,dir,attack):
 	council.vocation.tick(self)
 	guild.tick(self,dt)
 	Social.tick(self)
+	wild.tick(self)
 	if s.joined and s.p.hp>0: companion(dt)
 	combat.tick(self,dt)
 	for m in s.monsters: hostile(m,dt)

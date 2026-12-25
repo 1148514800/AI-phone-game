@@ -1,0 +1,8 @@
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283

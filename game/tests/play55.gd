@@ -124,9 +124,10 @@ func run():
 	var total=int(args[2])*30
 	var path="user://play55-"+Crypto.new().generate_random_bytes(9).hex_encode()
 	DirAccess.make_dir_recursive_absolute(path)
-	var file=FileAccess.open(path+"/000000000001.sav",FileAccess.WRITE)
-	file.store_buffer(FileAccess.get_file_as_bytes(args[0]))
-	file.close()
+	if args[0]!="fresh":
+		var file=FileAccess.open(path+"/000000000001.sav",FileAccess.WRITE)
+		file.store_buffer(FileAccess.get_file_as_bytes(args[0]))
+		file.close()
 	# main.tscn is a single scripted Node2D. Install the capture script
 	# before allocating any of main.gd's owned nodes.
 	app=capture_script().new()
@@ -170,7 +171,7 @@ func run():
 		frames+=1
 		if not preview:
 			var gap=start+int(frames*1000000.0/30)-Time.get_ticks_usec()
-			if gap>0: OS.delay_usec(gap)
+			if gap>0 and "fast" not in args: OS.delay_usec(gap)
 	released()
 	var g=app.g
 	var archive=FileAccess.open(out+"/society.json",FileAccess.WRITE)
@@ -180,6 +181,7 @@ func run():
 	print("annals55 ",g.s.annals.serial," valid=",g.Social.valid(g.s))
 	var reload=preload("res://expedition.gd").new(path)
 	print("player_events ",g.s.done.keys())
+	print("finish56 ",JSON.stringify(g.s.get("wild",{})))
 	print("end frames=",frames," wall_ms=",(Time.get_ticks_usec()-start)/1000," world_sec=",g.s.clock," ledger=",g.society.wealth(g)," shells=",g.People.shell_total(g.s)," save=",ok," reload=",reload.s.folk==g.s.folk)
 	ok=ok and reload.s.annals==g.s.annals and g.s.clock>initial_clock and reload.s.folk==g.s.folk
 	app.ai.invalidate()

@@ -11,14 +11,14 @@ func action(app,id):
 		"flip": app.scroll=0 if app.scroll+4>=g.s.dispatch_log.size() else app.scroll+4
 		"letter_back": app.show_page("team" if who=="xia" and s.joined else "folk_"+who)
 		"follow_up","ask","send_letter":
-			var line="你准备去哪儿？" if id=="ask" else "为什么？" if id=="follow_up" else app.fields[0].text.strip_edges()
+			var line="你准备去哪儿？" if id=="ask" else g.wild.question(g,who,g.radio.context(who))[1] if id=="follow_up" else app.fields[0].text.strip_edges()
 			if line.is_empty() or line.to_lower().contains("sk-") or (ai.token!="" and line.contains(ai.token)):
 				app.toast("请填写给人物的话，勿输入密钥或令牌。","")
 				return true
 			if line.trim_suffix("。") in ["我来送粮","我给你送干粮","我想帮忙","需要帮忙吗","需要帮忙吗？"]:
 				var t=g.Social.page(g,"meal/"+who)
 				if t:
-					app.board.stories.cursor=s.annals.pages.find(t)
+					app.board.stories.cursor=app.board.stories.ordered(g).find(t)
 					app.board.stories.offset=0
 					app.show_page("story55")
 					return true
@@ -90,5 +90,5 @@ func draw(ui):
 	ui.button(o+Vector2(466,531),266,"伙伴连接","network")
 	if not listing:
 		var has_prior=not ui.g.radio.context(who).is_empty()
-		ui.button(o+Vector2(752,531),266,"追问 · 为什么" if has_prior else "问问打算","follow_up" if has_prior else "ask",true)
+		ui.button(o+Vector2(752,531),266,ui.g.wild.question(ui.g,who,thread)[0],"follow_up" if has_prior else "ask",true)
 	elif records.size()>4: ui.button(o+Vector2(752,531),266,"更早" if game.scroll+4<records.size() else "最新","flip",true)

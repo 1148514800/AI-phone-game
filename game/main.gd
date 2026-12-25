@@ -25,6 +25,8 @@ var stick=Vector2.ZERO
 var held=-1
 var fields=[]
 var music=AudioStreamPlayer.new()
+var breeze=AudioStreamPlayer.new()
+var landscape_sound=""
 var muted=false
 var song=""
 var sound_bank={}
@@ -48,12 +50,14 @@ func rehearse():
 	process_mode=Node.PROCESS_MODE_DISABLED
 	visible=false
 	music.stream_paused=true
+	breeze.stream_paused=true
 	get_parent().add_child(lesson)
 	lesson.opening.start(lesson)
 	lesson.tree_exited.connect(func():
 		visible=true
 		process_mode=Node.PROCESS_MODE_INHERIT
 		music.stream_paused=muted
+		breeze.stream_paused=muted
 		show_page("pause"))
 
 func leave_rehearsal():
@@ -78,6 +82,8 @@ func _ready():
 	add_child(land)
 	add_child(hud)
 	add_child(music)
+	add_child(breeze)
+	breeze.finished.connect(func():breeze.play())
 	hud.setup(self)
 	land.setup(g,hud.font)
 	bind_world()
@@ -86,7 +92,7 @@ func _ready():
 		f.z_index=6
 		f.add_theme_font_override("font",hud.font)
 		f.add_theme_font_size_override("font_size",23)
-		f.max_length=512
+		f.max_length=2048 if i==1 else 512
 		f.virtual_keyboard_enabled=true
 		f.secret=i==1
 		f.context_menu_enabled=true
@@ -156,6 +162,13 @@ func switch_journey():
 
 func set_song():
 	if DisplayServer.get_name()=="headless": return
+	var area="surf" if g.s.p.pos.x>=132 else "bamboo" if g.s.p.pos.x>=80 else "brook"
+	if landscape_sound!=area:
+		landscape_sound=area
+		breeze.stream=load("res://audio/"+area+".ogg")
+		breeze.volume_db=-22
+		breeze.play()
+		breeze.stream_paused=muted
 	var name_="village" if g.s.p.pos.y>105 else "trail"
 	if not g.s.get("begun",false): name_="first_snow"
 	if name_==song: return
@@ -227,9 +240,11 @@ func _notification(what):
 		if page not in ["title","overture"]: show_page("pause")
 		g.save()
 		music.stream_paused=true
+		breeze.stream_paused=true
 	elif what==NOTIFICATION_APPLICATION_RESUMED or what==NOTIFICATION_APPLICATION_FOCUS_IN:
 		paused=false
 		music.stream_paused=muted
+		breeze.stream_paused=muted
 	elif what==NOTIFICATION_WM_GO_BACK_REQUEST:
 		if page in ["network","chat","exchange"] and (fields[0].has_focus() or fields[1].has_focus()):
 			for f in fields: f.release_focus()
@@ -335,6 +350,7 @@ func action(id):
 			show_page("folk_"+board.current if invite else "exchange")
 		return
 	if g.guild.watch!="" and not id in ["guild","watch_end","close"]: return
+	if g.wild.action(self,id): return
 	if g.sea.action(self,id): return
 	if g.echo.action(self,id): return
 	if tome.action(self,id): return
@@ -443,6 +459,7 @@ func action(id):
 		"mute":
 			muted=not muted
 			music.stream_paused=muted
+			breeze.stream_paused=muted
 		"older": scroll+=5
 		"newer": scroll=maxi(0,scroll-5)
 		_: show_page(id)

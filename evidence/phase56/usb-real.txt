@@ -1,0 +1,7 @@
+Signature ok
+subject=/CN=localhost
+Getting CA Private Key
+USB HTTPS session ready. Pairing file is private.
+/v1/status 200 session calls left 2
+/v1/plan 200 session calls left 1
+/v1/plan 200 session calls left 0

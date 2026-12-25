@@ -70,7 +70,7 @@ func meet(g,id,peer):
 		g.guild.remember(g,id,"teach","教会"+Plan.R.CAST[peer]+"退潮",peer,1)
 		news(s,Plan.R.CAST[id]+"把退潮术教给"+Plan.R.CAST[peer],true)
 	var joint_key=str(f.shore.until,"/",f.shore.dest)
-	if f.shore.partner==peer and p.shore.partner==id and f.shore.dest==p.shore.dest and f.shore.dest in Plan.CLUE and f.arc.joint_key!=joint_key and f.actor.pos.distance_to(Coast.at(f.shore.dest))<2:
+	if f.shore.partner==peer and p.shore.partner==id and f.shore.dest==p.shore.dest and f.shore.dest in ["first","second"] and s.clock<minf(f.shore.until,p.shore.until) and p.actor.pos.distance_to(Coast.at(f.shore.dest))<2 and f.arc.joint_key!=joint_key and f.actor.pos.distance_to(Coast.at(f.shore.dest))<2:
 		f.arc.joint_key=joint_key
 		p.arc.joint_key=str(p.shore.until,"/",p.shore.dest)
 		g.guild.remember(g,id,"joint","和"+Plan.R.CAST[peer]+"合校"+Coast.SITES[f.shore.dest][1],peer,1)
@@ -273,7 +273,13 @@ func tick(g):
 		if (a.effort<0 or f.actor.hp<32) and a.aim!="recover" and a.dest!="well":
 			Plan.fail(g,id,"受伤或体力不足")
 			continue
-		if step(g,f,elapsed): arrive(g,id)
+		if step(g,f,elapsed):
+			if a.partner!="" and a.dest in ["first","second"]:
+				var mate=s.folk[a.partner]
+				if mate.shore.partner==id and f.arc.joint_key!=str(a.until,"/",a.dest):
+					meet(g,id,a.partner)
+					if f.arc.joint_key!=str(a.until,"/",a.dest): continue
+			arrive(g,id)
 		if near and s.clock>=until+6 and f.actor.pos.distance_to(s.p.pos)<3 and (last_meet!=id or s.clock>until+42):
 			last_meet=id
 			greeting=Plan.R.CAST[id]+"  ·  "+a.why+"，去"+Coast.SITES[a.dest][1]+"。"

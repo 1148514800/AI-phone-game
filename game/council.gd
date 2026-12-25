@@ -621,6 +621,8 @@ func local_chat(g,id,line):
 			text="好，我来"+ORDERS.get(action.trim_prefix("party_"),TITLES.get(action,b.ROUTES.get(action,action)))+"。"
 			if action.begins_with("invite_"): text="我先来找你，一起去"+b.LABEL[action.trim_prefix("invite_")]+"吗？"
 		else: text="现在办不到。"+("我得先休息。" if blocked(g,id) else "我眼下在"+b.state(g,id)+"。")
+	elif g.wild.recollect(g,id,clean)!="":
+		text=g.wild.recollect(g,id,clean)
 	elif mentions(clean,["最近怎么样","新鲜事","约定","梦想","近况"]):
 		var life=g.Social.context(g,id)
 		var part=life["尚未解决"]+life["重要亲历"]

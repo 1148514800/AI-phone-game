@@ -100,7 +100,7 @@ func valid_orb(orb):
 	return true
 
 func validate_rules(d):
-	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east","study","saga","freight","echo","sea"]: return false
+	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east","study","saga","freight","echo","sea","wild"]: return false
 	for k in ["meal_cd","recover_delay","round_turn","camp_stock"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[k]) or d[k]<0: return false
 	if not d.market.get("medicine") is int or not d.get("dispatch_log") is Array or d.dispatch_log.size()>18: return false
@@ -136,6 +136,7 @@ func validate_people(d):
 	if not m.has_all(["herbs","patch","owner","orders","commission","pocket","elixir","team","track","seq","season","due"]): return false
 	if m.team!="" and (not m.team in d.folk or d.joined): return false
 	if not m.pocket is Array or not m.patch is int or m.patch<0 or not m.herbs is int: return false
+	if not preload("res://relics56.gd").valid(d): return false
 	if not preload("res://social55.gd").valid(d): return false
 	if not d.folk.has_all(preload("res://registry.gd").LEGACY): return false
 	if d.has("roster") and (not d.roster is Array or d.roster.size()!=d.folk.size() or not d.roster.all(func(k):return k in d.folk and d.roster.count(k)==1)): return false

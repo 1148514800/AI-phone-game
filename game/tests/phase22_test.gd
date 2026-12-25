@@ -26,6 +26,7 @@ class Channel:
 	var mode=""
 	var pending={}
 	var starts=0
+	func flights(): return []
 	func configure(endpoint,key):
 		url=endpoint
 		token=key

@@ -111,7 +111,8 @@ func names(ui):
 		var pos=ui.center+(a.pos-ui.game.land.camera)*48-Vector2(0,91)
 		if pos.y<111 or pos.y>ui.size.y-58 or pos.x<ui.safe+55 or pos.x>ui.size.x-ui.safe-55: continue
 		if b.watch!="" and b.watch!=id and a.pos.distance_to(ui.game.land.camera)<0.65: continue
-		if b.watch=="" and pos.x<ui.safe+284 and pos.y<282: continue
+		if b.watch=="" and (pos.x<ui.safe+284 or pos.x>ui.size.x-ui.safe-230 and pos.y>235): continue
+		if b.watch=="" and pos.distance_to(ui.center)<82: pos.y=ui.center.y-104
 		for label in sites:
 			if absf(label.x-pos.x)<88 and absf(label.y-pos.y)<29:
 				pos.x=label.x+(91 if pos.x>label.x else -91)

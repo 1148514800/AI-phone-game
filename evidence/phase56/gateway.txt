@@ -1,0 +1,163 @@
+test_active_party_does_not_inherit_abandoned_solo_route (gateway.test_app.GatewayTests.test_active_party_does_not_inherit_abandoned_solo_route) ... ok
+test_agent_malformed_charged_once (gateway.test_app.GatewayTests.test_agent_malformed_charged_once) ... gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=1
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+ok
+test_agent_program_contract (gateway.test_app.GatewayTests.test_agent_program_contract) ... gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+ok
+test_auth_and_validation_before_charge (gateway.test_app.GatewayTests.test_auth_and_validation_before_charge) ... gateway status=401 code=auth elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=413 code=too_large elapsed_ms=0
+ok
+test_budget_reserved_before_simultaneous_dispatch (gateway.test_app.GatewayTests.test_budget_reserved_before_simultaneous_dispatch) ... gateway status=429 code=quota elapsed_ms=0
+ok
+test_cloud_contract_and_usage (gateway.test_app.GatewayTests.test_cloud_contract_and_usage) ... ok
+test_cloud_disabled_without_config (gateway.test_app.GatewayTests.test_cloud_disabled_without_config) ... ok
+test_cloud_v2_receipt_is_bound_and_bill_matches_ledger (gateway.test_app.GatewayTests.test_cloud_v2_receipt_is_bound_and_bill_matches_ledger) ... ok
+test_duplicate_account_limit_and_restart (gateway.test_app.GatewayTests.test_duplicate_account_limit_and_restart) ... gateway status=409 code=duplicate elapsed_ms=0
+gateway status=429 code=quota elapsed_ms=0
+ok
+test_effects_respect_current_cooldowns (gateway.test_app.GatewayTests.test_effects_respect_current_cooldowns) ... ok
+test_goal_contract_and_partial_execution (gateway.test_app.GatewayTests.test_goal_contract_and_partial_execution) ... gateway status=422 code=bad_request elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=1
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+ok
+test_handshake_auth_integrity_no_bill (gateway.test_app.GatewayTests.test_handshake_auth_integrity_no_bill) ... gateway status=401 code=auth elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+ok
+test_invalid_model_output_is_charged_but_never_executed (gateway.test_app.GatewayTests.test_invalid_model_output_is_charged_but_never_executed) ... gateway status=502 code=model_action elapsed_ms=0
+gateway status=502 code=model_action elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+gateway status=502 code=model_format elapsed_ms=0
+ok
+test_island_income_is_shells (gateway.test_app.GatewayTests.test_island_income_is_shells) ... ok
+test_mock_actions_and_binding (gateway.test_app.GatewayTests.test_mock_actions_and_binding) ... ok
+test_mock_explicit_orders_and_autonomy_are_distinct (gateway.test_app.GatewayTests.test_mock_explicit_orders_and_autonomy_are_distinct) ... ok
+test_mock_timeout_and_recovery (gateway.test_app.GatewayTests.test_mock_timeout_and_recovery) ... gateway status=504 code=upstream_timeout elapsed_ms=1002
+ok
+test_normal_chinese_dialog_and_rejected_fabrications (gateway.test_app.GatewayTests.test_normal_chinese_dialog_and_rejected_fabrications) ... gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+ok
+test_progress_questions_cannot_smuggle_settlement_claims (gateway.test_app.GatewayTests.test_progress_questions_cannot_smuggle_settlement_claims) ... gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+gateway status=502 code=model_text elapsed_ms=0
+ok
+test_social_bounds_and_quota_isolation (gateway.test_app.GatewayTests.test_social_bounds_and_quota_isolation) ... gateway status=502 code=model_format elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+ok
+test_timeout_and_unknown_usage_preserve_budget (gateway.test_app.GatewayTests.test_timeout_and_unknown_usage_preserve_budget) ... gateway status=504 code=upstream_timeout elapsed_ms=0
+gateway status=502 code=upstream_http elapsed_ms=0
+gateway status=502 code=bad_usage elapsed_ms=0
+gateway status=502 code=bad_usage elapsed_ms=0
+gateway status=429 code=quota elapsed_ms=0
+ok
+test_uvicorn_loopback_mock (gateway.test_app.GatewayTests.test_uvicorn_loopback_mock) ... ok
+test_world_actor_and_account_concurrency (gateway.test_app.GatewayTests.test_world_actor_and_account_concurrency) ... ok
+test_forged_actor_or_plan_never_billed (gateway.check_phase20.Journeys.test_forged_actor_or_plan_never_billed) ... ok
+test_mock_public_bind_refused (gateway.check_phase20.Journeys.test_mock_public_bind_refused) ... ok
+test_no_secrets_or_config_injection (gateway.check_phase20.Journeys.test_no_secrets_or_config_injection) ... ok
+test_provider_fields_context_and_binding (gateway.check_phase20.Journeys.test_provider_fields_context_and_binding) ... ok
+test_tls_authenticated_loopback (gateway.check_phase20.Journeys.test_tls_authenticated_loopback) ... INFO:     Started server process [68574]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  gateway status=401 code=auth elapsed_ms=0
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [68574]
+ok
+test_unavailable_response_and_refusal (gateway.check_phase20.Journeys.test_unavailable_response_and_refusal) ... WARNING:  gateway status=502 code=model_action elapsed_ms=0
+ok
+test_field_selection_or_decline (gateway.check_phase21.Decisions.test_field_selection_or_decline) ... WARNING:  gateway status=502 code=model_action elapsed_ms=0
+ok
+test_game_token_binds_model_and_ledger_rate (gateway.check_phase21.Decisions.test_game_token_binds_model_and_ledger_rate) ... ok
+test_invalid_model_profiles (gateway.check_phase21.Decisions.test_invalid_model_profiles) ... ok
+test_invalid_options_and_inputs_never_billed (gateway.check_phase21.Decisions.test_invalid_options_and_inputs_never_billed) ... WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+ok
+test_personal_dialogue_and_compatibility (gateway.check_phase21.Decisions.test_personal_dialogue_and_compatibility) ... ok
+test_timeout_not_mistaken_for_accepted_choice (gateway.check_phase21.Decisions.test_timeout_not_mistaken_for_accepted_choice) ... WARNING:  gateway status=504 code=upstream_timeout elapsed_ms=0
+ok
+test_invite_choice_and_refusal_are_preserved (gateway.check_phase23.Phase23.test_invite_choice_and_refusal_are_preserved) ... ok
+test_optional_fast_profile (gateway.check_phase23.Phase23.test_optional_fast_profile) ... ok
+test_redacted_failures_preserve_accounting (gateway.check_phase23.Phase23.test_redacted_failures_preserve_accounting) ... ok
+test_reject_service_overrides (gateway.check_phase23.Phase23.test_reject_service_overrides) ... ok
+test_standalone_tls_service (gateway.check_phase23.Phase23.test_standalone_tls_service) ... ok
+test_compatible_host_keeps_effort_precedence (gateway.check_phase231.Phase231.test_compatible_host_keeps_effort_precedence) ... ok
+test_official_default_and_explicit_dual_controls (gateway.check_phase231.Phase231.test_official_default_and_explicit_dual_controls) ... ok
+test_shared_task_preserves_choices_and_conditions (gateway.check_phase231.Phase231.test_shared_task_preserves_choices_and_conditions) ... WARNING:  gateway status=502 code=model_action elapsed_ms=0
+ok
+test_two_distinct_journeys_busy_before_charge (gateway.check_phase231.Phase231.test_two_distinct_journeys_busy_before_charge) ... WARNING:  gateway status=409 code=busy elapsed_ms=0
+WARNING:  gateway status=409 code=busy elapsed_ms=0
+ok
+test_ownership_and_zeroes (gateway.check_phase31.Phase31.test_ownership_and_zeroes) ... ok
+test_proposal_is_validated_without_rewriting (gateway.check_phase31.Phase31.test_proposal_is_validated_without_rewriting) ... ok
+test_shared_and_solo_choices_remain_distinct (gateway.check_phase31.Phase31.test_shared_and_solo_choices_remain_distinct) ... ok
+test_keep_terms_and_roles (gateway.check_phase32.Negotiation.test_keep_terms_and_roles) ... ok
+test_reply_has_no_authority_to_invent_a_new_price (gateway.check_phase32.Negotiation.test_reply_has_no_authority_to_invent_a_new_price) ... ok
+test_speaking_to_player_is_separate (gateway.check_phase32.Negotiation.test_speaking_to_player_is_separate) ... ok
+test_decide_within_existing_protocol (gateway.check_phase40.CareerReview.test_decide_within_existing_protocol) ... ok
+test_no_mixed_authority (gateway.check_phase40.CareerReview.test_no_mixed_authority) ... ok
+test_shipments_and_negotiations_are_separate (gateway.check_phase40.CareerReview.test_shipments_and_negotiations_are_separate) ... ok
+test_auth_budget_and_expiry (gateway.test_usb56.USBTests.test_auth_budget_and_expiry) ... /v1/status 200 session calls left 1
+/v1/plan 200 session calls left 0
+ok
+test_scoped_certificate (gateway.test_usb56.USBTests.test_scoped_certificate) ... Signature ok
+subject=/CN=localhost
+Getting CA Private Key
+ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 3.297s
+
+OK

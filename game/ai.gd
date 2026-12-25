@@ -168,7 +168,10 @@ func legal_endpoint(endpoint):
 		if p!="" and (int(p)<1 or int(p)>65535): return false
 	return true
 
-func configure(endpoint,key):
+const USB_ENDPOINT="https://127.0.0.1:18156"
+var session_ca=null
+
+func configure(endpoint,key,ca=null):
 	endpoint=endpoint.strip_edges()
 	key=key.strip_edges()
 	# A pairing code is a domain and a game token separated by whitespace.
@@ -193,7 +196,9 @@ func configure(endpoint,key):
 		if not legal_endpoint(endpoint) or key=="" or key.length()>256 or key.to_lower().begins_with("sk-"): return false
 		for c in key.to_utf32_buffer().to_int32_array():
 			if c<33 or c>126: return false
+	if ca!=null and (endpoint!=USB_ENDPOINT or not ca is X509Certificate): return false
 	invalidate()
+	session_ca=ca
 	handshake_quota=""
 	outcomes.clear()
 	trouble=0
@@ -229,6 +234,8 @@ func make_http(timeout):
 	var h=HTTPRequest.new()
 	add_child(h)
 	h.timeout=timeout
+	if session_ca!=null and url==USB_ENDPOINT:
+		h.set_tls_options(TLSOptions.client(session_ca,"localhost"))
 	h.max_redirects=0
 	h.body_size_limit=8192
 	h.process_mode=Node.PROCESS_MODE_ALWAYS
@@ -488,6 +495,27 @@ func contradicts(g,status,question,line):
 func same_world(g):
 	return g.s.world==pending.world_id and (origin_id==0 or origin_id==g.get_instance_id())
 
+# Re-evaluate the tools actually requested. A change of candidate partner
+# matters for collaboration and named motives, never for a solo salt sale.
+func same_program_facts(prior,live,r):
+	for k in ["人生志向","方向","承诺记录","尚未解决","上一次转折","实地见闻"]:
+		if live.get("social55",{}).get(k)!=prior.get("social55",{}).get(k): return false
+	var contract=r.get("contract",{})
+	var stated=r.say+contract.get("reason","")
+	var solo=contract.get("metric","") in ["cash","sale","tide","practice","field"] and not "consult" in r.steps and r.steps.size()>0
+	if solo and (["合校","邀请","同伴","共勘","一起"]+CAST.values()).any(func(word):return word in stated): solo=false
+	for key in ["caps","metrics","tools"]:
+		var before=prior.get(key,{}).duplicate()
+		var after=live.get(key,{}).duplicate()
+		if solo:
+			before.erase("consult" if key=="tools" else "pact")
+			after.erase("consult" if key=="tools" else "pact")
+		if before!=after: return false
+	if not solo and live.get("共勘对象")!=prior.get("共勘对象"): return false
+	for field in ["退潮熟练度","stage","船社会费","搬货轮休","version","盐栈库存","缺粮户","盐贝","体力","随身盐","法术","拓印","生命","关系","所在","行粮","铜钱","周转金","天气"]:
+		if live.get(field)!=prior.get(field): return false
+	return true
+
 func invalid_reason(g,r):
 	if pending.is_empty() or Time.get_ticks_msec()>=deadline: return "expired"
 	if not r is Dictionary: return "bad_envelope"
@@ -521,8 +549,7 @@ func invalid_reason(g,r):
 		if pending.context.status.get("agent53",false):
 			live=g.Agent.context(g,who,kind,live,pending.context.status.get("agent54",false))
 			if not live.get("status",{}).get("agent53",false) or live.revision!=pending.version: return "plan_changed"
-			for field in ["caps","social55","退潮熟练度","stage","metrics","共勘对象","船社会费","搬货轮休","version","盐栈库存","缺粮户","tools","盐贝","体力","随身盐","法术","拓印","生命","关系","所在","行粮","铜钱","周转金","天气"]:
-				if live.status.get(field)!=pending.context.status.get(field): return "facts_changed"
+			if not same_program_facts(pending.context.status,live.status,r): return "facts_changed"
 			if enhanced and r.steps and live.status.has("caps"):
 				var c=r.contract
 				if c.decision in ["start","revise"] and c.amount>live.status.caps.get(c.metric,0): return "invalid_action"
