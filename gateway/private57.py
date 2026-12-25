@@ -37,7 +37,7 @@ def server(env, host, folder, pair, account):
     public = credentials(folder)
     conf = uvicorn.Config(app, host=host, port=18157, log_level="warning", access_log=False,
                           ssl_certfile=str(folder/"server.pem"), ssl_keyfile=str(folder/"server.key"))
-    with pair.open("x", opener=lambda path, flags: os.open(path, flags, 0o600)) as output:
+    with open(pair, "x", opener=lambda path, flags: os.open(path, flags, 0o600)) as output:
         output.write(f"https://{address}:18157 {token} {public}")
     return uvicorn.Server(conf)
 

@@ -139,7 +139,33 @@ PERSONAL = ("status为实况。本人干粮份数看food，铜钱coins，背包�
             "当前同伴只看actual_partner，last_team是往事，bonds是信任。traveller是玩家，stock是火塘存粮。")
 
 
-CHAT57 = ("以同行现场为准。先回答眼下的问题，从亲历、环境、法术或双方关系挑一点，"
+# Keep the canonical evidence families separate without revealing the next
+# site to the model. Only reject an affirmative link inside the same clause.
+CLUE_GROUPS = (
+    ("鱼骨刻痕", "逆泉眼", "冬卵石床", "逆游的银鱼"),
+    ("哑铃树", "悬钟桩", "蜡封祭坛", "林中无声钟"),
+    ("蓝沙脚印", "沉船肋骨", "星螺浅湾", "浮灯归巢"),
+    ("空心灯芯", "双潮刻度", "盐封织谱"),
+)
+EVIDENCE = {site: group for group, sites in enumerate(CLUE_GROUPS) for site in sites}
+SITE = re.compile("|".join(EVIDENCE))
+
+
+def cross_trail(line):
+    for clause in re.split(r"[，,。！？；\n]", line):
+        matches = list(SITE.finditer(clause))
+        for a, b in zip(matches, matches[1:]):
+            if EVIDENCE[a.group()] == EVIDENCE[b.group()]:
+                continue
+            relation = clause[a.end():b.start()]
+            if re.search("指向|通往|通向|引向|通到|证明|带.*找到", relation) and not re.search("不|没|未|无", relation):
+                return True
+    return False
+
+
+CHAT57 = ("以同行现场为准。只用同行调查指路，若为空就没有约定的寻迹目标。"
+          "个人线索是独立记录，不能推断不同线索间的因果、路线或共同出处。共研过的事不要当成待调查。"
+          "先回答眼下的问题，从亲历、环境、法术或双方关系挑一点，"
           "用自己性格说一句具体观察或下一步建议。不要复述刚说过的话，不要反复提人生目标。"
           "没有亲历就承认不知。观察和建议只能选talk，不宣称发生了没有回执的战果或交易。")
 
@@ -291,6 +317,8 @@ def parse_choice(reply, allowed, ctx=None):
     if p.action not in allowed:
         raise ModelError("model_action")
     if not safe_line(p.say) or "sk-" in p.say.lower():
+        raise ModelError("model_text")
+    if isinstance(ctx, JourneyContext) and ctx.kind == "chat" and "同行现场" in ctx.status and cross_trail(p.say):
         raise ModelError("model_text")
     return p.model_dump()
 
