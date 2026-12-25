@@ -170,6 +170,31 @@ func legal_endpoint(endpoint):
 
 const USB_ENDPOINT="https://127.0.0.1:18156"
 var session_ca=null
+var quota_calls=-1
+
+static func local_gateway(endpoint):
+	if not endpoint.begins_with("https://") or not endpoint.ends_with(":18157"): return false
+	var host=endpoint.trim_prefix("https://").trim_suffix(":18157")
+	if not host.is_valid_ip_address() or ":" in host: return false
+	var octets=host.split(".")
+	if octets.size()!=4: return false
+	for octet in octets:
+		if str(int(octet))!=octet: return false
+	return host.begins_with("10.") or host.begins_with("192.168.") or (octets[0]=="172" and int(octets[1])>=16 and int(octets[1])<=31)
+
+func meter(headers):
+	if mode!="cloud": return
+	for line in headers:
+		if not line.to_lower().begins_with("x-mountain-left:"): continue
+		var pair=line.get_slice(":",1).strip_edges().split("/")
+		if pair.size()!=2 or not pair[0].is_valid_int() or not pair[1].is_valid_int(): continue
+		var left=int(pair[0])
+		if left<0 or left>1000000 or int(pair[1])<0 or int(pair[1])>1000000000: continue
+		for lane in [self,peer]:
+			if lane!=null and (lane.quota_calls<0 or left<lane.quota_calls):
+				lane.quota_calls=left
+				lane.handshake_quota=" · 余 %d 次 / $%.4f"%[left,int(pair[1])/1000000.0]
+
 
 func configure(endpoint,key,ca=null):
 	endpoint=endpoint.strip_edges()
@@ -196,10 +221,11 @@ func configure(endpoint,key,ca=null):
 		if not legal_endpoint(endpoint) or key=="" or key.length()>256 or key.to_lower().begins_with("sk-"): return false
 		for c in key.to_utf32_buffer().to_int32_array():
 			if c<33 or c>126: return false
-	if ca!=null and (endpoint!=USB_ENDPOINT or not ca is X509Certificate): return false
+	if ca!=null and ((endpoint!=USB_ENDPOINT and not local_gateway(endpoint)) or not ca is X509Certificate): return false
 	invalidate()
 	session_ca=ca
 	handshake_quota=""
+	quota_calls=-1
 	outcomes.clear()
 	trouble=0
 	if url!=endpoint:
@@ -234,7 +260,7 @@ func make_http(timeout):
 	var h=HTTPRequest.new()
 	add_child(h)
 	h.timeout=timeout
-	if session_ca!=null and url==USB_ENDPOINT:
+	if session_ca!=null and (url==USB_ENDPOINT or local_gateway(url)):
 		h.set_tls_options(TLSOptions.client(session_ca,"localhost"))
 	h.max_redirects=0
 	h.body_size_limit=8192
@@ -274,6 +300,7 @@ func connected(result,status,_headers,body,sent):
 		return offline("旧本机模型已停用，请连接云端网关")
 	var quota=info.get("quota")
 	if info.mode=="cloud" and quota is Dictionary and typeof(quota.get("calls")) in [TYPE_FLOAT,TYPE_INT] and typeof(quota.get("micro_usd")) in [TYPE_FLOAT,TYPE_INT]:
+		quota_calls=int(quota.calls)
 		handshake_quota=" · 连接时余 %d 次 / $%.4f"%[quota.calls,quota.micro_usd/1000000.0]
 	supports_goals=info.get("goals54",false)==true and info.mode=="cloud"
 	supports_agents=info.get("agent53",false)==true and info.mode=="cloud"
@@ -307,7 +334,10 @@ func request_plan(id,g,message="",kind="plan"):
 		"memories":data.memories.slice(0,8),"options":data.options,
 		"allowed":data.options.keys()+["decline"],"trigger":"journey","protocol":2}
 	if supports_dialog: context.kind=kind
-	if kind=="chat": context.message=message
+	if kind=="chat":
+		context.message=message
+		if supports_goals and g.s.has("wild"):
+			context.status["同行现场"]=g.wild.conversation(g,id)
 	return dispatch(g,id,str(data.revision),int(data.revision),context)
 
 func companion_memories(g,message,sensed):
@@ -380,6 +410,7 @@ func receive(result,status,_headers,body,rid):
 		server_reason="timeout"
 		candidate={}
 		return
+	meter(_headers)
 	code=status
 	if status!=200:
 		var parsed=decoded(result,200,body)

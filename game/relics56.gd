@@ -33,7 +33,11 @@ var offer={}
 func setup(g):
 	for k in KEYS:
 		pos[k]=POINTS[k].map(func(at):return g.map.safe(at))
-	if g.s.has("wild"): return
+	if g.s.has("wild"):
+		for m in g.s.monsters:
+			if m.has("wild") and not m.has("phase57"):
+				m.phase57=2 if m.hp<=ceili(m.max_hp*.34) else 1 if m.hp<=ceili(m.max_hp*.68) else 0
+		return
 	var w={"pin":"","worn":"","trails":{},"notes":{}}
 	for k in KEYS: w.trails[k]={"step":0,"dial":0,"wet":false,"aid":"","shared":"","first":"","result":""}
 	g.s.wild=w
@@ -53,6 +57,7 @@ static func valid(s):
 	for k in KEYS:
 		var t=w.trails.get(k)
 		if not t is Dictionary or not t.get("step") is int or t.step<0 or t.step>5: return false
+		if t.get("wet")==true and (k!="rill" or t.step<1): return false
 		if not t.get("wet") is bool or not t.get("dial") is int or t.dial not in [0,1,2]: return false
 		for key in ["aid","first","shared"]:
 			if t.get(key) not in R.IDS+[""]: return false
@@ -64,6 +69,8 @@ static func valid(s):
 			var rows=s.monsters.filter(func(m):return m.id=="wild_"+k)
 			if rows.size()!=1 or (rows[0].hp>0)!=(t.step==3): return false
 			var m=rows[0]
+			if m.get("phase57",0) not in [0,1,2] or m.get("shell57",0) not in [0,1,2] or not m.get("ally57",false) is bool: return false
+			if not m.get("max_hp") is int or m.max_hp<=0 or m.hp<0 or m.hp>m.max_hp: return false
 			if m.get("wild")!=k or not m.get("mark") is Vector2 or not m.mark.is_finite(): return false
 			if not m.get("pulse") is float or not is_finite(m.pulse) or m.pulse<0 or m.pulse>1.35 or not m.get("next_wave") is float or not is_finite(m.next_wave): return false
 			if not m.get("surge") is bool or not m.get("hits56",[]) is Array or not m.get("hits56",[]).all(func(who):return who in R.IDS): return false
@@ -77,6 +84,9 @@ func aim(g,k):
 func hint(g,k):
 	var t=g.s.wild.trails[k]
 	if t.step==5: return PERK[k]
+	if t.step==3:
+		var foe=g.by_id("wild_"+k)
+		if foe.get("shell57",0)>0: return counter_hint(foe)
 	if k=="rill" and g.s.p.pos.x<55 and g.s.p.pos.y>106 and not g.s.ice.has(0): return "西桥可绕行，北门浅槽引水霜结更近"
 	if t.step==1 and k=="rill" and t.wet: return "泉眼已满，霜结拓印"
 	return HINT[k][t.step]
@@ -107,6 +117,23 @@ func testimony(g,id):
 		if w.trails[k].shared==id: notes.append("与旅人共研"+TITLE[k])
 	return notes
 
+func conversation(g,id):
+	var s=g.s
+	var p=g.guild.actor(s,id)
+	var joint=[]
+	for note in s.folk[id].mem:
+		if note.peer=="player" and note.key=="field56" and note.source=="亲历": joint.append(note.result)
+	var danger=g.enemy(p.pos,7)
+	var enemy=NAME.get(danger.get("wild",""),"有魔物") if danger!=null else "视野内安全"
+	var track=s.wild.pin
+	var following=g.party.id(g)==id
+	return {"人在":g.map.area(p.pos),"周围":enemy,"同行":following,
+		"同行调查":aim(g,track)[0] if following and track!="" else "",
+		"同路亲历":joint.slice(-3),"个人线索":testimony(g,id),
+		"对旅人信任":s.folk[id].trust.get("player",0),
+		"会用":g.study.skills(g,id).map(func(key):return g.study.NAMES.get(key,key)),
+		"刚说过":g.radio.context(id).slice(-3).map(func(t):return t["答复"].left(48))}
+
 func question(g,id,thread):
 	# Use a witnessed clue once per conversation. Don't spoil a later site.
 	if not thread: return ["问问打算","你准备去哪儿？"]
@@ -132,7 +159,7 @@ func recollect(g,id,line):
 			return TALE[k][4]+"我想再试试"+g.study.NAMES[SKILL[k]]+"。"
 		var rank=w.notes.get(id,{}).get(k,0)
 		for i in rank:
-			if SITE[k][i] in line and "发现" in line: return TALE[k][i]+HINT[k][i+1]+"。"
+			if SITE[k][i] in line and "发现" in line: return TALE[k][i]+(("顺着鱼骨找石鳃吧。" if k=="rill" else "我还想再找一处印记。") if rank==1 else HINT[k][i+1]+"。")
 	return ""
 
 func research(g,id,k,rank):
@@ -179,7 +206,7 @@ func tick(g):
 		if who!="" and g.guild.actor(s,who).pos.distance_to(point)<8 and g.clear(g.guild.actor(s,who).pos,point):
 			var knows=w.notes.get(who,{}).get(k,0)>0
 			var intro="小心，" if t.step==3 else "我见过这道纹，" if knows else "想查查这里。"
-			var words=HINT[k][t.step] if knows or t.step==3 else SITE[k][mini(t.step,2)]+"在发光。"
+			var words=HINT[k][t.step] if (knows and t.step<=w.notes[who][k]) or t.step==3 else SITE[k][mini(t.step,2)]+"在发光。"
 			if t.step==3 and s.p.hp<55 and s.food>0: words="先吃干粮，别硬撑。"
 			elif t.step==2 and SKILL[k] in g.study.skills(g,who) and k!="foam": words="让我用"+g.study.NAMES[SKILL[k]]+"来试试？"
 			speak(g,g.guild.tag(who)+" · "+intro+words)
@@ -391,10 +418,92 @@ func fell(g,m):
 	g.notice.emit(msg,"success")
 	g.save_next=true
 
+# Three health segments. A new shell raises a two-beat tell. A matching
+# counter breaks it early. Surviving both beats always works with basic gear.
+const BREAK={"chime":"gale","rill":"finish","foam":"bolt"}
+const WEAK={"chime":"风刃","rill":"第三剑","foam":"连雷"}
+
+func counter_hint(m):
+	var dodge={"chime":"靠内圈","rill":"退圈外","foam":"离开落点"}
+	return dodge[m.wild]+" · "+WEAK[m.wild]+"破壳或等%d击"%m.shell57
+
+func expose(g,m):
+	m.shell57=0
+	m.pulse=0.0
+	m.next_wave=g.s.clock+4.2
+	m.frozen=0.0
+	g.combat._interrupt(m,1.55)
+	g.combat._effect(g.s,"shatter",m.pos,.56)
+	g.combat._label(g,m,"破壳 · 追击")
+	g.sound.emit("ice")
+
+func phase_hit(g,m,n,kind,caster):
+	if m.get("shell57",0)>0:
+		if m.pulse>0 and (kind==BREAK[m.wild] or (kind=="fire" and m.frozen>0)):
+			expose(g,m)
+		else: return 0
+	elif m.pulse>0:
+		if kind==BREAK[m.wild]:
+			m.pulse=0.0
+			g.combat._interrupt(m,.75)
+			g.combat._label(g,m,"破势")
+		else: n=maxi(1,roundi(n*.56))
+	if caster in g.s.folk:
+		if not m.has("hits56"): m.hits56=[]
+		if caster not in m.hits56: m.hits56.append(caster)
+	var phase=m.get("phase57",0)
+	if phase>=2: return n
+	var limit=ceili(m.max_hp*(.68 if phase==0 else .34))
+	if m.hp-n>limit: return n
+	m.phase57=phase+1
+	m.shell57=2
+	m.ally57=false
+	m.next_wave=g.s.clock+.45
+	m.pulse=0.0
+	m.surge=m.phase57==2
+	m.rush=0.0
+	m.warn=0.0
+	m.cd=1.0
+	m.stagger=0.0
+	g.combat._label(g,m,"换势 · "+WEAK[m.wild])
+	g.save_next=true
+	return maxi(0,m.hp-limit)
+
+func brace(g,m,dt):
+	if m.get("shell57",0)==0: return false
+	if m.pulse<=0:
+		if g.s.clock>=m.next_wave and g.near(m.pos,9) and g.clear(m.pos,g.s.p.pos):
+			m.mark=g.s.p.pos if m.wild=="foam" else m.pos
+			m.pulse=1.35
+			g.sound.emit("alert")
+			var who=peer(g)
+			if who!="" and not m.ally57:
+				var ally=g.guild.actor(g.s,who)
+				if ally.hp>0 and ally.get("focus31",100)>=12 and g.clear(ally.pos,m.pos) and ally.pos.distance_to(m.pos)<8:
+					ally.focus31=ally.get("focus31",100.0)-12
+					ally.recover32=g.s.clock+1.35
+					m.ally57=true
+					g.combat._effect(g.s,"shell",ally.pos,.7)
+					g.combat._label(g,ally,"掩护")
+					g.s.p.protected_until=maxf(g.s.p.get("protected_until",0),g.s.clock+1.82)
+		return true
+	m.pulse=maxf(0,m.pulse-dt*.78)
+	if m.pulse>0: return true
+	g.combat._effect(g.s,"bolt" if m.wild=="foam" else "fault",m.mark,.45)
+	for a in g.combat.boss.targets(g):
+		var d=a.pos.distance_to(m.mark)
+		if d<=radius(m.wild) and (m.wild!="chime" or d>=2.1) and g.clear(m.mark,a.pos):
+			g.combat.harm(g,a,14 if m.phase57==1 else 18)
+	m.shell57-=1
+	if m.shell57==0: expose(g,m)
+	else: m.next_wave=g.s.clock+.55
+	return true
+
 func wave(g,m,dt):
+	if brace(g,m,dt): return
 	var s=g.s
 	var k=m.wild
-	if m.hp*2<m.max_hp and not m.get("surge",false):
+	if m.hp*2<m.max_hp and not m.get("surge",false) and not m.has("phase57"):
 		m.surge=true
 		m.next_wave=s.clock
 		g.combat._label(g,m,"急潮" if k=="foam" else "振翅" if k=="chime" else "裂霜")
@@ -482,6 +591,9 @@ func draw(land):
 		for side in [-1,1]:
 			var tip=at+Vector2(side*(12+4*sin(time*7)),-18+sin(time*5)*5)
 			land.draw_colored_polygon(PackedVector2Array([at,tip,at+Vector2(side*9,-2)]),tint)
+		if m.get("shell57",0)>0:
+			land.draw_arc(at,19,0,TAU,32,Color("ffdc88"),2.5)
+			for j in m.shell57: land.draw_circle(at+Vector2(-4+j*8,-22),2.4,Color("ffe49a"))
 		if m.pulse<=0: continue
 		var z=m.mark*16
 		var r=16*radius(k)

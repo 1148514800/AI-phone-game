@@ -62,6 +62,13 @@ public final class SecureLink {
         if ("http://127.0.0.1:8787".equals(url) && "mountain-local".equals(token)) return true;
         if (!url.matches("https://[a-zA-Z0-9.-]+(:[0-9]{1,5})?(/[a-zA-Z0-9_.~-]+)*")) return false;
         URI endpoint = URI.create(url);
+        // Optional private-server public anchor travels inside the same
+        // authenticated record. Never store a USB bearer or provider key.
+        int split = token.indexOf(' ');
+        if (split >= 0) {
+            if (endpoint.getPort() != 18157 || !token.substring(split+1).matches("[A-Za-z0-9_-]{256,1600}")) return false;
+            token = token.substring(0, split);
+        }
         return endpoint.getHost() != null && endpoint.getPort() != 0 && endpoint.getPort() <= 65535
                 && token.matches("[!-~]{24,256}") && !token.regionMatches(true, 0, "sk-", 0, 3);
     }
@@ -95,7 +102,7 @@ public final class SecureLink {
     // Return empty only when absent; never return partial data on a failed open.
     public static synchronized String readLink(Context context) {
         try (FileInputStream in = file(context).openRead()) {
-            byte[] data = new byte[1024];
+            byte[] data = new byte[3072];
             int size = 0;
             while (size < data.length) {
                 int n = in.read(data, size, data.length - size);

@@ -248,14 +248,14 @@ func route(goal):
 func spell_key(at,id):
 	var data=MAGIC[id]
 	var ready=s.spell_cd<=0.01 and s.energy>=g.combat.cost(g,id)
-	var r=50 if id=="fire" else 46
+	var r=51 if id=="fire" else 48
 	if ready and id=="fire" and p.y>=109 and g.enemy(p,8)!=null:
 		draw_arc(at,r+6+sin(time*5)*3,0,TAU,42,GOLD,4,true)
 	round_btn(at,r,id,data[1],1.08,not ready)
 	if s.spell_cd>0:
 		draw_arc(at,r-1,-PI/2,-PI/2+TAU*(1-s.spell_cd/s.spell_total),40,GOLD,5)
 	if g.study.advanced(g,"player",id): draw_arc(at,r+2,0,TAU,40,GOLD,3,true)
-	text(at+Vector2(0,r-15),data[0]+" "+str(g.combat.cost(g,id)),18,PAPER,true,true)
+	text(at+Vector2(0,r-15),data[0]+" "+str(g.combat.cost(g,id)),20,PAPER,true,true)
 
 func vitals():
 	var o=Vector2(safe,16)
@@ -315,6 +315,13 @@ func overlay():
 	var label=game.atlas.kind(g)
 	text(top-Vector2(0,16),game.atlas.KIND[label]+"   /   "+g.map.area(p),20,game.atlas.TINT[label],true)
 	var goal=g.target()
+	for foe in s.monsters:
+		if foe.has("wild") and foe.hp>0 and g.near(foe.pos,9):
+			var hp=Rect2(top+Vector2(-162,39),Vector2(324,8))
+			draw_rect(hp,INK)
+			draw_rect(Rect2(hp.position,Vector2(hp.size.x*float(foe.hp)/foe.max_hp,8)),GOLD if foe.get("shell57",0)>0 else Color("ff8666"))
+			for percent in [.34,.68]: draw_rect(Rect2(hp.position+Vector2(percent*hp.size.x-2,0),Vector2(4,8)),INK)
+			break
 	var guide=route(goal[1])
 	var dir=p.direction_to(guide)
 	var distance=int(p.distance_to(goal[1]))
@@ -333,10 +340,14 @@ func overlay():
 	if game.remaining<=0 and g.combat.boss.nearby(g)==null:
 		var hint=guidance()
 		if time<g.wild.until and not g.radio.active(g): hint=g.wild.line
+		for boss in s.monsters:
+			if boss.hp>0 and boss.get("shell57",0)>0 and g.near(boss.pos,10):
+				hint=g.wild.counter_hint(boss)
+				break
 		if hint!="":
-			var w=font.get_string_size(hint,0,-1,21).x+52
+			var w=minf(size.x-2*safe-324,font.get_string_size(hint,0,-1,22).x+52)
 			box(Rect2(center.x-w/2,111,w,45),PANEL,17,Color("ffcf7760"))
-			text(Vector2(center.x,133),hint,21,PAPER,true)
+			text(Vector2(center.x,133),hint,22,PAPER,true,false,w-32)
 	if s.joined or s.market.team!="":
 		text(Vector2(safe+98,192),game.ai.status_text(),17,JADE,true,true,205)
 		if s.joined and not g.radio.active(g) and g.combat.boss.nearby(g)==null and time<g.scout.speech_until and g.scout.last_phrase!="" and s.x.hp>0 and game.remaining<=0:
@@ -377,7 +388,10 @@ func combat_pad(a):
 	round_btn(a,66,"attack",RUST,1.32,game.held>=0)
 	round_btn(a+Vector2(-141,21),47,"dash",PANEL,1,s.dodge>0)
 	if not lesson:
-		text(a+Vector2(-141,50),"闪避",18,PAPER,true,true)
+		if s.p.get("combo",0)==1 and s.clock<s.p.get("next_cut",0.0):
+			draw_arc(a,69,0,TAU,48,GOLD,4,true)
+			text(a+Vector2(0,38),"第三剑",20,GOLD,true,true)
+		text(a+Vector2(-141,50),"闪避",20,PAPER,true,true)
 	if lesson:
 		text(a+Vector2(0,40),"剑 · 按住",18,PAPER,true,true)
 		text(a+Vector2(-141,49),"闪避",17,PAPER,true,true)
@@ -395,7 +409,7 @@ func combat_pad(a):
 		var ice=(s.trough.has(index) and not s.ice.has(index)) if index>=0 else (s.get("primed",false) if vent else wet!=null)
 		var at=a+Vector2(-132,-216 if s.study.quick.size()>=2 else -102)
 		round_btn(at,45,"ice" if ice else "water",Color("4677a0") if ice else Color("1f808b"))
-		text(at+Vector2(0,30),"霜结" if ice else "引水",16,PAPER,true,true)
+		text(at+Vector2(0,30),"霜结" if ice else "引水",19,PAPER,true,true)
 		for i in 3: draw_circle(at+Vector2(-11+i*11,-32),3.4,Color.WHITE if i<s.water else INK)
 	var meal=Vector2(safe+275,low-54)
 	var need=s.p.hp<58 or s.energy<30
@@ -446,7 +460,7 @@ func title_screen():
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	Dawn.motes(self,game.opening.age,true)
 	var at=Vector2(maxf(288,size.x*0.22),center.y-30)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     5 . 6",18,JADE,true,true)
+	text(at-Vector2(0,151),"S N O W    G A R D E N     /     5 . 7   R C",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)

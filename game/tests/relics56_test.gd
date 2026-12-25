@@ -120,6 +120,12 @@ func trails():
 		operation(k,"archive")
 		check(t.step==3,"no reward before fight")
 		g.combat.harm(g,m,9999,true)
+		for stage in [1,2]:
+			check(m.get("phase57",0)==stage and m.hp>0 and m.shell57==2,"keeper phase "+str(stage)+" "+k)
+			s.clock+=.6
+			g.wild.wave(g,m,.02)
+			g.combat.harm(g,m,9999,true,g.wild.BREAK[k])
+		check(m.hp==0,"keeper fell after both counters "+k)
 		operation(k,"share")
 		check(t.step==4,"cannot share remotely")
 		operation(k,"archive")

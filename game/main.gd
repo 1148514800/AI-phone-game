@@ -236,6 +236,10 @@ func _notification(what):
 	if what==NOTIFICATION_APPLICATION_PAUSED or what==NOTIFICATION_APPLICATION_FOCUS_OUT or what==NOTIFICATION_WM_CLOSE_REQUEST:
 		if paused: return
 		paused=true
+		held=-1
+		joystick=-1
+		pulse_left=0.0
+		stick=Vector2.ZERO
 		ai.invalidate()
 		if page not in ["title","overture"]: show_page("pause")
 		g.save()
@@ -314,7 +318,9 @@ func _input(e):
 			return
 		for hit in hud.hits:
 			if hit[0].has_point(e.position):
-				if hit[1]=="attack": held=idx
+				if hit[1]=="attack":
+					if held>=0 and held!=idx: return
+					held=idx
 				action(hit[1])
 				return
 		var size=get_viewport_rect().size

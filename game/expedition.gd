@@ -11,6 +11,7 @@ var study=preload("res://study.gd").new()
 var reach=preload("res://reach.gd").new()
 var combat=preload("res://combat.gd").new()
 var scout=preload("res://scouting.gd").new()
+var stride=0.0
 var brain_busy=false
 var fighter=""
 var danger=false
@@ -736,6 +737,11 @@ func tick(dt,dir,attack):
 		if e[1]<0: fx.erase(e)
 	if s.p.hp>0:
 		var pace=4.18 if study.equipped(self,"player","trail") and enemy(s.p.pos,8)==null else 3.65
+		# Smooth acceleration only after sustained travel out of danger.
+		if s.roll<=0 and dir.length()>.43 and s.p.walk and not s.get("first",{}).get("active",false) and enemy(s.p.pos,9)==null:
+			stride=minf(3.0,stride+dt)
+			pace*=1.0+.22*clampf(stride-2,0,1)
+		else: stride=0.0
 		move(s.p,s.dash if s.roll>0 else dir,dt*(11 if s.roll>0 else pace))
 		if s.p.walk: s.moved=true
 		if s.p.pos.y<111 or s.p.pos.x>=54: s.in_field=true

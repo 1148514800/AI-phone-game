@@ -27,16 +27,28 @@ func setup(ai):
 		info="旧连接无法解锁，请忘记后重新配对"
 		saved=true
 		return
-	if not permitted(data.get("url",""),data.get("token","")): return
+	var pair=parts(data.get("token",""))
+	if pair.size() not in [1,2] or not permitted(data.get("url",""),pair[0]): return
+	var ca=null
+	if pair.size()==2:
+		if not private_host(data.url): return
+		ca=usb_anchor(pair[1])
+		if ca==null: return
+		pin_text=pair[1]
 	saved=true
 	remember=true
-	if begin(ai,data.url,data.token,false): restoring=true
+	if begin(ai,data.url,pair[0],false,ca): restoring=true
 
 func permitted(url,key):
 	if url==LOOP and key==DEMO: return true
 	return url.begins_with("https://") and key.length()>=24 and key.length()<=256 and not key.to_lower().begins_with("sk-")
 
 var anchor=null
+var pin_text=""
+
+func private_host(url):
+	return preload("res://ai.gd").local_gateway(url)
+
 const USB="https://127.0.0.1:18156"
 
 func usb_anchor(text):
@@ -50,7 +62,7 @@ func usb_anchor(text):
 	return cert
 
 func begin(ai,url,token,persist,ca=null):
-	if url=="" or token=="" or (ca!=null and url!=USB) or not (ai.configure(url,token,ca) if ca!=null else ai.configure(url,token)):
+	if url=="" or token=="" or (ca!=null and url!=USB and not private_host(url)) or not (ai.configure(url,token,ca) if ca!=null else ai.configure(url,token)):
 		info="连接码不正确。请使用网关签发的游戏令牌。"
 		return false
 	restoring=false
@@ -58,7 +70,7 @@ func begin(ai,url,token,persist,ca=null):
 	anchor=ca
 	active=true
 	attempt=true
-	writing=persist and available and ca==null
+	writing=persist and available and (ca==null or (private_host(url) and pin_text!=""))
 	last_source=""
 	retry_at=0
 	info="正在核对网关…"
@@ -81,12 +93,12 @@ func tick(ai,now):
 			backoff=5
 			retry_at=0
 			if writing:
-				var ok=permitted(ai.url,ai.token) and storage.store(ai.url,ai.token)
+				var ok=permitted(ai.url,ai.token) and storage.store(ai.url,ai.token+(" "+pin_text if anchor!=null else ""))
 				if ok:
 					saved=true
 					info="已验证并在此设备保存，下次自动连接"
 				else: info="已连接，但未能保存新配置。仅本次可用。"
-			else: info="USB 加密连接 · 仅本次有效" if anchor!=null else "已恢复设备连接" if restoring else "本次验证通过"
+			else: info="USB 加密连接 · 仅本次有效" if anchor!=null and ai.url==USB else "已恢复设备连接" if restoring else "本次验证通过"
 			writing=false
 		elif ai.failure in ["网关不可用","验证已取消"]:
 			retry_at=now+backoff*1000
@@ -95,6 +107,13 @@ func tick(ai,now):
 		else:
 			info=ai.failure+" · 请重新配对"
 			retry_at=0
+	# Transient transport loss triggers only a free status check. Never
+	# replay an old plan or question after connectivity changes.
+	if not attempt and retry_at==0 and ai.source=="fallback" and ai.failure in ["连接中断","等待超时"] and ai.mode!="" and ai.flights().is_empty():
+		ai.offline("网关不可用")
+		retry_at=now+backoff*1000
+		info="连接中断，%d 秒后重新验证"%backoff
+		backoff=mini(90,backoff*2)
 	if ai.source!=last_source:
 		if ai.source=="fallback" and ai.mode=="" and not attempt and retry_at==0:
 			info=ai.failure+" · 请检查游戏令牌"
@@ -104,6 +123,7 @@ func tick(ai,now):
 
 func drop_link(ai,erase):
 	anchor=null
+	pin_text=""
 	ai.configure("","")
 	active=false
 	attempt=false
@@ -136,10 +156,10 @@ func action(app,id):
 				field.clear()
 				info="不能填写供应商密钥，请使用网关签发的连接码"
 				return true
-			if code.size()==3 and code[0]==USB:
+			if code.size()==3 and (code[0]==USB or private_host(code[0])):
 				ca=usb_anchor(code[2])
 				if ca==null:
-					info="USB 验证证书无效，重新获取连接码"
+					info="连接证书无效，重新获取连接码"
 					return true
 			elif code.size()!=2:
 				info="需要一行连接码，格式为域名、空格、游戏令牌"
@@ -150,19 +170,22 @@ func action(app,id):
 				info="请检查 HTTPS 域名和游戏令牌，不能填写供应商密钥"
 				return true
 			backoff=5
+			var previous=pin_text
+			pin_text=code[2] if ca!=null and addr!=USB else ""
 			if begin(ai,addr,code[1],remember,ca):
 				field.clear()
 				app.g.radio.clear()
 				app.ai_line=""
 				field.release_focus()
 				app.hide_keyboard()
+			else: pin_text=previous
 		"test_link":
 			field.text=LOOP+" "+DEMO
 			info="本机模拟仅连接测试服务，不调用真实模型"
 		"retry_link":
 			if not attempt and not retry(ai,true): info="请先粘贴连接码"
 		"remember_link":
-			if anchor!=null:
+			if anchor!=null and ai.url==USB:
 				info="USB 连接只在本次旅途中有效"
 			elif available and not attempt:
 				remember=not remember
@@ -203,8 +226,8 @@ func draw(ui):
 	if not ai.outcomes.is_empty() and not attempt and ai.mode!="" and f.text=="" and info in ["USB 加密连接 · 仅本次有效","本次验证通过","已恢复设备连接","已验证并在此设备保存，下次自动连接"]:
 		explain=ai.summary()
 	ui.text(o+Vector2(64,337),explain,21,ui.JADE,false,false,813)
-	ui.text(o+Vector2(64,376),ai.plan_label() if ai.mode!="" else "格式    网关域名  空格  游戏令牌",19,ui.PAPER,false,false,803)
-	ui.text(o+Vector2(64,413),"验证不调用模型。联网后会发送现场与对话，规划和交谈可能计费。",18,ui.PALE)
+	ui.text(o+Vector2(64,376),ai.plan_label() if ai.mode!="" else "格式    网关域名  空格  游戏令牌",21,ui.PAPER,false,false,803)
+	ui.text(o+Vector2(64,413),"验证免费。联网发送现场与对话，规划和交谈可能计费。可随时离线。",18,ui.PALE)
 	ui.button(o+Vector2(175,515),262,"本次离线","local")
 	ui.button(o+Vector2(475,515),270,"忘记已存连接" if saved else "清除连接","forget_link")
 	ui.button(o+Vector2(774,515),264,"回到旅途","close",true)

@@ -282,6 +282,10 @@ func actor(a,key):
 	if friend and g.guild.watch!=key and a.pos.distance_to(camera)<1.1:
 		# Keep both silhouettes readable at a shared mechanism.
 		p.x+=signf(-1 if a.pos.x<=camera.x else 1)*round((1.1-a.pos.distance_to(camera))*15)
+	if friend and g.party.id(g)==key and a.hp>0:
+		var badge=p+Vector2(0,-24+sin(t*3))
+		draw_arc(p,11,0,TAU,30,Color("80fff1af"),1.25)
+		draw_colored_polygon(PackedVector2Array([badge+Vector2(-3,0),badge+Vector2(3,0),badge+Vector2(0,4)]),Color("99fff0"))
 	var mob=not player and not friend
 	var c=Color.WHITE
 	var col=0 if a.look.y>=0 else 1

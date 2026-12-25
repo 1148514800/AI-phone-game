@@ -494,15 +494,9 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 		a.hurt=0.78
 		if g.near(a.pos,12): g.sound.emit("hit")
 	else:
-		if a.has("wild") and a.pulse>0 and a.frozen<=0:
-			if kind=="bolt" and a.wild=="foam" or kind=="gale" and a.wild=="chime" or kind=="finish" and a.wild=="rill":
-				a.pulse=0.0
-				_interrupt(a,.7)
-				_label(g,a,"破势")
-			else: n=maxi(1,roundi(n*.56))
-		if a.has("wild") and caster in s.folk:
-			if not a.has("hits56"): a.hits56=[]
-			if caster not in a.hits56: a.hits56.append(caster)
+		if a.has("wild"):
+			n=g.wild.phase_hit(g,a,n,kind,caster)
+			if n<=0: return
 		if is_player and kind=="fire" and a.frozen>0 and s.wild.worn=="rill":
 			a.frozen=0.0
 			s.energy=minf(100,s.energy+15)
@@ -536,7 +530,7 @@ func _stomp(g,m):
 
 func bolt_shot(g,m,angle,elite):
 	g.s.shots.append({"pos":m.pos,"v":m.aim.rotated(angle)*(8.0 if elite else 6.7),
-		"life":1.70,"elite":elite,"damage":13 if elite else (9 if m.get("starter",false) else 13)})
+		"life":1.70,"elite":elite or m.has("wild"),"damage":13 if elite else (9 if m.get("starter",false) else 13)})
 
 func _launch(g,m,elite):
 	var fan=m.get("fan",false)
@@ -561,7 +555,7 @@ func hostile(g,m,dt):
 	if m.get("elite",false) and boss.update(g,m,dt): return
 	if m.has("wild"):
 		g.wild.wave(g,m,dt)
-		if m.pulse>0: return
+		if m.pulse>0 or m.get("shell57",0)>0: return
 	if m.frozen>0: return
 	if m.get("stagger",0.0)>0:
 		m.stagger-=dt
@@ -583,7 +577,7 @@ func hostile(g,m,dt):
 	if m.rush>0:
 		m.rush-=dt
 		if not g.move(m,m.aim,(12.0 if elite else 10.0)*dt): m.rush=0.0
-		for who in boss.targets(g) if elite else g.guild.contacts(g):
+		for who in boss.targets(g) if elite or m.has("wild") else g.guild.contacts(g):
 			if m.pos.distance_to(who.pos)<0.95 and g.clear(m.pos,who.pos):
 				# End this particular rush on a shell parry. Otherwise the same
 				# charge would damage the wearer again on the very next tick.

@@ -139,6 +139,11 @@ PERSONAL = ("status为实况。本人干粮份数看food，铜钱coins，背包�
             "当前同伴只看actual_partner，last_team是往事，bonds是信任。traveller是玩家，stock是火塘存粮。")
 
 
+CHAT57 = ("以同行现场为准。先回答眼下的问题，从亲历、环境、法术或双方关系挑一点，"
+          "用自己性格说一句具体观察或下一步建议。不要复述刚说过的话，不要反复提人生目标。"
+          "没有亲历就承认不知。观察和建议只能选talk，不宣称发生了没有回执的战果或交易。")
+
+
 def messages(ctx):
     if not isinstance(ctx, JourneyContext):
         system, content = SYSTEM, ctx.model_dump_json(exclude_unset=True)
@@ -165,7 +170,7 @@ def messages(ctx):
                          "结合亲历、复盘与当前目标权衡候选计划。选项没有优先顺序。"
                          "收到同伴邀请时根据体力、信任和手上货物决定。say 和 action 的意图必须一致。"},
                         {"role": "user", "content": json.dumps(data, ensure_ascii=False, separators=(",", ":"))}]
-            instruction = "结合记忆回答 message。根据当前处境决定是否接受，不能替旅人行动。只用 options 中的动作或 decline。"
+            instruction = (CHAT57 if ctx.kind == "chat" and "同行现场" in ctx.status else "") + "结合记忆回答 message。根据当前处境决定是否接受，不能替旅人行动。只用 options 中的动作或 decline。"
             if ctx.status.get("与旅人结伴"):
                 instruction += "你已和旅人结伴。过去的地点与长远目标都不是当前行程。对下一步的问题，以现在的同行约定为准。"
                 if ctx.status.get("同行目的地"):
@@ -193,6 +198,8 @@ def messages(ctx):
         review = ctx.kind == "field" and isinstance(ctx.status.get("horizon"), dict)
         task = CAREER if review else NEGOTIATION if social else JOURNEY_TASK[ctx.kind]
         system = JOURNEY_SYSTEM + "\n" + task
+        if ctx.kind == "chat" and "同行现场" in ctx.status:
+            system += CHAT57
         if review or social:
             system += ('\n仅返回 {"action":"allowed中的单个英文代号","say":"一句中文打算"}，不要添加解释字段。'
                        '已承诺不等于已履约。个人判断与传闻仅供参考。')
@@ -585,7 +592,11 @@ def create_app(env=None, *, transport=None):
             raise HTTPException(409, "actor or world busy")
         active.add(key)
         try:
-            return await run_plan(cfg, app.state.ledger, app.state.client, name, limits, q, start)
+            result = await run_plan(cfg, app.state.ledger, app.state.client, name, limits, q, start)
+            if not cfg.cloud:
+                return result
+            left = app.state.ledger.remaining(name, limits)
+            return JSONResponse(result, headers={"X-Mountain-Left": f"{left['calls']}/{left['micro_usd']}"})
         except sqlite3.Error:
             raise HTTPException(503, "accounting unavailable") from None
         finally:

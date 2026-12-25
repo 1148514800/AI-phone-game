@@ -35,9 +35,14 @@ func read(path):
 	for a in [data.p,data.x]+data.monsters:
 		if not a is Dictionary or not a.has_all(["pos","hp","cd","cast","swing","look","hurt","walk"]): return {}
 		if not a.pos is Vector2 or not a.pos.is_finite() or not a.hp is int or not a.look is Vector2: return {}
-		if not valid_focus(a): return {}
+		if not valid_focus(a) or not a.look.is_finite(): return {}
+		for k in ["cd","cast","swing","hurt"]:
+			if typeof(a[k]) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(a[k]): return {}
 	for m in data.monsters:
 		if not m.has_all(["id","home","warn","aim","wet","frozen","guard","rush","thorn"]): return {}
+		if not m.home is Vector2 or not m.home.is_finite() or not m.aim is Vector2 or not m.aim.is_finite(): return {}
+		for key in ["warn","wet","frozen","guard","rush"]:
+			if typeof(m[key]) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(m[key]): return {}
 		if m.get("resist","") not in ["","fire","spike","gale","bolt","quake"]: return {}
 		if m.get("ember_who","player") not in OWNERS or not m.get("ember_solo",false) is bool: return {}
 	for e in data.events:
@@ -171,7 +176,7 @@ func digest(payload):
 	return ctx.finish()
 
 func versions():
-	var files = Array(DirAccess.get_files_at(folder)).filter(func(f): return f.ends_with(".sav"))
+	var files = Array(DirAccess.get_files_at(folder)).filter(func(f): return f.length()==16 and f.ends_with(".sav") and f.left(12).is_valid_int() and str(int(f.left(12))).pad_zeros(12)==f.left(12) and int(f.left(12))>0)
 	files.sort()
 	files.reverse()
 	return files
