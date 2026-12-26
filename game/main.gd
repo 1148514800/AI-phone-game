@@ -25,6 +25,24 @@ var joystick=-1
 var base=Vector2.ZERO
 var stick=Vector2.ZERO
 var held=-1
+const STEP=1.0/60.0
+const DISPLAY_LABELS=["流畅 60 帧","均衡 30 帧","省电 30 帧"]
+var display_mode=0
+var remainder=0.0
+var refresh=0.0
+var voices=[]
+var sound_at={}
+
+func set_display(index,remember):
+	display_mode=clampi(index,0,2)
+	Engine.max_fps=60 if display_mode==0 else 30
+	Engine.set_meta("mt_low",display_mode==2)
+	if remember and snapshot_path=="user://journey":
+		var settings=ConfigFile.new()
+		settings.set_value("video","mode",display_mode)
+		if settings.save("user://display.cfg")!=OK: toast("本次生效，未能保存画面设置","")
+	hud.queue_redraw()
+
 var fields=[]
 var music=AudioStreamPlayer.new()
 var breeze=AudioStreamPlayer.new()
@@ -49,6 +67,7 @@ func rehearse():
 	var lesson=load("res://main.tscn").instantiate()
 	lesson.snapshot_path=""
 	lesson.practice=true
+	lesson.muted=muted
 	process_mode=Node.PROCESS_MODE_DISABLED
 	visible=false
 	music.stream_paused=true
@@ -72,6 +91,13 @@ func orient_emulator_canvas():
 	RenderingServer.viewport_set_canvas_transform(get_viewport().get_viewport_rid(),get_canvas(),flip)
 
 func _ready():
+	if snapshot_path=="user://journey":
+		var settings=ConfigFile.new()
+		var level=0
+		if settings.load("user://display.cfg")==OK:
+			var stored=settings.get_value("video","mode",0)
+			if stored is int: level=stored
+		set_display(level,false)
 	if OS.get_name()=="Android" and Engine.get_architecture_name()=="x86_64":
 		RenderingServer.viewport_set_render_direct_to_screen(get_viewport().get_viewport_rid(),true)
 		get_viewport().size_changed.connect(orient_emulator_canvas)
@@ -87,6 +113,7 @@ func _ready():
 	add_child(breeze)
 	breeze.finished.connect(func():breeze.play())
 	hud.setup(self)
+	get_viewport().size_changed.connect(hud.queue_redraw)
 	land.setup(g,hud.font)
 	bind_world()
 	for i in 2:
@@ -162,13 +189,21 @@ func switch_journey():
 	set_song()
 	open_journey()
 
+func _exit_tree():
+	for voice in voices: voice.stop()
+	music.stop()
+	breeze.stop()
+
+func silence_effects():
+	for voice in voices: voice.stop()
+
 func set_song():
 	if DisplayServer.get_name()=="headless": return
 	var area="surf" if g.s.p.pos.x>=132 else "bamboo" if g.s.p.pos.x>=80 else "brook"
 	if landscape_sound!=area:
 		landscape_sound=area
 		breeze.stream=load("res://audio/"+area+".ogg")
-		breeze.volume_db=-22
+		breeze.volume_db=-19 if area=="surf" else -21
 		breeze.play()
 		breeze.stream_paused=muted
 	var name_="village" if g.s.p.pos.y>105 else "trail"
@@ -178,19 +213,32 @@ func set_song():
 	music.stream=load("res://audio/"+song+".ogg")
 	music.volume_db=-16 if song=="trail" else -12
 	music.play()
+	music.stream_paused=muted
 
 func play(id):
 	if id=="" or muted or DisplayServer.get_name()=="headless": return
 	if not sound_bank.has(id): sound_bank[id]=load("res://audio/"+id+".wav")
-	var audio=AudioStreamPlayer.new()
+	# Multiple simultaneous contacts can fire the same transient in one mix.
+	var now=Time.get_ticks_msec()
+	if now-sound_at.get(id,-1000)<58: return
+	var audio
+	for v in voices:
+		if not v.playing:
+			audio=v
+			break
+	if audio==null:
+		if voices.size()>=10: return
+		audio=AudioStreamPlayer.new()
+		add_child(audio)
+		voices.append(audio)
+	sound_at[id]=now
 	audio.stream=sound_bank[id]
-	audio.volume_db=-5.0
-	add_child(audio)
-	audio.finished.connect(audio.queue_free)
+	audio.volume_db=-11 if id in ["click","hit","droplet"] else -8 if id in ["sword","dodge","collect"] else -6
 	audio.play()
 
 func toast(text,sfx):
 	message=text
+	hud.queue_redraw()
 	remaining=3.1
 	play(sfx)
 
@@ -202,6 +250,7 @@ func show_page(id):
 	if g.vault.damaged: id="damaged"
 	if id in ["network","direct"] or page in ["network","direct"]: direct_panel.page(self,id)
 	page=id
+	remainder=0.0
 	board.offer=0.0
 	if id.begins_with("folk_"):
 		board.current=id.trim_prefix("folk_")
@@ -239,6 +288,7 @@ func _notification(what):
 	if what==NOTIFICATION_APPLICATION_PAUSED or what==NOTIFICATION_APPLICATION_FOCUS_OUT or what==NOTIFICATION_WM_CLOSE_REQUEST:
 		if paused: return
 		paused=true
+		silence_effects()
 		held=-1
 		joystick=-1
 		pulse_left=0.0
@@ -254,6 +304,7 @@ func _notification(what):
 		music.stream_paused=muted
 		breeze.stream_paused=muted
 	elif what==NOTIFICATION_WM_GO_BACK_REQUEST:
+		if paused: return
 		if page in ["network","direct","chat","exchange"] and (fields+direct_panel.edits).any(func(f):return f.has_focus()):
 			for f in fields+direct_panel.edits: f.release_focus()
 			hide_keyboard()
@@ -282,22 +333,27 @@ func _process(delta):
 	remaining=maxf(0,remaining-delta)
 	if page in ["","exchange","guild","reports"] or page.begins_with("folk_"): ai.pool.poll(ai,g)
 	if page=="":
-		g.council.tick(g,ai)
-		g.brain_busy=ai.party_busy()
 		facing=direction()
-		if joystick>=0 and stick.length()>0.1: dragged=true
-		if joystick<0 and pulse_left>0:
-			facing=pulse
-			pulse_left=maxf(0,pulse_left-delta)
-		if g.guild.watch!="": facing=Vector2.ZERO
-		var left=minf(delta,0.1)
-		while left>0 and page=="":
-			var dt=minf(left,1.0/45)
-			g.tick(dt,facing,g.guild.watch=="" and (held>=0 or Input.is_key_pressed(KEY_J)))
-			left-=dt
+		# Identical simulation steps at 30/60 Hz. Bound catch-up after a stall.
+		remainder+=minf(delta,0.1)
+		var attack=held>=0 or Input.is_key_pressed(KEY_J)
+		while remainder+0.0000001>=STEP and page=="":
+			remainder=maxf(0,remainder-STEP)
+			if joystick>=0 and stick.length()>0.1: dragged=true
+			var move=facing
+			if joystick<0 and pulse_left>0:
+				move=pulse
+				pulse_left=maxf(0,pulse_left-STEP)
+			g.council.tick(g,ai)
+			g.brain_busy=ai.party_busy()
+			var watching=g.guild.watch!=""
+			g.tick(STEP,Vector2.ZERO if watching else move,not watching and attack)
 		land.update_camera()
 		set_song()
-	hud.queue_redraw()
+	refresh-=delta
+	if page in ["","overture","title","exchange","network","direct","chat"] or refresh<=0:
+		refresh=0.2
+		hud.queue_redraw()
 
 func _input(e):
 	if paused: return
@@ -336,10 +392,19 @@ func _input(e):
 	if e is InputEventScreenDrag or e is InputEventMouseMotion:
 		var idx=e.index if e is InputEventScreenDrag else 99
 		if idx==joystick:
-			stick=((e.position-base)/62.0).limit_length()
+			var offset=e.position-base
+			# Follow long swipes so reversing never requires crossing the whole screen.
+			if offset.length()>94.0:
+				offset=offset.limit_length(94.0)
+				base=e.position-offset
+			stick=(offset/62.0).limit_length()
 			if stick.length()<0.11: stick=Vector2.ZERO
 
 func action(id):
+	hud.queue_redraw()
+	if id=="display" and page=="pause":
+		set_display((display_mode+1)%3,true)
+		return
 	if practice and id in ["switch","quit","network","direct","rehearse","book"]:
 		leave_rehearsal()
 		return
@@ -482,6 +547,7 @@ func action(id):
 			toast("已取消协商","")
 		"mute":
 			muted=not muted
+			if muted: silence_effects()
 			music.stream_paused=muted
 			breeze.stream_paused=muted
 		"older": scroll+=5

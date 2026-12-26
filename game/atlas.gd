@@ -172,7 +172,7 @@ func build(g):
 				if g.map.walls.has(q): c=Color("443655") if y<48 else Color("13474a")
 				if g.map.roads.has(q): c=Color("e5b374") if y>=100 else Color("b4b878") if y>=48 else Color("a69bb9")
 			if x>=132 and not water: c=Color("eebf80") if g.map.roads.has(q) else Color("8cb59e") if y<100 else Color("dca074")
-			if water: c=Color("2f92ab") if not g.map.bridges.has(q) else Color("d5aa69")
+			if water: c=Color("277e93") if not g.map.bridges.has(q) else Color("d5aa69")
 			elif x>=80: pass
 			elif g.map.grove.has(q) or x<5 or y<6 or y>=126: c=forest[zone]
 			elif g.map.walls.has(q): c=Color("43574b")
@@ -182,7 +182,7 @@ func build(g):
 			if water and not g.map.bridges.has(q):
 				if not g.map.water.has(q+Vector2i.UP): img.fill_rect(Rect2i(px,Vector2i(4,1)),Color("285b6c"))
 				elif not g.map.water.has(q+Vector2i.DOWN): img.fill_rect(Rect2i(px+Vector2i(0,3),Vector2i(4,1)),Color("74d0dc"))
-				elif rng.randf()<0.43: img.fill_rect(Rect2i(px+Vector2i(1,2),Vector2i(3,1)),Color("56b9ca"))
+				elif rng.randf()<0.22: img.fill_rect(Rect2i(px+Vector2i(1,2),Vector2i(3,1)),Color("56b9ca"))
 			elif rng.randf()<0.30: img.set_pixelv(px+Vector2i(1,1),c.lightened(0.18))
 	terrain=ImageTexture.create_from_image(img)
 	features.clear()
@@ -196,7 +196,7 @@ func build(g):
 func point(v):
 	return (origin+Vector2(v)*scale).round()
 
-func position_map(g,p,dest):
+func update_path(g,p,dest):
 	var a=Vector2i(p.round())
 	var b=Vector2i(dest.round())
 	var key=[g.map.get_instance_id(),a,b,g.map.flags.duplicate()]
@@ -209,6 +209,9 @@ func position_map(g,p,dest):
 		var length=0.0
 		for i in range(1,path.size()): length+=Vector2(path[i]).distance_to(path[i-1])
 		last_walk=roundi(length)
+
+func position_map(g,p,dest):
+	update_path(g,p,dest)
 	var limits=Rect2(p,Vector2.ZERO).expand(dest)
 	for q in path: limits=limits.expand(q)
 	var max_width=field.size.x-158

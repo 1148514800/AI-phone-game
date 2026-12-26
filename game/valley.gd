@@ -48,7 +48,7 @@ var water={}
 var bridges={}
 var props=[]
 var grove={}
-var nav=AStarGrid2D.new()
+var nav:=AStarGrid2D.new()
 var rng=RandomNumberGenerator.new()
 var flags=[]
 var spans={}
@@ -77,17 +77,25 @@ func _init():
 	nav.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	nav.update()
 	var clear={}
+	# Half-tile interpolation can visit the same rounded centre several times.
+	# Paint each footprint once, before any decoration consumes the map RNG.
+	var painted={}
+	var shoulder:Array[Vector2i]=[]
+	for x in range(-5,6):
+		for y in range(-5,6):
+			if x*x+y*y<27: shoulder.append(Vector2i(x,y))
 	for trail in TRAILS:
 		for j in range(1,trail.size()):
 			var a=Vector2(trail[j-1][0],trail[j-1][1])
 			var b=Vector2(trail[j][0],trail[j][1])
 			for i in range(0,ceil(a.distance_to(b)*2)+1):
 				var c=Vector2i(a.move_toward(b,i*0.5).round())
-				for x in range(-6,7):
-					for y in range(-6,7):
-						var q=c+Vector2i(x,y)
-						if x*x+y*y<=2: roads[q]=true
-						if x*x+y*y<27: clear[q]=true
+				if painted.has(c): continue
+				painted[c]=true
+				for offset in shoulder:
+					var q=c+offset
+					if offset.length_squared()<=2: roads[q]=true
+					clear[q]=true
 	for key in POINTS:
 		if key in CHESTS or key.begins_with("garden_"): continue
 		var pos=POINTS[key]
@@ -241,16 +249,17 @@ func refresh(s):
 		nav.set_point_solid(q,not flags[spans[q]])
 	cache.clear()
 
-func open(pos):
-	var q=Vector2i(pos.round())
+func open(pos:Vector2) -> bool:
+	var q:=Vector2i(pos.round())
 	return nav.is_in_boundsv(q) and not nav.is_point_solid(q)
 
-func visible(a,b):
+func visible(a:Vector2,b:Vector2) -> bool:
 	if not open(a) or not open(b): return false
-	var last=Vector2i(a.round())
-	var steps=ceili(a.distance_to(b)*5)
+	var last:=Vector2i(a.round())
+	if last==Vector2i(b.round()): return true
+	var steps:=ceili(a.distance_to(b)*5)
 	for i in range(1,steps+1):
-		var next=Vector2i(a.lerp(b,float(i)/steps).round())
+		var next:=Vector2i(a.lerp(b,float(i)/steps).round())
 		if next==last: continue
 		if nav.is_point_solid(next): return false
 		if next.x!=last.x and next.y!=last.y:
@@ -258,20 +267,21 @@ func visible(a,b):
 		last=next
 	return true
 
-func step_to(pos,target):
-	var a=Vector2i(pos.round())
-	var b=Vector2i(target.round())
-	if not open(pos) or not open(target): return Vector2.ZERO
+func step_to(pos:Vector2,target:Vector2) -> Vector2:
+	var a:=Vector2i(pos.round())
+	var b:=Vector2i(target.round())
+	if not nav.is_in_boundsv(a) or not nav.is_in_boundsv(b) or nav.is_point_solid(a) or nav.is_point_solid(b): return Vector2.ZERO
 	if a==b: return pos.direction_to(target)
-	if not cache.has([a,b]):
-		var route=nav.get_id_path(a,b)
+	var key:=Vector4i(a.x,a.y,b.x,b.y)
+	if not cache.has(key):
+		var route:=nav.get_id_path(a,b)
 		if cache.size()>500: cache.clear()
 		if route.size()<2: return Vector2.ZERO
 		# Reuse the long cross-region path for following offscreen parties.
 		var count=route.size()-1 if a.x>=ReachLand.EAST or b.x>=ReachLand.EAST else 1
 		for i in count:
-			cache[[route[i],b]]=Vector2(route[i+1])
-	return pos.direction_to(cache[[a,b]])
+			cache[Vector4i(route[i].x,route[i].y,b.x,b.y)]=Vector2(route[i+1])
+	return pos.direction_to(cache[key])
 
 func safe(pos):
 	var q=Vector2i(pos.round())

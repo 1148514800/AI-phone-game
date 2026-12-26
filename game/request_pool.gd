@@ -99,6 +99,11 @@ func ask(primary,g,id,line):
 	if primary.rate_left()>0: return "limited"
 	if primary.mode=="" or not primary.supports_dialog or primary.blocked(): return "invalid"
 	if queued(id): return "busy"
+	# A second tap must not become a second paid turn. Different follow-ups
+	# still wait for the first answer and rebuild their context at dispatch.
+	for q in primary.flights():
+		if q.actor_id==id and q.context.get("kind")=="chat" and q.context.message==line.strip_edges():
+			return "busy"
 	var lane=available(primary,true)
 	if lane!=null and not active(primary,id) and queue.is_empty():
 		return "sent" if launch(lane,g,id,line) else "invalid"

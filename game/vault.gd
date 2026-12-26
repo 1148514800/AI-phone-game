@@ -14,13 +14,20 @@ func _init(path = "user://journey"):
 	if path=="": return
 	DirAccess.make_dir_recursive_absolute(path)
 
-func read(path):
+func _read_payload(path) -> PackedByteArray:
 	var bytes = FileAccess.get_file_as_bytes(path)
 	if bytes.size() < 40:
-		return {}
+		return PackedByteArray()
 	var payload = bytes.slice(32)
 	if digest(payload) != bytes.slice(0,32):
-		return {}
+		return PackedByteArray()
+	return payload
+
+func read(path):
+	var payload=_read_payload(path)
+	return {} if payload.is_empty() else _decode(payload)
+
+func _decode(payload):
 	var data = bytes_to_var(payload)
 	if typeof(data) != TYPE_DICTIONARY or not data.get("schema") in [1,2,3]:
 		return {}
@@ -194,19 +201,28 @@ func restore():
 	damaged = not files.is_empty()
 	return {}
 
+# The worker sees only the immutable serialized bytes. The caller validates
+# that exact encoding in parallel, then waits for a full, checksummed readback.
+# Nothing can be published or acknowledged before both checks have passed.
+func _stage(tmp:String,payload:PackedByteArray,result:Dictionary):
+	var file = FileAccess.open(tmp,FileAccess.WRITE)
+	if file == null: return
+	var ok=file.store_buffer(digest(payload)) and file.store_buffer(payload)
+	file.close()
+	result.ok=ok and _read_payload(tmp)==payload
+
 func write(state):
 	if folder=="": return true # Isolated, non-persistent rehearsal.
 	failed = true
 	if damaged:
 		return false
 	var tmp = folder.path_join("pending")
-	var file = FileAccess.open(tmp,FileAccess.WRITE)
-	if file == null:
-		return false
 	var payload = var_to_bytes(state)
-	var ok=file.store_buffer(digest(payload)) and file.store_buffer(payload)
-	file.close()
-	if not ok or read(tmp).is_empty() or FileAccess.get_file_as_bytes(tmp).slice(32)!=payload:
+	if payload.is_empty(): return false
+	var result={"ok":false}
+	var task=WorkerThreadPool.add_task(_stage.bind(tmp,payload,result),true,"Journey readback")
+	var valid=not _decode(payload).is_empty()
+	if WorkerThreadPool.wait_for_task_completion(task)!=OK or not result.ok or not valid:
 		return false
 	var dest = folder.path_join("%012d.sav" % (seq+1))
 	if DirAccess.rename_absolute(tmp,dest) != OK:

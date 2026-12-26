@@ -112,6 +112,9 @@ func targets(g):
 # attack is ready. An ally in guard stance can take a little more heat.
 func pick(g,m):
 	var s=g.s
+	# With only the traveller there is no ranking or sight penalty to apply.
+	# The actual attack still checks line of sight in combat.hostile.
+	if not s.joined and s.market.team=="" and not s.saga.team.get("player",false): return s.p
 	var chosen=s.p
 	var best=INF
 	for a in targets(g):
@@ -122,6 +125,7 @@ func pick(g,m):
 			if a.pos.distance_squared_to(s.p.pos)>64.0: continue
 			var id=g.combat._wearer(g,a)
 			if s.folk[id].get("stance","")=="screen": d-=0.9
+		if d>=best: continue
 		if d<10 and not g.clear(m.pos,a.pos): d+=12
 		if d<best:
 			chosen=a

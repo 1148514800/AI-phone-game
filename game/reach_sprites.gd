@@ -141,9 +141,133 @@ const GRASS=[
 	"...334343...",
 	"....2322...."
 ]
+# Small silhouettes drawn in both walking directions. The crest identifies
+# elite beasts from behind even before they start a telegraphed attack.
+const SASH=[
+	"0000.......",
+	".055400....",
+	"..03334000.",
+	".0233334450",
+	"0034211110.",
+	"..0000000.."
+]
+const BLADE=[
+	"..5..",
+	".060.",
+	".0640",
+	".0640",
+	".0640",
+	".0640",
+	".0640",
+	".0640",
+	".0640",
+	".0650",
+	".0340",
+	"05550",
+	"00400",
+	".020.",
+	".030.",
+	".050."
+]
+const FEATHER=[
+	"5................",
+	"550..............",
+	".65400...........",
+	".46554400........",
+	"..456655540......",
+	"554345665440.....",
+	".455443466540....",
+	"..345544346440...",
+	"...023555435340..",
+	".55543334554330..",
+	"..45655433444230.",
+	"...03456554443230",
+	"......03455544320",
+	"....0543323444320",
+	".....344554433220",
+	"........03322220."
+]
+const CREST=[
+	"0....0....0",
+	"05..050..50",
+	"04504440540",
+	".045565540.",
+	".044767440.",
+	"..0037300.."
+]
+const HAT=[
+	"......00000......",
+	"....005554400....",
+	"...05555444430...",
+	"..0555544444330..",
+	".044544444333330.",
+	"03334444443333330",
+	"00000000000000000"
+]
+const AXE=[
+	"...0000.",
+	".0044540",
+	"03443540",
+	"03040540",
+	".040.00.",
+	".030....",
+	".040....",
+	".030....",
+	".040....",
+	".030....",
+	".000...."
+]
+const STAFF=[
+	"..6..",
+	".676.",
+	"06760",
+	"06760",
+	".070.",
+	".040.",
+	"00500",
+	".020.",
+	".040.",
+	".020.",
+	".040.",
+	".020.",
+	".030."
+]
+const BOW=[
+	".0...",
+	".340.",
+	".0030",
+	".0.40",
+	".0.40",
+	".0.50",
+	".0.40",
+	".0.40",
+	".0030",
+	".340.",
+	".0..."
+]
+const POT=[
+	".0000.",
+	"004440",
+	"053320",
+	"054320",
+	".0000.",
+	"..30..",
+	"..50.."
+]
 var sprites={}
 
 func _init():
+	_sprite("sash",SASH,["211e38","62263b","963345","e33d32","ff8045","ffe28d"])
+	_sprite("blade",BLADE,STEEL)
+	_sprite("feather",FEATHER,SLATE.slice(0,5)+["9df4ff","f2ffff"])
+	_sprite("thorn_leaf",FEATHER,["391d35","834052","7f3652","c24769","f76c73","ffca6e","fff3ae"])
+	_sprite("crest",CREST,BRONZE)
+	_sprite("hat",HAT,BRONZE)
+	_sprite("shi",AXE,STEEL)
+	_sprite("mi",STAFF,BRONZE)
+	_sprite("wu",BOW,BRONZE)
+	_sprite("tao",POT,BRONZE)
+	_sprite("xia",BLADE,SLATE)
 	_sprite("bell",BELL,BRONZE)
 	_sprite("crystal",CRYSTAL,JADE)
 	_sprite("lantern",LAMP,BRONZE)
@@ -152,6 +276,8 @@ func _init():
 	_sprite("wing",WING,MOTH)
 	_sprite("warden",WARDEN,SLATE)
 	_sprite("giant",GIANT,BRONZE)
+	_harbor(false)
+	_harbor(true)
 	var halo=Image.create(48,48,false,Image.FORMAT_RGBA8)
 	for x in 48:
 		for y in 48:
@@ -167,3 +293,42 @@ func _sprite(id,rows,palette):
 			var c=rows[y][x]
 			if c!=".": im.set_pixel(x,y,Color(palette[c.to_int()]))
 	sprites[id]=ImageTexture.create_from_image(im)
+
+# White Sail Ferry has two rooflines, sharing one slatted facade.
+func _harbor(high):
+	var h=62 if high else 47
+	var im=Image.create(68,h,false,Image.FORMAT_RGBA8)
+	var ink=Color("25384b")
+	var gold=Color("ffd275")
+	var timber=Color("a65640")
+	var tile=Color("337b82")
+	var foot=h-6
+	im.fill_rect(Rect2i(7,foot-4,57,10),Color("4f385a58"))
+	im.fill_rect(Rect2i(11,foot-26,46,27),ink)
+	im.fill_rect(Rect2i(13,foot-25,42,23),timber)
+	for x in range(14,55,3): im.fill_rect(Rect2i(x,foot-19,1,17),Color("cb8254"))
+	im.fill_rect(Rect2i(28,foot-19,12,19),ink)
+	im.fill_rect(Rect2i(30,foot-17,8,16),Color("503945"))
+	im.fill_rect(Rect2i(26,foot,16,2),Color("f0ac62"))
+	for x in [16,42]:
+		im.fill_rect(Rect2i(x,foot-19,10,12),ink)
+		im.fill_rect(Rect2i(x+1,foot-18,8,10),gold)
+		im.fill_rect(Rect2i(x+2,foot-17,6,4),Color("fff9bc"))
+		im.fill_rect(Rect2i(x+4,foot-18,1,10),ink)
+		im.fill_rect(Rect2i(x,foot-13,10,1),ink)
+	for i in (2 if high else 1):
+		var y=foot-41-i*15
+		for j in 16:
+			var w=9+j+int(j>12)*(j-12)*2
+			im.fill_rect(Rect2i(33-w,y+j,w*2+2,2),ink)
+			im.fill_rect(Rect2i(34-w,y+j,w*2,1),tile if j%4 else Color("85bdb2"))
+			if j%4==1: im.fill_rect(Rect2i(36,y+j,w-2,1),Color("225669"))
+		im.fill_rect(Rect2i(4,y+17,60,4),ink)
+		im.fill_rect(Rect2i(8,y+18,52,2),Color("d0573f"))
+		im.fill_rect(Rect2i(23,y,22,2),gold)
+		for x in [2,62]:
+			im.fill_rect(Rect2i(x,y+14,4,5),ink)
+			im.fill_rect(Rect2i(x+1,y+12,2,3),gold)
+	im.fill_rect(Rect2i(28,foot-23,12,5),ink)
+	for x in range(30,39,3): im.fill_rect(Rect2i(x,foot-22,2,3),gold)
+	sprites["tower" if high else "ferry"]=ImageTexture.create_from_image(im)

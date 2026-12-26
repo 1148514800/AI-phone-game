@@ -15,13 +15,17 @@ func setup(g):
 			"refused":0,"next":g.s.clock+0.4,"seek":0.0,"prev":"","completed":0,"chronicle":[]}
 
 func member(g,id):
-	var t=g.s.get("saga",{}).get("team",{})
-	return t.get("player",false) if id=="player" else id in t.get("ids",[])
+	var saga=g.s.get("saga")
+	if not saga or not saga.team: return false
+	return saga.team.player if id=="player" else id in saga.team.ids
 
 func held(g,id):
-	if g.society.busy(g,id) or member(g,id): return true
-	var d=g.s.get("saga",{}).get("dialog",{})
-	return not d.is_empty() and id in [d.a,d.b]
+	if g.society.busy(g,id): return true
+	var saga=g.s.get("saga")
+	if not saga: return false # Guild also refreshes during new-world setup.
+	if saga.team and member(g,id): return true
+	var d=saga.dialog
+	return not d.is_empty() and (id==d.a or id==d.b)
 
 func log_event(g,text,source="现场",who=""):
 	var q=g.s.saga

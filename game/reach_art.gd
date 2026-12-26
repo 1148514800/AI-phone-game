@@ -49,7 +49,7 @@ func paint(l):
 	r=l.g.s.reach
 	var b=l.bounds
 	labels.clear()
-	if b.end.x<55: return
+	if b.end.x<55 or b.position.x>136: return
 	if l.camera.x>=Land.EAST and b.position.x<Land.EAST and b.position.y<Land.RUIN:
 		# The snow garden lies behind the western rock face, above the vault.
 		var end=Vector2(Land.EAST-0.5,Land.RUIN-0.5)*16
@@ -59,7 +59,7 @@ func paint(l):
 			if b.has_point(at):
 				icon("crystal",at*16,0.85,Color("7767b6"))
 				glow(at*16,42,TEAL,0.25)
-	if b.end.y>=69 and b.end.x>=80: _crossings()
+	if b.end.y>=50 and b.position.y<120 and b.end.x>=80: _crossings()
 	if b.end.y>=100: _town()
 	if b.position.y<=99 and b.end.y>=48 and b.end.x>=80: _grove()
 	if b.position.y<=50 and b.end.x>=80: _deep()
@@ -257,11 +257,6 @@ func _crossings():
 				land.draw_line(prev,next,Color("442b38"),3)
 				land.draw_line(prev,next,Color("ffd291"),1)
 				prev=next
-	for j in 110:
-		var p=land.camera*16+Vector2(fposmod(j*77+t*9,620)-310,sin(j*37.1)*128)
-		var q=Vector2i((p/16).round())
-		if q.x>=80 and land.map.water.has(q) and not land.map.bridges.has(q):
-			box(p,0,0,2+j%6,1,"abf7ee")
 	if land.bounds.position.y>80: return
 	for coord in [[103,72,3],[114,72,2],[89,51,3]]:
 		var q=Vector2(coord[0],coord[1])
@@ -280,7 +275,7 @@ func _crossings():
 func _herb(p):
 	glow(p,45,Color("90ffb3"),0.45+sin(t*4)*0.2)
 	icon("herb",p,1.4)
-	for j in 5:
+	for j in (2 if land.low else 5):
 		var k=fposmod(t*9+j*15,19)
 		box(p,sin(j*2.4+k*0.2)*9,-k,1,2,"c5ffce")
 
@@ -324,7 +319,7 @@ func _grove():
 		var q=Vector2(at[0],at[1])
 		if land.bounds.has_point(q): tile("Nature",3,18,3,3,q*16,Color("9ad4bd"),0.65)
 	if land.camera.y>101: return
-	for j in (60 if r.flow=="wood" else 19):
+	for j in ((18 if land.low else 44) if r.flow=="wood" else (7 if land.low else 19)):
 		var p=land.camera*16+Vector2(fposmod(j*161+sin(t+j)*8+t*3,560)-280,fposmod(j*131-t*(4+j%5),260)-130)
 		if p.y<48*16 or p.y>=100*16 or p.x<80*16: continue
 		var a=0.6+sin(j+t*3)*0.32
@@ -348,6 +343,12 @@ func _flame(p):
 		box(p,sin(h*0.3+i)*4,-h,1,2,"ffe072")
 
 func _deep():
+	if not land.low:
+		for j in 17:
+			var p=land.camera*16+Vector2(fposmod(j*87+sin(t+j)*5,496)-248,fposmod(j*151-t*(2+j%6),268)-134)
+			if p.x<=80*16 or p.x>132*16 or p.y>48*16: continue
+			var col=Color("70dfdf") if p.x<116*16 else Color("b7adff")
+			box(p,0,0,1,2,Color(col,0.37+sin(j+t*2)*0.27))
 	for xy in CRYSTALS:
 		var q=Vector2(xy[0],xy[1])
 		if not land.bounds.has_point(q): continue
@@ -361,6 +362,7 @@ func _deep():
 		var q=Vector2(xy[0],xy[1])
 		if not land.bounds.has_point(q): continue
 		var p=q*16
+		glow(p,93,EMBER,0.18+sin(t*3+q.x)*0.04)
 		box(p,-5,-12,10,16,"1e2238")
 		box(p,-3,-10,6,14,"48566b")
 		box(p,-6,-13,12,4,"bc744e")

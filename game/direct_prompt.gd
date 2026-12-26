@@ -98,8 +98,16 @@ static func _messages(ctx: Dictionary) -> Array:
 		return _pair(SYSTEM, ctx)
 	var state: Dictionary = ctx.status
 	if state.get("agent53"):
-		state.erase("利弊评分")
-		if state.get("agent54"):
+		# Internal protocol and revision fields stay on the validation snapshot.
+		var enhanced = state.get("agent54", false)
+		for key in ["利弊评分", "agent53", "agent54", "version"]:
+			state.erase(key)
+		if state.get("潮绫传闻") == state.get("潮报（传闻）"):
+			state.erase("潮绫传闻")
+		if enhanced:
+			state.stage.erase("version")
+			if state.get("social55") is Dictionary and state.social55.get("人生志向") == ctx.goal:
+				state.social55.erase("人生志向") # Already provided as 人生追求.
 			return _goal_messages(ctx, state)
 		var tools = state.tools
 		state.erase("tools")

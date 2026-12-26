@@ -29,18 +29,68 @@ func _ring(l, p, r, c, width=1.0):
 	if r<0.5: return
 	l.draw_arc(p,r,0.0,TAU,32,c,width)
 
+# Art reacts to the same attack timers as combat. No separate animation clock.
+func mantle(l,m,p,c):
+	var angry=m.hp*2<=m.max_hp
+	var frost=m.id=="watcher"
+	var hue=MINT if l.g.combat.boss.open(m) else FLAME if angry else FROST if frost else SUN
+	var raised=m.warn>0 or m.get("roar",0)>0 or m.get("stomp",0)>0
+	var breath=sin(l.t*(8 if raised else 4))
+	l.east.glow(p-Vector2(0,7),72 if raised else 55,hue,0.54+0.12*breath)
+	for sign_ in [-1,1]:
+		var anchor=p+Vector2(sign_*8,-7)
+		if frost or m.thorn:
+			l.draw_set_transform(anchor,sign_*(breath*0.13-(0.33 if raised else 0.0)),Vector2(-sign_,1))
+			l.east.icon("feather" if frost else "thorn_leaf",Vector2(-9,-4),1.35,c)
+			l.draw_set_transform(Vector2.ZERO)
+		elif m.get("breed","")!="bell":
+			l.east.icon("crystal",anchor+Vector2(sign_*4,-3),1.1,Color("ffcc8e")*c)
+		if l.low: continue
+		for i in 3:
+			var h=fmod(l.t*16+9*i,26)
+			var at=anchor+Vector2(sign_*(11+sin(i+h*0.28)*3),8-h)
+			_diamond(l,at,Vector2.UP,3,1.5,Color(hue,1-h/28.0))
+
+func slash(l,a,p):
+	var u=clampf(1-a.swing/0.24,0,1)
+	var side=-1 if a.get("combo",0)==1 else 1
+	var start=a.look.angle()-1.25*side
+	var theta=start+u*2.5*side
+	var head=Vector2.from_angle(theta)
+	var finish=a.get("combo",0)==2
+	var radius=31 if finish else 26
+	var tint=FLAME if finish else SUN
+	if u>0.02:
+		l.draw_arc(p,radius-3,start,theta,15,Color(tint,0.36),7.0)
+		l.draw_arc(p,radius,start,theta,15,tint,3.5)
+		l.draw_arc(p,radius+1,lerpf(start,theta,0.17),theta,13,CORE,1.6)
+	l.draw_set_transform(p+head*(radius-9),theta+PI/2)
+	l.east.icon("blade",Vector2.ZERO,1.42)
+	l.draw_set_transform(Vector2.ZERO)
+	if not l.low:
+		l.east.glow(p+head*radius,32,tint,0.88)
+		_diamond(l,p+head*radius,head,5,1.4,CORE)
+
+func charge(l,m,p,tip):
+	var progress=clampf(1-m.warn/(m.get("tell",0.8)+0.01),0,1)
+	var v=m.aim.orthogonal()*3
+	var center=p.lerp(tip,0.23+0.65*progress)
+	l.draw_polyline(PackedVector2Array([center+v,center+m.aim*4,center-v]),CORE,1.8)
+	if l.low: return
+	l.east.glow(center,23,SUN,0.65)
+	l.east.glow(p-Vector2(0,5),45,FLAME,0.32+0.4*progress)
+
 func _fire(l,b,t):
 	var d=b.dir
 	var p=b.pos*16-Vector2(0,4)
 	var glow=8.0+sin(40*t)
-	l.draw_circle(p,16,Color(FLAME,0.19))
-	l.draw_circle(p,12,Color(FLAME,0.36))
+	l.east.glow(p,67,Color("ff8f29"),0.84)
 	if b.age>0.15:
 		var trail=minf((b.age-0.15)*228,37)
 		var wobble=d.orthogonal()*sin(35*t)*3
 		var v=d.orthogonal()
 		l.draw_colored_polygon(PackedVector2Array([p-d*trail+wobble,p+v*8,p+d*9,p-v*8]),RED)
-		for j in 5:
+		for j in range(0,5,2 if l.low else 1):
 			var offset=v*(j-2)*2.3
 			var tip=p+offset
 			var tail=tip-d*trail*(0.4+0.19*(2-abs(j-2))+0.1*sin(t*25+j))
@@ -62,7 +112,7 @@ func _swirl(l,b,t):
 	for side in [-1,1]:
 		var center=p-d*16+d.orthogonal()*(4.0*side)
 		var theta=a+0.43*side
-		for j in 3:
+		for j in (1 if l.low else 3):
 			var z=center-d*j*4
 			l.draw_arc(z,18,theta-0.82,theta+0.82,14,Color(SEA,0.72-j*0.22),6-j)
 			l.draw_arc(z,18,theta-0.8,theta+0.8,14,Color(hue,1.0-j*0.28),4-j)
@@ -95,7 +145,8 @@ func _bolt(l,p,ray,age):
 		l.draw_polyline(torn,Color(ARC,fade),3.6)
 		l.draw_polyline(torn,Color(CORE,fade),1.8)
 	var w=1.0-age
-	l.draw_circle(p,13*w,Color(ARC,0.48))
+	l.east.glow(p,62,ARC,0.85*w)
+	if not l.low: l.east.glow(p+ray,51,Color("cb92ff"),0.88*w)
 	_ring(l,p,8+15*age,Color(STORM,w),2)
 	_ring(l,p,7+15*age,Color(CORE,w))
 	for j in 4:
@@ -105,10 +156,11 @@ func _bolt(l,p,ray,age):
 func _burst(l,p,u,radius):
 	var r=radius*16*(1-pow(1-u,3))
 	var fade=1-u
+	l.east.glow(p,2.9*r,SUN,0.63*fade)
 	l.draw_circle(p,r,Color(RED,0.31*fade))
 	_ring(l,p,r,Color(RED,fade),4.6)
 	_ring(l,p,r-1,Color(SUN,fade),2.4)
-	for j in 12:
+	for j in range(0,12,2 if l.low else 1):
 		var d=Vector2.RIGHT.rotated(j*TAU/12)
 		var z=p+d*(r*(0.65+0.13*sin(j*31.6)))
 		var s=fade*(1.0+0.22*sin(j*88.9))
@@ -129,6 +181,7 @@ func _ice(l,b,t):
 		var d=ray.dir
 		var v=d.orthogonal()
 		var p=(ray.pos*16+Vector2.UP*4).round()
+		if not l.low: l.east.glow(p,46,ARC,0.79)
 		var n=fposmod(t*46,8)
 		for i in 3:
 			var dot=p-d*(11+n+i*6)+v*(3-i*3)
@@ -143,6 +196,7 @@ func _ice(l,b,t):
 func _snow(l,p,u):
 	var v=1-u
 	var radius=4+(1-v*v)*17
+	l.east.glow(p,71,FROST,0.72*v)
 	for i in 6:
 		var d=Vector2.UP.rotated(i*TAU/6)
 		var tip=(p+d*radius).round()
@@ -231,7 +285,7 @@ func _embers(l,b,p):
 	var fade=clampf((Combat.FIELD_TIME-b.age)*2.0,0,1)
 	l.draw_circle(p,r,Color(RED,0.28*fade))
 	_ring(l,p,r,Color(FLAME,fade),1.5)
-	for i in 12:
+	for i in range(0,12,2 if l.low else 1):
 		var phase=fposmod(b.age*2+i*0.27,1)
 		var d=Vector2.RIGHT.rotated(i*TAU/12)
 		var at=p+d*(r-3-9*sin(i*42.73))+Vector2.UP*phase*10
@@ -316,6 +370,7 @@ func _boss(l,m,p):
 	var b=l.g.combat.boss
 	if m.get("roar",0)>0:
 		var r=b.SPREAD*16
+		l.east.glow(p,r*2.3,RED,0.34)
 		l.draw_circle(p,r,Color("ee492b57"))
 		_ring(l,p,r,RED,3.5)
 		_ring(l,p,r,SUN)
@@ -376,7 +431,7 @@ func paint(land):
 		if m.get("elite",false):
 			_boss(land,m,p)
 			var c=FLAME if m.hp*2<m.get("max_hp",145) else SUN
-			var z=p+Vector2(0,-27)
+			var z=p+Vector2(0,-38)
 			_diamond(land,z,Vector2.UP,5,5,INK)
 			_diamond(land,z,Vector2.UP,3,3,c)
 			for sign_ in [-1,1]:

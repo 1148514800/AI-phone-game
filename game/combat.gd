@@ -474,6 +474,7 @@ func _prism_hit(g,m,n,kind):
 
 func _wearer(g,a):
 	if is_same(a,g.s.p): return "player"
+	if is_same(a,g.s.x): return "xia"
 	for who in g.guild.IDS:
 		if is_same(a,g.guild.actor(g.s,who)): return who
 	return ""
@@ -541,7 +542,9 @@ func _launch(g,m,elite):
 func hostile(g,m,dt):
 	m.walk=false
 	if m.hp<=0: return
-	for key in ["wet","guard","frozen"]: m[key]=maxf(0,m[key]-dt)
+	if m.wet!=0: m.wet=maxf(0,m.wet-dt)
+	if m.guard!=0: m.guard=maxf(0,m.guard-dt)
+	if m.frozen!=0: m.frozen=maxf(0,m.frozen-dt)
 	if m.get("burn",0)>0:
 		if m.frozen>0 or m.wet>0:
 			m.burn=0
@@ -568,12 +571,6 @@ func hostile(g,m,dt):
 		m.stomp-=dt
 		if m.stomp<=0: _stomp(g,m)
 		return
-	var a=boss.pick(g,m)
-	if not elite and not starter and not m.has("wild") and m.id not in ["briar","nightglass"]:
-		for person in g.guild.contacts(g):
-			if person.hp<=0 or person.pos.y>106: continue
-			if m.pos.distance_squared_to(person.pos)<minf(40.0,m.pos.distance_squared_to(a.pos)): a=person
-	var dist=m.pos.distance_to(a.pos)
 	if m.rush>0:
 		m.rush-=dt
 		if not g.move(m,m.aim,(12.0 if elite else 10.0)*dt): m.rush=0.0
@@ -599,6 +596,20 @@ func hostile(g,m,dt):
 			if not (elite and m.thorn):
 				m.cd=1.08 if enraged else (1.45 if elite else (2.3 if starter else 1.85))
 		return
+	# Telegraph and rush already have a locked aim. Only free actors need
+	# target selection, keeping the same party priority and contact order.
+	# Eligible allies are within 8 tiles of the traveller. Beyond 19 even
+	# the nearest cannot engage (10 tiles) or beat an eligible guild contact.
+	var a=s.p if m.pos.distance_squared_to(s.p.pos)>19*19 else boss.pick(g,m)
+	if not elite and not starter and not m.has("wild") and m.id not in ["briar","nightglass"]:
+		var closest=minf(40.0,m.pos.distance_squared_to(a.pos))
+		for person in g.guild.contacts(g):
+			if person.hp<=0 or person.pos.y>106: continue
+			var d=m.pos.distance_squared_to(person.pos)
+			if d<closest:
+				a=person
+				closest=d
+	var dist=m.pos.distance_to(a.pos)
 	if dist>(10.0 if elite else 8.0) or a.hp<=0 or m.pos.distance_to(m.home)>10.5:
 		if not m.thorn and m.pos.distance_to(m.home)>0.45:
 			g.move(m,g.map.step_to(m.pos,m.home),dt*2.0)

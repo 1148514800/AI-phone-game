@@ -22,14 +22,14 @@ func rect(x,y,w,h,c):
 	image.fill_rect(Rect2i(base+Vector2i(x,y),Vector2i(w,h)),Color(c))
 
 func _grass(wood):
-	var greens=["417657","488360","427c58","44835a"] if wood else ["93ac47","9ba946","94b34d","a0b247"]
+	var greens=["356b56","396f57","3a7259","3b7459"] if wood else ["98b356","9ab857","92b650","9eb856"]
 	var color=greens[rng.randi()%4]
 	rect(0,0,16,16,color)
-	for i in 6:
+	for i in 4:
 		var x=rng.randi()%12
 		var y=rng.randi()%15
-		rect(x,y,3,1,"467e62" if wood else "92a440")
-		rect(x+2,y+1,2,1,"568f61" if wood else "acbb51")
+		rect(x,y,3,1,"326856" if wood else "87a248")
+		rect(x+2,y+1,2,1,"518965" if wood else "b5cc63")
 
 func _paving(mask,wood):
 	rect(0,0,16,16,"94765a" if wood else "b58465")
@@ -80,10 +80,10 @@ func _stream(mask):
 		rect(1,0,8,1,"a78461")
 
 func _brick(n,row):
-	var flag=["3d5069","3c516d","40506b","3e526e","3e4f69"]
+	var flag=["31445e","334663","35415e","384862","354561"]
 	if row in [STONE,CUT]:
 		rect(0,0,16,16,"2c3b54")
-		rect(0,0,15,15,flag[n%5] if row==STONE else "4c617a")
+		rect(0,0,15,15,flag[n%5] if row==STONE else "49647b")
 		rect(1,0,13,1,"50627c" if row==STONE else "627995")
 		rect(1,14,13,1,"34435a" if row==STONE else "43526d")
 		if n%3==0:
@@ -94,18 +94,25 @@ func _brick(n,row):
 		else:
 			rect(4,10,4,1,"465674")
 			rect(8,9,2,1,"465674")
+		if row==STONE and n%4==0:
+			for j in 5:
+				rect(j*2,14-j%2,2,2,"244451")
+				rect(j*2,13-j%2,1,1,"33716a")
 		if row==CUT and n%5==0:
 			for a in 3:
 				for b in [-1,1]:
 					rect(7+b*a,5+a,1,1,"91bbb6")
 					rect(7+b*a,9-a,1,1,"91bbb6")
 	elif row==UNDER:
-		rect(0,0,16,16,"161b30")
+		rect(0,0,16,16,"10172b")
 		for j in 3:
 			var x=rng.randi()%11
 			var y=rng.randi()%14
-			rect(x,y,5,1,"1d243a")
-			rect(x+2,y+1,2,1,"22273f")
+			rect(x,y,5,1,"171f37")
+			rect(x+2,y+1,2,1,"202946")
+		if n==1:
+			rect(8,8,1,3,"3c7d91")
+			rect(7,9,3,1,"418b96")
 	else:
 		rect(0,0,16,16,"172339")
 		for j in 2:
@@ -120,6 +127,16 @@ func _brick(n,row):
 			rect(1,0,14,1,"70819b")
 			rect(0,4,16,1,"192438")
 			rect(2,5,2,2,"1a273f")
+			if n in [1,4,5]:
+				rect(9,0,5,2,"3b7666")
+				rect(11,2,2,5+n,"205359")
+				rect(9,4,2,2,"32827a")
+				rect(13,7,2,2,"479884")
+		elif n==10:
+			rect(3,3,10,10,"1c2e49")
+			rect(7,4,2,8,"43839a")
+			rect(4,7,8,2,"377489")
+			rect(6,6,4,4,"4eb6c2")
 
 func _steps(n,stone):
 	rect(0,0,16,16,"182139" if stone else "49323b")
@@ -163,11 +180,14 @@ func install(land,tiles):
 		for n in 16: src.create_tile(Vector2i(n,row))
 	var m=land.map
 	for y in range(-11,145):
-		for x in range(Land.EAST,162):
+		for x in range(Land.EAST,168 if y<Land.RUIN else 132):
 			var q=Vector2i(x,y)
 			var n=rng.randi()%16
 			var row=TOWN if y>=Land.FOREST else WOOD
-			if m.bridges.has(q):
+			if x>=132:
+				# Continue the eastern vault wall into the inaccessible margins.
+				row=WALL if x==132 else UNDER
+			elif m.bridges.has(q):
 				row=WALK
 				n=_edge(q,m.bridges)&3
 			elif m.water.has(q):

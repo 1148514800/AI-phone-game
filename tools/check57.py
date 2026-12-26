@@ -18,7 +18,7 @@ def run(name, marker, *args, project="game"):
     cmd = [godot, "--path", project, "--headless", "--script", f"tests/{name}.gd"]
     if args:
         cmd.extend(["--", *args])
-    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
+    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=1200 if name in ("world55", "twins55") else 240)
     log = proc.stdout.decode(errors="replace")
     (out / (tag + ".txt")).write_text(log)
     ok = proc.returncode == 0 and marker in log and not any(

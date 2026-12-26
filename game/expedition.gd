@@ -489,8 +489,14 @@ func move(a,dir,dist):
 	var old=a.pos
 	var offset=dir.limit_length()*dist
 	for d in [Vector2(offset.x,0),Vector2(0,offset.y)]:
-		if d!=Vector2.ZERO and map.open(a.pos+d+d.normalized()*0.14):
-			a.pos+=d
+		if d==Vector2.ZERO: continue
+		var edge=a.pos+d+d.normalized()*0.14
+		# A long catch-up step plus the actor radius can skip a one-cell
+		# wall. Keep axis sliding, checking the whole segment in that case.
+		if dist>=0.86:
+			if not map.visible(a.pos,edge): continue
+		elif not map.open(edge): continue
+		a.pos+=d
 	a.walk=old.distance_to(a.pos)>0.0001
 	if a.walk and a.swing<=0: a.look=dir
 	return a.walk
@@ -702,6 +708,12 @@ func hostile(m,dt):
 		m.awake=true
 	combat.hostile(self,m,dt)
 
+func cooldowns(a:Dictionary,dt:float):
+	if a.cd!=0: a.cd=maxf(0,a.cd-dt)
+	if a.swing!=0: a.swing=maxf(0,a.swing-dt)
+	if a.cast!=0: a.cast=maxf(0,a.cast-dt)
+	if a.hurt!=0: a.hurt=maxf(0,a.hurt-dt)
+
 func tick(dt,dir,attack):
 	s.clock+=dt
 	radio.tick(self)
@@ -719,8 +731,9 @@ func tick(dt,dir,attack):
 			if target.hp>0 and in_reach(target.pos,2.8):
 				target.wet=4.0
 				if not target.elite: combat._interrupt(target,.22)
-	for a in [s.p,s.x]+s.monsters:
-		for k in ["cd","swing","cast","hurt"]: a[k]=maxf(0,a[k]-dt)
+	cooldowns(s.p,dt)
+	cooldowns(s.x,dt)
+	for a in s.monsters: cooldowns(a,dt)
 	for i in s.ice.keys():
 		s.ice[i]-=dt
 		if s.ice[i]<=0:

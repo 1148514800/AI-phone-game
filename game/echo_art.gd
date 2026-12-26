@@ -17,9 +17,7 @@ static func flare(l,at,c):
 	stone(l,p,-1,-1,2,2,IVORY)
 
 static func lens(l,p,r,c):
-	l.draw_circle(p,r,Color(c,0.09))
-	l.draw_circle(p,r*0.67,Color(c,0.13))
-	l.draw_circle(p,r*0.4,Color(c,0.23))
+	l.east.glow(p,r*2.8,c,0.63)
 
 static func landmark(l,k,p,c,lit):
 	var t=l.t
@@ -87,7 +85,7 @@ static func landmark(l,k,p,c,lit):
 				stone(l,q,-2,-2,4,4,INK)
 				if lit or j==int(t*3)%5: flare(l,q,c)
 	if not lit: l.mark(p+Vector2(0,-43+sin(t*3)*2),c)
-	for j in 7:
+	for j in (3 if l.low else 7):
 		var q=p+Vector2(18*sin(j*7+t),-fmod(11*j+t*9,37))
 		if lit and j%3==0: flare(l,q,c)
 		else: stone(l,q.round(),0,0,2,2,c)

@@ -6,6 +6,8 @@ const MAGIC={"spike":["冰锥",Color("2c7599")],"quake":["地脉",Color("97582d"
 var route_cache=[]
 var route_time=-1.0
 var route_goal=Vector2.ZERO
+var route_flags=[]
+var route_distance=0
 const HERO=preload("res://actors/hero_face.png")
 const XIA=preload("res://actors/xia_face.png")
 const FONT=preload("res://NotoSansSC.ttf")
@@ -30,6 +32,17 @@ var safe=32.0
 var low=0.0
 var time=0.0
 var boxes={}
+var widths={}
+func measure(word,n):
+	# Static button labels, map captions and repeated overlays share shaped widths.
+	# Bound both the number and the length of cached strings.
+	if word.length()>34: return font.get_string_size(word,0,-1,n).x
+	if widths.size()>384: widths.clear()
+	var entry=widths.get(word)
+	if entry!=null and entry.y==n: return entry.x
+	var w=font.get_string_size(word,0,-1,n).x
+	widths[word]=Vector2(w,n)
+	return w
 
 func setup(root):
 	game=root
@@ -41,10 +54,19 @@ func setup(root):
 
 func text(at,word,n=22,c=PAPER,centered=false,shadow=false,limit=0):
 	word=str(word)
-	var width=font.get_string_size(word,0,-1,n).x
+	var width=measure(word,n) if centered or limit>0 else 0
 	if limit>0 and width>limit:
-		n=maxi(15,int(n*limit/width))
-		width=font.get_string_size(word,0,-1,n).x
+		n=maxi(17,int(n*limit/width))
+		width=measure(word,n)
+		if width>limit:
+			var a=0
+			var b=word.length()
+			while a+1<b:
+				var mid=(a+b)>>1
+				if measure(word.left(mid)+"…",n)<=limit: a=mid
+				else: b=mid
+			word=word.left(a)+"…"
+			width=measure(word,n)
 	var pos=(at+Vector2(-width*0.5 if centered else 0,n*0.36)).round()
 	if shadow: draw_string_outline(font,pos,word,0,-1,n,6,Color("122932cf"))
 	draw_string(font,pos,word,0,-1,n,c)
@@ -129,13 +151,15 @@ func round_btn(at,r,id,col,k=1.0,down=false):
 	hits.append([Rect2(at-Vector2.ONE*(r+5),Vector2.ONE*(r+5)*2),id])
 	draw_circle(at+Vector2(0,4),r+2,Color("102531aa"),true,-1,true)
 	draw_circle(at,r,INK if down else col,true,-1,true)
+	if down: draw_arc(at,r+1,0,TAU,48,JADE,3,true)
 	draw_arc(at,r-3,0,TAU,64,Color("fae4adbb"),2,true)
 	icon(at,id,k)
 
 func button(at,w,title,id,primary=false,h=65):
 	var r=Rect2(at-Vector2(w,h)/2,Vector2(w,h))
 	hits.append([r,id])
-	box(r,GOLD if primary else Color("234650"),12,Color("f9e3b040"),2)
+	box(Rect2(r.position+Vector2(0,3),r.size),Color("0c2029aa"),13)
+	box(r,GOLD if primary else Color("1b434e"),13,Color("f9e3b080") if primary else Color("8ddbcc68"),2)
 	text(at,title,23,INK if primary else PAPER,true,false,w-18)
 
 func avatar(at,tex,health,total,name_,ally=false):
@@ -170,7 +194,9 @@ func _draw():
 	if OS.get_name()=="Android":
 		var region=DisplayServer.get_display_safe_area()
 		var ratio=size.x/DisplayServer.screen_get_size().x
-		safe=maxf(42,maxi(region.position.x,DisplayServer.screen_get_size().x-region.end.x)*ratio+8)
+		if region.has_area():
+			safe=maxf(42,maxi(region.position.x,DisplayServer.screen_get_size().x-region.end.x)*ratio+8)
+			low-=clampf((DisplayServer.screen_get_size().y-region.end.y)*ratio-20,0,64)
 	lesson=game.opening.step(g) if game.opening.focus(g) else []
 	if game.page=="overture":
 		Dawn.scene(self)
@@ -191,7 +217,7 @@ func _draw():
 	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["pause","desk","invite","exchange"] or game.page.begins_with("way_") or game.page.begins_with("study_") or game.page.begins_with("folk_")):
 		var width=minf(size.x-60,minf(820,maxf(300,font.get_string_size(game.message,0,-1,22).x+64)))
 		var z=Vector2(center.x,134) if game.page=="" else Vector2(center.x,39)
-		if game.page=="" and lesson: z.y=193
+		if game.page=="" and (lesson or g.radio.active(g)): z.y=193
 		if game.page=="" and g.combat.boss.nearby(g)!=null: z.y=210
 		if game.page=="" and game.message.begins_with("走近捡矿石"):
 			z.y=center.y+135
@@ -235,12 +261,13 @@ func guidance():
 	return ""
 
 func route(goal):
-	if route_time>time or route_time+0.5<time or route_goal!=goal.round():
+	if route_time>time or route_time+0.35<time or route_goal!=goal.round() or route_flags!=g.map.flags or (route_cache and p.distance_squared_to(route_cache[0])>4):
 		route_time=time
 		route_goal=goal.round()
-		route_cache=[]
-		if g.map.open(goal) and g.map.open(p):
-			route_cache=g.map.nav.get_id_path(Vector2i(p.round()),Vector2i(goal.round()))
+		route_flags=g.map.flags.duplicate()
+		game.atlas.update_path(g,p,goal)
+		route_cache=game.atlas.path
+		route_distance=game.atlas.last_walk
 	if route_cache.size()>=4 and p.distance_to(goal)>4:
 		return Vector2(route_cache[mini(5,route_cache.size()-1)])
 	return goal
@@ -267,7 +294,7 @@ func vitals():
 		var value=s.p.hp if i==0 else floori(s.energy)
 		var color=Color("ff9673") if i==0 else Color("77e1da")
 		var at=o+Vector2(86,26+i*33)
-		text(at,"生命" if i==0 else "精力",17,PAPER)
+		text(at,"生命" if i==0 else "精力",19,PAPER)
 		box(Rect2(at+Vector2(45,-5),Vector2(110,10)),Color("081d26"),4)
 		if value>0: box(Rect2(at+Vector2(45,-5),Vector2(1.1*value,10)),color,4)
 		text(at+Vector2(182,0),value,19,color,true)
@@ -324,9 +351,9 @@ func overlay():
 			break
 	var guide=route(goal[1])
 	var dir=p.direction_to(guide)
-	var distance=int(p.distance_to(goal[1]))
-	text(top+Vector2(-11,14),goal[0]+("   "+str(distance)+" 步" if distance>2 else ""),22,PAPER,true,false,308)
-	if distance>2:
+	var distance=route_distance if route_cache else roundi(p.distance_to(goal[1]))
+	text(top+Vector2(-11,14),goal[0]+(("   " if route_cache else "   直线 ")+str(distance)+" 步" if distance>2 else ""),22,PAPER,true,false,308)
+	if distance>2 and not dir.is_zero_approx():
 		var z=top+Vector2(168,14)
 		draw_colored_polygon(PackedVector2Array([z+dir*14,z-dir*9+dir.orthogonal()*9,z-dir*4,z-dir*9-dir.orthogonal()*9]),GOLD)
 		if g.enemy(p,6)==null:
@@ -460,10 +487,11 @@ func title_screen():
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	Dawn.motes(self,game.opening.age,true)
 	var at=Vector2(maxf(288,size.x*0.22),center.y-30)
-	text(at-Vector2(0,151),"S N O W    G A R D E N     /     5 . 7   R C",18,JADE,true,true)
+	text(at-Vector2(0,151),"T H E    S N O W    G A R D E N",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
+	text(Vector2(size.x-safe-61,size.y-32),"v 5.7.3",18,PAPER,true,true)
 	button(at+Vector2(0,151),362,"初次启程  ·  第一封信","intro",true,72)
 	button(at+Vector2(-95,235),174,"跳过引导","begin",false,63)
 	button(at+Vector2(95,235),174,"东行灯河镇","begin_east",false,63)
@@ -556,7 +584,7 @@ func copy(id):
 				hint="%s  ·  %d 次  $%.6f  ·  采纳 %d/%d"%[game.ai.status_text(),u.calls,u.spent/1000000.0,game.ai.outcomes.filter(func(v):return v.reason=="ok").size(),game.ai.outcomes.size()]
 			return ["旅途暂停",["%s    %s    %d 分 %02d 秒    存档 %d"%[slot,g.map.area(p),int(time/60),int(time)%60,g.vault.seq],"下一步    "+g.target()[0],hint],[
 				["跳过引导","free_walk"] if game.opening.active(g) else ["重温序章与引导","rehearse"],["操作说明","help"],["伙伴连接","direct"],["开启声音" if game.muted else "静音","mute"],
-				["切换旅程","book"],["保存并退出","quit"],["继续旅途","close",1]]]
+				["切换旅程","book"],["保存并退出","quit"],[game.DISPLAY_LABELS[game.display_mode],"display"],["继续旅途","close",1]]]
 		"book":
 			return ["切换旅程",["当前记录会保留。两段旅程的收获与约定相互独立。","切换到空记录会从折枝驿重新开始。","下次启动会记住你的选择。"],[["返回","pause"],["前往旅程一" if game.second else "前往旅程二","switch",1]]]
 		"chat":

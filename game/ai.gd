@@ -8,6 +8,7 @@ var supports_goals=false
 var handshake_quota=""
 const TARGETED=["scout","gather","cover"]
 const EVENT_COOLDOWN=12000 # Wall time in ms, unaffected by accelerated game clocks.
+const SHIFT_MARGIN=1.5 # Game seconds. A shore shift updates stock and household needs.
 const HTTP_GRACE_MS=500 # Time reserved for final main-loop validation.
 const RATE_COOLDOWN=30000
 var direct=null
@@ -360,9 +361,13 @@ func request_plan(id,g,message="",kind="plan"):
 	var data=g.plan_context(id,kind,message)
 	if supports_agents and g.s.has("folk"): data=g.Agent.context(g,id,kind,data,supports_goals)
 	if data.is_empty() or data.options.is_empty() or data.options.has("decline") or data.name!=CAST[id]: return false
+	# Avoid buying a plan against the outgoing shift. A subsequent scan uses
+	# fresh facts if still eligible. Dialogue and invitations are never held.
+	if kind=="field" and mode=="cloud" and data.status.get("agent53",false) and data.status.get("shore",false):
+		if g.s.sea.shift<=g.s.clock+SHIFT_MARGIN: return false
 	if supports_goals and g.s.has("annals"):
 		data.goal=g.s.annals.people[id].purpose
-		if not data.status.has("horizon"): data.status.social55=g.Social.context(g,id)
+		if not data.status.has("horizon") and not data.status.has("social55"): data.status.social55=g.Social.context(g,id)
 	if data.status.has("conversation"):
 		var origin=origin_label()
 		data.status.conversation=data.status.conversation.filter(func(row):return row.get("来源","")==origin)

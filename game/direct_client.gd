@@ -92,9 +92,9 @@ func freeze(reason):
 	if not fault: set_route(usage.route,true)
 
 func cancel(id):
-	if holds.has(id):
-		holds.erase(id)
-		freeze("请求中断，已保留预扣")
+	if not holds.has(id): return
+	holds.erase(id)
+	freeze("请求中断，已保留预扣")
 	if testing:
 		testing=false
 		config={}
@@ -164,6 +164,9 @@ func checked(result,status,_headers,body,ai,id):
 			var answer=choices[0].message.get("content")
 			if not answer is String or parser.parse(answer)!=OK or not parser.data is Dictionary or not whole(parser.data.get("ok"),1,1) or not choices[0].get("finish_reason") is String or choices[0].finish_reason!="stop": why="model_format"
 	if why!="":
+		# A failed probe is no longer in flight. Keep the full debit if no
+		# usage could be verified, including on a cold start.
+		if receipt.is_empty(): set_route("offline",true)
 		if why=="upstream_rate": ai.rate_until=Time.get_ticks_msec()+ai.RATE_COOLDOWN
 		info=ai.CAUSES[why]+" · 未连接，核对地址、密钥或模型"
 		ai.direct=null

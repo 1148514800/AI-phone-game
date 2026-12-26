@@ -18,26 +18,10 @@ static func lantern(l,p):
 	rect(l,p,-4,-14,8,10,INK)
 	rect(l,p,-3,-13,6,7,RED)
 	rect(l,p,-1,-12,2,5,GOLD)
-	l.draw_circle(p-Vector2(0,9),11,Color("ffb55824"))
+	l.east.glow(p-Vector2(0,9),31,GOLD,0.64)
 
 static func house(l,p,high):
-	rect(l,p,-27,-7,56,12,Color("48394455"))
-	rect(l,p,-23,-27,46,27,INK)
-	rect(l,p,-21,-25,42,22,Color("ae6946"))
-	for x in [-17,8]:
-		rect(l,p,x,-20,10,11,INK)
-		rect(l,p,x+1,-19,8,9,GOLD)
-		rect(l,p,x+4,-19,1,9,INK)
-		rect(l,p,x,-15,10,1,INK)
-	rect(l,p,-5,-17,10,16,INK)
-	for i in range(2 if high else 1):
-		var z=p-Vector2(0,i*15)
-		poly(l,z,[[-31,-23],[-22,-26],[-8,-39],[8,-39],[22,-26],[31,-23],[27,-19],[-27,-19]],INK)
-		poly(l,z,[[-26,-23],[-9,-37],[9,-37],[26,-23]],Color("2b7274"))
-		for k in 4:
-			rect(l,z,-10-k*4,-37+k*4,20+k*8,1,Color("60a8a1"))
-		rect(l,z,-11,-40,22,2,GOLD)
-		rect(l,z,-26,-22,52,2,Color("d45b42"))
+	l.east.icon("tower" if high else "ferry",p-Vector2(0,25 if high else 18))
 	for x in [-24,24]: lantern(l,p+Vector2(x,1))
 
 static func sail(l,p):
@@ -45,10 +29,18 @@ static func sail(l,p):
 	var wave=round(sin(l.t*2)*2)
 	poly(l,p,[[2,-37],[15+wave,-23],[18+wave,-9],[2,-9]],IVORY)
 	poly(l,p,[[-2,-33],[-13,-10],[-2,-10]],Color("f89761"))
+	poly(l,p,[[3,-36],[10+wave,-18],[4,-10],[3,-10]],Color("f7d394"))
 	rect(l,p,5,-21,7,2,RED)
+	rect(l,p,-1,-41,2,3,GOLD)
+	rect(l,p,-9+wave,-39,8-wave,3,RED)
+	rect(l,p,-8+wave,-36,2,2,RED)
 	poly(l,p,[[-20,-6],[23,-6],[15,3],[-13,3]],INK)
 	rect(l,p,-15,-5,33,3,Color("d48348"))
 	rect(l,p,-14,4,31,1,JADE)
+	if not l.low:
+		for i in 4:
+			var dx=round(sin(l.t*3+i)*4)
+			rect(l,p,-12+dx+i*2,6+i*3,26-i*4,2,Color("dafed436") if i else Color("103c6180"))
 
 static func paint(l):
 	var s=l.g.s
@@ -60,40 +52,6 @@ static func paint(l):
 	if l.bounds.has_point(C.at("trade")): lantern(l,C.at("trade")*16)
 	if l.bounds.end.x<132: return
 	var t=l.t
-	for y in range(floori(l.bounds.position.y),ceili(l.bounds.end.y)):
-		for x in range(maxi(132,floori(l.bounds.position.x)),ceili(l.bounds.end.x)):
-			var q=Vector2i(x,y)
-			var p=Vector2(q)*16-Vector2.ONE*8
-			var n=posmod(x*131+y*53+x*y*7,71)
-			var water=map.water.has(q) or x>=200 or y>=132
-			if water:
-				var c=Color("197b90") if y>106 else Color("205878")
-				rect(l,p,0,0,16,16,c.lerp(Color("48c3c0"),0.16+sin(0.32*y+0.14*x+t)*0.09))
-				for d in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
-					if not map.water.has(q+d) and x<199 and y<131:
-						var v=Vector2(d)
-						l.draw_line(p+Vector2(8,8)+v*6-v.orthogonal()*8,p+Vector2(8,8)+v*6+v.orthogonal()*8,Color("49beb5"),5)
-						l.draw_line(p+Vector2(8,8)+v*7-v.orthogonal()*8,p+Vector2(8,8)+v*7+v.orthogonal()*8,IVORY,1)
-				if n%3==0: rect(l,p,4+round(3*sin(t+n)),n%14,6+n%4,1,Color("b6ffff99"))
-				if n%11==0: rect(l,p,1,6,4,1,Color("103d61"))
-			else:
-				var path=map.roads.has(q)
-				var color=Color("eeb177") if path else (Color("7aa889") if y<=100 else Color("e2ca91"))
-				rect(l,p,0,0,16,16,color.lightened(n*0.0014))
-				rect(l,p,2+n%10,n%14,4,1,Color("90544955"))
-				if not path and n%5==0:
-					rect(l,p,3,6,10,5,Color("4b8470"))
-					rect(l,p,4,4,6,5,Color("91bd74"))
-					rect(l,p,7,4,3,2,IVORY)
-			if map.bridges.has(q):
-				rect(l,p,0,0,16,16,Color("764854"))
-				for i in 4: rect(l,p,1,i*4,15,3,Color("c2865c") if (n+i)%3 else Color("daaa74"))
-				for d in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
-					if map.walls.has(q+d):
-						var a=p+Vector2(8,8)+Vector2(d)*7
-						l.draw_line(a-Vector2(d).orthogonal()*8,a+Vector2(d).orthogonal()*8,INK,2)
-						rect(l,a,-2,-5,4,6,INK)
-						rect(l,a,-2,-5,4,2,GOLD)
 	for a in [[150,114],[156,112],[160,118],[170,114],[187,89],[183,114]]:
 		var v=Vector2(a[0],a[1])
 		if l.bounds.has_point(v): house(l,v*16,a[0] in [156,187])
@@ -113,6 +71,7 @@ static func paint(l):
 			rect(l,p,-34,-38,68,4,INK)
 			rect(l,p,-27,-26,54,2,GOLD)
 			for j in 3: l.draw_arc(p-Vector2(0,14),10+j*3,t+j,t+j+PI*1.6,18,JADE if lit else Color("fff8c8"),1.4)
+			l.east.glow(p-Vector2(0,14),68,JADE if lit else GOLD,0.69)
 			l.draw_circle(p-Vector2(0,14),5,JADE if lit else GOLD)
 		elif k=="pool":
 			for j in 4:
@@ -139,10 +98,13 @@ static func person(l,p,i,named):
 	rect(l,p,-6,-9,12,11,INK)
 	rect(l,p,-5,-9,10,10,col if named else Color("996453"))
 	rect(l,p,-5,-4,10,2,GOLD)
+	rect(l,p,-4,-8,2,4,IVORY)
+	rect(l,p,-4,-2,2,4,col)
+	rect(l,p,3,-7,2,3,Color("fff2bc"))
 	rect(l,p,-6,-17,12,10,INK)
 	rect(l,p,-4,-15,8,7,Color("ffd094"))
 	for x in [-3,2]: rect(l,p,x,-13,1,2,INK)
-	poly(l,p,[[-10,-15],[0,-22],[10,-15]],GOLD if named else Color("e2ad65"))
+	l.east.icon("hat",p+Vector2(0,-18),1.25,Color.WHITE if named else Color("d6c0a8"))
 	rect(l,p,-9,-16,18,2,col)
 	if named:
 		var id=l.g.s.sea.crew[i]

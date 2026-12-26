@@ -50,7 +50,7 @@ func draw(ui):
 	if not listing: b.portrait(ui,who,o+Vector2(69,62),39)
 	ui.text(o+Vector2(44 if listing else 132,43),"公会   /   行程动态" if listing else "传话   /   "+ui.g.guild.tag(who),29,ui.GOLD)
 	var caption="按收到时间排列，点一条可查看人物。" if listing else ui.g.guild.state(ui.g,who)+"     ·     "+game.ai.status_text()
-	ui.text(o+Vector2(44 if listing else 132,84),caption,19,ui.PALE)
+	ui.text(o+Vector2(44 if listing else 132,84),caption,20,ui.PALE,false,false,711)
 	var records=s.dispatch_log if listing else f.dialog
 	var thread=ui.g.radio.context(who)
 	if not listing:
@@ -82,7 +82,7 @@ func draw(ui):
 		ui.text(at,label,19,ui.GOLD if source=="云端" else ui.JADE)
 		var line=e.line if listing else e.text
 		ui.text(at+Vector2(0,32),line.left(35)+("…" if listing and line.length()>35 else ""),21,ui.PAPER,false,false,735)
-		if not listing and line.length()>35: ui.text(at+Vector2(0,61),line.substr(35),20,ui.PAPER)
+		if not listing and line.length()>35: ui.text(at+Vector2(0,61),line.substr(35),20,ui.PAPER,false,false,806)
 	if records.is_empty():
 		ui.text(o+Vector2(470,306),"还没有传话记录" if listing else ui.g.guild.PEOPLE[who][2],25,ui.PAPER,true)
 		ui.text(o+Vector2(470,354),"模型决策和本地传话会在这里留档。" if listing else "可以先问问对方打算去哪里。",20,ui.PALE,true)

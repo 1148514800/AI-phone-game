@@ -25,6 +25,10 @@ func load_meter():
 	if not whole(row.get("inflight",0),0,2): return false
 	row.inflight=int(row.get("inflight",0))
 	if row.get("route") not in ["gateway","direct","offline"] or not row.get("locked") is bool or row.uncertain>row.calls: return false
+	# Every hold is uncertain, every receipt counted at least one token of
+	# each kind and every call has a positive, rounded-up debit.
+	var settled=row.calls-row.uncertain
+	if row.inflight>row.uncertain or row.spent<row.calls or row.prompt<settled or row.completion<settled: return false
 	usage=row
 	fault=false
 	return true
@@ -65,12 +69,14 @@ func reserve(id,cfg,body,limit):
 	row.uncertain+=1
 	row.inflight=holds.size()+1
 	if not commit_meter(row): return "ledger"
-	holds[id]=amount
+	# Keep only the pricing in force at dispatch. Neither lane may reprice
+	# an outstanding call by changing its current configuration.
+	holds[id]={"amount":amount,"model":cfg.model,"input_rate":cfg.input_rate,"output_rate":cfg.output_rate}
 	return ""
 
-func settle(id,cfg,data):
+func settle(id,_cfg,data):
 	if not holds.has(id): return {}
-	var amount=holds[id]
+	var quote=holds[id]
 	holds.erase(id)
 	if not data is Dictionary: return {}
 	var p=data.get("prompt_tokens")
@@ -83,15 +89,15 @@ func settle(id,cfg,data):
 	cached=data.get("prompt_cache_hit_tokens",cached)
 	var thinking=extra.get("reasoning_tokens",0) if extra is Dictionary else 0
 	if not whole(cached,0,p) or not whole(thinking,0,c): return {}
-	var spent=cost(cfg,p,c)
+	var spent=cost(quote,p,c)
 	var row=usage.duplicate()
-	row.spent+=spent-amount
+	row.spent+=spent-quote.amount
 	row.prompt+=int(p)
 	row.completion+=int(c)
 	row.uncertain-=1
 	row.inflight=holds.size()
 	if not commit_meter(row): return {}
-	return {"request_id":id,"model":cfg.model,"prompt":int(p),"completion":int(c),"cached":int(cached),"reasoning":int(thinking),"charge_nusd":spent*1000}
+	return {"request_id":id,"model":quote.model,"prompt":int(p),"completion":int(c),"cached":int(cached),"reasoning":int(thinking),"charge_nusd":spent*1000}
 
 func set_route(route,locked=false):
 	if not load_meter(): return false

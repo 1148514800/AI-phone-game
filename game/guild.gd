@@ -692,13 +692,15 @@ func battle(g,id,dt):
 	var band_member=g.tales.member(g,id)
 	var best=6.0 if team or band_member else 5.0 if f.stance=="cautious" else 4.1
 	var score=best
+	var radius=6.6 if team or band_member else best
 	for mob in s.monsters:
-		if mob.hp<=0 or mob.get("elite",false) or (not team and (mob.has("wild") or mob.get("starter",false) or mob.id in ["spectrum","nightglass"])) or mob.id=="briar": continue
+		if mob.hp<=0: continue
 		var d=mob.pos.distance_to(a.pos)
+		if d>=radius or mob.get("elite",false) or (not team and (mob.has("wild") or mob.get("starter",false) or mob.id in ["spectrum","nightglass"])) or mob.id=="briar": continue
 		var threat=team and mob.pos.distance_to(s.p.pos)<3.2 and g.clear(s.p.pos,mob.pos)
 		var task=band_member and mob.id in s.saga.event.foes
 		var priority=d-(2.2 if threat else 0.0)-(0.7 if team and mob.warn>0 else 0.0)-(1.5 if task else 0.0)
-		if priority<score and d<(6.6 if team or band_member else best) and g.clear(a.pos,mob.pos):
+		if priority<score and g.clear(a.pos,mob.pos):
 			foe=mob
 			best=d
 			score=priority
@@ -747,8 +749,7 @@ func tick(g,dt):
 		var f=s.folk[id]
 		a.walk=false
 		if f.mate!="" and partner(g,id)!=f.mate: close_pair(g,id)
-		if id!="xia":
-			for k in ["cd","swing","cast","hurt"]: a[k]=maxf(0,a[k]-dt)
+		if id!="xia": g.cooldowns(a,dt)
 		if g.tales.held(g,id):
 			elapsed.erase(id)
 			continue

@@ -18,6 +18,8 @@ var details=TileMapLayer.new()
 var scenery_rows={}
 var font:Font
 var t=0.0
+var low=false
+var terrain=preload("res://daylight_art.gd").new()
 var spell_art=preload("res://spell_art.gd").new()
 var east=preload("res://reach_art.gd").new()
 const Moon=preload("res://echo_art.gd")
@@ -27,24 +29,33 @@ const INK=Color("142934")
 
 func setup(world,face):
 	g=world
+	east.land=self
 	map=g.map
+	var canopy=preload("res://canopy_art.gd").new()
+	canopy.bake(self)
 	for prop in map.props:
 		var row=int(prop[0].y)
 		if not scenery_rows.has(row): scenery_rows[row]=[]
-		scenery_rows[row].append(prop)
+		scenery_rows[row].append(canopy.prop(self,prop))
 	font=face
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 	var tiles=TileSet.new()
 	tiles.tile_size=Vector2i(16,16)
-	for key in ["Floor","Water","Nature","House"]:
+	# Register only the atlas cells actually placed in a TileMapLayer.
+	# Large scenery and chests are drawn from texture regions separately.
+	for spec in [["Nature",2,Rect2i(0,10,10,3)],["House",3,Rect2i(10,16,3,1)]]:
 		var src=TileSetAtlasSource.new()
-		src.texture=TEX[key]
+		src.texture=TEX[spec[0]]
 		src.texture_region_size=Vector2i(16,16)
-		tiles.add_source(src)
-		for y in src.get_atlas_grid_size().y:
-			for x in src.get_atlas_grid_size().x: src.create_tile(Vector2i(x,y))
+		tiles.add_source(src,spec[1])
+		var region=spec[2]
+		for y in range(region.position.y,region.end.y):
+			for x in range(region.position.x,region.end.x): src.create_tile(Vector2i(x,y))
+	terrain.install(self,tiles)
 	for layer in [ground,details]:
 		layer.tile_set=tiles
+		# Fit the visible 27x15 cells more closely without multiplying batches.
+		layer.rendering_quadrant_size=8
 		layer.position=Vector2(-8,-8)
 		layer.z_index=-2 if layer==ground else -1
 		add_child(layer)
@@ -61,22 +72,20 @@ func setup(world,face):
 			if r<0.15 and x>=45 and map.legacy_detail.has(q):
 				flower=rng.randi_range(0,5)
 			if x>=Valley.SIZE.x: continue
+			terrain.west(self,q,snow)
 			if map.water.has(q):
-				ground.set_cell(q,1,edge(q,map.water)+Vector2i(0,6))
 				if map.bridges.has(q):
 					var u=10 if not map.bridges.has(q+Vector2i.LEFT) else (12 if not map.bridges.has(q+Vector2i.RIGHT) else 11)
 					details.set_cell(q,3,Vector2i(u,16))
 				elif r<0.10 and map.water.has(q+Vector2i.UP) and map.water.has(q+Vector2i.DOWN) and not map.spans.has(q):
-					details.set_cell(q,1,Vector2i(11,rng.randi_range(2,4)))
-			elif map.roads.has(q):
-				ground.set_cell(q,0,edge(q,map.roads)+Vector2i(0,21 if snow else 7))
-			else:
-				ground.set_cell(q,0,Vector2i(1,15) if snow else Vector2i(0 if r<0.7 else (1 if r<0.89 else 3),12))
+					ground.set_cell(q,terrain.index,Vector2i(rng.randi_range(2,4),terrain.LILY))
+			elif not map.roads.has(q):
 				if r<0.15 and not map.grove.has(q) and (x<45 or flower>=0):
 					var v=[Vector2i(4,11),Vector2i(1,11),Vector2i(0,11),Vector2i(5,11),Vector2i(2,11),Vector2i(1,10)]
 					if x<45: flower=rng.randi_range(0,5)
 					details.set_cell(q,2,Vector2i(flower+4,12) if snow else v[flower])
 	preload("res://reach_tiles.gd").new().install(self,tiles)
+	terrain.coast(self)
 	update_camera()
 
 func edge(q,data):
@@ -105,6 +114,8 @@ func scenery(s):
 
 func _draw():
 	if g==null: return
+	low=Engine.get_meta("mt_low",false)
+	terrain.glints(self)
 	var s=g.s
 	var story=s.get("saga",{})
 	var team=story.get("team",{})
@@ -132,13 +143,6 @@ func _draw():
 				var mid=r.get_center()
 				draw_line(mid-Vector2(3,0),mid-Vector2(0,3),Color.WHITE,1)
 				draw_line(mid-Vector2(0,3),mid+Vector2(3,0),Color.WHITE,1)
-	for i in 3:
-		var ford=Valley.FORDS[i]
-		if not bounds.has_point(ford): continue
-		for j in 42:
-			var p=ford*16+Vector2(fmod(j*109+t*6,700)-350,sin(j*27)*14)
-			if absf(p.x-ford.x*16)>30 and not map.bridges.has(Vector2i((p/16).round())):
-				draw_line(p,p+Vector2(4,0),Color(1,1,1,0.38+0.26*sin(t*2+j)),1)
 	scenery(s)
 	east.paint(self)
 	east.titles()
@@ -187,10 +191,9 @@ func _draw():
 		if m.warn>0:
 			var start=m.pos*16
 			var end=start+m.aim*16*m.get("reach",10.3 if m.thorn else 6.0)
-			if m.thorn and m.get("fan",false):
-				for angle in [-.285,.285]: draw_line(start,start+(end-start).rotated(angle),Color("ff8357ad"),4)
 			draw_line(start,end,Color("ff532f66"),13.0)
 			draw_line(start,end,Color("fff0b2"),1.0)
+			spell_art.charge(self,m,start,end)
 			draw_arc(start,13,0,TAU*(1-m.warn/(m.get("tell",0.8)+0.01)),24,Color("ffcf55"),2)
 		actor(m,"thorn" if m.thorn else "boar")
 		if event and m.id in event.foes:
@@ -237,7 +240,7 @@ func _draw():
 			draw_string(font,pos,e[2],0,-1,11,Color("ffe7a6"))
 	if camera.x>=Valley.SIZE.x and camera.y<100: return
 	var snow=camera.y<32 and s.garden.mode!="flow"
-	for j in (96 if snow else 27):
+	for j in ((30 if low else 76) if snow else (8 if low else 21)):
 		var v=Vector2(fposmod(j*61+sin(t+j)*7+t*4,640)-320,fposmod(j*73+t*(15+j%7),300)-150)
 		var p=camera*16+v
 		draw_rect(Rect2(p.round(),Vector2(2,1+j%2)),Color(1,1,1,0.9) if snow else Color(1,0.93,0.62,0.7))
@@ -283,8 +286,8 @@ func actor(a,key):
 		# Keep both silhouettes readable at a shared mechanism.
 		p.x+=signf(-1 if a.pos.x<=camera.x else 1)*round((1.1-a.pos.distance_to(camera))*15)
 	if friend and g.party.id(g)==key and a.hp>0:
-		var badge=p+Vector2(0,-24+sin(t*3))
-		draw_arc(p,11,0,TAU,30,Color("80fff1af"),1.25)
+		var badge=p+Vector2(0,-31+sin(t*3))
+		draw_arc(p+Vector2(0,1),12,0.12,PI-0.12,15,Color("80fff1cf"),1.25)
 		draw_colored_polygon(PackedVector2Array([badge+Vector2(-3,0),badge+Vector2(3,0),badge+Vector2(0,4)]),Color("99fff0"))
 	var mob=not player and not friend
 	var c=Color.WHITE
@@ -295,41 +298,72 @@ func actor(a,key):
 	if a.cast>0: row=4
 	if player and g.s.roll>0:
 		row=4
-		for j in range(1,4):
-			draw_texture_rect_region(TEX[key],Rect2(p-Vector2(11,13)-g.s.dash*j*5,Vector2(22,22)),Rect2(col*16,row*16,16,16),Color(1,1,1,0.20))
+		for j in range(1,3 if low else 5):
+			draw_texture_rect_region(TEX[key],Rect2(p-Vector2(13,19)-(g.s.dash*j*5).round(),Vector2(26,26)),Rect2(col*16,row*16,16,16),Color(0.65,1,0.93,0.35-j*0.07))
 	if a.hp<=0: row=5
 	if a.hurt>0 and sin(t*34)>0: c=Color(1,0.43,0.36,0.8)
 	if mob and a.frozen>0: c=Color("8deaef")
-	var width=(31 if a.get("elite",false) else 24) if mob else 22
+	var elite=mob and a.get("elite",false)
+	var width=(32 if elite else 24) if mob else (26 if player else 24)
+	var height_offset=1 if (not a.walk and sin(t*3+p.x*0.01)>0) or row in [1,2] else 0
+	var step=a.look*2 if row==3 or row==4 else Vector2.ZERO
+	var body=p+(step+Vector2(0,-height_offset)).round()
+	if player:
+		east.glow(p+Vector2(0,5),43,GOLD,0.44)
+		if row!=5 and g.s.roll<=0:
+			var turn=1 if a.look.x>=0 else -1
+			var flutter=round(sin(t*(17 if a.walk else 5))*2)
+			draw_set_transform(body,0,Vector2(turn,1))
+			east.icon("sash",Vector2(-10,-3+flutter),1.35 if a.walk else 1.0)
+			if row<3:
+				draw_set_transform(body+Vector2(9*turn,-1),-0.31*turn)
+				east.icon("blade",Vector2.ZERO,1.0)
+			draw_set_transform(Vector2.ZERO)
+	elif friend and row<3 and key in east.tiles:
+		var side=1 if a.look.x>=0 else -1
+		draw_set_transform(body+Vector2(-10*side,-3),-0.4*side,Vector2(side,1))
+		east.icon(key,Vector2.ZERO,1.2)
+		draw_set_transform(Vector2.ZERO)
+	elif elite:
+		spell_art.mantle(self,a,body,c)
+	if not mob and a.walk and row in [1,2] and not low:
+		var trail=body-a.look*9+Vector2(0,6)
+		draw_rect(Rect2(trail.round(),Vector2(3,2)),Color("ffe9a695"))
+		draw_rect(Rect2((trail-a.look*4).round(),Vector2(2,1)),Color("fff6cb8c"))
 	draw_set_transform(p+Vector2(0,6),0,Vector2(1,0.4))
 	draw_circle(Vector2.ZERO,9,Color("18243469"))
 	draw_set_transform(Vector2.ZERO)
-	var dest=Rect2(p-Vector2(width/2.0,width-7+(1 if not a.walk and sin(t*3)>0 else 0)),Vector2(width,width))
+	var dest=Rect2(body-Vector2(width/2.0,width-7),Vector2(width,width))
 	if mob and a.id.begins_with("reef_"): preload("res://sea_art.gd").beast(self,a,p,c)
 	elif mob and a.id=="nightglass": Moon.spirit(self,a,p,c)
 	elif mob and a.get("breed","")=="prism": preload("res://lore_art.gd").prism(self,a,p,c)
 	elif mob and a.get("breed","") in ["moth","bell","warden"]: east.monster(a,p,c)
 	else: draw_texture_rect_region(TEX[preload("res://registry.gd").FACE.get(key,key)],dest,Rect2(col*16,row*16,16,16),c)
-	if a.swing>0 and not mob:
-		var angle=a.look.angle()
-		var end=angle+1.25-a.swing*10
-		draw_arc(p,24,angle-1.3,end,16,Color("fff4d7"),2.5)
-		draw_line(p+Vector2.RIGHT.rotated(end)*8,p+Vector2.RIGHT.rotated(end)*26,Color("ffcc62"),2)
+	if elite:
+		east.icon("crest",body+Vector2(0,-24),1.0,Color("ffc369") if a.hp*2<=a.max_hp else Color.WHITE)
+	elif friend and key in g.People.R.ISLAND and row!=5:
+		east.icon("hat",body+Vector2(0,-14),1.45)
+	if a.swing>0 and not mob: spell_art.slash(self,a,p)
+	if a.cast>0 and not mob:
+		var hand=body+a.look*14-Vector2(0,4)
+		east.glow(hand,43,Color("81fff0"),0.8)
+		draw_arc(hand,5+sin(t*31),0,TAU,6,Color("fff5ba"),1.3)
+		draw_circle(hand,2,Color.WHITE)
 	if mob:
 		var color=Color("f4815c")
 		if a.wet>0 or a.frozen>0:
 			color=Color("81f3ff")
 			draw_arc(p,13,0,TAU,6 if a.frozen>0 else 32,color,1.4)
-		var height=27 if a.get("breed","")=="bell" else 22
+		var height=32 if elite else 27 if a.get("breed","")=="bell" or a.id=="reef_mother" else 22
 		if a.get("breed","")=="bell" and g.s.reach.tuned.size()==2: color=Color("75f7da")
 		draw_rect(Rect2(p-Vector2(10,height),Vector2(20,3)),INK)
 		draw_rect(Rect2(p-Vector2(9,height-1),Vector2(18.0*a.hp/a.get("max_hp",52 if a.thorn else 70),1)),color)
 	if friend:
 		if a.hp<(82 if key=="xia" else 108 if key=="shi" else 90):
-			draw_rect(Rect2(p-Vector2(10,19),Vector2(20,2)),INK)
-			draw_rect(Rect2(p-Vector2(10,19),Vector2(20.0*a.hp/(82 if key=="xia" else 108 if key=="shi" else 90),2)),Color("78edbe"))
+			draw_rect(Rect2(p-Vector2(10,23),Vector2(20,2)),INK)
+			draw_rect(Rect2(p-Vector2(10,23),Vector2(20.0*a.hp/(82 if key=="xia" else 108 if key=="shi" else 90),2)),Color("78edbe"))
 		elif key=="xia" or g.s.market.team==key:
-			mark(p+Vector2(0,-20),Color("6bffe0") if a.hp>0 else Color.RED)
+			mark(p+Vector2(0,-24),Color("6bffe0") if a.hp>0 else Color.RED)
 
 func garden_items(s):
 	for pair in [[g.guild.PLOT,s.market.patch,Color("65efac")],[g.guild.SEED,int(s.market.owner==""),Color("bddbff")]]:
@@ -350,15 +384,14 @@ func scenery_row(props,s):
 		var at=prop[0]
 		if not bounds.has_point(at): continue
 		if camera.x>=Valley.SIZE.x and at.x<Valley.SIZE.x and at.y<48: continue
-		var tex=prop[1]
-		var src=prop[2]
-		var pos=Vector2(at.x*16-src.size.x/2,at.y*16-src.size.y+9)
-		var dst=Rect2(pos,src.size)
-		var shade=Color.WHITE
-		if tex=="Nature":
-			shade=Color("eaf4f4") if at.y<30 else Color(0.95,1,0.98)
-			if (at.x>=Valley.SIZE.x or (camera.x>=Valley.SIZE.x and at.y>=48)) and at.y<100:
-				shade=Color("71dacb") if at.y>=51 else Color("62a9b2")
-			if (dst.has_point(camera*16) or dst.has_point(s.x.pos*16)) and at.y>camera.y: shade.a=0.52
-		if tex=="House" and src.size.y>=64 and dst.has_point(camera*16): shade.a=0.6
-		draw_texture_rect_region(TEX[tex],dst,src,shade)
+		var dst=prop[3]
+		var shade=prop[4]
+		if prop[5] and at.y>camera.y and (dst.has_point(camera*16) or dst.has_point(s.x.pos*16)): shade.a=0.52
+		if prop[6] and dst.has_point(camera*16): shade.a=0.6
+		draw_texture_rect_region(prop[1],dst,prop[2],shade)
+		if prop[6] and shade.a>0.9:
+			var base=at*16
+			for side in [-1,1]:
+				var lamp=base+Vector2(side*25,-3)
+				if not low: east.glow(lamp,34,GOLD,0.38+0.06*sin(t*2+at.x))
+				east.icon("lantern",lamp+Vector2(side*2,0 if low else round(sin(t*2+at.x))))

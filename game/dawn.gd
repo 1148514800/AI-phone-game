@@ -2,10 +2,11 @@ extends RefCounted
 const Journey=preload("res://first_path.gd")
 
 static func motes(ui,t,snow):
-	for i in (72 if snow else 26):
+	var low=Engine.get_meta("mt_low",false)
+	for i in ((25 if low else 60) if snow else (9 if low else 21)):
 		var at=Vector2(fposmod(i*137.0+t*14+sin(t+i)*13,ui.size.x),fposmod(i*197+t*(23+i%7*4),ui.size.y))
 		var c=Color("e4fbff") if snow else Color("ffe492")
-		ui.draw_circle(at,1.5+i%3,Color(c,0.46+0.36*sin(i+1.4*t)))
+		ui.draw_rect(Rect2(at.round(),Vector2(2+i%3,3+i%2)),Color(c,0.46+0.36*sin(i+1.4*t)))
 
 static func scene(ui):
 	var story=ui.game.opening

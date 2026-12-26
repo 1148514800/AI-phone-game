@@ -1,7 +1,7 @@
 extends RefCounted
 const Store=preload("res://secure_link.gd")
 const Client=preload("res://direct_client.gd")
-const LABELS=["Base URL","API Key","模型名称","累计次数","预算 USD","输入单价","输出单价"]
+const LABELS=["服务地址","API Key","模型名称","次数上限","预算 USD","输入单价","输出单价"]
 const LIMITS=[385,512,96,7,12,12,12]
 var edits=[]
 
@@ -119,10 +119,21 @@ func action(app,id):
 			app.show_page("direct")
 	return true
 
+func row_y(i):
+	return 89+64*i if i<3 else 281+64*int((i-3)/2.0)
+
 func draw(ui):
 	var app=ui.game
 	var p=app.personal
 	var o=(ui.center-Vector2(518,332)).round()
+	# Keep the active numeric row and its label above a landscape keyboard.
+	if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
+		var keyboard=DisplayServer.virtual_keyboard_get_height()
+		if keyboard>0:
+			var usable=ui.size.y*(1.0-float(keyboard)/maxi(1,DisplayServer.window_get_size().y))
+			for i in edits.size():
+				if edits[i].has_focus():
+					o.y-=maxf(0,o.y+row_y(i)+62-usable)
 	ui.draw_rect(Rect2(Vector2.ZERO,ui.size),Color("061b29ba"))
 	ui.box(Rect2(o,Vector2(1036,664)),ui.PANEL,24,Color("9be0d174"))
 	ui.text(o+Vector2(38,52),"模型直连",32,ui.GOLD)
@@ -132,14 +143,14 @@ func draw(ui):
 	ui.round_btn(o+Vector2(983,45),29,"close",ui.TEAL)
 	for i in edits.size():
 		var x=38 if i<3 or i%2==1 else 530
-		var y=89+64*i if i<3 else 281+64*int((i-3)/2.0)
+		var y=row_y(i)
 		ui.text(o+Vector2(x,y+35),LABELS[i],22,ui.PAPER)
 		var f=edits[i]
 		f.position=o+Vector2(x+136,y)
 		f.size=Vector2(687 if i==1 else 824 if i<3 else 332,52)
 		if i==1: ui.button(o+Vector2(937,y+26),119,"粘贴","paste_key",false,52)
 		if i==1 and p.saved and not p.testing: f.placeholder_text="已加密保存 · 地址相同时可留空"
-	ui.text(o+Vector2(40,431),"单价按美元 / 百万 Token 估算，请按模型核对。设备预算不能替代供应商限额。",19,ui.PALE)
+	ui.text(o+Vector2(40,431),"单价为美元 / 百万 Token。次数与预算累计计算，不能替代供应商限额。",19,ui.PALE)
 	ui.box(Rect2(o+Vector2(36,447),Vector2(964,118)),Color("1a4048"),16)
 	var u=p.usage
 	var detail="已用 %d 次   $%.6f   ·   输入 %d   输出 %d   ·   未确认 %d 次已预扣"%[u.calls,u.spent/1000000.0,u.prompt,u.completion,u.uncertain]

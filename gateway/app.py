@@ -209,7 +209,20 @@ def messages(ctx):
         system, content = SYSTEM, ctx.model_dump_json(exclude_unset=True)
     else:
         if ctx.status.get("agent53") is True:
-            return goals54.messages(ctx) if ctx.status.get("agent54") is True else agent53.messages(ctx)
+            # Match direct_prompt.gd. Keep the complete snapshot for validation.
+            state = dict(ctx.status)
+            enhanced = state.pop("agent54", False) is True
+            state.pop("agent53")
+            state.pop("version", None)
+            if state.get("潮绫传闻") == state.get("潮报（传闻）"):
+                state.pop("潮绫传闻", None)
+            if enhanced:
+                state["stage"] = dict(state["stage"])
+                state["stage"].pop("version", None)
+                social = state.get("social55")
+                if isinstance(social, dict) and social.get("人生志向") == ctx.goal:
+                    state["social55"] = {k: v for k, v in social.items() if k != "人生志向"}
+            return (goals54 if enhanced else agent53).messages(ctx.model_copy(update={"status": state}))
         if ctx.status.get("shore") is True:
             if ctx.kind == "field":
                 state = dict(ctx.status)
