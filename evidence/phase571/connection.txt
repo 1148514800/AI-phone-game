@@ -1,0 +1,94 @@
+prior
+Sat Dec 26 04:57:50 UTC 2026
+Active default network: 101
+           TOTAL PSS:   199793            TOTAL RSS:   318348      TOTAL SWAP (KB):        0
+2130
+desktop|15|ok|15|5195508|2026-12-26 04:57:39
+mobile|26|ok|26|10478652|2026-12-26 04:57:44
+ok
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+TotalTime: 344
+WaitTime: 346
+Complete
+service_stopped
+Sat Dec 26 04:58:27 UTC 2026
+Active default network: 101
+           TOTAL PSS:   196783            TOTAL RSS:   315996      TOTAL SWAP (KB):        0
+2130
+desktop|15|ok|15|5195508|2026-12-26 04:57:39
+mobile|27|ok|27|10884888|2026-12-26 04:57:58
+ok
+auto_revalidated
+Sat Dec 26 04:58:45 UTC 2026
+Active default network: 101
+           TOTAL PSS:   196396            TOTAL RSS:   315608      TOTAL SWAP (KB):        0
+2130
+desktop|16|ok|16|5571444|2026-12-26 04:58:39
+mobile|27|ok|27|10884888|2026-12-26 04:57:58
+ok
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+TotalTime: 242
+WaitTime: 251
+Complete
+no_network
+Sat Dec 26 04:58:58 UTC 2026
+Active default network: none
+           TOTAL PSS:   195977            TOTAL RSS:   315204      TOTAL SWAP (KB):        0
+2130
+desktop|16|ok|16|5571444|2026-12-26 04:58:39
+mobile|27|ok|27|10884888|2026-12-26 04:57:58
+ok
+emulated_data
+Sat Dec 26 04:59:07 UTC 2026
+Active default network: 102
+           TOTAL PSS:   195837            TOTAL RSS:   315048      TOTAL SWAP (KB):        0
+2130
+desktop|16|ok|16|5571444|2026-12-26 04:58:39
+mobile|27|ok|27|10884888|2026-12-26 04:57:58
+ok
+wifi_back
+Sat Dec 26 04:59:25 UTC 2026
+Active default network: 103
+           TOTAL PSS:   196147            TOTAL RSS:   315360      TOTAL SWAP (KB):        0
+2130
+desktop|16|ok|16|5571444|2026-12-26 04:58:39
+mobile|27|ok|27|10884888|2026-12-26 04:57:58
+mobile|1|reserved|1||2026-12-26 04:59:25
+ok
+before_force_stop
+Sat Dec 26 10:36:02 UTC 2026
+Active default network: 103
+           TOTAL PSS:   200234            TOTAL RSS:   318392      TOTAL SWAP (KB):        0
+2130
+desktop|36|ok|36|13638324|2026-12-26 10:36:00
+mobile|1|invalid|1|517536|2026-12-26 04:59:55
+mobile|41|ok|41|16739316|2026-12-26 05:03:48
+ok
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Status: ok
+LaunchState: COLD
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+TotalTime: 950
+WaitTime: 954
+Complete
+after_cold_start
+Sat Dec 26 10:36:17 UTC 2026
+Active default network: 103
+           TOTAL PSS:   182167            TOTAL RSS:   298644      TOTAL SWAP (KB):        0
+17021
+desktop|36|ok|36|13638324|2026-12-26 10:36:00
+mobile|1|invalid|1|517536|2026-12-26 04:59:55
+mobile|41|ok|41|16739316|2026-12-26 05:03:48
+ok
+No upstream / isolated test account — copied 42 rows, limit 42, count after play 42
+Crash records for package
+0
+Reverse mappings

@@ -1,0 +1,1 @@
+{"source": "desktop", "frames": 55800, "seconds": 1860.0, "bytes_read": 4460038836, "distinct_runs": 41168, "longest_static_frames": 156}

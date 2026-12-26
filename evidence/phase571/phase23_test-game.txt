@@ -1,0 +1,72 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Idle follower can make a field decision during a boss fight
+PASS Injured follower asks for aid
+PASS Returned companion recovers after sleep without medicine
+PASS Same trip can be solo or shared
+PASS Accept a model proposal with a real objective
+PASS Invitation is not a teleport or a team
+PASS Must actually arrive before accepting
+PASS In-person invitation
+PASS Stale invitation token rejected
+PASS Invitation stored
+PASS Remaining time survives loading
+PASS No acceptance on exact deadline
+PASS Expiry resumes original route
+PASS Acceptance once
+PASS Trip resumes with required provisions
+PASS Complete real co-op objective and report
+PASS One reward, party released
+PASS Finished trip persisted
+PASS Same trip can be solo or shared
+PASS Accept a model proposal with a real objective
+PASS Invitation is not a teleport or a team
+PASS Must actually arrive before accepting
+PASS In-person invitation
+PASS Player declines once
+PASS Passing clears card, old acceptance and repeat offer
+PASS Same trip can be solo or shared
+PASS Accept a model proposal with a real objective
+PASS Invitation is not a teleport or a team
+PASS Must actually arrive before accepting
+PASS In-person invitation
+PASS Leaving after arrival cancels instead of restarting the chase
+PASS Same trip can be solo or shared
+PASS Accept a model proposal with a real objective
+PASS Invitation is not a teleport or a team
+PASS Must actually arrive before accepting
+PASS In-person invitation
+PASS Refusal replaces invitation with explanation
+PASS Cannot override refusal from guild or chat
+PASS Restart and repeated decline cannot extend cooldown
+PASS Refusal expires at exact boundary
+PASS Failed request does not leave resting actor busy
+PASS Once per season
+PASS Next season can invite again
+PASS Idle partner joins tao
+PASS Physical following without new solo route tao
+PASS Stop and resume tao
+PASS Party survives save tao
+PASS Released partner returns tao
+PASS Idle partner joins wu
+PASS Physical following without new solo route wu
+PASS Stop and resume wu
+PASS Party survives save wu
+PASS Released partner returns wu
+PASS Idle partner joins mi
+PASS Physical following without new solo route mi
+PASS Stop and resume mi
+PASS Party survives save mi
+PASS Released partner returns mi
+PASS Idle partner joins shi
+PASS Physical following without new solo route shi
+PASS Stop and resume shi
+PASS Party survives save shi
+PASS Released partner returns shi
+PASS Ordinary speech survives a completed job
+PASS Stale action rejected
+PASS Newer conversation invalidates a delayed reply
+PASS Malformed source rejected without crash
+PASS Only approved server reason retained
+PASS Limited diagnostics exclude content
+PHASE23 pass=69 fail=0

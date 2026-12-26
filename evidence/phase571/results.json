@@ -1,0 +1,387 @@
+{
+  "desktop": {
+    "frames": 55800,
+    "duration_s": 1860.0,
+    "wall_ms": 1860103,
+    "world_s": 1368.27,
+    "ledger": [
+      2622,
+      2416
+    ],
+    "observed_ledgers": [
+      "2622 shells 2416"
+    ],
+    "saved_and_reloaded": true,
+    "field_s": 1368.27,
+    "page_s": {
+      "field": 1368.27,
+      "map": 54.0,
+      "relic_chime": 25.6,
+      "relic_rill": 21.33,
+      "exchange": 20.8,
+      "relic_foam": 17.07,
+      "desk": 17.07,
+      "way_hall": 17.07,
+      "folk_xiu": 16.13,
+      "way_inn": 12.8,
+      "trails56": 12.1,
+      "sea_well": 8.53,
+      "sea_pool": 8.53,
+      "way_smith": 8.53,
+      "way_campfire": 8.53,
+      "way_mill": 8.53,
+      "way_pond": 8.53,
+      "way_rift": 8.53,
+      "way_west": 8.53,
+      "way_bell": 8.53,
+      "echo_mirror": 8.53,
+      "garden_bed": 8.53,
+      "garden_roof": 5.87,
+      "result": 5.2,
+      "garden_split": 5.2,
+      "garden_after": 5.2,
+      "end": 5.2,
+      "sea_talk0": 4.27,
+      "sea_cache": 4.27,
+      "sea_sail": 4.27,
+      "sea_loom": 4.27,
+      "sea_port": 4.27,
+      "echo_lamp": 4.27,
+      "way_post": 4.27,
+      "way_caravan": 4.27,
+      "way_pier": 4.27,
+      "way_tutor": 4.27,
+      "way_gate": 4.27,
+      "way_reed": 4.27,
+      "echo_tree": 4.27,
+      "way_hive": 4.27,
+      "way_glade": 4.27,
+      "way_steps": 4.27,
+      "way_mouth": 4.27,
+      "way_east": 4.27,
+      "echo_choir": 4.27,
+      "way_vault": 4.27,
+      "storm": 4.27,
+      "pipe": 4.27,
+      "cache": 4.27,
+      "wind": 4.27,
+      "valve": 4.27,
+      "sign2": 4.27,
+      "note": 4.27,
+      "berry": 4.27,
+      "garden_shop": 4.27,
+      "frost": 4.27,
+      "plume": 4.27,
+      "view": 4.27,
+      "garden_nut": 4.27,
+      "garden_gate": 4.27,
+      "sea_ship": 4.27,
+      "sea_trade": 4.27,
+      "pause": 3.63
+    },
+    "commands": {
+      "wait": 135,
+      "close": 53,
+      "use": 108,
+      "sea_yes0": 1,
+      "move": 4648,
+      "map": 20,
+      "fire": 32,
+      "move+touch": 50,
+      "sea_cast": 20,
+      "sea_read": 1,
+      "team": 4,
+      "exchange": 4,
+      "ask": 1,
+      "trails56": 3,
+      "track56_foam": 1,
+      "wild56_trace": 3,
+      "wild56_lift": 1,
+      "wild56_light": 1,
+      "attack": 64,
+      "eat": 6,
+      "wild56_share": 3,
+      "follow_up": 3,
+      "sea_eat": 2,
+      "sea_mail": 1,
+      "sea_board": 2,
+      "forge": 1,
+      "song_lamp": 1,
+      "take_pump": 1,
+      "far_rest": 5,
+      "buy_guard": 1,
+      "track56_chime": 1,
+      "cycle": 3,
+      "song_tree": 1,
+      "wild56_west": 1,
+      "wild56_east": 1,
+      "wild56_mid": 1,
+      "flow_wood": 1,
+      "wild56_help": 1,
+      "far_tune": 3,
+      "song_choir": 1,
+      "far_ring": 1,
+      "bolt": 8,
+      "far_pay": 2,
+      "track56_rill": 1,
+      "wild56_water": 1,
+      "wild56_ice": 1,
+      "wild56_fire": 1,
+      "gale": 6,
+      "song_mirror": 2,
+      "handle": 1,
+      "garden_craft": 1,
+      "water": 1,
+      "ice": 1,
+      "take": 1,
+      "garden_collect": 2,
+      "garden_fix": 1,
+      "garden_split": 1,
+      "garden_confirm": 1,
+      "garden_read": 1,
+      "station": 1,
+      "learn_ice": 1,
+      "bounty": 2,
+      "sea_salt": 1,
+      "sea_sell": 1,
+      "take_bell": 1
+    },
+    "move_interval_s": 1096.07,
+    "last_sample": {
+      "frame": 54900,
+      "walk_calls": 4382,
+      "fight_calls": 317,
+      "menu_calls": 243,
+      "field_distance_estimate": 2212.8
+    },
+    "wild_sample_frame": 55800,
+    "issues": [],
+    "events": {
+      "遗迹": 49,
+      "同行": 3,
+      "委托": 50,
+      "勘灯": 36,
+      "求援": 4,
+      "相遇": 14,
+      "运单": 219,
+      "转折": 34,
+      "行会": 32,
+      "竞争": 2
+    },
+    "wild": {
+      "notes": {
+        "lian": {
+          "chime": 1,
+          "foam": 2
+        },
+        "mi": {
+          "chime": 2
+        },
+        "shi": {
+          "chime": 2
+        },
+        "tao": {
+          "chime": 1
+        },
+        "wan": {
+          "chime": 2,
+          "foam": 2
+        },
+        "wu": {
+          "chime": 2
+        },
+        "xia": {
+          "chime": 1
+        },
+        "xiu": {
+          "chime": 2,
+          "foam": 1,
+          "rill": 2
+        },
+        "yan": {
+          "chime": 1,
+          "foam": 2
+        }
+      },
+      "pin": "",
+      "trails": {
+        "chime": {
+          "aid": "xiu",
+          "dial": 0,
+          "first": "shi",
+          "result": "share",
+          "shared": "xiu",
+          "step": 5,
+          "wet": false
+        },
+        "foam": {
+          "aid": "",
+          "dial": 0,
+          "first": "yan",
+          "result": "share",
+          "shared": "xiu",
+          "step": 5,
+          "wet": false
+        },
+        "rill": {
+          "aid": "",
+          "dial": 0,
+          "first": "xiu",
+          "result": "share",
+          "shared": "xiu",
+          "step": 5,
+          "wet": true
+        }
+      },
+      "worn": "rill"
+    },
+    "responses": {
+      "ok": 29,
+      "facts_changed": 2,
+      "invalid_action": 1
+    },
+    "cloud_choices": 29,
+    "ranges": {
+      "nodes": [
+        12,
+        17
+      ],
+      "saves": [
+        1,
+        1276
+      ],
+      "memory": [
+        103602086,
+        115745638
+      ],
+      "requests": [
+        0,
+        1
+      ],
+      "queue": [
+        0,
+        0
+      ]
+    },
+    "guardians": {
+      "wild_foam": {
+        "start": 3419,
+        "start_s": 73.07,
+        "max_hp": 465,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [],
+        "min_sample_hp": 67,
+        "end": 4063,
+        "elapsed": 21.46
+      },
+      "wild_chime": {
+        "start": 15428,
+        "start_s": 334.53,
+        "max_hp": 465,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [
+          1,
+          2
+        ],
+        "min_sample_hp": 100,
+        "end": 15878,
+        "elapsed": 15.0
+      },
+      "wild_rill": {
+        "start": 29119,
+        "start_s": 670.27,
+        "max_hp": 405,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [
+          1
+        ],
+        "min_sample_hp": 100,
+        "end": 29637,
+        "elapsed": 17.26
+      }
+    },
+    "pilot_alerts": []
+  },
+  "gateway": {
+    "all": {
+      "count": 78,
+      "statuses": {
+        "ok": 77,
+        "invalid": 1
+      },
+      "first": "2026-12-26 04:46:19",
+      "last": "2026-12-26 10:36:00",
+      "p50_ms": 625,
+      "p95_ms": 1069,
+      "max_ms": 1962,
+      "estimate_offpeak_CNY": 0.10298392,
+      "prompt": 108226,
+      "cached": 16896,
+      "completion": 2829,
+      "reasoning": 0,
+      "charge_nusd": 30895176
+    },
+    "android": {
+      "count": 42,
+      "statuses": {
+        "ok": 41,
+        "invalid": 1
+      },
+      "first": "2026-12-26 04:46:58",
+      "last": "2026-12-26 05:03:48",
+      "p50_ms": 612,
+      "p95_ms": 1771,
+      "max_ms": 1962,
+      "estimate_offpeak_CNY": 0.05752284,
+      "prompt": 59123,
+      "cached": 8192,
+      "completion": 1607,
+      "reasoning": 0,
+      "charge_nusd": 17256852
+    },
+    "missing_ids": [],
+    "desktop": {
+      "count": 32,
+      "statuses": {
+        "ok": 32
+      },
+      "first": "2026-12-26 04:46:19",
+      "last": "2026-12-26 05:16:18",
+      "p50_ms": 674,
+      "p95_ms": 1024,
+      "max_ms": 1069,
+      "estimate_offpeak_CNY": 0.03919348,
+      "prompt": 42017,
+      "cached": 7424,
+      "completion": 1113,
+      "reasoning": 0,
+      "charge_nusd": 11758044
+    },
+    "position_fixture": {
+      "count": 4,
+      "statuses": {
+        "ok": 4
+      },
+      "first": "2026-12-26 10:35:58",
+      "last": "2026-12-26 10:36:00",
+      "p50_ms": 500,
+      "p95_ms": 579,
+      "max_ms": 579,
+      "estimate_offpeak_CNY": 0.0062676,
+      "prompt": 7086,
+      "cached": 1280,
+      "completion": 109,
+      "reasoning": 0,
+      "charge_nusd": 1880280
+    }
+  }
+}

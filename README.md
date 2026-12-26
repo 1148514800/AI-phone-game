@@ -1,14 +1,14 @@
 # 山外旅人 · 潮绫群岛
 
-Phase 5.7 RC · 0.5.7 · Android 横屏 · 2D 正式线 `codex/phase-5.7`
+Phase 5.7.1 RC · 0.5.7.1 · Android 横屏 · 2D 正式线 `codex/phase-5.7.1`
 
-[获取 APK](https://github.com/1148514800/AI-phone-game/blob/codex/phase-5.7-downloads/MountainTraveler-Phase5.7.apk) · [真机试玩指南](docs/quick57.md) · [开发与验收](docs/phase57-report.md) · [云端与费用](docs/models57.md) · [联网配置](docs/gateway57.md) · [安装与存档](docs/android.md) · [录像分支](https://github.com/1148514800/AI-phone-game/tree/codex/phase-5.7-downloads)
+[获取 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/67a031ada3670e13aa0a15e2c0471446b830169c/MountainTraveler-Phase5.7.1.apk) · [真机试玩指南](docs/quick571.md) · [开发与验收](docs/phase571-report.md) · [手机与网关](docs/gateway571.md) · [本次账单明细](evidence/phase571/calls.csv) · [安装与存档](docs/android.md) · [录像分支](https://github.com/1148514800/AI-phone-game/tree/codex/phase-5.7.1-downloads)
 
 循鱼骨、哑铃和蓝沙三条线寻迹。守护者会在战斗中两次换势。看地上的预警，躲过两击再追击，或按提示打破护壳。带上能掩护你的同伴，回程再听听他们对这场冒险的看法。默认离线可玩，当前没有常驻公网服务。
 
 ### 上个版本
 
-[5.6 开发验收](docs/phase56-report.md) · [寻迹、战斗与伙伴](docs/adventures56.md) · [实测与费用](docs/models56.md) · [手机连接](docs/usb56.md) · [原始证据](evidence/phase56/)
+[5.7 开发验收](docs/phase57-report.md) · [5.6 开发验收](docs/phase56-report.md) · [寻迹、战斗与伙伴](docs/adventures56.md) · [实测与费用](docs/models56.md) · [手机连接](docs/usb56.md) · [原始证据](evidence/phase56/)
 
 ## 山海寻迹
 
@@ -58,7 +58,7 @@ Phase 5.7 RC · 0.5.7 · Android 横屏 · 2D 正式线 `codex/phase-5.7`
 
 新旅程可直接跳过引导。已经在路上的旅人可以从暂停菜单「重温序章与引导」，在独立练习中体验开头。退出后回到原旅程，不会带回练习奖励。主线、月弦遗迹、行商、队友与行会仍可自由探索。
 
-本地交付在 `dist/Phase5.7`。源码包不附 APK 或录像。单机可离线游玩，真实模型需配置可信的 HTTPS 游戏网关。
+本地交付在 `dist/Phase5.7.1`。源码包不附 APK 或录像。单机可离线游玩，真实模型需配置可信的 HTTPS 游戏网关。
 
 ## 工程
 

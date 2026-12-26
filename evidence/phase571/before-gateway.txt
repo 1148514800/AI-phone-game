@@ -1,0 +1,7 @@
+FAIL: test_charged_error_and_duplicate (gateway.test_rc571.RC571.test_charged_error_and_duplicate)
+FAIL: test_concurrent_world_cap (gateway.test_rc571.RC571.test_concurrent_world_cap)
+FAIL: test_mixed (gateway.test_rc571.RC571.test_mixed)
+FAIL: test_negative_witness (gateway.test_rc571.RC571.test_negative_witness)
+FAIL: test_repeat (gateway.test_rc571.RC571.test_repeat)
+Ran 6 tests in 0.311s
+FAILED (failures=5)

@@ -1,0 +1,6 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+FAIL settlement with unchanged calls and reordered reply
+FAIL no dispatch at zero calls
+FAIL retry free status check after unavailable service
+FAIL second site retains first-hand evidence
