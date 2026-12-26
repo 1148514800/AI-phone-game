@@ -98,6 +98,7 @@ func team_snapshot(g,id):
 func ask(primary,g,id,line):
 	if primary.rate_left()>0: return "limited"
 	if primary.mode=="" or not primary.supports_dialog or primary.blocked(): return "invalid"
+	if primary.direct!=null and primary.direct.manual_first and primary.flights(): return "busy"
 	if queued(id): return "busy"
 	# A second tap must not become a second paid turn. Different follow-ups
 	# still wait for the first answer and rebuild their context at dispatch.
@@ -113,6 +114,11 @@ func ask(primary,g,id,line):
 	return "queued"
 
 func failure(primary,lane,reason):
+	# Never promote a queued question through a failed/uncertain turn.
+	if reason in ["network","upstream_network","timeout","upstream_timeout","upstream_http","gateway","upstream_rate","ledger","quota","auth","upstream_auth","bad_usage","bad_response"] or (lane.direct!=null and lane.direct.blocked()):
+		if queue:
+			queue.clear()
+			primary.reply.emit("模型限流，排队消息未发出，请稍后再试" if reason=="upstream_rate" else "连接或用量异常，排队消息未发出")
 	if lane.mode=="" or reason in ["quota","auth","upstream_auth","bad_source"]:
 		var message=lane.failure
 		primary.invalidate()
@@ -120,12 +126,8 @@ func failure(primary,lane,reason):
 	elif lane.code!=200 and lane.source=="fallback" and primary.mode!="":
 		primary.failure=lane.failure
 		primary.source="fallback"
-		# Automatic retries share backoff. Only a provider rate limit also
-		# suppresses manual retries and invalidates messages waiting to send.
+		# The two lanes share automatic backoff.
 		quiet_until=maxi(quiet_until,lane.next_auto)
-		if reason=="upstream_rate" and not queue.is_empty():
-			queue.clear()
-			primary.reply.emit("模型限流，排队消息未发出，请稍后再试")
 
 func poll(primary,g):
 	if primary.get_tree().paused: return

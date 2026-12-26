@@ -502,9 +502,15 @@ class Config:
 
 
 class GatewayFailure(HTTPException):
-    def __init__(self, status, detail, code):
+    def __init__(self, status, detail, code, response=None):
         super().__init__(status, detail)
         self.code = code
+        self.safe_headers = {}
+        if response is not None:
+            self.safe_headers["X-Mountain-Upstream"] = str(response.status_code)
+            delay = response.headers.get("retry-after", "")
+            if response.status_code == 429 and re.fullmatch(r"[0-9]{1,9}", delay):
+                self.safe_headers["Retry-After"] = str(min(86400, int(delay)))
 
 
 def timeout_seconds(q, cloud):
@@ -536,6 +542,7 @@ async def run_plan(cfg, db, client, name, limits, q, start):
         raise HTTPException(504, "expired")
     db.reserve(name, limits, q.request_id, model, reserve)
     status, usage = "interrupted", None
+    response = None
     code = "bad_response"
     try:
         remaining = deadline - time.monotonic()
@@ -586,12 +593,12 @@ async def run_plan(cfg, db, client, name, limits, q, start):
         return result
     except (TimeoutError, httpx.TimeoutException):
         status = "timeout"
-        raise GatewayFailure(504, status, "upstream_timeout") from None
+        raise GatewayFailure(504, status, "upstream_timeout", response) from None
     except httpx.HTTPStatusError as exc:
         status = "unconfirmed"
         code = {401: "upstream_auth", 403: "upstream_auth",
                 429: "upstream_rate"}.get(exc.response.status_code, "upstream_http")
-        raise GatewayFailure(502, status, code) from None
+        raise GatewayFailure(502, status, code, exc.response) from None
     except httpx.HTTPError:
         status = "unconfirmed"
         raise GatewayFailure(502, status, "upstream_network") from None
@@ -599,7 +606,7 @@ async def run_plan(cfg, db, client, name, limits, q, start):
         status = "invalid" if usage else "unconfirmed"
         if isinstance(exc, ModelError):
             code = str(exc)
-        raise GatewayFailure(502, status, code) from None
+        raise GatewayFailure(502, status, code, response) from None
     finally:
         db.finish(name, q.request_id, status, int((time.monotonic() - start) * 1000), usage, rates)
 
@@ -642,6 +649,8 @@ def create_app(env=None, *, transport=None):
             headers = quota_headers(request)
         except sqlite3.Error:
             headers = {}
+        if isinstance(exc, GatewayFailure):
+            headers.update(exc.safe_headers)
         return JSONResponse({"detail": exc.detail, "code": code}, status_code=exc.status_code, headers=headers)
 
     @app.get("/v1/status")

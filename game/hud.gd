@@ -32,6 +32,42 @@ var safe=32.0
 var low=0.0
 var time=0.0
 var boxes={}
+var top_pad=0.0
+const GLYPHS=preload("res://tiles/Controls574.png")
+const SKIN={"attack":0,"dash":1,"eat":2,"fire":4,"bolt":5,"gale":6,"spike":7,"quake":8,"water":9,"ice":10}
+const STRIP={"study_magic":[27,"术典"],"rumors":[28,"传闻"],"sea_book":[29,"海图"],"trails56":[30,"寻迹"],"ledger":[31,"运单"]}
+const GUIDE=["map","journal","pause"]
+
+func symbol(index,at,diameter):
+	var rect=Rect2((at-Vector2.ONE*diameter*.5).round(),Vector2.ONE*diameter)
+	draw_texture_rect_region(GLYPHS,rect,Rect2((index%8)*144,(index>>3)*144,144,144))
+
+func trail_keys(compact):
+	var y=231+top_pad
+	if game.ai.party_busy():
+		button(Vector2(safe+82,y),164,"取消协商","cancel",false,59)
+		return
+	var freight=s.navigation=="freight" or (s.has("econ") and g.society.busy(g,"player"))
+	var keys=["trails56"] if compact else ["study_magic","rumors","sea_book","ledger" if freight else "trails56"]
+	var origin=Vector2(safe,y-33)
+	box(Rect2(origin,Vector2(68*keys.size(),66)),Color("102f3adb"),16,Color("b9e3d561"),1)
+	for i in keys.size():
+		var key=keys[i]
+		var at=origin+Vector2(i*68+34,33)
+		hits.append([Rect2(at-Vector2(34,36),Vector2(68,72)),key])
+		var active=(key=="sea_book" and s.navigation=="sea") or (key=="trails56" and s.navigation=="wild") or key=="ledger"
+		if active: box(Rect2(at-Vector2(31,30),Vector2(62,60)),Color("296360"),12,Color("ffcc7ccc"),2)
+	for i in keys.size(): symbol(STRIP[keys[i]][0],origin+Vector2(i*68+34,18),36)
+	for i in keys.size(): text(origin+Vector2(i*68+34,49),STRIP[keys[i]][1],20,PAPER,true)
+
+func navigation():
+	var origin=Vector2(size.x-safe-218,17+top_pad)
+	box(Rect2(origin,Vector2(218,65)),PANEL,19,Color("cbe7cf63"),1)
+	for i in 3:
+		var at=origin+Vector2(37+i*72,32)
+		hits.append([Rect2(at-Vector2(36,37),Vector2(72,74)),GUIDE[i]])
+		symbol(24+i,at,48)
+
 var widths={}
 func measure(word,n):
 	# Static button labels, map captions and repeated overlays share shaped widths.
@@ -149,6 +185,10 @@ func icon(at,id,k=1.0,c=PAPER):
 
 func round_btn(at,r,id,col,k=1.0,down=false):
 	hits.append([Rect2(at-Vector2.ONE*(r+5),Vector2.ONE*(r+5)*2),id])
+	if id in SKIN:
+		var variant=3 if id=="eat" and col!=PANEL else SKIN[id]
+		symbol(variant+(11 if down else 0),at,roundi(r*2.11))
+		return
 	draw_circle(at+Vector2(0,4),r+2,Color("102531aa"),true,-1,true)
 	draw_circle(at,r,INK if down else col,true,-1,true)
 	if down: draw_arc(at,r+1,0,TAU,48,JADE,3,true)
@@ -190,11 +230,13 @@ func _draw():
 	time=s.clock
 	hits.clear()
 	safe=32
+	top_pad=0
 	low=size.y-32
 	if OS.get_name()=="Android":
 		var region=DisplayServer.get_display_safe_area()
 		var ratio=size.x/DisplayServer.screen_get_size().x
 		if region.has_area():
+			top_pad=maxf(0,region.position.y*ratio-9)
 			safe=maxf(42,maxi(region.position.x,DisplayServer.screen_get_size().x-region.end.x)*ratio+8)
 			low-=clampf((DisplayServer.screen_get_size().y-region.end.y)*ratio-20,0,64)
 	lesson=game.opening.step(g) if game.opening.focus(g) else []
@@ -217,7 +259,9 @@ func _draw():
 	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["pause","desk","invite","exchange"] or game.page.begins_with("way_") or game.page.begins_with("study_") or game.page.begins_with("folk_")):
 		var width=minf(size.x-60,minf(820,maxf(300,font.get_string_size(game.message,0,-1,22).x+64)))
 		var z=Vector2(center.x,134) if game.page=="" else Vector2(center.x,39)
-		if game.page=="" and (lesson or g.radio.active(g)): z.y=193
+		if game.page=="" and lesson: z.y=193
+		if game.page=="" and g.radio.active(g): z.y=253
+		if game.page=="": z.y+=top_pad
 		if game.page=="" and g.combat.boss.nearby(g)!=null: z.y=210
 		if game.page=="" and game.message.begins_with("走近捡矿石"):
 			z.y=center.y+135
@@ -285,7 +329,7 @@ func spell_key(at,id):
 	text(at+Vector2(0,r-15),data[0]+" "+str(g.combat.cost(g,id)),20,PAPER,true,true)
 
 func vitals():
-	var o=Vector2(safe,16)
+	var o=Vector2(safe,15+top_pad)
 	box(Rect2(o,Vector2(302,85)),PANEL,21,Color("acd8d543"))
 	draw_circle(o+Vector2(41,42),34,GOLD)
 	draw_circle(o+Vector2(41,42),31,INK)
@@ -304,8 +348,8 @@ func overlay():
 	if lesson:
 		vitals()
 		route(lesson[1])
-		hits.append([Rect2(center.x-248,15,496,84),"map"])
-		for i in 2: button(Vector2(size.x-safe-53-i*114,54),104,["暂停","地图"][i],["pause","map"][i],false,70)
+		hits.append([Rect2(center.x-248,15+top_pad,496,84),"map"])
+		for i in 2: button(Vector2(size.x-safe-53-i*114,54+top_pad),104,["暂停","地图"][i],["pause","map"][i],false,70)
 		input_pad()
 		return
 	game.board.names(self)
@@ -317,27 +361,17 @@ func overlay():
 	elif s.market.team!="":
 		var name_=s.market.team
 		var leader=g.guild.actor(s,name_)
-		avatar(Vector2(safe+35,144),game.board.FACES[name_],leader.hp,108 if name_=="shi" else 82 if name_=="xia" else 90,g.guild.tag(name_)+(" · 领路" if s.folk[name_].jobs else " · 同行"),true)
-	else: avatar(Vector2(safe+35,144),XIA,s.x.hp,82,"夏芒 · "+(MODES.get(s.mode,"同行") if s.joined else "在外" if s.folk.xia.jobs.size() else "邀约"),true)
+		avatar(Vector2(safe+35,136+top_pad),game.board.FACES[name_],leader.hp,108 if name_=="shi" else 82 if name_=="xia" else 90,g.guild.tag(name_)+(" · 领路" if s.folk[name_].jobs else " · 同行"),true)
+	else: avatar(Vector2(safe+35,136+top_pad),XIA,s.x.hp,82,"夏芒 · "+(MODES.get(s.mode,"同行") if s.joined else "在外" if s.folk.xia.jobs.size() else "邀约"),true)
 	var compact=g.enemy(p,7)!=null or s.navigation=="wild" and p.distance_to(g.target()[1])<=9
-	if compact and not game.ai.party_busy():
-		button(Vector2(safe+64,241),128,"寻迹","trails56",s.navigation=="wild",58)
-	elif game.ai.party_busy(): button(Vector2(safe+102,242),201,"取消协商","cancel",false,57)
-	else:
-		button(Vector2(safe+64,241),128,"术典","study_magic",false,58)
-		if s.has("econ") and (s.navigation=="freight" or g.society.busy(g,"player")):
-			button(Vector2(safe+218,241),152,"运单  ›","ledger",false,58)
-			button(Vector2(safe+215,319),138,"传闻","rumors",false,58)
-		else: button(Vector2(safe+210,241),132,"传闻","rumors",false,58)
-	if not compact and s.navigation!="freight" and not g.society.busy(g,"player"): button(Vector2(safe+210,321),132,"寻迹","trails56",s.navigation=="wild",58)
-	if not compact: button(Vector2(safe+64,321),128,"海图","sea_book",s.navigation=="sea",58)
+	trail_keys(compact)
 	if s.echo.solved:
 		var r=g.echo
 		var active=r.until>time
 		var cd=ceili(maxf(0,(r.until if active else r.ready)-time))
-		var target=Vector2(safe+64,391)
+		var target=Vector2(safe+64,306+top_pad)
 		button(target,128,("折返 " if active else "月返 ")+(str(cd) if cd else ""), "echo_cast",active,62)
-	var top=Vector2(center.x,54)
+	var top=Vector2(center.x,54+top_pad)
 	box(Rect2(top-Vector2(202,38),Vector2(404,78)),Color("102a35e8"),20,Color("fcdb904d"))
 	var label=game.atlas.kind(g)
 	text(top-Vector2(0,16),game.atlas.KIND[label]+"   /   "+g.map.area(p),20,game.atlas.TINT[label],true)
@@ -364,7 +398,7 @@ func overlay():
 				line([v-dir*10+dir.orthogonal()*12,v,v-dir*10-dir.orthogonal()*12],INK,7)
 				line([v-dir*10+dir.orthogonal()*12,v,v-dir*10-dir.orthogonal()*12],GOLD,4)
 	hits.append([Rect2(top-Vector2(202,38),Vector2(404,78)),"map"])
-	if game.remaining<=0 and g.combat.boss.nearby(g)==null:
+	if game.remaining<=0 and g.combat.boss.nearby(g)==null and not g.radio.active(g):
 		var hint=guidance()
 		if time<g.wild.until and not g.radio.active(g): hint=g.wild.line
 		for boss in s.monsters:
@@ -373,16 +407,17 @@ func overlay():
 				break
 		if hint!="":
 			var w=minf(size.x-2*safe-324,font.get_string_size(hint,0,-1,22).x+52)
-			box(Rect2(center.x-w/2,111,w,45),PANEL,17,Color("ffcf7760"))
-			text(Vector2(center.x,133),hint,22,PAPER,true,false,w-32)
+			box(Rect2(center.x-w/2,106+top_pad,w,45),PANEL,17,Color("ffcf7760"))
+			text(Vector2(center.x,128+top_pad),hint,22,PAPER,true,false,w-32)
 	if s.joined or s.market.team!="":
-		text(Vector2(safe+98,192),game.ai.status_text(),17,JADE,true,true,205)
+		if not (s.has("saga") and s.saga.team.get("player",false)):
+			text(Vector2(safe+244,138+top_pad),("云端" if game.ai.mode=="cloud" and not game.ai.blocked() else "模拟" if game.ai.mode=="mock" else "本地"),18,JADE,true,true,63)
 		if s.joined and not g.radio.active(g) and g.combat.boss.nearby(g)==null and time<g.scout.speech_until and g.scout.last_phrase!="" and s.x.hp>0 and game.remaining<=0:
-			var bubble=Vector2(center.x,202)
-			var w=font.get_string_size(g.scout.last_phrase,0,-1,20).x+144
+			var bubble=Vector2(center.x,202+top_pad)
+			var w=minf(size.x-2*safe-560,measure(g.scout.last_phrase,20)+144)
 			box(Rect2(bubble-Vector2(w/2,23),Vector2(w,46)),Color("102e37ed"),19,JADE)
-			text(bubble,"夏芒   "+g.scout.last_phrase,20,JADE,true)
-	for i in 3: round_btn(Vector2(size.x-safe-35-i*80,55),33,["pause","journal","map"][i],PANEL,0.85)
+			text(bubble,"夏芒   "+g.scout.last_phrase,20,JADE,true,false,w-24)
+	navigation()
 	if g.vault.failed: text(Vector2(center.x,190),"未能保存，请检查存储空间",20,GOLD,true,true)
 	for k in g.echo.pos:
 		var place=g.echo.pos[k]
@@ -401,12 +436,13 @@ func overlay():
 
 func input_pad():
 	var j=game.base if game.joystick>=0 else Vector2(safe+122,low-108)
-	draw_circle(j,88,Color("0c26375e"),true,-1,true)
-	draw_arc(j,82,0,TAU,64,Color("fff3c58c"),2,true)
+	var active=game.joystick>=0 or not lesson.is_empty()
+	draw_circle(j,88 if active else 75,Color("0c26375e") if active else Color("0c263747"),true,-1,true)
+	draw_arc(j,82 if active else 70,0,TAU,40,Color("fff3c5a0"),2,true)
 	for i in 4:
 		var d=Vector2.RIGHT.rotated(PI*i/2)
 		line([j+d*62+d.orthogonal()*8,j+d*70,j+d*62-d.orthogonal()*8],Color("fff8ddc0"),3)
-	draw_circle(j+game.stick*56,34,Color("ffefceab"),true,-1,true)
+	draw_circle(j+game.stick*56,34 if active else 27,Color("ffefcebc") if active else Color("ffefce90"),true,-1,true)
 	var a=Vector2(size.x-safe-76,low-83)
 	if not lesson or s.first.has("well") or g.enemy(p,8)!=null or p.distance_to(g.HOME)>=10: combat_pad(a)
 	interactions(a)
@@ -491,7 +527,7 @@ func title_screen():
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
-	text(Vector2(size.x-safe-61,size.y-32),"v 5.7.3",18,PAPER,true,true)
+	text(Vector2(size.x-safe-61,size.y-32),"v 5.7.4",18,PAPER,true,true)
 	button(at+Vector2(0,151),362,"初次启程  ·  第一封信","intro",true,72)
 	button(at+Vector2(-95,235),174,"跳过引导","begin",false,63)
 	button(at+Vector2(95,235),174,"东行灯河镇","begin_east",false,63)

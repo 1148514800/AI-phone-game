@@ -44,10 +44,8 @@ func plan_context(id,kind="plan",message=""):
 func accept_plan(id,action,say,source,kind="plan"):
 	return council.apply(self,id,action,say,source,kind)
 
-var save_next=false
 const NESTS=[Vector2(28,90),Vector2(57,56),Vector2(51,26)]
 const NAMES=["溪谷","松风台","雪线"]
-var checkpoint=0.0
 var fx=[]
 signal panel(id)
 signal sound(id)
@@ -799,8 +797,4 @@ func tick(dt,dir,attack):
 		notice.emit("夏芒：到撤退线了，去火塘或回驿吧！","alert")
 		decision.emit("队伍有人受伤，请根据约定建议下一步。")
 	handle(dt)
-	checkpoint+=dt
-	if checkpoint>=10 or save_next:
-		save_next=false
-		checkpoint=0
-		save()
+	autosave(dt)

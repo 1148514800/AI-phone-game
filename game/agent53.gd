@@ -221,7 +221,7 @@ static func begin(g,id,goal,steps,source,contract={}):
 			g.guild.refresh(g)
 			return false
 		g.council.broadcast(g,id,"field" if island else "plan","compose",source,line)
-	g.save_next=true
+	else: g.world_dirty=true
 	return true
 
 static func finish(g,id,error=""):
@@ -252,7 +252,7 @@ static func finish(g,id,error=""):
 		line+=" · "+Goals.summary(g,id)
 	trace(f,line)
 	g.guild.remember(g,id,"replan" if error!="" else "review",line)
-	g.save_next=true
+	g.world_dirty=true
 
 static func delivered(g,f):
 	# A courier or team can replace f.mission during rest. Record the actual
@@ -428,7 +428,8 @@ static func progress(g,id,elapsed):
 		if peer!=id: g.sea.folk.meet(g,id,peer)
 	if m.todo: a.dest=SITE[m.todo[0]]
 	else: finish(g,id)
-	g.save_next=true
+	if k in ["labor","sell","feed"]: g.save_next=true
+	else: g.world_dirty=true
 
 static func career(f,id):
 	var v=R.VALUES[id]

@@ -289,6 +289,7 @@ func accept(g,id,choice,say,source,save_now=true):
 			g.s=old
 			refresh(g)
 			return false
+	elif source=="本地": g.world_dirty=true
 	else: g.save_next=true
 	if save_now and (g.s.clock>7 or watch==id or source!="本地"): announce(g,id,say if say!="" else "我先去"+LABEL[choice]+"。" if choice!="decline" else "我再等等。")
 	return true
@@ -355,11 +356,15 @@ func advance(g,f):
 		f.invite_until=0.0
 		f.meet_deadline=0.0
 		f.agenda+=1
-	f.jobs.pop_front()
+	var completed=f.jobs.pop_front()
 	f.work=0.0
 	f.stuck=0.0
 	f.revision+=1
-	g.save_next=true
+	# Keep transfers, pay, unique finds and player aid on the immediate path.
+	if completed in ["aid","buy","report","east_market","seed","supply","remedy"]:
+		g.save_next=true
+	else:
+		g.world_dirty=true
 
 func close_pair(g,id):
 	var f=g.s.folk[id]
@@ -370,7 +375,7 @@ func close_pair(g,id):
 		if mate.get("mate","")==id:
 			mate.mate=""
 			mate.agenda+=1
-		g.save_next=true
+		g.world_dirty=true
 
 func _skip_pair(g,f):
 	if f.jobs and f.jobs[0]=="pair": advance(g,f)
@@ -394,6 +399,7 @@ func restore_relations(g):
 
 func stop_team(g,id):
 	if g.s.market.team==id:
+		g.save_next=true
 		g.s.market.team=""
 		g.s.folk[id].agenda+=1
 		g.s.market.track=""

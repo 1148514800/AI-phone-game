@@ -6,6 +6,89 @@ var info=""
 var pause_reason=""
 var testing=false
 var consecutive_invalid=0
+var recovering=false
+var manual_first=false
+var probe
+var probe_end=0
+var retry_at=0
+var failures=0
+const PROBE_MS=8000
+
+# Only an explicit Restore can open this socket. No HTTP request, credentials,
+# model, payload or prior turn are sent. The first paid turn stays manual.
+func recovery_left():
+	return maxi(0,retry_at-Time.get_ticks_msec())
+
+func recovery_note():
+	if recovering: return "仅检查 TLS · 不计费 · 最多再等 %d 秒"%ceili(maxi(0,probe_end-Time.get_ticks_msec())/1000.0)
+	if recovery_left()>0: return "网络或服务未就绪 · %d 秒后可手动恢复 · 不重发旧请求"%ceili(recovery_left()/1000.0)
+	return info
+
+func cool_down():
+	failures=mini(6,failures+1)
+	retry_at=Time.get_ticks_msec()+[0,3000,6000,12000,24000,48000,60000][failures]
+
+func recover(ai,cfg):
+	if recovering or testing or recovery_left()>0 or ai.rate_left()>0 or not valid(cfg): return false
+	if ai.nonce!="" or ai.flights(): return false
+	if not set_route("direct" if saved==cfg else "offline",true):
+		info="用量账不可用，未连接"
+		return false
+	config=cfg.duplicate()
+	ai.direct=self
+	ai.source="recovering"
+	manual_first=false
+	recovering=true
+	info="正在检查 TLS · 不发送密钥或问题"
+	probe_end=Time.get_ticks_msec()+PROBE_MS
+	var host=cfg.base.get_slice("/",2)
+	var port=int(host.get_slice(":",1)) if ":" in host else 443
+	probe=HTTPClient.new()
+	if probe.connect_to_host(host.get_slice(":",0),port,TLSOptions.client())!=OK:
+		finish_recovery(ai,"连接未启动")
+	return recovering
+
+func close_probe():
+	if probe!=null: probe.close()
+	probe=null
+	recovering=false
+
+func finish_recovery(ai,error):
+	if not recovering or ai.direct!=self: return
+	close_probe()
+	if error!="":
+		cool_down()
+		ai.offline(error)
+		freeze(error)
+		return
+	activate(ai,config)
+	manual_first=true
+	info="TLS 已连通，未扣次 · 请手动传话一次，采纳后恢复自动规划"
+
+func poll_recovery(ai,now):
+	if not recovering: return
+	if now>=probe_end:
+		finish_recovery(ai,"TLS 检查超时")
+		return
+	var err=probe.poll()
+	match probe.get_status():
+		HTTPClient.STATUS_CONNECTED: finish_recovery(ai,"")
+		HTTPClient.STATUS_CANT_RESOLVE: finish_recovery(ai,"域名解析失败")
+		HTTPClient.STATUS_TLS_HANDSHAKE_ERROR: finish_recovery(ai,"TLS 验证失败")
+		HTTPClient.STATUS_DISCONNECTED,HTTPClient.STATUS_CANT_CONNECT,HTTPClient.STATUS_CONNECTION_ERROR: finish_recovery(ai,"网络连接失败")
+		_:
+			if err!=OK: finish_recovery(ai,"网络检查中断")
+
+func accepted(kind):
+	if pause_reason!="": return
+	failures=0
+	retry_at=0
+	if manual_first and kind=="chat":
+		if not set_route(usage.route):
+			freeze("用量账不可用")
+			return
+		manual_first=false
+		info="新对话已采纳 · 自动规划已恢复，旧请求未重发"
 
 static func defaults():
 	return {"base":"https://api.deepseek.com","model":"deepseek-flash","key":"","active":true,
@@ -63,16 +146,19 @@ func restore(ai,link):
 			info="已恢复加密连接，未额外扣次"
 
 func blocked():
-	return fault or pause_reason!="" or config.is_empty() or usage.calls>=config.calls or usage.spent>=config.budget
+	return recovering or fault or pause_reason!="" or config.is_empty() or usage.calls>=config.calls or usage.spent>=config.budget
 
 func hint():
+	if recovering: return "检查 TLS 中"
 	if fault: return "用量账不可用"
 	if pause_reason!="": return pause_reason
 	if not config.is_empty() and (usage.calls>=config.calls or usage.spent>=config.budget): return "额度用尽"
+	if manual_first: return "请先手动传话"
 	return ""
 
 func activate(ai,cfg):
 	config=cfg.duplicate()
+	manual_first=false
 	pause_reason=""
 	consecutive_invalid=0
 	ai.direct=self
@@ -91,16 +177,26 @@ func freeze(reason):
 	info=reason+" · 暂停直连，请主动恢复"
 	if not fault: set_route(usage.route,true)
 
-func cancel(id):
+func cancel(id,reason="cancelled"):
+	if recovering:
+		close_probe()
+		pause_reason="恢复已取消"
+		info="恢复已取消 · 未调用模型"
+		return
 	if not holds.has(id): return
 	holds.erase(id)
-	freeze("请求中断，已保留预扣")
+	if reason=="timeout": cool_down()
+	var why={"timeout":"等待超时","background":"切至后台"}.get(reason,"请求中断")
+	freeze(why+"，已保留预扣")
 	if testing:
 		testing=false
 		config={}
 
 func open(ai,cfg):
 	if ai.rate_left()>0: return false
+	if recovering or recovery_left()>0:
+		info=recovery_note()
+		return false
 	if testing or not valid(cfg):
 		info="检查 HTTPS 地址、密钥、模型和正数限额"
 		return false
@@ -132,6 +228,8 @@ func open(ai,cfg):
 	return true
 
 func post(h,body):
+	# Keep DNS, TLS and response reads moving on slow-rendering devices.
+	h.use_threads=true
 	h.body_size_limit=65536
 	h.accept_gzip=false
 	return h.request(endpoint(config.base),["Authorization: Bearer "+config.key,"Content-Type: application/json"],HTTPClient.METHOD_POST,body)
@@ -167,8 +265,9 @@ func checked(result,status,_headers,body,ai,id):
 		# A failed probe is no longer in flight. Keep the full debit if no
 		# usage could be verified, including on a cold start.
 		if receipt.is_empty(): set_route("offline",true)
-		if why=="upstream_rate": ai.rate_until=Time.get_ticks_msec()+ai.RATE_COOLDOWN
-		info=ai.CAUSES[why]+" · 未连接，核对地址、密钥或模型"
+		if why=="upstream_rate": ai.limit_rate(_headers)
+		if why in ["timeout","upstream_network","upstream_http"]: cool_down()
+		info=error_label(ai,why,result,status)+" · 未连接，核对网络或配置"
 		ai.direct=null
 		ai.offline(ai.CAUSES[why])
 		config={}
@@ -182,6 +281,7 @@ func checked(result,status,_headers,body,ai,id):
 		config={}
 		return
 	activate(ai,config)
+	failures=0
 	info="已验证并加密保存 · 重启自动连接" if kept else "已验证 · 仅本次连接，未保存密钥"
 
 func send(ai):
@@ -197,19 +297,28 @@ func send(ai):
 	if post(ai.http,body)!=OK: receive(-1,0,[],PackedByteArray(),ai,q.request_id)
 	return ""
 
+func error_label(ai,why,result,status):
+	if result!=HTTPRequest.RESULT_SUCCESS: return ai.CAUSES[why]+" · 网络码 "+str(result)
+	return ai.CAUSES[why]+" · HTTP "+str(status)
+
 func receive(result,status,_headers,body,ai,id):
 	if ai.pending.get("request_id")!=id or ai.candidate!=null: return
+	ai.transport_result=result
+	ai.provider_http=status
 	var q=ai.pending
 	var data=ai.decoded(result,status,body)
 	var receipt=settle(id,config,data.get("usage"))
 	var why=transport(result,status)
 	if why=="" and receipt.is_empty(): why="bad_usage"
 	if why!="":
-		freeze(ai.CAUSES[why])
+		if why in ["timeout","upstream_network","upstream_http"]: cool_down()
+		freeze(error_label(ai,why,result,status))
 	elif Time.get_ticks_msec()>=ai.deadline-ai.HTTP_GRACE_MS:
 		why="timeout"
 	else:
-		var proposal=Prompt.parse(q.context,data)
+		var diagnostic={}
+		var proposal=Prompt.parse(q.context,data,diagnostic)
+		ai.validation_detail=diagnostic.get("detail","")
 		if proposal.has("code"): why=proposal.code
 		elif config.key in JSON.stringify(proposal): why="model_text"
 		else:
@@ -225,6 +334,6 @@ func receive(result,status,_headers,body,ai,id):
 	elif why=="": consecutive_invalid=0
 	ai.code=status
 	if why!="":
-		if why=="upstream_rate": ai.rate_until=Time.get_ticks_msec()+ai.RATE_COOLDOWN
+		if why=="upstream_rate": ai.limit_rate(_headers)
 		ai.server_reason=why
 		ai.candidate={}

@@ -11,8 +11,8 @@ param(
 $ErrorActionPreference = 'Stop'
 if (!$Project) { $Project = "$PSScriptRoot\..\game" }
 if (!$ToolRoot) { $ToolRoot = "$PSScriptRoot\..\tmp\android" }
-if (!$Apk -and $Personal) { $Apk = "$PSScriptRoot\..\dist\Phase5.7.3\MountainTraveler-Phase5.7.3-Standalone.apk" }
-if (!$Apk) { $Apk = "$PSScriptRoot\..\dist\Phase5.7.3\MountainTraveler-Phase5.7.3.apk" }
+if (!$Apk -and $Personal) { $Apk = "$PSScriptRoot\..\dist\Phase5.7.4\MountainTraveler-Phase5.7.4-Standalone.apk" }
+if (!$Apk) { $Apk = "$PSScriptRoot\..\dist\Phase5.7.4\MountainTraveler-Phase5.7.4.apk" }
 if ($Prepare) {
     [IO.Directory]::CreateDirectory($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ToolRoot)) | Out-Null
 }

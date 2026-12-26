@@ -62,7 +62,7 @@ func guide(g):
 
 func squad(ui):
 	var t=ui.s.saga.team
-	var o=Vector2(ui.safe,112)
+	var o=Vector2(ui.safe,102+ui.top_pad)
 	var r=Rect2(o,Vector2(302,86))
 	ui.box(r,ui.PANEL,16,Color("77dbbc77"))
 	ui.hits.append([r,"saga"])

@@ -71,7 +71,8 @@ static func add(g,t,words,status="",actor="",source="现场"):
 					for i in range(drop-1,3,-1):
 						if p.anchors[i].weight<p.anchors[drop].weight: drop=i
 					p.anchors.remove_at(drop)
-	g.save_next=true
+	if "player" in t.ids or source=="云端": g.save_next=true
+	else: g.world_dirty=true
 
 static func pair(a,b):
 	return a+"|"+b if a<b else b+"|"+a

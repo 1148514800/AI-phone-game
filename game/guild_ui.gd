@@ -187,7 +187,8 @@ func overlay(ui):
 		ui.button(Vector2(ui.size.x-ui.safe-88,ui.low-34),172,"公会","guild")
 	else:
 		var inviting=chronicle.inviting(g)
-		ui.button(Vector2(ui.size.x-ui.safe-95,143),185,"公会 · 邀你加入" if inviting else "冒险者公会","guild",inviting,56)
+		var width=158 if inviting else 108
+		ui.button(Vector2(ui.size.x-ui.safe-width*.5,128+ui.top_pad),width,"公会 · 邀请" if inviting else "公会","guild",inviting,56)
 		var talk=s.get("saga",{}).get("dialog",{})
 		if talk and not g.radio.active(g) and g.enemy(s.p.pos,8)==null and g.combat.boss.nearby(g)==null:
 			var at=Vector2(ui.size.x-ui.safe-110,217)

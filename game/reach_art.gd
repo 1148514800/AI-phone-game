@@ -21,27 +21,45 @@ const FIRES=[
 ]
 const CANOPY=Color("70cdae")
 const LIFT={"gate":53,"mill":55,"bell":56,"glade":50,"hall":49,"inn":49,"caravan":48,"pier":48,"steps":34,"mouth":36,"hive":48,"smith":42,"tutor":43,"campfire":43,"west":44,"east":44}
-var tiles=preload("res://reach_sprites.gd").new().sprites
+var atlas=preload("res://reach_sprites.gd").new()
+var tiles=atlas.sprites
 var land
 var t=0.0
 var r={}
 var labels=[]
 
 func icon(id,p,scale=1.0,tint=Color.WHITE):
-	var tex=tiles[id]
-	var size=(tex.get_size()*scale).round()
-	land.draw_texture_rect(tex,Rect2((p-size/2).round(),size),false,tint)
+	var region=tiles[id]
+	var size=(region.size*scale).round()
+	land.draw_texture_rect_region(atlas.texture,Rect2((p-size/2).round(),size),region,tint)
 
 func glow(p,size,c,alpha=0.7):
 	var v=Vector2.ONE*size
-	land.draw_texture_rect(tiles.glow,Rect2((p-v*0.5).round(),v),false,Color(c,alpha))
+	land.draw_texture_rect_region(atlas.texture,Rect2((p-v*0.5).round(),v),tiles.glow,Color(c,alpha))
+
+func pixel(rect,c):
+	land.draw_texture_rect_region(atlas.texture,rect,tiles.dot,c)
+
+func disc(p,radius,c):
+	if radius<=0: return
+	var v=Vector2.ONE*radius
+	land.draw_texture_rect_region(atlas.texture,Rect2(p-v,v*2),tiles.orb,c)
+
+func sprite(key,dst,col,row,c):
+	var region=Rect2(atlas.actors[key].position+Vector2(col,row)*16,Vector2(16,16))
+	land.draw_texture_rect_region(atlas.texture,dst,region,c)
 
 func tile(id,x,y,w,h,p,tint=Color.WHITE,scale=1.0):
 	var size=Vector2(w,h)*16*scale
-	land.draw_texture_rect_region(land.TEX[id],Rect2((p-size/2).round(),size),Rect2(x*16,y*16,w*16,h*16),tint)
+	var dst=Rect2((p-size/2).round(),size)
+	var src=Rect2(x*16,y*16,w*16,h*16)
+	if atlas.patches.has(id) and atlas.patches[id].has(src):
+		land.draw_texture_rect_region(atlas.texture,dst,atlas.patches[id][src],tint)
+	elif id in atlas.actors: sprite(id,dst,x,y,tint)
+	else: land.draw_texture_rect_region(land.TEX[id],dst,src,tint)
 
 func box(p,x,y,w,h,c):
-	land.draw_rect(Rect2((p+Vector2(x,y)).round(),Vector2(w,h)),Color(c))
+	pixel(Rect2((p+Vector2(x,y)).round(),Vector2(w,h)),Color(c))
 
 func paint(l):
 	land=l
@@ -93,10 +111,8 @@ func paint(l):
 				_gate(off)
 			"campfire":
 				tile("House",3,8,3,3,off-Vector2(30,8))
-				for a in 9:
-					var d=Vector2(cos(TAU*a/9)*11,sin(TAU*a/9)*5)
-					land.draw_circle((off+d).round(),3,INK)
-					land.draw_circle((off+d-Vector2.DOWN).round(),2,Color("b1ac94"))
+				icon("hearth",off)
+				if not land.low: glow(off,78,EMBER,0.33+0.04*sin(t*7))
 				_flame(off-Vector2(0,8))
 			"reed":
 				if not "far_reed" in l.g.s.done:
@@ -173,9 +189,9 @@ func _coach(p,station):
 	box(p,-22,-7,44,15,"553138")
 	box(p,-21,-6,42,12,"b96546")
 	for x in [-13,13]:
-		land.draw_circle(p+Vector2(x,7),7,INK)
-		land.draw_circle(p+Vector2(x,7),5,Color("d18f59"))
-		land.draw_circle(p+Vector2(x,7),3,Color("63363a"))
+		disc(p+Vector2(x,7),7,INK)
+		disc(p+Vector2(x,7),5,Color("d18f59"))
+		disc(p+Vector2(x,7),3,Color("63363a"))
 	tile("House",16,16,3,2,p-Vector2(0,11),Color.WHITE if station else Color("b3dadb"))
 	tile("Element",0,1,1,1,p+Vector2(1,-2))
 
@@ -187,17 +203,19 @@ func _stall(p,inn):
 	box(p,-23,-21,3,29,"663945")
 	box(p,20,-21,3,29,"663945")
 	tile("House",16,16,3,2,p-Vector2(0,18),tint)
+	for x in range(-16,17,8):
+		box(p,x-2,-28,4,7,"924753" if inn else "286769")
+		box(p,x-2,-22,4,1,"fce099")
 	_npc(p-Vector2(10,4),"tao" if inn else "wu",Color.WHITE)
 	tile("Element",11,1,3,1,p+Vector2(0,13))
 	tile("Element",0,1,1,1,p+Vector2(17,9))
-	for x in [-23,23]: icon("lantern",p+Vector2(x,-6))
+	for x in [-23,23]:
+		var lamp=p+Vector2(x,-6)
+		icon("lantern",lamp)
+		if not land.low: glow(lamp,30,GOLD,0.4)
 
 func _lamp(p):
-	box(p,-2,-20,4,24,"573538")
-	box(p,-1,-19,1,23,"c17449")
-	box(p,-4,0,8,4,"4d454e")
-	box(p,-7,-21,14,3,"562f38")
-	icon("lantern",p-Vector2(0,13))
+	icon("post",p-Vector2(0,9))
 	if r.flow=="town":
 		glow(p-Vector2(0,12),54,GOLD,0.88)
 		box(p,-2,-15,4,4,"fff4ae")
@@ -224,18 +242,23 @@ func _town():
 		var q=Vector2(x,109)
 		if not land.bounds.has_point(q): continue
 		var p=q*16
-		var prev=p+Vector2(-72,-27)
-		for j in 9:
-			var h=round(10*sin(PI*j/8))
-			var next=p+Vector2(-72+18*j,-27+h)
-			land.draw_line(prev,next,INK,1.0)
-			if j%2==1:
-				icon("lantern",next+Vector2(0,6),0.86)
-				if r.flow=="town": glow(next,36,GOLD,0.88)
-			prev=next
+		icon("garland",p-Vector2(0,14))
+		if r.flow=="town":
+			for j in [-54,-18,18,54]:
+				glow(p+Vector2(j,-17 if abs(j)==54 else -11),36,GOLD,0.88)
 	for at in [[92,109],[105,109],[123,117]]:
 		var q=Vector2(at[0],at[1])
 		if land.bounds.has_point(q): tile("House",22,20,3,2,q*16)
+	# Broken reflections between the piers move with the current.
+	if land.low or land.bounds.end.y<114 or land.bounds.position.y>115: return
+	for x in [84,92,96,105,107,114,117,126,130]:
+		var q=Vector2(x,114)
+		if not land.bounds.has_point(q): continue
+		for j in 4:
+			var h=fposmod(j*7+t*5+x,25)
+			var at=q*16+Vector2(sin(h*0.5+x)*3,h-4)
+			var a=sin(h*PI/25)*(0.74 if r.flow=="town" else 0.36)
+			box(at,-4,0,6+j%3*3,1,Color(GOLD if j%2 else TEAL,a))
 
 
 func _crossings():
@@ -245,18 +268,11 @@ func _crossings():
 		var h=16*(bridge[2]-bridge[1]+1)
 		for side in [-1,1]:
 			var p=q*16+Vector2(side*(bridge[3]*8-2),-8)
-			for v in [p,p+Vector2(0,h)]:
-				box(v,-3,-13,6,16,"57353a")
-				box(v,-2,-12,4,13,"9c6043")
-				box(v,-3,-13,6,3,"f3c47c")
-				box(v,-3,-8,6,2,"e0a472")
-				if q.y>=100 and r.flow=="town": glow(v-Vector2(0,11),24,GOLD,0.85)
-			var prev=p-Vector2(0,10)
-			for j in range(1,9):
-				var next=p+Vector2(round(-side*2*sin(PI*j/8)),round(-10+j*h/8+7*sin(PI*j/8)))
-				land.draw_line(prev,next,Color("442b38"),3)
-				land.draw_line(prev,next,Color("ffd291"),1)
-				prev=next
+			land.draw_set_transform(p+Vector2(0,h/2-4),0,Vector2(side,1))
+			icon("rail_short" if h==32 else "rail_long",Vector2.ZERO)
+			land.draw_set_transform(Vector2.ZERO)
+			if q.y>=100 and r.flow=="town":
+				for v in [p,p+Vector2(0,h)]: glow(v-Vector2(0,11),24,GOLD,0.85)
 	if land.bounds.position.y>80: return
 	for coord in [[103,72,3],[114,72,2],[89,51,3]]:
 		var q=Vector2(coord[0],coord[1])
@@ -269,7 +285,7 @@ func _crossings():
 			var h=sin(74*j)*3
 			box(p,j,h,4,32-h,"55c8d7" if j%8==0 else "8ce4e6")
 			box(p,j,off-1,2,7,"d6fffd")
-			land.draw_circle((p+Vector2(j,31+sin(t*5+j)*2)).round(),4,Color("d4fffa"))
+			disc((p+Vector2(j,31+sin(t*5+j)*2)).round(),4,Color("d4fffa"))
 			box(p,j,38+sin(t*5+j)*3,7,1,"98ecea")
 
 func _herb(p):
@@ -319,12 +335,21 @@ func _grove():
 		var q=Vector2(at[0],at[1])
 		if land.bounds.has_point(q): tile("Nature",3,18,3,3,q*16,Color("9ad4bd"),0.65)
 	if land.camera.y>101: return
+	if not land.low:
+		for at in [[95,92],[88,86],[108,92],[105,92],[96,84],[103,78],[115,78],[120,64],[111,68],[87,62],[99,57],[125,61]]:
+			var q=Vector2(at[0],at[1])
+			if not land.bounds.has_point(q): continue
+			var center=q*16
+			glow(center,45,TEAL,0.34+sin(q.x+t*2)*0.13)
+			icon("spore",center)
+			icon("spore",center+Vector2(-8,3),0.63)
 	for j in ((18 if land.low else 44) if r.flow=="wood" else (7 if land.low else 19)):
 		var p=land.camera*16+Vector2(fposmod(j*161+sin(t+j)*8+t*3,560)-280,fposmod(j*131-t*(4+j%5),260)-130)
 		if p.y<48*16 or p.y>=100*16 or p.x<80*16: continue
 		var a=0.6+sin(j+t*3)*0.32
 		glow(p,13,TEAL,a)
-		box(p,0,0,2,2,"d3ffba")
+		if a>0.82 and j%3==0: icon("star",p,0.72,Color("f5ffd9"))
+		else: box(p,0,0,2,2,"d3ffba")
 
 func _disc(p,radius,c):
 	glow(p,radius*3.4,c,0.17)

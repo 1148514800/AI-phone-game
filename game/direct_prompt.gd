@@ -121,8 +121,12 @@ static func _messages(ctx: Dictionary) -> Array:
 const EFFECTS = {
 	"practice": ["practice"], "pact": ["consult"], "cash": ["labor", "sell"],
 	"sale": ["sell"], "relief": ["feed"], "field": ["north", "south", "copy"],
-	"rest": ["rest"], "tide": ["study"], "cargo": ["salt"]
+	"rest": ["rest","feed"], "tide": ["study"], "cargo": ["salt"]
 }
+
+const SHORE_HINT = ("按志向和眼下困难选一个metric，steps优先取路线示例中对应的一条，勿拼接、嵌套。" +
+	"start/revise建议amount=1且不超caps。续行不可达可改目标或暂停。" +
+	"只信亲历和对应回执。sale售盐，cash扣费后净增盐贝，勿写灯铢、铜钱或公会交差。")
 
 static func _goal_messages(ctx: Dictionary, state: Dictionary) -> Array:
 	var stage: Dictionary = state.stage
@@ -135,11 +139,14 @@ static func _goal_messages(ctx: Dictionary, state: Dictionary) -> Array:
 	if state.get("shore"):
 		if stage.get("metric") != "survey":
 			state.metrics.erase("survey")
-		var effects := {}
-		for key in EFFECTS:
-			if key in state.metrics:
-				effects[key] = EFFECTS[key].filter(func(tool): return tool in state.tools)
-		state["能直接促成各项成果的工具"] = effects
+		if "路线示例" in state and "caps" in state:
+			state["规划要求"] = SHORE_HINT
+		else:
+			var effects := {}
+			for key in EFFECTS:
+				if key in state.metrics:
+					effects[key] = EFFECTS[key].filter(func(tool): return tool in state.tools)
+			state["能直接促成各项成果的工具"] = effects
 		if ongoing:
 			var unavailable := []
 			for tool in stage.get("previous", "").split(",", false):
@@ -280,7 +287,7 @@ static func _proposal(content: String) -> Dictionary:
 		return {}
 	return parsed.data
 
-static func parse(ctx: Dictionary, data: Dictionary) -> Dictionary:
+static func parse(ctx: Dictionary, data: Dictionary, diagnostic: Dictionary = {}) -> Dictionary:
 	var choices = data.get("choices")
 	if not choices is Array or not choices or not choices[0] is Dictionary:
 		return {"code": "model_format"}
@@ -296,7 +303,7 @@ static func parse(ctx: Dictionary, data: Dictionary) -> Dictionary:
 	var p := _proposal(message.content)
 	var state: Dictionary = ctx.get("status", {})
 	if ctx.get("trigger") == "journey" and state.get("agent53"):
-		return _program(p, state)
+		return _program(p, state, diagnostic)
 	if p.size() != 2 or not p.get("action") is String or not p.get("say") is String:
 		return {"code": "model_format"}
 	if not RegEx.create_from_string(r'^[a-z][a-z0-9_]{0,31}\z').search(p.action):
@@ -312,7 +319,7 @@ static func parse(ctx: Dictionary, data: Dictionary) -> Dictionary:
 			return {"code": "model_text"}
 	return p
 
-static func _program(p: Dictionary, state: Dictionary) -> Dictionary:
+static func _program(p: Dictionary, state: Dictionary, diagnostic: Dictionary) -> Dictionary:
 	var enhanced: bool = state.get("agent54", false)
 	if p.size() != (6 if enhanced else 2) or not p.get("goal") is String or not p.get("steps") is Array:
 		return {"code": "model_format"}
@@ -338,6 +345,7 @@ static func _program(p: Dictionary, state: Dictionary) -> Dictionary:
 		if state.get("shore") and p.metric in ["cash", "sale"] and ("灯铢" in p.goal or "铜钱" in p.goal):
 			return {"code": "model_format"}
 		if p.decision in ["start", "revise"] and contract.amount > state.caps.get(p.metric, 0):
+			diagnostic.detail = "unreachable"
 			return {"code": "model_format"}
 	return {"action": "compose", "say": p.goal, "steps": p.steps, "contract": contract}
 

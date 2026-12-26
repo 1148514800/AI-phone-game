@@ -5,6 +5,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 METRICS = {"practice","cash","relief","sale","field","tide","pact","rest","cargo","survey","trip","skill","food","health"}
 OPEN = {"active", "review", "paused", "waiting"}
+SHORE_HINT = ("按志向和眼下困难选一个metric，steps优先取路线示例中对应的一条，勿拼接、嵌套。"
+              "start/revise建议amount=1且不超caps。续行不可达可改目标或暂停。"
+              "只信亲历和对应回执。sale售盐，cash扣费后净增盐贝，勿写灯铢、铜钱或公会交差。")
 
 
 class Goal(BaseModel):
@@ -47,11 +50,14 @@ def messages(ctx):
         if state["stage"].get("metric") != "survey":
             state["metrics"].pop("survey",None)
         effects = {"practice":["practice"], "pact":["consult"], "cash":["labor","sell"], "sale":["sell"],
-                   "relief":["feed"], "field":["north","south","copy"], "rest":["rest"], "tide":["study"],
+                   "relief":["feed"], "field":["north","south","copy"], "rest":["rest","feed"], "tide":["study"],
                    "cargo":["salt"]}
-        state["能直接促成各项成果的工具"] = {
-            k:[tool for tool in available if tool in state["tools"]]
-            for k,available in effects.items() if k in state["metrics"]}
+        if "路线示例" in state and "caps" in state:
+            state["规划要求"] = SHORE_HINT
+        else:
+            state["能直接促成各项成果的工具"] = {
+                k:[tool for tool in available if tool in state["tools"]]
+                for k,available in effects.items() if k in state["metrics"]}
         # A previous route can mention actions which have since become illegal.
         if state["stage"]["state"] in OPEN:
             state["本次不可再用的旧工具"] = [k for k in state["stage"].get("previous","").split(",")

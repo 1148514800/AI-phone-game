@@ -279,5 +279,5 @@ func cast(g,id,m):
 		f.rounds[key]=s.market.season
 		var foe=g.combat.boss.title(m) if m.get("elite",false) else g.guild.enemy_name(m)
 		g.guild.remember(g,id,key,"对"+foe+"施展了"+t.NAMES[pick])
-	g.save_next=true
+	g.world_dirty=true
 	return true

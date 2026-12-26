@@ -125,8 +125,8 @@ func draw(ui):
 		ui.hits.append([Rect2(at-Vector2(99,31),Vector2(198,62)),"road_reply"])
 		return
 	var x=ui.center.x
-	var y=ui.center.y-142
-	if g.guild.watch!="": y=179
+	var y=159+ui.top_pad
+	if g.guild.watch!="": y=179+ui.top_pad
 	var rect=Rect2(x-293,y-48,586,96)
 	ui.box(rect,Color("0f2c38f5"),19,Color(color,0.75))
 	ui.game.board.portrait(ui,id,Vector2(x-237,y),32)

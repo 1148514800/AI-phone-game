@@ -19,11 +19,12 @@ const MOON=Color("e6b8ff")
 const ELEMENT={"fire":FLAME,"spike":FROST,"bolt":STORM,"gale":MINT,"quake":SUN}
 
 func _diamond(l, pos, dir, long, wide, c):
-	# Fade out before the four vertices collapse to a sub-pixel polygon.
+	# One mask replaces the per-particle polygon tessellation and allows
+	# adjacent embers, ice shards and flares to share a draw call.
 	if wide<0.65 or long<0.65 or dir.is_zero_approx(): return
-	var u=dir*long
-	var v=dir.orthogonal()*wide
-	l.draw_colored_polygon(PackedVector2Array([pos+u,pos+v,pos-u,pos-v]),c)
+	l.draw_set_transform(pos,dir.angle())
+	l.draw_texture_rect_region(l.east.atlas.texture,Rect2(-long,-wide,long*2,wide*2),l.east.tiles.shard,c)
+	l.draw_set_transform(Vector2.ZERO)
 
 func _ring(l, p, r, c, width=1.0):
 	if r<0.5: return
@@ -51,16 +52,46 @@ func mantle(l,m,p,c):
 			var at=anchor+Vector2(sign_*(11+sin(i+h*0.28)*3),8-h)
 			_diamond(l,at,Vector2.UP,3,1.5,Color(hue,1-h/28.0))
 
+func dash(l,p,col):
+	var d=l.g.s.dash
+	var u=clampf(1-l.g.s.roll/0.26,0,1)
+	var apex=sin(u*PI)
+	var center=p-Vector2(0,6+4*apex)
+	# Anchor the first echo at takeoff and let it dissipate on landing.
+	for i in range(2 if l.low else 4,0,-1):
+		var offset=d*minf(45*u,i*6)
+		var glow=apex*(0.44-0.08*i)
+		l.east.sprite("hero",Rect2(center-offset-Vector2(13,13),Vector2(26,26)),col,4,Color(0.52,1,0.92,glow))
+	if l.low: return
+	for side in [-1,1]:
+		var at=center+d.orthogonal()*side*(7+apex*6)-d*(8+side*3)
+		_diamond(l,at,d,18*apex,1.4,Color(MINT,apex))
+		_diamond(l,at+d*6,d,9*apex,0.86,Color(CORE,apex))
+		l.east.icon("star",at-d*(9+u*14),0.83,Color(CORE,apex))
+
+func weave(l,a,body):
+	var hand=body+a.look*14-Vector2(0,4)
+	var u=clampf(1-a.cast/0.31,0,1)
+	var radius=4+sin(PI*u)*4
+	l.east.glow(hand,36+radius*2,MINT,0.55+0.28*sin(PI*u))
+	l.draw_arc(hand,radius,0,TAU,7,CORE,1.3)
+	l.east.icon("star",hand,1.1,Color.WHITE)
+	if l.low: return
+	for i in 3:
+		var dir=Vector2.from_angle(u*3+i*TAU/3)
+		_diamond(l,hand+dir*(radius+3),dir,3.5,1.6,MINT)
+
 func slash(l,a,p):
 	var u=clampf(1-a.swing/0.24,0,1)
 	var side=-1 if a.get("combo",0)==1 else 1
 	var start=a.look.angle()-1.25*side
-	var theta=start+u*2.5*side
+	var theta=start+(1-(1-u)*(1-u))*2.5*side
+	start=lerpf(start,theta,smoothstep(0.5,1.0,u))
 	var head=Vector2.from_angle(theta)
 	var finish=a.get("combo",0)==2
 	var radius=31 if finish else 26
 	var tint=FLAME if finish else SUN
-	if u>0.02:
+	if u>0.02 and absf(theta-start)>0.02:
 		l.draw_arc(p,radius-3,start,theta,15,Color(tint,0.36),7.0)
 		l.draw_arc(p,radius,start,theta,15,tint,3.5)
 		l.draw_arc(p,radius+1,lerpf(start,theta,0.17),theta,13,CORE,1.6)
@@ -70,6 +101,9 @@ func slash(l,a,p):
 	if not l.low:
 		l.east.glow(p+head*radius,32,tint,0.88)
 		_diamond(l,p+head*radius,head,5,1.4,CORE)
+		for j in 3:
+			var ray=Vector2.from_angle(lerpf(theta,start,(j+1)*0.24))
+			_diamond(l,p+ray*(radius+5+j),ray.orthogonal(),4.6-j,1.3,Color(tint,1-u))
 
 func charge(l,m,p,tip):
 	var progress=clampf(1-m.warn/(m.get("tell",0.8)+0.01),0,1)
@@ -97,10 +131,10 @@ func _fire(l,b,t):
 			l.draw_line(tail+wobble*0.7,tip,FLAME,4)
 			l.draw_line(tail.lerp(tip,0.3),tip,SUN,2)
 			_diamond(l,tail-d*4+offset*1.6,d,2.5,1.2,SUN)
-	l.draw_circle(p,glow+1.5,RED)
-	l.draw_circle(p,glow,FLAME)
-	l.draw_circle(p+d*1.3,glow*0.76,SUN)
-	l.draw_circle(p+d*2.6,glow*0.49,CORE)
+	l.east.disc(p,glow+1.5,RED)
+	l.east.disc(p,glow,FLAME)
+	l.east.disc(p+d*1.3,glow*0.76,SUN)
+	l.east.disc(p+d*2.6,glow*0.49,CORE)
 	_diamond(l,p+d*4,d,7,2,Color.WHITE)
 
 func _swirl(l,b,t):
@@ -169,9 +203,9 @@ func _burst(l,p,u,radius):
 		var ember=p+d*r*(1.0+0.32*u)+Vector2.UP*11*u
 		_diamond(l,ember,d,4*s,2*s,Color(CORE,fade))
 	# Shell opens away from the target to reveal the damage and remaining HP.
-	l.draw_circle(p,14*fade,Color(FLAME,0.85*fade))
+	l.east.disc(p,14*fade,Color(FLAME,0.85*fade))
 	if u<0.42:
-		l.draw_circle(p,11*(1-u/0.42),CORE)
+		l.east.disc(p,11*(1-u/0.42),CORE)
 		_diamond(l,p,Vector2.RIGHT,32*(1-u/0.42),3,CORE)
 
 # A stepped silhouette keeps the airborne shard distinct from a thorn.
@@ -361,10 +395,14 @@ func _effect(l,e,t):
 			var small=e.kind=="strike"
 			var color=ARC if e.kind=="shatter" else SUN
 			var count=5 if small else 10
+			if not l.low:
+				var center=p-Vector2(0,6)
+				l.east.glow(center,43 if small else 65,color,0.78*v)
+				l.east.icon("star",center,(2.4 if small else 3.4)*v+0.2,Color(CORE,v))
 			for j in count:
 				var d=Vector2.RIGHT.rotated(j*TAU/count+0.8)
-				var z=p+d*((9 if small else 21)*u+4)
-				_diamond(l,z,d,5*v,1.9*v,color if j%2 else CORE)
+				var z=p+d*((12 if small else 22)*(1-v*v)+4)-Vector2(0,5)
+				_diamond(l,z,d,6*v,2.2*v,color if j%2 else CORE)
 
 func _boss(l,m,p):
 	var b=l.g.combat.boss

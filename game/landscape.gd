@@ -105,12 +105,13 @@ func update_camera(shot=null,elapsed=0.0):
 
 func mark(pt,c):
 	var p=pt.round()
-	draw_colored_polygon(PackedVector2Array([p+Vector2(0,-4),p+Vector2(3,0),p+Vector2(0,4),p+Vector2(-3,0)]),INK)
-	draw_colored_polygon(PackedVector2Array([p+Vector2(0,-3),p+Vector2(2,0),p+Vector2(0,3),p+Vector2(-2,0)]),c)
+	draw_texture_rect_region(east.atlas.texture,Rect2(p-Vector2(3,4),Vector2(7,9)),east.tiles.pin,INK)
+	draw_texture_rect_region(east.atlas.texture,Rect2(p-Vector2(2,3),Vector2(5,7)),east.tiles.pin,c)
 
 func scenery(s):
+	var visible_pixels=Rect2(bounds.position*16,bounds.size*16).grow(-78)
 	for row in range(floori(bounds.position.y),ceili(bounds.end.y)):
-		if scenery_rows.has(row): scenery_row(scenery_rows[row],s)
+		if scenery_rows.has(row): scenery_row(scenery_rows[row],s,visible_pixels)
 
 func _draw():
 	if g==null: return
@@ -235,15 +236,31 @@ func _draw():
 			draw_line(e[3]*16,z,col,1+e[1]*4)
 			for j in 8: draw_circle(z+Vector2.RIGHT.rotated(j*PI/4+t)*e[1]*36,1.5,col)
 		else:
+			if not bounds.has_point(e[0]): continue
 			var pos=z+Vector2(-8+sin(z.y)*4,-42+e[1]*29)
 			draw_string_outline(font,pos,e[2],0,-1,11,3,INK)
 			draw_string(font,pos,e[2],0,-1,11,Color("ffe7a6"))
-	if camera.x>=Valley.SIZE.x and camera.y<100: return
+	if camera.x>=Valley.SIZE.x and camera.y<100:
+		if not low and camera.x<132 and camera.y>=48: drift("leaf")
+		return
 	var snow=camera.y<32 and s.garden.mode!="flow"
+	if not low and camera.y>105 and camera.x<132: drift("petal")
 	for j in ((30 if low else 76) if snow else (8 if low else 21)):
 		var v=Vector2(fposmod(j*61+sin(t+j)*7+t*4,640)-320,fposmod(j*73+t*(15+j%7),300)-150)
 		var p=camera*16+v
 		draw_rect(Rect2(p.round(),Vector2(2,1+j%2)),Color(1,1,1,0.9) if snow else Color(1,0.93,0.62,0.7))
+
+func drift(id):
+	# Slow foreground leaves use world coordinates so they do not stick to
+	# the screen on long walks. Do not cross the player's aiming point.
+	var center=camera*16
+	for j in 12:
+		var phase=t*1.6+j*7
+		var x=j*101+sin(phase)*11+t*(7+j%4)
+		var y=j*57+sin(phase*0.6)*6+t*(9+j%6)
+		var d=Vector2(fposmod(x-center.x+240,480)-240,fposmod(y-center.y+152,304)-152)
+		var opacity=smoothstep(32,55,d.length())
+		if opacity>0.01: east.icon(id,center+d,0.8+0.2*sin(phase),Color(1,1,1,0.81*opacity))
 
 func crate(at,c):
 	var p=at.round()-Vector2(6,5)
@@ -281,7 +298,9 @@ func actor(a,key):
 	if not bounds.has_point(a.pos): return
 	var player=key=="hero"
 	var friend=key in g.guild.IDS
-	var p=(a.pos*16).round()
+	# Match the camera's output-pixel snap. Snapping this a second time to
+	# 16px cells moved a walking hero a pixel either side of screen centre.
+	var p=(a.pos*48).round()/3.0
 	if friend and g.guild.watch!=key and a.pos.distance_to(camera)<1.1:
 		# Keep both silhouettes readable at a shared mechanism.
 		p.x+=signf(-1 if a.pos.x<=camera.x else 1)*round((1.1-a.pos.distance_to(camera))*15)
@@ -293,28 +312,37 @@ func actor(a,key):
 	var c=Color.WHITE
 	var col=0 if a.look.y>=0 else 1
 	if absf(a.look.x)>absf(a.look.y): col=2 if a.look.x<0 else 3
-	var row=[0,1,0,2][int(t*10)%4] if a.walk else 0
+	var stride=t*10.0
+	var row=[0,1,0,2][int(stride)%4] if a.walk else 0
 	if a.swing>0: row=3
 	if a.cast>0: row=4
 	if player and g.s.roll>0:
 		row=4
-		for j in range(1,3 if low else 5):
-			draw_texture_rect_region(TEX[key],Rect2(p-Vector2(13,19)-(g.s.dash*j*5).round(),Vector2(26,26)),Rect2(col*16,row*16,16,16),Color(0.65,1,0.93,0.35-j*0.07))
+		spell_art.dash(self,p,col)
 	if a.hp<=0: row=5
 	if a.hurt>0 and sin(t*34)>0: c=Color(1,0.43,0.36,0.8)
 	if mob and a.frozen>0: c=Color("8deaef")
 	var elite=mob and a.get("elite",false)
 	var width=(32 if elite else 24) if mob else (26 if player else 24)
-	var height_offset=1 if (not a.walk and sin(t*3+p.x*0.01)>0) or row in [1,2] else 0
-	var step=a.look*2 if row==3 or row==4 else Vector2.ZERO
-	var body=p+(step+Vector2(0,-height_offset)).round()
+	var lift=0.5+0.5*sin(t*3+p.x*0.01) if row<3 else 0.0
+	var step=Vector2.ZERO
+	if a.walk and row<3:
+		lift=1.5*absf(sin(stride*PI/2))
+	elif player and g.s.roll>0:
+		lift=4*sin(PI*g.s.roll/0.26)
+	elif a.swing>0:
+		step=a.look*4*sin(PI*clampf(a.swing/0.24,0,1))
+	elif a.cast>0:
+		step=a.look*2*sin(PI*clampf(a.cast/0.31,0,1))
+	if mob and a.hurt>0: step-=a.look*3*sin(PI*a.hurt/0.16)
+	var body=p+((step+Vector2(0,-lift))*3).round()/3.0
 	if player:
 		east.glow(p+Vector2(0,5),43,GOLD,0.44)
 		if row!=5 and g.s.roll<=0:
 			var turn=1 if a.look.x>=0 else -1
-			var flutter=round(sin(t*(17 if a.walk else 5))*2)
-			draw_set_transform(body,0,Vector2(turn,1))
-			east.icon("sash",Vector2(-10,-3+flutter),1.35 if a.walk else 1.0)
+			var flutter=sin(t*(15.7 if a.walk else 5))
+			draw_set_transform(body+Vector2(-7*turn,-4),turn*flutter*0.24,Vector2(turn,1))
+			east.icon("sash",Vector2(-6 if a.walk else -4,0),1.45 if a.walk else 1.1)
 			if row<3:
 				draw_set_transform(body+Vector2(9*turn,-1),-0.31*turn)
 				east.icon("blade",Vector2.ZERO,1.0)
@@ -327,28 +355,24 @@ func actor(a,key):
 	elif elite:
 		spell_art.mantle(self,a,body,c)
 	if not mob and a.walk and row in [1,2] and not low:
-		var trail=body-a.look*9+Vector2(0,6)
-		draw_rect(Rect2(trail.round(),Vector2(3,2)),Color("ffe9a695"))
-		draw_rect(Rect2((trail-a.look*4).round(),Vector2(2,1)),Color("fff6cb8c"))
-	draw_set_transform(p+Vector2(0,6),0,Vector2(1,0.4))
-	draw_circle(Vector2.ZERO,9,Color("18243469"))
-	draw_set_transform(Vector2.ZERO)
+		var phase=fposmod(stride,1)
+		var trail=p-a.look*(6+phase*8)+a.look.orthogonal()*(4 if row==1 else -4)+Vector2(0,6-phase*3)
+		var dust=Color("97dcc5") if camera.x>=80 and camera.y<100 else Color("ffe7ae")
+		east.pixel(Rect2(trail.round(),Vector2(3,2)),Color(dust,0.72-phase*0.6))
+		east.pixel(Rect2((trail-a.look*4+Vector2.UP*phase*3).round(),Vector2(2,1)),Color(dust,0.6-phase*0.5))
+	draw_texture_rect_region(east.atlas.texture,Rect2(p-Vector2(9,-3),Vector2(18,7)),east.tiles.shadow,Color(1,1,1,0.42-0.035*lift))
 	var dest=Rect2(body-Vector2(width/2.0,width-7),Vector2(width,width))
 	if mob and a.id.begins_with("reef_"): preload("res://sea_art.gd").beast(self,a,p,c)
 	elif mob and a.id=="nightglass": Moon.spirit(self,a,p,c)
 	elif mob and a.get("breed","")=="prism": preload("res://lore_art.gd").prism(self,a,p,c)
-	elif mob and a.get("breed","") in ["moth","bell","warden"]: east.monster(a,p,c)
-	else: draw_texture_rect_region(TEX[preload("res://registry.gd").FACE.get(key,key)],dest,Rect2(col*16,row*16,16,16),c)
+	elif mob and a.get("breed","") in ["moth","bell","warden"]: east.monster(a,p+step,c)
+	else: east.sprite(preload("res://registry.gd").FACE.get(key,key),dest,col,row,c)
 	if elite:
 		east.icon("crest",body+Vector2(0,-24),1.0,Color("ffc369") if a.hp*2<=a.max_hp else Color.WHITE)
 	elif friend and key in g.People.R.ISLAND and row!=5:
 		east.icon("hat",body+Vector2(0,-14),1.45)
 	if a.swing>0 and not mob: spell_art.slash(self,a,p)
-	if a.cast>0 and not mob:
-		var hand=body+a.look*14-Vector2(0,4)
-		east.glow(hand,43,Color("81fff0"),0.8)
-		draw_arc(hand,5+sin(t*31),0,TAU,6,Color("fff5ba"),1.3)
-		draw_circle(hand,2,Color.WHITE)
+	if a.cast>0 and not mob: spell_art.weave(self,a,body)
 	if mob:
 		var color=Color("f4815c")
 		if a.wet>0 or a.frozen>0:
@@ -379,12 +403,13 @@ func garden_items(s):
 			draw_circle(v-Vector2(0,10),2,Color("ef9370"))
 		if pair[1]: mark(z-Vector2(0,21+sin(t*3)),pair[2])
 
-func scenery_row(props,s):
+func scenery_row(props,s,visible_pixels):
 	for prop in props:
 		var at=prop[0]
 		if not bounds.has_point(at): continue
 		if camera.x>=Valley.SIZE.x and at.x<Valley.SIZE.x and at.y<48: continue
 		var dst=prop[3]
+		if not visible_pixels.intersects(dst): continue
 		var shade=prop[4]
 		if prop[5] and at.y>camera.y and (dst.has_point(camera*16) or dst.has_point(s.x.pos*16)): shade.a=0.52
 		if prop[6] and dst.has_point(camera*16): shade.a=0.6

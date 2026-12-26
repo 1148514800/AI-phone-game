@@ -31,7 +31,8 @@ func log_event(g,text,source="现场",who=""):
 	var q=g.s.saga
 	q.log.push_front({"at":g.s.clock,"text":text.left(68),"source":source,"who":who})
 	if q.log.size()>60: q.log.pop_back()
-	g.save_next=true
+	if who=="player" or member(g,"player") or source=="云端": g.save_next=true
+	else: g.world_dirty=true
 
 func link(g,id,peer):
 	var key=id+"_"+peer
@@ -183,7 +184,7 @@ func seek(g):
 	q.dialog={"a":pair[0],"b":pair[1],"offer":"","step":"open","split":"equal","ready":s.clock+20.0,
 		"until":s.clock+20.0,"line":"","source":"","seq":q.seq}
 	for id in pair: s.folk[id].agenda+=1
-	g.save_next=true
+	g.world_dirty=true
 
 func speaker(g):
 	var s=g.s
@@ -205,7 +206,7 @@ func release(g):
 		g.guild.pending.erase(id)
 	q.dialog={}
 	q.seek=s.clock+12
-	g.save_next=true
+	g.world_dirty=true
 
 func advance_dialog(g,dt):
 	var s=g.s

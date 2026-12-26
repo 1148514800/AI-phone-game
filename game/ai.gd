@@ -40,16 +40,45 @@ var supports_dialog=false
 var model_name=""
 # In-memory only. No URL, token, prompt, response body or server-provided prose.
 const CAUSES={"ok":"已采纳","cancelled":"取消请求","replaced":"改为新请求","world_changed":"旅程切换","action_changed":"现场目标改变","plan_changed":"人物计划已变","invalid_action":"动作无效","invalid_text":"回复不合规","bad_envelope":"回执不符","bad_receipt":"用量不符","bad_source":"来源不符","timeout":"等待超时","network":"连接中断","save_failed":"存档失败","commit_failed":"现场未执行","auth":"令牌无效","busy":"网关繁忙","duplicate":"重复请求","too_large":"消息过长","bad_request":"请求格式错误","quota":"额度用尽","ledger":"账本不可用","expired":"提议过期","upstream_timeout":"模型超时","upstream_auth":"模型授权失败","upstream_rate":"模型限流","upstream_http":"模型服务异常","upstream_network":"模型连接中断","bad_usage":"用量异常","bad_response":"响应格式异常","model_truncated":"回复截断","model_format":"模型格式错误","model_action":"模型动作无效","model_text":"模型文本不合规","gateway":"网关异常","refused":"人物暂不接受",
-	"facts_changed":"所问情况已变","fact_conflict":"答复与人物记录不符"}
+	"facts_changed":"所问情况已变","fact_conflict":"答复与人物记录不符","background":"切至后台"}
 var outcomes=[]
 var started=0
 var server_reason=""
 var trouble=0
 var chat_serial=-1
+var transport_result=-1
+var provider_http=0
+var validation_detail=""
+
+func detail(reason):
+	match reason:
+		"ok","cancelled","background","replaced","refused","save_failed","commit_failed","quota","ledger","busy","duplicate": return reason
+		"world_changed","action_changed","plan_changed","facts_changed": return "state_changed"
+		"timeout","expired","upstream_timeout": return "timeout"
+		"network","upstream_network": return "transport"
+		"upstream_auth","upstream_rate","upstream_http": return "provider"
+		"gateway","auth": return "gateway"
+		"invalid_action","model_format": return validation_detail if validation_detail!="" else "protocol"
+	return "protocol"
+
+func layer(reason):
+	match reason:
+		"timeout": return "local" if code==200 and transport_result==HTTPRequest.RESULT_SUCCESS else "transport"
+		"expired": return "gateway" if server_reason=="expired" else "local"
+		"network","upstream_network": return "transport"
+		"upstream_timeout","upstream_auth","upstream_http","bad_usage","bad_response": return "provider"
+		"upstream_rate": return "gateway" if direct==null and code==429 and provider_http==0 else "provider"
+		"auth","gateway","busy","duplicate","too_large","bad_envelope","bad_source": return "gateway"
+		"quota","ledger": return "local" if direct!=null else "gateway"
+		"bad_request": return "provider" if direct!=null else "gateway"
+		"model_format","model_truncated","model_action","model_text","invalid_action","invalid_text","fact_conflict": return "model"
+	return "local"
 
 func note_result(q,reason):
 	var now=Time.get_ticks_msec()
-	outcomes.append({"id":q.request_id,"actor":q.actor_id,"kind":q.context.get("kind","plan" if q.context.trigger=="journey" else q.context.trigger),"http":code,"ms":maxi(0,now-started),"reason":reason,"mode":mode,"channel":"direct" if direct!=null else "gateway"})
+	outcomes.append({"id":q.request_id,"actor":q.actor_id,"kind":q.context.get("kind","plan" if q.context.trigger=="journey" else q.context.trigger),
+		"http":code,"ms":maxi(0,now-started),"reason":reason,"mode":mode,"channel":"direct" if direct!=null else "gateway",
+		"detail":detail(reason),"layer":layer(reason),"transport":transport_result,"provider_http":provider_http})
 	if outcomes.size()>24: outcomes.pop_front()
 
 func summary():
@@ -72,6 +101,15 @@ var rate_until=0
 
 func rate_left():
 	return maxi(rate_until,peer.rate_until if peer!=null else 0)-Time.get_ticks_msec()
+
+func limit_rate(headers):
+	var wait=RATE_COOLDOWN
+	for line in headers:
+		if not line.to_lower().begins_with("retry-after:"): continue
+		var value=line.substr(12).strip_edges()
+		if value.length()<=9 and value.is_valid_int():
+			wait=maxi(wait,mini(86400,int(value))*1000)
+	rate_until=maxi(rate_until,Time.get_ticks_msec()+wait)
 
 func account_error():
 	return not pending.is_empty() and server_reason in ["quota","auth","upstream_auth"]
@@ -103,8 +141,10 @@ func origin_label():
 
 func status_text():
 	if direct!=null:
+		if direct.recovering: return "检查 TLS · 不计费"
 		if source=="checking": return "正在测试直连"
 		if rate_left()>0: return "模型限流 %d秒"%ceili(rate_left()/1000.0)
+		if direct.manual_first and not direct.blocked(): return "直连 · 请先手动传话"
 		if direct.hint()!="": return "规则 · "+direct.hint()
 		return "模型直连 · "+model_name.left(20)
 	var wait=rate_left()
@@ -119,6 +159,7 @@ func status_text():
 	return "本地规则"
 
 func ready_for_plan():
+	if direct!=null and direct.manual_first: return false
 	return pending.is_empty() and not mode.is_empty() and not blocked() and Time.get_ticks_msec()>=next_auto
 
 func party_busy():
@@ -138,12 +179,13 @@ func invalidate(reason="cancelled"):
 func cancel_current(reason):
 	var abandoned=pending
 	if not abandoned.is_empty(): note_result(abandoned,reason)
-	clear_channel()
+	clear_channel(reason)
 	if not abandoned.is_empty() and abandoned.context.trigger=="journey":
 		plan_resolved.emit(abandoned.actor_id,abandoned.context.get("kind","plan"),false)
 
-func clear_channel():
-	if direct!=null: direct.cancel(pending.get("request_id",nonce))
+func clear_channel(reason="cancelled"):
+	if direct!=null and direct.recovering: offline("恢复已取消")
+	if direct!=null: direct.cancel(pending.get("request_id",nonce),reason)
 	epoch=Crypto.new().generate_random_bytes(10).hex_encode()
 	if is_instance_valid(http):
 		http.cancel_request()
@@ -250,9 +292,7 @@ func configure(endpoint,key,ca=null):
 	quota_revision=-1
 	outcomes.clear()
 	trouble=0
-	if url!=endpoint:
-		rate_until=0
-		if peer!=null: peer.rate_until=0
+	# A mode change or quick reconnect must not reset either lane's 429.
 	url=endpoint
 	token=key if url!="" else ""
 	mode=""
@@ -347,6 +387,44 @@ func scene_changed(g,id,prior):
 		if fresh.get(key)!=prior.get(key): return true
 	return false
 
+# Offer short, executable examples instead of a list of final tools that
+# omits prerequisites. These are prompt hints only. The model still chooses
+# the goal and steps, and the full proposal is revalidated on receipt.
+func shore_examples(g,id,state):
+	var examples={}
+	var stage=state.stage
+	var ongoing=stage.state in g.Agent.Goals.OPEN
+	var effects=preload("res://direct_prompt.gd").EFFECTS
+	var tools=state.tools
+	var clues=state["拓印"]
+	var study=[]
+	for tool in g.Agent.CLUES:
+		if clues.size()+study.size()>=2: break
+		if tool in tools and g.Agent.CLUES[tool] not in clues: study.append(tool)
+	for metric in state.metrics:
+		var keep=ongoing and metric==stage.metric
+		if not keep and not state.caps.has(metric): continue
+		var contract={"metric":metric,"amount":stage.amount if keep else 1,
+			"decision":"continue" if keep else "revise" if ongoing else "start","reason":"核对可行性"}
+		var routes=[]
+		for action in effects.get(metric,[]):
+			if action not in tools: continue
+			var prefixes=[[]]
+			if action=="sell" and state["随身盐"]==0: prefixes=[["salt"]]
+			elif action=="feed" and state["盐贝"]==0: prefixes=[["labor"],["sell"],["salt","sell"]]
+			elif action in ["study","practice"]: prefixes=[study]
+			for prefix in prefixes:
+				for prep in [[],["rest"]]:
+					var steps=prep+prefix+[action]
+					if not steps.all(func(k):return k in tools): continue
+					if not g.Agent.Goals.admissible(contract,stage,state.metrics,steps): continue
+					if not g.Agent.feasible(g,id,steps) or not g.Social.reaches(g,id,contract,steps): continue
+					routes.append(steps)
+					break
+				if routes and routes.back().back()==action: break
+		if routes: examples[metric]=routes
+	return examples
+
 func request_plan(id,g,message="",kind="plan"):
 	message=message.strip_edges()
 	if message!="": kind="chat"
@@ -365,6 +443,11 @@ func request_plan(id,g,message="",kind="plan"):
 	# fresh facts if still eligible. Dialogue and invitations are never held.
 	if kind=="field" and mode=="cloud" and data.status.get("agent53",false) and data.status.get("shore",false):
 		if g.s.sea.shift<=g.s.clock+SHIFT_MARGIN: return false
+		if data.status.get("agent54",false) and data.status.has("caps"):
+			var routes=shore_examples(g,id,data.status)
+			# Open goals can still be put on hold or abandoned.
+			if not routes and data.status.stage.state not in g.Agent.Goals.OPEN: return false
+			data.status["路线示例"]=routes
 	if supports_goals and g.s.has("annals"):
 		data.goal=g.s.annals.people[id].purpose
 		if not data.status.has("horizon") and not data.status.has("social55"): data.status.social55=g.Social.context(g,id)
@@ -425,6 +508,9 @@ func request(g,message,automatic=false):
 
 func dispatch(g,id,plan,version,context):
 	if blocked(): return false
+	if direct!=null and direct.manual_first:
+		if context.trigger!="chat" and context.get("kind")!="chat": return false
+		if not pending.is_empty() or (peer!=null and not peer.pending.is_empty()): return false
 	# Standalone legacy clients can supersede an automatic request. Pooled
 	# requests must never replace another actor or overlap their other lane.
 	if peer!=null and (not pending.is_empty() or peer.pending.get("actor_id","")==id): return false
@@ -441,6 +527,9 @@ func dispatch(g,id,plan,version,context):
 	origin_id=g.get_instance_id()
 	deadline=started+ttl*1000
 	code=0
+	transport_result=-1
+	provider_http=0
+	validation_detail=""
 	http=make_http(ttl-HTTP_GRACE_MS/1000.0)
 	if direct!=null:
 		var why=direct.send(self)
@@ -455,6 +544,11 @@ func dispatch(g,id,plan,version,context):
 
 func receive(result,status,_headers,body,rid):
 	if pending.get("request_id")!=rid or candidate!=null: return
+	transport_result=result
+	for header in _headers:
+		if header.to_lower().begins_with("x-mountain-upstream:"):
+			var value=header.get_slice(":",1).strip_edges()
+			if value.length()==3 and value.is_valid_int() and int(value)>=100 and int(value)<=599: provider_http=int(value)
 	if result==HTTPRequest.RESULT_TIMEOUT or (status==200 and Time.get_ticks_msec()>=deadline-HTTP_GRACE_MS):
 		code=0
 		server_reason="timeout"
@@ -469,7 +563,7 @@ func receive(result,status,_headers,body,rid):
 			server_reason=why
 		if status in [401,403]: server_reason="auth"
 		if status==429 and server_reason!="upstream_rate": server_reason="quota"
-		if server_reason=="upstream_rate": rate_until=Time.get_ticks_msec()+RATE_COOLDOWN
+		if server_reason=="upstream_rate": limit_rate(_headers)
 	candidate=decoded(result,status,body)
 
 func valid_receipt(receipt):
@@ -578,7 +672,12 @@ func same_program_facts(prior,live,r):
 		if live.get(field)!=prior.get(field): return false
 	return true
 
+func invalid_action(cause):
+	validation_detail=cause
+	return "invalid_action"
+
 func invalid_reason(g,r):
+	validation_detail=""
 	if pending.is_empty() or Time.get_ticks_msec()>=deadline: return "expired"
 	if not r is Dictionary: return "bad_envelope"
 	if not same_world(g) or epoch!=pending.save_epoch: return "world_changed"
@@ -596,11 +695,11 @@ func invalid_reason(g,r):
 		if mode!="cloud" or not r.get("steps") is Array or (not enhanced and not r.steps) or r.steps.size()>5: return "invalid_action"
 		if enhanced:
 			var state=pending.context.status
-			if not g.Agent.Goals.admissible(r.get("contract"),state.stage,state.metrics,r.steps): return "invalid_action"
+			if not g.Agent.Goals.admissible(r.get("contract"),state.stage,state.metrics,r.steps): return invalid_action("protocol")
 			var why=r.contract.reason
 			if not safe_line(why) or "sk-" in why.to_lower() or (token.length()>=8 and token in why): return "invalid_text"
 		for k in r.steps:
-			if not k is String or not k in pending.context.status.tools or r.steps.count(k)!=1: return "invalid_action"
+			if not k is String or not k in pending.context.status.tools or r.steps.count(k)!=1: return invalid_action("protocol")
 	if mode=="cloud" and (r.size()!=(13 if enhanced else 12 if program else 11) or not valid_receipt(r.get("receipt"))): return "bad_receipt"
 	if not r.get("action") is String or r.action not in pending.context.allowed: return "invalid_action"
 	if not r.get("say") is String or not safe_line(r.say) or "sk-" in r.say.to_lower() or (token.length()>=8 and token in r.say): return "invalid_text"
@@ -614,9 +713,13 @@ func invalid_reason(g,r):
 			if not same_program_facts(pending.context.status,live.status,r): return "facts_changed"
 			if enhanced and r.steps and live.status.has("caps"):
 				var c=r.contract
-				if c.decision in ["start","revise"] and c.amount>live.status.caps.get(c.metric,0): return "invalid_action"
-				if not g.Social.reaches(g,who,c,r.steps): return "invalid_action"
-			if program and r.steps and g.s.folk[who].has("shore") and not g.Agent.feasible(g,who,r.steps): return "invalid_action"
+				if c.decision in ["start","revise"] and c.amount>live.status.caps.get(c.metric,0): return invalid_action("unreachable")
+				if not g.Social.reaches(g,who,c,r.steps):
+					if c.metric=="cash" and ("sell" in r.steps or "labor" in r.steps): return invalid_action("unreachable")
+					return invalid_action("goal_step_mismatch")
+			if program and r.steps and g.s.folk[who].has("shore") and not g.Agent.feasible(g,who,r.steps):
+				if "consult" in r.steps and r.steps.back()!="consult": return invalid_action("goal_step_mismatch")
+				return invalid_action("insufficient_resources")
 		if live.is_empty() or live.name!=pending.context.name: return "action_changed"
 		# Ordinary speech has no authority over the route. The same conversation
 		# can survive a task completing, but never a newer reply or another world.
@@ -683,11 +786,12 @@ func poll(g):
 	var rid=pending.request_id
 	var r=candidate
 	var q=pending
-	var reason=invalid_reason(g,r)
+	var reason=""
 	if (code!=200 or server_reason!="") and (not candidate is Dictionary or candidate.is_empty()):
 		reason=server_reason if server_reason!="" else {0:"timeout" if candidate==null else "network",401:"auth",403:"auth",429:"quota",504:"upstream_timeout"}.get(code,"gateway")
+	else: reason=invalid_reason(g,r)
 	var accept=reason==""
-	clear_channel()
+	clear_channel(reason)
 	if accept and journey:
 		if r.action=="compose" and q.context.status.get("agent53",false):
 			accept=g.Agent.begin(g,actor,r.say,r.steps,origin_label(),r.get("contract",{}))
@@ -699,6 +803,7 @@ func poll(g):
 		reason="commit_failed"
 	note_result(q,"ok" if accept else reason)
 	if accept:
+		if direct!=null: direct.accepted(kind)
 		trouble=0
 		if automatic and not journey: next_auto=Time.get_ticks_msec()+EVENT_COOLDOWN
 		source=r.source

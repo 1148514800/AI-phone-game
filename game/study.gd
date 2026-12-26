@@ -109,7 +109,8 @@ func practice(g,who,key):
 	if advanced(g,who,key): mastery(g,who,key)
 	elif who=="player" and d.xp[key]==NEED:
 		g.notice.emit(NAMES[key]+"已练熟 · 去术典追踪进阶书页","collect")
-	g.save_next=true
+	if who=="player": g.save_next=true
+	else: g.world_dirty=true
 
 func site_for(key):
 	for id in SITES:

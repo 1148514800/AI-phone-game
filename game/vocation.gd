@@ -187,7 +187,7 @@ func tick(g):
 				continue
 			c.bid_at=0.0
 			if idle(g,id): g.society.bid(g,id)
-			g.save_next=true
+			g.world_dirty=true
 	if g.s.clock<next_scan: return
 	next_scan=g.s.clock+1.0
 	if reviewing!="" and g.s.clock>=expires: reviewing=""
@@ -199,7 +199,7 @@ func tick(g):
 		if not idle(g,id): continue
 		var plan=g.society.life.weigh(g,id)
 		decide(g,id,plan[0],"本地",plan[1])
-		g.save_next=true
+		g.world_dirty=true
 
 func choose(g,id,options,prior):
 	# Keep urgent provisioning, recovery, original story leads and a promised

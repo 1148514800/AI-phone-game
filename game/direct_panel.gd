@@ -80,7 +80,10 @@ func action(app,id):
 					p.info="已粘贴到隐藏输入框，请核对服务域名"
 				else: p.info="剪贴板中没有可用的密钥"
 		"test_direct":
-			if p.testing: return true
+			if p.testing or p.recovering: return true
+			if p.recovery_left()>0:
+				p.info=p.recovery_note()
+				return true
 			if ai.rate_left()>0:
 				p.info="服务限流，请稍候"
 				return true
@@ -93,7 +96,10 @@ func action(app,id):
 			edits[1].clear()
 			p.open(ai,c)
 		"restore_direct":
-			if p.testing: return true
+			if p.testing or p.recovering: return true
+			if p.recovery_left()>0:
+				p.info=p.recovery_note()
+				return true
 			if ai.rate_left()>0:
 				p.info="服务限流，请稍候"
 				return true
@@ -103,11 +109,7 @@ func action(app,id):
 				p.info="没有相同的已验证配置，请先测试连接"
 				return true
 			stop(app)
-			if not p.set_route("direct" if p.saved==c else "offline"):
-				p.info="用量账不可用"
-				return true
-			p.activate(ai,c)
-			p.info="已恢复，不重发中断的请求"
+			p.recover(ai,c)
 			edits[1].clear()
 		"offline","forget_direct":
 			stop(app)
@@ -155,11 +157,11 @@ func draw(ui):
 	var u=p.usage
 	var detail="已用 %d 次   $%.6f   ·   输入 %d   输出 %d   ·   未确认 %d 次已预扣"%[u.calls,u.spent/1000000.0,u.prompt,u.completion,u.uncertain]
 	ui.text(o+Vector2(56,478),detail,21,ui.GOLD,false,false,920)
-	var note=p.info if p.info!="" else "仅连接可信服务。测试会计费，游戏时发送人物处境和对话。"
+	var note=p.recovery_note() if p.recovering or p.recovery_left()>0 else p.info if p.info!="" else "仅连接可信服务。测试会计费，游戏时发送人物处境和对话。"
 	ui.text(o+Vector2(56,514),note,21,ui.JADE,false,false,920)
 	var stats=app.ai.summary() if app.ai.direct!=null else ""
 	ui.text(o+Vector2(56,546),stats if stats!="" else "测试通过后 Android 加密保存并自动恢复。切换模型、忘记或重启不重置用量。",18,ui.PALE,false,false,914)
 	ui.button(o+Vector2(163,612),248,"测试中…" if p.testing else "测试并连接 · 1 次","test_direct",true,64)
-	ui.button(o+Vector2(414,612),218,"恢复连接","restore_direct",false,64)
+	ui.button(o+Vector2(414,612),218,"检查中…" if p.recovering else "恢复连接","restore_direct",false,64)
 	ui.button(o+Vector2(653,612),220,"忘记直连","forget_direct",false,64)
 	ui.button(o+Vector2(891,612),210,"回到旅途","close",false,64)

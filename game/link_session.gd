@@ -93,6 +93,9 @@ func on_resume(ai):
 		retry(ai)
 
 func tick(ai,now):
+	if ai is Node and ai.direct!=null and ai.direct.recovering:
+		ai.direct.poll_recovery(ai,now)
+		return
 	if not active: return
 	if attempt and ai.source!="checking":
 		attempt=false

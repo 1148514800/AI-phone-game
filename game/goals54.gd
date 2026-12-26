@@ -210,4 +210,5 @@ static func check(g,id,error=""):
 	if a.state=="won" and f.has("shore") and a.metric in ["pact","relief","tide","field"] and g.s.clock-g.s.sea.news_at>9:
 		var outcome={"pact":"和同伴约好去核对双灯","relief":"把一碗米汤送到了织户手里","tide":"学会了让潮水退去的咒语","field":"在礁石间核对了新的拓印"}
 		g.sea.folk.news(g.s,g.guild.tag(id)+outcome[a.metric],true)
-	g.save_next=true
+	if a.origin=="云端": g.save_next=true
+	else: g.world_dirty=true

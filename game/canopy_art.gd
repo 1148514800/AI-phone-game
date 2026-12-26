@@ -49,8 +49,7 @@ func bake(l):
 		image.blend_rect(img,Rect2i(Vector2i.ZERO,source.size),base)
 		regions[Vector2(source.position)]=Rect2(Vector2(base-Vector2i(4,0)),Vector2(source.size+Vector2i(12,8)))
 		i+=1
-	texture=ImageTexture.create_from_image(image)
-	image=null
+	l.east.atlas.bake(l,self,leaves,roof)
 
 func _shadow(p,r,home):
 	for y in range(-9,10):
@@ -87,6 +86,13 @@ func _house(img,kind):
 			if kind==14 and y<45+absi(x-31)*0.5 and rgb in [0xa3754e,0x965340,0x61372e]:
 				tint={0xa3754e:Color("508584"),0x965340:Color("33646a"),0x61372e:Color("293c51")}[rgb]
 			if x>35 and rgb!=0xeecf9b: tint=tint.lerp(Color("422640"),0.14)
+			# Individual courses of fired tiles catch the morning light.
+			if kind==7 and rgb in [0xffad5d,0xf38c4c,0xe66a3a] and y<45+absi(x-31)/2:
+				var k=(x+(y/6)%2*5)%10
+				if y%6==0 and k<9: tint=tint.lerp(Color("9f4339"),0.32)
+				elif y%6==1 and k<6: tint=tint.lerp(Color("fffdb0"),0.45)
+			if kind==14 and y<44 and (x<26 or x>37) and rgb==0xa3754e:
+				if (y+absi(x-31))%9==3: tint=tint.lerp(Color("b7edc4"),0.55)
 			if rgb in [0xffad5d,0xf38c4c,0xe66a3a] and y%5==2 and (x/3+y)%4:
 				tint=tint.lerp(Color("fff699"),0.23)
 			img.set_pixel(x,y,tint)
@@ -117,6 +123,9 @@ func prop(l,raw):
 		tex=texture
 		source=regions[source.position]
 		dst=Rect2(dst.position-Vector2(4,0),source.size)
+	elif l.east.atlas.patches.has(kind) and l.east.atlas.patches[kind].has(source):
+		tex=texture
+		source=l.east.atlas.patches[kind][source]
 	if plant:
 		var n=posmod(int(at.x*109+at.y*59+at.x*at.y*7),5)
 		color=(GROVE if at.x>=80 and at.y<100 else TINT)[n]

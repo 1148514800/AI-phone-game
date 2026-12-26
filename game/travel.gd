@@ -7,6 +7,15 @@ var vault
 var s: Dictionary
 signal notice(message, sound)
 
+# Scheduling belongs to the current journey, never to its serialized state.
+# Urgent requests and transactions always take precedence over background work.
+const WORLD_INTERVAL=4.0
+const TRAVEL_INTERVAL=10.0
+var save_next=false
+var world_dirty=false
+var checkpoint=0.0
+var retry_in=0.0
+
 func body(at,health):
 	return {"pos":at,"hp":health,"look":Vector2.DOWN,"walk":false,"swing":0.0,"cast":0.0,"hurt":0.0,"cd":0.0}
 
@@ -61,6 +70,33 @@ func close_trip(dead=false):
 func record(id,what,seen=false,where=null):
 	s.events.append({"id":id,"time":int(s.clock),"pos":(s.p.pos if where==null else where).round(),"text":what,"xia":seen})
 
+func _write_snapshot():
+	# A successful manual save, transaction or lifecycle save includes every
+	# outstanding change. Only acknowledge those requests after publication.
+	if not vault.write(s): return false
+	save_next=false
+	world_dirty=false
+	checkpoint=0.0
+	retry_in=0.0
+	return true
+
+func autosave(dt):
+	checkpoint+=dt
+	# A busy village cannot postpone the deadline. Quiet travel keeps its
+	# ten-second heartbeat. A new journey gets a first generation immediately.
+	if not save_next:
+		if retry_in>0:
+			retry_in-=dt
+			if retry_in>0: return
+		elif vault.seq>0 or vault.folder=="":
+			var interval=WORLD_INTERVAL if world_dirty else TRAVEL_INTERVAL
+			if checkpoint+0.000001<interval: return
+	if not save():
+		# Keep the request pending without hammering a full drive every frame.
+		# A new urgent event still bypasses this delay.
+		save_next=false
+		retry_in=1.0
+
 func commit(before,id,msg,seen=false,where=null):
 	if not id.is_empty():
 		if s.done.has(id):
@@ -68,7 +104,7 @@ func commit(before,id,msg,seen=false,where=null):
 			return false
 		s.done[id] = true
 		record(id,msg,seen,where)
-	if not vault.write(s):
+	if not _write_snapshot():
 		s = before
 		notice.emit("保存失败，操作已撤回。请检查空间后重试。","")
 		return false
@@ -76,7 +112,7 @@ func commit(before,id,msg,seen=false,where=null):
 	return true
 
 func save():
-	if not vault.write(s):
+	if not _write_snapshot():
 		notice.emit("保存失败，请检查存储空间","")
 		return false
 	return true

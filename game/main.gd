@@ -29,6 +29,7 @@ const STEP=1.0/60.0
 const DISPLAY_LABELS=["流畅 60 帧","均衡 30 帧","省电 30 帧"]
 var display_mode=0
 var remainder=0.0
+const CATCHUP=0.25
 var refresh=0.0
 var voices=[]
 var sound_at={}
@@ -293,7 +294,7 @@ func _notification(what):
 		joystick=-1
 		pulse_left=0.0
 		stick=Vector2.ZERO
-		ai.invalidate()
+		ai.invalidate("background")
 		if page not in ["title","overture"]: show_page("pause")
 		g.save()
 		music.stream_paused=true
@@ -335,7 +336,7 @@ func _process(delta):
 	if page=="":
 		facing=direction()
 		# Identical simulation steps at 30/60 Hz. Bound catch-up after a stall.
-		remainder+=minf(delta,0.1)
+		remainder+=minf(delta,CATCHUP)
 		var attack=held>=0 or Input.is_key_pressed(KEY_J)
 		while remainder+0.0000001>=STEP and page=="":
 			remainder=maxf(0,remainder-STEP)
@@ -391,7 +392,7 @@ func _input(e):
 			base=e.position
 	if e is InputEventScreenDrag or e is InputEventMouseMotion:
 		var idx=e.index if e is InputEventScreenDrag else 99
-		if idx==joystick:
+		if idx==joystick and joystick>=0:
 			var offset=e.position-base
 			# Follow long swipes so reversing never requires crossing the whole screen.
 			if offset.length()>94.0:
