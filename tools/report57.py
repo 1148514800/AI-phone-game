@@ -14,6 +14,11 @@ from summarize56 import dump, summarize
 def trace(folder, out):
     result, requests = summarize(folder, out)
     text = (folder/"play.log").read_text()
+    if out:
+        # Redact workstation path only. Preserve errors, frame counts and choices.
+        path = out/(folder.name+"-play.txt")
+        path.write_text(re.sub(r"Done recording movie at path: .*/journey.avi",
+                               "Done recording movie at path: journey.avi", text))
     samples = [dict((k, int(v)) for k, v in re.findall(r"(\w+)=(\d+)", line))
                for line in text.splitlines() if line.startswith("sample57 ")]
     result["ranges"] = {k: [min(r[k] for r in samples), max(r[k] for r in samples)]
@@ -37,7 +42,7 @@ def trace(folder, out):
     return result, requests
 
 
-def charges(db_path, out, observed):
+def charges(db_path, out, observed, recorded):
     with sqlite3.connect(db_path.resolve().as_uri()+"?mode=ro", uri=True) as db:
         db.row_factory = sqlite3.Row
         rows = [dict(row) for row in db.execute("""
@@ -46,13 +51,20 @@ def charges(db_path, out, observed):
     groups = {}
     for row in rows:
         rid = row["request_id"]
-        row["group"] = "android" if row.pop("account") == "mobile" else "return" if rid in observed else "other"
-        row.update(observed.get(rid, {}))
+        if row.pop("account") == "mobile":
+            row["group"] = "android"
+        elif rid in observed:
+            row["group"] = "return"
+        elif rid in recorded:
+            row["group"] = "long"
+        else:
+            row["group"] = "other"
+        row.update(observed.get(rid, recorded.get(rid, {})))
     with (out/"calls.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, list(dict.fromkeys(k for r in rows for k in r)), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    for group in ["all", "android", "return", "other"]:
+    for group in ["all", "android", "return", "long", "other"]:
         section = [r for r in rows if group == "all" or r["group"] == group]
         if not section:
             continue
@@ -66,7 +78,7 @@ def charges(db_path, out, observed):
                              p50_ms=delays[math.ceil(len(delays)*.5)-1],
                              p95_ms=delays[math.ceil(len(delays)*.95)-1], max_ms=delays[-1],
                              estimate_offpeak_CNY=round(offpeak, 8), **totals)
-    groups["missing_ids"] = sorted(set(observed)-{r["request_id"] for r in rows})
+    groups["missing_ids"] = sorted((set(observed) | set(recorded))-{r["request_id"] for r in rows})
     return groups
 
 
@@ -80,6 +92,7 @@ if __name__ == "__main__":
     report = {}
     for route in ("begin", "return"):
         report[route], ids = trace(args.logs/route, args.out)
+    report["long"], recorded = trace(args.logs/"long", args.out)
     if args.db:
-        report["gateway"] = charges(args.db, args.out, ids)
+        report["gateway"] = charges(args.db, args.out, ids, recorded)
     dump(args.out/"routes.json", report)
