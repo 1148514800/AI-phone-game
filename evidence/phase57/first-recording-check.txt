@@ -1,0 +1,2 @@
+{"source": "return", "frames": 111600, "seconds": 3720.0, "bytes_read": 5738425790, "distinct_runs": 11309, "longest_static_frames": 89959}
+{"source": "begin", "frames": 58500, "seconds": 1950.0, "bytes_read": 4956911200, "distinct_runs": 13111, "longest_static_frames": 36829}

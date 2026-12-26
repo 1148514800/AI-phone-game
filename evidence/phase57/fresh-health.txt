@@ -1,0 +1,12 @@
+RC57 Android 11 ARM64 Android Emulator standard NAT
+Fri Dec 25 11:04:34 UTC 2026
+reverse mappings
+
+memory
+  Native Heap   112400   112324        0        0   115052   216964   134647    77551
+         Native Heap:   112324                         115052
+            Graphics:        0                              0
+           TOTAL PSS:   180632            TOTAL RSS:   298436      TOTAL SWAP (KB):        0
+godot script errors, crashes and warnings
+12-25 19:01:12.615  2798  2828 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-25 19:04:10.201  8493  8524 E godot   : WARNING: Failed to load cached shader, recompiling.

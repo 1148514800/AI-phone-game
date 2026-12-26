@@ -1,0 +1,4 @@
+{"source": "begin", "frames": 58500, "seconds": 1950.0, "bytes_read": 4689764718, "distinct_runs": 42622, "longest_static_frames": 186}
+{"source": "long", "frames": 111600, "seconds": 3720.0, "bytes_read": 9287485148, "distinct_runs": 86893, "longest_static_frames": 156}
+decoded dist/Phase5.7/Traveler-Phase5.7-begin.mp4 58500 frames 4689764718 bytes
+decoded dist/Phase5.7/Traveler-Phase5.7-long.mp4 111600 frames 9287485148 bytes

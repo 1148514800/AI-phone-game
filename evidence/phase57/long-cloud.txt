@@ -1,0 +1,8 @@
+choice 338 云端 wu field teach_gale 提议乌澈领队，全队平分。乌澈教陶茵风刃？ goal= queue=[]
+choice 1624 云端 xiu chat talk 随你走，我边记潮边跟着。 goal= queue=[]
+choice 4641 云端 xiu chat talk 最在意灯不灭时，潮路还认不认得。 goal= queue=[]
+choice 16944 云端 xiu chat talk 最在意抄下的术理一离手就散。 goal= queue=[]
+choice 30843 云端 xia field pipe 先查回水铜管，弄清停滞原因。 goal= queue=[]
+choice 60061 云端 wan field compose 我打算休息 → 助织户。 goal=为缺粮织户再送一碗米汤 queue=["rest", "feed"]
+choice 61818 云端 xiu chat talk 银鱼游进暗渠，我记下这是鱼道。 goal= queue=[]
+choice 101764 云端 xiu chat talk 你问我为何跟着？我记潮辨路，缺你难行。 goal= queue=[]

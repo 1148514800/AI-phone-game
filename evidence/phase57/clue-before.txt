@@ -1,0 +1,20 @@
+test_budget_header (gateway.test_rc57.RCTests.test_budget_header) ... gateway status=429 code=quota elapsed_ms=0
+ok
+test_mixed_clue (gateway.test_rc57.RCTests.test_mixed_clue) ... FAIL
+test_private_pair (gateway.test_rc57.RCTests.test_private_pair) ... Signature ok
+subject=/CN=localhost
+Getting CA Private Key
+ok
+
+======================================================================
+FAIL: test_mixed_clue (gateway.test_rc57.RCTests.test_mixed_clue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "gateway/test_rc57.py", line 27, in test_mixed_clue
+    self.assertEqual(r.json().get("code"), "model_text")
+AssertionError: None != 'model_text'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.034s
+
+FAILED (failures=1)

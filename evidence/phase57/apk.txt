@@ -1,0 +1,20 @@
+7cfb7b915025a13af052be24b67a73084ccbbca7
+caaeaaab27aa377fbc24c66fcea4cb3770cae5d9caade6583b5845cf5d9b4224  dist/Phase5.7/MountainTraveler-Phase5.7.apk
+tmp/57/old-phone.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+dist/Phase5.6/MountainTraveler-Phase5.6.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+dist/Phase5.7/MountainTraveler-Phase5.7.apk
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+16K zipalign pass
+package: name='org.mountaintraveler.snowgarden.phase2' versionCode='21' versionName='0.5.7' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'

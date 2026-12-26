@@ -1,0 +1,6 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+generation=1283 world=773b1f134b109b5e42ffb18a clock=1385.5999999994 ledger=2622 shells=2416
+skills=["fire", "bolt", "gale", "tide"] slots={ "weapon": "blade", "armor": "", "charm": "lens" } gear=["lens", "blade"] power=0 team=xia xiu_memory=32 trust={ &"player": 1, "lian": 4, "yan": 6, "wan": 3, "smith": 3, "tao": 1 } known=["gale", "tide", "fire"]
+journey {"chime":{"aid":"","dial":0,"first":"shi","result":"share","shared":"xia","step":5,"wet":false},"foam":{"aid":"","dial":0,"first":"yan","result":"share","shared":"xia","step":5,"wet":false},"rill":{"aid":"","dial":0,"first":"tao","result":"share","shared":"xia","step":5,"wet":true}}
+RESTORE57 failures=0

@@ -1,0 +1,14 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS old world roundtrip
+FAIL invalid player cooldown blocked
+FAIL invalid rush vector blocked
+FAIL wrong trail water rejected
+FAIL never rotate unrelated saves
+PASS telegraph before damage
+FAIL burst cannot skip phases
+PASS no instant pulse damage
+PASS save mid encounter
+PASS encounter restored
+FAIL first clue cannot reveal later solution
+RC57 failures=6

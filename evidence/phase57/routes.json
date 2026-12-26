@@ -1,0 +1,1052 @@
+{
+  "begin": {
+    "frames": 58500,
+    "duration_s": 1950.0,
+    "wall_ms": 462698,
+    "world_s": 1385.6,
+    "ledger": [
+      2622,
+      2416
+    ],
+    "observed_ledgers": [
+      "2622 shells 2416"
+    ],
+    "saved_and_reloaded": true,
+    "field_s": 1385.6,
+    "page_s": {
+      "field": 1385.6,
+      "map": 54.13,
+      "overture": 26.8,
+      "relic_rill": 25.6,
+      "relic_chime": 25.6,
+      "desk": 17.07,
+      "way_hall": 17.07,
+      "relic_foam": 17.07,
+      "way_inn": 12.8,
+      "sea_loom": 12.8,
+      "sea_pool": 12.8,
+      "trails56": 12.1,
+      "exchange": 10.4,
+      "way_smith": 10.13,
+      "echo_mirror": 8.53,
+      "garden_bed": 8.53,
+      "way_campfire": 8.53,
+      "way_mill": 8.53,
+      "way_pond": 8.53,
+      "way_rift": 8.53,
+      "way_west": 8.53,
+      "way_bell": 8.53,
+      "sea_trade": 8.53,
+      "sea_port": 8.53,
+      "sea_ship": 8.53,
+      "sea_well": 8.53,
+      "team": 8.07,
+      "first_end": 6.2,
+      "garden_roof": 5.87,
+      "invite": 5.2,
+      "result": 5.2,
+      "garden_split": 5.2,
+      "garden_after": 5.2,
+      "end": 5.2,
+      "first_letter": 4.27,
+      "first_rope": 4.27,
+      "first_sign": 4.27,
+      "storm": 4.27,
+      "first_pipe": 4.27,
+      "first_back": 4.27,
+      "folk_xia": 4.27,
+      "echo_lamp": 4.27,
+      "pipe": 4.27,
+      "cache": 4.27,
+      "wind": 4.27,
+      "valve": 4.27,
+      "sign2": 4.27,
+      "note": 4.27,
+      "berry": 4.27,
+      "garden_shop": 4.27,
+      "frost": 4.27,
+      "plume": 4.27,
+      "view": 4.27,
+      "garden_nut": 4.27,
+      "garden_gate": 4.27,
+      "way_post": 4.27,
+      "way_caravan": 4.27,
+      "way_pier": 4.27,
+      "way_tutor": 4.27,
+      "way_gate": 4.27,
+      "way_reed": 4.27,
+      "echo_tree": 4.27,
+      "way_hive": 4.27,
+      "way_glade": 4.27,
+      "way_steps": 4.27,
+      "way_mouth": 4.27,
+      "way_east": 4.27,
+      "echo_choir": 4.27,
+      "way_vault": 4.27,
+      "sea_sail": 4.27,
+      "sea_cache": 4.27,
+      "title": 3.63
+    },
+    "commands": {
+      "wait": 146,
+      "intro": 1,
+      "turn": 4,
+      "move": 4504,
+      "use": 123,
+      "first_accept": 1,
+      "first_kit": 1,
+      "attack": 99,
+      "move+touch": 68,
+      "map": 20,
+      "close": 54,
+      "fire": 37,
+      "first_read": 1,
+      "water": 3,
+      "ice": 3,
+      "first_copy": 1,
+      "first_paid": 1,
+      "invite": 1,
+      "join": 1,
+      "song_lamp": 1,
+      "trails56": 3,
+      "track56_rill": 1,
+      "wild56_trace": 3,
+      "wild56_water": 1,
+      "wild56_ice": 1,
+      "wild56_fire": 2,
+      "wild56_share": 3,
+      "song_mirror": 2,
+      "gale": 9,
+      "handle": 1,
+      "eat": 11,
+      "garden_craft": 1,
+      "take": 1,
+      "garden_collect": 2,
+      "garden_fix": 1,
+      "garden_split": 1,
+      "garden_confirm": 1,
+      "garden_read": 1,
+      "joint": 1,
+      "learn_ice": 1,
+      "take_pump": 1,
+      "far_rest": 5,
+      "buy_guard": 1,
+      "team": 2,
+      "chat": 2,
+      "ask": 1,
+      "track56_chime": 1,
+      "song_tree": 1,
+      "wild56_west": 1,
+      "wild56_east": 1,
+      "wild56_mid": 1,
+      "flow_wood": 1,
+      "wild56_gale": 1,
+      "follow_up": 1,
+      "far_tune": 2,
+      "song_choir": 1,
+      "far_ring": 1,
+      "far_pay": 2,
+      "make_blade": 1,
+      "sea_board": 4,
+      "sea_begin": 1,
+      "sea_salt": 2,
+      "cycle": 3,
+      "sea_learn": 1,
+      "sea_cast": 9,
+      "sea_school": 1,
+      "sea_award": 1,
+      "sea_eat": 2,
+      "track56_foam": 1,
+      "bolt": 4,
+      "sea_read": 1,
+      "wild56_lift": 1,
+      "wild56_light": 1,
+      "sea_mail": 1,
+      "bounty": 2,
+      "sea_sell": 1,
+      "take_bell": 1
+    },
+    "move_interval_s": 1066.73,
+    "last_sample": {
+      "frame": 57600,
+      "walk_calls": 4203,
+      "fight_calls": 417,
+      "menu_calls": 267,
+      "field_distance_estimate": 2276.3
+    },
+    "wild_sample_frame": 58500,
+    "issues": [],
+    "events": {
+      "遗迹": 54,
+      "委托": 55,
+      "相遇": 32,
+      "求援": 10,
+      "勘灯": 34,
+      "运单": 204,
+      "行会": 30,
+      "转折": 52,
+      "竞争": 8
+    },
+    "wild": {
+      "notes": {
+        "lian": {
+          "foam": 2
+        },
+        "mi": {
+          "chime": 2
+        },
+        "shi": {
+          "chime": 2
+        },
+        "tao": {
+          "chime": 2,
+          "rill": 2
+        },
+        "wan": {
+          "chime": 1,
+          "foam": 2
+        },
+        "wu": {
+          "chime": 2,
+          "rill": 2
+        },
+        "xia": {
+          "chime": 2,
+          "foam": 2,
+          "rill": 2
+        },
+        "xiu": {
+          "foam": 2
+        },
+        "yan": {
+          "chime": 2,
+          "foam": 2
+        }
+      },
+      "pin": "",
+      "trails": {
+        "chime": {
+          "aid": "",
+          "dial": 0,
+          "first": "shi",
+          "result": "share",
+          "shared": "xia",
+          "step": 5,
+          "wet": false
+        },
+        "foam": {
+          "aid": "",
+          "dial": 0,
+          "first": "yan",
+          "result": "share",
+          "shared": "xia",
+          "step": 5,
+          "wet": false
+        },
+        "rill": {
+          "aid": "",
+          "dial": 0,
+          "first": "tao",
+          "result": "share",
+          "shared": "xia",
+          "step": 5,
+          "wet": true
+        }
+      },
+      "worn": "foam"
+    },
+    "responses": {},
+    "cloud_choices": 0,
+    "ranges": {
+      "nodes": [
+        12,
+        17
+      ],
+      "saves": [
+        0,
+        1257
+      ],
+      "memory": [
+        106365279,
+        120110095
+      ],
+      "requests": [
+        0,
+        0
+      ],
+      "queue": [
+        0,
+        0
+      ]
+    },
+    "guardians": {
+      "wild_rill": {
+        "start": 7804,
+        "start_s": 147.47,
+        "max_hp": 405,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [
+          1,
+          2
+        ],
+        "min_sample_hp": 100,
+        "end": 8482,
+        "elapsed": 22.6
+      },
+      "wild_chime": {
+        "start": 30000,
+        "start_s": 676.0,
+        "max_hp": 465,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [
+          1
+        ],
+        "min_sample_hp": 100,
+        "end": 30490,
+        "elapsed": 16.33
+      },
+      "wild_foam": {
+        "start": 45556,
+        "start_s": 1041.33,
+        "max_hp": 465,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [
+          1
+        ],
+        "min_sample_hp": 82,
+        "end": 46150,
+        "elapsed": 19.8
+      }
+    },
+    "pilot_alerts": []
+  },
+  "return": {
+    "frames": 111600,
+    "duration_s": 3720.0,
+    "wall_ms": 3720115,
+    "world_s": 2854.07,
+    "ledger": [
+      2622,
+      2416
+    ],
+    "observed_ledgers": [
+      "2622 shells 2416"
+    ],
+    "saved_and_reloaded": true,
+    "field_s": 2854.07,
+    "page_s": {
+      "field": 2854.07,
+      "map": 129.6,
+      "exchange": 52.0,
+      "desk": 51.2,
+      "folk_xiu": 40.33,
+      "way_hall": 29.87,
+      "way_inn": 25.6,
+      "relic_chime": 25.6,
+      "garden_roof": 22.93,
+      "result": 22.27,
+      "sea_well": 21.33,
+      "sea_pool": 21.33,
+      "relic_rill": 21.33,
+      "garden_shop": 21.33,
+      "garden_gate": 21.33,
+      "sea_trade": 21.33,
+      "relic_foam": 17.07,
+      "way_mill": 17.07,
+      "garden_bed": 17.07,
+      "sea_cache": 12.8,
+      "way_pond": 12.8,
+      "way_rift": 12.8,
+      "way_bell": 12.8,
+      "view": 12.8,
+      "garden_nut": 12.8,
+      "trails56": 12.1,
+      "way_post": 8.53,
+      "way_smith": 8.53,
+      "way_tutor": 8.53,
+      "way_campfire": 8.53,
+      "way_west": 8.53,
+      "echo_mirror": 8.53,
+      "sea_ship": 8.53,
+      "garden_split": 5.2,
+      "garden_after": 5.2,
+      "end": 5.2,
+      "sea_talk0": 4.27,
+      "sea_sail": 4.27,
+      "sea_loom": 4.27,
+      "sea_port": 4.27,
+      "echo_lamp": 4.27,
+      "way_caravan": 4.27,
+      "way_pier": 4.27,
+      "way_gate": 4.27,
+      "way_reed": 4.27,
+      "echo_tree": 4.27,
+      "way_hive": 4.27,
+      "way_glade": 4.27,
+      "way_steps": 4.27,
+      "way_mouth": 4.27,
+      "way_east": 4.27,
+      "echo_choir": 4.27,
+      "way_vault": 4.27,
+      "storm": 4.27,
+      "pipe": 4.27,
+      "cache": 4.27,
+      "wind": 4.27,
+      "valve": 4.27,
+      "sign2": 4.27,
+      "note": 4.27,
+      "berry": 4.27,
+      "frost": 4.27,
+      "plume": 4.27,
+      "sea_first": 4.27,
+      "pause": 3.63
+    },
+    "commands": {
+      "wait": 255,
+      "close": 117,
+      "use": 182,
+      "sea_yes0": 1,
+      "move": 10152,
+      "map": 48,
+      "fire": 53,
+      "move+touch": 73,
+      "sea_cast": 32,
+      "sea_read": 1,
+      "team": 10,
+      "exchange": 10,
+      "ask": 1,
+      "trails56": 3,
+      "track56_foam": 1,
+      "wild56_trace": 3,
+      "wild56_lift": 1,
+      "wild56_light": 1,
+      "attack": 85,
+      "eat": 11,
+      "wild56_share": 3,
+      "follow_up": 9,
+      "sea_eat": 4,
+      "sea_mail": 1,
+      "sea_board": 3,
+      "forge": 1,
+      "song_lamp": 1,
+      "take_pump": 1,
+      "far_rest": 8,
+      "buy_guard": 1,
+      "track56_chime": 1,
+      "cycle": 1,
+      "song_tree": 1,
+      "wild56_west": 1,
+      "wild56_east": 1,
+      "wild56_mid": 1,
+      "flow_wood": 1,
+      "wild56_help": 1,
+      "far_tune": 3,
+      "song_choir": 1,
+      "far_ring": 1,
+      "bolt": 19,
+      "far_pay": 2,
+      "track56_rill": 1,
+      "wild56_water": 1,
+      "wild56_ice": 1,
+      "wild56_fire": 1,
+      "gale": 10,
+      "song_mirror": 2,
+      "handle": 1,
+      "garden_craft": 1,
+      "water": 1,
+      "ice": 1,
+      "take": 1,
+      "garden_collect": 2,
+      "garden_fix": 1,
+      "garden_split": 1,
+      "garden_confirm": 1,
+      "garden_read": 1,
+      "station": 1,
+      "learn_ice": 1,
+      "bounty": 6,
+      "sea_salt": 4,
+      "sea_sell": 4,
+      "take_bell": 1,
+      "rest": 4,
+      "sea_first": 1
+    },
+    "move_interval_s": 2385.77,
+    "last_sample": {
+      "frame": 110700,
+      "walk_calls": 9865,
+      "fight_calls": 454,
+      "menu_calls": 435,
+      "field_distance_estimate": 4910.0
+    },
+    "wild_sample_frame": 111600,
+    "issues": [],
+    "events": {
+      "遗迹": 58,
+      "同行": 3,
+      "委托": 88,
+      "勘灯": 65,
+      "求援": 2,
+      "相遇": 38,
+      "行会": 52,
+      "运单": 475,
+      "转折": 90,
+      "竞争": 14
+    },
+    "wild": {
+      "notes": {
+        "lian": {
+          "foam": 2
+        },
+        "mi": {
+          "chime": 2
+        },
+        "shi": {
+          "chime": 2
+        },
+        "tao": {
+          "chime": 2
+        },
+        "wan": {
+          "chime": 2,
+          "foam": 2
+        },
+        "wu": {
+          "chime": 2
+        },
+        "xia": {
+          "chime": 2
+        },
+        "xiu": {
+          "chime": 2,
+          "foam": 2,
+          "rill": 2
+        },
+        "yan": {
+          "chime": 2,
+          "foam": 2
+        }
+      },
+      "pin": "",
+      "trails": {
+        "chime": {
+          "aid": "xiu",
+          "dial": 0,
+          "first": "shi",
+          "result": "share",
+          "shared": "xiu",
+          "step": 5,
+          "wet": false
+        },
+        "foam": {
+          "aid": "",
+          "dial": 0,
+          "first": "yan",
+          "result": "share",
+          "shared": "xiu",
+          "step": 5,
+          "wet": false
+        },
+        "rill": {
+          "aid": "",
+          "dial": 0,
+          "first": "xiu",
+          "result": "share",
+          "shared": "xiu",
+          "step": 5,
+          "wet": true
+        }
+      },
+      "worn": "rill"
+    },
+    "responses": {
+      "ok": 64,
+      "invalid_action": 2,
+      "model_format": 2,
+      "facts_changed": 3
+    },
+    "cloud_choices": 64,
+    "ranges": {
+      "nodes": [
+        12,
+        16
+      ],
+      "saves": [
+        1,
+        2412
+      ],
+      "memory": [
+        103522134,
+        116797380
+      ],
+      "requests": [
+        0,
+        2
+      ],
+      "queue": [
+        0,
+        0
+      ]
+    },
+    "guardians": {
+      "wild_foam": {
+        "start": 3419,
+        "start_s": 73.07,
+        "max_hp": 465,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [],
+        "min_sample_hp": 67,
+        "end": 4063,
+        "elapsed": 21.46
+      },
+      "wild_chime": {
+        "start": 15428,
+        "start_s": 334.53,
+        "max_hp": 465,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [
+          1,
+          2
+        ],
+        "min_sample_hp": 100,
+        "end": 15878,
+        "elapsed": 15.0
+      },
+      "wild_rill": {
+        "start": 29119,
+        "start_s": 670.27,
+        "max_hp": 405,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [
+          1
+        ],
+        "min_sample_hp": 100,
+        "end": 29637,
+        "elapsed": 17.26
+      }
+    },
+    "pilot_alerts": []
+  },
+  "long": {
+    "frames": 111600,
+    "duration_s": 3720.0,
+    "wall_ms": 876980,
+    "world_s": 2888.73,
+    "ledger": [
+      2622,
+      2416
+    ],
+    "observed_ledgers": [
+      "2622 shells 2416"
+    ],
+    "saved_and_reloaded": true,
+    "field_s": 2888.73,
+    "page_s": {
+      "field": 2888.73,
+      "map": 124.2,
+      "desk": 59.73,
+      "exchange": 36.4,
+      "way_hall": 32.57,
+      "folk_xiu": 28.23,
+      "way_inn": 25.6,
+      "relic_chime": 25.6,
+      "garden_roof": 22.93,
+      "result": 22.27,
+      "relic_rill": 21.33,
+      "garden_shop": 21.33,
+      "garden_gate": 21.33,
+      "relic_foam": 17.07,
+      "sea_well": 17.07,
+      "sea_pool": 17.07,
+      "way_mill": 17.07,
+      "garden_bed": 17.07,
+      "sea_trade": 17.07,
+      "way_post": 12.8,
+      "way_pond": 12.8,
+      "way_rift": 12.8,
+      "way_bell": 12.8,
+      "view": 12.8,
+      "garden_nut": 12.8,
+      "trails56": 12.1,
+      "sea_cache": 8.53,
+      "way_smith": 8.53,
+      "way_tutor": 8.53,
+      "way_campfire": 8.53,
+      "way_west": 8.53,
+      "echo_mirror": 8.53,
+      "sea_ship": 8.53,
+      "garden_split": 5.2,
+      "garden_after": 5.2,
+      "end": 5.2,
+      "sea_talk0": 4.27,
+      "sea_sail": 4.27,
+      "sea_loom": 4.27,
+      "sea_port": 4.27,
+      "echo_lamp": 4.27,
+      "way_caravan": 4.27,
+      "way_pier": 4.27,
+      "way_gate": 4.27,
+      "way_reed": 4.27,
+      "echo_tree": 4.27,
+      "way_hive": 4.27,
+      "way_glade": 4.27,
+      "way_steps": 4.27,
+      "way_mouth": 4.27,
+      "way_east": 4.27,
+      "echo_choir": 4.27,
+      "way_vault": 4.27,
+      "storm": 4.27,
+      "pipe": 4.27,
+      "cache": 4.27,
+      "wind": 4.27,
+      "valve": 4.27,
+      "sign2": 4.27,
+      "note": 4.27,
+      "berry": 4.27,
+      "frost": 4.27,
+      "plume": 4.27,
+      "sea_first": 4.27,
+      "pause": 3.63
+    },
+    "commands": {
+      "wait": 250,
+      "close": 114,
+      "use": 185,
+      "sea_yes0": 1,
+      "move": 10304,
+      "map": 46,
+      "fire": 48,
+      "move+touch": 85,
+      "sea_cast": 34,
+      "sea_read": 1,
+      "team": 7,
+      "exchange": 7,
+      "ask": 1,
+      "trails56": 3,
+      "track56_foam": 1,
+      "wild56_trace": 3,
+      "wild56_lift": 1,
+      "wild56_light": 1,
+      "attack": 100,
+      "eat": 10,
+      "wild56_share": 3,
+      "follow_up": 6,
+      "sea_eat": 4,
+      "sea_mail": 1,
+      "sea_board": 3,
+      "forge": 1,
+      "song_lamp": 1,
+      "take_pump": 1,
+      "far_rest": 8,
+      "buy_guard": 1,
+      "track56_chime": 1,
+      "cycle": 2,
+      "song_tree": 1,
+      "wild56_west": 1,
+      "wild56_east": 1,
+      "wild56_mid": 1,
+      "flow_wood": 1,
+      "wild56_help": 1,
+      "far_tune": 3,
+      "song_choir": 1,
+      "far_ring": 1,
+      "bolt": 19,
+      "far_pay": 2,
+      "track56_rill": 1,
+      "wild56_water": 1,
+      "wild56_ice": 1,
+      "wild56_fire": 1,
+      "song_mirror": 2,
+      "gale": 3,
+      "handle": 1,
+      "garden_craft": 1,
+      "water": 1,
+      "ice": 1,
+      "take": 1,
+      "garden_collect": 2,
+      "garden_fix": 1,
+      "garden_split": 1,
+      "garden_confirm": 1,
+      "garden_read": 1,
+      "station": 1,
+      "learn_ice": 1,
+      "bounty": 8,
+      "sea_salt": 3,
+      "sea_sell": 3,
+      "take_bell": 1,
+      "rest": 4,
+      "sea_first": 1
+    },
+    "move_interval_s": 2424.1,
+    "last_sample": {
+      "frame": 110700,
+      "walk_calls": 10025,
+      "fight_calls": 476,
+      "menu_calls": 417,
+      "field_distance_estimate": 4982.7
+    },
+    "wild_sample_frame": 111600,
+    "issues": [],
+    "events": {
+      "遗迹": 60,
+      "同行": 3,
+      "委托": 97,
+      "勘灯": 60,
+      "求援": 2,
+      "相遇": 22,
+      "运单": 479,
+      "转折": 74,
+      "行会": 50,
+      "竞争": 14
+    },
+    "wild": {
+      "notes": {
+        "lian": {
+          "foam": 2
+        },
+        "mi": {
+          "chime": 2
+        },
+        "shi": {
+          "chime": 2
+        },
+        "tao": {
+          "chime": 2
+        },
+        "wan": {
+          "chime": 2,
+          "foam": 2
+        },
+        "wu": {
+          "chime": 2
+        },
+        "xia": {
+          "chime": 2,
+          "rill": 2
+        },
+        "xiu": {
+          "chime": 2,
+          "foam": 2,
+          "rill": 2
+        },
+        "yan": {
+          "chime": 2,
+          "foam": 2
+        }
+      },
+      "pin": "",
+      "trails": {
+        "chime": {
+          "aid": "xiu",
+          "dial": 0,
+          "first": "shi",
+          "result": "share",
+          "shared": "xiu",
+          "step": 5,
+          "wet": false
+        },
+        "foam": {
+          "aid": "",
+          "dial": 0,
+          "first": "yan",
+          "result": "share",
+          "shared": "xiu",
+          "step": 5,
+          "wet": false
+        },
+        "rill": {
+          "aid": "",
+          "dial": 0,
+          "first": "xiu",
+          "result": "share",
+          "shared": "xiu",
+          "step": 5,
+          "wet": true
+        }
+      },
+      "worn": "rill"
+    },
+    "responses": {
+      "ok": 8,
+      "timeout": 3
+    },
+    "cloud_choices": 8,
+    "ranges": {
+      "nodes": [
+        12,
+        18
+      ],
+      "saves": [
+        1,
+        2411
+      ],
+      "memory": [
+        103548762,
+        116447600
+      ],
+      "requests": [
+        0,
+        1
+      ],
+      "queue": [
+        0,
+        0
+      ]
+    },
+    "guardians": {
+      "wild_foam": {
+        "start": 3419,
+        "start_s": 73.07,
+        "max_hp": 465,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [],
+        "min_sample_hp": 67,
+        "end": 4063,
+        "elapsed": 21.46
+      },
+      "wild_chime": {
+        "start": 15428,
+        "start_s": 334.53,
+        "max_hp": 465,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [
+          1,
+          2
+        ],
+        "min_sample_hp": 100,
+        "end": 15878,
+        "elapsed": 15.0
+      },
+      "wild_rill": {
+        "start": 29290,
+        "start_s": 675.97,
+        "max_hp": 405,
+        "turns": [
+          1,
+          2
+        ],
+        "assist": [
+          1
+        ],
+        "min_sample_hp": 100,
+        "end": 29803,
+        "elapsed": 17.1
+      }
+    },
+    "pilot_alerts": []
+  },
+  "gateway": {
+    "all": {
+      "count": 96,
+      "statuses": {
+        "ok": 93,
+        "invalid": 3
+      },
+      "first": "2026-12-25 10:58:51",
+      "last": "2026-12-26 04:28:37",
+      "p50_ms": 623,
+      "p95_ms": 1350,
+      "max_ms": 3434,
+      "estimate_offpeak_CNY": 0.12549236,
+      "prompt": 131269,
+      "cached": 19968,
+      "completion": 3448,
+      "reasoning": 0,
+      "charge_nusd": 37647708
+    },
+    "android": {
+      "count": 10,
+      "statuses": {
+        "ok": 9,
+        "invalid": 1
+      },
+      "first": "2026-12-25 11:01:37",
+      "last": "2026-12-25 11:03:49",
+      "p50_ms": 672,
+      "p95_ms": 1865,
+      "max_ms": 1865,
+      "estimate_offpeak_CNY": 0.01216752,
+      "prompt": 12184,
+      "cached": 2176,
+      "completion": 529,
+      "reasoning": 0,
+      "charge_nusd": 3650256
+    },
+    "return": {
+      "count": 71,
+      "statuses": {
+        "ok": 69,
+        "invalid": 2
+      },
+      "first": "2026-12-25 10:58:51",
+      "last": "2026-12-25 11:59:57",
+      "p50_ms": 620,
+      "p95_ms": 1106,
+      "max_ms": 1696,
+      "estimate_offpeak_CNY": 0.09436104,
+      "prompt": 97894,
+      "cached": 13952,
+      "completion": 2535,
+      "reasoning": 0,
+      "charge_nusd": 28308312
+    },
+    "long": {
+      "count": 11,
+      "statuses": {
+        "ok": 11
+      },
+      "first": "2026-12-26 04:15:07",
+      "last": "2026-12-26 04:28:37",
+      "p50_ms": 664,
+      "p95_ms": 3434,
+      "max_ms": 3434,
+      "estimate_offpeak_CNY": 0.01249544,
+      "prompt": 14418,
+      "cached": 3072,
+      "completion": 272,
+      "reasoning": 0,
+      "charge_nusd": 3748632
+    },
+    "other": {
+      "count": 4,
+      "statuses": {
+        "ok": 4
+      },
+      "first": "2026-12-26 04:15:24",
+      "last": "2026-12-26 04:15:26",
+      "p50_ms": 463,
+      "p95_ms": 593,
+      "max_ms": 593,
+      "estimate_offpeak_CNY": 0.00646836,
+      "prompt": 6773,
+      "cached": 768,
+      "completion": 112,
+      "reasoning": 0,
+      "charge_nusd": 1940508
+    },
+    "missing_ids": []
+  }
+}

@@ -1,0 +1,10 @@
+Harbor API 30 upgrade
+Fri Dec 25 11:05:43 UTC 2026
+  Native Heap   110043   109964        0        0   112796   214760   132008    77864
+         Native Heap:   109964                         112796
+            Graphics:        0                              0
+           TOTAL PSS:   177101            TOTAL RSS:   294168      TOTAL SWAP (KB):        0
+godot script errors, crashes and warnings
+12-25 19:04:56.663  1923  1953 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-25 19:05:08.807  2101  2132 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-25 19:05:30.245  2268  2298 E godot   : WARNING: Failed to load cached shader, recompiling.
