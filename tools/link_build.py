@@ -46,6 +46,10 @@ def prepare(project, tools, stock):
     settings = preset.read_text(encoding="utf8")
     settings = re.sub(r'(?m)^custom_template/release=.*$', '', settings)
     settings += '\ncustom_template/release="'+custom.as_posix()+'"\n'
+    if "--personal" in sys.argv:
+        settings = settings.replace('package/unique_name="org.mountaintraveler.snowgarden.phase2"',
+                                    'package/unique_name="org.mountaintraveler.snowgarden.personal"')
+        settings = settings.replace('package/name="山外旅人 2"', 'package/name="山外旅人 直连"')
     preset.write_text(settings, encoding="utf8")
     print(project)
 

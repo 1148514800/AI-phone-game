@@ -10,6 +10,7 @@ const TARGETED=["scout","gather","cover"]
 const EVENT_COOLDOWN=12000 # Wall time in ms, unaffected by accelerated game clocks.
 const HTTP_GRACE_MS=500 # Time reserved for final main-loop validation.
 const RATE_COOLDOWN=30000
+var direct=null
 var url=""
 var token=""
 var source="local"
@@ -47,7 +48,7 @@ var chat_serial=-1
 
 func note_result(q,reason):
 	var now=Time.get_ticks_msec()
-	outcomes.append({"id":q.request_id,"actor":q.actor_id,"kind":q.context.get("kind","plan" if q.context.trigger=="journey" else q.context.trigger),"http":code,"ms":maxi(0,now-started),"reason":reason,"mode":mode})
+	outcomes.append({"id":q.request_id,"actor":q.actor_id,"kind":q.context.get("kind","plan" if q.context.trigger=="journey" else q.context.trigger),"http":code,"ms":maxi(0,now-started),"reason":reason,"mode":mode,"channel":"direct" if direct!=null else "gateway"})
 	if outcomes.size()>24: outcomes.pop_front()
 
 func summary():
@@ -75,6 +76,7 @@ func account_error():
 	return not pending.is_empty() and server_reason in ["quota","auth","upstream_auth"]
 
 func blocked():
+	if direct!=null and direct.blocked(): return true
 	return (mode=="cloud" and quota_calls==0) or rate_left()>0 or account_error() or (peer!=null and peer.account_error())
 
 func start_pool():
@@ -99,6 +101,11 @@ func origin_label():
 	return "云端"
 
 func status_text():
+	if direct!=null:
+		if source=="checking": return "正在测试直连"
+		if rate_left()>0: return "模型限流 %d秒"%ceili(rate_left()/1000.0)
+		if direct.hint()!="": return "规则 · "+direct.hint()
+		return "模型直连 · "+model_name.left(20)
 	var wait=rate_left()
 	if mode!="" and wait>0: return "模型限流 %d秒"%ceili(wait/1000.0)
 	if mode!="" and source=="fallback" and failure==CAUSES.upstream_rate: return "限流结束，可重试"
@@ -135,6 +142,7 @@ func cancel_current(reason):
 		plan_resolved.emit(abandoned.actor_id,abandoned.context.get("kind","plan"),false)
 
 func clear_channel():
+	if direct!=null: direct.cancel(pending.get("request_id",nonce))
 	epoch=Crypto.new().generate_random_bytes(10).hex_encode()
 	if is_instance_valid(http):
 		http.cancel_request()
@@ -146,6 +154,7 @@ func clear_channel():
 			check.cancel_request()
 			check.queue_free()
 		check=null
+		direct=null
 		offline("验证已取消")
 	pending={}
 	candidate=null
@@ -233,6 +242,7 @@ func configure(endpoint,key,ca=null):
 			if c<33 or c>126: return false
 	if ca!=null and ((endpoint!=USB_ENDPOINT and not local_gateway(endpoint)) or not ca is X509Certificate): return false
 	invalidate()
+	direct=null
 	session_ca=ca
 	handshake_quota=""
 	quota_calls=-1
@@ -342,7 +352,7 @@ func request_plan(id,g,message="",kind="plan"):
 	if not supports_plans or mode=="" or (roster and id not in roster) or not CAST.has(id) or kind not in ["plan","field","chat"]: return false
 	if kind!="plan" and not supports_dialog: return false
 	if kind=="chat":
-		if message=="" or message.length()>512 or "sk-" in message.to_lower() or (token!="" and token in message): return false
+		if message=="" or message.length()>512 or "sk-" in message.to_lower() or (token!="" and token in message) or (direct!=null and direct.config.get("key","") in message): return false
 		# Explicit input can take priority over an automatic request, never a conversation.
 		if not pending.is_empty() and (pending.context.trigger=="chat" or pending.context.get("kind")=="chat"): return false
 	elif not ready_for_plan():
@@ -427,6 +437,12 @@ func dispatch(g,id,plan,version,context):
 	deadline=started+ttl*1000
 	code=0
 	http=make_http(ttl-HTTP_GRACE_MS/1000.0)
+	if direct!=null:
+		var why=direct.send(self)
+		if why!="":
+			server_reason=why
+			candidate={}
+		return true
 	http.request_completed.connect(receive.bind(pending.request_id))
 	var err=http.request(url+"/v1/plan",["Authorization: Bearer "+token,"Content-Type: application/json"],HTTPClient.METHOD_POST,JSON.stringify(pending))
 	if err!=OK: candidate={}
@@ -462,26 +478,7 @@ func valid_receipt(receipt):
 	return receipt.prompt>0 and receipt.completion>0 and receipt.cached<=receipt.prompt and receipt.reasoning<=receipt.completion and receipt.charge_nusd>0
 
 func safe_line(line):
-	if line.length()<2 or line.length()>80: return false
-	# Mirror the gateway. Reject markup and controls before considering a full question.
-	var rx=RegEx.new()
-	rx.compile("[\\x00-\\x1f\\x7f\\[\\]{}<>\\x{200b}-\\x{200f}\\x{2028}-\\x{202e}]|://")
-	if rx.search(line): return false
-	rx.compile("[㐀-鿿]")
-	if not rx.search(line): return false
-	rx.compile("\\s+")
-	var compact=rx.sub(line,"",true)
-	rx.compile("^(?:请问[，,]?|之前|刚才|上次|先前)?(?:你们?|我们|咱们)(?:不是|是不是|是否|有没有)?"+
-		"(?:已经?|刚刚?|刚才|之前)?(?:拿到|获得|找到|收到|领到|完成|采到)了?"+
-		"(?:(?:什么|哪些|多少)(?:线索|证据|补给|干粮|矿石)?呢?"+
-		"|(?:[一二三四五六七八九十两0-9]{1,2}[份颗枚个])?"+
-		"(?:干粮|补给|山莓|证据|线索|水样|矿石|霜晶|样本|勘察|调查|侦察|采集|任务)了?(?:吗|么|没|没有))[？?]?$")
-	if rx.search(compact): return true
-	rx.compile("(?:已(?:经)?|刚刚?|成功)(?:帮你|给你|把.{1,8})?(?:完成|结算|交付|交接|发放|入库|到账|领取|领到|开通|升起|获得|拿到)"+
-		"|(?:^|[。！？?!；;，,])完成(?:了)?交接|任务完成|(?:结算|交付|交接)成功|奖励(?:已经?)?(?:到账|入账|发放)"+
-		"|(?:完成|交付|交接|发放|领取|获得|拿到|捡到|收到|解锁)了(?:\\d+份?)?(?:霜晶|样本|奖励|干粮|矿石|新魔法|宝箱)"+
-		"|(?:浮桥|绞盘|宝箱|任务|奖励|样本|霜晶)(?:已经?|刚刚?)?(?:升起|转好|打开|开启|完成|到账|入库|交付|交接)了")
-	return rx.search(compact)==null
+	return preload("res://direct_prompt.gd").safe_line(line)
 
 func valid(g,r):
 	return invalid_reason(g,r)==""
@@ -682,7 +679,7 @@ func poll(g):
 	var r=candidate
 	var q=pending
 	var reason=invalid_reason(g,r)
-	if code!=200 and (not candidate is Dictionary or candidate.is_empty()):
+	if (code!=200 or server_reason!="") and (not candidate is Dictionary or candidate.is_empty()):
 		reason=server_reason if server_reason!="" else {0:"timeout" if candidate==null else "network",401:"auth",403:"auth",429:"quota",504:"upstream_timeout"}.get(code,"gateway")
 	var accept=reason==""
 	clear_channel()
@@ -732,6 +729,9 @@ func poll(g):
 		trouble=mini(trouble+1,4)
 		next_auto=Time.get_ticks_msec()+[0,12000,24000,48000,60000][trouble]
 		if reason=="upstream_auth": offline(failure)
+	elif direct!=null:
+		source="fallback"
+		failure=CAUSES.get(reason,"未采纳")
 	elif code==200 and r is Dictionary and (not r.get("source") is String or r.source!=mode):
 		offline("请重新验证")
 	elif code!=200:

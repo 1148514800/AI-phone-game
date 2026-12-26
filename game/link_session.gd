@@ -147,7 +147,7 @@ func drop_link(ai,erase):
 			saved=false
 			remember=false
 		else: info="本次已断开，设备记录删除失败，请再试一次"
-	else: info="本次离线，下次启动将恢复已保存的连接" if saved else "当前使用本地规则"
+	else: info="已离线，重新连接可恢复已存网关" if saved else "当前使用本地规则"
 
 func parts(code):
 	return code.strip_edges().replace("\t"," ").replace("\n"," ").replace("\r"," ").split(" ",false)
@@ -216,7 +216,8 @@ func draw(ui):
 	var o=(ui.center-Vector2(475,295)).round()
 	ui.draw_rect(Rect2(Vector2.ZERO,ui.size),Color("061b29b8"))
 	ui.box(Rect2(o,Vector2(950,590)),ui.PANEL,24,Color("9be0d174"))
-	ui.text(o+Vector2(42,50),"伙伴连接",32,ui.GOLD)
+	ui.text(o+Vector2(42,50),"游戏网关",32,ui.GOLD)
+	ui.button(o+Vector2(325,42),219,"切换到模型直连","direct",false,54)
 	ui.round_btn(o+Vector2(896,52),31,"close",ui.TEAL)
 	ui.text(o+Vector2(744,51),ai.status_text(),20,ui.JADE,true,false,177)
 	var f=app.fields[1]
@@ -238,6 +239,6 @@ func draw(ui):
 	ui.text(o+Vector2(64,337),explain,21,ui.JADE,false,false,813)
 	ui.text(o+Vector2(64,376),ai.plan_label() if ai.mode!="" else "格式    网关域名  空格  游戏令牌",21,ui.PAPER,false,false,803)
 	ui.text(o+Vector2(64,413),"验证免费。联网发送现场与对话，规划和交谈可能计费。可随时离线。",18,ui.PALE)
-	ui.button(o+Vector2(175,515),262,"本次离线","local")
+	ui.button(o+Vector2(175,515),262,"离线模式","local")
 	ui.button(o+Vector2(475,515),270,"忘记已存连接" if saved else "清除连接","forget_link")
 	ui.button(o+Vector2(774,515),264,"回到旅途","close",true)

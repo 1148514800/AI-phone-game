@@ -5,12 +5,14 @@ param(
     [string] $ToolRoot,
     [switch] $Prepare,
     [switch] $Probe,
+    [switch] $Personal,
     [switch] $Stock
 )
 $ErrorActionPreference = 'Stop'
 if (!$Project) { $Project = "$PSScriptRoot\..\game" }
 if (!$ToolRoot) { $ToolRoot = "$PSScriptRoot\..\tmp\android" }
-if (!$Apk) { $Apk = "$PSScriptRoot\..\dist\Phase5.7.1\MountainTraveler-Phase5.7.1.apk" }
+if (!$Apk -and $Personal) { $Apk = "$PSScriptRoot\..\dist\Phase5.7.2\MountainTraveler-Phase5.7.2-Standalone.apk" }
+if (!$Apk) { $Apk = "$PSScriptRoot\..\dist\Phase5.7.2\MountainTraveler-Phase5.7.2.apk" }
 if ($Prepare) {
     [IO.Directory]::CreateDirectory($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ToolRoot)) | Out-Null
 }
@@ -131,6 +133,7 @@ try {
         }
     }
     $linkArgs = @('prepare', $Project, $ToolRoot)
+    if ($Personal) { $linkArgs += '--personal' }
     if ($Stock) { $linkArgs += '--stock' }
     $Project = & python "$PSScriptRoot\link_build.py" @linkArgs
     if ($LASTEXITCODE -or !(Test-Path -LiteralPath "$Project\project.godot")) {
@@ -151,6 +154,7 @@ try {
     if ($LASTEXITCODE) { throw 'APK alignment check failed.' }
     $badging = & "$tools\aapt.exe" dump badging $tmp
     $expectedPackage = 'org.mountaintraveler.snowgarden.phase2'
+    if ($Personal) { $expectedPackage = 'org.mountaintraveler.snowgarden.personal' }
     if ($Probe) { $expectedPackage += '.linkprobe' }
     if ($LASTEXITCODE -or !($badging -match ("package: name='" + [regex]::Escape($expectedPackage) + "'")) -or
         !($badging -match "uses-permission: name='android\.permission\.INTERNET'") -or

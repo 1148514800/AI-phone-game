@@ -5,6 +5,8 @@ const Advisor=preload("res://ai.gd")
 const UI=preload("res://hud.gd")
 var g
 var ai=Advisor.new()
+var direct_panel=preload("res://direct_panel.gd").new()
+var personal=preload("res://direct_client.gd").new()
 var link=preload("res://link_session.gd").new()
 var land=Land.new()
 var hud=UI.new()
@@ -101,7 +103,7 @@ func _ready():
 		f.text_submitted.connect(func(_txt):hide_keyboard())
 		add_child(f)
 		fields.append(f)
-	if snapshot_path=="user://journey": link.setup(ai)
+	if snapshot_path=="user://journey": personal.restore(ai,link)
 	music.finished.connect(func():music.play())
 	set_song()
 	open_journey()
@@ -198,6 +200,7 @@ func hide_keyboard():
 
 func show_page(id):
 	if g.vault.damaged: id="damaged"
+	if id in ["network","direct"] or page in ["network","direct"]: direct_panel.page(self,id)
 	page=id
 	board.offer=0.0
 	if id.begins_with("folk_"):
@@ -251,8 +254,8 @@ func _notification(what):
 		music.stream_paused=muted
 		breeze.stream_paused=muted
 	elif what==NOTIFICATION_WM_GO_BACK_REQUEST:
-		if page in ["network","chat","exchange"] and (fields[0].has_focus() or fields[1].has_focus()):
-			for f in fields: f.release_focus()
+		if page in ["network","direct","chat","exchange"] and (fields+direct_panel.edits).any(func(f):return f.has_focus()):
+			for f in fields+direct_panel.edits: f.release_focus()
 			hide_keyboard()
 			return
 		back()
@@ -337,7 +340,7 @@ func _input(e):
 			if stick.length()<0.11: stick=Vector2.ZERO
 
 func action(id):
-	if practice and id in ["switch","quit","network","rehearse","book"]:
+	if practice and id in ["switch","quit","network","direct","rehearse","book"]:
 		leave_rehearsal()
 		return
 	if opening.handle(self,id): return
@@ -363,7 +366,21 @@ func action(id):
 	if tome.action(self,id): return
 	if g.reach.book.action(self,id): return
 	if id.begins_with("garden_"): return g.chapter.action(self,id)
-	if link.action(self,id): return
+	if direct_panel.action(self,id): return
+	if id=="connect" and page=="network" and personal.contains_key(fields[1].text):
+		fields[1].clear()
+		link.info="不要在游戏网关填写直连密钥"
+		return
+	if link.action(self,id):
+		if id in ["connect","retry_link"] and link.attempt:
+			personal.config={}
+			if not personal.set_route("gateway"):
+				link.writing=false
+				link.info="仅本次可用，无法保存连接模式"
+		elif id=="local" or id=="forget_link":
+			personal.config={}
+			personal.set_route("offline")
+		return
 	if atlas.action(self,id): return
 	if conversation.action(self,id): return
 	if board.action(self,id): return
@@ -456,7 +473,7 @@ func action(id):
 			if g.commit(before,"","休整完毕 · 生命、水囊与干粮已补充"): show_page("")
 		"send":
 			var text=fields[0].text
-			if text.strip_edges()=="" or text.to_lower().contains("sk-") or (ai.token!="" and text.contains(ai.token)): return
+			if text.strip_edges()=="" or text.to_lower().contains("sk-") or personal.contains_key(text) or (ai.token!="" and text.contains(ai.token)): return
 			show_page("")
 			if ai.request(g,text): toast("夏芒正在考虑，行动照常","")
 		"cancel":

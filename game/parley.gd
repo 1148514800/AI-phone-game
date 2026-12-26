@@ -12,7 +12,7 @@ func action(app,id):
 		"letter_back": app.show_page("team" if who=="xia" and s.joined else "folk_"+who)
 		"follow_up","ask","send_letter":
 			var line="你准备去哪儿？" if id=="ask" else g.wild.question(g,who,g.radio.context(who))[1] if id=="follow_up" else app.fields[0].text.strip_edges()
-			if line.is_empty() or line.to_lower().contains("sk-") or (ai.token!="" and line.contains(ai.token)):
+			if line.is_empty() or line.to_lower().contains("sk-") or app.personal.contains_key(line) or (ai.token!="" and line.contains(ai.token)):
 				app.toast("请填写给人物的话，勿输入密钥或令牌。","")
 				return true
 			if line.trim_suffix("。") in ["我来送粮","我给你送干粮","我想帮忙","需要帮忙吗","需要帮忙吗？"]:
@@ -22,7 +22,7 @@ func action(app,id):
 					app.board.stories.offset=0
 					app.show_page("story55")
 					return true
-			var state=ai.pool.ask(ai,g,who,line) if ai.supports_dialog else "local"
+			var state=ai.pool.ask(ai,g,who,line) if ai.supports_dialog and not (ai.direct!=null and ai.blocked()) else "local"
 			if state=="limited":
 				app.toast(ai.status_text()+"，请稍后再发。","")
 				return true
@@ -87,7 +87,7 @@ func draw(ui):
 		ui.text(o+Vector2(470,306),"还没有传话记录" if listing else ui.g.guild.PEOPLE[who][2],25,ui.PAPER,true)
 		ui.text(o+Vector2(470,354),"模型决策和本地传话会在这里留档。" if listing else "可以先问问对方打算去哪里。",20,ui.PALE,true)
 	ui.button(o+Vector2(180,531),266,"返回公会" if listing else "查看行程","guild" if listing else "letter_back")
-	ui.button(o+Vector2(466,531),266,"伙伴连接","network")
+	ui.button(o+Vector2(466,531),266,"伙伴连接","direct")
 	if not listing:
 		var has_prior=not ui.g.radio.context(who).is_empty()
 		ui.button(o+Vector2(752,531),266,ui.g.wild.question(ui.g,who,thread)[0],"follow_up" if has_prior else "ask",true)

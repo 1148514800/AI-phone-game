@@ -31,6 +31,7 @@ func setup(primary):
 func reset(reason):
 	queue.clear()
 	second.invalidate(reason)
+	second.direct=null
 	second.url=""
 	second.token=""
 	second.session_ca=null
@@ -45,7 +46,7 @@ func reset(reason):
 
 func prepare(primary):
 	if second.pending.is_empty():
-		for key in ["url","token","session_ca","quota_calls","quota_revision","handshake_quota","mode","model_name","supports_plans","supports_dialog","supports_agents","supports_goals","roster","source","failure"]:
+		for key in ["direct","url","token","session_ca","quota_calls","quota_revision","handshake_quota","mode","model_name","supports_plans","supports_dialog","supports_agents","supports_goals","roster","source","failure"]:
 			second.set(key,primary.get(key))
 
 func active(primary,id):

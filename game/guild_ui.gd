@@ -252,7 +252,7 @@ func panel(ui):
 	var seed="首枚霜籽还在屋顶" if m.owner=="" else "首发现归"+b.tag(m.owner)
 	ui.text(o+Vector2(43,478),seed+"    ·    委托已完成 %d 份"%m.orders,19,ui.PALE,false,false,453)
 	ui.button(o+Vector2(171,544),267,"委托板","quests",true)
-	ui.button(o+Vector2(458,544),264,"伙伴连接","network")
+	ui.button(o+Vector2(458,544),264,"伙伴连接","direct")
 	if m.team!="": ui.button(o+Vector2(764,544),306,"离开"+b.tag(m.team)+"的队伍","separate")
 	elif m.track!="": ui.button(o+Vector2(764,544),306,"取消追踪","untrack")
 	else: ui.button(o+Vector2(764,544),306,"回到旅途","close")

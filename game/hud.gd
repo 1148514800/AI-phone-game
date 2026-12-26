@@ -478,6 +478,9 @@ func dialog():
 	if game.page in ["study_magic","study_gear"]:
 		game.tome.draw(self)
 		return
+	if game.page=="direct":
+		game.direct_panel.draw(self)
+		return
 	if game.page=="network":
 		game.link.draw(self)
 		return
@@ -548,8 +551,11 @@ func copy(id):
 			if game.practice: return ["回忆练习",["原旅程已暂停。退出即返回，不会带走练习中的物品。"],[["回到原旅程","return_save"],["继续练习","close",1]]]
 			var slot="旅程二" if game.second else "旅程一"
 			var hint="新版本保留了你的旧进度。可切到另一段旅程从头试玩。" if s.save_hint else game.ai.status_text()
+			if game.ai.direct!=null:
+				var u=game.personal.usage
+				hint="%s  ·  %d 次  $%.6f  ·  采纳 %d/%d"%[game.ai.status_text(),u.calls,u.spent/1000000.0,game.ai.outcomes.filter(func(v):return v.reason=="ok").size(),game.ai.outcomes.size()]
 			return ["旅途暂停",["%s    %s    %d 分 %02d 秒    存档 %d"%[slot,g.map.area(p),int(time/60),int(time)%60,g.vault.seq],"下一步    "+g.target()[0],hint],[
-				["跳过引导","free_walk"] if game.opening.active(g) else ["重温序章与引导","rehearse"],["操作说明","help"],["伙伴连接","network"],["开启声音" if game.muted else "静音","mute"],
+				["跳过引导","free_walk"] if game.opening.active(g) else ["重温序章与引导","rehearse"],["操作说明","help"],["伙伴连接","direct"],["开启声音" if game.muted else "静音","mute"],
 				["切换旅程","book"],["保存并退出","quit"],["继续旅途","close",1]]]
 		"book":
 			return ["切换旅程",["当前记录会保留。两段旅程的收获与约定相互独立。","切换到空记录会从折枝驿重新开始。","下次启动会记住你的选择。"],[["返回","pause"],["前往旅程一" if game.second else "前往旅程二","switch",1]]]

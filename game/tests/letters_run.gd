@@ -64,6 +64,7 @@ func play():
 	await tap("close")
 	if g.s.dispatch_log.filter(func(row):return not row.action.begins_with("对")).size()!=6 or g.s.folk.shi.dialog[0].who!="本地": fail("offline history or source")
 	await tap("pause")
+	await tap("direct")
 	await tap("network")
 	await tick(35)
 	await shot("c10-link")
