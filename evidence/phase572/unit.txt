@@ -1,0 +1,42 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS official endpoint
+PASS full endpoint
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid credential or ceiling refused
+PASS invalid credential or ceiling refused
+PASS invalid credential or ceiling refused
+PASS invalid credential or ceiling refused
+PASS invalid credential or ceiling refused
+PASS invalid credential or ceiling refused
+PASS save initial route
+PASS reject before dispatch if estimate exceeds cap
+PASS two concurrent reservations
+PASS no third concurrent flight
+PASS force stop preserves full debit
+PASS out of order usage and cache hit
+PASS no double refund
+PASS invalid usage retains debit
+PASS unresolved survives restart
+PASS two lanes one ledger, no gateway credentials
+PASS last call blocks both lanes
+PASS cancel conservatively
+PASS offline or restart never replenishes
+PASS empty existing ledger fails closed
+PASS switch clears direct state
+PASS masked key field
+PASS encrypted settings never prefill key
+PASS edited endpoint requires new key
+PASS rate pause leaves form intact
+PASS reject provider token on gateway
+PASS background clears input
+PASS resume does not resend
+DIRECT572 checks=39 failures=0

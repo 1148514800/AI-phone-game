@@ -1,6 +1,12 @@
 # 山外旅人 · 潮绫群岛
 
-Phase 5.7.1 RC · 0.5.7.1 · Android 横屏 · 2D 正式线 `codex/phase-5.7.1`
+Phase 5.7.2 · 0.5.7.2 · Android 横屏 · 2D 个人试玩版 `codex/phase-5.7.2`
+
+[独立版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/82f3b292afa222921273bba5175af5d4c400b65a/MountainTraveler-Phase5.7.2-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/82f3b292afa222921273bba5175af5d4c400b65a/MountainTraveler-Phase5.7.2.apk) · [手机安装与连接](docs/quick572.md) · [30 分 45 秒直连实录](https://raw.githubusercontent.com/1148514800/AI-phone-game/412e1eda23842ee282e35777f5f2de846dd7424b/Traveler-5.7.2-Direct.mp4) · [实测与费用](docs/models572.md) · [开发与回归](docs/phase572-report.md)
+
+装过 5.7 或 5.7.1 的玩家请选择独立版并排安装，旧应用和进度继续保留，两个版本存档相互独立。常规版支持同签名覆盖。请勿卸载旧游戏。点暂停里的「伙伴连接」即可选择模型直连、游戏网关或离线规则。直连无需电脑，密钥在设备填写。测试也计费，本机预算不能代替服务商限额。
+
+### 5.7.1 历史版本
 
 [获取 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/67a031ada3670e13aa0a15e2c0471446b830169c/MountainTraveler-Phase5.7.1.apk) · [真机试玩指南](docs/quick571.md) · [开发与验收](docs/phase571-report.md) · [手机与网关](docs/gateway571.md) · [本次账单明细](evidence/phase571/calls.csv) · [安装与存档](docs/android.md) · [录像分支](https://github.com/1148514800/AI-phone-game/tree/codex/phase-5.7.1-downloads)
 
@@ -80,4 +86,4 @@ Phase 5.7.1 RC · 0.5.7.1 · Android 横屏 · 2D 正式线 `codex/phase-5.7.1`
 
 ## 本地运行
 
-在仓库根目录执行 `godot --path game --import` 后执行 `godot --path game`。回归与录制方法见[开发报告](docs/phase55-report.md)。旧版 `tools/verify.py` 包含 4.1 的验收路径，请勿用它覆盖历史证据。
+在仓库根目录执行 `godot --path game --import` 后执行 `godot --path game`。本版回归和录制见[交付记录](docs/phase572-report.md)及[直连实测](docs/models572.md)。旧版 `tools/verify.py` 包含 4.1 的验收路径，请勿用它覆盖历史证据。

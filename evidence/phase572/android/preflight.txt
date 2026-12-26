@@ -1,0 +1,55 @@
+2026-12-26T20:27:26.229+08:00 MountainTraveler-Phase4.1.apk SHA256 47320187a3b79e28e8c0ff4f648296fc648991aa34e6d60d24e9980eff97e25d v2 signature verified, signer cert SHA256 eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+2026-12-26T20:29:47.644+08:00 Dedicated loopback TCP listeners {5087: 38796, 5652: 54604, 5653: 54604}
+2026-12-26T20:32:53.608+08:00 Android boot complete 195.92 s since launcher started
+2026-12-26T20:32:53.832+08:00 ro.build.version.sdk 24
+2026-12-26T20:32:54.605+08:00 ro.build.version.release 7.0
+2026-12-26T20:32:55.388+08:00 ro.product.cpu.abi x86_64
+2026-12-26T20:32:55.875+08:00 ro.opengles.version
+2026-12-26T20:33:08.563+08:00 Physical size: 432x768
+2026-12-26T20:33:31.107+08:00 Android http_proxy unset. No -http-proxy flag, host HTTP(S)/ALL_PROXY removed in launcher.
+2026-12-26T20:33:46.870+08:00 Android native resolver: [api.deepseek.com/183.131.191.171, api.deepseek.com/61.170.82.99, api.deepseek.com/240e:f7:8e00:511:3e::14, api.deepseek.com/240e:f7:4f00:1d44::2e]
+2026-12-26T20:33:46.891+08:00 Android default trust and hostname verification successful, usingProxy=false
+2026-12-26T20:33:47.010+08:00 Subject: CN=api.deepseek.com
+2026-12-26T20:33:47.046+08:00 Issuer: CN=TrustAsia DV TLS RSA CA 2025,O=TrustAsia Technologies\, Inc.,C=CN
+2026-12-26T20:33:47.047+08:00 Valid from Tue Nov 17 00:00:00 GMT+00:00 2026 to Sun Feb 14 23:59:59 GMT+00:00 2027
+2026-12-26T20:33:47.048+08:00 Cipher: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+2026-12-26T20:33:47.049+08:00 HEAD https://api.deepseek.com/ status=401 total_ms=12588
+2026-12-26T20:33:47.065+08:00 Loopback 7897 observed during probe: False
+2026-12-26T20:33:47.258+08:00 Observed the dedicated emulator process connected directly to ['183.131.191.171'] TCP 443, matching Android DNS
+2026-12-26T20:33:49.338+08:00 versionCode=12 minSdk=24 targetSdk=35
+2026-12-26T20:33:49.870+08:00 versionName=0.4.1
+2026-12-26T20:33:49.899+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-26T20:33:50.064+08:00 lastUpdateTime=2026-12-20 13:25:27
+2026-12-26T20:35:45.591+08:00 Installed APK byte-for-byte SHA256 match 47320187a3b79e28e8c0ff4f648296fc648991aa34e6d60d24e9980eff97e25d
+2026-12-26T20:35:47.944+08:00 versionCode=12 minSdk=24 targetSdk=35
+2026-12-26T20:35:48.223+08:00 versionName=0.4.1
+2026-12-26T20:35:48.335+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-26T20:35:48.514+08:00 lastUpdateTime=2026-12-20 13:25:27
+2026-12-26T20:36:24.006+08:00 Frame 01-system (768, 432) 23132 d859d23009e9ed749d17a1f84f171206f4c30fd0e04007c75956855c6e88c166 took 1.21 s
+2026-12-26T20:36:32.562+08:00 System ANR at initial landscape rotation. Tapping system Wait, target 267,294
+2026-12-26T20:36:50.253+08:00 Frame 02-wait (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f took 2.88 s
+2026-12-26T20:37:13.411+08:00 Frame 03-settled (768, 432) 23379 913147e861b0eb52b6a11742d4816d6298d97ddca8dc74ca7ad5b14efbc8871f took 16.14 s
+2026-12-26T20:37:13.891+08:00 Old app PID 2612
+2026-12-26T20:38:22.505+08:00 Frame 04-pause (768, 432) 72367 4db5638379e24943187781cbffacc38bd7e1af39b5b2790cd1d5625b98d828f5 took 45.5 s
+2026-12-26T20:38:48.835+08:00 04-pause visually verified journey 2, town, 02:24, save 111, next target lighthouse, local rules. Same SHA-256 as mobile41/evidence/return/34-pause.png.
+2026-12-26T20:39:15.630+08:00 5.7.1 official APK bytes 96131017 SHA256 ee36c990d9c485d15b88a509c3eda40365ff3766e54092a02a7bc1f830e465d4
+2026-12-26T20:39:16.325+08:00 Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-26T20:39:16.792+08:00 Number of signers: 1
+2026-12-26T20:39:17.042+08:00 Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+2026-12-26T20:39:51.390+08:00 Staging 5.7.1 for Android package manager compatibility check
+2026-12-26T20:42:39.717+08:00 4.1 stopped while paused to protect save
+2026-12-26T20:42:43.156+08:00 5.7.1 staged for coverage test
+2026-12-26T20:42:54.687+08:00 Pause screenshot SHA256 matches final 4.1 historical evidence. No private app files accessed.
+2026-12-26T20:42:55.502+08:00 codePath=/data/app/org.mountaintraveler.snowgarden.phase2-2
+2026-12-26T20:42:55.600+08:00 versionCode=12 minSdk=24 targetSdk=35
+2026-12-26T20:42:55.784+08:00 versionName=0.4.1
+2026-12-26T20:42:55.912+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-26T20:42:55.990+08:00 lastUpdateTime=2026-12-20 13:25:27
+2026-12-26T20:42:56.320+08:00 Attempting pm install -r with 5.7.1 on the 4.1 test clone
+2026-12-26T20:45:49.650+08:00 PackageManager Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package org.mountaintraveler.snowgarden.phase2 signatures do not match the previously installed version; ignoring!]
+2026-12-26T20:45:50.574+08:00 codePath=/data/app/org.mountaintraveler.snowgarden.phase2-2
+2026-12-26T20:45:50.690+08:00 versionCode=12 minSdk=24 targetSdk=35
+2026-12-26T20:45:50.710+08:00 versionName=0.4.1
+2026-12-26T20:45:50.729+08:00 firstInstallTime=2026-12-20 03:22:55
+2026-12-26T20:45:50.732+08:00 lastUpdateTime=2026-12-20 13:25:27
+2026-12-26T20:45:50.733+08:00 4.1 version, install path and both timestamps unchanged after rejected 5.7.1 update.

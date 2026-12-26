@@ -1,0 +1,3 @@
+96176649 dfd4d709274a5ac42b3e27665c800b15f7c68c3ebdb6bbca53bfcdd8c1ba87eb https://raw.githubusercontent.com/1148514800/AI-phone-game/82f3b292afa222921273bba5175af5d4c400b65a/MountainTraveler-Phase5.7.2.apk
+96176649 1327a8e03150f05a239949b0abd53b2e0e66d6bbd01fc4dfc6a64fb73dfe4152 https://raw.githubusercontent.com/1148514800/AI-phone-game/82f3b292afa222921273bba5175af5d4c400b65a/MountainTraveler-Phase5.7.2-Standalone.apk
+68889027 3363d8ca52d52e9952de23c8a40715c11abc584303be719d7f8b370bc6f76811 https://raw.githubusercontent.com/1148514800/AI-phone-game/412e1eda23842ee282e35777f5f2de846dd7424b/Traveler-5.7.2-Direct.mp4

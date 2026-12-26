@@ -1,0 +1,13 @@
+2026-12-26T20:51:03.094+08:00 Standalone digest 1327a8e03150f05a239949b0abd53b2e0e66d6bbd01fc4dfc6a64fb73dfe4152
+2026-12-26T20:51:37.207+08:00 Dedicated listeners {5097: 46556, 5662: 35200, 5663: 35200}
+2026-12-26T20:51:45.834+08:00 Dedicated emulator connected
+2026-12-26T20:53:17.266+08:00 Boot complete {5097: 46556, 5662: 35200, 5663: 35200}
+2026-12-26T20:53:34.920+08:00 No HTTP proxy, API 24, Physical size: 432x768
+2026-12-26T20:53:35.780+08:00 Original 4.1 unchanged
+2026-12-26T20:53:40.897+08:00 Staging standalone APK
+2026-12-26T20:53:45.849+08:00 Installing fresh standalone package
+2026-12-26T20:54:32.234+08:00 Installed org.mountaintraveler.snowgarden.personal 0.5.7.2
+2026-12-26T20:54:32.433+08:00 Original 4.1 unchanged
+2026-12-26T20:54:35.610+08:00 Standalone started, waiting for rendered cover
+2026-12-26T20:55:36.938+08:00 Landscape screen (768, 432) 112313f7893d46ae6ab1237140274176b34c4008f069aa83a5c0265c75e44e0b bytes 656937
+2026-12-26T20:55:42.202+08:00 Confirmed foreground org.mountaintraveler.snowgarden.personal

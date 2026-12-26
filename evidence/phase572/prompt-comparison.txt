@@ -1,0 +1,12 @@
+Phase 5.7.2 | Offline prompt and response comparison
+Run from the repository root with gateway/requirements.txt installed.
+python -B tools/prompt_compare572.py --write-report
+Use --godot PATH to override Godot discovery.
+Python 3.13.13 | Godot 4.5.1-stable (official)
+Reference gateway/app.py messages and parse_choice | Candidate game/direct_prompt.gd build and parse
+Compared message roles and prose verbatim, decoded embedded JSON, sorted object keys, and normalized equal numbers.
+PASS 24 prompt pairs | phase53/54 snapshots 16 | additional contexts 8
+PASS 1198 replies | proposals and field mutations 293 | clue pairs 900 | scene facts 5
+Reference outcomes | accepted 588 | model_action 4 | model_format 259 | model_text 347
+Mismatches 0 | Network calls 0
+SHA-256 of matching normalized results with case labels 6fa6a490f89d0e4c5fc57c31ff77ef38c12ef8fd250680baae4870f6749f6cab

@@ -1,0 +1,11 @@
+2026-12-26T20:56:17+08:00 tap 115 339
+2026-12-26T20:56:32+08:00 frame-start (768, 432) raw_sha256 4ef87bb9f9044d35a4664868a8c90a28dda982eebcb76a12b9b5a0de062af2ab
+2026-12-26T20:56:42+08:00 tap 721 35
+2026-12-26T20:56:50+08:00 frame-offline (768, 432) raw_sha256 5d449678baba55e2090d73afb57daeff0f91adff9418c36729906eafe49662d7
+2026-12-26T20:56:59+08:00 tap 540 253
+2026-12-26T20:57:20+08:00 window SECURE
+2026-12-26T21:04:06+08:00 HOME
+2026-12-26T21:04:14+08:00 startP Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-26T21:04:23+08:00 frame-back (768, 432) raw_sha256 06340258eeee4327daf3cfa64ca86d0bb6a176bb181d7a36d04673a1d90a279b
+2026-12-26T21:04:24+08:00 focus ['mCurrentFocus=Window{c499e11 u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-26T21:04:25+08:00 pid 2562

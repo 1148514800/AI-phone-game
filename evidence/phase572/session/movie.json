@@ -1,0 +1,48 @@
+{
+  "sample_count": 11070,
+  "stream": {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 540,
+    "avg_frame_rate": "6/1",
+    "duration": "1845.000000",
+    "nb_frames": "11070"
+  },
+  "bytes": 68889027,
+  "sha256": "3363d8ca52d52e9952de23c8a40715c11abc584303be719d7f8b370bc6f76811",
+  "wall_ms": 1845015,
+  "latency_ms": {
+    "median": 1180,
+    "max": 6054
+  },
+  "usage": {
+    "calls": 34,
+    "completion": 1305,
+    "prompt": 46055,
+    "spent": 48665,
+    "uncertain": 0
+  },
+  "reasons": {
+    "ok": 26,
+    "facts_changed": 5,
+    "model_format": 1,
+    "expired": 1
+  },
+  "actors": {
+    "tao": 4,
+    "shi": 6,
+    "xia": 1,
+    "lian": 6,
+    "mi": 3,
+    "yan": 6,
+    "wu": 2,
+    "wan": 4,
+    "xiu": 1
+  },
+  "kinds": {
+    "field": 25,
+    "chat": 5,
+    "plan": 3
+  },
+  "accepted": 26
+}
