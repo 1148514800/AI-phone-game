@@ -8,6 +8,7 @@ import re
 import sqlite3
 import time
 from contextlib import asynccontextmanager
+from collections import deque
 from decimal import Decimal, ROUND_CEILING
 from pathlib import Path
 from typing import Annotated, Literal
@@ -152,18 +153,51 @@ SITE = re.compile("|".join(EVIDENCE))
 
 
 def cross_trail(line):
-    for clause in re.split(r"[，,。！？；\n]", line):
+    for clause in re.split(r"[。！？；\n]", line):
         matches = list(SITE.finditer(clause))
         for a, b in zip(matches, matches[1:]):
             if EVIDENCE[a.group()] == EVIDENCE[b.group()]:
                 continue
             relation = clause[a.end():b.start()]
-            if re.search("指向|通往|通向|引向|通到|证明|带.*找到", relation) and not re.search("不|没|未|无", relation):
+            if re.search("指向|通往|通向|引向|通到|证明|就能找到|带.*找到|带.*去|就是.*入口", relation) and not re.search("不|没|未|无", relation):
                 return True
     return False
 
 
-CHAT57 = ("以同行现场为准。只用同行调查指路，若为空就没有约定的寻迹目标。"
+def conflicts_with_scene(scene, line):
+    if not isinstance(scene, dict):
+        return False
+    prior = scene.get("刚说过")
+    if isinstance(prior, list):
+        def normalize(text):
+            return re.sub(r"[\W_]", "", text)
+        if any(isinstance(p, str) and normalize(line) == normalize(p) for p in prior):
+            return True
+    facts = scene.get("个人线索")
+    if not isinstance(facts, list):
+        return False
+    for entry in facts:
+        if not isinstance(entry, str):
+            continue
+        if entry.startswith("亲见"):
+            name, verb = entry[2:], "见|看|查|去|到|调查|接触|遇|勘察"
+        elif entry.startswith("与旅人共研"):
+            name, verb = entry[5:], "研究|共研|调查|合作"
+        else:
+            continue
+        if name not in EVIDENCE:
+            continue
+        denied = rf"(?:从未|没(?:有)?|不曾|未曾)(?:亲自|一起|亲眼)?(?:{verb})(?:过|到)?"
+        topic = rf"[「『《]?{name}[」』》]?"
+        if re.search(rf"{denied}{topic}|{topic}[，, ]?(?:我们?|咱们)?(?:还|都)?{denied}", line):
+            return True
+    return False
+
+
+CHAT57 = ("个人线索里的亲见和与旅人共研是已确认记录。问及某项时先核对原名再答，"
+          "分清亲见、共研和传闻，不否认已有经历，也不要把共研说成亲眼到场。"
+          "追问时从同路亲历补充新的观察，性格只影响语气，别重复身世。"
+          "以同行现场为准。只用同行调查指路，若为空就没有约定的寻迹目标。"
           "个人线索是独立记录，不能推断不同线索间的因果、路线或共同出处。共研过的事不要当成待调查。"
           "先回答眼下的问题，从亲历、环境、法术或双方关系挑一点，"
           "用自己性格说一句具体观察或下一步建议。不要复述刚说过的话，不要反复提人生目标。"
@@ -318,7 +352,8 @@ def parse_choice(reply, allowed, ctx=None):
         raise ModelError("model_action")
     if not safe_line(p.say) or "sk-" in p.say.lower():
         raise ModelError("model_text")
-    if isinstance(ctx, JourneyContext) and ctx.kind == "chat" and "同行现场" in ctx.status and cross_trail(p.say):
+    if isinstance(ctx, JourneyContext) and ctx.kind == "chat" and "同行现场" in ctx.status and (
+            cross_trail(p.say) or conflicts_with_scene(ctx.status["同行现场"], p.say)):
         raise ModelError("model_text")
     return p.model_dump()
 
@@ -559,6 +594,7 @@ async def run_plan(cfg, db, client, name, limits, q, start):
 def create_app(env=None, *, transport=None):
     cfg = Config(os.environ if env is None else env)
     active = set()
+    attempts = {name: deque() for name in cfg.accounts}
 
     @asynccontextmanager
     async def lifespan(app):
@@ -569,6 +605,14 @@ def create_app(env=None, *, transport=None):
             yield
 
     app = FastAPI(lifespan=lifespan, openapi_url=None)
+
+    def quota_headers(request):
+        account = getattr(request.state, "meter_account", None)
+        if not cfg.cloud or not account:
+            return {}
+        left, revision = request.app.state.ledger.snapshot(*account)
+        return {"X-Mountain-Left": f"{left['calls']}/{left['micro_usd']}",
+                "X-Mountain-Revision": str(revision), "Cache-Control": "no-store"}
 
     @app.exception_handler(HTTPException)
     async def failure(request: Request, exc: HTTPException):
@@ -581,7 +625,11 @@ def create_app(env=None, *, transport=None):
         elapsed = int((time.monotonic() - request.state.started) * 1000)
         logging.getLogger("uvicorn.error").warning(
             "gateway status=%d code=%s elapsed_ms=%d", exc.status_code, code, elapsed)
-        return JSONResponse({"detail": exc.detail, "code": code}, status_code=exc.status_code)
+        try:
+            headers = quota_headers(request)
+        except sqlite3.Error:
+            headers = {}
+        return JSONResponse({"detail": exc.detail, "code": code}, status_code=exc.status_code, headers=headers)
 
     @app.get("/v1/status")
     async def status(request: Request):
@@ -606,6 +654,14 @@ def create_app(env=None, *, transport=None):
     async def plan(request: Request):
         request.state.started = start = time.monotonic()
         name, limits = cfg.authenticate(request)
+        request.state.meter_account = (name, limits)
+        if cfg.cloud:
+            recent = attempts[name]
+            while recent and recent[0] <= start - 60:
+                recent.popleft()
+            if len(recent) >= 24:
+                raise GatewayFailure(429, "slow down", "upstream_rate")
+            recent.append(start)
         data = bytearray()
         async for chunk in request.stream():
             if len(data) + len(chunk) > 16384:
@@ -616,15 +672,15 @@ def create_app(env=None, *, transport=None):
         except ValueError:
             raise HTTPException(422, "invalid query") from None
         key = (name, q.world_id, q.actor_id)
-        if key in active or sum(1 for k in active if k[:2] == key[:2]) >= 2:
+        if key in active or sum(1 for k in active if k[:2] == key[:2]) >= 2 or (
+                cfg.cloud and sum(1 for k in active if k[0] == name) >= 2):
             raise HTTPException(409, "actor or world busy")
         active.add(key)
         try:
             result = await run_plan(cfg, app.state.ledger, app.state.client, name, limits, q, start)
             if not cfg.cloud:
                 return result
-            left = app.state.ledger.remaining(name, limits)
-            return JSONResponse(result, headers={"X-Mountain-Left": f"{left['calls']}/{left['micro_usd']}"})
+            return JSONResponse(result, headers=quota_headers(request))
         except sqlite3.Error:
             raise HTTPException(503, "accounting unavailable") from None
         finally:

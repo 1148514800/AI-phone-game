@@ -64,12 +64,20 @@ class Ledger:
             SELECT count(*), coalesce(sum(coalesce(charge_nusd,reserve_nusd)),0)
             FROM calls WHERE account=?""", (name,)).fetchone()
 
-    def remaining(self, name, limits):
-        # Display only. Admission rechecks in the reservation transaction.
+    def snapshot(self, name, limits):
+        # Count inserts and finalizations in the same SQLite read snapshot.
+        # Two concurrent calls can settle with identical remaining call counts.
         with closing(sqlite3.connect(self.path, timeout=0.5)) as db:
-            calls, spent = self.totals(db, name)
-        return {"calls": max(0, limits.calls - calls),
-                "micro_usd": max(0, limits.budget_micro_usd - (spent + 999) // 1000)}
+            calls, spent, settled = db.execute("""
+                SELECT count(*), coalesce(sum(coalesce(charge_nusd,reserve_nusd)),0),
+                       count(CASE WHEN status!='reserved' THEN 1 END)
+                FROM calls WHERE account=?""", (name,)).fetchone()
+        return ({"calls": max(0, limits.calls - calls),
+                 "micro_usd": max(0, limits.budget_micro_usd - (spent + 999) // 1000)},
+                calls + settled)
+
+    def remaining(self, name, limits):
+        return self.snapshot(name, limits)[0]
 
     def reserve(self, name: str, limits: Account, rid: str, model: str, amount: int):
         # Prevent two requests passing the same remaining-balance check.

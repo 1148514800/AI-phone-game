@@ -1,6 +1,8 @@
 [Unit]
 Description=Mountain Traveler HTTPS gateway
 After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=6
 Wants=network-online.target
 
 [Service]
@@ -9,6 +11,13 @@ WorkingDirectory=/srv/travellers
 ExecStart=/srv/travellers/venv/bin/python -B -m gateway.serve_https
 Restart=on-failure
 RestartSec=10
+StandardOutput=journal
+StandardError=journal
+LogRateLimitIntervalSec=60s
+LogRateLimitBurst=60
+TimeoutStopSec=25
+RestrictSUIDSGID=yes
+PrivateDevices=yes
 DynamicUser=yes
 StateDirectory=travellers
 StateDirectoryMode=0700

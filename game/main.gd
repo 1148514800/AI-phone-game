@@ -246,6 +246,7 @@ func _notification(what):
 		music.stream_paused=true
 		breeze.stream_paused=true
 	elif what==NOTIFICATION_APPLICATION_RESUMED or what==NOTIFICATION_APPLICATION_FOCUS_IN:
+		if paused and not practice: link.on_resume(ai)
 		paused=false
 		music.stream_paused=muted
 		breeze.stream_paused=muted

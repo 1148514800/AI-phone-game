@@ -35,6 +35,7 @@ func reset(reason):
 	second.token=""
 	second.session_ca=null
 	second.quota_calls=-1
+	second.quota_revision=-1
 	second.mode=""
 	second.trouble=0
 	second.next_auto=0
@@ -44,7 +45,7 @@ func reset(reason):
 
 func prepare(primary):
 	if second.pending.is_empty():
-		for key in ["url","token","session_ca","quota_calls","handshake_quota","mode","model_name","supports_plans","supports_dialog","supports_agents","supports_goals","roster","source","failure"]:
+		for key in ["url","token","session_ca","quota_calls","quota_revision","handshake_quota","mode","model_name","supports_plans","supports_dialog","supports_agents","supports_goals","roster","source","failure"]:
 			second.set(key,primary.get(key))
 
 func active(primary,id):

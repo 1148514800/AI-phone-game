@@ -75,7 +75,7 @@ func account_error():
 	return not pending.is_empty() and server_reason in ["quota","auth","upstream_auth"]
 
 func blocked():
-	return rate_left()>0 or account_error() or (peer!=null and peer.account_error())
+	return (mode=="cloud" and quota_calls==0) or rate_left()>0 or account_error() or (peer!=null and peer.account_error())
 
 func start_pool():
 	if pool==null:
@@ -117,6 +117,7 @@ func party_busy():
 	return flights().any(func(q):return q.context.trigger!="journey" or (q.actor_id=="xia" and q.context.get("kind","")=="chat"))
 
 func plan_label():
+	if mode=="" and failure=="额度用尽": return "本地规则 · "+model_name.left(23)+handshake_quota
 	if mode=="": return "填域名和令牌，或在下栏粘贴连接码"
 	var scope="%d 人交谈与规划"%roster.size() if supports_dialog else "%d 人规划"%roster.size() if supports_plans else "仅夏芒"
 	var provider="模拟 Mock" if mode=="mock" else model_name
@@ -154,7 +155,7 @@ func offline(reason):
 	mode=""
 	supports_plans=false
 	supports_dialog=false
-	model_name=""
+	if reason!="额度用尽": model_name=""
 	source="fallback"
 	failure=reason
 
@@ -171,6 +172,7 @@ func legal_endpoint(endpoint):
 const USB_ENDPOINT="https://127.0.0.1:18156"
 var session_ca=null
 var quota_calls=-1
+var quota_revision=-1
 
 static func local_gateway(endpoint):
 	if not endpoint.begins_with("https://") or not endpoint.ends_with(":18157"): return false
@@ -184,6 +186,12 @@ static func local_gateway(endpoint):
 
 func meter(headers):
 	if mode!="cloud": return
+	var revision=-1
+	for line in headers:
+		if line.to_lower().begins_with("x-mountain-revision:"):
+			var value=line.get_slice(":",1).strip_edges()
+			if not value.is_valid_int() or int(value)<0 or int(value)>2000000: return
+			revision=int(value)
 	for line in headers:
 		if not line.to_lower().begins_with("x-mountain-left:"): continue
 		var pair=line.get_slice(":",1).strip_edges().split("/")
@@ -191,7 +199,9 @@ func meter(headers):
 		var left=int(pair[0])
 		if left<0 or left>1000000 or int(pair[1])<0 or int(pair[1])>1000000000: continue
 		for lane in [self,peer]:
-			if lane!=null and (lane.quota_calls<0 or left<lane.quota_calls):
+			if lane==null or revision<lane.quota_revision: continue
+			if lane.quota_calls<0 or left<lane.quota_calls or (left==lane.quota_calls and revision>lane.quota_revision):
+				lane.quota_revision=revision
 				lane.quota_calls=left
 				lane.handshake_quota=" · 余 %d 次 / $%.4f"%[left,int(pair[1])/1000000.0]
 
@@ -226,6 +236,7 @@ func configure(endpoint,key,ca=null):
 	session_ca=ca
 	handshake_quota=""
 	quota_calls=-1
+	quota_revision=-1
 	outcomes.clear()
 	trouble=0
 	if url!=endpoint:
@@ -307,6 +318,24 @@ func connected(result,status,_headers,body,sent):
 	mode=info.mode
 	source="mock" if mode=="mock" else "configured"
 
+func scene_facts(g,id):
+	var scene=g.wild.conversation(g,id)
+	# A second imprint requires seeing the first. Recover both from the saved rank.
+	var sites=[]
+	for key in g.s.wild.notes.get(id,{}):
+		for rank in g.s.wild.notes[id][key]:
+			sites.append("亲见"+g.wild.SITE[key][rank])
+	for fact in scene["个人线索"]:
+		if fact not in sites: sites.append(fact)
+	scene["个人线索"]=sites
+	return scene
+
+func scene_changed(g,id,prior):
+	var fresh=scene_facts(g,id)
+	for key in ["人在","周围","同行","同行调查","同路亲历","个人线索","对旅人信任","会用"]:
+		if fresh.get(key)!=prior.get(key): return true
+	return false
+
 func request_plan(id,g,message="",kind="plan"):
 	message=message.strip_edges()
 	if message!="": kind="chat"
@@ -337,7 +366,7 @@ func request_plan(id,g,message="",kind="plan"):
 	if kind=="chat":
 		context.message=message
 		if supports_goals and g.s.has("wild"):
-			context.status["同行现场"]=g.wild.conversation(g,id)
+			context.status["同行现场"]=scene_facts(g,id)
 	return dispatch(g,id,str(data.revision),int(data.revision),context)
 
 func companion_memories(g,message,sensed):
@@ -590,6 +619,7 @@ func invalid_reason(g,r):
 		# Ordinary speech has no authority over the route. The same conversation
 		# can survive a task completing, but never a newer reply or another world.
 		var prior=pending.context.status
+		if kind=="chat" and prior.has("同行现场") and scene_changed(g,who,prior["同行现场"]): return "facts_changed"
 		if prior.get("shore",false)!=live.status.get("shore",false): return "action_changed"
 		if prior.get("shore",false):
 			for k in ["同伴提议","与旅人结伴","随身盐","灯铢","食物","旅人已查书房","船员信已寄","同行目的地","已掌握的线索"]:

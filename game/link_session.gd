@@ -79,11 +79,18 @@ func begin(ai,url,token,persist,ca=null):
 func retry(ai,manual=false):
 	if ai.url!="" and not ai.token.is_empty():
 		var from_store=restoring
+		var history=ai.outcomes.duplicate() if not manual and ai is Node else []
 		var started=begin(ai,ai.url,ai.token,remember if manual else writing,anchor)
+		if started and history: ai.outcomes.append_array(history)
 		restoring=from_store and not manual
 		return started
 	if saved: setup(ai)
 	return attempt
+
+func on_resume(ai):
+	# Never resend interrupted proposals. Recheck only an existing connection.
+	if active and not attempt and ai.mode=="cloud" and ai.flights().is_empty():
+		retry(ai)
 
 func tick(ai,now):
 	if not active: return
@@ -109,14 +116,17 @@ func tick(ai,now):
 			retry_at=0
 	# Transient transport loss triggers only a free status check. Never
 	# replay an old plan or question after connectivity changes.
-	if not attempt and retry_at==0 and ai.source=="fallback" and ai.failure in ["连接中断","等待超时"] and ai.mode!="" and ai.flights().is_empty():
+	if not attempt and ai.mode=="cloud" and ai.get("quota_calls")==0 and ai.flights().is_empty():
+		ai.offline("额度用尽")
+		info="额度已用尽，已切回本地规则"
+	if not attempt and retry_at==0 and ai.source=="fallback" and ai.failure in ["连接中断","等待超时","网关异常","账本不可用"] and ai.mode!="" and ai.flights().is_empty():
 		ai.offline("网关不可用")
 		retry_at=now+backoff*1000
 		info="连接中断，%d 秒后重新验证"%backoff
 		backoff=mini(90,backoff*2)
 	if ai.source!=last_source:
 		if ai.source=="fallback" and ai.mode=="" and not attempt and retry_at==0:
-			info=ai.failure+" · 请检查游戏令牌"
+			info="额度已用尽，已切回本地规则" if ai.failure=="额度用尽" else ai.failure+" · 请检查游戏令牌"
 		last_source=ai.source
 	if retry_at>0 and now>=retry_at and not attempt and ai.flights().is_empty():
 		retry(ai)
