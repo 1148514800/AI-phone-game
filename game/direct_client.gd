@@ -228,8 +228,9 @@ func open(ai,cfg):
 	return true
 
 func post(h,body):
-	# Keep DNS, TLS and response reads moving on slow-rendering devices.
-	h.use_threads=true
+	# Keep HTTPRequest nonblocking. Cancel on a threaded HTTPS request can
+	# wait for a stalled socket read and freeze the game past its deadline.
+	h.use_threads=false
 	h.body_size_limit=65536
 	h.accept_gzip=false
 	return h.request(endpoint(config.base),["Authorization: Bearer "+config.key,"Content-Type: application/json"],HTTPClient.METHOD_POST,body)
