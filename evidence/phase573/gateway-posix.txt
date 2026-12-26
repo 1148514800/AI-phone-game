@@ -1,0 +1,350 @@
+Phase 5.7.3 | Gateway POSIX verification | 2026-12-26
+
+RESULT
+The three permission tests passed in an isolated Alpine Linux guest as UID 1000.
+The subsequent complete gateway suite passed all 69 tests in one run (22.401s, zero skips).
+No test, timeout, permission requirement or fixture was changed. These are the existing gateway
+tests, using their synthetic credentials and local TLS fixtures, with no provider connection.
+The legacy permission helpers still require POSIX mode bits and UID checks. Native Windows
+CPython reproduced one failure and two errors when running the same three tests. Its reported
+mode bits are insufficient to verify the POSIX requirements. This check makes no inference
+about NTFS access control lists and does not establish suitability for production deployment.
+
+METHOD
+Portable QEMU 11.2.0 (Windows x86_64, TCG) was unpacked into a temporary directory.
+No system installation or host configuration change. No Android emulator involved.
+The signed-in user's files, accounts and environment variables were not forwarded.
+The guest used an in-memory CPIO root assembled from Alpine Linux v3.22 x86_64 packages,
+the Python wheels for gateway/requirements.txt, project gateway sources and test fixtures.
+The full suite also uses evidence/phase53/inputs.json and evidence/phase54/inputs.json.
+No shared drive or network adapter. Only loopback was enabled inside the guest.
+The second boot warmed Python's normal bytecode cache before running the tests as UID 1000.
+Logs omit ANSI terminal colours and serial blank lines. Windows paths below are relative.
+
+For a matching POSIX host with Python 3.12 and openssl on PATH, install gateway/requirements.txt
+in an isolated environment and run the following from the repository root.
+
+python3 -B -m unittest -v gateway.test_rc57.RCTests.test_private_pair gateway.test_rc571.RC571.test_owner_files gateway.test_rc571.RC571.test_owner_credential_loading
+python3 -B -m unittest -v gateway.test_app gateway.test_rc57 gateway.test_rc571 gateway.test_usb56 gateway.check_phase40 gateway.check_phase32 gateway.check_phase31 gateway.check_phase231 gateway.check_phase23 gateway.check_phase21 gateway.check_phase20
+
+Guest invocation
+qemu-system-x86_64.exe -machine pc,accel=tcg -cpu max -m 640 -nic none -nodefaults -display none -serial stdio -monitor none -no-reboot -kernel vmlinuz -initrd ram.cpio -append "console=ttyS0 quiet panic=1 loglevel=3 random.trust_cpu=on rdinit=/init"
+
+Temporary build inputs
+QEMU Windows binary linked by https://www.qemu.org/download/ and verified against the SHA-512
+published alongside https://qemu.weilnetz.de/w64/qemu-w64-setup-20261218.exe
+ce9e978ccf715a9cb987c7097ce7e99eb60567af771672eb215895943e89e3e0fa86dafa21394cd4dcfcb9b3f796515c43daa3dd1bef8983917bcc0466a6d2c8  qemu-w64-setup-20261218.exe
+SHA-256 8ce908a8cb28d55adcacacf8a16609fa400e07a8826f0084ae5b13b8cb91b9ab  https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/x86_64/netboot/vmlinuz-virt
+SHA-256 1c2d9307f964326041596ef400a27047d6fa1f55e344de530be1043e90b51155  https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+
+WINDOWS REPRODUCTION
+Windows CPython mode bits for TemporaryDirectory and os.open(..., 0o600) 0o777 0o666
+test_private_pair (gateway.test_rc57.RCTests.test_private_pair) ... Certificate request self-signature ok
+subject=CN=localhost
+FAIL
+test_owner_files (gateway.test_rc571.RC571.test_owner_files) ... ERROR
+test_owner_credential_loading (gateway.test_rc571.RC571.test_owner_credential_loading) ... ERROR
+
+======================================================================
+ERROR: test_owner_files (gateway.test_rc571.RC571.test_owner_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "gateway/test_rc571.py", line 101, in test_owner_files
+    owner.create(path)
+    ~~~~~~~~~~~~^^^^^^
+  File "gateway/owner571.py", line 31, in create
+    write_private(path, json.dumps(data))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "gateway/owner571.py", line 24, in write_private
+    raise ValueError("Use a private parent directory")
+ValueError: Use a private parent directory
+
+======================================================================
+ERROR: test_owner_credential_loading (gateway.test_rc571.RC571.test_owner_credential_loading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "gateway/test_rc571.py", line 123, in test_owner_credential_loading
+    owner.create(path)
+    ~~~~~~~~~~~~^^^^^^
+  File "gateway/owner571.py", line 31, in create
+    write_private(path, json.dumps(data))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "gateway/owner571.py", line 24, in write_private
+    raise ValueError("Use a private parent directory")
+ValueError: Use a private parent directory
+
+======================================================================
+FAIL: test_private_pair (gateway.test_rc57.RCTests.test_private_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "gateway/test_rc57.py", line 55, in test_private_pair
+    self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 438 != 384
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.293s
+
+FAILED (failures=1, errors=2)
+3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:12:50) [MSC v.1942 64 bit (AMD64)]
+Windows test exit 1
+
+LINUX FOCUSED RUN
+GUEST_BEGIN
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 x86_64 Linux
+uid=1000(mt) gid=1000(mt) groups=1000(mt),1000(mt)
+tmpfs at /tmp
+4961f04e432199f1670df18a42213c30bafac3acaa3ce267f71b02f5ed78e76b  gateway/test_rc57.py
+37229276baea0374327ec4d54cbc069f6acfe1091ba5c23b54b2275c64dbf9f9  gateway/test_rc571.py
+13fa749cb45c3ed7c91fb069d349e26e88f57ef528ce2e5859cb47262cd34c94  gateway/owner571.py
+f32b152a0c896a5081ac58b6a9bbc06d0e6fb51cdd0f27e5c5506ed9f20d0b41  gateway/private57.py
+88ac650ba5abdea04fec244ba120093ddaa448c490ea13c9531dd056d80324e9  gateway/app.py
+a1ff5a91abae508e79473355c58f6428cdc60183dfa80240a04207e8e2a65acf  gateway/requirements.txt
+Python 3.12.16
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+scratch mode 0o700
+test_private_pair (gateway.test_rc57.RCTests.test_private_pair) ... Certificate request self-signature ok
+subject=CN=localhost
+ok
+test_owner_files (gateway.test_rc571.RC571.test_owner_files) ... ok
+test_owner_credential_loading (gateway.test_rc571.RC571.test_owner_credential_loading) ... ok
+----------------------------------------------------------------------
+Ran 3 tests in 0.729s
+OK
+GUEST_EXIT=0
+[   25.489571] reboot: Power down
+
+LINUX COMPLETE RUN
+GUEST_BEGIN
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 x86_64 Linux
+uid=1000(mt) gid=1000(mt) groups=1000(mt),1000(mt)
+tmpfs at /tmp
+4961f04e432199f1670df18a42213c30bafac3acaa3ce267f71b02f5ed78e76b  gateway/test_rc57.py
+37229276baea0374327ec4d54cbc069f6acfe1091ba5c23b54b2275c64dbf9f9  gateway/test_rc571.py
+13fa749cb45c3ed7c91fb069d349e26e88f57ef528ce2e5859cb47262cd34c94  gateway/owner571.py
+f32b152a0c896a5081ac58b6a9bbc06d0e6fb51cdd0f27e5c5506ed9f20d0b41  gateway/private57.py
+88ac650ba5abdea04fec244ba120093ddaa448c490ea13c9531dd056d80324e9  gateway/app.py
+a1ff5a91abae508e79473355c58f6428cdc60183dfa80240a04207e8e2a65acf  gateway/requirements.txt
+Python 3.12.16
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+scratch mode 0o700
+test_active_party_does_not_inherit_abandoned_solo_route (gateway.test_app.GatewayTests.test_active_party_does_not_inherit_abandoned_solo_route) ... ok
+test_agent_malformed_charged_once (gateway.test_app.GatewayTests.test_agent_malformed_charged_once) ... gateway status=502 code=model_format elapsed_ms=20
+gateway status=502 code=model_format elapsed_ms=20
+gateway status=502 code=model_format elapsed_ms=20
+gateway status=502 code=model_format elapsed_ms=17
+gateway status=502 code=model_format elapsed_ms=16
+gateway status=502 code=model_format elapsed_ms=18
+gateway status=502 code=model_format elapsed_ms=17
+gateway status=502 code=model_format elapsed_ms=14
+ok
+test_agent_program_contract (gateway.test_app.GatewayTests.test_agent_program_contract) ... gateway status=422 code=bad_request elapsed_ms=2
+gateway status=422 code=bad_request elapsed_ms=1
+gateway status=422 code=bad_request elapsed_ms=1
+gateway status=422 code=bad_request elapsed_ms=1
+ok
+test_auth_and_validation_before_charge (gateway.test_app.GatewayTests.test_auth_and_validation_before_charge) ... gateway status=401 code=auth elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=2
+gateway status=422 code=bad_request elapsed_ms=1
+gateway status=422 code=bad_request elapsed_ms=1
+gateway status=422 code=bad_request elapsed_ms=1
+gateway status=422 code=bad_request elapsed_ms=1
+gateway status=422 code=bad_request elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=1
+gateway status=413 code=too_large elapsed_ms=0
+ok
+test_budget_reserved_before_simultaneous_dispatch (gateway.test_app.GatewayTests.test_budget_reserved_before_simultaneous_dispatch) ... gateway status=429 code=quota elapsed_ms=7
+ok
+test_cloud_contract_and_usage (gateway.test_app.GatewayTests.test_cloud_contract_and_usage) ... ok
+test_cloud_disabled_without_config (gateway.test_app.GatewayTests.test_cloud_disabled_without_config) ... ok
+test_cloud_v2_receipt_is_bound_and_bill_matches_ledger (gateway.test_app.GatewayTests.test_cloud_v2_receipt_is_bound_and_bill_matches_ledger) ... ok
+test_duplicate_account_limit_and_restart (gateway.test_app.GatewayTests.test_duplicate_account_limit_and_restart) ... gateway status=409 code=duplicate elapsed_ms=6
+gateway status=429 code=quota elapsed_ms=5
+ok
+test_effects_respect_current_cooldowns (gateway.test_app.GatewayTests.test_effects_respect_current_cooldowns) ... ok
+test_goal_contract_and_partial_execution (gateway.test_app.GatewayTests.test_goal_contract_and_partial_execution) ... gateway status=422 code=bad_request elapsed_ms=1
+gateway status=502 code=model_format elapsed_ms=17
+gateway status=502 code=model_format elapsed_ms=17
+gateway status=502 code=model_format elapsed_ms=15
+gateway status=502 code=model_format elapsed_ms=17
+gateway status=502 code=model_text elapsed_ms=17
+gateway status=502 code=model_format elapsed_ms=17
+gateway status=502 code=model_format elapsed_ms=23
+gateway status=502 code=model_format elapsed_ms=19
+gateway status=502 code=model_format elapsed_ms=19
+gateway status=502 code=model_format elapsed_ms=22
+gateway status=502 code=model_format elapsed_ms=23
+ok
+test_handshake_auth_integrity_no_bill (gateway.test_app.GatewayTests.test_handshake_auth_integrity_no_bill) ... gateway status=401 code=auth elapsed_ms=0
+gateway status=422 code=bad_request elapsed_ms=0
+ok
+test_invalid_model_output_is_charged_but_never_executed (gateway.test_app.GatewayTests.test_invalid_model_output_is_charged_but_never_executed) ... gateway status=502 code=model_action elapsed_ms=17
+gateway status=502 code=model_action elapsed_ms=17
+gateway status=502 code=model_text elapsed_ms=28
+gateway status=502 code=model_format elapsed_ms=17
+gateway status=502 code=model_text elapsed_ms=20
+gateway status=502 code=model_text elapsed_ms=19
+gateway status=502 code=model_format elapsed_ms=20
+gateway status=502 code=model_format elapsed_ms=18
+ok
+test_island_income_is_shells (gateway.test_app.GatewayTests.test_island_income_is_shells) ... ok
+test_mock_actions_and_binding (gateway.test_app.GatewayTests.test_mock_actions_and_binding) ... ok
+test_mock_explicit_orders_and_autonomy_are_distinct (gateway.test_app.GatewayTests.test_mock_explicit_orders_and_autonomy_are_distinct) ... ok
+test_mock_timeout_and_recovery (gateway.test_app.GatewayTests.test_mock_timeout_and_recovery) ... gateway status=504 code=upstream_timeout elapsed_ms=1011
+ok
+test_normal_chinese_dialog_and_rejected_fabrications (gateway.test_app.GatewayTests.test_normal_chinese_dialog_and_rejected_fabrications) ... gateway status=502 code=model_text elapsed_ms=19
+gateway status=502 code=model_text elapsed_ms=18
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=17
+gateway status=502 code=model_text elapsed_ms=15
+gateway status=502 code=model_text elapsed_ms=15
+gateway status=502 code=model_text elapsed_ms=18
+ok
+test_progress_questions_cannot_smuggle_settlement_claims (gateway.test_app.GatewayTests.test_progress_questions_cannot_smuggle_settlement_claims) ... gateway status=502 code=model_text elapsed_ms=17
+gateway status=502 code=model_text elapsed_ms=15
+gateway status=502 code=model_text elapsed_ms=12
+gateway status=502 code=model_text elapsed_ms=13
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=12
+gateway status=502 code=model_text elapsed_ms=13
+gateway status=502 code=model_text elapsed_ms=14
+gateway status=502 code=model_text elapsed_ms=11
+ok
+test_social_bounds_and_quota_isolation (gateway.test_app.GatewayTests.test_social_bounds_and_quota_isolation) ... gateway status=502 code=model_format elapsed_ms=19
+gateway status=422 code=bad_request elapsed_ms=1
+gateway status=422 code=bad_request elapsed_ms=1
+gateway status=422 code=bad_request elapsed_ms=1
+gateway status=422 code=bad_request elapsed_ms=1
+gateway status=422 code=bad_request elapsed_ms=1
+ok
+test_timeout_and_unknown_usage_preserve_budget (gateway.test_app.GatewayTests.test_timeout_and_unknown_usage_preserve_budget) ... gateway status=504 code=upstream_timeout elapsed_ms=10
+gateway status=502 code=upstream_http elapsed_ms=13
+gateway status=502 code=bad_usage elapsed_ms=13
+gateway status=502 code=bad_usage elapsed_ms=13
+gateway status=429 code=quota elapsed_ms=5
+ok
+test_uvicorn_loopback_mock (gateway.test_app.GatewayTests.test_uvicorn_loopback_mock) ... ok
+test_world_actor_and_account_concurrency (gateway.test_app.GatewayTests.test_world_actor_and_account_concurrency) ... ok
+test_budget_header (gateway.test_rc57.RCTests.test_budget_header) ... ok
+test_mixed_clue (gateway.test_rc57.RCTests.test_mixed_clue) ... ok
+test_private_pair (gateway.test_rc57.RCTests.test_private_pair) ... Certificate request self-signature ok
+subject=CN=localhost
+ok
+test_charged_error_and_duplicate (gateway.test_rc571.RC571.test_charged_error_and_duplicate) ... WARNING:  gateway status=502 code=model_action elapsed_ms=11
+WARNING:  gateway status=409 code=duplicate elapsed_ms=5
+ok
+test_concurrent_world_cap (gateway.test_rc571.RC571.test_concurrent_world_cap) ... WARNING:  gateway status=409 code=busy elapsed_ms=0
+ok
+test_malformed_requests_are_throttled_without_charges (gateway.test_rc571.RC571.test_malformed_requests_are_throttled_without_charges) ... WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=429 code=upstream_rate elapsed_ms=0
+ok
+test_mixed (gateway.test_rc571.RC571.test_mixed) ... WARNING:  gateway status=502 code=model_text elapsed_ms=13
+ok
+test_negative_witness (gateway.test_rc571.RC571.test_negative_witness) ... WARNING:  gateway status=502 code=model_text elapsed_ms=13
+ok
+test_owner_credential_loading (gateway.test_rc571.RC571.test_owner_credential_loading) ... ok
+test_owner_files (gateway.test_rc571.RC571.test_owner_files) ... ok
+test_qualified_memory (gateway.test_rc571.RC571.test_qualified_memory) ... ok
+test_repeat (gateway.test_rc571.RC571.test_repeat) ... WARNING:  gateway status=502 code=model_text elapsed_ms=10
+ok
+test_research_memory (gateway.test_rc571.RC571.test_research_memory) ... WARNING:  gateway status=502 code=model_text elapsed_ms=13
+ok
+test_unsettled_restart (gateway.test_rc571.RC571.test_unsettled_restart) ... WARNING:  gateway status=409 code=duplicate elapsed_ms=3
+ok
+test_auth_budget_and_expiry (gateway.test_usb56.USBTests.test_auth_budget_and_expiry) ... /v1/status 200 session calls left 1
+/v1/plan 200 session calls left 0
+ok
+test_scoped_certificate (gateway.test_usb56.USBTests.test_scoped_certificate) ... Certificate request self-signature ok
+subject=CN=localhost
+ok
+test_decide_within_existing_protocol (gateway.check_phase40.CareerReview.test_decide_within_existing_protocol) ... ok
+test_no_mixed_authority (gateway.check_phase40.CareerReview.test_no_mixed_authority) ... ok
+test_shipments_and_negotiations_are_separate (gateway.check_phase40.CareerReview.test_shipments_and_negotiations_are_separate) ... ok
+test_keep_terms_and_roles (gateway.check_phase32.Negotiation.test_keep_terms_and_roles) ... ok
+test_reply_has_no_authority_to_invent_a_new_price (gateway.check_phase32.Negotiation.test_reply_has_no_authority_to_invent_a_new_price) ... ok
+test_speaking_to_player_is_separate (gateway.check_phase32.Negotiation.test_speaking_to_player_is_separate) ... ok
+test_ownership_and_zeroes (gateway.check_phase31.Phase31.test_ownership_and_zeroes) ... ok
+test_proposal_is_validated_without_rewriting (gateway.check_phase31.Phase31.test_proposal_is_validated_without_rewriting) ... ok
+test_shared_and_solo_choices_remain_distinct (gateway.check_phase31.Phase31.test_shared_and_solo_choices_remain_distinct) ... ok
+test_compatible_host_keeps_effort_precedence (gateway.check_phase231.Phase231.test_compatible_host_keeps_effort_precedence) ... ok
+test_official_default_and_explicit_dual_controls (gateway.check_phase231.Phase231.test_official_default_and_explicit_dual_controls) ... ok
+test_shared_task_preserves_choices_and_conditions (gateway.check_phase231.Phase231.test_shared_task_preserves_choices_and_conditions) ... WARNING:  gateway status=502 code=model_action elapsed_ms=14
+ok
+test_two_distinct_journeys_busy_before_charge (gateway.check_phase231.Phase231.test_two_distinct_journeys_busy_before_charge) ... WARNING:  gateway status=409 code=busy elapsed_ms=1
+WARNING:  gateway status=409 code=busy elapsed_ms=1
+ok
+test_invite_choice_and_refusal_are_preserved (gateway.check_phase23.Phase23.test_invite_choice_and_refusal_are_preserved) ... ok
+test_optional_fast_profile (gateway.check_phase23.Phase23.test_optional_fast_profile) ... ok
+test_redacted_failures_preserve_accounting (gateway.check_phase23.Phase23.test_redacted_failures_preserve_accounting) ... ok
+test_reject_service_overrides (gateway.check_phase23.Phase23.test_reject_service_overrides) ... ok
+test_standalone_tls_service (gateway.check_phase23.Phase23.test_standalone_tls_service) ... ok
+test_field_selection_or_decline (gateway.check_phase21.Decisions.test_field_selection_or_decline) ... WARNING:  gateway status=502 code=model_action elapsed_ms=13
+ok
+test_game_token_binds_model_and_ledger_rate (gateway.check_phase21.Decisions.test_game_token_binds_model_and_ledger_rate) ... ok
+test_invalid_model_profiles (gateway.check_phase21.Decisions.test_invalid_model_profiles) ... ok
+test_invalid_options_and_inputs_never_billed (gateway.check_phase21.Decisions.test_invalid_options_and_inputs_never_billed) ... WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+ok
+test_personal_dialogue_and_compatibility (gateway.check_phase21.Decisions.test_personal_dialogue_and_compatibility) ... ok
+test_timeout_not_mistaken_for_accepted_choice (gateway.check_phase21.Decisions.test_timeout_not_mistaken_for_accepted_choice) ... WARNING:  gateway status=504 code=upstream_timeout elapsed_ms=10
+ok
+test_forged_actor_or_plan_never_billed (gateway.check_phase20.Journeys.test_forged_actor_or_plan_never_billed) ... WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=1
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+WARNING:  gateway status=422 code=bad_request elapsed_ms=0
+ok
+test_mock_public_bind_refused (gateway.check_phase20.Journeys.test_mock_public_bind_refused) ... ok
+test_no_secrets_or_config_injection (gateway.check_phase20.Journeys.test_no_secrets_or_config_injection) ... ok
+test_provider_fields_context_and_binding (gateway.check_phase20.Journeys.test_provider_fields_context_and_binding) ... ok
+test_tls_authenticated_loopback (gateway.check_phase20.Journeys.test_tls_authenticated_loopback) ... INFO:     Started server process [435]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  gateway status=401 code=auth elapsed_ms=0
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [435]
+ok
+test_unavailable_response_and_refusal (gateway.check_phase20.Journeys.test_unavailable_response_and_refusal) ... WARNING:  gateway status=502 code=model_action elapsed_ms=12
+ok
+----------------------------------------------------------------------
+Ran 69 tests in 22.401s
+OK
+GUEST_EXIT=0
+[   52.386707] reboot: Power down

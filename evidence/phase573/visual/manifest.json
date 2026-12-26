@@ -1,0 +1,153 @@
+{
+  "versions": [
+    "5.7.2",
+    "5.7.3"
+  ],
+  "source": "tools/bench573.gd",
+  "source_rate": 15,
+  "viewport": [
+    1280,
+    720
+  ],
+  "seconds_per_scene": 4,
+  "scenes": [
+    {
+      "key": "valley",
+      "name": "折枝驿",
+      "start": 0,
+      "motion_frames": 36,
+      "hold_frames": 24,
+      "hold_source": 35,
+      "sample": 15,
+      "originals": [
+        {
+          "source": "valley_15.jpg",
+          "filename": "valley-5.7.2.jpg",
+          "sha256": "e9bce92f49425be03c3c416bca66c1879cc82571cfa6309dd2c52cb83d3c58c0"
+        },
+        {
+          "source": "valley_15.jpg",
+          "filename": "valley-5.7.3.jpg",
+          "sha256": "fa6572ce69e17d005cb91b3d8eae5b53c37b824896b957c8c7ef34b853e66bcf"
+        }
+      ]
+    },
+    {
+      "key": "hall",
+      "name": "灯河镇",
+      "start": 4,
+      "motion_frames": 36,
+      "hold_frames": 24,
+      "hold_source": 35,
+      "sample": 15,
+      "originals": [
+        {
+          "source": "hall_15.jpg",
+          "filename": "hall-5.7.2.jpg",
+          "sha256": "37a379d81f8bf427a55af65745a2b6d38742bcb225482f2c8b09b142767ca75c"
+        },
+        {
+          "source": "hall_15.jpg",
+          "filename": "hall-5.7.3.jpg",
+          "sha256": "13d92a64a61e622f19f1c358a7796e82126d9596c55bde142687e01d974f50f4"
+        }
+      ]
+    },
+    {
+      "key": "forest",
+      "name": "鸣铃林",
+      "start": 8,
+      "motion_frames": 36,
+      "hold_frames": 24,
+      "hold_source": 35,
+      "sample": 15,
+      "originals": [
+        {
+          "source": "forest_15.jpg",
+          "filename": "forest-5.7.2.jpg",
+          "sha256": "643fa67d9153eb5fe2a601da76b3c7bf9516e1f53424883a4c8a5b8eff554ed1"
+        },
+        {
+          "source": "forest_15.jpg",
+          "filename": "forest-5.7.3.jpg",
+          "sha256": "7b8966d31b3aa45b8364e1be04d72da41d3e8cfd5e982ce655cdc7d262cd1496"
+        }
+      ]
+    },
+    {
+      "key": "sea",
+      "name": "潮织遗庭",
+      "start": 12,
+      "motion_frames": 0,
+      "hold_frames": 60,
+      "hold_source": 0,
+      "sample": 0,
+      "originals": [
+        {
+          "source": "sea_00.jpg",
+          "filename": "sea-5.7.2.jpg",
+          "sha256": "764a84e2c31843a2fd82d159ff25d1717134c7cb55b097ac6ef89f6994b0a63f"
+        },
+        {
+          "source": "sea_00.jpg",
+          "filename": "sea-5.7.3.jpg",
+          "sha256": "cb52d83caef550754fcc4c17a30bf4d73fb3c96d015854d371fad32caf277d03"
+        }
+      ],
+      "note": "两版的第二帧均已回到驿站，海景只展示第一帧。"
+    },
+    {
+      "key": "pause",
+      "name": "旅途暂停",
+      "start": 16,
+      "motion_frames": 36,
+      "hold_frames": 24,
+      "hold_source": 35,
+      "sample": 15,
+      "originals": [
+        {
+          "source": "pause_15.jpg",
+          "filename": "pause-5.7.2.jpg",
+          "sha256": "a4d154b056f0f2f57e116cacf91b9d0cc1a61fadedc3eef3e19053ae8a873547"
+        },
+        {
+          "source": "pause_15.jpg",
+          "filename": "pause-5.7.3.jpg",
+          "sha256": "7429808a301bf876215720c79913932ff981df029fb50ac802468d1548c249f6"
+        }
+      ]
+    }
+  ],
+  "video": {
+    "filename": "mountain-traveler-573.mp4",
+    "stream": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 2656,
+      "height": 912,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "15/1",
+      "duration": "20.000000",
+      "nb_frames": "300"
+    },
+    "bytes": 3522306,
+    "sha256": "b8080de7afe877e35522bbe38d38df003dfeb70ced27a254d05bae2ea315f364"
+  },
+  "fixture": {
+    "filename": "fx-snow.png",
+    "originals": [
+      {
+        "source": "base.png",
+        "filename": "fx-snow-5.7.2.png",
+        "sha256": "f301461dd12bd7a58124c9c1304eee0da58712aaa09655d9432ec9c5239974b0"
+      },
+      {
+        "source": "candidate.png",
+        "filename": "fx-snow-5.7.3.png",
+        "sha256": "a428e6270e781d04fe0d148519772d56fb8a4e18e0371b11e6ab672989c4babb"
+      }
+    ],
+    "description": "测试布景，隐藏界面并固定施法与预警时刻。",
+    "in_movie": false
+  }
+}

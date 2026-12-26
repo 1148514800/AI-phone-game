@@ -69,5 +69,9 @@ func run():
 	app.music.stop()
 	app.breeze.stop()
 	app.free()
-	await create_timer(.45).timeout
+	# --fixed-fps runs timers faster than the audio mixer. Drain on wall time.
+	var cleanup=Time.get_ticks_msec()+900
+	while Time.get_ticks_msec()<cleanup:
+		OS.delay_msec(10)
+		await process_frame
 	quit()

@@ -1,0 +1,151 @@
+Phase 5.7.3 | AI offline comparison on Windows | Godot 4.5.1 | 2026-12-26
+Baseline 55e050c, separate project tree. Both runs use game/tests/ai573.gd from this revision.
+Run godot --headless --path <tree>/game --script <absolute path to ai573.gd>
+All model replies and usage below are synthetic. The new suite intercepts POST calls in-process.
+No provider credentials, external model, live charges or Android runtime were used.
+
+The 5.7.2 recording has five facts_changed outcomes (two chat, three field), one model_format
+and one expired field proposal at 6054 ms. It lacks exact field deltas. The following tests
+reproduce failure mechanisms under controlled conditions, not the original live session.
+
+One repeated message while the first chat is still in flight went from two submissions to one.
+Distinct follow-ups wait for the previous turn. The same line for another actor is independent.
+At 0.5 game seconds before an island economic shift the old planner submitted one request which
+the normal validation path rejected after the shift. The new 1.5 game second exclusion applies
+only to automatic island tool plans. There is no reservation, replay, or world pause. A new plan
+can be sent after the shift if still eligible. In the meantime local rules may act. Conversations
+and offers are unaffected. Field TTL and the 500 ms validation window are unchanged.
+
+The fresh plan body fell from 4630 to 4525 UTF-8 bytes. Only protocol fields and exact duplicates
+are removed from model messages. The original state is used for validation. Bytes and isolated
+call counts do not predict exact token savings, acceptance rates or actual provider billing.
+The device meter now binds pricing and model to the original reservation, rejects impossible
+counter combinations, and closes timed-out verification while retaining uncertain charges.
+
+Baseline against new assertions (nonzero exit expected)
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS first chat dispatched
+FAIL same active turn not queued twice
+Repeated tap POSTs=2 ledger calls=2
+FAIL one paid turn for a double tap
+PASS distinct actors can ask the same thing
+FAIL second lane rejects duplicate but permits follow-up
+FAIL follow-up uses the committed turn
+PASS two cancellations retain debit and ignore stale callback
+Pre-shift POSTs=1 ledger calls=1
+FAIL avoid a paid request just before the shift
+PASS the displaced plan would fail the existing live facts check
+Pre-shift actual result=facts_changed
+PASS fresh shore planning remains available
+Fresh plan request bytes=4630
+PASS local snapshot retains revisions and purpose
+FAIL wire omits control fields and preserves tools and limits
+PASS fresh contract is valid
+PASS later stock change still blocks action and settles receipt
+PASS time-sensitive invitation still sent near a shift
+PASS manual chat remains available near a shift
+PASS reserve at configured rates
+FAIL price and model bound once to original dispatch
+FAIL inconsistent ledger blocked spent
+FAIL inconsistent ledger blocked prompt
+FAIL inconsistent ledger blocked completion
+FAIL inconsistent ledger blocked inflight
+PASS synthetic connection probe
+FAIL unrelated cancellation cannot interrupt probe
+PASS independent timeout probe
+FAIL failed probe is closed with durable uncertain debit
+AI573 checks=26 failures=13
+
+Candidate
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS first chat dispatched
+PASS same active turn not queued twice
+Repeated tap POSTs=1 ledger calls=1
+PASS one paid turn for a double tap
+PASS distinct actors can ask the same thing
+PASS second lane rejects duplicate but permits follow-up
+PASS follow-up uses the committed turn
+PASS two cancellations retain debit and ignore stale callback
+Pre-shift POSTs=0 ledger calls=0
+PASS avoid a paid request just before the shift
+PASS the displaced plan would fail the existing live facts check
+PASS fresh shore planning remains available
+Fresh plan request bytes=4525
+PASS local snapshot retains revisions and purpose
+PASS wire omits control fields and preserves tools and limits
+PASS fresh contract is valid
+PASS later stock change still blocks action and settles receipt
+PASS time-sensitive invitation still sent near a shift
+PASS manual chat remains available near a shift
+PASS reserve at configured rates
+PASS price and model bound once to original dispatch
+PASS inconsistent ledger blocked spent
+PASS inconsistent ledger blocked prompt
+PASS inconsistent ledger blocked completion
+PASS inconsistent ledger blocked inflight
+PASS synthetic connection probe
+PASS unrelated cancellation cannot interrupt probe
+PASS independent timeout probe
+PASS failed probe is closed with durable uncertain debit
+AI573 checks=26 failures=0
+
+Existing Godot suites, exit status shown after each
+DIRECT572 checks=39 failures=0
+EXIT-direct572 0
+direct_prompt_test checks=78 failures=0
+EXIT-direct_prompt_test 0
+DISPATCH231 pass=27 fail=0
+EXIT-dispatch231_test 0
+FACTS31 pass=56 fail=0
+EXIT-facts31_test 0
+
+Offline Python / Godot comparison
+PASS 12 recorded phase55/cloud-pairs.txt contexts plus two equal/distinct goal and tide rumor cases
+PASS unchanged validation inputs, normalized Godot and gateway parity, reversible removal of duplicate facts
+Godot messages content for 12 archived contexts, UTF-8 bytes before 51984, after 50818
+Phase 5.7.2 | Offline prompt and response comparison
+Run from the repository root with gateway/requirements.txt installed.
+python -B tools/prompt_compare572.py --write-report
+Use --godot PATH to override Godot discovery.
+Python 3.13.13 | Godot 4.5.1-stable (official)
+Reference gateway/app.py messages and parse_choice | Candidate game/direct_prompt.gd build and parse
+Compared message roles and prose verbatim, decoded embedded JSON, sorted object keys, and normalized equal numbers.
+PASS 24 prompt pairs | phase53/54 snapshots 16 | additional contexts 8
+PASS 1198 replies | proposals and field mutations 293 | clue pairs 900 | scene facts 5
+Reference outcomes | accepted 588 | model_action 4 | model_format 259 | model_text 347
+Mismatches 0 | Network calls 0
+SHA-256 of matching normalized results with case labels bee2f0ededa537bdd466a2040395ef60bb06d06b9d4b36068d195b69573731dc
+
+Unmodified 5.7.2 local TLS harness run against candidate scripts
+Phase 5.7.2 | Synthetic offline HTTPS integration | Desktop Godot
+Synthetic requests and responses only. No external API, Android device or real credentials.
+A temporary localhost certificate is valid for 30 minutes. The OS trust store is unchanged.
+The positive cases use a test-only CA in make_http. Production scripts were copied unchanged.
+Reproduce with Python 3 + cryptography and python tools/transport572.py --godot <path>
+UTC 2026-12-26T14:17:49+00:00
+Godot 4.5.1-stable (official) / Windows
+PASS production TLS rejects untrusted localhost before HTTP
+PASS insufficient budget blocks even the connection test before POST
+PASS incorrect connection-test answer stays offline with usage settled
+PASS trusted full /chat/completions endpoint settles once with empty gateway state
+PASS reservation is durable before response
+PASS valid gameplay reply applied once, cache and reasoning counts verified, debit reconciled
+PASS redirect -> upstream_http (HTTP 302), paused with debit retained, no new dispatch
+PASS unauthorized -> upstream_auth (HTTP 401), paused with debit retained, no new dispatch
+PASS limited -> upstream_rate (HTTP 429), paused with debit retained, no new dispatch
+PASS dropped -> upstream_network (HTTP 0), paused with debit retained, no new dispatch
+PASS timeout -> timeout (HTTP 0), paused with debit retained, no new dispatch
+PASS bad_usage -> bad_usage (HTTP 200), paused with debit retained, no new dispatch
+PASS three malformed replies with valid usage settled and paused without applying actions
+PASS last call blocks peer and further requests, cumulative usage survives ledger reload
+PASS two parallel replies settled out of order on a shared ledger
+PASS pause allows accounting and defers application until resume, exactly once
+PASS a valid reply waiting past its real deadline during pause is billed but never applied
+PASS response from the previous journey cannot apply to a replacement with the same ID
+PASS cancel after server receipt discards late reply and retains debit
+Observed HTTP POST counts including the initial connection test
+untrusted=0 budget=0 success=2 redirect=2 unauthorized=2 limited=2 dropped=2 timeout=2 bad_usage=2 invalid=4 quota=2 cancel=2 parallel=3 pause=2 expired=2 world=2 bad_probe=1
+PASS server observed only the expected POSTs, no HTTP redirect target, GET or replay
+PASS synthetic authorization header, JSON body without bearer, model, roles and output limits

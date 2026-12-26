@@ -1,0 +1,168 @@
+{
+  "calls": {
+    "count": 66,
+    "ok": 58,
+    "ratio": 0.8787878787878788,
+    "median": 938.5,
+    "p95": 3774,
+    "max": 5222,
+    "reasons": {
+      "ok": 58,
+      "facts_changed": 2,
+      "model_format": 1,
+      "invalid_action": 5
+    },
+    "actors": {
+      "wu": 10,
+      "mi": 4,
+      "xia": 2,
+      "lian": 8,
+      "wan": 12,
+      "shi": 10,
+      "yan": 5,
+      "xiu": 8,
+      "tao": 7
+    },
+    "kinds": {
+      "field": 53,
+      "chat": 10,
+      "plan": 3
+    },
+    "usage": {
+      "calls": 67,
+      "completion": 2567,
+      "prompt": 98292,
+      "spent": 103426,
+      "uncertain": 0
+    }
+  },
+  "paired_window_ms": 1845015,
+  "previous": {
+    "count": 33,
+    "ok": 26,
+    "ratio": 0.7878787878787878,
+    "median": 1180,
+    "p95": 4767,
+    "max": 6054,
+    "reasons": {
+      "ok": 26,
+      "facts_changed": 5,
+      "model_format": 1,
+      "expired": 1
+    },
+    "actors": {
+      "tao": 4,
+      "shi": 6,
+      "xia": 1,
+      "lian": 6,
+      "mi": 3,
+      "yan": 6,
+      "wu": 2,
+      "wan": 4,
+      "xiu": 1
+    },
+    "kinds": {
+      "field": 25,
+      "chat": 5,
+      "plan": 3
+    },
+    "usage": {
+      "calls": 34,
+      "completion": 1305,
+      "prompt": 46055,
+      "spent": 48665,
+      "uncertain": 0
+    }
+  },
+  "first_window": {
+    "count": 32,
+    "ok": 27,
+    "ratio": 0.84375,
+    "median": 895.5,
+    "p95": 4900,
+    "max": 5222,
+    "reasons": {
+      "ok": 27,
+      "facts_changed": 1,
+      "model_format": 1,
+      "invalid_action": 3
+    },
+    "actors": {
+      "wu": 4,
+      "mi": 3,
+      "xia": 1,
+      "lian": 5,
+      "wan": 8,
+      "shi": 4,
+      "yan": 3,
+      "xiu": 3,
+      "tao": 1
+    },
+    "kinds": {
+      "field": 26,
+      "chat": 5,
+      "plan": 1
+    },
+    "usage": {
+      "calls": 33,
+      "completion": 1369,
+      "prompt": 45295,
+      "spent": 48033,
+      "uncertain": 0
+    }
+  },
+  "fps": 29.996721311475408,
+  "frames_over_50ms": 58,
+  "p95_minutes": [
+    33.353,
+    33.367,
+    34.714,
+    33.362
+  ],
+  "p99_minutes": [
+    33.395,
+    33.562,
+    48.309,
+    33.506
+  ],
+  "max_minutes": [
+    33.741,
+    41.424,
+    92.668,
+    33.992
+  ],
+  "heap_minutes": [
+    115823071,
+    125247782,
+    125996344,
+    125939928
+  ],
+  "nodes_minutes": [
+    16,
+    18,
+    20,
+    18
+  ],
+  "fps_minutes": [
+    29.9371589546192,
+    30.0002965029304,
+    30.0004115056444,
+    30.0003085031724
+  ],
+  "areas": {
+    "折枝驿": 0,
+    "垂藤溪谷": 80125,
+    "响石支渠": 270290,
+    "松风台地": 420393,
+    "雪线遗址": 520468,
+    "东行山道": 830725,
+    "灯河镇": 850758,
+    "鸣铃林": 920824,
+    "沉钟地宫": 1110927,
+    "灯河栈桥": 1361158,
+    "白帆渡": 1371158,
+    "月盐浅洲": 1401191,
+    "潮织遗庭": 1431224,
+    "沉书礁": 1511323
+  }
+}

@@ -1,0 +1,32 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS ignore out-of-order and malformed quota
+PASS show zero remaining
+PASS valid encounter rill
+rill power=0 hp=405 seconds=11.63 pulses=3 early_breaks=2 low_hp=100 remaining=0
+PASS two shifts and clear rill power=0
+PASS valid encounter rill
+rill power=1 hp=405 seconds=9.67 pulses=3 early_breaks=2 low_hp=100 remaining=0
+PASS two shifts and clear rill power=1
+PASS valid encounter rill
+rill power=3 hp=405 seconds=9.0 pulses=3 early_breaks=2 low_hp=100 remaining=0
+PASS two shifts and clear rill power=3
+PASS valid encounter chime
+chime power=0 hp=465 seconds=19.3 pulses=5 early_breaks=0 low_hp=63 remaining=0
+PASS two shifts and clear chime power=0
+PASS valid encounter chime
+chime power=1 hp=465 seconds=17.77 pulses=5 early_breaks=0 low_hp=75 remaining=0
+PASS two shifts and clear chime power=1
+PASS valid encounter chime
+chime power=3 hp=465 seconds=15.13 pulses=5 early_breaks=0 low_hp=80 remaining=0
+PASS two shifts and clear chime power=3
+PASS valid encounter foam
+foam power=0 hp=465 seconds=25.0 pulses=6 early_breaks=0 low_hp=12 remaining=0
+PASS two shifts and clear foam power=0
+PASS valid encounter foam
+foam power=1 hp=465 seconds=24.33 pulses=6 early_breaks=0 low_hp=20 remaining=0
+PASS two shifts and clear foam power=1
+PASS valid encounter foam
+foam power=3 hp=465 seconds=18.87 pulses=5 early_breaks=0 low_hp=42 remaining=0
+PASS two shifts and clear foam power=3
+BALANCE57 failures=0

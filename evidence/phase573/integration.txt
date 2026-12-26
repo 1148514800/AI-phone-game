@@ -1,0 +1,17 @@
+Phase 5.7.3 | Windows integration | 2026-12-26 UTC
+Godot 4.5.1.stable.official.f62fdbde1 headless | Python 3.13.13 | tmp/gateway/.venv
+All eight runs used synthetic fixtures. No live model, provider credentials, external API or paid requests.
+HTTP and HTTPS traffic stayed on 127.0.0.1. Per-test storage was isolated. All exits were 0.
+
+PASS game/tests/network_test.gd          44 checks, 350 ms mock delay, timeout with movement and save in 7541 ms
+PASS game/tests/network_test.gd -- slow  44 checks, 1040 ms mock delay, timeout with movement and save in 7539 ms
+     Both runs verified pause/resume, cancellation and busy handling, stale responses and local actions.
+     Each started four temporary Uvicorn mock endpoints and verified shutdown.
+PASS tools/rc571.gd                      6 checks, fixture evidence/phase52/harbor51.sav
+PASS game/tests/direct572.gd             39 checks
+PASS game/tests/direct_prompt_test.gd    78 checks
+PASS game/tests/ai573.gd                 26 checks, intercepted double tap 1 POST, pre-shift 0 POSTs
+PASS tools/transport572.py               21 checks, 32 expected loopback POSTs, no redirect follow or replay
+     Temporary local CA only. The venv used cryptography 45.0.7 from its local base Python installation.
+PASS tools/prompt_compare572.py          24 prompt pairs, 1198 replies, 0 mismatches, 0 network calls
+     Normalized results SHA-256 bee2f0ededa537bdd466a2040395ef60bb06d06b9d4b36068d195b69573731dc

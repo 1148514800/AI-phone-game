@@ -1,0 +1,209 @@
+Phase 5.7.3 | Simulation, collision and save readback
+Windows x86_64, Godot 4.5.1.stable.official.f62fdbde1, headless, local storage
+Use Godot --headless --path game --script <absolute path to tools/simulation573.gd>
+Run against imported 55e050c and a copy with the seven files below replaced.
+The test uses a fresh isolated user directory for each scenario. No live player data or network.
+A separate run against the integrated working tree also matched all four hashes and passed.
+AB, BA, AB on the same machine. Time.get_ticks_usec measures elapsed work including I/O waits.
+The first baseline run was slower than the others. All six runs are included below.
+Per-run percentiles use nearest rank. The table gives the median of the three values per build.
+
+The fixed fresh world uses ID 573057305730573057305730.
+idle runs 30 seconds at 60 Hz, starting at the inn with all residents.
+battle runs 30 seconds at 60 Hz at the valve with a companion, six extra durable enemies
+including an elite, local Expedition.tick and scripted melee and spell input. Health and energy
+are topped up on both builds so that the encounter lasts for the entire measurement.
+world runs 300 seconds at 10 Hz with autonomous work, contracts and two currency ledgers.
+Every save remains synchronous. with_save counts ticks advancing the generation number.
+save times 50 separate full writes and checksummed readbacks of the final 222756-byte world.
+step_cached_x1000 and visible_x1000 measure batches of 1000 calls. The first path lookup
+can fill the cache. nearby_x100 covers 100 full location queries. terrain measures Valley.new().
+Timings measure this isolated workload. Frame rendering and model latency are out of scope.
+
+All six runs had identical SHA-256 hashes for the three serialized worlds and for terrain.
+Generation retention, rejection of invalid state, storage failure rollback, reward replay,
+checksum damage recovery, financial balance and ice bridge path invalidation all passed.
+Each 55e050c run returns 1 solely for the new long-step collision assertion. At wall (43,7)
+a 1.20-tile step moved from x=42.34 to x=43.54. The fixed version stops at x=42.34.
+Every candidate run returns 0.
+
+Median of three runs in microseconds, including save cost in "ticks".
+Test                     baseline p50   current   change  baseline p95   current   change
+terrain                         90851     73566   -19.0%       111255     76471   -31.3%
+idle ticks                        267       208   -22.1%          549       474   -13.7%
+idle exclude_save                 266       206   -22.6%          473       442    -6.6%
+idle with_save                   4140      3112   -24.8%         7943      6643   -16.4%
+battle ticks                      487       287   -41.1%         1018       585   -42.5%
+battle exclude_save               484       285   -41.1%          910       522   -42.6%
+battle with_save                 4547      3350   -26.3%         7881      5796   -26.5%
+world ticks                       362       255   -29.6%         6456      4412   -31.7%
+world exclude_save                346       244   -29.5%          730       539   -26.2%
+world with_save                  6538      4543   -30.5%        10266      5885   -42.7%
+save                             8600      6145   -28.5%        11933      7109   -40.4%
+nearby_x100                      4327      4210    -2.7%         7202      4471   -37.9%
+step_cached_x1000                1197       377   -68.5%         2077       474   -77.2%
+visible_x1000                    6605      3417   -48.3%         8345      3585   -57.0%
+
+Candidate SHA-256
+f4508414bfbe9de67716b0286345c2e4659ed317e2dc2282a02913ea383da013  game/boss.gd
+de8913a10b9093a6fb7c7827d76c2b64ad7fc06fe4c51c4f5e74cf354036ca69  game/combat.gd
+317c0667386a56f244d0fe7bb6e7fdd8f14cfcd90418dda78b5a88430cdb524e  game/expedition.gd
+628c5b4c5f32f338f57b43c867ca87ed16ec8a39aaa5114520fa4430d0921191  game/guild.gd
+849a706a18ab00b2f1eb8b1fe99cacd42af6f9c202d9ef033b53201feec101d4  game/tales.gd
+eb0a59f341af53331c9826e027bf67168610a3345a3b10dbb159a5976b0cfa65  game/valley.gd
+6c88443d9b629081f147fe9c9b77d76b012d716ddea0058f78a033b19fc508ec  game/vault.gd
+1085fe2dacaef18e698faeaea2e9cde2b49ae2411178415a24e0f8109772132c  tools/simulation573.gd
+
+Additional candidate regressions using --headless --path game --script res://tests/<name>.gd
+terrain30 exit=0 errors=0 end=terrain30 · 32 eastern points, 23 legacy points · 0 failures
+vault_test exit=0 errors=0 end=PASS recovery, write rollback, proximity, exchange and replay
+combat_test exit=0 errors=0 end=COMBAT pass=37 fail=0
+boss_test exit=0 errors=0 end=BOSS pass=78 fail=0
+guild_test exit=0 errors=0 end=GUILD pass=43 fail=0
+expedition_test exit=0 errors=0 end=TOTAL pass=97 fail=0
+party23_test exit=0 errors=0 end=PARTY23 pass=92 fail=0
+supply40_test exit=0 errors=0 end=SUPPLY40 checks=37 failed=0
+society40_test exit=0 errors=0 end=PASS society40 checks=53 errors=0
+tales32_test exit=0 errors=0 end=PASS tales32 checks=43 failed=0
+chapter_test exit=0 errors=0 end=CHAPTER pass=84 fail=0
+reach30_test exit=0 errors=0 end=REACH30 pass=65 fail=0
+sea50_test exit=0 errors=0 end=SEA50 failures=0
+slot_test exit=0 errors=0 end=SLOT failures=0
+tools/interruption.py with local paths for engine and isolated project
+PASS restart after forced termination
+
+Raw simulation runs
+pair-1-base
+terrain n=6 mean_us=98687.5 p50=93864 p95=118967 p99=118967 max=118967
+idle sim_s=30.00 wall_ms=707.08 shifts=0 visits=7 spells=0 mobs=24 bytes=75280 hash=7eef3bf65e1750508ee0ca51b85ae001fae8a466fd490f9ff3f47f7b28cb5d4d
+idle ticks n=1800 mean_us=391.1 p50=266 p95=667 p99=3961 max=8168
+idle exclude_save n=1773 mean_us=320.5 p50=265 p95=624 p99=905 max=1802
+idle with_save n=27 mean_us=5027.9 p50=4663 p95=8087 p99=8168 max=8168
+battle sim_s=30.00 wall_ms=1719.57 shifts=0 visits=7 spells=23 mobs=30 bytes=82952 hash=10fd3d0810903b899e88dbd5d6093ef751e54940ef81546d9a3bf66db548b430
+battle ticks n=1800 mean_us=952.0 p50=744 p95=1351 p99=8747 max=20426
+battle exclude_save n=1753 mean_us=749.0 p50=738 p95=1232 p99=1505 max=1928
+battle with_save n=47 mean_us=8522.4 p50=8434 p95=12548 p99=20426 max=20426
+world sim_s=300.00 wall_ms=4559.77 shifts=8 visits=65 spells=0 mobs=30 bytes=222756 hash=d800011b90b48a9b614d1cf529cb4e20fd4838e7ac0554dadbce7b011d616842
+world ticks n=3000 mean_us=1516.4 p50=525 p95=10038 p99=15146 max=30351
+world exclude_save n=2723 mean_us=550.0 p50=487 p95=1114 p99=1531 max=2473
+world with_save n=277 mean_us=11016.2 p50=10467 p95=17183 p99=21857 max=30351
+save n=50 mean_us=14510.8 p50=12627 p95=24101 p99=29682 max=29682
+nearby_x100 n=50 mean_us=5425.3 p50=4404 p95=7985 p99=8293 max=8293
+step_cached_x1000 n=50 mean_us=1591.6 p50=1261 p95=2452 p99=2554 max=2554
+visible_x1000 n=50 mean_us=8314.0 p50=7497 p95=11510 p99=11639 max=11639
+terrain_hash=50b49d66a0ad34b2f72530955c7e110a3f40755966fc6e59dbad8bb61af00f37
+wall=(43, 7) start=(42.34, 7.0) end=(43.54, 7.0)
+FAIL single-cell wall stops a 1.2-tile dash
+SIM573 errors=1
+
+pair-2-current
+terrain n=6 mean_us=74133.2 p50=73566 p95=76471 p99=76471 max=76471
+idle sim_s=30.00 wall_ms=535.23 shifts=0 visits=7 spells=0 mobs=24 bytes=75280 hash=7eef3bf65e1750508ee0ca51b85ae001fae8a466fd490f9ff3f47f7b28cb5d4d
+idle ticks n=1800 mean_us=295.5 p50=211 p95=480 p99=3318 max=7301
+idle exclude_save n=1773 mean_us=238.2 p50=210 p95=442 p99=597 max=974
+idle with_save n=27 mean_us=4062.8 p50=3647 p95=7224 p99=7301 max=7301
+battle sim_s=30.00 wall_ms=741.31 shifts=0 visits=7 spells=23 mobs=30 bytes=82952 hash=10fd3d0810903b899e88dbd5d6093ef751e54940ef81546d9a3bf66db548b430
+battle ticks n=1800 mean_us=410.0 p50=293 p95=591 p99=3773 max=7746
+battle exclude_save n=1753 mean_us=317.3 p50=291 p95=522 p99=698 max=992
+battle with_save n=47 mean_us=3866.2 p50=3686 p95=5672 p99=7746 max=7746
+world sim_s=300.00 wall_ms=2012.94 shifts=8 visits=65 spells=0 mobs=30 bytes=222756 hash=d800011b90b48a9b614d1cf529cb4e20fd4838e7ac0554dadbce7b011d616842
+world ticks n=3000 mean_us=669.4 p50=250 p95=4412 p99=5605 max=13712
+world exclude_save n=2723 mean_us=281.1 p50=240 p95=534 p99=770 max=1529
+world with_save n=277 mean_us=4485.7 p50=4543 p95=5885 p99=11260 max=13712
+save n=50 mean_us=6098.7 p50=5918 p95=7109 p99=9974 max=9974
+nearby_x100 n=50 mean_us=4288.8 p50=4197 p95=4451 p99=7630 max=7630
+step_cached_x1000 n=50 mean_us=408.9 p50=394 p95=474 p99=706 max=706
+visible_x1000 n=50 mean_us=3425.9 p50=3417 p95=3585 p99=3722 max=3722
+terrain_hash=50b49d66a0ad34b2f72530955c7e110a3f40755966fc6e59dbad8bb61af00f37
+wall=(43, 7) start=(42.34, 7.0) end=(42.34, 7.0)
+SIM573 errors=0
+
+pair-3-current
+terrain n=6 mean_us=72958.3 p50=73501 p95=74471 p99=74471 max=74471
+idle sim_s=30.00 wall_ms=440.75 shifts=0 visits=7 spells=0 mobs=24 bytes=75280 hash=7eef3bf65e1750508ee0ca51b85ae001fae8a466fd490f9ff3f47f7b28cb5d4d
+idle ticks n=1800 mean_us=243.7 p50=187 p95=297 p99=2662 max=6138
+idle exclude_save n=1773 mean_us=200.8 p50=187 p95=283 p99=357 max=848
+idle with_save n=27 mean_us=3061.6 p50=2863 p95=5371 p99=6138 max=6138
+battle sim_s=30.00 wall_ms=691.27 shifts=0 visits=7 spells=23 mobs=30 bytes=82952 hash=10fd3d0810903b899e88dbd5d6093ef751e54940ef81546d9a3bf66db548b430
+battle ticks n=1800 mean_us=382.5 p50=274 p95=569 p99=3274 max=11631
+battle exclude_save n=1753 mean_us=299.8 p50=272 p95=508 p99=665 max=1075
+battle with_save n=47 mean_us=3470.2 p50=3118 p95=5796 p99=11631 max=11631
+world sim_s=300.00 wall_ms=2020.16 shifts=8 visits=65 spells=0 mobs=30 bytes=222756 hash=d800011b90b48a9b614d1cf529cb4e20fd4838e7ac0554dadbce7b011d616842
+world ticks n=3000 mean_us=671.9 p50=255 p95=4314 p99=5446 max=11236
+world exclude_save n=2723 mean_us=285.2 p50=244 p95=539 p99=735 max=1128
+world with_save n=277 mean_us=4473.8 p50=4446 p95=5799 p99=8789 max=11236
+save n=50 mean_us=6045.8 p50=6145 p95=6539 p99=6677 max=6677
+nearby_x100 n=50 mean_us=4240.6 p50=4210 p95=4471 p99=4518 max=4518
+step_cached_x1000 n=50 mean_us=384.0 p50=375 p95=425 p99=694 max=694
+visible_x1000 n=50 mean_us=3400.1 p50=3388 p95=3533 p99=3552 max=3552
+terrain_hash=50b49d66a0ad34b2f72530955c7e110a3f40755966fc6e59dbad8bb61af00f37
+wall=(43, 7) start=(42.34, 7.0) end=(42.34, 7.0)
+SIM573 errors=0
+
+pair-4-base
+terrain n=6 mean_us=94247.0 p50=90851 p95=111255 p99=111255 max=111255
+idle sim_s=30.00 wall_ms=642.07 shifts=0 visits=7 spells=0 mobs=24 bytes=75280 hash=7eef3bf65e1750508ee0ca51b85ae001fae8a466fd490f9ff3f47f7b28cb5d4d
+idle ticks n=1800 mean_us=355.3 p50=269 p95=480 p99=3866 max=8540
+idle exclude_save n=1773 mean_us=293.8 p50=268 p95=469 p99=529 max=856
+idle with_save n=27 mean_us=4393.6 p50=4140 p95=7552 p99=8540 max=8540
+battle sim_s=30.00 wall_ms=1194.73 shifts=0 visits=7 spells=23 mobs=30 bytes=82952 hash=10fd3d0810903b899e88dbd5d6093ef751e54940ef81546d9a3bf66db548b430
+battle ticks n=1800 mean_us=661.9 p50=487 p95=1018 p99=4696 max=9838
+battle exclude_save n=1753 mean_us=547.6 p50=484 p95=910 p99=1101 max=1410
+battle with_save n=47 mean_us=4927.8 p50=4438 p95=7881 p99=9838 max=9838
+world sim_s=300.00 wall_ms=2929.02 shifts=8 visits=65 spells=0 mobs=30 bytes=222756 hash=d800011b90b48a9b614d1cf529cb4e20fd4838e7ac0554dadbce7b011d616842
+world ticks n=3000 mean_us=974.4 p50=362 p95=6456 p99=8084 max=15809
+world exclude_save n=2723 mean_us=402.2 p50=346 p95=730 p99=1011 max=1523
+world with_save n=277 mean_us=6599.3 p50=6538 p95=8785 p99=14264 max=15809
+save n=50 mean_us=8185.3 p50=8073 p95=9052 p99=10909 max=10909
+nearby_x100 n=50 mean_us=4313.7 p50=4250 p95=4642 p99=4897 max=4897
+step_cached_x1000 n=50 mean_us=1245.3 p50=1195 p95=1471 p99=2331 max=2331
+visible_x1000 n=50 mean_us=6672.4 p50=6506 p95=7246 p99=10643 max=10643
+terrain_hash=50b49d66a0ad34b2f72530955c7e110a3f40755966fc6e59dbad8bb61af00f37
+wall=(43, 7) start=(42.34, 7.0) end=(43.54, 7.0)
+FAIL single-cell wall stops a 1.2-tile dash
+SIM573 errors=1
+
+pair-5-base
+terrain n=6 mean_us=90017.3 p50=88598 p95=95664 p99=95664 max=95664
+idle sim_s=30.00 wall_ms=650.09 shifts=0 visits=7 spells=0 mobs=24 bytes=75280 hash=7eef3bf65e1750508ee0ca51b85ae001fae8a466fd490f9ff3f47f7b28cb5d4d
+idle ticks n=1800 mean_us=359.7 p50=267 p95=549 p99=3767 max=9284
+idle exclude_save n=1773 mean_us=298.8 p50=266 p95=473 p99=628 max=1187
+idle with_save n=27 mean_us=4357.6 p50=3951 p95=7943 p99=9284 max=9284
+battle sim_s=30.00 wall_ms=1117.73 shifts=0 visits=7 spells=23 mobs=30 bytes=82952 hash=10fd3d0810903b899e88dbd5d6093ef751e54940ef81546d9a3bf66db548b430
+battle ticks n=1800 mean_us=619.3 p50=471 p95=829 p99=4928 max=10381
+battle exclude_save n=1753 mean_us=503.8 p50=467 p95=752 p99=911 max=1363
+battle with_save n=47 mean_us=4928.6 p50=4547 p95=7213 p99=10381 max=10381
+world sim_s=300.00 wall_ms=2882.11 shifts=8 visits=65 spells=0 mobs=30 bytes=222756 hash=d800011b90b48a9b614d1cf529cb4e20fd4838e7ac0554dadbce7b011d616842
+world ticks n=3000 mean_us=958.8 p50=353 p95=6118 p99=8565 max=18056
+world exclude_save n=2723 mean_us=394.3 p50=335 p95=720 p99=1008 max=2457
+world with_save n=277 mean_us=6508.7 p50=6410 p95=10266 p99=16175 max=18056
+save n=50 mean_us=9031.5 p50=8600 p95=11933 p99=13165 max=13165
+nearby_x100 n=50 mean_us=4581.6 p50=4327 p95=7202 p99=7868 max=7868
+step_cached_x1000 n=50 mean_us=1283.5 p50=1197 p95=2077 p99=2398 max=2398
+visible_x1000 n=50 mean_us=6874.4 p50=6605 p95=8345 p99=11305 max=11305
+terrain_hash=50b49d66a0ad34b2f72530955c7e110a3f40755966fc6e59dbad8bb61af00f37
+wall=(43, 7) start=(42.34, 7.0) end=(43.54, 7.0)
+FAIL single-cell wall stops a 1.2-tile dash
+SIM573 errors=1
+
+pair-6-current
+terrain n=6 mean_us=76246.2 p50=75635 p95=81320 p99=81320 max=81320
+idle sim_s=30.00 wall_ms=525.64 shifts=0 visits=7 spells=0 mobs=24 bytes=75280 hash=7eef3bf65e1750508ee0ca51b85ae001fae8a466fd490f9ff3f47f7b28cb5d4d
+idle ticks n=1800 mean_us=290.4 p50=208 p95=474 p99=2942 max=6715
+idle exclude_save n=1773 mean_us=237.4 p50=206 p95=453 p99=543 max=807
+idle with_save n=27 mean_us=3772.3 p50=3112 p95=6643 p99=6715 max=6715
+battle sim_s=30.00 wall_ms=727.15 shifts=0 visits=7 spells=23 mobs=30 bytes=82952 hash=10fd3d0810903b899e88dbd5d6093ef751e54940ef81546d9a3bf66db548b430
+battle ticks n=1800 mean_us=402.4 p50=287 p95=585 p99=3478 max=8479
+battle exclude_save n=1753 mean_us=313.3 p50=285 p95=540 p99=677 max=917
+battle with_save n=47 mean_us=3725.9 p50=3350 p95=6473 p99=8479 max=8479
+world sim_s=300.00 wall_ms=2308.13 shifts=8 visits=65 spells=0 mobs=30 bytes=222756 hash=d800011b90b48a9b614d1cf529cb4e20fd4838e7ac0554dadbce7b011d616842
+world ticks n=3000 mean_us=767.5 p50=276 p95=4966 p99=6849 max=16643
+world exclude_save n=2723 mean_us=315.2 p50=264 p95=613 p99=899 max=1363
+world with_save n=277 mean_us=5213.9 p50=5169 p95=8219 p99=11301 max=16643
+save n=50 mean_us=6871.7 p50=6420 p95=9528 p99=12225 max=12225
+nearby_x100 n=50 mean_us=4632.9 p50=4337 p95=6760 p99=7893 max=7893
+step_cached_x1000 n=50 mean_us=415.5 p50=377 p95=803 p99=835 max=835
+visible_x1000 n=50 mean_us=3579.8 p50=3467 p95=4522 p99=5126 max=5126
+terrain_hash=50b49d66a0ad34b2f72530955c7e110a3f40755966fc6e59dbad8bb61af00f37
+wall=(43, 7) start=(42.34, 7.0) end=(42.34, 7.0)
+SIM573 errors=0

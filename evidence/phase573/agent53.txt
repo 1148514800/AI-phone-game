@@ -1,0 +1,39 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS old snapshot upgraded
+PASS atomic rejection []
+PASS atomic rejection ["sell"]
+PASS atomic rejection ["study"]
+PASS atomic rejection ["salt", "salt"]
+PASS atomic rejection ["mint"]
+PASS atomic rejection ["salt", "sell", "rest", "north", "south", "feed"]
+PASS atomic rejection ["consult", "copy"]
+PASS independent tools
+PASS no replay
+PASS unknown tool in saves
+PASS physical harvest checkpoint
+PASS failed sale keeps salt and debits nothing
+failed step ["采盐 · 体力2，盐1包，4贝", "心愿 出海补贴家用 · 改道，运盐受阻，须有货且盐栈付得起。余4贝、盐1包、体力2 · 改道 · 运盐回款 0/1"]
+PASS failure wait
+PASS replan without invalid suffix
+replan { "goal": "找回失落的织谱", "steps": ["copy", "north", "rest", "study"] }
+PASS replacement installed
+PASS second plan completed, both ledgers
+PASS outcome reload
+PASS bounded request retries
+PASS expedition
+PASS invitation ahead of dock
+PASS question and consent are different
+PASS player refuses
+PASS cannot reuse offer
+PASS accept and track
+PASS joint discovery
+PASS ground chat in joint discovery
+PASS preserve hearsay source
+PASS verify observation
+PASS verify at actual site
+inland tools ["forage", "survey", "botany", "east_reed", "east_pump", "book_frost", "study_gale", "research_quake"]
+PASS mainland guild queue
+guild outcome { "version": 3, "goal": "采药后巡查", "mode": "", "todo": [], "past": ["已完成西桥药圃 · 1次返程", "已完成北门浅槽 · 2次返程", "心愿 采药后巡查 · 行程结束 · 阶段达成 · 公会交差 2/1"], "failed": 0, "completed": 1, "blocked": 0.0, "last": "survey", "step_at": 124.199999999997, "offers": 0, "invited": 0.0, "outing": "", "trail": "", "attempts": 0, "lessons": {  }, "cloud_errors": 0, "retry_at": 0.0, "started": 1, "source": "本地", "confirmed": true, "heard": {  } } ["equip_blade", "report", "sleep"]
+PASS completed both commissions
+AGENT53 failures=0

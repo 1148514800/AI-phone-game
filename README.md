@@ -1,5 +1,17 @@
 # 山外旅人 · 潮绫群岛
 
+Phase 5.7.3 · Android 横屏 · 2D 个人试玩版 · `codex/phase-5.7.3`
+
+[独立版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/134e21dcd70a03d7cbbde391be9ac03f44afa2f5/MountainTraveler-Phase5.7.3-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/134e21dcd70a03d7cbbde391be9ac03f44afa2f5/MountainTraveler-Phase5.7.3.apk) · [安装与连接](docs/quick573.md) · [签名和校验值](docs/android573.md)
+
+[20 秒画面对比](https://raw.githubusercontent.com/1148514800/AI-phone-game/codex/phase-5.7.3/evidence/phase573/visual/mountain-traveler-573.mp4) · [61 分钟真实直连实录](https://raw.githubusercontent.com/1148514800/AI-phone-game/172f75a51d54e76a4215d84e0e04d929cd10f1e6/Traveler-5.7.3-Direct.mp4) · [开发验收](docs/phase573-report.md) · [性能数据](docs/performance573.md) · [模型与费用](docs/models573.md) · [问题与回归](docs/bugs573.md)
+
+已有 5.7.2 请选同一包更新。遇到签名冲突时保留旧应用，选择独立版并排安装。两份应用的存档和用量各自独立。默认离线，可在暂停页选择伙伴连接、60 帧、30 帧或省电档。已验证桌面与 Android 模拟器，真机帧率、触控、温升和移动网络仍待验收。
+
+![鸣铃林优化前后](evidence/phase573/visual/03-forest.png)
+
+### 5.7.2 历史版本
+
 Phase 5.7.2 · 0.5.7.2 · Android 横屏 · 2D 个人试玩版 `codex/phase-5.7.2`
 
 [独立版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/82f3b292afa222921273bba5175af5d4c400b65a/MountainTraveler-Phase5.7.2-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/82f3b292afa222921273bba5175af5d4c400b65a/MountainTraveler-Phase5.7.2.apk) · [手机安装与连接](docs/quick572.md) · [30 分 45 秒直连实录](https://raw.githubusercontent.com/1148514800/AI-phone-game/412e1eda23842ee282e35777f5f2de846dd7424b/Traveler-5.7.2-Direct.mp4) · [实测与费用](docs/models572.md) · [开发与回归](docs/phase572-report.md)
