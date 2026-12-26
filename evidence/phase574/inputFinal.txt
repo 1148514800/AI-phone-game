@@ -1,0 +1,12 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+rate 60 state [10.0000000000001, (151.0, 120.75), 100, 0.08333333333333, 100.0, 6, 6]
+rate 30 state [10.0000000000001, (151.0, 120.75), 100, 0.08333333333333, 100.0, 6, 6]
+rate 120 state [10.0000000000001, (151.0, 120.75), 100, 0.08333333333333, 100.0, 6, 6]
+rate 10 state [10.0000000000001, (151.0, 120.75), 100, 0.08333333333333, 100.0, 6, 6]
+rate 5 state [10.0000000000001, (151.0, 120.75), 100, 0.08333333333333, 100.0, 6, 6]
+rate 4 state [10.0000000000001, (151.0, 120.75), 100, 0.08333333333333, 100.0, 6, 6]
+cycles=6 nodes=22 heap=148463854
+cycles=120 nodes=22 heap=148463854
+INPUT574 checks=236 failed=0

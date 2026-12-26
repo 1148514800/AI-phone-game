@@ -1,0 +1,88 @@
+Godot 4.5.1 Windows --headless, disposable copy, loopback mock only
+tools/check57.py --long, followed by tools/balance57.gd -- evidence/phase52/harbor51.sav
+ca706e81ba08dc971757640ea9843b8560cec5872376bf093eadf91c556ee1bd  tools/check57.py
+6256cc4ec4585198481c3247a6e421e4a014071ece308cfd47f7b896e85018f0  tools/verify.py
+a4926ce1365554ccf90b728e812c80286541df054df27b0efe4ca42f784e72a7  tools/balance57.gd
+527c181f9caa02b877a2b28cc31319f7a4136abec7989dfcf4d3507653fb6c6c  game/travel.gd
+dcfdbde37b9733b9eeaea6ab03685c5eb13a74dd3cee4fabe0220669b3e9fd27  game/expedition.gd
+6c88443d9b629081f147fe9c9b77d76b012d716ddea0058f78a033b19fc508ec  game/vault.gd
+check57 passed=44 exit=0, balance57 exit=0
+
+echo41_test-game PASS PASS echo41 checks=56 failed=0
+life41_test-game PASS PASS life41 checks=33 errors=0
+society40_test-game PASS PASS society40 checks=53 errors=0
+supply40_test-game PASS SUPPLY40 checks=37 failed=0
+vocation40_test-game PASS VOCATION40 pass=69 fail=0
+tales32_test-game PASS PASS tales32 checks=43 failed=0
+parley32_test-game PASS PARLEY32 pass=49 fail=0
+band32_test-game PASS BAND32 pass=49 fail=0
+study31_test-game PASS STUDY31 pass=57 fail=0
+elements31_test-game PASS ELEMENTS31 pass=54 fail=0
+apprentice31_test-game PASS APPRENTICE31 pass=49 fail=0
+facts31_test-game PASS FACTS31 pass=56 fail=0
+terrain30-game PASS terrain30 · 32 eastern points, 23 legacy points · 0 failures
+reach30_test-game PASS REACH30 pass=65 fail=0
+roam30_test-game PASS ROAM30 pass=42 fail=0
+relations231_test-game PASS RELATIONS231 pass=38 fail=0
+dispatch231_test-game PASS DISPATCH231 pass=27 fail=0
+party23_test-game PASS PARTY23 pass=92 fail=0
+phase23_test-game PASS PHASE23 pass=69 fail=0
+long_walk-game PASS PASS long route with supply stops
+phase22_test-game PASS PHASE22 pass=40 fail=0
+vault_test-game PASS PASS recovery, write rollback, proximity, exchange and replay
+expedition_test-game PASS TOTAL pass=97 fail=0
+combat_test-game PASS COMBAT pass=37 fail=0
+experience_test-game PASS EXPERIENCE pass=44 fail=0
+slot_test-game PASS SLOT failures=0
+guild_test-game PASS GUILD pass=43 fail=0
+chapter_test-game PASS CHAPTER pass=84 fail=0
+boss_test-game PASS BOSS pass=78 fail=0
+phase21_test-game PASS PHASE21 pass=39 fail=0
+network_test-game PASS Mock only, no live model. Failures: 0
+atlas_test-game PASS PASS Atlas navigation 20 passed 0 failed, graphics=false
+first42_test-game PASS FIRST42 failures=0
+sea50_test-game PASS SEA50 failures=0
+choices52-game PASS real_selected=0 distinct=4 moved_and_restored=4 teaching=3 deliveries=4
+shore52-game PASS SHORE52 failures=0
+social55_test-game PASS SOCIAL55 failures=0
+relics56_test-game PASS RELICS56 failures=0
+rc57-game PASS RC57 failures=0
+twins55-game PASS TWINS55 failures=0 real=false
+world55-game PASS WORLD50 failures=0
+bridge51-game PASS BRIDGE51 errors=0
+agent53-game PASS AGENT53 failures=0
+goals54-game PASS GOALS54 failures=0
+Failed []
+
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS ignore out-of-order and malformed quota
+PASS show zero remaining
+PASS valid encounter rill
+rill power=0 hp=405 seconds=11.63 pulses=3 early_breaks=2 low_hp=100 remaining=0
+PASS two shifts and clear rill power=0
+PASS valid encounter rill
+rill power=1 hp=405 seconds=9.67 pulses=3 early_breaks=2 low_hp=100 remaining=0
+PASS two shifts and clear rill power=1
+PASS valid encounter rill
+rill power=3 hp=405 seconds=9.0 pulses=3 early_breaks=2 low_hp=100 remaining=0
+PASS two shifts and clear rill power=3
+PASS valid encounter chime
+chime power=0 hp=465 seconds=19.3 pulses=5 early_breaks=0 low_hp=63 remaining=0
+PASS two shifts and clear chime power=0
+PASS valid encounter chime
+chime power=1 hp=465 seconds=17.77 pulses=5 early_breaks=0 low_hp=75 remaining=0
+PASS two shifts and clear chime power=1
+PASS valid encounter chime
+chime power=3 hp=465 seconds=15.13 pulses=5 early_breaks=0 low_hp=80 remaining=0
+PASS two shifts and clear chime power=3
+PASS valid encounter foam
+foam power=0 hp=465 seconds=25.0 pulses=6 early_breaks=0 low_hp=12 remaining=0
+PASS two shifts and clear foam power=0
+PASS valid encounter foam
+foam power=1 hp=465 seconds=24.33 pulses=6 early_breaks=0 low_hp=20 remaining=0
+PASS two shifts and clear foam power=1
+PASS valid encounter foam
+foam power=3 hp=465 seconds=18.87 pulses=5 early_breaks=0 low_hp=42 remaining=0
+PASS two shifts and clear foam power=3
+BALANCE57 failures=0

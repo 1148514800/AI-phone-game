@@ -1,0 +1,196 @@
+2026-12-26T23:53:33+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-26T23:54:26+08:00 frame-prior574 (768, 432) raw_sha256 ab5c69740c43c57ff5f2dbf6090b2d6131c8a31ea4d989aa4692086f35cf4ab6
+2026-12-26T23:54:27+08:00 focus ['mCurrentFocus=Window{8c5cf4d u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-26T23:54:27+08:00 pid 2363
+2026-12-26T23:55:07+08:00 frame-before574-pause (768, 432) raw_sha256 ab5c69740c43c57ff5f2dbf6090b2d6131c8a31ea4d989aa4692086f35cf4ab6
+2026-12-26T23:55:46+08:00 frame-before574-world (768, 432) raw_sha256 7c867754220aa38b702d40c24f43f11041aa573bc6e7da8d8911635ecdb1e89a
+2026-12-26T23:56:04+08:00 org.mountaintraveler.snowgarden.personal versionCode=24 minSdk=24 targetSdk=35 versionName=0.5.7.3 firstInstallTime=2026-12-26 12:54:30
+2026-12-26T23:56:04+08:00 Installing MountainTraveler-Phase5.7.4-Standalone.apk 2a92da97c885747a0416d91f7103be0fe444cb0c699b28ccb64dd9e1b1fa4a94
+2026-12-26T23:56:22+08:00 Success install_s 17.85
+2026-12-26T23:56:24+08:00 org.mountaintraveler.snowgarden.personal versionCode=25 minSdk=24 targetSdk=35 versionName=0.5.7.4 firstInstallTime=2026-12-26 12:54:30
+2026-12-26T23:56:30+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp
+
+ThisTime: 3790
+
+Total
+2026-12-26T23:57:19+08:00 frame-574up-standalone (768, 432) raw_sha256 d4cbe1823eb9663ab5be1c5ab58ce959b3fb07edfb3949d429971b9994e0f403
+2026-12-26T23:57:19+08:00 shot_after_s 55.06
+2026-12-26T23:57:55+08:00 frame-after574-pause (768, 432) raw_sha256 d4cbe1823eb9663ab5be1c5ab58ce959b3fb07edfb3949d429971b9994e0f403
+2026-12-26T23:58:44+08:00 frame-after574-world (768, 432) raw_sha256 46b62bb8f7f53dd0415f8e3e5008d15e20f39e015946842b764dc51d3dbaa7b2
+2026-12-26T23:59:01+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-26T23:59:57+08:00 frame-574start (768, 432) raw_sha256 11dba8caadff38144ec0b60f70f54bb1155488e64a1103713a2a0de21119db23
+2026-12-27T00:00:05+08:00 tap 542 254
+2026-12-27T00:00:16+08:00 tap 310 124
+2026-12-27T00:00:28+08:00 window SECURE
+2026-12-27T00:00:49+08:00 stop
+2026-12-27T00:03:29+08:00 org.mountaintraveler.snowgarden.personal versionCode=25 minSdk=24 targetSdk=35 versionName=0.5.7.4 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T00:03:29+08:00 Installing MountainTraveler-Phase5.7.4-Standalone.apk 6517350a56c52ef8e0cb99bff0c440f03f21a32f61f35381163e084186bb01e3
+2026-12-27T00:03:43+08:00 Success install_s 13.36
+2026-12-27T00:03:44+08:00 org.mountaintraveler.snowgarden.personal versionCode=25 minSdk=24 targetSdk=35 versionName=0.5.7.4 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T00:03:48+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp
+
+ThisTime: 2628
+
+Total
+2026-12-27T00:04:37+08:00 frame-574final-standalone (768, 432) raw_sha256 11dba8caadff38144ec0b60f70f54bb1155488e64a1103713a2a0de21119db23
+2026-12-27T00:04:37+08:00 shot_after_s 52.92
+2026-12-27T00:05:19+08:00 frame-final574-pause (768, 432) raw_sha256 11dba8caadff38144ec0b60f70f54bb1155488e64a1103713a2a0de21119db23
+2026-12-27T00:05:57+08:00 frame-final574-world (768, 432) raw_sha256 e7edc401a1bf0bd08276feef3ee4d0c479f84b25a3ed64bc17b9e441b6c32ba7
+2026-12-27T00:06:08+08:00 frame-final574-resume (768, 432) raw_sha256 05c89ea985067b717164e3f8544df38a602f96ac382efa41a1e52a51183d2672
+2026-12-27T00:06:16+08:00 focus ['mCurrentFocus=Window{ce88c6b u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T00:06:17+08:00 pid 2950
+2026-12-27T00:06:21+08:00 tap 542 254
+2026-12-27T00:06:32+08:00 tap 310 124
+2026-12-27T00:06:43+08:00 window SECURE
+2026-12-27T00:06:58+08:00 Direct Android observation 1150 seconds, no HTTP proxy
+2026-12-27T00:06:58+08:00 host A ['183.131.191.171', '61.170.82.99']
+2026-12-27T00:07:05+08:00 emulator DNS PING api.deepseek.com (61.170.82.99) 56(84) bytes of data.
+2026-12-27T00:07:36+08:00 BACK
+2026-12-27T00:07:46+08:00 tap 171 384
+2026-12-27T00:08:12+08:00 tap 608 384
+2026-12-27T00:08:22+08:00 frame-574world (768, 432) raw_sha256 84694d405f5836087b515c43c3f53e5c8a24441915d85d68991978fabb439dfc
+2026-12-27T00:08:26+08:00 tap 719 31
+2026-12-27T00:08:33+08:00 frame-574charge (768, 432) raw_sha256 3eb21472b8a9e5109b0a8bd6e830eb0fa0764627c6d03564dd97f213cb05c5bd
+2026-12-27T00:08:33+08:00 focus ['mCurrentFocus=Window{ce88c6b u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T00:08:33+08:00 pid 2950
+2026-12-27T00:09:16+08:00 tap 542 254
+2026-12-27T00:09:25+08:00 tap 310 124
+2026-12-27T00:09:36+08:00 window SECURE
+2026-12-27T00:10:15+08:00 BACK
+2026-12-27T00:10:25+08:00 tap 171 384
+2026-12-27T00:10:25+08:00 emulator outbound 61.170.82.99 443 in_resolved_set True
+2026-12-27T00:10:47+08:00 tap 608 384
+2026-12-27T00:10:51+08:00 emulator outbound 61.170.82.99 443 in_resolved_set True
+2026-12-27T00:10:57+08:00 tap 719 31
+2026-12-27T00:11:04+08:00 frame-574check2 (768, 432) raw_sha256 3b661f8deaedfed7e9fe2de44fc04952379adce777ae52405c54868dcbf0f04b
+2026-12-27T00:11:19+08:00 stop
+2026-12-27T00:11:25+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T00:12:18+08:00 frame-574recover (768, 432) raw_sha256 60b90010e4423c6a258c4a1da50525f9d11fd05be20d44a460ba860d733228c3
+2026-12-27T00:12:18+08:00 focus ['mCurrentFocus=Window{19d8ab1 u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T00:12:18+08:00 pid 3459
+2026-12-27T00:12:23+08:00 tap 490 349
+2026-12-27T00:12:32+08:00 tap 700 78
+2026-12-27T00:12:38+08:00 frame-574guild (768, 432) raw_sha256 73a790d9a43f7cdf622879944fc0b1bdbf9032d5d1d4bfc3cb3df01b772eeb44
+2026-12-27T00:12:42+08:00 tap 505 181
+2026-12-27T00:12:47+08:00 frame-574folk (768, 432) raw_sha256 87b859b3e83ab6bee6b4b994e1fd0e3e7459b8ed6ce089b7be69ca8d1f1a3ac5
+2026-12-27T00:13:03+08:00 tap 222 303
+2026-12-27T00:13:08+08:00 frame-574ask (768, 432) raw_sha256 8300e8f1a0f5af7aafd53a00f5b386067967a88352e265dd8fcc227b7f75b7d2
+2026-12-27T00:13:12+08:00 tap 550 355
+2026-12-27T00:13:13+08:00 emulator outbound 61.170.82.99 443 in_resolved_set True
+2026-12-27T00:13:14+08:00 emulator outbound 61.170.82.99 443 in_resolved_set True
+2026-12-27T00:13:16+08:00 emulator outbound 61.170.82.99 443 in_resolved_set True
+2026-12-27T00:13:23+08:00 frame-574reply (768, 432) raw_sha256 210f4b865ba857a85bcd06a8a9b9f81bdb0466aee6a3896f6bd5147120a8cfb0
+2026-12-27T00:13:26+08:00 emulator outbound 61.170.82.99 443 in_resolved_set True
+2026-12-27T00:13:33+08:00 tap 719 31
+2026-12-27T00:13:39+08:00 frame-574cost (768, 432) raw_sha256 5a1c35bdfd51f490a16b1b927e8804b2e0dc37e3fca268dd0f5396f029c4918d
+2026-12-27T00:13:57+08:00 tap 490 349
+2026-12-27T00:14:05+08:00 tap 700 78
+2026-12-27T00:14:13+08:00 tap 505 181
+2026-12-27T00:14:18+08:00 frame-574folkB (768, 432) raw_sha256 5b662a0bffe6ef23f84fa740829117fd98a306cbfcffa9b06163310301ae15ee
+2026-12-27T00:14:33+08:00 tap 222 303
+2026-12-27T00:14:38+08:00 frame-574follow (768, 432) raw_sha256 5ab7ad71753c7638a9d6cf4ed707066647ad812fa25af129d3093abd57d34f83
+2026-12-27T00:14:38+08:00 Emulator network delay 20000ms OK
+2026-12-27T00:14:43+08:00 tap 550 356
+2026-12-27T00:15:02+08:00 frame-delay574 (768, 432) raw_sha256 49ba55d415a414cdb60fdee7d065568948e67836159b838bfe1cc8346ea53fdd
+2026-12-27T00:15:06+08:00 tap 719 31
+2026-12-27T00:15:12+08:00 frame-delaycost574 (768, 432) raw_sha256 d79f3134191181e26326886f860ee8ce2313cbb0ea7021aec4ccd6f61fce2951
+2026-12-27T00:15:12+08:00 network delay reset OK
+2026-12-27T00:15:23+08:00 tap 542 254
+2026-12-27T00:15:33+08:00 tap 322 384
+2026-12-27T00:15:33+08:00 emulator outbound 61.170.82.99 443 in_resolved_set True
+2026-12-27T00:15:54+08:00 tap 608 384
+2026-12-27T00:16:04+08:00 tap 719 31
+2026-12-27T00:16:09+08:00 frame-probe574 (768, 432) raw_sha256 dd9e59005da0d33cb66d01574bbdaf4571e090928b0a9ed4a0f4c7d92fb59ffe
+2026-12-27T00:16:24+08:00 tap 490 349
+2026-12-27T00:16:32+08:00 tap 700 78
+2026-12-27T00:16:41+08:00 tap 142 181
+2026-12-27T00:16:46+08:00 frame-574shi (768, 432) raw_sha256 8f972e920760725d7a78ecc33ff8b35c435d3a58e24b91682527c355199747fd
+2026-12-27T00:16:59+08:00 tap 222 303
+2026-12-27T00:17:04+08:00 frame-574askshi (768, 432) raw_sha256 babc4faa53cb2b8a776e5baf3fcc8c3ff52373062a2591f5750cebe1b2e7bfc3
+2026-12-27T00:17:09+08:00 tap 550 355
+2026-12-27T00:17:09+08:00 emulator outbound 61.170.82.99 443 in_resolved_set True
+2026-12-27T00:17:15+08:00 frame-574answer (768, 432) raw_sha256 4c841f1cf2ff20975d0cc064a7200bc8e49287e3c22388b1515300b0f7095416
+2026-12-27T00:17:32+08:00 tap 719 31
+2026-12-27T00:17:38+08:00 frame-574resumecost (768, 432) raw_sha256 206a58d0fcdae701af38a40526dd7296a14bb2998e63c594e174ac718ebe879f
+2026-12-27T00:17:50+08:00 tap 490 349
+2026-12-27T00:18:10+08:00 tap 700 78
+2026-12-27T00:18:15+08:00 frame-574afterguild (768, 432) raw_sha256 a055b55fb4a1f87321ee69cb62f7068be6691b7dc7e834604a4f9beaf43e5d97
+2026-12-27T00:18:19+08:00 tap 142 180
+2026-12-27T00:18:25+08:00 frame-574aftershi (768, 432) raw_sha256 e334b53cf95907ac8ee8fa44e13227947c0012b1a823ccd053f8b5bdf0ad828b
+2026-12-27T00:18:29+08:00 tap 222 303
+2026-12-27T00:18:34+08:00 frame-574dialog (768, 432) raw_sha256 5dae04adb7afd9a187f673e1166b0f4b77e74f5b9e19eba2c4d33bbbe79c242f
+2026-12-27T00:18:48+08:00 tap 632 68
+2026-12-27T00:18:54+08:00 emulator outbound 61.170.82.99 443 in_resolved_set True
+2026-12-27T00:18:58+08:00 tap 719 31
+2026-12-27T00:19:05+08:00 frame-574endcost (768, 432) raw_sha256 83fc022895cb2e21b01b647c75d8a94293b812d366cdb8e5defabf125633f307
+2026-12-27T00:19:17+08:00 tap 542 252
+2026-12-27T00:19:26+08:00 tap 465 384
+2026-12-27T00:19:35+08:00 tap 608 384
+2026-12-27T00:19:44+08:00 tap 719 31
+2026-12-27T00:19:49+08:00 frame-clear574 (768, 432) raw_sha256 d23cc2df34c93d0041251421e7cf0ca572fa103dac3d3aa45ed2bab554ffdbc0
+2026-12-27T00:19:58+08:00 HOME
+2026-12-27T00:20:07+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T00:20:18+08:00 frame-back574 (768, 432) raw_sha256 8161d3af7ffe26d4d5b035c3ace98301cacc8e8ef60994761d5d1154fe51efcf
+2026-12-27T00:20:23+08:00 stop
+2026-12-27T00:20:29+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T00:21:21+08:00 frame-final574 (768, 432) raw_sha256 8161d3af7ffe26d4d5b035c3ace98301cacc8e8ef60994761d5d1154fe51efcf
+2026-12-27T00:21:22+08:00 focus ['mCurrentFocus=Window{e0c81cf u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T00:21:22+08:00 pid 3984
+2026-12-27T00:21:27+08:00 stop
+2026-12-27T00:21:39+08:00 old regular versionName=0.5.7.3 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T00:21:44+08:00 start prior regular Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintravele
+2026-12-27T00:22:38+08:00 frame-574regprior (768, 432) raw_sha256 ef050cf63c19152dee839d23b8ef2bca24e66ebd8de926fb1aaabedfb590b45e
+2026-12-27T00:23:14+08:00 frame-regbefore574-pause (768, 432) raw_sha256 ef050cf63c19152dee839d23b8ef2bca24e66ebd8de926fb1aaabedfb590b45e
+2026-12-27T00:23:52+08:00 frame-regbefore574-world (768, 432) raw_sha256 14af1a0e2e81ece1a0ca9e452f17b7de08f383c66addc9a66047a3d810c2e83c
+2026-12-27T00:24:04+08:00 frame-regbefore574-resume (768, 432) raw_sha256 8f3c5c6657ae40942648c375e549bd610a4961806ddbc5ddfdabc2a9b0612c7a
+2026-12-27T00:24:14+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=24 minSdk=24 targetSdk=35 versionName=0.5.7.3 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T00:24:15+08:00 Installing MountainTraveler-Phase5.7.4.apk 68d1674bacc3ca3dd51edd25ff355e71b20837e89a5eaa2045643e1df2622159
+2026-12-27T00:24:27+08:00 Success install_s 12.97
+2026-12-27T00:24:28+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=25 minSdk=24 targetSdk=35 versionName=0.5.7.4 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T00:24:32+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+
+Status: ok
+
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+
+ThisTime: 2231
+
+TotalTime
+2026-12-27T00:25:20+08:00 frame-574final-regular (768, 432) raw_sha256 9811a823b20541a35e1e8a5df92a712b2534d6914c8cf55857a97e1cd799a4bc
+2026-12-27T00:25:20+08:00 shot_after_s 52.07
+2026-12-27T00:25:50+08:00 frame-regafter574-pause (768, 432) raw_sha256 9811a823b20541a35e1e8a5df92a712b2534d6914c8cf55857a97e1cd799a4bc
+2026-12-27T00:26:15+08:00 End observation 9
+2026-12-27T00:26:26+08:00 frame-regafter574-world (768, 432) raw_sha256 9fb7a8ea7f4d1f57c4475a1e29fbdc0feea916e17935c34515cf1556c93afa13
+2026-12-27T00:26:37+08:00 frame-regafter574-resume (768, 432) raw_sha256 3e8dcd9d1f909c9cb397aa7ecd6d38af125536f17e410b170330cd2ea0cd3d71
+2026-12-27T00:26:52+08:00 tap 253 350
+2026-12-27T00:26:57+08:00 frame-574sixty (768, 432) raw_sha256 1cf54e147f3d696e1ae49a97b9aa42adc115e7162f143e3d2987c6a81b6a3999
+2026-12-27T00:27:03+08:00 tap 253 350
+2026-12-27T00:27:08+08:00 frame-574thirty (768, 432) raw_sha256 5e18bd4969a96a83a4d6baf2ee0f0761b4d3eba018bbdaebde6581223d92e1fe
+2026-12-27T00:27:15+08:00 tap 253 350
+2026-12-27T00:27:20+08:00 frame-574low (768, 432) raw_sha256 3e8dcd9d1f909c9cb397aa7ecd6d38af125536f17e410b170330cd2ea0cd3d71
+2026-12-27T00:27:27+08:00 tap 490 348
+2026-12-27T00:27:32+08:00 frame-574normal (768, 432) raw_sha256 ef5d4c903e091ac2e35cce773045bd420e258874eff482261f597028d9f7ba6c
+2026-12-27T00:27:37+08:00 tap 380 33
+2026-12-27T00:27:43+08:00 frame-574map (768, 432) raw_sha256 a19187f2eb97798bf05e30cb0584df90ca1f51bf0a00368dd813e8b168994c1c
+2026-12-27T00:27:48+08:00 BACK
+2026-12-27T00:27:59+08:00 HOME
+2026-12-27T00:28:11+08:00 regular restore Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+2026-12-27T00:28:22+08:00 frame-574regularback (768, 432) raw_sha256 ab8fdac53ced22a8325c8783ae2989cfcc72d1957c1949051714909953dfb7f1
+2026-12-27T00:28:23+08:00 org.mountaintraveler.snowgarden.personal versionName=0.5.7.4 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T00:28:23+08:00 org.mountaintraveler.snowgarden.phase2 versionName=0.5.7.4 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T00:28:46+08:00 test AVD shut down OK: killing emulator, bye bye
+
+
+OK

@@ -1,0 +1,204 @@
+{
+  "versions": [
+    "5.7.3",
+    "5.7.4"
+  ],
+  "source": "tools/bench574.gd",
+  "source_rate": 15,
+  "viewport": [
+    1280,
+    720
+  ],
+  "seconds_per_scene": 4,
+  "scenes": [
+    {
+      "key": "valley",
+      "name": "折枝驿",
+      "start": 0,
+      "motion_frames": 36,
+      "hold_frames": 24,
+      "hold_source": 35,
+      "sample": 15,
+      "originals": [
+        {
+          "source": "valley_15.jpg",
+          "filename": "valley-5.7.3.jpg",
+          "sha256": "fa6572ce69e17d005cb91b3d8eae5b53c37b824896b957c8c7ef34b853e66bcf"
+        },
+        {
+          "source": "valley_15.jpg",
+          "filename": "valley-5.7.4.jpg",
+          "sha256": "96e613c17dee1fc88d510e9b46b54eed763e25a904d39abed4cddd61f35d6e32"
+        }
+      ],
+      "draw_medians": [
+        280,
+        127
+      ],
+      "filename": "01-valley.png",
+      "sha256": "b72b62abcd55a5de05102a3ccc9ba4a9cbee624a2a567e19ca731a7853af9f35"
+    },
+    {
+      "key": "hall",
+      "name": "灯河公会",
+      "start": 4,
+      "motion_frames": 36,
+      "hold_frames": 24,
+      "hold_source": 35,
+      "sample": 15,
+      "originals": [
+        {
+          "source": "hall_15.jpg",
+          "filename": "hall-5.7.3.jpg",
+          "sha256": "13d92a64a61e622f19f1c358a7796e82126d9596c55bde142687e01d974f50f4"
+        },
+        {
+          "source": "hall_15.jpg",
+          "filename": "hall-5.7.4.jpg",
+          "sha256": "c150d9c8029726738eb4763891ba39c6ee7bf73eee089b011caed110015fc160"
+        }
+      ],
+      "draw_medians": [
+        307,
+        99
+      ],
+      "filename": "02-hall.png",
+      "sha256": "36bc0157f86a6d9d16a3829072698f7957f6fab6b6fa3268ac3f024ed3aac487"
+    },
+    {
+      "key": "forest",
+      "name": "鸣铃林",
+      "start": 8,
+      "motion_frames": 36,
+      "hold_frames": 24,
+      "hold_source": 35,
+      "sample": 15,
+      "originals": [
+        {
+          "source": "forest_15.jpg",
+          "filename": "forest-5.7.3.jpg",
+          "sha256": "7b8966d31b3aa45b8364e1be04d72da41d3e8cfd5e982ce655cdc7d262cd1496"
+        },
+        {
+          "source": "forest_15.jpg",
+          "filename": "forest-5.7.4.jpg",
+          "sha256": "e7b1f5ee0a9f0953eb452d457b8db5d719aae3832afd90a95170b48902273084"
+        }
+      ],
+      "draw_medians": [
+        269,
+        109
+      ],
+      "filename": "03-forest.png",
+      "sha256": "83cec97d524686028cf376999d6edabb3312c429d542901eb4c02478227c5d13"
+    },
+    {
+      "key": "sea",
+      "name": "白帆渡",
+      "start": 12,
+      "motion_frames": 36,
+      "hold_frames": 24,
+      "hold_source": 35,
+      "sample": 15,
+      "originals": [
+        {
+          "source": "sea_15.jpg",
+          "filename": "sea-5.7.3.jpg",
+          "sha256": "37293b8a7c04e0ae79aee9bf3040ce4e012fd624e2078eff8cec2c2b0e24ffbf"
+        },
+        {
+          "source": "sea_15.jpg",
+          "filename": "sea-5.7.4.jpg",
+          "sha256": "47d3aa2729f927598074f1d86d01b97970af375bce2269287f837147b0091123"
+        }
+      ],
+      "draw_medians": [
+        294,
+        188
+      ],
+      "filename": "04-sea.png",
+      "sha256": "aa135dfe94f048f1f3f9d79745bc54cc180a9ba2e314b394d5a785e851d6d808"
+    },
+    {
+      "key": "pause",
+      "name": "旅途暂停",
+      "start": 16,
+      "motion_frames": 36,
+      "hold_frames": 24,
+      "hold_source": 35,
+      "sample": 15,
+      "originals": [
+        {
+          "source": "pause_15.jpg",
+          "filename": "pause-5.7.3.jpg",
+          "sha256": "7429808a301bf876215720c79913932ff981df029fb50ac802468d1548c249f6"
+        },
+        {
+          "source": "pause_15.jpg",
+          "filename": "pause-5.7.4.jpg",
+          "sha256": "4f274f632dd8dc247f8850fd7483d4ff152827abf7e8d20ba68b26e2e87ea71e"
+        }
+      ],
+      "draw_medians": [
+        128,
+        58
+      ],
+      "filename": "05-pause.png",
+      "sha256": "27a8b3718a087be10e2018036e0c4ce023eb158d8651b9566f528ad830cf12b8"
+    }
+  ],
+  "metrics": {
+    "filename": "medians.json",
+    "sha256": "18eedca1e4557b49419ddd08ebce84cf2623f18873a9d9d366d037d141da7abe"
+  },
+  "staged": [
+    {
+      "key": "market",
+      "filename": "stress-market.png",
+      "draw_medians": [
+        312.0,
+        83.0
+      ],
+      "sha256": "519b081875ae017cdfc48bfb529c7920e9088b01603fbf721c2ad63e5fa5848e",
+      "source": "tools/land574.gd",
+      "in_movie": false
+    },
+    {
+      "key": "spells",
+      "filename": "stress-spells.png",
+      "draw_medians": [
+        526.0,
+        237.0
+      ],
+      "sha256": "571cadd4a3d4319b89a673774a2a3a704be4687ba3346905462eda6b98906706",
+      "source": "tools/land574.gd",
+      "in_movie": false
+    },
+    {
+      "key": "spells_low",
+      "filename": "stress-spells_low.png",
+      "draw_medians": [
+        425.0,
+        220.0
+      ],
+      "sha256": "5a494dd832ea2346e87e3a59bc1f1b12a01ee19b8a5f9d6b30747bae9cbf640a",
+      "source": "tools/land574.gd",
+      "in_movie": false
+    }
+  ],
+  "video": {
+    "filename": "mountain-traveler-574.mp4",
+    "stream": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 2656,
+      "height": 912,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "15/1",
+      "duration": "20.000000",
+      "nb_frames": "300"
+    },
+    "bytes": 4291220,
+    "sha256": "c73ed014eb62e28cee1017c43e588f578d4133272bd52da339d3170ac29fc6d3"
+  }
+}

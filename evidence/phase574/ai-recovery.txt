@@ -1,0 +1,53 @@
+山外旅人 5.7.4 ｜ 弱网与二次中断合成回归 ｜ 北京时间 2026-12-27
+Windows headless，Godot 4.5.1，Python 3.13.13。临时 CA 只在临时 Godot 项目中生效。
+只访问 127.0.0.1。延迟由模拟服务器读取 POST 后等待产生，第二次中断由服务器断开套接字产生。
+没有实际云端、Android 设备或收费请求。不能据此判定 5.7.3 模拟器中断的单一原因。
+
+同一测试体循环逐帧调用 ai.poll。时间自发出合成聊天起算，最长间隔统计该请求等待期间的
+两次主循环采样之差，含最后一次取消处理。单位 ms。每个单元格来自一次运行。
+
+候选和 HTTPS 方式                 9 秒延迟                   20 秒延迟
+                              超时处理    最长间隔         超时处理    最长间隔
+a553238 工作线程                 9023       1530            20020      12527
+c2ee50f 默认非阻塞轮询           7501          7             7506         19
+
+开发中间版 a553238 的线程式请求在取消时等待未返回的读取，20 秒延迟下连退避窗口都已过去。
+同一脚本在隔离副本仅关闭线程再测，9 秒为 7501/11，20 秒为 7500/8。
+最终 c2ee50f 明确设置 use_threads=false。重新执行上表最终行，两个场景各通过 19 项，
+另核对服务端 POST 次序。8 秒事件 TTL 和 500 ms 结算余量不变。
+
+模拟服务器只收到 check、delayed、drop、fresh 四个 POST。
+check 是主动测试连接，delayed 是首条超时问题，drop 是主动恢复后另一条新问题，被服务器断开。
+fresh 是再次主动恢复后第三条新问题，只执行一次。两次无回执预扣都保留。恢复只建 TLS 连接，
+没有 GET、附带凭据的 HTTP 探测或旧消息重放。首次手动新对话采纳前禁止两条通道自动规划。
+探测中的切后台与断开均取消探测。日志中的 mbedtls 错误来自故意断开的本地套接字。
+
+复跑命令
+python -B tools/ai574_tls.py --godot <Godot 4.5.1> --delay 9
+python -B tools/ai574_tls.py --godot <Godot 4.5.1> --delay 20
+
+最终版 20 秒场景输出
+Local HTTPS only, delay=20 s. Temporary project CA. No external connection or real model.
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+TLS574 PASS test-only endpoint verified and one usage receipt settled
+TLS574 PASS real delayed response timeout at 7506 ms, maximum tick gap 19 ms
+TLS574 PASS one delayed charge retained, no late intent
+TLS574 PASS immediate replay, test and restore prevented
+TLS574 PASS manual TLS gate excludes concurrent recovery
+TLS574 PASS verified TLS alone never bills or unlocks automatic planning
+TLS574 PASS automatic traffic suppressed on both lanes until a manual success
+TLS574 PASS new manual message uses a fresh ID and a single lane
+mbedtls error: returned -0x6c00
+TLS574 PASS second interruption isolated to the connection, not an HTTP rejection
+TLS574 PASS second interruption preserves both charges and lengthens cooldown
+TLS574 PASS reload after the second interruption preserves totals
+TLS574 PASS background closes an in-progress handshake without replay on return
+TLS574 PASS disconnect cancels a handshake before clearing the configuration
+TLS574 PASS manual TLS gate excludes concurrent recovery
+TLS574 PASS verified TLS alone never bills or unlocks automatic planning
+TLS574 PASS automatic traffic suppressed on both lanes until a manual success
+TLS574 PASS one new accepted reply settles exactly once, both earlier debits still reserved
+TLS574 PASS only the accepted manual reply unlocks automatic planning
+TLS574 PASS final ledger survives reload
+TLS574 checks=19 failures=0
+PASS server received exactly 4 POSTs in order: check, delayed, drop, fresh. No GET or replay.

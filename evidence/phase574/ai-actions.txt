@@ -1,0 +1,42 @@
+山外旅人 5.7.4 ｜ 岛屿规划、诊断及队列合成回归 ｜ c2ee50f
+Godot 4.5.1 Windows headless。tools/ai574.gd 共 71 项，失败 0。POST 全部在客户端截获。
+连接界面测试只接入本地模拟套接字。tools/ai574_compare.py 用 Python 模拟传输对照。
+
+5.7.3 的五次 invalid_action 只保留人物和总类，分别为涟青 1、晚禾 3、岫 1。
+历史记录没有提议与分支，无法恢复逐条原因。下列是独立构造的反例，与实测分开。
+
+人物    输入条件                           reason          detail                  layer       HTTP  transport
+涟青    空手直接卖盐                       invalid_action  insufficient_resources  model        200      0
+晚禾    声称要卖盐却只休息                 invalid_action  goal_step_mismatch      model        200      0
+晚禾    先花一贝休息再挣一贝，无净增       invalid_action  unreachable             model        200      0
+晚禾    新目标 sale 数量为 2，超出上限 1    model_format    unreachable             model        200      0
+岫      收到有效提议后库存发生变化         facts_changed   state_changed           local        200      0
+岫      重复使用 sell 工具                 model_format    protocol                model        200      0
+涟青    到达本地截止时间，尚未收到回调     timeout         timeout                 transport      0     -1
+
+逐项断言角色未被改动、只计一次、仅无回执请求保留预扣。结果不含地址、密钥、目标或理由原文。
+transport 是 Godot HTTPRequest 结果，0 表示传输完成，-1 表示没有回调结果。
+http 是客户端所见 HTTP 状态，provider_http 是可确认的供应商 HTTP 状态，0 表示没有这一信息。
+收到网关 HTTP 502 时，另测供应商 429、503 和无 HTTP 响应三种情况，保留内外两层状态。
+
+体力 0/1/4，持盐 0/1，盐贝 0/1/12，盐栈周转金 0/1/12，四人各 54 种组合。
+Island lian 54 stock/stamina cases, suggested routes=480
+Island wan 54 stock/stamina cases, suggested routes=482
+Island xiu 54 stock/stamina cases, suggested routes=482
+Island yan 54 stock/stamina cases, suggested routes=482
+合计 216 个状态中抽取 1926 条路线示例，逐条核对工具、目标上限、原目标协议、执行前提与目标关联。
+这些计数包含跨状态的相同路线。只验证给定状态下的示例，不推断全部可行解或行动最终完成率。
+空手且无体力的售盐示例含 rest→salt→sell。通过原有采纳流程后只排入一次真实 NPC 行动队列，
+未提前增盐、发钱或结算。重载保留待执行路线。旧脚本 game/tests/ai573.gd 固定样本的完整
+请求正文为 d2521e9 4525 字节、c2ee50f 4399 字节，均通过 26 项。字节数不等于 Token。
+
+其余边界
+两通道一超时一成功，清除未发追问，迟到回调及冷启动均不冲销未确认预扣。
+手动恢复退避为 3、6、12、24、48、60、60 秒。在进程内验证数值型 Retry-After 54 秒覆盖默认
+30 秒限流，换模式不能在同一进程绕过。双击、后台、离线、忘记、TLS 超时均关闭或阻止重复探测。
+
+Python 对照摘要
+PASS all four island prompts match between direct and gateway codecs, including current route examples.
+PASS all four examples pass the gateway route, use the same model messages and yield separate receipts.
+PASS six private provider failures, six duplicate IDs rejected without upstream replay or extra debit.
+PASS gateway exposes only numeric upstream status and allowed Retry-After seconds. No network provider.

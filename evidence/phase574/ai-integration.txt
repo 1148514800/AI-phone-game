@@ -1,0 +1,32 @@
+山外旅人 5.7.4 ｜ 网络、提示与记账合成回归 ｜ 北京时间 2026-12-27
+c2ee50f147ef059c23e9373a185b421c3acbc81a
+Windows，Godot 4.5.1.stable.official.f62fdbde1 headless，Python 3.13.13。
+复核隔离副本 196 个脚本、场景与配置文件和候选归档逐字节相同。
+仅用临时存档与账本、模拟响应或 127.0.0.1 回环。无真实 API、真实密钥及付费流量。
+
+复跑项目                                               通过  观察结果
+game/tests/network_test.gd                               44  350 ms 模拟延迟，超时期间可移动和保存，7535 ms
+game/tests/network_test.gd -- slow                       44  1040 ms 模拟延迟，同一超时回归，7535 ms
+tools/rc571.gd -- evidence/phase52/harbor51.sav            6  回执乱序、额度、断线、旧档线索
+game/tests/direct572.gd                                  39  地址、账本、双通道、累计上限、后台
+game/tests/direct_prompt_test.gd                         78  角色与提议协议
+game/tests/ai573.gd                                      26  连按只发 1 次，临换班预发 0 次
+tools/ai574.gd                                           71  现场校验、拒绝原因、限流、后台与恢复，见 ai-actions.txt
+tools/transport572.py                                    21  本地 HTTPS，服务端 32 次预期 POST，无重放和重定向
+tools/ai574_tls.py --delay 9 及 --delay 20             各 19  每轮另核对精确 POST 次序，见 ai-recovery.txt
+tools/prompt_compare572.py                   24 组提示、1198 组候选  直连与 Python 比较无差异
+tools/ai574_compare.py                                     4  四名岛民真实游戏上下文对照、网关链路与错误码，见 ai-actions.txt
+
+上述重复使用同一组断言的运行分别列示，不合算独立用例总数。Python 网关整套结果单列 ai-gateway.txt。
+两次 network_test 各自启动和关闭四个本机 Uvicorn 模拟网关，均验证暂停、取消、忙碌、重载、
+迟到失效与新命令生效。transport572 在临时项目中引入测试 CA，另以原生信任链拒绝该证书。
+旧版对照脚本的规范化结果 SHA-256
+4e6bcc999a2a0a1b9e8e44f65c30b51356e0ead99df6d89adb8a762570b45e18
+候选统计 accepted 588，model_action 4，model_format 259，model_text 347。
+
+复跑方式
+在项目根目录使用已导入资源的 game。network_test 依赖 tmp/gateway/.venv 和本地 gateway。
+Godot 通过 --headless --path game --script 指定上述 .gd 脚本。game/tests 下用 res://tests/ 路径，
+tools 下用绝对路径。-- 之后传用户参数，旧档用绝对路径。
+Python 脚本各加 --godot <引擎路径>。HTTPS 测试依赖 cryptography，提示对照使用 gateway/requirements.txt。
+ai574_compare.py 同时复跑 ai574.gd，并从临时文件取四份游戏生成的上下文。下列账本和提议均为合成。

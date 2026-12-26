@@ -1,0 +1,57 @@
+山外旅人 5.7.4 ｜ Python 网关与平台权限复测 ｜ 北京时间 2026-12-26 至 27
+a553238 与 c2ee50f 网关文件一致。两提交之间仅改动 game/direct_client.gd。
+既有 69 项测试使用模拟凭据、拦截传输或本地回环。没有供应商请求和公网部署。
+
+Linux 通过 69/69，无跳过。另单独运行三项权限测试，全部通过。
+使用上轮本地 QEMU 和 Alpine 3.22 组件重新组装内存根目录，写入本轮源文件和既有用例。
+不挂载共享盘、不连接虚拟网卡，只启用客体内回环。在 UID 1000、tmpfs 目录下运行。
+第一次单 vCPU、宿主低优先级时权限 3/3，完整测试 68/69，test_standalone_tls_service
+的 10 秒监听等待窗口内连接失败。改用双 vCPU、宿主正常优先级后，原套件再次运行全部通过。
+未修改测试、服务端超时或权限要求。
+
+Windows 原生 CPython 3.13.13 整套 66/69，单独运行同三项权限检查也未通过。
+本机 TemporaryDirectory 与 0o600 文件的 POSIX 权限语义不足以满足既有要求。
+使用本机 OpenSSL 配置后复验，不改变主机权限。没有对 NTFS ACL 和生产部署安全作推断。
+
+复跑使用 gateway/requirements.txt 和 openssl。Python 调用如下。
+python -B -m unittest -v gateway.test_rc57.RCTests.test_private_pair gateway.test_rc571.RC571.test_owner_files gateway.test_rc571.RC571.test_owner_credential_loading
+python -B -m unittest -v gateway.test_app gateway.test_rc57 gateway.test_rc571 gateway.test_usb56 gateway.check_phase40 gateway.check_phase32 gateway.check_phase31 gateway.check_phase231 gateway.check_phase23 gateway.check_phase21 gateway.check_phase20
+
+Linux 通过轮的启动参数
+qemu-system-x86_64.exe -machine pc,accel=tcg -cpu max -smp 2 -m 640 -nic none -nodefaults -display none -serial stdio -monitor none -no-reboot -kernel vmlinuz -initrd gateway574.cpio -append "console=ttyS0 quiet panic=1 loglevel=3 random.trust_cpu=on rdinit=/init"
+
+Linux 通过轮输出节选
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 x86_64 Linux
+uid=1000(mt) gid=1000(mt) groups=1000(mt),1000(mt)
+tmpfs at /tmp
+4961f04e432199f1670df18a42213c30bafac3acaa3ce267f71b02f5ed78e76b  gateway/test_rc57.py
+37229276baea0374327ec4d54cbc069f6acfe1091ba5c23b54b2275c64dbf9f9  gateway/test_rc571.py
+13fa749cb45c3ed7c91fb069d349e26e88f57ef528ce2e5859cb47262cd34c94  gateway/owner571.py
+f32b152a0c896a5081ac58b6a9bbc06d0e6fb51cdd0f27e5c5506ed9f20d0b41  gateway/private57.py
+7ce3215ca3f158ae4fefb971c2c51fc1b03748af0c9c3284c1ac4849ed5a7f61  gateway/app.py
+4fc058269b27260801d507f3ab6dfaf554bda643b93a028182d7946330b08445  gateway/goals54.py
+a1ff5a91abae508e79473355c58f6428cdc60183dfa80240a04207e8e2a65acf  gateway/requirements.txt
+Python 3.12.16
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+scratch mode 0o700
+test_private_pair (gateway.test_rc57.RCTests.test_private_pair) ... Certificate request self-signature ok
+subject=CN=localhost
+ok
+test_owner_files (gateway.test_rc571.RC571.test_owner_files) ... ok
+test_owner_credential_loading (gateway.test_rc571.RC571.test_owner_credential_loading) ... ok
+Ran 3 tests in 1.122s
+OK
+test_standalone_tls_service (gateway.check_phase23.Phase23.test_standalone_tls_service) ... ok
+Ran 69 tests in 27.005s
+OK
+GUEST_EXIT=0
+
+Windows 原生输出节选
+ERROR: test_owner_credential_loading (gateway.test_rc571.RC571.test_owner_credential_loading)
+ValueError: Use a private parent directory
+ERROR: test_owner_files (gateway.test_rc571.RC571.test_owner_files)
+ValueError: Use a private parent directory
+FAIL: test_private_pair (gateway.test_rc57.RCTests.test_private_pair)
+AssertionError: 438 != 384
+Ran 69 tests in 9.441s
+FAILED (failures=1, errors=2)

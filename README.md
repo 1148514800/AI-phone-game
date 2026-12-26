@@ -1,5 +1,19 @@
 # 山外旅人 · 潮绫群岛
 
+Phase 5.7.4 · Android 横屏 · 2D 个人试玩版 · `codex/phase-5.7.4`
+
+[独立版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/5d142f472f94763c1b4f48e4b6783058b8602270/MountainTraveler-Phase5.7.4-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/5d142f472f94763c1b4f48e4b6783058b8602270/MountainTraveler-Phase5.7.4.apk) · [安装与连接](docs/quick574.md) · [签名和校验值](docs/android574.md)
+
+[20 秒画面对比](https://raw.githubusercontent.com/1148514800/AI-phone-game/codex/phase-5.7.4/evidence/phase574/visual/mountain-traveler-574.mp4) · [61 分钟桌面直连实录](https://raw.githubusercontent.com/1148514800/AI-phone-game/8e64fa64ce47254df26daff71f20a5c05d166b60/Traveler-5.7.4-Direct.mp4) · [开发验收](docs/phase574-report.md) · [性能数据](docs/performance574.md) · [模型与费用](docs/models574.md) · [问题与回归](docs/bugs574.md)
+
+已有同签名的 5.7.2 或 5.7.3 请选同一包更新。遇到签名冲突时保留旧应用，选择独立版并排安装。两份应用的存档和用量各自独立。默认离线，可在暂停页选择伙伴连接、60 帧、30 帧或省电档。已验证桌面与 Android 模拟器，真机帧率、触控、温升和移动网络仍待验收。
+
+游戏代码冻结于 [c2ee50f](https://github.com/1148514800/AI-phone-game/commit/c2ee50f147ef059c23e9373a185b421c3acbc81a)。弱网恢复后，先在公会给人物发一条新消息，采纳后自动规划会恢复。
+
+![鸣铃林优化前后](evidence/phase574/visual/03-forest.png)
+
+### 5.7.3 历史版本
+
 Phase 5.7.3 · Android 横屏 · 2D 个人试玩版 · `codex/phase-5.7.3`
 
 [独立版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/134e21dcd70a03d7cbbde391be9ac03f44afa2f5/MountainTraveler-Phase5.7.3-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/134e21dcd70a03d7cbbde391be9ac03f44afa2f5/MountainTraveler-Phase5.7.3.apk) · [安装与连接](docs/quick573.md) · [签名和校验值](docs/android573.md)
