@@ -580,6 +580,7 @@ func tick(g,dt):
 		_upkeep(g)
 	if s.clock>=next_scan:
 		next_scan=s.clock+2
+		g.supply.intake(g)
 		_dispatch(g)
 	var active=0
 	for o in s.econ.orders.duplicate():

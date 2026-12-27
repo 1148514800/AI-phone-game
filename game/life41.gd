@@ -1,6 +1,7 @@
 extends RefCounted
 # Compact career evidence. Money, expertise and bonds are read from their
 # original ledgers, never inferred from the text shown in the journal.
+const Resolve=preload("res://purpose58.gd")
 const PEOPLE=preload("res://registry.gd").IDS
 const CLUES={"lamp":"归灯台","mirror":"逆水镜","tree":"风弦树","choir":"沉钟合唱席"}
 const SPECIALIST={"lamp":"tao","mirror":"shi","tree":"mi","choir":"xia"}
@@ -29,6 +30,7 @@ static func valid(s):
 	for id in s.folk:
 		var a=d.people.get(id)
 		if not a is Dictionary or not a.get("reason") is String or a.reason.length()>48: return false
+		if a.has("resolve") and not Resolve.valid(a.resolve,s.clock): return false
 		if a.get("clue")!="":
 			if a.get("clue") not in d.reports: return false
 			var witness=d.reports[a.clue]
@@ -185,7 +187,14 @@ func weigh(g,id):
 	if charter:
 		var aim=g.society.AIM.find_key(charter.goal)
 		score[aim]+=1
-	if v.progress(g,id)>=v.target(g,id): score[c.focus]-=4
+	# An achievement completes one assignment, not a reason to abandon
+	# a vocation. Real shortages and discoveries remain free to win.
+	if s.has("annals") and s.clock>=240:
+		var direction=Resolve.DIRECTION[s.annals.people[id].role]
+		score[direction]+=2
+		if v.progress(g,id)>0: score[c.focus]+=1
+		elif c.serial>0: score[c.focus]-=2
+	elif v.progress(g,id)>=v.target(g,id): score[c.focus]-=4
 	elif v.progress(g,id)>0: score[c.focus]+=2
 	elif c.serial>0: score[c.focus]-=3
 	var clue=s.society.life.people[id].clue

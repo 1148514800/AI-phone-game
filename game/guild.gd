@@ -122,6 +122,7 @@ func _available(g,id):
 	return actor(s,id).hp>0 and not f.lost and f.mate=="" and not pending.has(id) and s.food>=food_needed(g,id)
 
 func state(g,id):
+	if g.currents.held(g,id): return g.currents.status(g,id)
 	if g.society.busy(g,id): return g.society.shipment(g,g.society.assignment(g,id))
 	if g.tales.member(g,id): return {"prep":"小队备战","out":"小队出征","return":"小队返驿"}[g.s.saga.team.phase]
 	if g.tales.held(g,id): return "当面商议"
@@ -161,7 +162,7 @@ func remember(g,id,key,words,peer="",delta=0,source="亲历",where=null):
 	if key in ["purpose","invite","offer"]: source="未来计划"
 	elif key in ["career","review","replan"]: source="个人判断 · "+source
 	var e={"serial":s.market.seq,"key":key,"who":id,"peer":peer,"place":p.round(),"time":int(s.clock),"result":words,"source":source,"weight":abs(delta)+int(key in ["seed","water","report","lost","first","deal"])}
-	if key in roam.MISSIONS or key in apprentice.ACTIONS or key=="master": e.weight+=2
+	if key in roam.MISSIONS or key in apprentice.ACTIONS or key in ["master","venture58"]: e.weight+=2
 	f.mem.append(e)
 	Memory.prune(f.mem)
 	f.last=key
@@ -418,6 +419,7 @@ func fail(g,id,reason):
 	var s=g.s
 	var f=s.folk[id]
 	if f.mind.mode!="": g.Agent.finish(g,id,reason)
+	else: f.rounds.setback58=f.rounds.get("setback58",0)+1
 	close_pair(g,id)
 	if f.mission in Inquiry.TRIPS and f.jobs and f.jobs[0]!="sleep":
 		var k=f.mission.trim_prefix("seek_")
@@ -570,8 +572,7 @@ func run_job(g,id,dt):
 			g.notice.emit(tag(id)+"把自己的干粮分给了你 · 干粮 +1","heal")
 	elif job=="remedy":
 		if market.herbs<2 or market.medicine>=2: return fail(g,id,"药箱已满，重新盘点")
-		market.herbs-=2
-		for n in 2: f.bag.erase("herb")
+		g.supply.consume_herbs(g,2,"mixed")
 		market.medicine+=2
 		f.xp+=1
 		remember(g,id,"remedy","把两株药草制成了两份疗伤药")
@@ -607,6 +608,12 @@ func run_job(g,id,dt):
 			f.trips+=1
 			f.xp+=2
 			remember(g,id,"report","陶茵在外，"+LABEL[f.mission]+"的收获先随身带着")
+			finish_escort(g,id)
+			advance(g,f)
+			return
+		if id!="tao" and s.folk.tao.coin<1 and "herb" in f.bag and g.supply.intake(g,id):
+			f.trips+=1
+			remember(g,id,"report","交给驿站药柜，没再领陶茵的铜钱")
 			finish_escort(g,id)
 			advance(g,f)
 			return
@@ -797,8 +804,7 @@ func tick(g,dt):
 		m.season+=1
 		s.camp_stock=maxi(0,s.camp_stock-1)
 		if m.herbs>0:
-			m.herbs-=1
-			s.folk.tao.bag.erase("herb")
+			g.supply.consume_herbs(g,1,"aid")
 			remember(g,"tao","use","给伤员用了药草")
 		if m.herbs<3:
 			m.patch=3

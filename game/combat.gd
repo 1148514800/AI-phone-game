@@ -163,6 +163,7 @@ func _lightning(g,target,orb):
 			target.charged_until=s.clock+5.0
 			boss.expose(g,target,1.65)
 		if wet:
+			if orb.get("who")=="player": g.currents.use(g,"wake")
 			if orb.get("who")=="player" and g.study.Margins.active(s,"foam"):
 				for i in range(s.shots.size()-1,-1,-1):
 					var at=s.shots[i].pos
@@ -233,6 +234,7 @@ func _gust(g,blade):
 			if blade.pos.distance_to(shot.pos)<1.38 and g.clear(blade.pos,shot.pos):
 				_effect(s,"gust",shot.pos,0.2,blade.dir)
 				s.shots.remove_at(i)
+				if blade.get("who")=="player": g.currents.use(g,"echo")
 				if blade.get("who")=="player" and g.study.Margins.active(s,"chime") and s.dodge>0:
 					s.dodge=0.0
 					_label(g,s.p,"听风")
@@ -285,7 +287,9 @@ func _spike(g,orb,distance):
 				m.burn=0
 				m.warn=0.0
 				m.rush=0.0
-				if wet: _label(g,m,"深冻")
+				if wet:
+					_label(g,m,"深冻")
+					if orb.get("who","player")=="player": g.currents.use(g,"dew")
 			_effect(g.s,"snow",m.pos,0.37,ray.dir)
 			_practice(g,orb)
 			_deal(g,orb,m,28+3*orb.power,"spike")

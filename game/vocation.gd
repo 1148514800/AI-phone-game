@@ -1,6 +1,7 @@
 extends RefCounted
 # A career changes which legal work a traveller prefers. Progress comes
 # from the authoritative trip, shipment and study records, never a reply.
+const Resolve=preload("res://purpose58.gd")
 const NAMES={"venture":"冒险","trade":"商贸","research":"研究"}
 const START=preload("res://registry.gd").CAREER
 const GOALS={"venture":"完成行程","trade":"交付运单","research":"增习法术或笔记"}
@@ -72,7 +73,7 @@ func progress(g,id):
 func info(g,id):
 	if id not in g.s.get("careers",{}): return ""
 	var c=g.s.careers[id]
-	return "%s · %s %d/%d · %s"%[NAMES[c.focus],GOALS[c.focus],progress(g,id),target(g,id),c.source]
+	return "眼下%s · %s %d/%d · %s"%[NAMES[c.focus],GOALS[c.focus],progress(g,id),target(g,id),c.source]
 
 func orders(g):
 	# A notice is evidence of demand, not an offer to reserve a specific lot.
@@ -102,7 +103,9 @@ func candidate(g):
 	for id in g.guild.IDS:
 		if id in g.guild.pending: continue
 		var due=deadline(g,id)
-		if due>s.clock or due>=earliest or not idle(g,id): continue
+		if due>s.clock or not idle(g,id): continue
+		if Resolve.opportunity(g,id): due-=120.0
+		if due>=earliest: continue
 		best=id
 		earliest=due
 	return best
@@ -120,6 +123,8 @@ func context(g,id):
 		"已交运单":total(g,id,"trade"),"已走行程":total(g,id,"venture"),"待运货物":orders(g)}
 	phase["人生"]=g.Social.context(g,id)
 	phase["近况"]=g.society.life.line(g,id)
+	var possibility=Resolve.pending(g,id)
+	if possibility: phase["尚在考虑"]=possibility
 	if f.has("arc"):
 		phase["阶段实绩"]=f.arc.log.slice(-3)
 		phase["往来与承诺"]=f.arc.bond.slice(-3)
@@ -148,6 +153,7 @@ func decide(g,id,key,source,why="",intent=""):
 	if key=="":
 		# Declining a review only postpones the question.
 		return "我先不改志向，仍以"+NAMES[c.focus]+"为主。"
+	if source=="云端": c.due=maxf(c.due,g.s.clock+240)
 	g.Social.review(g,id,key,source,intent if intent else why)
 	g.society.life.record(g,id,key,source,why)
 	c.bid_at=0.0
@@ -156,7 +162,7 @@ func decide(g,id,key,source,why="",intent=""):
 		c.focus=key
 		c.since=g.s.clock
 	if source!="本地" or changed or finished: c.source=source
-	var text="我想专心"+NAMES[key]+"，"+GOALS[key]+" %d/%d。"%[progress(g,id),target(g,id)]
+	var text="这阵子我想专心"+NAMES[key]+"，"+GOALS[key]+" %d/%d。"%[progress(g,id),target(g,id)]
 	if changed or finished or source!="本地":
 		var result=("上一阶段已达成。" if finished else "")+text+why
 		g.guild.remember(g,id,"career",result,"",0,source)

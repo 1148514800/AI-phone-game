@@ -10,6 +10,18 @@ var plan_times=[]
 var quiet_until=0
 var next_major=0
 var next_routine=0
+var last_priority=[]
+var priority_times=[]
+
+# A real new event can use one early decision and one partner reply.
+# The same stage never gets another paid turn after a timeout.
+func urgent(g):
+	if g==null or not g.s.has("currents") or not g.s.currents.open: return false
+	var e=g.s.currents.open
+	if e.phase not in ["scout","reply","review"] or last_priority==g.currents.stamp(g): return false
+	var now=Time.get_ticks_msec()
+	while priority_times and priority_times.front()<=now-180000: priority_times.pop_front()
+	return priority_times.size()<3 and (not priority_times or e.phase=="reply" or now-priority_times.back()>=15000)
 var revisit={}
 var last_expedition=-1
 var last_rank=0
@@ -32,6 +44,7 @@ func valuable(primary,g,id,rank):
 	if primary.direct==null: return true
 	var now=Time.get_ticks_msec()
 	if not autonomous(primary): return false
+	if rank in [8,9]: return urgent(g)
 	if rank==7 and paired(g): return true
 	if now<next_major: return false
 	if rank>=5.5:
@@ -43,6 +56,13 @@ func valuable(primary,g,id,rank):
 
 func spent_turn(primary,g,id,rank):
 	if primary.direct==null: return
+	if rank in [8,9]:
+		last_priority=g.currents.stamp(g)
+		priority_times.append(Time.get_ticks_msec())
+		last_rank=rank
+		# Advancing an investigation replaces the next routine turn.
+		next_major=maxi(next_major,Time.get_ticks_msec()+120000)
+		return
 	negotiation=[]
 	if rank==7:
 		var d=g.s.saga.dialog
@@ -114,7 +134,7 @@ func available(primary,manual):
 	return null
 
 func planning(primary,g=null):
-	if primary.get("direct")!=null and (not autonomous(primary) or (Time.get_ticks_msec()<next_major and not paired(g))): return null
+	if primary.get("direct")!=null and (not autonomous(primary) or (Time.get_ticks_msec()<next_major and not paired(g) and not urgent(g))): return null
 	var now=Time.get_ticks_msec()
 	if now<quiet_until or queue.any(func(row):return not active(primary,row.actor)): return null
 	while plan_times and now-plan_times[0]>=COOLDOWN: plan_times.pop_front()

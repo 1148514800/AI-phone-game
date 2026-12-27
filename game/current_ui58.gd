@@ -1,0 +1,129 @@
+extends RefCounted
+const HUE={"dew":"80eedb","echo":"ffd875","wake":"99c9ff"}
+
+static func trails(g,content):
+	var c=g.s.currents
+	var e=c.open
+	if e:
+		var text="同行邀约" if e.phase=="offer" else g.currents.TITLE[e.k]
+		content[2].append([text,"current58",1])
+		if not g.wild.offer and (g.s.wild.worn=="" or e.phase=="offer"):
+			content[1][0]=g.guild.tag(e.lead)+"想邀你同行 · 点「同行邀约」" if e.phase=="offer" else e.cause
+	elif c.book: content[2].append(["异象手记","current58"])
+	return content
+
+static func copy(g):
+	var s=g.s
+	var c=s.currents
+	var w=g.currents
+	var e=c.open
+	if not e:
+		var history=[]
+		for row in c.book.slice(-3):
+			history.append(row.text)
+		for k in c.lore: history.append(w.SKILL[k]+" · "+w.EFFECT[k])
+		if not history: history=["山风安静，暂时没有新的痕迹。"]
+		return ["旅途余波",history,[["回寻迹","trails56"]]]
+	var k=e.k
+	var a=w.site(e,e.scan)
+	var opts=[]
+	var lines=[e.cause]
+	var title=w.TITLE[k]+"   /   "+a[0]+"  ·  %d秒"%maxi(0,ceili(e.end-s.clock))
+	var here=g.in_reach(a[1],2.5)
+	if e.phase=="offer":
+		lines.append(g.guild.tag(e.lead)+"邀你合勘 · %d秒内回应 · 到场才共享见闻"%maxi(0,ceili(e.due-s.clock)))
+		if e.said!="": lines.append(e.said.left(30))
+		opts.append_array([["答应同行","cur58_yes",1],["暂不同行","cur58_no"]])
+	elif e.crew:
+		var names=[]
+		for id in e.crew: names.append(g.guild.tag(id))
+		lines.append("、".join(names)+" · "+w.status(g,e.lead)+(" · 同伴供粮" if e.share else ""))
+	if e.scan:
+		lines.append("印记 · "+w.SIGNS[k][e.clue])
+		if k=="wake": lines.append("引火还剩%d秒 · 熄灭后可回去再取"%maxi(0,ceili(e.get("ember",s.clock)-s.clock)))
+		elif k=="echo": lines.append("留意金色风眼 · 风刃能截住倒刺")
+		else: lines.append("手动通渠用一份水 · 施术或借甲可省水")
+		if here:
+			if e.signed and e.read and w.at(g,e.lead,a[1],2.8): opts.append(["一起动手","cur58_join",1])
+			var who=w.ready_peer(g,e)
+			if who!="": opts.append([g.guild.tag(who)+"辨流","cur58_pair"])
+			var spell=w.spell(g,"player",k)
+			if spell!="": opts.append([g.study.NAMES[spell]+" · 26精","cur58_spell"])
+			if g.study.equipped(g,"player",w.EQUIP[k]): opts.append(["借"+g.study.GEAR[w.EQUIP[k]],"cur58_gear"])
+			for j in 2: opts.append([w.HAND[k][j],"cur58_"+str(j)])
+	elif here: opts.append(["取引火" if k=="wake" else "取水辨纹" if k=="dew" else "察看痕迹","cur58_scan",1])
+	else: lines.append("先到"+a[0]+"找痕迹。也可以先让别人去。")
+	if lines.size()<5: lines.append(w.SKILL[k]+" · "+w.EFFECT[k])
+	if not here and s.navigation!="current": opts.append(["标出路线","cur58_track",1])
+	if s.navigation=="current" and not here: opts.append(["放下追踪","cur58_unpin"])
+	if not here and c.book: opts.append(["近日见闻","history58"])
+	if opts.size()<6: opts.append(["稍后","close"])
+	return [title,lines,opts]
+
+static func history(g):
+	var rows=[]
+	var w=g.currents
+	var c=g.s.currents
+	for row in c.book.slice(-3): rows.append(row.text)
+	for k in c.lore: rows.append(w.SKILL[k]+" · "+w.EFFECT[k])
+	return ["旅途余波",rows,[["回寻迹","trails56"]]]
+
+static func draw(land):
+	var g=land.g
+	var s=g.s
+	var w=g.currents
+	var c=s.currents
+	var e=c.open
+	for k in c.after:
+		var f=c.after[k]
+		var site=w.SITES[k][2+f.v][1]
+		if f.until>s.clock and f.won and land.bounds.has_point(site):
+			emblem(land,k,site*16,land.t,true)
+	if e:
+		for j in 2:
+			var at=w.site(e,j==1)[1]
+			if not land.bounds.has_point(at): continue
+			if j==0 or e.scan or e.read: emblem(land,e.k,at*16,land.t,false)
+			if int(e.scan)==j:
+				var tint=Color(HUE[e.k])
+				land.mark(at*16+Vector2(0,-27+sin(land.t*4)*2),tint)
+		if e.k=="echo" and e.get("shot_at",0)>s.clock:
+			var origin=w.site(e,true)[1]*16
+			land.draw_line(origin,e.aim*16,Color("ffd875",.65),1)
+			land.draw_arc(e.aim*16,7+sin(land.t*12)*2,0,TAU,12,Color("ffd875"),1)
+		for id in e.crew:
+			var person=g.guild.actor(s,id)
+			if not land.bounds.has_point(person.pos): continue
+			var center=(person.pos*16).round()+Vector2(0,-26)
+			var tone=Color(HUE[e.k])
+			land.draw_line(center-Vector2(3,0),center+Vector2(3,0),Color("152936"),4)
+			land.draw_line(center-Vector2(2,0),center+Vector2(2,0),tone,2)
+			if id==e.lead: land.draw_rect(Rect2(center-Vector2(1,3),Vector2(2,3)),tone)
+
+static func emblem(land,k,at,t,calm):
+	var tint=Color(HUE[k])
+	var beat=sin(t*2.6)
+	var shade=Color("122936")
+	var a=at.round()
+	land.draw_arc(a,13+beat,0,TAU,16,Color(tint,.48),1)
+	if k=="dew":
+		for j in 7:
+			var pt=(a+Vector2(-15+j*5,5+sin(j*2.4)*4)).round()
+			land.draw_line(pt,pt+Vector2(1,-5),shade,2)
+			land.draw_rect(Rect2(pt-Vector2(1,7),Vector2(4,3)),Color("a3ed83") if calm else Color("c8edff"))
+			if not calm: land.draw_rect(Rect2(pt-Vector2(0,11+int(fposmod(t*8+j*4,9))),Vector2(1,2)),tint)
+	elif k=="echo":
+		for j in 3:
+			var angle=t*(1.4 if not calm else .55)+j*TAU/3
+			land.draw_arc(a,16+beat,angle,angle+1.5,8,tint,1.3)
+			land.draw_rect(Rect2((a+Vector2.from_angle(angle)*16).round(),Vector2(3,2)),Color("fff7cc"))
+	else:
+		for side in [-1,1]:
+			var lamp=(a+Vector2(11*side,-10+beat*2)).round()
+			land.draw_line(lamp,lamp+Vector2(0,14),shade,2)
+			land.draw_circle(lamp,8,Color(tint,.24))
+			land.draw_rect(Rect2(lamp-Vector2(3,4),Vector2(6,8)),shade)
+			land.draw_rect(Rect2(lamp-Vector2(2,3),Vector2(4,5)),Color("ffe092") if calm else tint)
+			for j in 3:
+				var wave=a+Vector2(7*side+sin(2*t+j)*3,3*j)
+				land.draw_line(wave,wave+Vector2(7*side,0),tint,1)

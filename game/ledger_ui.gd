@@ -558,7 +558,7 @@ func careers(ui,o):
 	ui.draw_line(x+Vector2(30,257),x+Vector2(684,257),RULE,2)
 	var p=g.guild.actor(g.s,who).pos
 	ui.text(x+Vector2(30,290),g.map.area(p)+"    /    "+g.guild.state(g,who)+"    ·    离你 %d 步"%ceili(ui.p.distance_to(p)),22,JADE)
-	ui.text(x+Vector2(30,331),"心念  ·  "+g.society.life.line(g,who),22,GOLD,false,false,657)
+	ui.text(x+Vector2(30,331),"近况  ·  "+g.society.life.line(g,who),22,GOLD,false,false,657)
 	var latest=f.mem.back().result if f.mem else "在驿站歇脚，准备动身"
 	ui.text(x+Vector2(30,372),route_line(g,job) if job else latest.left(41),21,ui.PAPER,false,false,657)
 	ui.button(x+Vector2(175,451),298,"人物详情  ›","folk_"+who,false,66)

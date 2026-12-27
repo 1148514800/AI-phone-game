@@ -300,7 +300,7 @@ func copy(g,id):
 	if b.apprentice.away(f): goal=b.ROUTES[f.mission]
 	var life=s.society.life.people[who]
 	if life.clue!="" or life.reason!="" or life.apart>0:
-		goal=g.council.vocation.NAMES[s.careers[who].focus]+"  ·  "+g.society.life.line(g,who)
+		goal=g.council.vocation.NAMES[s.careers[who].focus]+"  ·  近况 "+g.society.life.line(g,who)
 	var p=g.study.profile(g,who)
 	var learned=[]
 	for skill in p.skills:
@@ -318,7 +318,7 @@ func copy(g,id):
 	var lines=[goal,plan.left(38),
 		"%s   生命 %d   口粮 %d   铜钱 %d   灯铢 %d   历练 %d"%[f.tool,a.hp,f.rations,f.coin,p.credit,f.xp],
 		"、".join(learned)+"   ·   "+("、".join(gear) if gear else "暂无装备"),
-		"对你 %+d    对%s %+d    已归来 %d 次   ·   %s"%[f.trust.get("player",0)+(s.trust if who=="xia" else 0),b.tag(buddy),f.trust.get(buddy,0),f.trips,f.origin]]
+		"信任你 %+d    对%s %+d    归来 %d 次   ·   %s"%[b.Memory.trust(s,who),b.tag(buddy),f.trust.get(buddy,0),f.trips,f.origin]]
 	if pack: lines[4]+="   "+"、".join(pack.slice(-2))
 	var memo=b.recall(g,who,f.mission,"player",2)
 	var last=b.roam.account(f)
@@ -378,9 +378,9 @@ func copy(g,id):
 		var wish=s.annals.people[who]
 		var short_wish=wish.purpose if wish.purpose.length()<=28 else wish.purpose.left(27)+"…"
 		if wish.purpose not in lines[0]:
-			if lines.size()<7: lines.append("心愿 · "+short_wish)
+			if lines.size()<7: lines.append("长期志向 · "+short_wish)
 			elif f.mind.mode=="" and journey=="" and life.apart<=0 and not b.apprentice.away(f):
-				lines[0]="心愿 · "+short_wish
+				lines[0]="长期志向 · "+short_wish
 			elif f.arc.metric!="" and f.mind.mode!="":
 				lines[0]=g.Agent.Goals.summary(g,who)+"  ·  "+(wish.purpose if wish.purpose.length()<=17 else wish.purpose.left(16)+"…")
 	while lines.size()>7: lines.remove_at(6)

@@ -26,6 +26,7 @@ var tales=preload("res://tales.gd").new()
 var band=preload("res://band.gd").new()
 var party=preload("res://party.gd").new()
 var wild=preload("res://relics56.gd").new()
+var currents=preload("res://currents58.gd").new()
 var plan_request:Callable
 
 func meet(share: bool,limit: int):
@@ -84,6 +85,7 @@ func _init(path="user://journey"):
 	Agent.init(self)
 	Social.setup(self)
 	wild.setup(self)
+	currents.setup(self)
 	guild.refresh(self)
 
 func make_enemy(id,pos,thorn,hp=0,elite=false):
@@ -315,6 +317,7 @@ func nearby():
 	echo.nearby(self,list)
 	sea.nearby(self,list)
 	wild.nearby(self,list)
+	currents.nearby(self,list)
 	var who=party.id(self)
 	var aid_key=""
 	if who!="" and party.member(self).hp<=0:
@@ -330,6 +333,7 @@ func nearby():
 	return list
 
 func site_weight(key):
+	if key=="current58": return -5.0 if s.navigation=="current" else 0.2
 	if key.begins_with("relic_"): return -3.5
 	if key.begins_with("sea_talk"):
 		var index=int(key.trim_prefix("sea_talk"))
@@ -345,7 +349,7 @@ func site_weight(key):
 
 func interact(key):
 	if s.p.hp<=0 or not nearby().any(func(a):return a[0]==key): return
-	if key.begins_with("relic_") or key.begins_with("sea_"):
+	if key=="current58" or key.begins_with("relic_") or key.begins_with("sea_"):
 		panel.emit(key)
 		return
 	if key=="freight": return society.command(self,"handoff")
@@ -773,6 +777,7 @@ func tick(dt,dir,attack):
 	guild.tick(self,dt)
 	Social.tick(self)
 	wild.tick(self)
+	currents.tick(self,dt)
 	if s.joined and s.p.hp>0: companion(dt)
 	combat.tick(self,dt)
 	for m in s.monsters: hostile(m,dt)

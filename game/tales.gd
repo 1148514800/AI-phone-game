@@ -20,6 +20,7 @@ func member(g,id):
 	return saga.team.player if id=="player" else id in saga.team.ids
 
 func held(g,id):
+	if g.currents.held(g,id): return true
 	if g.society.busy(g,id): return true
 	var saga=g.s.get("saga")
 	if not saga: return false # Guild also refreshes during new-world setup.
@@ -46,7 +47,7 @@ func history(g,id):
 		var rel=g.s.saga.links.get(id+"_"+peer,{})
 		if not rel: continue
 		var detail=[]
-		if rel.mentor: detail.append("向其学过"+"、".join(rel.mentor.map(func(k):return g.study.NAMES[k])))
+		if rel.mentor: lines.append(g.guild.tag(id)+"向"+g.guild.tag(peer)+"学会"+"、".join(rel.mentor.map(func(k):return g.study.NAMES[k])))
 		if rel.shared: detail.append("一同完成%d单"%rel.shared)
 		if rel.deals: detail.append("换粮%d次"%rel.deals)
 		if rel.rival: detail.append("竞争%d次"%rel.rival)
@@ -131,6 +132,7 @@ func post(g):
 	if s.clock>10 and not preload("res://first_path.gd").focus(g): g.notice.emit("公会 · "+e.title+"　可查看小队委托","collect")
 
 func at_rest(g,id):
+	if g.currents.held(g,id): return false
 	if id not in IDS or g.society.busy(g,id) or g.party.id(g)==id or g.council.blocked(g,id) or id in g.guild.pending: return false
 	var f=g.s.folk[id]
 	var a=g.guild.actor(g.s,id)

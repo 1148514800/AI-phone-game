@@ -68,7 +68,7 @@ func copy(g):
 		opts.append(["有人求助","story_aid",1])
 	if who in g.s.folk:
 		var p=g.s.annals.people[who]
-		lines.append(g.guild.tag(who)+"的打算 · "+p.purpose.left(25))
+		lines.append(g.guild.tag(who)+"的长期志向 · "+p.purpose.left(23))
 		if t.ids.size()>1:
 			var link=g.Social.tie(g,who,t.ids[1])
 			if link and lines.size()<6: lines.append("与"+g.guild.tag(t.ids[1])+(" · 长期搭档" if link.partners else " · 往来")+"　守约%d次　撤约%d次"%[link.kept,link.broken])

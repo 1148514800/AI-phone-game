@@ -191,6 +191,7 @@ func _draw():
 	freight_badge=Vector2.ZERO
 	if s.has("econ"): freight_site(s)
 	g.wild.draw(self)
+	g.currents.UI.draw(self)
 	for m in s.monsters:
 		if m.hp<=0 or not bounds.has_point(m.pos): continue
 		if m.warn>0:

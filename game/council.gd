@@ -37,6 +37,7 @@ func priority(g,id):
 	var f=s.folk[id]
 	var a=b.actor(s,id)
 	if a.hp<=0 or f.lost or blocked(g,id) or b.pending.has(id) or not b.viable(g,f): return 0
+	if g.currents.held(g,id): return g.currents.priority(g,id)
 	if parley.held(g,id): return parley.rank(g,id)
 	if g.tales.held(g,id): return 0
 	if s.has("careers") and s.careers[id].bid_at>s.clock: return 0
@@ -95,7 +96,7 @@ func dispatch(g,ai,start=""):
 		if rank<=0: continue
 		if pool!=null and not pool.valuable(ai,g,id,rank): continue
 		if pool!=null and start=="" and not budget(g,id,rank): continue
-		if rank not in [4,parley.RANK,vocation.RANK] and g.s.clock<field_backoff.get(id,0): continue
+		if rank not in [4,parley.RANK,vocation.RANK,8,9] and g.s.clock<field_backoff.get(id,0): continue
 		if rank==1 and considered.get(id,[])==[f.trips,f.mission,f.jobs[0]]: continue
 		ranks[id]=rank
 		order.append(id)
@@ -111,7 +112,7 @@ func dispatch(g,ai,start=""):
 	for id in order:
 		var f=g.s.folk[id]
 		var mode="plan" if ranks[id]==4 else "field"
-		if mode=="field" and (not worker.supports_dialog or (start!="" and ranks[id]!=5.5)): continue
+		if mode=="field" and (not worker.supports_dialog or (start!="" and ranks[id] not in [5.5,8,9])): continue
 		if id==review:
 			vocation.reviewing=id
 			vocation.expires=g.s.clock+10.0
@@ -145,6 +146,9 @@ func resolved(g,id,kind,ok):
 		if mind.cloud_errors>=2: mind.retry_at=g.s.clock+120.0
 	if kind=="field" and id==vocation.reviewing:
 		vocation.release(id)
+		g.guild.pending.erase(id)
+		return
+	if not ok and g.currents.held(g,id):
 		g.guild.pending.erase(id)
 		return
 	if not ok and g.guild.pending.has(id):
@@ -222,6 +226,8 @@ func ask_trade(line):
 func event_source(e):
 	# Old barter entries for the seed use the player's viewpoint. Never
 	# quote that text as a first-person acquisition by the merchant.
+	if e.key=="route": return "未来计划"
+	if e.source in ["驿站消息","水闸公报","当面转述"]: return "转述 · "+e.source
 	return "旅人视角" if e.key=="deal" and e.get("who","") in ["mi","wu"] and not e.has("swap") else e.source
 
 func event_line(e):
@@ -262,6 +268,8 @@ func memories(g,id,line,status):
 	var rows=[]
 	var recalled=[]
 	var trade=ask_trade(line)
+	# Don’t let unrelated field resolutions crowd an ordinary answer.
+	var recall_field=line=="" or preload("res://facts58.gd").investigate(line) or mentions(line,["经历","最近","探险","冒险","调查","同行","线索","伙伴","一起","共同","做过","上次","见过","听说"])
 	if trade:
 		# Don't also surface an earlier transaction under recent outcomes.
 		status.recent_outcomes=f.mem.slice(-3).filter(func(e):return not is_trade(e)).map(event_line)
@@ -271,6 +279,8 @@ func memories(g,id,line,status):
 			if e.get("swap") is Dictionary: status.exchange=e.swap.duplicate()
 			recalled.append(event_line(e))
 		else: status.exchange={"记录":"无匹配交易"}
+	if not recall_field:
+		status.recent_outcomes=f.mem.slice(-3).filter(func(e):return e.key not in ["field58","venture58"] and not (trade and is_trade(e))).map(event_line)
 	var people=[]
 	for peer in b.IDS+["smith","tutor"]:
 		if peer!=id and b.tag(peer) in line:
@@ -281,7 +291,7 @@ func memories(g,id,line,status):
 		for item in b.GOODS.values()+g.study.NAMES.values()+g.study.FORMS.values()+g.study.GEAR.values()+["矿石","口粮","教会","传授"]:
 			if item in line: items.append(item)
 	for e in f.mem:
-		if trade and is_trade(e): continue
+		if trade and is_trade(e) or not recall_field and e.key in ["field58","venture58"]: continue
 		var label=b.LABEL.get(e.key,"")
 		var rank=e.weight+int(e.key==f.mission)*4+int(e.peer=="player")*2
 		var topic=b.Memory.score(e,line)
@@ -299,6 +309,7 @@ func detail(g,id,kind,message):
 	if id not in b.IDS: return {}
 	if (kind=="field" and id!=vocation.reviewing and Intents.field(g,id)) or (kind=="chat" and Intents.chat(g,id)): return Intents.context(g,id,kind,message)
 	if kind=="field" and id==vocation.reviewing: return vocation.context(g,id)
+	if kind=="field" and g.currents.held(g,id): return g.currents.context(g,id)
 	var occupied=g.tales.held(g,id)
 	if occupied and kind!="chat":
 		return parley.context(g,id) if kind=="field" and parley.held(g,id) else {}
@@ -375,7 +386,7 @@ func situation(g,id,chat=false):
 	for key in f.bag:
 		var item=b.GOODS.get(key,"矿石")
 		inventory[item]=inventory.get(item,0)+1
-	var bonds={"旅人":f.trust.get("player",0)+(s.trust if id=="xia" else 0)}
+	var bonds={"旅人":b.Memory.trust(s,id)}
 	for peer in f.trust:
 		if peer!="player": bonds[b.tag(peer)]=f.trust[peer]
 	var sites={}
@@ -504,6 +515,8 @@ func apply(g,id,choice,say,source,kind):
 		return Intents.apply(g,id,kind,choice,say,source)
 	if kind=="field" and id==vocation.reviewing:
 		return apply_review(g,id,choice,source,say)
+	if kind=="field" and g.currents.held(g,id):
+		return g.currents.decide(g,id,choice,source,say)
 	if kind=="field" and parley.held(g,id):
 		if not parley.options(g,id).has(choice): return false
 		var terms=parley.spoken(g,id,choice,say)

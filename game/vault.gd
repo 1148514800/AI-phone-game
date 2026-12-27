@@ -15,6 +15,23 @@ func _init(path = "user://journey"):
 	if path=="": return
 	DirAccess.make_dir_recursive_absolute(path)
 
+# The previous file format is a SHA-256 prefix and a raw Dictionary Variant.
+# New files keep the checksum over their entire body, including the marker
+# and decompression size. Larger or incompressible snapshots stay raw.
+const PACKED_MAGIC=0x3835544d # little endian "MT58", never a Variant tag
+const MAX_PACKED_RAW=16*1024*1024
+
+func _pack(raw:PackedByteArray) -> PackedByteArray:
+	if raw.size()>MAX_PACKED_RAW: return raw
+	var compressed=raw.compress(FileAccess.COMPRESSION_ZSTD)
+	if compressed.is_empty() or compressed.size()+8>=raw.size(): return raw
+	var body=PackedByteArray()
+	body.resize(8)
+	body.encode_u32(0,PACKED_MAGIC)
+	body.encode_u32(4,raw.size())
+	body.append_array(compressed)
+	return body
+
 func _read_payload(path) -> PackedByteArray:
 	var bytes = FileAccess.get_file_as_bytes(path)
 	if bytes.size() < 40:
@@ -22,6 +39,12 @@ func _read_payload(path) -> PackedByteArray:
 	var payload = bytes.slice(32)
 	if digest(payload) != bytes.slice(0,32):
 		return PackedByteArray()
+	if payload.decode_u32(0)==PACKED_MAGIC:
+		var size=payload.decode_u32(4)
+		if size<=payload.size() or size>MAX_PACKED_RAW or payload.size()<=8: return PackedByteArray()
+		var raw=payload.slice(8).decompress(size,FileAccess.COMPRESSION_ZSTD)
+		if raw.size()!=size: return PackedByteArray()
+		return raw
 	return payload
 
 func read(path):
@@ -29,7 +52,9 @@ func read(path):
 	return {} if payload.is_empty() else _decode(payload)
 
 func _decode(payload):
-	var data = bytes_to_var(payload)
+	return _checked(bytes_to_var(payload),true)
+
+func _checked(data,normalize=false):
 	if typeof(data) != TYPE_DICTIONARY or not data.get("schema") in [1,2,3]:
 		return {}
 	if not data.has_all(["world","clock","mode","food","energy","water","plan","joined","sample","paid","lever","channel","limit","trust","pledge","warned","conflict","upgrade","rank","route","share","roll","dodge","dash","expedition"]):
@@ -69,8 +94,10 @@ func _decode(payload):
 	if not Reach.valid(data): return {}
 	if not preload("res://echo.gd").valid(data): return {}
 	if not preload("res://society.gd").valid(data): return {}
-	if data.schema==3 and not validate_people(data): return {}
+	if data.schema==3 and not validate_people(data,normalize): return {}
 	if data.schema==3 and data.has("rules21") and not validate_rules(data): return {}
+	if data.get("navigation")=="current" and not data.has("currents"): return {}
+	if data.has("currents") and (data.schema!=3 or not preload("res://currents58.gd").valid(data)): return {}
 	if data.schema>=2:
 		if not data.has_all(["power","spell_cd","spell_total","hunt_state","trip","hunt","hunt_target","task_id","ai_cool"]): return {}
 		for key in ["skills","missiles","effects"]:
@@ -113,7 +140,7 @@ func valid_orb(orb):
 	return true
 
 func validate_rules(d):
-	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east","study","saga","freight","echo","sea","wild"]: return false
+	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east","study","saga","freight","echo","sea","wild","current"]: return false
 	for k in ["meal_cd","recover_delay","round_turn","camp_stock"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[k]) or d[k]<0: return false
 	if not d.market.get("medicine") is int or not d.get("dispatch_log") is Array or d.dispatch_log.size()>18: return false
@@ -137,7 +164,7 @@ func validate_rules(d):
 			if not n is int: return false
 	return true
 
-func validate_people(d):
+func validate_people(d,normalize=false):
 	if not d.get("folk") is Dictionary or not d.get("market") is Dictionary or not d.get("garden") is Dictionary: return false
 	if d.garden.get("mode") not in ["","flow","keep","split"] or not d.garden.has_all(["lost","charted","clamp","mended","seal","route","relic","seed","switches"]): return false
 	if d.garden.get("seed") not in ["","cut","full"] or d.garden.get("route") not in ["","seed","repair"] or not d.garden.switches is int: return false
@@ -171,8 +198,8 @@ func validate_people(d):
 			if not e is Dictionary or not e.has_all(["place","serial","key","peer","time","result","source","weight"]) or not e.place is Vector2 or not e.place.is_finite(): return false
 			# Old route keys (notably &"supply") can use Godot's interned
 			# string representation. No other types are coerced.
-			if e.key is StringName: e.key=str(e.key)
-			if not e.key is String or not e.peer is String or not e.result is String or not e.source is String: return false
+			if normalize and e.key is StringName: e.key=str(e.key)
+			if not (e.key is String or e.key is StringName) or not e.peer is String or not e.result is String or not e.source is String: return false
 			if not e.serial is int or typeof(e.time) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(e.time): return false
 			if typeof(e.weight) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(e.weight): return false
 		for key in ["work","stuck","at","coin","xp","rations","revision","trips","harvest"]:
@@ -209,15 +236,19 @@ func restore():
 	damaged = not files.is_empty()
 	return {}
 
-# The worker sees only the immutable serialized bytes. The caller validates
-# that exact encoding in parallel, then waits for a full, checksummed readback.
+# Workers see only the immutable bytes. The main thread checks the source
+# state while the serializer output is decoded and storage verified in parallel.
 # Nothing can be published or acknowledged before both checks have passed.
 func _stage(tmp:String,payload:PackedByteArray,result:Dictionary):
+	var body=_pack(payload)
 	var file = FileAccess.open(tmp,FileAccess.WRITE)
 	if file == null: return
-	var ok=file.store_buffer(digest(payload)) and file.store_buffer(payload)
+	var ok=file.store_buffer(digest(body)) and file.store_buffer(body)
 	file.close()
 	result.ok=ok and _read_payload(tmp)==payload
+
+func _parse(raw:PackedByteArray,decoded:Dictionary):
+	decoded.data=bytes_to_var(raw)
 
 func write(state):
 	if folder=="": return true # Isolated, non-persistent rehearsal.
@@ -229,7 +260,17 @@ func write(state):
 	if payload.is_empty(): return false
 	var result={"ok":false}
 	var task=WorkerThreadPool.add_task(_stage.bind(tmp,payload,result),true,"Journey readback")
-	var valid=not _decode(payload).is_empty()
+	var valid=false
+	if OS.get_processor_count()>=3:
+		# During validation the live world stays on this thread and cannot tick.
+		# Require a full native decode equal to the validated world as well as
+		# a byte-identical decompressed readback. Never publish a stale result.
+		var decoded={}
+		var check=WorkerThreadPool.add_task(_parse.bind(payload,decoded),true,"Journey decode")
+		var accepted=not _checked(state).is_empty()
+		valid=WorkerThreadPool.wait_for_task_completion(check)==OK and accepted and decoded.get("data")==state
+	else:
+		valid=not _decode(payload).is_empty()
 	if WorkerThreadPool.wait_for_task_completion(task)!=OK or not result.ok or not valid:
 		return false
 	var dest = folder.path_join("%012d.sav" % (seq+1))

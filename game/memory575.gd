@@ -3,13 +3,18 @@ extends RefCounted
 # and the existing limits. Goals, inventory, learned skills and active agreements
 # still come directly from their respective simulation systems.
 const R=preload("res://registry.gd")
-const RESEARCH=["field56","inquiry","discovery","clue","trace","expedition","joint"]
+const RESEARCH=["field56","inquiry","discovery","clue","trace","expedition","joint","field58","venture58"]
 const COMPANY=["team","pair","allies","join","leave","passed","pact","band","breach","rescue","aid","lost"]
 const STUDY=["lesson","master","teach","learn"]
 const OUTCOME={"kept":"守约","failed":"未完成","broken":"撤约","refused":"拒绝","expired":"到期","resolved":"结案"}
 const HISTORIC=["当初","最早","第一次","起初","最初","最开始"]
 const PARTNER=["和我","我们","咱们","跟我","旅人","教我","救我","我救","你我","我和"]
-const THEMES=["救","援","同行","同伴","帮忙","约定","撤约","失约","种园","水闸","山泉","分流","回水","调查","遗迹","线索","核对","共研","灯龛","勘灯","织谱","渡口","退潮","火球","风刃","教学","得救","霜籽","口粮","学习","搭档","转折"]
+const THEMES=["救","援","同行","同伴","帮忙","约定","撤约","失约","种园","水闸","山泉","分流","回水","调查","遗迹","线索","核对","共研","灯龛","勘灯","织谱","渡口","退潮","火球","风刃","教学","得救","霜籽","口粮","学习","搭档","转折","异象","药圃","归灯","风脉"]
+
+# The guild has always displayed rapport plus the shared travel score.
+# Dialogue and the companion sheet should show the same total.
+static func trust(s,id):
+	return s.get("folk",{}).get(id,{}).get("trust",{}).get("player",0)+(s.trust if id=="xia" else 0)
 
 static func has_any(line,words):
 	for word in words:
@@ -39,7 +44,7 @@ static func prune(rows):
 		kinds[key]=kinds.get(key,0)+1
 		if keep or i>=rows.size()-8: continue
 		var rank=mini(4,e.weight)
-		if key in ["water","seed","first","expedition","breach"]: rank+=13
+		if key in ["water","seed","first","expedition","breach","venture58"]: rank+=13
 		elif key in STUDY or key in RESEARCH or key in ["rescue","aid","lost","boss"]: rank+=9
 		elif key in COMPANY or key=="deal": rank+=5
 		if e.peer=="player": rank+=4
@@ -136,8 +141,11 @@ static func score(e,line):
 	if line=="": return 3 if e.key in ["replan","breach","lost","expedition","inquiry"] else 0
 	var rank=int(named(e.peer,line))*14
 	if has_any(line,["伙伴","组队","同行","同伴","信任","一起","搭档"]) and e.key in COMPANY: rank+=7
-	if has_any(line,["探索","遗迹","发现","线索","调查","见过"]) and e.key in RESEARCH: rank+=9
+	if has_any(line,["探索","遗迹","发现","线索","调查","见过","见到","查过","目睹","亲眼","看到","异象","异常"]) and e.key in RESEARCH: rank+=9
 	if has_any(line,["教","学会","师傅","传授","请教","心得"]) and e.key in STUDY: rank+=10
+	if has_any(line,["亲眼","亲见","亲历","自己见","亲自"]) and e.source=="亲历": rank+=4
+	if has_any(line,["传闻","消息","谁说","听到","听说","转述"]) and e.source in ["传闻","当面转述","水闸公报","驿站消息"]: rank+=8
+	if has_any(line,["异象","异变","调查队","异常"]) and e.key in ["field58","venture58"]: rank+=12
 	if has_any(line,["救","帮过"]) and e.key in ["rescue","aid","relief"]: rank+=12
 	for word in THEMES:
 		if word in line and word in e.result: rank+=5

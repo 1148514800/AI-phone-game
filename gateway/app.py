@@ -130,8 +130,8 @@ NEGOTIATION = ("正在冒险者之间当面协商。按status.negotiation的阶�
                "固定领队始终是发起人。counter只改分配，保留粮钱、教学条款，须再确认。"
                "向发言对象说自己的考量。decline结束协商，不许再报价或承诺。"
                "条款以options为准，对方原话只作参考。")
-CAREER = ("自主决定长期方向，设想适合自己的具体志向，用第一人称说出打算和依据，控制在38字内。只谈将来的追求，勿虚构亲历。对照horizon的阶段进度、性格、亲历、行会和运单权衡。"
-          "可延续或转行，decline保留当前方向。商贸优先争取货运，待运货物尚未承接。"
+CAREER = ("选择下一阶段的发展方向。用第一人称在38字内说出打算、依据及与长期方向的关联。一次选择不代表永久改志，勿虚构亲历。对照horizon的阶段进度、性格、亲历、行会和运单权衡。"
+          "可延续或改换阶段目标，decline暂不调整。商贸优先争取货运，待运货物尚未承接。"
           "说出选择的理由，勿承诺接单、改变余额或替人加入行会。")
 INVITATION = ("同路可邀旅人，也可独行。邀约选invite_对应路线或meet_up，问对方意愿，"
               "尊重拒绝，不催促，被拒仍可独行。")
@@ -194,7 +194,9 @@ def conflicts_with_scene(scene, line):
     return False
 
 
-CHAT57 = ("个人线索里的亲见和与旅人共研是已确认记录。问及某项时先核对原名再答，"
+CHAT58 = "按message用自己的口吻直接回答，询问选talk。核对依据是已存事实，过往话语不作证据。只谈所问地点，比较时逐地说清。亲见、与旅人共研、同读分开，不能把自己的经历说成一起做过。转述点明来源，判断和计划不当作结果。物资只报记录的名称和数量，柜台、火塘不算随身；未记录的别猜有或缺。证据不足就说明，指代不明先询问。最多六十字，别复述刚说过的话。"
+CHAT57 = ("只把亲历当作自己的见闻。驿站消息、公报、转述须点明来源。计划和判断不能当成成果，未记录的物资不猜有或缺。"
+          "个人线索里的亲见和与旅人共研是已确认记录。问及某项时先核对原名再答，"
           "分清亲见、共研和传闻，不否认已有经历，也不要把共研说成亲眼到场。"
           "追问时从同路亲历补充新的观察，性格只影响语气，别重复身世。"
           "以同行现场为准。只用同行调查指路，若为空就没有约定的寻迹目标。"
@@ -223,6 +225,13 @@ def messages(ctx):
                 if isinstance(social, dict) and social.get("人生志向") == ctx.goal:
                     state["social55"] = {k: v for k, v in social.items() if k != "人生志向"}
             return (goals54 if enhanced else agent53).messages(ctx.model_copy(update={"status": state}))
+        scene = ctx.status.get("同行现场")
+        if ctx.kind == "chat" and isinstance(scene, dict) and isinstance(scene.get("核对依据"), dict):
+            recent = scene.get("刚说过")
+            data = {"name": ctx.name, "traits": ctx.traits, "message": ctx.message, "核对依据": scene["核对依据"],
+                    "刚说过": recent[-1:] if isinstance(recent, list) else [], "options": ctx.options, "allowed": ctx.allowed}
+            return [{"role": "system", "content": JOURNEY_SYSTEM + CHAT58},
+                    {"role": "user", "content": json.dumps(data, ensure_ascii=False, separators=(",", ":"))}]
         if ctx.status.get("shore") is True:
             if ctx.kind == "field":
                 state = dict(ctx.status)
@@ -280,7 +289,7 @@ def messages(ctx):
             system += ('\n仅返回 {"action":"allowed中的单个英文代号","say":"一句中文打算"}，不要添加解释字段。'
                        '已承诺不等于已履约。个人判断与传闻仅供参考。')
         if ctx.status.get("career"):
-            system += "\ncareer记录当前志向与阶段进度，选路时兼顾它和眼前紧急需求。society是本人行会与货运记录。"
+            system += "\ncareer记录当前阶段方向与进度，选路时兼顾它和眼前紧急需求。society是本人行会与货运记录。"
         if ctx.status.get("shipment"):
             system += "shipment是当前运单，总运费不等于个人收入，取货或在途不能算送达。"
         personal = "growth" in ctx.status

@@ -157,14 +157,13 @@ static func review(g,id,focus,source,why):
 	if focus=="research" and evidence.get("mentor",0)>0 and owned.study.skills.size()>=2: role="mentor"
 	if focus=="venture" and current and current.members[0]==id and current.members.size()>1 and evidence.get("lead",0)>=2: role="lead"
 	if focus=="trade" and evidence.get("care",0)>0 and (R.VALUES[id].care>=8 or evidence.care>evidence.get("trade",0)): role="care"
-	var reason=why.strip_edges().left(70)
-	if reason=="": reason=String(p.anchors[0].text if p.anchors else R.PEOPLE[id][2])
+	var why_line=preload("res://purpose58.gd").consider(g,id,role,source)
+	if why_line=="": return
 	var changed=p.role!=role
-	if not changed and source=="本地" and p.epoch>0: return
 	var before=p.purpose
 	var old_role=p.role
 	p.role=role
-	p.why=reason
+	p.why=why_line
 	p.source=source
 	p.epoch+=1
 	p.last=s.clock
@@ -173,13 +172,14 @@ static func review(g,id,focus,source,why):
 	elif role=="mentor": p.purpose="将"+g.study.NAMES[owned.study.skills.back()]+"传给需要的伙伴"
 	elif role=="lead": p.purpose="带"+current.name+"的伙伴兑现委托"
 	elif role=="care": p.purpose="为渡口织户和同行者筹粮" if owned.has("shore") else "为途中缺粮的人补给"
-	elif role=="trade" and g.council.vocation.orders(g): p.purpose="靠送货维持生计，留意"+g.council.vocation.orders(g)[0]
-	elif role=="research": p.purpose=g.guild.apprentice.PURPOSE[id]
+	elif role=="trade": p.purpose=R.PURPOSE[id] if R.CAREER[id]=="trade" else "和常同行的伙伴把商路走稳"
+	elif role=="research":
+		var learned=owned.study.notes if owned.study.notes else owned.study.skills
+		if learned: p.purpose="研习"+g.study.NAMES[learned.back()]+"，找办法"+g.guild.apprentice.PURPOSE[id]
 	elif role=="venture": p.purpose=R.PEOPLE[id][2] if R.CAREER[id]=="venture" else "循着"+g.map.area(g.guild.actor(s,id).pos)+"的线索开辟新路"
 	if changed:
 		p.points=0
 		p.wins=0
-	var why_line="复盘前的亲历 · "+p.anchors[0].text if p.anchors else "截至此时共归来%d次"%owned.trips
 	var turn=g.guild.tag(id)+" · "+TITLES[old_role]+" → "+TITLES[role]
 	p.turns.append({"time":int(s.clock),"from":before,"to":p.purpose,"basis":why_line,"source":source})
 	p.turns.back().changed=changed

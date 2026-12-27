@@ -55,10 +55,19 @@ func trail_keys(compact):
 		var key=keys[i]
 		var at=origin+Vector2(i*68+34,33)
 		hits.append([Rect2(at-Vector2(34,36),Vector2(68,72)),key])
-		var active=(key=="sea_book" and s.navigation=="sea") or (key=="trails56" and s.navigation=="wild") or key=="ledger"
+		var active=(key=="sea_book" and s.navigation=="sea") or (key=="trails56" and s.navigation in ["wild","current"]) or key=="ledger"
 		if active: box(Rect2(at-Vector2(31,30),Vector2(62,60)),Color("296360"),12,Color("ffcc7ccc"),2)
 	for i in keys.size(): symbol(STRIP[keys[i]][0],origin+Vector2(i*68+34,18),36)
-	for i in keys.size(): text(origin+Vector2(i*68+34,49),STRIP[keys[i]][1],20,PAPER,true)
+	for i in keys.size():
+		var key=keys[i]
+		var field=s.get("currents",{}).get("open",{}) if key=="trails56" else {}
+		var label=STRIP[key][1]
+		if field:
+			var badge=origin+Vector2(i*68+56,10)
+			draw_circle(badge,7,Color("142634"))
+			draw_circle(badge,5,Color(g.currents.UI.HUE[field.k]))
+			if field.phase=="offer": label="邀约"
+		text(origin+Vector2(i*68+34,49),label,20,Color("ffda8a") if field else PAPER,true)
 
 func navigation():
 	var origin=Vector2(size.x-safe-218,17+top_pad)
@@ -271,6 +280,11 @@ func _draw():
 func guidance():
 	if s.meal_cd<=0 and s.food>0 and (s.energy<24 or s.p.hp<47): return "点干粮同时恢复生命和精力"
 	var mode=game.atlas.kind(g)
+	if mode=="current":
+		var e=s.currents.open
+		if e.scan and e.k=="wake": return "护送引火 · 余%d秒"%maxi(0,ceili(e.get("ember",s.clock)-s.clock))
+		if e.signed: return "约好与"+g.guild.tag(e.lead)+"合勘 · "+("在终点会合" if e.scan else "先核对痕迹")
+		return g.currents.TITLE[e.k]+" · 靠近后点金色按钮"
 	if mode=="wild":
 		var k=s.wild.pin
 		if s.wild.trails[k].step==3 and g.near(g.target()[1],9):
@@ -602,7 +616,9 @@ func dialog():
 		button(origin+Vector2(40+width*(0.5+i%3),height-67-(rows-1-int(i/3))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
-	if id=="trails56": return g.study.Margins.trails(g,g.wild.copy(g,id))
+	if id=="current58": return g.currents.UI.copy(g)
+	if id=="history58": return g.currents.UI.history(g)
+	if id=="trails56": return g.currents.UI.trails(g,g.study.Margins.trails(g,g.wild.copy(g,id)))
 	if id.begins_with("relic_"): return g.wild.copy(g,id)
 	if id.begins_with("sea_"): return g.sea.UI.copy(g,id)
 	if id.begins_with("first_"): return game.opening.copy(id,game.practice)
@@ -621,7 +637,9 @@ func copy(id):
 			var hint="新版本保留了你的旧进度。可切到另一段旅程从头试玩。" if s.save_hint else game.ai.status_text()
 			if game.ai.direct!=null:
 				var u=game.personal.usage
-				hint="%s  ·  %d/%d 次  $%.6f  ·  采纳 %d/%d"%[game.ai.status_text(),u.calls,game.personal.config.get("calls",u.calls),u.spent/1000000.0,game.ai.outcomes.filter(func(v):return v.reason=="ok").size(),game.ai.outcomes.size()]
+				hint="%s · %d/%d次 $%.6f/$%.6f · 采纳%d/%d"%[game.ai.status_text(),u.calls,game.personal.config.get("calls",u.calls),u.spent/1000000.0,game.personal.config.get("budget",u.spent)/1000000.0,game.ai.outcomes.filter(func(v):return v.reason=="ok").size(),game.ai.outcomes.size()]
+			elif game.personal.loaded and not game.personal.fault and game.personal.usage.calls>0:
+				hint+=" · 直连累计 %d次 $%.6f"%[game.personal.usage.calls,game.personal.usage.spent/1000000.0]
 			return ["旅途暂停",["%s    %s    %d 分 %02d 秒    存档 %d"%[slot,g.map.area(p),int(time/60),int(time)%60,g.vault.seq],"下一步    "+g.target()[0],hint],[
 				["跳过引导","free_walk"] if game.opening.active(g) else ["重温序章与引导","rehearse"],["操作说明","help"],["伙伴连接","direct"],["开启声音" if game.muted else "静音","mute"],
 				["切换旅程","book"],["保存并退出","quit"],[game.DISPLAY_LABELS[game.display_mode],"display"],["继续旅途","close",1]]]
@@ -644,7 +662,7 @@ func copy(id):
 			if s.x.hp<=0: opts=[["撤回","check"],["我去救她","close",1]]
 			var conflict=s.conflict
 			if s.retreat_dispute: conflict+="  上次没及时撤回"
-			return ["夏芒   /   "+MODES[s.mode]+"    ·    "+game.ai.status_text(),["信任  %+d     体力  %d / 82     相隔 %d 步"%[s.trust,s.x.hp,int(s.x.pos.distance_to(p))],("继续勘察" if s.paid else s.pledge)+"    撤退线 "+str(s.limit),history,"分歧  ·  "+(conflict if conflict else "暂无"),game.ai_line.left(44),game.ai_line.substr(44)],opts]
+			return ["夏芒   /   "+MODES[s.mode]+"    ·    "+game.ai.status_text(),["信任 %+d（同行%+d 往来%+d）  体力 %d/82  相距%d步"%[g.guild.Memory.trust(s,"xia"),s.trust,s.get("folk",{}).get("xia",{}).get("trust",{}).get("player",0),s.x.hp,int(s.x.pos.distance_to(p))],("继续勘察" if s.paid else s.pledge)+"    撤退线 "+str(s.limit),history,"分歧  ·  "+(conflict if conflict else "暂无"),game.ai_line.left(44),game.ai_line.substr(44)],opts]
 		"roles":
 			for id_ in ["scout","gather","assist","cover"]:
 				if id_ in g.allowed(): opts.append([{"scout":"查线索","gather":"采补给","assist":"转绞盘","cover":"掩护我"}[id_],id_,1])
@@ -688,7 +706,7 @@ func copy(id):
 			if g.can_assist(): opts.append(["交给夏芒","assist",1])
 			return ["支渠绞盘",["转动三秒升起浮桥，受伤会停手。","不想打？往西走，有冰道和木桥。"],opts]
 		"frost": return ["霜晶水尺",["制冷还在取水，回水却停了。难怪山下会缺水。","带一枚霜晶回驿站，给大家看看。","两处线索互相印证，额外获得干粮。" if clues==2 else "另一处记录尚未查验。现在取样，或先去找齐证据。"],[["再看看","close"],["采集霜晶","take",1]]]
-		"end": return ["远征完成   /   "+s.route,[g.chapter.summary(g),"证据  %d / 2     夏芒信任  %+d      东侧浮桥  %s"%[clues,s.trust,"已通" if s.done.has("valve") else "未开"],"夏芒保管霜晶，你们在报告上签下了两个人的名字。" if s.share else "驿站收下样本，水路记录留在柜台。","选一项研习。远引增加对敌施法距离，延时让冰桥更持久。"],[["引水 · 远引","learn_water",1],["霜结 · 延时","learn_ice",1]]]
+		"end": return ["远征完成   /   "+s.route,[g.chapter.summary(g),"证据  %d / 2     夏芒同行信任  %+d      东侧浮桥  %s"%[clues,s.trust,"已通" if s.done.has("valve") else "未开"],"夏芒保管霜晶，你们在报告上签下了两个人的名字。" if s.share else "驿站收下样本，水路记录留在柜台。","选一项研习。远引增加对敌施法距离，延时让冰桥更持久。"],[["引水 · 远引","learn_water",1],["霜结 · 延时","learn_ice",1]]]
 		"damaged": return ["没有可读的快照",["已停止写入，原有档案仍保留。可切换到另一段旅程。"],[["切换旅程","switch",1]]]
 	var lore={
 	"pipe":["回水铜管","下缘的锈痕顺坡朝南。过去这里有很急的水流。","铜管现在是空的，进水支管却仍在颤动。去北面查水尺。"],

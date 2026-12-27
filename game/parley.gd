@@ -1,13 +1,99 @@
 extends RefCounted
 # Only accepted replies are journalled. Raw input and account credentials never enter a journey.
+const Facts=preload("res://facts58.gd")
+const SHELVES=["同行","成长","近事"]
+var shelf=0
+var leaves=[]
+var leaf=0
+var owner=""
+
+# Snapshot a small selection once per opening, never re-sort while reading.
+# Wordless legacy counters and proposals cannot establish a shared adventure.
+func collect(g,id):
+	var f=g.s.folk[id]
+	var p=g.s.annals.people[id]
+	var shared=[]
+	var growth=[]
+	var recent=[]
+	var rows=f.mem.duplicate()
+	rows.reverse()
+	for e in rows:
+		var label=Facts.provenance(e)
+		if label=="转述": label+=" · "+e.source
+		elif g.council.event_source(e)=="旅人视角": label="旅人视角"
+		var row=[e.time,label,e.result]
+		if Facts.with_player(e): shared.append(row)
+		if label=="亲历" and e.key in ["venture58","expedition","inquiry","master","lesson","teach","learn","field56","discovery"]: growth.append(row)
+		if recent.size()<8 and not recent.any(func(a):return a[2]==e.result): recent.append(row)
+	for turn in p.turns:
+		if turn.get("changed",true): growth.append([turn.time,"长期志向  ·  "+turn.source,turn.to])
+	var tie=g.Social.tie(g,id,"player")
+	for key in ["first_kept","setback"]:
+		if key in tie:
+			var mark=tie[key]
+			shared.append([mark.at,"首次守约" if key=="first_kept" else Facts.M.OUTCOME[mark.result],mark.text])
+	# Old co-authorship and teaching receipts have no saved date. Label them
+	# explicitly; never assign one from a different encounter.
+	var records=Facts.together(g,id,"")
+	for field in ["共研","同读","向旅人学会","教给旅人"]:
+		for item in records.get(field,[]):
+			if not shared.any(func(a):return item in a[2]): shared.append([-1,"同行留痕",field+"  ·  "+item])
+	var books=[]
+	for group in [shared,growth,recent]:
+		group.sort_custom(func(a,b):return a[0]>b[0])
+		var keep=[]
+		for row in group:
+			if not keep.any(func(a):return a[2]==row[2]): keep.append(row)
+		books.append(keep)
+	return books
+
+func open_book(g,id):
+	leaves=collect(g,id)
+	owner=id
+	shelf=0 if leaves[0] else 1 if leaves[1] else 2
+	leaf=0
+
+func journal(ui,o,who):
+	if owner!=who or not leaves: open_book(ui.g,who)
+	var pages=leaves[shelf]
+	var count=ceili(pages.size()/4.0)
+	var caption=["和你一起经历过的事","长期志向  ·  "+ui.g.s.annals.people[who].purpose,"计划与传闻还需核实"][shelf]
+	ui.text(o+Vector2(132,84),caption,20,ui.PALE,false,false,670)
+	for i in SHELVES.size():
+		ui.button(o+Vector2(466+145*i,41),135,SHELVES[i],"shelf58_"+str(i),i==shelf,56)
+	if not pages: ui.text(o+Vector2(470,300),["还没有记下共同经历。","尚未记下转折或新发现。","还没有记下特别的经历。"][shelf],23,ui.PAPER,true)
+	for i in mini(4,pages.size()-leaf):
+		var e=pages[leaf+i]
+		var at=o+Vector2(42,122+90*i)
+		ui.box(Rect2(at,Vector2(856,81)),Color("1e414b"),12)
+		var label=("%02d:%02d   ·   "%[int(e[0]/60),int(e[0])%60] if e[0]>=0 else "")+e[1]
+		ui.text(at+Vector2(23,22),label,18,ui.JADE)
+		ui.text(at+Vector2(23,54),e[2],21,ui.PAPER,false,false,806)
+	if count>1:
+		ui.text(o+Vector2(868,92),"%d/%d"%[1+int(leaf/4),count],18,ui.PALE,true)
+		if leaf>0: ui.button(o+Vector2(170,531),224,"较新","newer58",false)
+		if leaf+4<pages.size(): ui.button(o+Vector2(770,531),224,"较早","older58",false)
+	ui.button(o+Vector2(470,531),280,"返回传话","exchange",true)
+
 func action(app,id):
+	if app.page=="shared575" and leaves:
+		if id in ["shelf58_0","shelf58_1","shelf58_2"]:
+			shelf=int(id.right(1))
+			leaf=0
+			return true
+		if id in ["newer58","older58"]:
+			leaf=clampi(leaf+(4 if id=="older58" else -4),0,4*maxi(0,ceili(leaves[shelf].size()/4.0)-1))
+			return true
 	if id not in ["follow_up","ask","send_letter","reports","exchange","flip","letter_back","shared575"]: return false
 	var who=app.board.current
 	var g=app.g
 	var s=g.s
 	var ai=app.ai
 	match id:
-		"exchange","reports","shared575": app.show_page(id)
+		"exchange","reports": app.show_page(id)
+		"shared575":
+			open_book(g,who)
+			app.show_page(id)
 		"flip": app.scroll=0 if app.scroll+4>=g.s.dispatch_log.size() else app.scroll+4
 		"letter_back": app.show_page("team" if who=="xia" and s.joined else "folk_"+who)
 		"follow_up","ask","send_letter":
@@ -48,26 +134,11 @@ func draw(ui):
 	ui.box(Rect2(o,Vector2(940,590)),ui.PANEL,23,Color("8cc3b673"))
 	ui.round_btn(o+Vector2(886,50),31,"close",ui.TEAL)
 	if not listing: b.portrait(ui,who,o+Vector2(69,62),39)
-	ui.text(o+Vector2(44 if listing else 132,43),"公会   /   行程动态" if listing else "传话   /   "+ui.g.guild.tag(who),29,ui.GOLD)
+	ui.text(o+Vector2(44 if listing else 132,43),"公会   /   行程动态" if listing else ("手记   /   " if game.page=="shared575" else "传话   /   ")+ui.g.guild.tag(who),29,ui.GOLD)
 	if game.page=="shared575":
-		ui.text(o+Vector2(132,84),"行旅手记   ·   按经历时间排列，来自实际发生的事件",20,ui.PALE)
-		var rows=[]
-		for e in f.mem:
-			rows.append([e.weight+int(e.peer=="player")*8+int(e.key in ["field56","water","discover"])*3,e])
-		var memories=preload("res://memory575.gd").select(rows,"",4)
-		memories.sort_custom(func(a,c): return a.time<c.time)
-		if not memories: ui.text(o+Vector2(470,300),"还没有记下特别的经历。",23,ui.PAPER,true)
-		for i in memories.size():
-			var e=memories[i]
-			var at=o+Vector2(42,122+90*i)
-			ui.box(Rect2(at,Vector2(856,81)),Color("1e414b"),12)
-			var label="%02d:%02d   ·   %s"%[int(e.time/60),int(e.time)%60,ui.g.council.event_source(e)]
-			if e.peer=="player": label+="   ·   与你有关"
-			ui.text(at+Vector2(23,22),label,18,ui.JADE)
-			ui.text(at+Vector2(23,54),e.result,21,ui.PAPER,false,false,806)
-		ui.button(o+Vector2(470,531),280,"返回传话","exchange",true)
+		journal(ui,o,who)
 		return
-	if not listing: ui.button(o+Vector2(740,46),174,"行旅手记","shared575",false,52)
+	if not listing: ui.button(o+Vector2(740,46),174,"行旅手记","shared575",false,56)
 	var caption="按收到时间排列，点一条可查看人物。" if listing else ui.g.guild.state(ui.g,who)+"     ·     "+game.ai.status_text()
 	ui.text(o+Vector2(44 if listing else 132,84),caption,20,ui.PALE,false,false,711 if listing else 508)
 	var records=s.dispatch_log if listing else f.dialog

@@ -260,6 +260,87 @@ func purchase(g,site,amount):
 	_log(g,"%s花%d铢%s"%[NAMES[site],amount,"收矿石一块" if site=="smith" else "收星草，居民买药用去"])
 	return true
 
+# The apothecary can take a second, funded offer when Tao's personal copper
+# is gone. It uses the station's actual unreserved till and shelf, never
+# credits a bag at a distance and never substitutes for a player's quest.
+func intake(g,reporter=""):
+	var s=g.s
+	var e=s.econ
+	var h=e.shops.home
+	var clinic=e.get("clinic",{})
+	if s.market.season<1 or s.market.herbs>=2 or clinic.get("last",0)>=e.shifts: return false
+	if h.cash-_reserved(e,"home",true)<2: return false
+	var chosen=""
+	var units=0
+	for id in preload("res://registry.gd").IDS:
+		if id=="tao" or id in g.guild.pending or g.party.id(g)==id: continue
+		var f=s.folk[id]
+		if reporter!="":
+			if id!=reporter or not f.jobs or f.jobs[0]!="report" or f.work<2.5 or s.folk.tao.coin>0: continue
+		elif "report" in f.jobs or "forage" in f.jobs: continue
+		var qty=f.bag.count("herb")
+		if qty<=units: continue
+		var a=g.guild.actor(s,id)
+		if a.hp<=0 or a.hurt>0 or a.pos.distance_to(SITES.home)>2.4 or not g.clear(a.pos,SITES.home): continue
+		chosen=id
+		units=qty
+	if chosen=="": return false
+	if not clinic:
+		clinic={"bought":0,"last":0,"mixed":0,"aid":0,"workers":0,"sellers":{}}
+		e.clinic=clinic
+	var f=s.folk[chosen]
+	f.bag.erase("herb")
+	s.market.herbs+=1
+	s.folk.tao.bag.append("herb")
+	h.cash-=2
+	h.purchases+=2
+	f.study.credit+=2
+	f.revision+=1
+	f.agenda+=1
+	clinic.bought+=1
+	clinic.last=e.shifts
+	clinic.sellers[chosen]=clinic.sellers.get(chosen,0)+1
+	g.guild.remember(g,chosen,"clinic","在折枝驿药柜交一株药草，收两灯铢")
+	g.guild.announce(g,chosen,"药柜收下药草了。")
+	_log(g,"驿站药柜向"+g.guild.tag(chosen)+"收一株药草，付2铢")
+	return true
+
+static func _left(c):
+	return c.bought-c.aid-c.mixed-c.workers
+
+# New herbs use the same physical shelf as legacy herbs. Attribute the
+# oldest clinic units first. Only actual consumption advances this ledger.
+func consume_herbs(g,n,reason):
+	var s=g.s
+	s.market.herbs-=n
+	for i in n: s.folk.tao.bag.erase("herb")
+	var c=s.econ.get("clinic",{})
+	if c: c[reason]+=mini(n,_left(c))
+
+func _dressings(g,reads):
+	var s=g.s
+	var c=s.econ.get("clinic",{})
+	# Workers only order a dressing on an active workshop shift. Emergency
+	# medicine has priority and households with no cash cannot buy on credit.
+	if reads<1 or not c or _left(c)<1 or s.market.medicine<2: return
+	if s.market.herbs<1 or "herb" not in s.folk.tao.bag or not _retail(s.econ,"home",2): return
+	consume_herbs(g,1,"workers")
+	_log(g,"驿站开工，居民购药草一株制敷料 · 2铢")
+
+static func _clinic_valid(s,e):
+	if not e.has("clinic"): return true
+	var c=e.clinic
+	if not _counts(c,["bought","aid","mixed","workers","last"]): return false
+	if not c.get("sellers") is Dictionary or c.bought<1 or c.last<c.bought or c.last>e.shifts: return false
+	if c.workers>e.used.book or c.workers>e.shifts or _left(c)<0 or _left(c)>2: return false
+	var n=0
+	for id in c.sellers:
+		if id=="tao" or id=="player" or id not in COURIERS or not c.sellers[id] is int or c.sellers[id]<1 or c.sellers[id]>c.bought: return false
+		n+=c.sellers[id]
+	if n!=c.bought or not s.get("market") is Dictionary or not s.market.get("herbs") is int or s.market.herbs<_left(c): return false
+	if not s.get("folk") is Dictionary or not s.folk.get("tao") is Dictionary or not s.folk.tao.get("bag") is Array: return false
+	return s.folk.tao.bag.count("herb")>=_left(c)
+
 func hazard(g,site):
 	if site=="home": return g.s.get("saga",{}).get("event",{}).get("kind")=="ore"
 	return site=="tutor" and g.s.reach.alarm==2 and g.s.reach.flow==""
@@ -328,6 +409,7 @@ func tick(g,_dt):
 	e.used.type+=books
 	e.used.book+=reads
 	e.used.meal+=eaten
+	_dressings(g,reads)
 	# Keep the unsold local output at retail value. It can be bought when
 	# households have funds again, without debt or a free merchant refill.
 	var output={"smith":5*cast+4*eaten,"tutor":5*books,"home":7*reads}
@@ -379,7 +461,11 @@ static func _balanced(e,site):
 	if d.purchases%2 or d.sales%{"home":1,"smith":4,"tutor":3}[site]: return false
 	var produced=d.local+d.unsold
 	if site=="tutor" and (d.purchases!=0 or 3*e.lessons>d.sales or produced>5*e.made.book): return false
-	if site=="home" and (e.meals>2*d.sales or d.local<d.purchases or produced>d.purchases+7*e.used.book): return false
+	if site=="home":
+		var c=e.get("clinic",{})
+		var legacy=d.purchases-2*c.get("bought",0)
+		var other=d.local-2*c.get("workers",0)
+		if legacy<0 or other<legacy or e.meals>2*d.sales or other+d.unsold>legacy+7*e.used.book: return false
 	if site=="smith" and produced>5*e.made.type+4*e.used.meal: return false
 	var held=_reserved(e,site,false)
 	var cash=PURSE+d.sales+d.local-d.purchases-d.wages-held
@@ -414,6 +500,7 @@ static func valid(s):
 		if not row is Dictionary or not _stamp(row.get("at")) or not row.get("text") is String or row.text.length()>100: return false
 	for k in ["made","used","value","sent"]:
 		if not _counts(e.get(k),GOODS) or e[k].size()!=GOODS.size(): return false
+	if not _clinic_valid(s,e): return false
 	if e.made.type!=e.used.ore or e.made.book!=e.used.type or e.meals%2: return false
 	if e.made.meal<e.used.book or e.made.meal-e.used.book>e.shifts: return false
 	if e.made.ore>2*e.shifts or e.made.type>2*e.shifts or e.made.book>2*e.shifts or e.used.book>2*e.shifts: return false

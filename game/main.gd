@@ -250,6 +250,7 @@ func hide_keyboard():
 func show_page(id):
 	if g.vault.damaged: id="damaged"
 	if id in ["network","direct"] or page in ["network","direct"]: direct_panel.page(self,id)
+	if id=="current58": g.currents.opened=g.s.currents.n
 	page=id
 	remainder=0.0
 	board.offer=0.0
@@ -426,6 +427,7 @@ func action(id):
 			show_page("folk_"+board.current if invite else "exchange")
 		return
 	if g.guild.watch!="" and not id in ["guild","watch_end","close"]: return
+	if g.currents.action(self,id): return
 	if g.wild.action(self,id): return
 	if g.sea.action(self,id): return
 	if g.echo.action(self,id): return
