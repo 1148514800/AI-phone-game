@@ -1,4 +1,18 @@
-# 山外旅人 · 潮绫群岛
+# 山外旅人 · 活世界与多样化冒险
+
+Phase 5.8 · Android 横屏 · 2D 个人试玩版 · `codex/phase-5.8`
+
+[独立版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/627ac08d444613a160577ca32da775ec79debb98/MountainTraveler-Phase5.8-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/627ac08d444613a160577ca32da775ec79debb98/MountainTraveler-Phase5.8.apk) · [安装、直连与游玩指南](docs/quick58.md) · [验签与 SHA-256](evidence/phase58/packages.json)
+
+已有存档请选与原来应用同名的包覆盖更新。两包可并排安装，数据彼此独立。默认离线，打开「暂停 → 伙伴连接」可选模型直连或游戏网关。连接测试也会计费，重启和换模型不会重置账本。
+
+**留意寻迹图标上的亮点。** 季风里，渡船可能偏航。你可以带着引火赶去灯龛，也可以继续自己的冒险。乌澈和石遥可能另有安排。若他们在你到达前就点亮了灯，站到灯下试试，再去问他们一路见到了什么。
+
+[游戏代码 9a4366a](https://github.com/1148514800/AI-phone-game/commit/9a4366a5e0a0a681cd672806037ea2a86e44b2d3) · [开发及验收报告](docs/phase58-report.md) · [实际连续录像](https://raw.githubusercontent.com/1148514800/AI-phone-game/c9cc0726a5b423b76ebf9c9038267c192d91bd17/Traveler-5.8-Direct.mp4) · [测试资料](evidence/phase58/)
+
+---
+
+## 上一版 · 5.7.5 潮绫群岛
 
 Phase 5.7.5 · Android 横屏 · 2D 个人试玩版 · `codex/phase-5.7.5`
 

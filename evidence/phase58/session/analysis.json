@@ -1,0 +1,774 @@
+{
+  "last_ms": 7260004,
+  "replies": 29,
+  "last_usage": {
+    "calls": 110,
+    "completion": 2815,
+    "prompt": 133537,
+    "spent": 143703,
+    "uncertain": 1
+  },
+  "requests_by_person": {
+    "tao": 3,
+    "wan": 2,
+    "mi": 5,
+    "wu": 10,
+    "shi": 4,
+    "xiu": 2,
+    "lian": 1,
+    "xia": 2
+  },
+  "reason": {
+    "ok": 25,
+    "facts_changed": 3,
+    "action_changed": 1
+  },
+  "latency_ms": {
+    "first": 836,
+    "last": 821,
+    "min": 693,
+    "max": 1065,
+    "median": 854
+  },
+  "field_inputs": 9,
+  "cases_started": 29,
+  "completed_by_method": {
+    "trace": 7,
+    "spell": 11,
+    "gear": 4,
+    "pair": 7
+  },
+  "opening_source": {
+    "云端": 5,
+    "本地": 18,
+    "unassigned": 6
+  },
+  "player_participated": 15,
+  "field_outcomes": [
+    {
+      "actors": [
+        "shi"
+      ],
+      "cause": "铁铺新收10块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "trace",
+      "n": 6,
+      "offer": "独自查证",
+      "origin": "云端",
+      "player": false,
+      "t": 6882.399999984,
+      "text": "倒响风脉 · 石遥在蜜蜡巢敲两拍，风墙挡住飞刺",
+      "v": 0
+    },
+    {
+      "actors": [],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "k": "dew",
+      "method": "trace",
+      "n": 7,
+      "offer": "依痕迹应变",
+      "origin": "本地",
+      "player": true,
+      "t": 7079.03333331447,
+      "text": "白霜药圃 · 旅人在逆泉眼开东闸，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "海雾漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "spell",
+      "n": 8,
+      "offer": "结伴分工",
+      "origin": "云端",
+      "player": true,
+      "t": 7270.58333331168,
+      "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+      "v": 0
+    },
+    {
+      "actors": [
+        "wu"
+      ],
+      "cause": "铁铺新收14块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "trace",
+      "n": 9,
+      "offer": "独自查证",
+      "origin": "云端",
+      "player": false,
+      "t": 7498.79999997503,
+      "text": "倒响风脉 · 乌澈在蜜蜡巢敲两拍，风墙挡住飞刺",
+      "v": 0
+    },
+    {
+      "actors": [],
+      "cause": "药圃余2株，柜台余1株 · 灌渠结霜",
+      "k": "dew",
+      "method": "gear",
+      "n": 10,
+      "offer": "",
+      "origin": "",
+      "player": true,
+      "t": 7683.816666639,
+      "text": "白霜药圃 · 旅人在逆泉眼借装备校准，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [
+        "wu"
+      ],
+      "cause": "铁铺新收10块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "trace",
+      "n": 11,
+      "offer": "独自查证",
+      "origin": "云端",
+      "player": false,
+      "t": 7927.39999996879,
+      "text": "倒响风脉 · 乌澈在蜜蜡巢敲两拍，风墙挡住飞刺",
+      "v": 0
+    },
+    {
+      "actors": [
+        "mi"
+      ],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "k": "dew",
+      "method": "trace",
+      "n": 12,
+      "offer": "独自查证",
+      "origin": "云端",
+      "player": false,
+      "t": 8133.59999996579,
+      "text": "白霜药圃 · 弥朔在逆泉眼开西闸，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "季风漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "spell",
+      "n": 13,
+      "offer": "独自施术",
+      "origin": "本地",
+      "player": true,
+      "t": 8327.04999996297,
+      "text": "雾中归灯 · 旅人在北灯龛施术，归灯照亮潮路",
+      "v": 1
+    },
+    {
+      "actors": [
+        "shi",
+        "tao"
+      ],
+      "cause": "铁铺新收14块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "pair",
+      "n": 14,
+      "offer": "结伴分工",
+      "origin": "本地",
+      "player": false,
+      "t": 8564.61666662618,
+      "text": "倒响风脉 · 石遥、陶茵在蜜蜡巢合勘，风墙挡住飞刺",
+      "v": 0
+    },
+    {
+      "actors": [],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "k": "dew",
+      "method": "trace",
+      "n": 15,
+      "offer": "邀弥朔合勘",
+      "origin": "本地",
+      "player": true,
+      "t": 8754.23333329009,
+      "text": "白霜药圃 · 旅人在逆泉眼开西闸，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [
+        "wu"
+      ],
+      "cause": "海雾漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "spell",
+      "n": 16,
+      "offer": "独自施术",
+      "origin": "本地",
+      "player": false,
+      "t": 8978.46666662016,
+      "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+      "v": 0
+    },
+    {
+      "actors": [],
+      "cause": "铁铺新收18块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "spell",
+      "n": 17,
+      "offer": "邀乌澈合勘",
+      "origin": "本地",
+      "player": true,
+      "t": 9168.88333328406,
+      "text": "倒响风脉 · 旅人在隐树洞施术，风墙挡住飞刺",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "k": "dew",
+      "method": "gear",
+      "n": 18,
+      "offer": "",
+      "origin": "",
+      "player": true,
+      "t": 9360.8166666146,
+      "text": "白霜药圃 · 旅人在逆泉眼借装备校准，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [
+        "tao",
+        "mi"
+      ],
+      "cause": "季风漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "pair",
+      "n": 19,
+      "offer": "结伴分工",
+      "origin": "本地",
+      "player": false,
+      "t": 9611.46666661095,
+      "text": "雾中归灯 · 陶茵、弥朔在北灯龛合勘，归灯照亮潮路",
+      "v": 1
+    },
+    {
+      "actors": [
+        "tao"
+      ],
+      "cause": "铁铺新收12块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "spell",
+      "n": 20,
+      "offer": "独自施术",
+      "origin": "本地",
+      "player": false,
+      "t": 9829.44999994111,
+      "text": "倒响风脉 · 陶茵在隐树洞施术，风墙挡住飞刺",
+      "v": 1
+    },
+    {
+      "actors": [
+        "mi"
+      ],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "k": "dew",
+      "method": "spell",
+      "n": 21,
+      "offer": "独自施术",
+      "origin": "本地",
+      "player": false,
+      "t": 10024.4833332716,
+      "text": "白霜药圃 · 弥朔在逆泉眼施术，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "季风漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "gear",
+      "n": 22,
+      "offer": "独自施术",
+      "origin": "本地",
+      "player": true,
+      "t": 10232.6833332686,
+      "text": "雾中归灯 · 旅人在北灯龛借装备校准，归灯照亮潮路",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "铁铺新收12块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "trace",
+      "n": 23,
+      "offer": "结伴分工",
+      "origin": "本地",
+      "player": true,
+      "t": 10426.6499999324,
+      "text": "倒响风脉 · 旅人在隐树洞敲三拍，风墙挡住飞刺",
+      "v": 1
+    },
+    {
+      "actors": [
+        "mi"
+      ],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "k": "dew",
+      "method": "spell",
+      "n": 24,
+      "offer": "独自施术",
+      "origin": "本地",
+      "player": false,
+      "t": 10623.7166665962,
+      "text": "白霜药圃 · 弥朔在逆泉眼施术，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "铁铺新收6块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "spell",
+      "n": 25,
+      "offer": "",
+      "origin": "",
+      "player": true,
+      "t": 10805.8333332602,
+      "text": "倒响风脉 · 旅人在蜜蜡巢施术，风墙挡住飞刺",
+      "v": 0
+    },
+    {
+      "actors": [
+        "wu"
+      ],
+      "cause": "季风漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "spell",
+      "n": 26,
+      "offer": "独自施术",
+      "origin": "本地",
+      "player": false,
+      "t": 11030.133333257,
+      "text": "雾中归灯 · 乌澈在北灯龛施术，归灯照亮潮路",
+      "v": 1
+    },
+    {
+      "actors": [
+        "xia"
+      ],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "k": "dew",
+      "method": "pair",
+      "n": 27,
+      "offer": "",
+      "origin": "",
+      "player": true,
+      "t": 11207.5166665877,
+      "text": "白霜药圃 · 旅人、夏芒在逆泉眼合勘，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "铁铺新收14块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "spell",
+      "n": 28,
+      "offer": "独自施术",
+      "origin": "本地",
+      "player": true,
+      "t": 11418.0333332513,
+      "text": "倒响风脉 · 旅人在隐树洞施术，风墙挡住飞刺",
+      "v": 1
+    },
+    {
+      "actors": [
+        "tao",
+        "shi"
+      ],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "k": "dew",
+      "method": "pair",
+      "n": 29,
+      "offer": "结伴分工",
+      "origin": "本地",
+      "player": false,
+      "t": 11624.899999915,
+      "text": "白霜药圃 · 陶茵、石遥在逆泉眼合勘，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "铁铺新收8块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "gear",
+      "n": 30,
+      "offer": "",
+      "origin": "",
+      "player": true,
+      "t": 11807.3999999123,
+      "text": "倒响风脉 · 旅人在蜜蜡巢借装备校准，风墙挡住飞刺",
+      "v": 0
+    },
+    {
+      "actors": [
+        "shi",
+        "tao"
+      ],
+      "cause": "海雾漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "pair",
+      "n": 31,
+      "offer": "结伴分工",
+      "origin": "本地",
+      "player": false,
+      "t": 12040.1333332423,
+      "text": "雾中归灯 · 石遥、陶茵在南灯龛合勘，归灯照亮潮路",
+      "v": 0
+    },
+    {
+      "actors": [
+        "xia"
+      ],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "k": "dew",
+      "method": "pair",
+      "n": 32,
+      "offer": "",
+      "origin": "",
+      "player": true,
+      "t": 12217.616666573,
+      "text": "白霜药圃 · 旅人、夏芒在逆泉眼合勘，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "铁铺新收14块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "spell",
+      "n": 33,
+      "offer": "邀弥朔合勘",
+      "origin": "本地",
+      "player": true,
+      "t": 12398.8333332371,
+      "text": "倒响风脉 · 旅人在隐树洞施术，风墙挡住飞刺",
+      "v": 1
+    },
+    {
+      "actors": [
+        "tao",
+        "mi"
+      ],
+      "cause": "季风漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "pair",
+      "n": 34,
+      "offer": "结伴分工",
+      "origin": "本地",
+      "player": false,
+      "t": 12659.5833332333,
+      "text": "雾中归灯 · 陶茵、弥朔在北灯龛合勘，归灯照亮潮路",
+      "v": 1
+    }
+  ],
+  "turns": [
+    {
+      "question": "你还缺物资吗？请区分自己和驿站。",
+      "reply": {
+        "actor": "tao",
+        "choice": "talk",
+        "detail": "ok",
+        "http": 200,
+        "id": "14deb96a907782ad2d8e8165",
+        "kind": "chat",
+        "latency_ms": 836,
+        "layer": "local",
+        "mode": "cloud",
+        "provider_http": 200,
+        "reason": "ok",
+        "say": "随身干粮二十六，驿站药草一，药六。",
+        "survey": false,
+        "transport": 0,
+        "wall_ms": 15889
+      }
+    },
+    {
+      "question": "白帆渡和鸣铃林各看见了什么？",
+      "reply": {
+        "actor": "wu",
+        "choice": "talk",
+        "detail": "ok",
+        "http": 200,
+        "id": "245e66f57c2958910a21584b",
+        "kind": "chat",
+        "latency_ms": 928,
+        "layer": "local",
+        "mode": "cloud",
+        "provider_http": 200,
+        "reason": "ok",
+        "say": "白帆渡见过蓝沙脚印和沉船肋骨；鸣铃林是哑铃树与悬钟桩。",
+        "survey": false,
+        "transport": 0,
+        "wall_ms": 671657
+      }
+    },
+    {
+      "question": "你和石遥上次在哪里合勘？只说你亲身做过的事。",
+      "reply": {
+        "actor": "wu",
+        "choice": "talk",
+        "detail": "ok",
+        "http": 200,
+        "id": "da20d48f8bb664a970a6382e",
+        "kind": "chat",
+        "latency_ms": 886,
+        "layer": "local",
+        "mode": "cloud",
+        "provider_http": 200,
+        "reason": "ok",
+        "say": "北灯龛，雾里合勘归灯，照亮潮路。",
+        "survey": false,
+        "transport": 0,
+        "wall_ms": 1386644
+      }
+    },
+    {
+      "question": "溪谷里我们共同研究过什么？",
+      "reply": {
+        "actor": "xia",
+        "choice": "talk",
+        "detail": "ok",
+        "http": 200,
+        "id": "d5f8756acec77b55d6c7e5fc",
+        "kind": "chat",
+        "latency_ms": 854,
+        "layer": "local",
+        "mode": "cloud",
+        "provider_http": 200,
+        "reason": "ok",
+        "say": "只共研过逆游银鱼，抄下术理；鱼骨刻痕、逆泉眼是我亲见。",
+        "survey": false,
+        "transport": 0,
+        "wall_ms": 2016511
+      }
+    },
+    {
+      "question": "最近查过哪处异象？",
+      "reply": {
+        "actor": "mi",
+        "choice": "talk",
+        "detail": "ok",
+        "http": 200,
+        "id": "da4be1acfb5b58bf0943f3a7",
+        "kind": "chat",
+        "latency_ms": 926,
+        "layer": "local",
+        "mode": "cloud",
+        "provider_http": 200,
+        "reason": "ok",
+        "say": "最近亲历雾中归灯，白霜药圃也查过。",
+        "survey": false,
+        "transport": 0,
+        "wall_ms": 3416477
+      }
+    },
+    {
+      "question": "你和乌澈一起做过什么？",
+      "reply": {
+        "actor": "shi",
+        "choice": "talk",
+        "detail": "ok",
+        "http": 200,
+        "id": "a2a23e9687ca4eb94c3279fc",
+        "kind": "chat",
+        "latency_ms": 778,
+        "layer": "local",
+        "mode": "cloud",
+        "provider_http": 200,
+        "reason": "ok",
+        "say": "我没和乌澈一起做过事，记录里没有共同经历。",
+        "survey": false,
+        "transport": 0,
+        "wall_ms": 4216491
+      }
+    },
+    {
+      "question": "你还缺物资吗？",
+      "reply": {
+        "actor": "tao",
+        "choice": "talk",
+        "detail": "ok",
+        "http": 200,
+        "id": "b9a0d59e1d6b1d9779502021",
+        "kind": "chat",
+        "latency_ms": 855,
+        "layer": "local",
+        "mode": "cloud",
+        "provider_http": 200,
+        "reason": "ok",
+        "say": "随身干粮四十六、药草二，驿站药草二、疗伤药六。",
+        "survey": false,
+        "transport": 0,
+        "wall_ms": 4956584
+      }
+    },
+    {
+      "question": "你在溪谷调查时亲眼见过哪两处痕迹？",
+      "reply": {
+        "actor": "wu",
+        "choice": "talk",
+        "detail": "ok",
+        "http": 200,
+        "id": "0281c06707565df4d9193a8f",
+        "kind": "chat",
+        "latency_ms": 693,
+        "layer": "local",
+        "mode": "cloud",
+        "provider_http": 200,
+        "reason": "ok",
+        "say": "我在溪谷亲见鱼骨刻痕和逆泉眼两处。",
+        "survey": false,
+        "transport": 0,
+        "wall_ms": 5676304
+      }
+    },
+    {
+      "question": "有什么事改变过你的打算？",
+      "reply": {
+        "actor": "xia",
+        "choice": "talk",
+        "detail": "ok",
+        "http": 200,
+        "id": "e7488ab04575763c7ca3f9d1",
+        "kind": "chat",
+        "latency_ms": 821,
+        "layer": "local",
+        "mode": "cloud",
+        "provider_http": 200,
+        "reason": "ok",
+        "say": "没有，志向未变；最近只补全了避雷潮。",
+        "survey": false,
+        "transport": 0,
+        "wall_ms": 6326494
+      }
+    }
+  ],
+  "play": {
+    "minutes": 121,
+    "ticks": 217404,
+    "fps": 29.945438046590606,
+    "frame_summary_by_minute": {
+      "p50": {
+        "first": 33.333,
+        "last": 33.333,
+        "min": 33.332,
+        "max": 33.334,
+        "median": 33.333
+      },
+      "p95": {
+        "first": 33.359,
+        "last": 33.366,
+        "min": 33.35,
+        "max": 39.141,
+        "median": 33.362
+      },
+      "p99": {
+        "first": 33.672,
+        "last": 33.854,
+        "min": 33.376,
+        "max": 55.095,
+        "median": 33.717
+      },
+      "max": {
+        "first": 109.511,
+        "last": 66.488,
+        "min": 36.988,
+        "max": 2631.39,
+        "median": 52.914
+      },
+      "fps": {
+        "first": 29.9792441644293,
+        "last": 30.0003010030201,
+        "min": 27.1992583668886,
+        "max": 30.0029872902075,
+        "median": 30.0002960029205
+      },
+      "nodes": {
+        "first": 13,
+        "last": 17,
+        "min": 13,
+        "max": 17,
+        "median": 17
+      },
+      "heap": {
+        "first": 116653523,
+        "last": 122244950,
+        "min": 116653523,
+        "max": 122244950,
+        "median": 121743696
+      }
+    },
+    "over_50ms": 413,
+    "saves": 2893,
+    "actions": 24125,
+    "fight_inputs": 143,
+    "walk_inputs": 23062,
+    "game_s": 6059.2,
+    "chats": 10,
+    "place_samples": {
+      "响石支渠": 47,
+      "垂藤溪谷": 63,
+      "折枝驿": 71,
+      "东行山道": 44,
+      "灯河镇": 127,
+      "白帆渡": 35,
+      "灯河栈桥": 19,
+      "鸣铃林": 123,
+      "沉钟地宫": 70,
+      "月盐浅洲": 24,
+      "松风台地": 31,
+      "雪线遗址": 62,
+      "沉书礁": 5,
+      "潮织遗庭": 6
+    },
+    "areas_changed": 292,
+    "new_margins": [
+      "foam"
+    ],
+    "last_paid_result_ms": 6326494
+  },
+  "process": {
+    "s": {
+      "first": 56,
+      "last": 7262,
+      "min": 56,
+      "max": 7262,
+      "median": 3659
+    },
+    "cpu_ms": {
+      "first": 23453,
+      "last": 3223000,
+      "min": 23453,
+      "max": 3223000,
+      "median": 1687578
+    },
+    "rss": {
+      "first": 311205888,
+      "last": 120803328,
+      "min": 120254464,
+      "max": 367403008,
+      "median": 153108480
+    },
+    "private": {
+      "first": 367325184,
+      "last": 374022144,
+      "min": 359510016,
+      "max": 378290176,
+      "median": 372604928
+    },
+    "handles": {
+      "first": 953,
+      "last": 919,
+      "min": 917,
+      "max": 953,
+      "median": 922
+    },
+    "threads": {
+      "first": 87,
+      "last": 74,
+      "min": 73,
+      "max": 87,
+      "median": 75
+    },
+    "cpu_logical_cores": 0.444
+  }
+}

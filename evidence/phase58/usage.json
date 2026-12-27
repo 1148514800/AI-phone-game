@@ -1,0 +1,89 @@
+{
+  "units": "calls and micro USD, local estimates including unresolved requests",
+  "desktop": [
+    {
+      "calls": 60,
+      "completion": 1583,
+      "prompt": 83981,
+      "spent": 87147,
+      "uncertain": 0
+    },
+    {
+      "calls": 66,
+      "completion": 1734,
+      "prompt": 85868,
+      "spent": 89336,
+      "uncertain": 0
+    },
+    {
+      "calls": 81,
+      "completion": 2100,
+      "prompt": 101863,
+      "spent": 110599,
+      "uncertain": 1
+    },
+    {
+      "calls": 110,
+      "completion": 2815,
+      "prompt": 133537,
+      "spent": 143703,
+      "uncertain": 1
+    },
+    {
+      "calls": 112,
+      "completion": 2849,
+      "prompt": 133984,
+      "spent": 144218,
+      "uncertain": 1
+    }
+  ],
+  "desktop_delta": {
+    "calls": 52,
+    "spent": 57071
+  },
+  "android": [
+    {
+      "calls": 20,
+      "spent": 42399,
+      "image": "frame-g58-personal.png"
+    },
+    {
+      "calls": 21,
+      "spent": 43300,
+      "image": "frame-g58-meter01.png"
+    },
+    {
+      "calls": 22,
+      "spent": 43365,
+      "image": "frame-g58-meter02.png"
+    },
+    {
+      "calls": 23,
+      "spent": 44503,
+      "image": "frame-g58-auto.png"
+    },
+    {
+      "calls": 26,
+      "spent": 48113,
+      "image": "frame-g58-cost.png"
+    },
+    {
+      "calls": 27,
+      "spent": 48178,
+      "image": "frame-g58-peer-test.png"
+    },
+    {
+      "calls": 28,
+      "spent": 50223,
+      "image": "frame-g58-peer-cost.png"
+    }
+  ],
+  "android_delta": {
+    "calls": 8,
+    "spent": 7824
+  },
+  "combined_delta": {
+    "calls": 60,
+    "spent": 64895
+  }
+}

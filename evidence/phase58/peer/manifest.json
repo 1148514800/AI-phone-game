@@ -1,0 +1,34 @@
+{
+  "tool": "tools/peer58.gd",
+  "tool_sha256": "f35e3ef4950d00938ff8fad586d8c13ab1f2d3fcc770a9d4e2dda06aa77ab776",
+  "offline": true,
+  "stubs": "tests/ai573.gd",
+  "runs": [
+    {
+      "revision": "c8a0dda901efc33843bb8a1098b07fe2abe4a99c",
+      "summary": {
+        "checks": 65,
+        "failures": 32,
+        "phase": "before",
+        "provider_calls": 0,
+        "source_sha256": "de1df50b8aff573cbd8a00878f161608076fa275c7889231335c9be9b95169de"
+      },
+      "facts58.gd_sha256": "38cf7c4edcc364b2f3aa26e784225fc0ea9ca4f508f559214210a34e27e7d06b",
+      "output_sha256": "5626223502e5f6f0a92048e31553f0fbc35c06ee36c218d38232e9f12bde9e96",
+      "exit_code": 1
+    },
+    {
+      "revision": "9a4366a5e0a0a681cd672806037ea2a86e44b2d3",
+      "summary": {
+        "checks": 65,
+        "failures": 0,
+        "phase": "after",
+        "provider_calls": 0,
+        "source_sha256": "de1df50b8aff573cbd8a00878f161608076fa275c7889231335c9be9b95169de"
+      },
+      "facts58.gd_sha256": "2af40b63119162935b0c7a9ab8d2d20e28fa218ffceb86aa67defb5626e37905",
+      "output_sha256": "df731f2d1bfd04aac20aeb52dac691ae89f4f6033dd6e944ab01333b0dea25b1",
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+2026-12-27T18:50:32+08:00 9a4366a final revision. Isolated AVD ready
+2026-12-27T18:50:35+08:00 proxy True
+2026-12-27T18:50:35+08:00 no reverse True
+2026-12-27T18:50:35+08:00 API 24
+2026-12-27T18:51:18+08:00 phase2 pm install -r Success
+2026-12-27T18:51:19+08:00 org.mountaintraveler.snowgarden.phase2 ['versionCode=27 minSdk=24 targetSdk=35', 'versionName=0.5.8', 'firstInstallTime=2026-12-20 03:22:55']
+2026-12-27T18:51:28+08:00 phase2 installed sha256 844c46b93d82d0007f89e4d17e7c2a860a8bdc50a612726773b1e6f9a9881c15
+2026-12-27T18:51:30+08:00 start org.mountaintraveler.snowgarden.phase2 Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+2026-12-27T18:52:50+08:00 test AVD established TLS port, DNS match api.deepseek.com False observation 1
+2026-12-27T18:53:20+08:00 frame-g58-peer-phase2 (768, 432) raw_sha256 ab8fdac53ced22a8325c8783ae2989cfcc72d1957c1949051714909953dfb7f1
+2026-12-27T18:53:58+08:00 personal pm install -r Success
+2026-12-27T18:53:59+08:00 org.mountaintraveler.snowgarden.personal ['versionCode=27 minSdk=24 targetSdk=35', 'versionName=0.5.8', 'firstInstallTime=2026-12-26 12:54:30']
+2026-12-27T18:54:05+08:00 personal installed sha256 3fea6c72b8c2509104a1fefe2f4d7146be6bc37307f922a1bc64f21c6eab8f6f
+2026-12-27T18:54:07+08:00 start org.mountaintraveler.snowgarden.personal Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T18:55:57+08:00 frame-g58-peer-personal (768, 432) raw_sha256 8413429ad62efcb4ede37882f52455afe5eefcf8dae23482c13bd7096469918e
+2026-12-27T18:56:05+08:00 new secure configuration after DNS diagnosis
+2026-12-27T18:57:42+08:00 new limits typed total 28 and $0.072
+2026-12-27T18:58:48+08:00 test AVD established TLS port, DNS match api.deepseek.com True observation 2
+2026-12-27T18:58:49+08:00 public TLS diagnosis (AVD) resolved rows 4 ms 10180
+unbilled HEAD / 401 ms 11352
+2026-12-27T18:58:56+08:00 press test once from protected form
+2026-12-27T18:59:07+08:00 test AVD established TLS port, DNS match api.deepseek.com True observation 3
+2026-12-27T19:00:22+08:00 frame-g58-peer-test (768, 432) raw_sha256 ae61c9cd42c6375f901ce37e6c94a05eb25d077963c6eed2916aed8b875e4ec4
+2026-12-27T19:00:40+08:00 tap 490 349
+2026-12-27T19:00:51+08:00 tap 700 78
+2026-12-27T19:01:03+08:00 tap 142 181
+2026-12-27T19:01:16+08:00 tap 222 303
+2026-12-27T19:01:24+08:00 frame-g58-peer-ask (768, 432) raw_sha256 56fc72a0fee959bc471669fd91f1c21c98e336744e9a72e890528ee61b9d8516
+2026-12-27T19:01:53+08:00 test AVD established TLS port, DNS match api.deepseek.com True observation 4
+2026-12-27T19:01:55+08:00 public TLS diagnosis (AVD) resolved rows 4 ms 10197
+unbilled HEAD / 401 ms 11820
+2026-12-27T19:01:55+08:00 one new letter current plan shi at inn, remaining 1
+2026-12-27T19:02:05+08:00 test AVD established TLS port, DNS match api.deepseek.com True observation 5
+2026-12-27T19:02:21+08:00 frame-g58-peer-reply (768, 432) raw_sha256 fe48ff495d084508a3e3a65aad4887329a6ea0e1ab3e9750fd44ec1a6468a781
+2026-12-27T19:02:34+08:00 frame-g58-peer-cost (768, 432) raw_sha256 b5efe118dafbf49c7037104a58ad950ae33258d025a4f48107f9fdc0284f382c
+2026-12-27T19:02:58+08:00 tap 490 349
+2026-12-27T19:03:10+08:00 tap 700 78
+2026-12-27T19:03:17+08:00 frame-g58-peer-roster (768, 432) raw_sha256 b8aea4e14b62ad9323fc7149d8ecaaa6f042434fd716fef231fa6b105fdefffa
+2026-12-27T19:03:29+08:00 tap 142 181
+2026-12-27T19:03:36+08:00 frame-g58-peer-shi (768, 432) raw_sha256 52204b7ea29e520aa70c4279f8279045fa8cf598a779366a78acf1e95025979c
+2026-12-27T19:03:45+08:00 tap 222 303
+2026-12-27T19:03:54+08:00 frame-g58-peer-record (768, 432) raw_sha256 c2508973da28bdfe16b13eeaf3eb9016425097ebffaade7247ee1c6b91a62141
+2026-12-27T19:04:05+08:00 tap 634 69
+2026-12-27T19:04:11+08:00 frame-g58-peer-close (768, 432) raw_sha256 8c66d5d96692b407b8045ccde7c6fc58c1c80272824e346382eff9c949ca6033
+2026-12-27T19:04:16+08:00 tap 719 31
+2026-12-27T19:04:23+08:00 frame-g58-peer-done (768, 432) raw_sha256 a8599c3098b4f6059d1e659b42902f4a0d28b69c1889fb4c569d8481cad85cca
+2026-12-27T19:04:38+08:00 end connection observation count 5
+2026-12-27T19:04:39+08:00 tap 542 254
+2026-12-27T19:04:51+08:00 tap 465 384
+2026-12-27T19:05:06+08:00 tap 608 384
+2026-12-27T19:05:17+08:00 tap 719 31
+2026-12-27T19:05:26+08:00 frame-g58-peer-forgotten (768, 432) raw_sha256 067dc7fc94a43366519832d68ddf24a77d876e47889d168591f37e66a63a3186
+2026-12-27T19:05:32+08:00 stop
+2026-12-27T19:05:40+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T19:07:29+08:00 frame-g58-peer-final (768, 432) raw_sha256 6cfbaa71c2b888b9834fb1edc7a55785b3ec97d08b71aba1589708455b1ec2c6
+2026-12-27T19:07:30+08:00 focus ['mCurrentFocus=Window{7e47481 u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T19:07:30+08:00 pid 3243
+2026-12-27T19:07:35+08:00 stop

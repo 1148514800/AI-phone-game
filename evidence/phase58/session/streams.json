@@ -1,0 +1,16 @@
+{
+  "Direct": {
+    "frames": 43560,
+    "exact_pts": true,
+    "strictly_increasing_dts": true,
+    "size": 83899736,
+    "sha256": "6c7236765068bfc447c67ab3bbc84b83952351ab6518eb5bdb2e1c89aa4abb20"
+  },
+  "HQ": {
+    "frames": 43560,
+    "exact_pts": true,
+    "strictly_increasing_dts": true,
+    "size": 2822852498,
+    "sha256": "a8098ba7ed2001dbdf463e01861eae281c73c3e42686608ea4fb6393408c166c"
+  }
+}

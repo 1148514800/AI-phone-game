@@ -1,0 +1,107 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS copied mature fixture history
+PASS regional alias 溪谷
+PASS regional alias 溪边
+PASS regional alias 垂藤谷
+PASS local reference 那儿
+PASS local reference 那里
+PASS local reference 这地方
+PASS local reference 那片
+PASS ordered references
+PASS two possible antecedents need clarification
+PASS do not infer across an unrelated turn
+PASS orders retain full planning context
+PASS two sites stay separate
+PASS wrong regional synonym
+PASS wrong referent
+PASS reversed comparison
+PASS valid comparison
+PASS true answer with a denial
+PASS denied known observation synonym
+PASS future investigation is not an observation
+PASS solo research is not a joint receipt
+PASS shared receipt
+PASS do not invent a witness
+PASS do not invent a joint reading
+PASS one relevant report only
+PASS news is not firsthand
+PASS attribution and uncertainty permitted
+PASS recent action plus older study receipts
+PASS one displayed trust total
+PASS personal and station stocks separate
+PASS reject unsupported stock · 干粮足够，只是缺些灯油。
+PASS reject unsupported stock · 我带着三瓶月露。
+PASS reject unsupported stock · 我还缺些绷带。
+PASS reject unsupported stock · 身上有一包药草。
+PASS reject unsupported stock · 我带了六瓶疗伤药。
+PASS reject unsupported stock · 我有十份行粮。
+PASS reject unsupported stock · 口粮二十份。
+PASS reject unsupported stock · 驿站还有五瓶疗伤药。
+PASS allow factual or non-claim · 干粮二十一份，矿九块；驿站药草没了，疗伤药六瓶。
+PASS allow factual or non-claim · 我有二十一份干粮，驿站有六瓶疗伤药。
+PASS allow factual or non-claim · 灯油有没有我不确定。
+PASS allow factual or non-claim · 我打算去买两包药草。
+PASS allow factual or non-claim · 我有一个打算。
+PASS allow factual or non-claim · 旅人你有一份干粮吗？
+PASS allow factual or non-claim · 我不缺干粮。
+PASS old transaction is not today's inventory
+PASS trade retains full context
+PASS offline replay xia #1
+PASS offline replay wu #1
+PASS offline replay wu #2
+PASS offline replay wu #3
+PASS offline replay tao #1
+PASS journal action bounds, all pages shi
+PASS personal food shi
+PASS journal action bounds, all pages mi
+PASS personal food mi
+PASS journal action bounds, all pages wu
+PASS personal food wu
+PASS journal action bounds, all pages xia
+PASS personal food xia
+PASS journal action bounds, all pages tao
+PASS personal food tao
+PASS journal action bounds, all pages xiu
+PASS personal food xiu
+PASS journal action bounds, all pages lian
+PASS personal food lian
+PASS journal action bounds, all pages yan
+PASS personal food yan
+PASS journal action bounds, all pages wan
+PASS personal food wan
+PASS reading history and inventory leaves world byte-identical
+PASS changed counter invalidates pending inventory
+PASS fresh actor cannot claim a second mark
+PASS hearsay does not credit the listener
+PASS attributed hearsay remains possible
+PASS unknown adventure names not exposed
+PASS plan, opinion and proposal are distinct
+PASS personal judgment labeled
+PASS invitation is not a joint event
+PASS reading one sign does not finish the adventure
+PASS no claim without completion
+PASS solo outcome is not a joint one
+PASS two different outcomes retained
+PASS new receipt invalidates stale reply
+PASS joint result allowed
+PASS casual chat has no expedition lens
+PASS unrelated dialogue skips field receipts
+PASS joint receipt survives 180 ordinary entries
+PASS journal separates participation from proposal
+PASS teacher and student not swapped
+PASS bounded archive after another 512 plans
+PASS copied mature fixture thread
+PASS intercept comparative question
+PASS controller accepted first reply
+PASS intercept follow-up
+PASS same-origin pronoun and bounded wire payload
+PASS bad grounded claim neither committed nor resent
+PASS private UI fixture
+PASS journal opens on shared history
+PASS older entries
+PASS newer entries
+PASS growth shelf
+PASS bounded recent shelf
+PASS return to conversation
+FACTS58 checks=104 failures=0 provider_calls=0

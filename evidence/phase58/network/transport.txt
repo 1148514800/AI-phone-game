@@ -3,7 +3,7 @@ Synthetic requests and responses only. No external API, Android device or real c
 A temporary localhost certificate is valid for 30 minutes. The OS trust store is unchanged.
 The positive cases use a test-only CA in make_http. Production scripts were copied unchanged.
 Reproduce with Python 3 + cryptography and python tools/transport572.py --godot <path>
-UTC 2026-12-27T08:42:14+00:00
+UTC 2026-12-27T10:17:31+00:00
 Godot 4.5.1-stable (official) / Windows
 PASS production TLS rejects untrusted localhost before HTTP
 PASS insufficient budget blocks even the connection test before POST
