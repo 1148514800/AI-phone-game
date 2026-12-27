@@ -1,0 +1,78 @@
+{
+  "revision": "51fdc7248b52c70afa63d24ffbcbb46b3799e52f",
+  "game_tree": "fe160d8138b6207fc76879b93a952cf64aecf28f",
+  "live_provider_calls": 0,
+  "verified_game_sha256": {
+    "ai.gd": "3867ca33445834c29fd83f4874ba3e97471258fef75ccfa856008fc14dfcebc0",
+    "inquiry575.gd": "02cdec08f9f10f6f0a547defdfc7851dc5604804b913cc4137da8d8c812a2df2",
+    "guild.gd": "3b63ee2237e89253734d3d0dc18dd1bb9e7c2864747b9fc41a466905f25c7442",
+    "vault.gd": "75c1fdd9738778bca363fd42f1027a314468d6a5ae7462c552b1c296795f1d72",
+    "council.gd": "d1ffe9b76ebe6e5a4055e97c398a9ded3546b11e1b6d4ab6309905fb2893f142",
+    "relics56.gd": "c6e099423ca73d389de2e8dc9946c66699ac7f8e5f0f243423358ad228d926e7",
+    "request_pool.gd": "78ab9865be5b712389242b73deae2966a160249481f826f97387cfce22e9f03f",
+    "direct_prompt.gd": "5b954cf20242f27d244c4aada08057c44944e2f13642eb1fe8e13a4363470567",
+    "direct_meter.gd": "14c57e61035bd731307853be30816ccc4cc62f89f652e66d551bfa4633ab87b5",
+    "direct_client.gd": "ce08db08019b69ee01771fbbca1b65a45227c042f069c3d2a2d90c880039cd39",
+    "parley32.gd": "136a4282b1045429b9921e71460f8bcffed2c6bb54fd34728d47b7bc9a8fb07c"
+  },
+  "linux_reuse": {
+    "rerun": false,
+    "revision": "c1536f4756817da0d90363582e578f00d87a43b3",
+    "gateway_tree_both": "4e1f0560cd2bc5f338b665f345c1ae5b2406fedb",
+    "module_hashes_in_both": {
+      "test_rc57.py": "4961f04e432199f1670df18a42213c30bafac3acaa3ce267f71b02f5ed78e76b",
+      "test_rc571.py": "37229276baea0374327ec4d54cbc069f6acfe1091ba5c23b54b2275c64dbf9f9",
+      "owner571.py": "13fa749cb45c3ed7c91fb069d349e26e88f57ef528ce2e5859cb47262cd34c94",
+      "private57.py": "f32b152a0c896a5081ac58b6a9bbc06d0e6fb51cdd0f27e5c5506ed9f20d0b41",
+      "app.py": "17b54ef17dedb4dd2a536338554ebac2e6230f2eb09b77c3de87c2f4feafb756",
+      "goals54.py": "4fc058269b27260801d507f3ab6dfaf554bda643b93a028182d7946330b08445",
+      "requirements.txt": "a1ff5a91abae508e79473355c58f6428cdc60183dfa80240a04207e8e2a65acf"
+    },
+    "unchanged_inputs": [
+      "307e2581501030a4a49c6c1c2dcee8d5095fee8d",
+      "9f3b7a0912316938c26d6f823db1de7e164e3f58"
+    ],
+    "log_sha256": "b7378a932ca934d132a20f6a38b41f97a825d08b9d59df485d85cd772a7b534b"
+  },
+  "tooling_sha256": {
+    "route_contrast575.gd": "38c538083abf9f7ef8b70b8c637f0f4c34e5c0b2e7533ba72885faa7c6eac917",
+    "network575.py": "9200945517965db5fd61f988b24495c01adb462cf182f375dcd2ddca72d85b42",
+    "hidden575.py": "98cdfc71062ad10af38a957d85683932f7fd118dc657d4f47595af42e8678339",
+    "allocation575.gd": "b3219f476ebb7de46240536d7f7c86c267cfb7efb1bde41ee2dbbe35a983a605",
+    "inquiry575_test.gd": "c4bb5e8e7132917dbe8017c3d0eac61082f3e4993ff709b51561df752859fa2a"
+  },
+  "route_fixture_sha256": "3f919cf63b8feac6996ad56075526103043735f3e255e3d8f149fa47c1f40c46",
+  "route_replay_sha256": "7f5314155b44b849ab72766c5dc0c9d8eda8d8b37214dd7feba6a9808186302d",
+  "prior_result_sha256": "7f5314155b44b849ab72766c5dc0c9d8eda8d8b37214dd7feba6a9808186302d",
+  "files_sha256": {
+    "agent_parity.txt": "e75943369eba756898659284e8ff03fb06cbbc814601837e6ea4591e5ff1c32e",
+    "ai573.txt": "db260cd4f4f3c835fdc5f01c8afc6169f851b2897ab7d5fcab690fd84850f51a",
+    "ai574.txt": "11edaa8fc9a7fb5418eb5e979404c80002fcc51106acf1e34f80c39bcf5bc9d0",
+    "allocation575.txt": "3809e4b8786806ed8c288624c6a5ce3603cc81c4665b6713d54cd38204a32199",
+    "desktop.json": "02bb5f916e4435c77cb8c5a71d83e528ee9c47bda766adf84135eda11b16f0e6",
+    "direct572.txt": "7c00f77c121eb617cce3b2e9ab34b647da249a5815d470d87c0949c62cfc6437",
+    "direct_prompt.txt": "746c8ffd0047a5eb8f2aec15485a3ea85ce776ebdc2b8d4f1bff137afc0a7512",
+    "import.txt": "5e1beb56c9189ac20409c2e4b9f281d026d2eb77c968f62b6bd976157ae35dbc",
+    "inquiry575.txt": "d65121d9ce9e46529b06069fd09ace27a480f437321b8c43bf6a742fae5847d3",
+    "inquiry_parity.txt": "abe7fd991a5f5149974af68f2d8a9915f1c16e19292790aa1d047ba7cfa82d21",
+    "network.txt": "3bfa69cd77aa5d9497828cffc2d0682694fd6a6f2a39deb023f60bf6e070ca64",
+    "parity.txt": "c7eafadb5ee3a8c0debdbad2e41993cf915a2b4d6f043c5c9aab7cd2041f815a",
+    "parley32.txt": "db00a2230a05f446263798a78b4ce7aaed9ca78c5277f972ae33d229a20e0aef",
+    "parley53-apply.txt": "a769882860d2cf6b29564929824c4b7a8f829ab973fcc7cc0520e2942780f8af",
+    "parley53-input.json": "30099746730ca42929b317c5550578e3783af66caacc3514eb808f0ed81095ac",
+    "parley53-outcomes.json": "893ba147a13247c6da461aeee4c69de666188d55ad046bd4778a1bf2bd983dd3",
+    "parley53-prepare.txt": "6a2d188084d3324bff4e1b184d5dc93f0d5c11bf6142da704b5d17bfdf79f00b",
+    "place-envelope.gd": "00f8409d9243b4cba702cf1e83f23e6900cde835aa25b3a8291865c1b172fb37",
+    "place-envelope.txt": "90bd1bf8658772173da0bfdec483dda117fcd489d9ba195d2d90f06f73f22f76",
+    "rc571.txt": "0393cf22727d7b121bacb1a81b6e4cbc265129bb5f89b7c8becc8f1f50543489",
+    "relics56.txt": "075f61509dfd84d319ed3b1712dae4f0b5fa1c816e64e0e6738f3143c0ffbb60",
+    "route_contrast575.txt": "7f5314155b44b849ab72766c5dc0c9d8eda8d8b37214dd7feba6a9808186302d",
+    "slow.txt": "83fd835238fa50d4d67120a3dfd3d813199448d709b916658d5f1d693f746e32",
+    "tls20.txt": "96245a883e18d6faf7e414735e05a8738bf7e4831008a6113e9c31c76a60ee10",
+    "tls9.txt": "1f88802aa7b1a4f3dbc3cb3b181a55d27f8bf4fb5776be98f1fff07834e9a702",
+    "transport.txt": "20f338ce3d9537b2f70b50585c4f6004b54a57baaa3032eee698382c85695c0a",
+    "windows.txt": "1da28797c6b62b14ed4754c08234fac87ddef8370cfc39207f2302fbcedb48b1",
+    "places-parity.py": "1bf9b56ec8930741d7629b79579e5875fd2b2153f5620f52955620f7b2376941",
+    "places-parity.txt": "ac0623e1adc7bac49a09beda776d849b9df2b5ae6133648311afe0bdb5b77169"
+  }
+}

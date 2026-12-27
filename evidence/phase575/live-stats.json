@@ -1,0 +1,195 @@
+{
+  "calls": {
+    "count": 50,
+    "ok": 48,
+    "ratio": 0.96,
+    "median": 917.0,
+    "p95": 1633,
+    "max": 4669,
+    "reasons": {
+      "ok": 48,
+      "invalid_action": 1,
+      "facts_changed": 1
+    },
+    "actors": {
+      "wu": 8,
+      "tao": 8,
+      "xia": 8,
+      "shi": 8,
+      "xiu": 2,
+      "wan": 4,
+      "mi": 8,
+      "yan": 2,
+      "lian": 2
+    },
+    "kinds": {
+      "field": 31,
+      "chat": 12,
+      "plan": 7
+    },
+    "usage": {
+      "calls": 51,
+      "completion": 1398,
+      "prompt": 74877,
+      "spent": 77673,
+      "uncertain": 0
+    }
+  },
+  "prior_ledger": {
+    "calls": 6,
+    "completion": 124,
+    "prompt": 4894,
+    "spent": 5142,
+    "uncertain": 0
+  },
+  "paired_window_ms": 3660005,
+  "previous": {
+    "count": 64,
+    "ok": 57,
+    "ratio": 0.890625,
+    "median": 910.5,
+    "p95": 3050,
+    "max": 4908,
+    "reasons": {
+      "ok": 57,
+      "facts_changed": 5,
+      "invalid_action": 2
+    },
+    "actors": {
+      "wu": 7,
+      "mi": 9,
+      "xia": 3,
+      "lian": 11,
+      "shi": 10,
+      "xiu": 9,
+      "yan": 3,
+      "tao": 5,
+      "wan": 7
+    },
+    "kinds": {
+      "field": 53,
+      "chat": 10,
+      "plan": 1
+    },
+    "usage": {
+      "calls": 65,
+      "completion": 2084,
+      "prompt": 91071,
+      "spent": 95239,
+      "uncertain": 0
+    }
+  },
+  "first_window": {
+    "count": 35,
+    "ok": 33,
+    "ratio": 0.9428571428571428,
+    "median": 919,
+    "p95": 1633,
+    "max": 4669,
+    "reasons": {
+      "ok": 33,
+      "invalid_action": 1,
+      "facts_changed": 1
+    },
+    "actors": {
+      "wu": 7,
+      "tao": 4,
+      "xia": 7,
+      "shi": 6,
+      "xiu": 2,
+      "wan": 2,
+      "mi": 5,
+      "yan": 1,
+      "lian": 1
+    },
+    "kinds": {
+      "field": 25,
+      "chat": 6,
+      "plan": 4
+    },
+    "usage": {
+      "calls": 36,
+      "completion": 923,
+      "prompt": 47174,
+      "spent": 49020,
+      "uncertain": 0
+    }
+  },
+  "fps": 29.993885685879626,
+  "frames_over_50ms": 96,
+  "p95_minutes": [
+    33.35,
+    33.363,
+    33.431,
+    33.369
+  ],
+  "p99_minutes": [
+    33.365,
+    33.511,
+    38.398,
+    33.475
+  ],
+  "max_minutes": [
+    33.413,
+    38.891,
+    198.886,
+    40.847
+  ],
+  "heap_minutes": [
+    116630871,
+    126561030,
+    127258904,
+    127052525
+  ],
+  "nodes_minutes": [
+    16,
+    19,
+    19,
+    19
+  ],
+  "fps_minutes": [
+    29.899337231358,
+    30.0002960029206,
+    30.0003370037856,
+    30.0002870027456
+  ],
+  "areas": {
+    "折枝驿": 0,
+    "垂藤溪谷": 80082,
+    "响石支渠": 340346,
+    "松风台地": 410412,
+    "雪线遗址": 490478,
+    "东行山道": 810722,
+    "灯河镇": 820755,
+    "鸣铃林": 900821,
+    "沉钟地宫": 1080898,
+    "灯河栈桥": 1341103,
+    "白帆渡": 1361103,
+    "月盐浅洲": 1381103,
+    "潮织遗庭": 1411136,
+    "沉书礁": 1491235
+  },
+  "choices": {
+    "rally": 4,
+    "counter": 1,
+    "talk": 12,
+    "survey": 2,
+    "invite_seek_chime": 1,
+    "career_venture": 3,
+    "stay_course": 1,
+    "east_pump": 2,
+    "career_trade": 5,
+    "botany": 1,
+    "invite_seek_foam": 2,
+    "career_research": 2,
+    "seek_rill": 1,
+    "agree": 5,
+    "-": 2,
+    "compose": 3,
+    "screen": 1,
+    "teach_spike": 1,
+    "reserve": 1
+  },
+  "traces": 67,
+  "survey_calls": 7
+}

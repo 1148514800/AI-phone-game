@@ -1,0 +1,387 @@
+{
+ "10": {
+  "hz": 10,
+  "seconds": 28800,
+  "chunk": 1800,
+  "mode": "headless offline, no player input",
+  "driver_sha256": "f08370f8e65c163c7aeb5562d465995cf567a75aaba67406bff0412965859440",
+  "game_scripts_sha256": "8b7ff42527d27a677929c32858d12d710158da66590260ef29fbd5abb302d624",
+  "segments": [
+   {
+    "digest": "276bd4a80ed33dd0eb4a2a7de3ba2566afaccd4089a277ba687238d094f82a48",
+    "errors": [],
+    "from": 0,
+    "hz": 10,
+    "manual_us": 16588,
+    "new_contracts": 73,
+    "seq": 750,
+    "stationary_180s": [],
+    "to": 1800,
+    "writes_bytes": 194065684,
+    "wall_s": 22.28
+   },
+   {
+    "digest": "7ebfe8d5d6ac321e8f88f49760a51dc35fa0db869be2a8f6d555dd157177b37b",
+    "errors": [],
+    "from": 1800,
+    "hz": 10,
+    "manual_us": 19320,
+    "new_contracts": 83,
+    "seq": 1521,
+    "stationary_180s": [],
+    "to": 3600,
+    "writes_bytes": 248731360,
+    "wall_s": 24.498
+   },
+   {
+    "digest": "fcee10c8cba02c9bd18c029072df4524ee6c40816c38b50fcbb143c3bae63c74",
+    "errors": [],
+    "from": 3600,
+    "hz": 10,
+    "manual_us": 17284,
+    "new_contracts": 89,
+    "seq": 2309,
+    "stationary_180s": [],
+    "to": 5400,
+    "writes_bytes": 266852456,
+    "wall_s": 25.413
+   },
+   {
+    "digest": "496e42baa5c5a1be66f44f2434542f930d693da0bbf16462b899cdd197d2bfb2",
+    "errors": [],
+    "from": 5400,
+    "hz": 10,
+    "manual_us": 19044,
+    "new_contracts": 88,
+    "seq": 3084,
+    "stationary_180s": [],
+    "to": 7200,
+    "writes_bytes": 267517420,
+    "wall_s": 25.338
+   },
+   {
+    "digest": "e873d1d90a744093a7105257aa502033eab8c10bc379e5dd0c6fb8eb44cc9f64",
+    "errors": [],
+    "from": 7200,
+    "hz": 10,
+    "manual_us": 20107,
+    "new_contracts": 83,
+    "seq": 3858,
+    "stationary_180s": [],
+    "to": 9000,
+    "writes_bytes": 267558216,
+    "wall_s": 25.074
+   },
+   {
+    "digest": "b532e172855ac3f1f122b8038848fa211a17466ad1c6d18be8bc8b055d7fb903",
+    "errors": [],
+    "from": 9000,
+    "hz": 10,
+    "manual_us": 16767,
+    "new_contracts": 90,
+    "seq": 4634,
+    "stationary_180s": [],
+    "to": 10800,
+    "writes_bytes": 267799740,
+    "wall_s": 24.972
+   },
+   {
+    "digest": "55de23082e1658cb0c38357daf0485955f81b2ec517a646e07cba9715ea11b00",
+    "errors": [],
+    "from": 10800,
+    "hz": 10,
+    "manual_us": 16321,
+    "new_contracts": 90,
+    "seq": 5412,
+    "stationary_180s": [],
+    "to": 12600,
+    "writes_bytes": 272445312,
+    "wall_s": 24.783
+   },
+   {
+    "digest": "0a1239394488e4a4279eb5111f61c931d36cb543a88399620f0043b8b2d90556",
+    "errors": [],
+    "from": 12600,
+    "hz": 10,
+    "manual_us": 18087,
+    "new_contracts": 86,
+    "seq": 6190,
+    "stationary_180s": [],
+    "to": 14400,
+    "writes_bytes": 271684972,
+    "wall_s": 24.871
+   },
+   {
+    "digest": "4df848cec7f24483c1778d0f145d7cb8ba10bb86bc224b5ac0d6eeb7af7c2234",
+    "errors": [],
+    "from": 14400,
+    "hz": 10,
+    "manual_us": 19332,
+    "new_contracts": 86,
+    "seq": 6957,
+    "stationary_180s": [],
+    "to": 16200,
+    "writes_bytes": 269190836,
+    "wall_s": 25.324
+   },
+   {
+    "digest": "e829f1b61b8364366463e2af8c8fa7839e42fec3b05ef7f414f8ef3dc7ec6961",
+    "errors": [],
+    "from": 16200,
+    "hz": 10,
+    "manual_us": 17347,
+    "new_contracts": 88,
+    "seq": 7747,
+    "stationary_180s": [],
+    "to": 18000,
+    "writes_bytes": 276707068,
+    "wall_s": 25.706
+   },
+   {
+    "digest": "01a69b11a38eab8a18f183f6bca7591a86374df5f96c82c4f1996571b992c228",
+    "errors": [],
+    "from": 18000,
+    "hz": 10,
+    "manual_us": 19013,
+    "new_contracts": 88,
+    "seq": 8527,
+    "stationary_180s": [],
+    "to": 19800,
+    "writes_bytes": 272626144,
+    "wall_s": 25.424
+   },
+   {
+    "digest": "cd5adf3b82929002a45c885e395f2e35a663b4490a0491819858b4ef5235b143",
+    "errors": [],
+    "from": 19800,
+    "hz": 10,
+    "manual_us": 18396,
+    "new_contracts": 89,
+    "seq": 9310,
+    "stationary_180s": [],
+    "to": 21600,
+    "writes_bytes": 272953152,
+    "wall_s": 25.22
+   },
+   {
+    "digest": "328246e87ef1f9edbd7277c13b76fb71f9e5c0a075e585bc63c3fd2ecbd0f2e9",
+    "errors": [],
+    "from": 21600,
+    "hz": 10,
+    "manual_us": 18910,
+    "new_contracts": 85,
+    "seq": 10086,
+    "stationary_180s": [],
+    "to": 23400,
+    "writes_bytes": 271078964,
+    "wall_s": 25.331
+   },
+   {
+    "digest": "aa4aa392fe72c14db5d8173fa4f57a5250c7d80bdb4f999e0669ad13dffb6e88",
+    "errors": [],
+    "from": 23400,
+    "hz": 10,
+    "manual_us": 17332,
+    "new_contracts": 81,
+    "seq": 10860,
+    "stationary_180s": [],
+    "to": 25200,
+    "writes_bytes": 271162432,
+    "wall_s": 25.237
+   },
+   {
+    "digest": "b4b74e407c1345bac87c9da6ddbc69ab8f1fd043c698586e94ee1edab29c6fde",
+    "errors": [],
+    "from": 25200,
+    "hz": 10,
+    "manual_us": 18852,
+    "new_contracts": 86,
+    "seq": 11655,
+    "stationary_180s": [],
+    "to": 27000,
+    "writes_bytes": 278800360,
+    "wall_s": 25.407
+   },
+   {
+    "digest": "3b8218b0b5875e8d6634bde1cb5d66fe658c449592eb1b670274c47bcc578e71",
+    "errors": [],
+    "from": 27000,
+    "hz": 10,
+    "manual_us": 18261,
+    "new_contracts": 85,
+    "seq": 12431,
+    "stationary_180s": [],
+    "to": 28800,
+    "writes_bytes": 272407896,
+    "wall_s": 27.35
+   }
+  ],
+  "restarts": [
+   {
+    "changed": [],
+    "digest": "276bd4a80ed33dd0eb4a2a7de3ba2566afaccd4089a277ba687238d094f82a48",
+    "seconds": 1800,
+    "seq": 750
+   },
+   {
+    "changed": [],
+    "digest": "7ebfe8d5d6ac321e8f88f49760a51dc35fa0db869be2a8f6d555dd157177b37b",
+    "seconds": 3600,
+    "seq": 1521
+   },
+   {
+    "changed": [],
+    "digest": "fcee10c8cba02c9bd18c029072df4524ee6c40816c38b50fcbb143c3bae63c74",
+    "seconds": 5400,
+    "seq": 2309
+   },
+   {
+    "changed": [],
+    "digest": "496e42baa5c5a1be66f44f2434542f930d693da0bbf16462b899cdd197d2bfb2",
+    "seconds": 7200,
+    "seq": 3084
+   },
+   {
+    "changed": [],
+    "digest": "e873d1d90a744093a7105257aa502033eab8c10bc379e5dd0c6fb8eb44cc9f64",
+    "seconds": 9000,
+    "seq": 3858
+   },
+   {
+    "changed": [],
+    "digest": "b532e172855ac3f1f122b8038848fa211a17466ad1c6d18be8bc8b055d7fb903",
+    "seconds": 10800,
+    "seq": 4634
+   },
+   {
+    "changed": [],
+    "digest": "55de23082e1658cb0c38357daf0485955f81b2ec517a646e07cba9715ea11b00",
+    "seconds": 12600,
+    "seq": 5412
+   },
+   {
+    "changed": [],
+    "digest": "0a1239394488e4a4279eb5111f61c931d36cb543a88399620f0043b8b2d90556",
+    "seconds": 14400,
+    "seq": 6190
+   },
+   {
+    "changed": [],
+    "digest": "4df848cec7f24483c1778d0f145d7cb8ba10bb86bc224b5ac0d6eeb7af7c2234",
+    "seconds": 16200,
+    "seq": 6957
+   },
+   {
+    "changed": [],
+    "digest": "e829f1b61b8364366463e2af8c8fa7839e42fec3b05ef7f414f8ef3dc7ec6961",
+    "seconds": 18000,
+    "seq": 7747
+   },
+   {
+    "changed": [],
+    "digest": "01a69b11a38eab8a18f183f6bca7591a86374df5f96c82c4f1996571b992c228",
+    "seconds": 19800,
+    "seq": 8527
+   },
+   {
+    "changed": [],
+    "digest": "cd5adf3b82929002a45c885e395f2e35a663b4490a0491819858b4ef5235b143",
+    "seconds": 21600,
+    "seq": 9310
+   },
+   {
+    "changed": [],
+    "digest": "328246e87ef1f9edbd7277c13b76fb71f9e5c0a075e585bc63c3fd2ecbd0f2e9",
+    "seconds": 23400,
+    "seq": 10086
+   },
+   {
+    "changed": [],
+    "digest": "aa4aa392fe72c14db5d8173fa4f57a5250c7d80bdb4f999e0669ad13dffb6e88",
+    "seconds": 25200,
+    "seq": 10860
+   },
+   {
+    "changed": [],
+    "digest": "b4b74e407c1345bac87c9da6ddbc69ab8f1fd043c698586e94ee1edab29c6fde",
+    "seconds": 27000,
+    "seq": 11655
+   },
+   {
+    "changed": [],
+    "digest": "3b8218b0b5875e8d6634bde1cb5d66fe658c449592eb1b670274c47bcc578e71",
+    "seconds": 28800,
+    "seq": 12431
+   }
+  ],
+  "warnings": [],
+  "elapsed_s": 403.166,
+  "last_read": {
+   "digest": "3b8218b0b5875e8d6634bde1cb5d66fe658c449592eb1b670274c47bcc578e71",
+   "errors": [],
+   "from": 28800,
+   "hz": 10,
+   "manual_us": 9112,
+   "new_contracts": 0,
+   "seq": 12432,
+   "stationary_180s": [],
+   "to": 28800,
+   "writes_bytes": 0,
+   "wall_s": 0.924
+  },
+  "comparison": {
+   "checked_against": "world-summary.json / release-10",
+   "identical_segment_digests": 16
+  }
+ },
+ "60": {
+  "hz": 60,
+  "seconds": 28800,
+  "chunk": 28800,
+  "mode": "headless offline, no player input",
+  "driver_sha256": "f08370f8e65c163c7aeb5562d465995cf567a75aaba67406bff0412965859440",
+  "game_scripts_sha256": "8b7ff42527d27a677929c32858d12d710158da66590260ef29fbd5abb302d624",
+  "segments": [
+   {
+    "digest": "bca8dd56411e5dd87d97838feb0513f5154d41b348f0fd53c2450cf21e4bf814",
+    "errors": [],
+    "from": 0,
+    "hz": 60,
+    "manual_us": 30129,
+    "new_contracts": 1400,
+    "seq": 12540,
+    "stationary_180s": [],
+    "to": 28800,
+    "writes_bytes": 4282801164,
+    "wall_s": 854.516
+   }
+  ],
+  "restarts": [
+   {
+    "changed": [],
+    "digest": "bca8dd56411e5dd87d97838feb0513f5154d41b348f0fd53c2450cf21e4bf814",
+    "seconds": 28800,
+    "seq": 12540
+   }
+  ],
+  "warnings": [],
+  "elapsed_s": 855.741,
+  "last_read": {
+   "digest": "bca8dd56411e5dd87d97838feb0513f5154d41b348f0fd53c2450cf21e4bf814",
+   "errors": [],
+   "from": 28800,
+   "hz": 60,
+   "manual_us": 9886,
+   "new_contracts": 0,
+   "seq": 12541,
+   "stationary_180s": [],
+   "to": 28800,
+   "writes_bytes": 0,
+   "wall_s": 1.222
+  },
+  "comparison": {
+   "checked_against": "world-summary.json / release-60",
+   "identical_segment_digests": 1
+  }
+ }
+}

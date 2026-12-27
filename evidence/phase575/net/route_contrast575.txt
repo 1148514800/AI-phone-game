@@ -1,0 +1,31 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS baseline snapshot
+PASS identical root snapshot chime
+PASS same two legal options chime
+PASS synthetic choice chime
+PASS physical verification chime
+PASS checkpoint chime
+PASS cold restore chime
+PASS checkpoint chime
+PASS cold restore chime
+PASS checkpoint chime
+PASS cold restore chime
+PASS return home chime
+BRANCH {"data":[{"elapsed":0,"first_seen":{"chime":"","foam":"","rill":""},"gale_mastered":false,"gale_practice":0,"jobs":[],"mission":"","notes":{},"purpose":"赶在别人之前拿到霜籽","rations":2,"research":[],"review_if_due":["trade","看过灯河铁铺的矿石运单，想赚运费"],"role":"venture","trips":0,"unresolved_if_free":["chime","rill"]},{"elapsed":74.9,"first_seen":{"chime":"wu","foam":"yan","rill":""},"gale_mastered":false,"gale_practice":0,"jobs":[],"mission":"","notes":{"chime":2},"purpose":"赶在别人之前拿到霜籽","rations":1,"research":["gale"],"review_if_due":["research","听说风轮火札有星辉，想去研读"],"role":"venture","trips":1,"unresolved_if_free":["rill"]},{"elapsed":120.0,"first_seen":{"chime":"wu","foam":"yan","rill":""},"gale_mastered":false,"gale_practice":0,"jobs":["sleep"],"mission":"sleep","notes":{"chime":2},"purpose":"赶在别人之前拿到霜籽","rations":1,"research":["gale"],"review_if_due":["research","听说风轮火札有星辉，想去研读"],"role":"venture","trips":1,"unresolved_if_free":["rill"]},{"elapsed":300.0,"first_seen":{"chime":"wu","foam":"yan","rill":""},"gale_mastered":false,"gale_practice":2,"jobs":[],"mission":"sleep","notes":{"chime":2},"purpose":"在别人之前抢到稀有物资","rations":1,"research":["gale"],"review_if_due":["research","地脉已练熟，还缺进阶笔记"],"role":"research","trips":2,"unresolved_if_free":["rill"]},{"elapsed":600.0,"first_seen":{"chime":"wu","foam":"yan","rill":"mi"},"gale_mastered":true,"gale_practice":3,"jobs":[],"mission":"sleep","notes":{"chime":2},"purpose":"带远羽团的伙伴兑现委托","rations":3,"research":["gale"],"review_if_due":["venture","赶在别人之前拿到霜籽"],"role":"lead","trips":5,"unresolved_if_free":["rill"]}],"injected":"chime","root_sha256":"3f919cf63b8feac6996ad56075526103043735f3e255e3d8f149fa47c1f40c46"}
+PASS identical root snapshot rill
+PASS same two legal options rill
+PASS synthetic choice rill
+PASS physical verification rill
+PASS checkpoint rill
+PASS cold restore rill
+PASS checkpoint rill
+PASS cold restore rill
+PASS checkpoint rill
+PASS cold restore rill
+PASS return home rill
+BRANCH {"data":[{"elapsed":0,"first_seen":{"chime":"","foam":"","rill":""},"gale_mastered":false,"gale_practice":0,"jobs":[],"mission":"","notes":{},"purpose":"赶在别人之前拿到霜籽","rations":2,"research":[],"review_if_due":["trade","看过灯河铁铺的矿石运单，想赚运费"],"role":"venture","trips":0,"unresolved_if_free":["chime","rill"]},{"elapsed":42.6,"first_seen":{"chime":"xia","foam":"yan","rill":"wu"},"gale_mastered":false,"gale_practice":3,"jobs":[],"mission":"","notes":{"rill":2},"purpose":"赶在别人之前拿到霜籽","rations":1,"research":[],"review_if_due":["research","风刃已练熟，还缺进阶笔记"],"role":"venture","trips":1,"unresolved_if_free":["chime"]},{"elapsed":120.0,"first_seen":{"chime":"xia","foam":"yan","rill":"wu"},"gale_mastered":false,"gale_practice":3,"jobs":[],"mission":"sleep","notes":{"rill":2},"purpose":"在别人之前抢到稀有物资","rations":1,"research":[],"review_if_due":["research","风刃已练熟，还缺进阶笔记"],"role":"research","trips":1,"unresolved_if_free":["chime"]},{"elapsed":300.0,"first_seen":{"chime":"xia","foam":"yan","rill":"wu"},"gale_mastered":false,"gale_practice":3,"jobs":["report","sleep"],"mission":"seed","notes":{"rill":2},"purpose":"在别人之前抢到稀有物资","rations":2,"research":[],"review_if_due":["trade","看过灯河铁铺的矿石运单，想赚运费"],"role":"research","trips":2,"unresolved_if_free":["chime"]},{"elapsed":600.0,"first_seen":{"chime":"xia","foam":"yan","rill":"wu"},"gale_mastered":false,"gale_practice":3,"jobs":["sleep"],"mission":"sleep","notes":{"chime":1,"rill":2},"purpose":"在别人之前抢到稀有物资","rations":2,"research":[],"review_if_due":["venture","在哑铃树见过印记，还想找到下一处"],"role":"research","trips":5,"unresolved_if_free":["chime","foam"]}],"injected":"rill","root_sha256":"3f919cf63b8feac6996ad56075526103043735f3e255e3d8f149fa47c1f40c46"}
+PASS same actor, profile and opportunities
+PASS field study reflects an already known ability
+PASS a verified lead leaves the next shortlist
+CONTRAST575 failures=0

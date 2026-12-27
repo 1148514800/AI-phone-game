@@ -1,0 +1,83 @@
+{
+  "gateway_tree": "4e1f0560cd2bc5f338b665f345c1ae5b2406fedb",
+  "kernel": "6.12.115-0-virt",
+  "qemu_options": "-machine pc,accel=tcg -cpu max -smp 2 -m 640 -nic none -nodefaults -display none -serial stdio -monitor none -no-reboot",
+  "host_cpu": "Intel Core i7-14700KF",
+  "source_sha256": {
+    "test_rc57.py": "4961f04e432199f1670df18a42213c30bafac3acaa3ce267f71b02f5ed78e76b",
+    "test_rc571.py": "37229276baea0374327ec4d54cbc069f6acfe1091ba5c23b54b2275c64dbf9f9",
+    "owner571.py": "13fa749cb45c3ed7c91fb069d349e26e88f57ef528ce2e5859cb47262cd34c94",
+    "private57.py": "f32b152a0c896a5081ac58b6a9bbc06d0e6fb51cdd0f27e5c5506ed9f20d0b41",
+    "app.py": "17b54ef17dedb4dd2a536338554ebac2e6230f2eb09b77c3de87c2f4feafb756",
+    "goals54.py": "4fc058269b27260801d507f3ab6dfaf554bda643b93a028182d7946330b08445",
+    "requirements.txt": "a1ff5a91abae508e79473355c58f6428cdc60183dfa80240a04207e8e2a65acf"
+  },
+  "runs": [
+    {
+      "file": "linux-attempt1.txt",
+      "revision": "40224b18616f8568382f7a20161003fe785923b1",
+      "cpu_set": "default",
+      "image_sha256": "a51281042c7c0bc76bc31a89ac69ff51bd119f87c264c624fb0aa49cff9f9d56",
+      "output_sha256": "0c68afe812fde84608104175ef1fdba7bce4f9fcdc4ca6548df3ca631cb0815b",
+      "full_seconds": 51.369,
+      "owner_subset_passed": true,
+      "full_failures": [
+        "test_standalone_tls_service"
+      ],
+      "guest_exit": 1,
+      "diagnostic_import_s": null
+    },
+    {
+      "file": "linux-attempt2.txt",
+      "revision": "40224b18616f8568382f7a20161003fe785923b1",
+      "cpu_set": "default",
+      "image_sha256": "a51281042c7c0bc76bc31a89ac69ff51bd119f87c264c624fb0aa49cff9f9d56",
+      "output_sha256": "3cf2e4a54084ac3e4aab4a8f5467a519817f9eae8624957e9f82082ef38cd164",
+      "full_seconds": 48.478,
+      "owner_subset_passed": true,
+      "full_failures": [
+        "test_standalone_tls_service"
+      ],
+      "guest_exit": 1,
+      "diagnostic_import_s": null
+    },
+    {
+      "file": "linux-attempt3.txt",
+      "revision": "40224b18616f8568382f7a20161003fe785923b1",
+      "cpu_set": "P (0..15)",
+      "image_sha256": "26f79dc887acc2a75bf56b9c684d68672de9cb05f129f27e92c586ff57eba70e",
+      "output_sha256": "421f64f3628530a0ec687050bfbafcfb5c5d62807015bc3a40fb830bf62c8cb9",
+      "full_seconds": 27.856,
+      "owner_subset_passed": true,
+      "full_failures": [],
+      "guest_exit": 0,
+      "diagnostic_import_s": 5.067501973999995
+    },
+    {
+      "file": "linux-attempt4.txt",
+      "revision": "40224b18616f8568382f7a20161003fe785923b1",
+      "cpu_set": "E (16..27)",
+      "image_sha256": "26f79dc887acc2a75bf56b9c684d68672de9cb05f129f27e92c586ff57eba70e",
+      "output_sha256": "527c18499e2c6d99cb446e4f166a9e90daa528b96656228288c2f5bb5ee4fcd5",
+      "full_seconds": 43.701,
+      "owner_subset_passed": true,
+      "full_failures": [
+        "test_standalone_tls_service"
+      ],
+      "guest_exit": 1,
+      "diagnostic_import_s": 12.546220137999995
+    },
+    {
+      "file": "linux.txt",
+      "revision": "c1536f4756817da0d90363582e578f00d87a43b3",
+      "cpu_set": "P (0..15)",
+      "image_sha256": "26f79dc887acc2a75bf56b9c684d68672de9cb05f129f27e92c586ff57eba70e",
+      "output_sha256": "b7378a932ca934d132a20f6a38b41f97a825d08b9d59df485d85cd772a7b534b",
+      "full_seconds": 33.866,
+      "owner_subset_passed": true,
+      "full_failures": [],
+      "guest_exit": 0,
+      "diagnostic_import_s": 5.7362941300000045
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Offline maintained suite on a temporary copy. Requires a candidate containing game/tests.
+"""Offline maintained suite on a temporary copy. Requires game/tests and gateway/README.md virtualenv.
 python tools/world_regression575.py GODOT_EXE CANDIDATE_GAME EMPTY_OUTPUT_DIR
 """
 import os
@@ -17,10 +17,18 @@ def main():
                 "evidence/phase51/shore51.sav","evidence/phase52/harbor51.sav"):
         (work/rel).parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(root/rel,work/rel)
+    # network_test starts the real gateway in localhost-only Mock mode.
+    # Explicitly select source files, never copy credentials, DBs or configurations.
+    gateway=game.parent/"gateway" if (game.parent/"gateway/app.py").is_file() else root/"gateway"
+    (work/"gateway").mkdir()
+    for name in ("agent53.py","app.py","goals54.py","ledger.py","people.json"):
+        shutil.copy2(gateway/name,work/"gateway"/name)
+    venv=Path("tmp/gateway/.venv")
+    shutil.copytree(root/venv,work/venv,symlinks=True,ignore=shutil.ignore_patterns("__pycache__",".env*"))
     profile=work/"profile"
     profile.mkdir()
     env=dict(os.environ,GODOT=str(engine),PYTHONUTF8='1',PYTHONIOENCODING='utf-8')
-    for key in ("MT_PROVIDER_KEY","MT_TEST_TOKEN"):
+    for key in [k for k in env if k.startswith("MT_")]:
         env.pop(key,None)
     for key in ("APPDATA","LOCALAPPDATA","XDG_DATA_HOME","XDG_CONFIG_HOME","XDG_CACHE_HOME"):
         env[key]=str(profile)

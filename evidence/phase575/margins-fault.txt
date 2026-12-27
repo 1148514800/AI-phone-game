@@ -1,0 +1,25 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS load mature journey
+PASS joint reader available foam
+PASS before failure foam
+PASS publication denied rolls back world foam
+PASS no effect after failed save foam
+PASS retry succeeds once foam
+PASS reload joint reading foam
+PASS replay rejected foam
+PASS joint reader available rill
+PASS before failure rill
+PASS publication denied rolls back world rill
+PASS no effect after failed save rill
+PASS retry succeeds once rill
+PASS reload joint reading rill
+PASS replay rejected rill
+PASS joint reader available chime
+PASS before failure chime
+PASS publication denied rolls back world chime
+PASS no effect after failed save chime
+PASS retry succeeds once chime
+PASS reload joint reading chime
+PASS replay rejected chime
+MARGINS_FAULT failures=0

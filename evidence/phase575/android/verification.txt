@@ -1,0 +1,156 @@
+2026-12-27T11:54:05+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T11:55:05+08:00 frame-prior575 (768, 432) raw_sha256 f19a5125eb67ab72547f92bcaed1ab4e42c3723350b495efe62e108cd29cd9e4
+2026-12-27T11:55:06+08:00 focus ['mCurrentFocus=Window{2912138 u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T11:55:07+08:00 pid 2328
+2026-12-27T11:55:28+08:00 stop
+2026-12-27T11:55:59+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=25 minSdk=24 targetSdk=35 versionName=0.5.7.4 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T11:56:08+08:00 launch before upgrade Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Status: ok
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+ThisTime: 5680
+2026-12-27T11:57:56+08:00 frame-before575-regular (768, 432) raw_sha256 ab8fdac53ced22a8325c8783ae2989cfcc72d1957c1949051714909953dfb7f1
+2026-12-27T11:58:48+08:00 pm install -r Success
+2026-12-27T11:58:49+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T11:58:58+08:00 launch upgraded Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Status: ok
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+ThisTime: 5471
+2026-12-27T12:00:51+08:00 frame-up575-regular (768, 432) raw_sha256 ab8fdac53ced22a8325c8783ae2989cfcc72d1957c1949051714909953dfb7f1
+2026-12-27T12:01:07+08:00 org.mountaintraveler.snowgarden.personal versionCode=25 minSdk=24 targetSdk=35 versionName=0.5.7.4 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T12:01:14+08:00 launch before upgrade Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Status: ok
+Activity: org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp
+ThisTime: 4
+2026-12-27T12:03:03+08:00 frame-before575-personal (768, 432) raw_sha256 8161d3af7ffe26d4d5b035c3ace98301cacc8e8ef60994761d5d1154fe51efcf
+2026-12-27T12:04:05+08:00 pm install -r Success
+2026-12-27T12:04:06+08:00 org.mountaintraveler.snowgarden.personal versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T12:04:15+08:00 launch upgraded Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Status: ok
+Activity: org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp
+ThisTime: 4
+2026-12-27T12:06:08+08:00 frame-up575-personal (768, 432) raw_sha256 8161d3af7ffe26d4d5b035c3ace98301cacc8e8ef60994761d5d1154fe51efcf
+2026-12-27T12:06:47+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T12:07:04+08:00 launch before upgrade Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Status: ok
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+ThisTime: 6245
+2026-12-27T12:08:41+08:00 frame-candidate575-regular (768, 432) raw_sha256 ab8fdac53ced22a8325c8783ae2989cfcc72d1957c1949051714909953dfb7f1
+2026-12-27T12:11:21+08:00 pm install -r Success
+2026-12-27T12:11:23+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T12:11:41+08:00 launch upgraded Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Status: ok
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+ThisTime: 6119
+2026-12-27T12:13:34+08:00 frame-final575-regular (768, 432) raw_sha256 ab8fdac53ced22a8325c8783ae2989cfcc72d1957c1949051714909953dfb7f1
+2026-12-27T12:13:35+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T12:13:35+08:00 org.mountaintraveler.snowgarden.phase2 phone PID 3265
+2026-12-27T12:14:15+08:00 org.mountaintraveler.snowgarden.phase2 installed sha256 3c7cfb6fde662457072a4695f05687960c76dc8297754ca564fe1d340b1744ee
+2026-12-27T12:14:30+08:00 org.mountaintraveler.snowgarden.personal versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T12:14:41+08:00 launch before upgrade Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity
+2026-12-27T12:16:17+08:00 frame-candidate575-personal (768, 432) raw_sha256 2ca41d833394fb8a3d89e19a70475d14e2f03ce85175c01ec6f95ccbdf145acf
+2026-12-27T12:16:51+08:00 pm install -r Success
+2026-12-27T12:16:52+08:00 org.mountaintraveler.snowgarden.personal versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T12:17:00+08:00 launch upgraded Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Status: ok
+Activity: org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp
+ThisTime: 4
+2026-12-27T12:18:53+08:00 frame-final575-personal (768, 432) raw_sha256 2ca41d833394fb8a3d89e19a70475d14e2f03ce85175c01ec6f95ccbdf145acf
+2026-12-27T12:18:54+08:00 org.mountaintraveler.snowgarden.personal versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T12:18:54+08:00 org.mountaintraveler.snowgarden.personal phone PID 3388
+2026-12-27T12:19:27+08:00 org.mountaintraveler.snowgarden.personal installed sha256 bb603087a06ea3450982d0959ca53735d9e931a42bc31baa1e5d17949d4cd00c
+2026-12-27T12:19:57+08:00 tap 490 349
+2026-12-27T12:20:08+08:00 frame-world575 (768, 432) raw_sha256 ccff423f3d6baa141b54df614a1fa6017635a18efa625c839de1aae3c6911eec
+2026-12-27T12:20:19+08:00 tap 718 32
+2026-12-27T12:20:32+08:00 frame-pause575 (768, 432) raw_sha256 41cb735d4835cc87a48a431d8232b8ce1168dae6489680fcda34b041be29b8f3
+2026-12-27T12:20:56+08:00 HOME
+2026-12-27T12:21:10+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T12:21:28+08:00 frame-resume575 (768, 432) raw_sha256 442a2b9eda0292ebd9d7b5ab20d8bc3d1af5eb57e8715e96852e8f61b10ad317
+2026-12-27T12:21:29+08:00 focus ['mCurrentFocus=Window{aa3a0ed u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T12:21:30+08:00 pid 3388
+2026-12-27T12:21:53+08:00 tap 542 251
+2026-12-27T12:22:16+08:00 connection window flags [['fl=#81a12180']]
+2026-12-27T12:22:16+08:00 connection window flags [['fl=#4218']]
+2026-12-27T12:22:33+08:00 BACK
+2026-12-27T12:22:54+08:00 stop
+2026-12-27T12:23:01+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T12:24:47+08:00 frame-cold575 (768, 432) raw_sha256 8648fff153960b7606e21b73cebc14e52c79b05595702c4eff705d4c855d53ec
+2026-12-27T12:24:47+08:00 focus ['mCurrentFocus=Window{c6ded63 u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T12:24:48+08:00 pid 3566
+2026-12-27T12:24:58+08:00 stop
+2026-12-27T13:03:27+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T13:04:16+08:00 pm install -r Success
+2026-12-27T13:04:17+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T13:04:25+08:00 launch upgraded Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Status: ok
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+ThisTime: 4953
+2026-12-27T13:06:17+08:00 frame-release575-regular (768, 432) raw_sha256 ab8fdac53ced22a8325c8783ae2989cfcc72d1957c1949051714909953dfb7f1
+2026-12-27T13:06:18+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T13:06:19+08:00 org.mountaintraveler.snowgarden.phase2 phone PID 2581
+2026-12-27T13:06:51+08:00 org.mountaintraveler.snowgarden.phase2 installed sha256 9cc349a407feab8bea2e36a847b9b1135c38215951c168d3125f79d1b79fb738
+2026-12-27T13:07:01+08:00 org.mountaintraveler.snowgarden.personal versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T13:07:20+08:00 pm install -r Success
+2026-12-27T13:07:21+08:00 org.mountaintraveler.snowgarden.personal versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T13:07:29+08:00 launch upgraded Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Status: ok
+Activity: org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp
+ThisTime: 4
+2026-12-27T13:09:21+08:00 frame-release575-personal (768, 432) raw_sha256 8648fff153960b7606e21b73cebc14e52c79b05595702c4eff705d4c855d53ec
+2026-12-27T13:09:22+08:00 org.mountaintraveler.snowgarden.personal versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T13:09:23+08:00 org.mountaintraveler.snowgarden.personal phone PID 2696
+2026-12-27T13:09:51+08:00 org.mountaintraveler.snowgarden.personal installed sha256 b5c54ee44ff35388cfe9e82403cb609c0d8602b8b343a829275cf16c51cd45d9
+2026-12-27T13:10:09+08:00 tap 480 350
+2026-12-27T13:10:21+08:00 frame-lastplay575 (768, 432) raw_sha256 bae8d880d02e98f706cc6f8e4d4f871eb304238a4b45d5a5a06c15df424402d3
+2026-12-27T13:10:29+08:00 tap 718 31
+2026-12-27T13:10:43+08:00 frame-lastpause575 (768, 432) raw_sha256 d8e1a72fd08d09e7c4555a249a5e20b09101127a9152c61e8133decd41b5c8fd
+2026-12-27T13:10:55+08:00 HOME
+2026-12-27T13:11:08+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T13:11:26+08:00 frame-lastresume575 (768, 432) raw_sha256 16de7cb3a07a2e5a0a2182d8534b659cc13324c322e3b9739e4b8d55d35467b0
+2026-12-27T13:11:27+08:00 focus ['mCurrentFocus=Window{1e2dd53 u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T13:11:27+08:00 pid 2696
+2026-12-27T13:11:35+08:00 stop
+2026-12-27T13:11:44+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T13:13:30+08:00 frame-lastcold575 (768, 432) raw_sha256 16de7cb3a07a2e5a0a2182d8534b659cc13324c322e3b9739e4b8d55d35467b0
+2026-12-27T13:13:30+08:00 focus ['mCurrentFocus=Window{74f5080 u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T13:13:31+08:00 pid 2841
+2026-12-27T13:13:41+08:00 stop
+2026-12-27T14:12:32+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T14:13:24+08:00 pm install -r Success
+2026-12-27T14:13:26+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T14:13:46+08:00 launch upgraded Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Status: timeout
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+WaitTime:
+2026-12-27T14:15:42+08:00 frame-ship575-regular (768, 432) raw_sha256 ab8fdac53ced22a8325c8783ae2989cfcc72d1957c1949051714909953dfb7f1
+2026-12-27T14:15:44+08:00 org.mountaintraveler.snowgarden.phase2 versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-20 03:22:55
+2026-12-27T14:15:46+08:00 org.mountaintraveler.snowgarden.phase2 phone PID 2617
+2026-12-27T14:17:00+08:00 org.mountaintraveler.snowgarden.phase2 installed sha256 cdcbe83c4b48d15915a4af9015f5356c2384299da3507dca15ae00298ac1e224
+2026-12-27T14:17:18+08:00 org.mountaintraveler.snowgarden.personal versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T14:18:09+08:00 pm install -r Success
+2026-12-27T14:18:10+08:00 org.mountaintraveler.snowgarden.personal versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T14:18:19+08:00 launch upgraded Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Status: ok
+Activity: org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp
+ThisTime: 4
+2026-12-27T14:20:11+08:00 frame-ship575-personal (768, 432) raw_sha256 16de7cb3a07a2e5a0a2182d8534b659cc13324c322e3b9739e4b8d55d35467b0
+2026-12-27T14:20:12+08:00 org.mountaintraveler.snowgarden.personal versionCode=26 minSdk=24 targetSdk=35 versionName=0.5.7.5 firstInstallTime=2026-12-26 12:54:30
+2026-12-27T14:20:13+08:00 org.mountaintraveler.snowgarden.personal phone PID 2741
+2026-12-27T14:20:47+08:00 org.mountaintraveler.snowgarden.personal installed sha256 34c7960af20e8d6e1d8884f0b666d8010d841fc0753c2ef13f17faf63c4a367f
+2026-12-27T14:21:07+08:00 tap 480 350
+2026-12-27T14:21:20+08:00 frame-shipplay575 (768, 432) raw_sha256 df3c8e247cbbf75a8da2b13e780c4392a92de3342e45d57431366e7affc92bae
+2026-12-27T14:21:29+08:00 tap 718 31
+2026-12-27T14:21:43+08:00 frame-shippause575 (768, 432) raw_sha256 661cb5c8da982d35a4a6e833d81f0bcfd278a4f8bf7e0fb81953865109055247
+2026-12-27T14:21:56+08:00 HOME
+2026-12-27T14:22:10+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T14:22:28+08:00 frame-shipresume575 (768, 432) raw_sha256 d448d44509b7e0f2c7925dcc576177ccae21512b025d460f658fcb87d87252e5
+2026-12-27T14:22:29+08:00 focus ['mCurrentFocus=Window{31e199e u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T14:22:29+08:00 pid 2741
+2026-12-27T14:22:39+08:00 stop
+2026-12-27T14:22:47+08:00 start Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+2026-12-27T14:24:33+08:00 frame-shipcold575 (768, 432) raw_sha256 d448d44509b7e0f2c7925dcc576177ccae21512b025d460f658fcb87d87252e5
+2026-12-27T14:24:33+08:00 focus ['mCurrentFocus=Window{d5413c u0 org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp}']
+2026-12-27T14:24:34+08:00 pid 2882
+2026-12-27T14:24:43+08:00 stop

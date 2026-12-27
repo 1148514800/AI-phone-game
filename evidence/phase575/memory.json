@@ -1,0 +1,538 @@
+{
+  "method": {
+    "platform": "Windows, separate app data, Godot 4.5.1.stable.official.f62fdbde1 --headless",
+    "provider_calls": 0,
+    "fixture": "evidence/phase52/harbor51.sav",
+    "runner": "tools/memory575.gd",
+    "baseline_args": [
+      "baseline"
+    ],
+    "candidate_args": [],
+    "twin_seed": 575,
+    "step_game_s": 0.1,
+    "steps_per_branch": 6000,
+    "reload_after_steps": [
+      1200,
+      3000,
+      6000
+    ],
+    "rounds_with_identical_observations": 3,
+    "gameplay_fps_measured": false,
+    "synthetic_rows": "Pressure only. Same staged findings and post-closure noise in both builds."
+  },
+  "runs": {
+    "base": {
+      "commit": "d4dabe644a3ca9b22992f76340f5089038b41f0a",
+      "verified_gd_and_fixture": 168
+    },
+    "frozen": {
+      "commit": "c1536f4756817da0d90363582e578f00d87a43b3",
+      "verified_gd_and_fixture": 172
+    },
+    "fixture_sha256": "f5cc90c9f16a9acbd90d7278ab1800ebebc89570170c50597a26923c299c6729",
+    "runner_sha256": "c3468b22c5e6367f29329ac236012f862d45bf2dcde9f2ac1563b3a133b48787",
+    "baseline": {
+      "exit": 0,
+      "time_s": 1.11,
+      "passes": 8,
+      "problems": [],
+      "log_sha256_lf": "574c4a6b0a505e72d979751936607081c3ef6ada98c7136a47ca8bfe832bae0e"
+    },
+    "candidate": {
+      "exit": 0,
+      "time_s": 18.71,
+      "passes": 58,
+      "problems": [],
+      "last": "MEMORY575 failures=0 provider=none",
+      "log_sha256_lf": "695d7b14dae495e283b7de7498a8b34fc1d218a4f93bcfc3723ad4bbfadb84f4"
+    },
+    "social55_test": {
+      "exit": 0,
+      "time_s": 2.71,
+      "passes": 50,
+      "problems": [],
+      "last": "SOCIAL55 failures=0",
+      "log_sha256_lf": "e5a5d7b89126fe6344f24d920228a4db66dc4f5b94ba9444ddc5727ac5ea8240"
+    },
+    "guild_test": {
+      "exit": 0,
+      "time_s": 14.17,
+      "passes": 43,
+      "problems": [],
+      "last": "GUILD pass=43 fail=0",
+      "log_sha256_lf": "739a447c158f56d6c4ee0533e33c3b9f09e4f5a4bdd567144678558a87709cde"
+    },
+    "facts31_test": {
+      "exit": 0,
+      "time_s": 2.38,
+      "passes": 56,
+      "problems": [],
+      "last": "FACTS31 pass=56 fail=0",
+      "log_sha256_lf": "f0463c92b4457c7177bd210e23c3d14ac4eb6c500137e5774311172018d4092e"
+    },
+    "agent53": {
+      "exit": 0,
+      "time_s": 5.36,
+      "passes": 32,
+      "problems": [],
+      "last": "AGENT53 failures=0",
+      "log_sha256_lf": "85fdd0cf43a62fea39bda3316149bf012b3b601680192b5fc109ef2da54df2d1"
+    },
+    "goals54": {
+      "exit": 0,
+      "time_s": 2.72,
+      "passes": 46,
+      "problems": [],
+      "last": "GOALS54 failures=0",
+      "log_sha256_lf": "ed780999233f4013519b026f3c4e46e3686013572c2767e6f433792fc348b0a2"
+    },
+    "reach30_test": {
+      "exit": 0,
+      "time_s": 2.9,
+      "passes": 65,
+      "problems": [],
+      "last": "REACH30 pass=65 fail=0",
+      "log_sha256_lf": "47ce7775f41a1da1ddb1c28c2a676e29dcd8e91c611eede69a9ba5271084cfbc"
+    },
+    "repeat2": {
+      "exit": 0,
+      "time_s": 24.69,
+      "passes": 58,
+      "problems": [],
+      "last": "MEMORY575 failures=0 provider=none",
+      "log_sha256_lf": "695d7b14dae495e283b7de7498a8b34fc1d218a4f93bcfc3723ad4bbfadb84f4"
+    },
+    "repeat3": {
+      "exit": 0,
+      "time_s": 21.45,
+      "passes": 58,
+      "problems": [],
+      "last": "MEMORY575 failures=0 provider=none",
+      "log_sha256_lf": "695d7b14dae495e283b7de7498a8b34fc1d218a4f93bcfc3723ad4bbfadb84f4"
+    }
+  },
+  "twins": [
+    {
+      "choice": "give",
+      "initial_hash": "a5d8ba91901612dbf1a8694bbe504a2c900f7f1357a6dc3bf5c625bd0db29d4c",
+      "stages": [
+        {
+          "clues": [],
+          "coins": 2,
+          "dest": "cache",
+          "elapsed_s": 0,
+          "events": 3,
+          "intent": "找回母亲留下的织谱",
+          "pages": 1,
+          "plan": "",
+          "rations": 1,
+          "receipts": {
+            "姓名": "旅人",
+            "守约": 1,
+            "搭档": false,
+            "撤约": 0,
+            "最近": "首次守约",
+            "首次守约": "31s 求援 · 旅人送粮给岫，两人互助"
+          },
+          "reliability": 1,
+          "role": "venture",
+          "skills": [
+            "gale"
+          ],
+          "trips": 0,
+          "trust": 1,
+          "xp": 0
+        },
+        {
+          "clues": [
+            "空心灯芯",
+            "双潮刻度",
+            "盐封织谱"
+          ],
+          "coins": 2,
+          "dest": "first",
+          "elapsed_s": 120,
+          "events": 62,
+          "intent": "找回母亲留下的织谱",
+          "pages": 28,
+          "plan": "lamps",
+          "rations": 1,
+          "receipts": {
+            "姓名": "旅人",
+            "守约": 1,
+            "搭档": false,
+            "撤约": 0,
+            "最近": "时限已过，未确认共同成果",
+            "首次守约": "31s 求援 · 旅人送粮给岫，两人互助"
+          },
+          "reliability": 1,
+          "role": "venture",
+          "skills": [
+            "gale",
+            "tide"
+          ],
+          "trips": 0,
+          "trust": 1,
+          "xp": 3
+        },
+        {
+          "clues": [
+            "空心灯芯",
+            "双潮刻度",
+            "盐封织谱"
+          ],
+          "coins": 2,
+          "dest": "loom",
+          "elapsed_s": 300,
+          "events": 117,
+          "intent": "找回母亲留下的织谱",
+          "pages": 44,
+          "plan": "salvage",
+          "rations": 3,
+          "receipts": {
+            "姓名": "旅人",
+            "守约": 1,
+            "搭档": false,
+            "撤约": 0,
+            "最近": "时限已过，未确认共同成果",
+            "首次守约": "31s 求援 · 旅人送粮给岫，两人互助"
+          },
+          "reliability": 1,
+          "role": "venture",
+          "skills": [
+            "gale",
+            "tide"
+          ],
+          "trips": 0,
+          "trust": 1,
+          "xp": 4
+        },
+        {
+          "clues": [
+            "空心灯芯",
+            "双潮刻度",
+            "盐封织谱"
+          ],
+          "coins": 2,
+          "dest": "cache",
+          "elapsed_s": 600,
+          "events": 224,
+          "intent": "找回母亲留下的织谱",
+          "pages": 60,
+          "plan": "salvage",
+          "rations": 2,
+          "receipts": {
+            "姓名": "旅人",
+            "守约": 1,
+            "搭档": false,
+            "撤约": 0,
+            "最近": "时限已过，未确认共同成果",
+            "首次守约": "31s 求援 · 旅人送粮给岫，两人互助"
+          },
+          "reliability": 1,
+          "role": "venture",
+          "skills": [
+            "gale",
+            "tide"
+          ],
+          "trips": 1,
+          "trust": 1,
+          "xp": 11
+        }
+      ]
+    },
+    {
+      "choice": "withdraw",
+      "initial_hash": "a5d8ba91901612dbf1a8694bbe504a2c900f7f1357a6dc3bf5c625bd0db29d4c",
+      "stages": [
+        {
+          "clues": [],
+          "coins": 2,
+          "dest": "cache",
+          "elapsed_s": 0,
+          "events": 3,
+          "intent": "找回母亲留下的织谱",
+          "pages": 1,
+          "plan": "",
+          "rations": 0,
+          "receipts": {
+            "姓名": "旅人",
+            "守约": 0,
+            "搭档": false,
+            "撤约": 1,
+            "撤约经历": "31s 求援 · 旅人撤回送粮承诺 · 信任下降",
+            "最近": "撤约经历"
+          },
+          "reliability": -3,
+          "role": "venture",
+          "skills": [
+            "gale"
+          ],
+          "trips": 0,
+          "trust": -1,
+          "xp": 0
+        },
+        {
+          "clues": [
+            "空心灯芯",
+            "双潮刻度",
+            "盐封织谱"
+          ],
+          "coins": 2,
+          "dest": "first",
+          "elapsed_s": 120,
+          "events": 60,
+          "intent": "找回母亲留下的织谱",
+          "pages": 27,
+          "plan": "lamps",
+          "rations": 0,
+          "receipts": {
+            "姓名": "旅人",
+            "守约": 0,
+            "搭档": false,
+            "撤约": 1,
+            "撤约经历": "31s 求援 · 旅人撤回送粮承诺 · 信任下降",
+            "最近": "撤约经历"
+          },
+          "reliability": -3,
+          "role": "venture",
+          "skills": [
+            "gale",
+            "tide"
+          ],
+          "trips": 0,
+          "trust": -1,
+          "xp": 3
+        },
+        {
+          "clues": [
+            "空心灯芯",
+            "双潮刻度",
+            "盐封织谱"
+          ],
+          "coins": 2,
+          "dest": "cache",
+          "elapsed_s": 300,
+          "events": 120,
+          "intent": "找回母亲留下的织谱",
+          "pages": 45,
+          "plan": "salvage",
+          "rations": 1,
+          "receipts": {
+            "姓名": "旅人",
+            "守约": 0,
+            "搭档": false,
+            "撤约": 1,
+            "撤约经历": "31s 求援 · 旅人撤回送粮承诺 · 信任下降",
+            "最近": "撤约经历"
+          },
+          "reliability": -3,
+          "role": "venture",
+          "skills": [
+            "gale",
+            "tide"
+          ],
+          "trips": 0,
+          "trust": -1,
+          "xp": 4
+        },
+        {
+          "clues": [
+            "空心灯芯",
+            "双潮刻度",
+            "盐封织谱"
+          ],
+          "coins": 2,
+          "dest": "loom",
+          "elapsed_s": 600,
+          "events": 239,
+          "intent": "找回母亲留下的织谱",
+          "pages": 60,
+          "plan": "salvage",
+          "rations": 2,
+          "receipts": {
+            "姓名": "旅人",
+            "守约": 0,
+            "搭档": false,
+            "撤约": 1,
+            "撤约经历": "31s 求援 · 旅人撤回送粮承诺 · 信任下降",
+            "最近": "撤约经历"
+          },
+          "reliability": -3,
+          "role": "venture",
+          "skills": [
+            "gale",
+            "tide"
+          ],
+          "trips": 1,
+          "trust": -1,
+          "xp": 9
+        }
+      ]
+    }
+  ],
+  "pressure": {
+    "baseline": {
+      "memories": [
+        {
+          "answer_fields": [],
+          "bytes": 8264,
+          "early": [],
+          "late": [],
+          "ordinary": 100,
+          "question_bytes": 2,
+          "rows": 32
+        },
+        {
+          "answer_fields": [],
+          "bytes": 8264,
+          "early": [],
+          "late": [],
+          "ordinary": 1500,
+          "question_bytes": 2,
+          "rows": 32
+        }
+      ],
+      "relationship_output": [
+        {
+          "姓名": "石遥",
+          "守约": 28,
+          "搭档": true,
+          "撤约": 0,
+          "最近": "共同回营 135"
+        },
+        {
+          "姓名": "弥朔",
+          "守约": 28,
+          "搭档": true,
+          "撤约": 0,
+          "最近": "共同回营 136"
+        },
+        {
+          "姓名": "乌澈",
+          "守约": 28,
+          "搭档": true,
+          "撤约": 0,
+          "最近": "共同回营 137"
+        }
+      ]
+    },
+    "candidate": {
+      "memories": [
+        {
+          "answer_fields": [
+            "0s 亲历 · 和旅人共研「风眼」，抄下术理",
+            "0s 亲历 · 和旅人共研「水脉」，抄下术理"
+          ],
+          "bytes": 8304,
+          "early": [
+            "0s 亲历 · 向石遥学会岩甲"
+          ],
+          "late": [
+            "0s 亲历 · 教会石遥冰锥"
+          ],
+          "ordinary": 100,
+          "question_bytes": 117,
+          "rows": 32
+        },
+        {
+          "answer_fields": [
+            "0s 亲历 · 和旅人共研「风眼」，抄下术理",
+            "0s 亲历 · 和旅人共研「水脉」，抄下术理"
+          ],
+          "bytes": 8304,
+          "early": [
+            "0s 亲历 · 向石遥学会岩甲"
+          ],
+          "late": [
+            "0s 亲历 · 教会石遥冰锥"
+          ],
+          "ordinary": 1500,
+          "question_bytes": 117,
+          "rows": 32
+        }
+      ],
+      "relationship_output": {
+        "姓名": "旅人",
+        "守约": 91,
+        "搭档": false,
+        "撤约": 1,
+        "撤约经历": "31s 同行 · 旅人中途撤约 · 信任下降",
+        "最近": "一起归来 89",
+        "首次守约": "31s 求援 · 旅人送粮给岫，两人互助"
+      }
+    }
+  },
+  "checks": {
+    "candidate": [
+      "accepted before branch give",
+      "transaction give",
+      "no duplicate settlement",
+      "receipt from engine",
+      "ration / trust delta",
+      "original consequence retained",
+      "retrieved named commitment",
+      "save 1200",
+      "social state across exit 1200",
+      "original consequence retained",
+      "retrieved named commitment",
+      "save 3000",
+      "social state across exit 3000",
+      "original consequence retained",
+      "retrieved named commitment",
+      "save 6000",
+      "social state across exit 6000",
+      "original consequence retained",
+      "retrieved named commitment",
+      "accepted before branch withdraw",
+      "transaction withdraw",
+      "no duplicate settlement",
+      "receipt from engine",
+      "ration / trust delta",
+      "original consequence retained",
+      "retrieved named commitment",
+      "save 1200",
+      "social state across exit 1200",
+      "original consequence retained",
+      "retrieved named commitment",
+      "save 3000",
+      "social state across exit 3000",
+      "original consequence retained",
+      "retrieved named commitment",
+      "save 6000",
+      "social state across exit 6000",
+      "original consequence retained",
+      "retrieved named commitment",
+      "identical starting state",
+      "same actor, different future willingness",
+      "two distinct findings survive 100 deliveries",
+      "participant and chronology",
+      "rumour label",
+      "two distinct findings survive 1500 deliveries",
+      "participant and chronology",
+      "rumour label",
+      "latest row and fixed cap",
+      "bounded bytes despite repeated activity",
+      "aid delivered",
+      "source page aged out",
+      "60 pages / 12 anchors",
+      "early success, later breach protected",
+      "saturated journal persists",
+      "named player ahead of other contacts",
+      "no extra detail unless requested",
+      "summary retains numeric totals",
+      "bad receipt rejected before retrieval",
+      "counterfeit outcome fails validation"
+    ],
+    "baseline": [
+      "rumour label",
+      "rumour label",
+      "latest row and fixed cap",
+      "bounded bytes despite repeated activity",
+      "aid delivered",
+      "source page aged out",
+      "60 pages / 12 anchors",
+      "saturated journal persists"
+    ]
+  }
+}

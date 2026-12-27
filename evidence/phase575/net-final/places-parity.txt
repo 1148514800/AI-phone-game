@@ -1,0 +1,10 @@
+PASS 溪谷 0 无记录
+PASS 溪谷 1 无记录
+PASS 溪谷 2 逆游的银鱼
+PASS 鸣铃林 0 无记录
+PASS 鸣铃林 1 无记录
+PASS 鸣铃林 2 林中无声钟
+PASS 白帆渡 0 无记录
+PASS 白帆渡 1 无记录
+PASS 白帆渡 2 浮灯归巢
+SCOPED_CHAT cases=9 direct/gateway mismatches=0 provider_calls=0

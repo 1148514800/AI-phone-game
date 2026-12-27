@@ -1,0 +1,58 @@
+OFFLINE | Windows | Godot 4.5.1 | no network, isolated save directories
+
+40224b1 accelerated run at 10 Hz, last segment
+LOAD {"changed":[],"digest":"e829f1b61b8364366463e2af8c8fa7839e42fec3b05ef7f414f8ef3dc7ec6961","seconds":18000,"seq":7747}
+FAIL disk error
+FAIL final manual save
+FAIL full manual roundtrip
+RESULT {"digest":"80ecce83b4f5098f13679ce932db7e004c83998f1e0dcd09995b62e746ca7428","errors":["disk error","final manual save","full manual roundtrip"],"from":18000,"hz":10,"manual_us":23236,"new_contracts":88,"seq":8504,"stationary_180s":[],"to":19800,"writes_bytes":264945540}
+10/000000008504.sav SHA-256 1b7ee4ff7df18268b9ec8d93928ec28b4f6d498e13bba3c851eacda64c678e85
+10/pending SHA-256 82227fa37cb515a30f62a3abf202a29965ebb85ab12d98166088608ab613c156
+
+40224b1 accelerated run at 60 Hz, last segment
+FAIL disk error
+FAIL final manual save
+FAIL full manual roundtrip
+FAIL elapsed game time
+RESULT {"digest":"ee53755c823aaf8c6ee6db6c22bbf6255729034562ea06ccec5a8838aff0865f","errors":["disk error","final manual save","full manual roundtrip","elapsed game time"],"from":0,"hz":60,"manual_us":21984,"new_contracts":408,"seq":3707,"stationary_180s":[],"to":8700,"writes_bytes":1193713188}
+60/000000003707.sav SHA-256 7ebbd59c42983adec70203733bd51076057c001f0c8f9287a4e5b464d890237f
+60/pending SHA-256 dd9597fc9902e1eecc180243cc8891e3ac51cbf07b0e7228c43265cbe6ee1d56
+
+40224b1 replay, exit 1
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+FAIL canonical route key
+FAIL canonical key
+FAIL canonical peer
+FAIL canonical result
+FAIL canonical source
+FAIL canonical latest event
+FAIL interned legacy key
+RECEIPT hz=10 original=[["shi", 19749, &"supply"]] payload_sha256=80ecce83b4f5098f13679ce932db7e004c83998f1e0dcd09995b62e746ca7428
+FAIL failed candidate payload decodes
+FAIL actual supply delivery repeats
+FAIL actual writes healthy
+FAIL cold read after replay
+REPLAY hz=10 from=19749.3999999931 to=19749.3999999931 prior_seq=8504 last_seq=8504 delivered=false write_failures=1
+RECEIPT hz=60 original=[["xia", 8619, &"supply"]] payload_sha256=ee53755c823aaf8c6ee6db6c22bbf6255729034562ea06ccec5a8838aff0865f
+FAIL failed candidate payload decodes
+FAIL actual supply delivery repeats
+FAIL actual writes healthy
+FAIL cold read after replay
+REPLAY hz=60 from=8618.38333329207 to=8618.38333329207 prior_seq=3707 last_seq=3707 delivered=false write_failures=1
+SUPPLY575 checks=21 failures=15
+
+c1536f4 replay, exit 0
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+RECEIPT hz=10 original=[["shi", 19749, &"supply"]] payload_sha256=80ecce83b4f5098f13679ce932db7e004c83998f1e0dcd09995b62e746ca7428
+REPLAY hz=10 from=19749.3999999931 to=19869.3999999914 prior_seq=8504 last_seq=8558 delivered=true write_failures=0
+RECEIPT hz=60 original=[["xia", 8619, &"supply"]] payload_sha256=ee53755c823aaf8c6ee6db6c22bbf6255729034562ea06ccec5a8838aff0865f
+REPLAY hz=60 from=8618.38333329207 to=8738.38333329032 prior_seq=3707 last_seq=3763 delivered=true write_failures=0
+SUPPLY575 checks=23 failures=0
+
+40224b1 first suite setup | omitted tmp/gateway/.venv in isolated copy
+network_test-game FAIL Mock only, no live model. Failures: 1 | Failed ['network_test-game']
+FAIL gateway startup; see gateway/README.md for virtualenv
+40224b1 rerun | source files and isolated offline Mock environment copied
+network_test-game PASS Mock only, no live model. Failures: 0 | Failed []

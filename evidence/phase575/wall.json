@@ -1,0 +1,236 @@
+{
+  "session": {
+    "wall_ms": 7260013,
+    "game_sec": 5806.3,
+    "render_ticks": 217756,
+    "actions": 22576,
+    "distance": 9604.8,
+    "walks": 19172,
+    "fights": 645,
+    "saves": 2804,
+    "annals": 1778,
+    "mem_count": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "resolved": 50,
+    "accepted": 48,
+    "max_page_ms": 26766,
+    "areas": 14,
+    "frames": 43560,
+    "gap_max_ms": 245,
+    "first_margin_observation_ms": {},
+    "windows": [
+      {
+        "to_ms": 1801532,
+        "actions": 4610,
+        "walks": 3947,
+        "fights": 372,
+        "annals": 424,
+        "distance": 2108.84,
+        "saves": 730,
+        "resolved": 17,
+        "areas_observed": 14
+      },
+      {
+        "to_ms": 3603283,
+        "actions": 5922,
+        "walks": 5081,
+        "fights": 104,
+        "annals": 458,
+        "distance": 2529.07,
+        "saves": 684,
+        "resolved": 18,
+        "areas_observed": 13
+      },
+      {
+        "to_ms": 5404738,
+        "actions": 6029,
+        "walks": 4976,
+        "fights": 57,
+        "annals": 437,
+        "distance": 2413.83,
+        "saves": 691,
+        "resolved": 11,
+        "areas_observed": 13
+      },
+      {
+        "to_ms": 7260013,
+        "actions": 6015,
+        "walks": 5168,
+        "fights": 112,
+        "annals": 459,
+        "distance": 2553.06,
+        "saves": 699,
+        "resolved": 4,
+        "areas_observed": 13
+      }
+    ],
+    "save_bytes": 382684,
+    "save_sha256": "507adfdac35497a9ccf7a18de5531c0acf994abc7040943cbf4a4ca15594068a",
+    "fps": 29.993885685879626,
+    "frame_over50": 96,
+    "frame_peak_ms": 198.886,
+    "p95_per_min": {
+      "first": 33.431,
+      "median": 33.363,
+      "last": 33.369,
+      "peak": 33.431,
+      "tail_median": 33.361
+    },
+    "p99_per_min": {
+      "first": 33.677,
+      "median": 33.511,
+      "last": 33.475,
+      "peak": 38.398,
+      "tail_median": 33.5255
+    },
+    "heap_per_min": {
+      "first": 116630871,
+      "median": 126561030,
+      "last": 127052525,
+      "peak": 127258904,
+      "tail_median": 127097221.0
+    },
+    "nodes_per_min": {
+      "first": 16,
+      "median": 19,
+      "last": 19,
+      "peak": 19,
+      "tail_median": 19.0
+    },
+    "fps_per_min": {
+      "first": 29.992173042575,
+      "median": 30.0002960029206,
+      "last": 30.0002870027456,
+      "peak": 30.0003370037856,
+      "tail_median": 30.0002935028713
+    }
+  },
+  "offline": {
+    "wall_ms": 7260026,
+    "game_sec": 5714.98,
+    "render_ticks": 217777,
+    "actions": 22049,
+    "distance": 10011.6,
+    "walks": 20165,
+    "fights": 612,
+    "saves": 2752,
+    "annals": 1748,
+    "mem_count": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "resolved": 0,
+    "accepted": 0,
+    "max_page_ms": 26767,
+    "areas": 14,
+    "frames": 43560,
+    "gap_max_ms": 263,
+    "first_margin_observation_ms": {
+      "rill": 1651529,
+      "chime": 1971766,
+      "foam": 2181913
+    },
+    "windows": [
+      {
+        "to_ms": 1801624,
+        "actions": 4726,
+        "walks": 3924,
+        "fights": 368,
+        "annals": 456,
+        "distance": 2083.81,
+        "saves": 718,
+        "resolved": 0,
+        "areas_observed": 13
+      },
+      {
+        "to_ms": 3603230,
+        "actions": 5813,
+        "walks": 5329,
+        "fights": 58,
+        "annals": 410,
+        "distance": 2559.0,
+        "saves": 663,
+        "resolved": 0,
+        "areas_observed": 13
+      },
+      {
+        "to_ms": 5404992,
+        "actions": 5692,
+        "walks": 5392,
+        "fights": 100,
+        "annals": 434,
+        "distance": 2678.16,
+        "saves": 681,
+        "resolved": 0,
+        "areas_observed": 13
+      },
+      {
+        "to_ms": 7260026,
+        "actions": 5818,
+        "walks": 5520,
+        "fights": 86,
+        "annals": 448,
+        "distance": 2690.63,
+        "saves": 690,
+        "resolved": 0,
+        "areas_observed": 13
+      }
+    ],
+    "save_bytes": 375504,
+    "save_sha256": "5bff6e0e7aadc4724c25164007756487ef3e06401170569f0a49657462fd3236",
+    "fps": 29.99672452963667,
+    "frame_over50": 65,
+    "frame_peak_ms": 163.527,
+    "p95_per_min": {
+      "first": 33.389,
+      "median": 33.364,
+      "last": 33.411,
+      "peak": 33.426,
+      "tail_median": 33.3645
+    },
+    "p99_per_min": {
+      "first": 33.541,
+      "median": 33.523,
+      "last": 33.786,
+      "peak": 37.233,
+      "tail_median": 33.4695
+    },
+    "heap_per_min": {
+      "first": 116626371,
+      "median": 126227555,
+      "last": 126617323,
+      "peak": 126744359,
+      "tail_median": 126464345.0
+    },
+    "nodes_per_min": {
+      "first": 16,
+      "median": 18,
+      "last": 18,
+      "peak": 18,
+      "tail_median": 18.0
+    },
+    "fps_per_min": {
+      "first": 29.9990575296092,
+      "median": 30.0002980029601,
+      "last": 29.9442442171908,
+      "peak": 30.0013465604381,
+      "tail_median": 30.00030050301
+    }
+  }
+}

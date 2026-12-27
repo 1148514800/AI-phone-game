@@ -1,0 +1,74 @@
+[
+  {
+    "case": 0.0,
+    "action": "agree",
+    "say": "愿意交换手里的拓印",
+    "applied": true,
+    "spoken": "我愿意一起去核对双灯。",
+    "pact": true,
+    "consistent": true
+  },
+  {
+    "case": 1.0,
+    "action": "agree",
+    "say": "愿意交换手里的拓印",
+    "applied": true,
+    "spoken": "我愿意一起去核对双灯。",
+    "pact": true,
+    "consistent": true
+  },
+  {
+    "case": 2.0,
+    "action": "reserve",
+    "say": "手边的事还没做完",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 3.0,
+    "action": "reserve",
+    "say": "手边的事还没做完",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 4.0,
+    "action": "agree",
+    "say": "愿意交换手里的拓印",
+    "applied": true,
+    "spoken": "我愿意一起去核对双灯。",
+    "pact": true,
+    "consistent": true
+  },
+  {
+    "case": 5.0,
+    "action": "agree",
+    "say": "愿意交换手里的拓印",
+    "applied": true,
+    "spoken": "我愿意一起去核对双灯。",
+    "pact": true,
+    "consistent": true
+  },
+  {
+    "case": 6.0,
+    "action": "reserve",
+    "say": "手边的事还没做完",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  },
+  {
+    "case": 7.0,
+    "action": "reserve",
+    "say": "手边的事还没做完",
+    "applied": true,
+    "spoken": "我还得忙手里的事，这次先不去了。",
+    "pact": false,
+    "consistent": true
+  }
+]

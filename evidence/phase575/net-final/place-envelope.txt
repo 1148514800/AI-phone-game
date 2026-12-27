@@ -1,0 +1,27 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS foreign synthetic message opened once
+PASS foreign localized evidence in direct payload
+foreign observed=fact_conflict
+PASS foreign validated reason
+PASS foreign no rejected speech displayed or saved
+PASS foreign one receipt even for rejected speech
+PASS local synthetic message opened once
+PASS local localized evidence in direct payload
+local observed=ok
+PASS local validated reason
+PASS local no rejected speech displayed or saved
+PASS local one receipt even for rejected speech
+PASS separate synthetic message opened once
+PASS separate localized evidence in direct payload
+separate observed=ok
+PASS separate validated reason
+PASS separate no rejected speech displayed or saved
+PASS separate one receipt even for rejected speech
+PASS late synthetic message opened once
+PASS late localized evidence in direct payload
+late observed=facts_changed
+PASS late validated reason
+PASS late no rejected speech displayed or saved
+PASS late one receipt even for rejected speech
+PLACE_ENVELOPE575 checks=20 failures=0

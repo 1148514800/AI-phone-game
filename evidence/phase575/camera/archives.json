@@ -1,0 +1,20 @@
+{
+ "changed": [
+  "game/landscape.gd"
+ ],
+ "builds": {
+  "base": {
+   "commit": "c1536f4756817da0d90363582e578f00d87a43b3",
+   "archive_sha256": "aafefa3c23c44603f3719c102a5285529ce1791400546f61e3a5044e41abfa94",
+   "scripts_sha256": "da62dde8e6d72fac27cd9ea22617fe638e9fb4cca96ec9adee34a0245b40eb50",
+   "landscape_sha256": "cd44b5b929c8e7b48cf3001f23d34b85d02fc0fcc4bd2b152ce8993e2b7476c7"
+  },
+  "candidate": {
+   "commit": "06067b1ae59011c2eb8bb841d6cc9a8b557f6d81",
+   "archive_sha256": "ad0405c589954540c571cb87c10efce13bd56cd6ca2c95a5f2da907e6172b1f6",
+   "scripts_sha256": "53cd94e78545f6c88b08356c7287278dc4f09e2a7d59db0b0471d7d26eeaf540",
+   "landscape_sha256": "bc09b5eb01cb86d7f73447c68dc4b302092a05b26663b9864a41fc5e3a3e081e"
+  }
+ },
+ "driver_sha256": "91003be5a216f1bc1c4ef7908ca53ec866cd48d84f52159053495c245551518b"
+}

@@ -1,0 +1,27 @@
+{
+  "sample_count": 43560,
+  "stream": {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 540,
+    "avg_frame_rate": "6/1",
+    "duration": "7260.000000",
+    "nb_frames": "43560"
+  },
+  "bytes": 83249959,
+  "sha256": "46e7c5e6ccffbc26b03b7c8788bd9e037badc50482a140674642cb5be16e22eb",
+  "wall_ms": 7260026,
+  "live": false,
+  "latency_ms": null,
+  "usage": {
+    "calls": 0,
+    "completion": 0,
+    "prompt": 0,
+    "spent": 0,
+    "uncertain": 0
+  },
+  "reasons": {},
+  "actors": {},
+  "kinds": {},
+  "accepted": 0
+}

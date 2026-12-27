@@ -1,0 +1,111 @@
+World regression | both copies from git archive | Godot v4.5.1 stable headless
+A c1536f4756817da0d90363582e578f00d87a43b3
+B 06067b1ae59011c2eb8bb841d6cc9a8b557f6d81
+
+git diff --name-status A B
+M	game/landscape.gd
+M	tools/capture575.gd
+M	tools/eyes575.gd
+M	tools/hidden575.py
+
+git diff --numstat A B -- game
+5	2	game/landscape.gd
+
+All archived files in game/ directly compared (including tests and assets)
+A 408  B 408  changed: ['landscape.gd']
+gateway/ identical. Files: 32
+Running game/*.gd and tests/**/*.gd match each corresponding archive.
+A game/landscape.gd cd44b5b929c8e7b48cf3001f23d34b85d02fc0fcc4bd2b152ce8993e2b7476c7
+B game/landscape.gd bc09b5eb01cb86d7f73447c68dc4b302092a05b26663b9864a41fc5e3a3e081e
+A top-level .gd set e17550a6349cc0ef43308236a46dccf12b1acec78fefd5909965c4298a65fbf7
+B top-level .gd set f85742fdb849ba707912a110c1009b89d7df58f035c91ad6d5a094a86189cc4c
+world575.gd recursively referenced res://*.gd source files: 45
+A static dependencies b44a9d27de9937c8ebaaf4bcb080cd6b4890a52eaf07a89f538f4ab1885b8256
+B static dependencies b44a9d27de9937c8ebaaf4bcb080cd6b4890a52eaf07a89f538f4ab1885b8256
+
+Hash scheme: individual files SHA-256 on file bytes; group SHA-256 on concatenated relative path and lower-case file SHA-256 in sorted filesystem path order, UTF-8.
+Tool files SHA-256 (including acceptance-only scripts)
+f08370f8e65c163c7aeb5562d465995cf567a75aaba67406bff0412965859440  tools/world575.gd
+69f616b3236363837919ea5e93e17edc023cc028ca0a661ea4708f32517665f0  tools/world575.py
+f0014b777889d52c615303c3b16b89e3a7d449cf02e8012dc0e4aebeda676190  tools/world_edges575.gd
+68367a2253c17543777d0579c08c2f81f05f34a6eb2eed965a10a471c7601c81  tools/world_after575.gd
+2c4cfec1c50bb55005def2005db1fe20a3620a2cfa7a7e120e78bb6845fe520a  tools/world_regression575.py
+fea72fd7bb32731e1821562b87915e4587003799e0ce6dd719337e26028bd9fa  tools/world_supply575.gd
+ca706e81ba08dc971757640ea9843b8560cec5872376bf093eadf91c556ee1bd  tools/check57.py
+6256cc4ec4585198481c3247a6e421e4a014071ece308cfd47f7b896e85018f0  tools/verify.py
+a4926ce1365554ccf90b728e812c80286541df054df27b0efe4ca42f784e72a7  tools/balance57.gd
+
+Recursive source dependency SHA-256 (archive A and B)
+81e47e8c525fa7a2b2b4dd14b8a308d238f5dec6c7aaa664ab15da14a86a29bc  game/agent53.gd
+b6508d0affa5816104fff7906616d18d08d97a3c2e56d3a7547910bb98ccc869  game/apprentice.gd
+83725426b9c5b39ab2c0aff39fb35cd60710014d0d4dec00aa9b436929e0dec2  game/atlas.gd
+ef56c66aecc714d8e9c56e6d5276f0c80c691914b5a92e2a1462cd0c94aaa3a1  game/band.gd
+f4508414bfbe9de67716b0286345c2e4659ed317e2dc2282a02913ea383da013  game/boss.gd
+6ae235f17363462d4d1ade0b829c966a946f5cfef09273241cad820ac3a271a9  game/chapter.gd
+4fc41eb2c710513c82ed550481c6a42e34a1af694c6691115d651b73ce9ce2ca  game/chapter_ui.gd
+1b8f941c0d9157135978b55814a2771e33da596e16d78c5deb9b2f31bbbf9852  game/coast.gd
+2719e4f838ec7e74d71e99dc853ce8331ebab416cb7face4811a78c5e7118b54  game/combat.gd
+d1ffe9b76ebe6e5a4055e97c398a9ded3546b11e1b6d4ab6309905fb2893f142  game/council.gd
+5b954cf20242f27d244c4aada08057c44944e2f13642eb1fe8e13a4363470567  game/direct_prompt.gd
+d73eae76b01c20cc12cc4fae3df3a321badba8ebf5213cd4423ee3657dc73469  game/echo.gd
+2f90806b6e8b24101287ea41bc9645c08de224c5480eb372f62279598ae1afb7  game/expedition.gd
+f1b4a3b0aad665de91aceeca2f81ba3ce1d200935020231f9ae45a311cb85260  game/first_path.gd
+613f5a4f4dd5c9e5fbd6a0bfb811c87f0f80498963bea5583cb6b8d9186782d7  game/goals54.gd
+3b63ee2237e89253734d3d0dc18dd1bb9e7c2864747b9fc41a466905f25c7442  game/guild.gd
+02cdec08f9f10f6f0a547defdfc7851dc5604804b913cc4137da8d8c812a2df2  game/inquiry575.gd
+62b1b95cc99896208e67cfea0a9161d368a72c91f0d042da3736d6cb69256883  game/intentions.gd
+d585a1467c5444119dd5983f491b0860a054f571e1cfbd20ec2f6e8dafd41b87  game/life41.gd
+2963fa547e88c93e9d147c2b7198864849b0412c8ca855ad618fcc5239198594  game/margins575.gd
+798ca569bed825d6e1b801445d97827dcae720a3b60bd5c8f483298b19bfd07d  game/memory575.gd
+136a4282b1045429b9921e71460f8bcffed2c6bb54fd34728d47b7bc9a8fb07c  game/parley32.gd
+e9638d76c7e9b7d9f8d16761b02a9c93fa43c3e36aab2fbfefbd49b6ab8afa5e  game/party.gd
+9f6e2d2af527fa6ebb6800af8d5a8242b07b3fcce9c9df116f88ec34d7a5a502  game/people.gd
+d404f4d2a0a6a173c1dbc2a4600de2c664619c7cca1f3892e5fd3529972a7236  game/reach.gd
+ff884cc77bd567ecc29b47ec8f204e4018684e3b3725a859f3317d75a47e9ca5  game/reach_land.gd
+0b6080f5f2289112ff7285e70a6cd7f4beeca28ca61fdfeb6e8fcdcf36be8bad  game/registry.gd
+c6e099423ca73d389de2e8dc9946c66699ac7f8e5f0f243423358ad228d926e7  game/relics56.gd
+b8088006d0ff3764633d4eb9ba99d8eccce4e8d2b5baa0bd61ab3e6e6f106291  game/road_call.gd
+242ae8f65f7ecda1ae12d58fa11c7557d7ee5ae95bd8cd77876ff78a53fc396e  game/roaming.gd
+5ec18147f68069a3e0faa9fafe55e65d7dbec209c5aba63d8a0827b55950d621  game/scouting.gd
+ecb9295517983a0cb60f03711b126d141dca9ed30a2bd6e858ef25b088e5596b  game/sea.gd
+672a68e3a6e5ea2713df83f66d7a3cb5df27e5667fb046460c51a2f78549d0fc  game/sea_book.gd
+49ccc201ea310d81c07a27ed117fd01d18d26c90b9b1dcfed36fe22e4da5e5fb  game/social55.gd
+eba775c05aed16c4f22ef434c565d06b580c90f2b3ad0c286583c0491d55f7ed  game/society.gd
+6825463f75966e7309dd7da4b657874a01d507b7cb08ec9394ade37d177ee18f  game/study.gd
+e3ebf4ecca52ebc22565dbb5c75fa5923d599c295f0591115fe9ec9e00cb59cc  game/supply.gd
+dadfc35078b056f2c522e92620ad8dd1db10b9893f8d84ca6579eacd1ffbca6a  game/tales.gd
+9822f6c46f253b2b55403a70e229fa5999ce6bb5d09f55526294d5c1602841a7  game/tidefolk.gd
+527c181f9caa02b877a2b28cc31319f7a4136abec7989dfcf4d3507653fb6c6c  game/travel.gd
+eb0a59f341af53331c9826e027bf67168610a3345a3b10dbb159a5976b0cfa65  game/valley.gd
+75c1fdd9738778bca363fd42f1027a314468d6a5ae7462c552b1c296795f1d72  game/vault.gd
+235b9de9c61341861c4e03d26be5df08882383b505a9f34ce9894e3c24a5f289  game/vocation.gd
+b67360b0eb80cc6a101d53289ac410d998fd4236e6767b0bc877f6b8ec0a2727  game/waybook.gd
+bd8c7f3012a8a8d98434c26b2bf1877367a3ac8c2852d30f85ce5048bef3104c  game/world_actions.gd
+
+A and B byte-identical fixture diagnostics
+5351f393718061b3425119a7f7b7c64d5b40a3434350058530aa1c175ee401f6  world_edges575.gd output
+a46253e7487c6596a948c5fec62eafb717209c8d548b6868ca39c5187bcb19d7  world_supply575.gd output
+
+B raw edge checks
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+COURIER patch=1 rationed=1 paid=1
+SOCIAL records=2324 pages=60 resolved=1000 kept=1
+UPKEEP threshold=40 max=10 preserved=10
+STOCK {"cargo":192,"gen":"000000012377.sav","herbs":{"lian":6,"mi":43,"shi":48,"tao":0,"wan":8,"wu":0,"xia":0,"xiu":56,"yan":31},"market":0,"medicine":2,"name":"base-10","purses":{"lian":12,"mi":92,"shi":117,"tao":334,"wan":16,"wu":39,"xia":51,"xiu":12,"yan":14},"seconds":28800,"tide":32}
+STOCK {"cargo":6,"gen":"000000012358.sav","herbs":{"lian":1,"mi":1,"shi":1,"tao":0,"wan":1,"wu":0,"xia":0,"xiu":1,"yan":1},"market":0,"medicine":3,"name":"patch-10","purses":{"lian":12,"mi":40,"shi":110,"tao":360,"wan":11,"wu":86,"xia":16,"xiu":13,"yan":12},"seconds":28800,"tide":33}
+STOCK {"cargo":6,"gen":"000000012358.sav","herbs":{"lian":1,"mi":1,"shi":1,"tao":0,"wan":1,"wu":0,"xia":0,"xiu":1,"yan":1},"market":0,"medicine":3,"name":"upkeep-10","purses":{"lian":12,"mi":38,"shi":36,"tao":73,"wan":11,"wu":36,"xia":16,"xiu":13,"yan":12},"seconds":28800,"tide":33}
+STOCK {"cargo":6,"gen":"000000012432.sav","herbs":{"lian":1,"mi":1,"shi":1,"tao":0,"wan":1,"wu":0,"xia":0,"xiu":1,"yan":1},"market":0,"medicine":2,"name":"release-10","purses":{"lian":12,"mi":25,"shi":37,"tao":79,"wan":14,"wu":15,"xia":38,"xiu":12,"yan":17},"seconds":28800,"tide":40}
+STOCK {"cargo":6,"gen":"000000012541.sav","herbs":{"lian":1,"mi":1,"shi":1,"tao":0,"wan":1,"wu":0,"xia":0,"xiu":1,"yan":1},"market":0,"medicine":3,"name":"release-60","purses":{"lian":12,"mi":24,"shi":41,"tao":70,"wan":16,"wu":19,"xia":34,"xiu":13,"yan":12},"seconds":28800,"tide":34}
+STOCK {"cargo":192,"gen":"000000015487.sav","herbs":{"lian":6,"mi":43,"shi":48,"tao":0,"wan":8,"wu":0,"xia":0,"xiu":56,"yan":31},"market":0,"medicine":2,"name":"mature","purses":{"lian":10,"mi":52,"shi":65,"tao":184,"wan":12,"wu":17,"xia":18,"xiu":10,"yan":10},"seconds":36000,"tide":39}
+UPGRADE seconds=28799.9999998614 previous=000000012377.sav next=12378 people=9
+EDGES checks=232 failures=0
+
+B raw replay checks
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+RECEIPT hz=10 original=[["shi", 19749, &"supply"]] payload_sha256=80ecce83b4f5098f13679ce932db7e004c83998f1e0dcd09995b62e746ca7428
+REPLAY hz=10 from=19749.3999999931 to=19869.3999999914 prior_seq=8504 last_seq=8558 delivered=true write_failures=0
+RECEIPT hz=60 original=[["xia", 8619, &"supply"]] payload_sha256=ee53755c823aaf8c6ee6db6c22bbf6255729034562ea06ccec5a8838aff0865f
+REPLAY hz=60 from=8618.38333329207 to=8738.38333329032 prior_seq=3707 last_seq=3763 delivered=true write_failures=0
+SUPPLY575 checks=23 failures=0

@@ -1,5 +1,21 @@
 # 山外旅人 · 潮绫群岛
 
+Phase 5.7.5 · Android 横屏 · 2D 个人试玩版 · `codex/phase-5.7.5`
+
+[独立版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/34499b99d86ee3b461e6ea3fc83d97f430bfd0ed/MountainTraveler-Phase5.7.5-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/34499b99d86ee3b461e6ea3fc83d97f430bfd0ed/MountainTraveler-Phase5.7.5.apk) · [手机安装与直连](docs/quick575.md) · [签名和 SHA-256](docs/android575.md)
+
+第一次安装可选独立版。已经有存档时，请选原来的版型覆盖更新，不要卸载旧应用。默认离线。暂停后进入「伙伴连接」可选直连或网关。直连没有内置密钥，默认累计 60 次，临近限额保留手动传话机会。
+
+**这一版可以怎样玩？** 试着和夏芒一起解开逆游的银鱼，带着回流佩回到雪园。即使早就读过霜简，也能对照纹路补出「凝露」。路上，其他旅人也会去查自己的线索。再见面时可以翻手记，问问他们发现了什么。
+
+[开发与长期试玩](docs/phase575-report.md) · [记忆与真实模型调用](docs/models575.md) · [世界演化](evidence/phase575/world.md) · [性能对照](docs/performance575.md) · [问题及回归](docs/bugs575.md)
+
+[直连实录 121 分钟](https://raw.githubusercontent.com/1148514800/AI-phone-game/5bc574ba2a4483835adef73ae3f0d5a022427f9f/Traveler-5.7.5-Direct.mp4) · [离线实录 121 分钟](https://raw.githubusercontent.com/1148514800/AI-phone-game/5bc574ba2a4483835adef73ae3f0d5a022427f9f/Traveler-5.7.5-Offline.mp4)
+
+APK 取自 [51fdc72](https://github.com/1148514800/AI-phone-game/commit/51fdc7248b52c70afa63d24ffbcbb46b3799e52f)。录像来自两个桌面候选版本。最后的地点校验使用真实错误回复做了本地复验，未增加费用。模拟器验证覆盖安装和旧档恢复，实体手机仍待试玩。
+
+## 5.7.4 历史版本
+
 Phase 5.7.4 · Android 横屏 · 2D 个人试玩版 · `codex/phase-5.7.4`
 
 [独立版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/5d142f472f94763c1b4f48e4b6783058b8602270/MountainTraveler-Phase5.7.4-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/1148514800/AI-phone-game/5d142f472f94763c1b4f48e4b6783058b8602270/MountainTraveler-Phase5.7.4.apk) · [安装与连接](docs/quick574.md) · [签名和校验值](docs/android574.md)

@@ -1,0 +1,8 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS settlement with unchanged calls and reordered reply
+PASS no dispatch at zero calls
+PASS retry free status check after unavailable service
+PASS second site retains first-hand evidence
+PASS stable scene
+PASS late speech cannot contradict new discovery

@@ -1,0 +1,347 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+Unable to open Android 'build-tools' directory.
+[   0% ] first_scan_filesystem | Started 项目初始化 (5 steps)
+[   0% ] first_scan_filesystem | 正在扫描文件结构……
+[  16% ] first_scan_filesystem | 正在加载全局类名……
+[  33% ] first_scan_filesystem | 正在校验 GDExtension……
+[  50% ] first_scan_filesystem | 正在创建自动加载脚本……
+[  66% ] first_scan_filesystem | 正在初始化插件……
+[  83% ] first_scan_filesystem | 正在启动文件扫描……
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started 正在注册全局类…… (170 steps)
+[   0% ] update_scripts_classes |
+[   0% ] update_scripts_classes |
+[   1% ] update_scripts_classes |
+[   1% ] update_scripts_classes |
+[   2% ] update_scripts_classes |
+[   2% ] update_scripts_classes |
+[   3% ] update_scripts_classes |
+[   4% ] update_scripts_classes |
+[   4% ] update_scripts_classes |
+[   5% ] update_scripts_classes |
+[   5% ] update_scripts_classes |
+[   6% ] update_scripts_classes |
+[   7% ] update_scripts_classes |
+[   7% ] update_scripts_classes |
+[   8% ] update_scripts_classes |
+[   8% ] update_scripts_classes |
+[   9% ] update_scripts_classes |
+[   9% ] update_scripts_classes |
+[  10% ] update_scripts_classes |
+[  11% ] update_scripts_classes |
+[  11% ] update_scripts_classes |
+[  12% ] update_scripts_classes |
+[  12% ] update_scripts_classes |
+[  13% ] update_scripts_classes |
+[  14% ] update_scripts_classes |
+[  14% ] update_scripts_classes |
+[  15% ] update_scripts_classes |
+[  15% ] update_scripts_classes |
+[  16% ] update_scripts_classes |
+[  16% ] update_scripts_classes |
+[  17% ] update_scripts_classes |
+[  18% ] update_scripts_classes |
+[  18% ] update_scripts_classes |
+[  19% ] update_scripts_classes |
+[  19% ] update_scripts_classes |
+[  20% ] update_scripts_classes |
+[  21% ] update_scripts_classes |
+[  21% ] update_scripts_classes |
+[  22% ] update_scripts_classes |
+[  22% ] update_scripts_classes |
+[  23% ] update_scripts_classes |
+[  23% ] update_scripts_classes |
+[  24% ] update_scripts_classes |
+[  25% ] update_scripts_classes |
+[  25% ] update_scripts_classes |
+[  26% ] update_scripts_classes |
+[  26% ] update_scripts_classes |
+[  27% ] update_scripts_classes |
+[  28% ] update_scripts_classes |
+[  28% ] update_scripts_classes |
+[  29% ] update_scripts_classes |
+[  29% ] update_scripts_classes |
+[  30% ] update_scripts_classes |
+[  30% ] update_scripts_classes |
+[  31% ] update_scripts_classes |
+[  32% ] update_scripts_classes |
+[  32% ] update_scripts_classes |
+[  33% ] update_scripts_classes |
+[  33% ] update_scripts_classes |
+[  34% ] update_scripts_classes |
+[  35% ] update_scripts_classes |
+[  35% ] update_scripts_classes |
+[  36% ] update_scripts_classes |
+[  36% ] update_scripts_classes |
+[  37% ] update_scripts_classes |
+[  38% ] update_scripts_classes |
+[  38% ] update_scripts_classes |
+[  39% ] update_scripts_classes |
+[  39% ] update_scripts_classes |
+[  40% ] update_scripts_classes |
+[  40% ] update_scripts_classes |
+[  41% ] update_scripts_classes |
+[  42% ] update_scripts_classes |
+[  42% ] update_scripts_classes |
+[  43% ] update_scripts_classes |
+[  43% ] update_scripts_classes |
+[  44% ] update_scripts_classes |
+[  45% ] update_scripts_classes |
+[  45% ] update_scripts_classes |
+[  46% ] update_scripts_classes |
+[  46% ] update_scripts_classes |
+[  47% ] update_scripts_classes |
+[  47% ] update_scripts_classes |
+[  48% ] update_scripts_classes |
+[  49% ] update_scripts_classes |
+[  49% ] update_scripts_classes |
+[  50% ] update_scripts_classes |
+[  50% ] update_scripts_classes |
+[  51% ] update_scripts_classes |
+[  52% ] update_scripts_classes |
+[  52% ] update_scripts_classes |
+[  53% ] update_scripts_classes |
+[  53% ] update_scripts_classes |
+[  54% ] update_scripts_classes |
+[  54% ] update_scripts_classes |
+[  55% ] update_scripts_classes |
+[  56% ] update_scripts_classes |
+[  56% ] update_scripts_classes |
+[  57% ] update_scripts_classes |
+[  57% ] update_scripts_classes |
+[  58% ] update_scripts_classes |
+[  59% ] update_scripts_classes |
+[  59% ] update_scripts_classes |
+[  60% ] update_scripts_classes |
+[  60% ] update_scripts_classes |
+[  61% ] update_scripts_classes |
+[  61% ] update_scripts_classes |
+[  62% ] update_scripts_classes |
+[  63% ] update_scripts_classes |
+[  63% ] update_scripts_classes |
+[  64% ] update_scripts_classes |
+[  64% ] update_scripts_classes |
+[  65% ] update_scripts_classes |
+[  66% ] update_scripts_classes |
+[  66% ] update_scripts_classes |
+[  67% ] update_scripts_classes |
+[  67% ] update_scripts_classes |
+[  68% ] update_scripts_classes |
+[  69% ] update_scripts_classes |
+[  69% ] update_scripts_classes |
+[  70% ] update_scripts_classes |
+[  70% ] update_scripts_classes |
+[  71% ] update_scripts_classes |
+[  71% ] update_scripts_classes |
+[  72% ] update_scripts_classes |
+[  73% ] update_scripts_classes |
+[  73% ] update_scripts_classes |
+[  74% ] update_scripts_classes |
+[  74% ] update_scripts_classes |
+[  75% ] update_scripts_classes |
+[  76% ] update_scripts_classes |
+[  76% ] update_scripts_classes |
+[  77% ] update_scripts_classes |
+[  77% ] update_scripts_classes |
+[  78% ] update_scripts_classes |
+[  78% ] update_scripts_classes |
+[  79% ] update_scripts_classes |
+[  80% ] update_scripts_classes |
+[  80% ] update_scripts_classes |
+[  81% ] update_scripts_classes |
+[  81% ] update_scripts_classes |
+[  82% ] update_scripts_classes |
+[  83% ] update_scripts_classes |
+[  83% ] update_scripts_classes |
+[  84% ] update_scripts_classes |
+[  84% ] update_scripts_classes |
+[  85% ] update_scripts_classes |
+[  85% ] update_scripts_classes |
+[  86% ] update_scripts_classes |
+[  87% ] update_scripts_classes |
+[  87% ] update_scripts_classes |
+[  88% ] update_scripts_classes |
+[  88% ] update_scripts_classes |
+[  89% ] update_scripts_classes |
+[  90% ] update_scripts_classes |
+[  90% ] update_scripts_classes |
+[  91% ] update_scripts_classes |
+[  91% ] update_scripts_classes |
+[  92% ] update_scripts_classes |
+[  92% ] update_scripts_classes |
+[  93% ] update_scripts_classes |
+[  94% ] update_scripts_classes |
+[  94% ] update_scripts_classes |
+[  95% ] update_scripts_classes |
+[  95% ] update_scripts_classes |
+[  96% ] update_scripts_classes |
+[  97% ] update_scripts_classes |
+[  97% ] update_scripts_classes |
+[  98% ] update_scripts_classes |
+[  98% ] update_scripts_classes |
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started 正在扫描动作…… (49 steps)
+[   0% ] _update_scan_actions | boar.png
+[   2% ] _update_scan_actions | hero.png
+[   4% ] _update_scan_actions | hero_face.png
+[   6% ] _update_scan_actions | mi.png
+[   8% ] _update_scan_actions | mi_face.png
+[  10% ] _update_scan_actions | shi.png
+[  12% ] _update_scan_actions | shi_face.png
+[  14% ] _update_scan_actions | tao.png
+[  16% ] _update_scan_actions | tao_face.png
+[  18% ] _update_scan_actions | thorn.png
+[  20% ] _update_scan_actions | wu.png
+[  22% ] _update_scan_actions | wu_face.png
+[  24% ] _update_scan_actions | xia.png
+[  26% ] _update_scan_actions | xia_face.png
+[  28% ] _update_scan_actions | alert.wav
+[  30% ] _update_scan_actions | bamboo.ogg
+[  32% ] _update_scan_actions | brook.ogg
+[  34% ] _update_scan_actions | click.wav
+[  36% ] _update_scan_actions | collect.wav
+[  38% ] _update_scan_actions | dodge.wav
+[  40% ] _update_scan_actions | droplet.wav
+[  42% ] _update_scan_actions | first_snow.ogg
+[  44% ] _update_scan_actions | heal.wav
+[  46% ] _update_scan_actions | hit.wav
+[  48% ] _update_scan_actions | ice.wav
+[  50% ] _update_scan_actions | moon.wav
+[  52% ] _update_scan_actions | reprise.wav
+[  54% ] _update_scan_actions | seal.wav
+[  56% ] _update_scan_actions | spell_bolt.wav
+[  58% ] _update_scan_actions | spell_burst.wav
+[  60% ] _update_scan_actions | spell_fire.wav
+[  62% ] _update_scan_actions | spell_gale.wav
+[  64% ] _update_scan_actions | success.wav
+[  66% ] _update_scan_actions | surf.ogg
+[  68% ] _update_scan_actions | sword.wav
+[  70% ] _update_scan_actions | trail.ogg
+[  72% ] _update_scan_actions | village.ogg
+[  74% ] _update_scan_actions | water.wav
+[  76% ] _update_scan_actions | Chest.png
+[  78% ] _update_scan_actions | Controls574.png
+[  80% ] _update_scan_actions | Pipes.png
+[  82% ] _update_scan_actions | TilesetElement.png
+[  84% ] _update_scan_actions | TilesetFloor.png
+[  86% ] _update_scan_actions | TilesetHouse.png
+[  88% ] _update_scan_actions | TilesetNature.png
+[  90% ] _update_scan_actions | TilesetWater.png
+[  92% ] _update_scan_actions | icon.svg
+[  94% ] _update_scan_actions | NotoSansSC.ttf
+[  96% ] _update_scan_actions | summit.png
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (49 steps)
+[   0% ] reimport | 正在准备重新加载文件……
+[   2% ] reimport | 正在准备重新加载文件……
+[   4% ] reimport | 正在准备重新加载文件……
+[   6% ] reimport | 正在准备重新加载文件……
+[   8% ] reimport | 正在准备重新加载文件……
+[  10% ] reimport | 正在准备重新加载文件……
+[  12% ] reimport | 正在准备重新加载文件……
+[  14% ] reimport | 正在准备重新加载文件……
+[  16% ] reimport | 正在准备重新加载文件……
+[  18% ] reimport | 正在准备重新加载文件……
+[  20% ] reimport | 正在准备重新加载文件……
+[  22% ] reimport | 正在准备重新加载文件……
+[  24% ] reimport | 正在准备重新加载文件……
+[  26% ] reimport | 正在准备重新加载文件……
+[  28% ] reimport | 正在准备重新加载文件……
+[  30% ] reimport | 正在准备重新加载文件……
+[  32% ] reimport | 正在准备重新加载文件……
+[  34% ] reimport | 正在准备重新加载文件……
+[  36% ] reimport | 正在准备重新加载文件……
+[  38% ] reimport | 正在准备重新加载文件……
+[  40% ] reimport | 正在准备重新加载文件……
+[  42% ] reimport | 正在准备重新加载文件……
+[  44% ] reimport | 正在准备重新加载文件……
+[  46% ] reimport | 正在准备重新加载文件……
+[  48% ] reimport | 正在准备重新加载文件……
+[  50% ] reimport | 正在准备重新加载文件……
+[  52% ] reimport | 正在准备重新加载文件……
+[  54% ] reimport | 正在准备重新加载文件……
+[  56% ] reimport | 正在准备重新加载文件……
+[  58% ] reimport | 正在准备重新加载文件……
+[  60% ] reimport | 正在准备重新加载文件……
+[  62% ] reimport | 正在准备重新加载文件……
+[  64% ] reimport | 正在准备重新加载文件……
+[  66% ] reimport | 正在准备重新加载文件……
+[  68% ] reimport | 正在准备重新加载文件……
+[  70% ] reimport | 正在准备重新加载文件……
+[  72% ] reimport | 正在准备重新加载文件……
+[  74% ] reimport | 正在准备重新加载文件……
+[  76% ] reimport | 正在准备重新加载文件……
+[  78% ] reimport | 正在准备重新加载文件……
+[  80% ] reimport | 正在准备重新加载文件……
+[  82% ] reimport | 正在准备重新加载文件……
+[  84% ] reimport | 正在准备重新加载文件……
+[  86% ] reimport | 正在准备重新加载文件……
+[  88% ] reimport | 正在准备重新加载文件……
+[  90% ] reimport | 正在准备重新加载文件……
+[  92% ] reimport | 正在准备重新加载文件……
+[  94% ] reimport | 正在准备重新加载文件……
+[  96% ] reimport | 正在准备重新加载文件……
+[   0% ] reimport | 正在执行重新加载前的操作……
+[   0% ] reimport | NotoSansSC.ttf
+[   2% ] reimport | NotoSansSC.ttf
+[   4% ] reimport | brook.ogg
+[   6% ] reimport | bamboo.ogg
+[   8% ] reimport | first_snow.ogg
+[  10% ] reimport | surf.ogg
+[  12% ] reimport | trail.ogg
+[  14% ] reimport | NotoSansSC.ttf
+[  16% ] reimport | brook.ogg
+[  18% ] reimport | bamboo.ogg
+[  20% ] reimport | first_snow.ogg
+[  22% ] reimport | surf.ogg
+[  24% ] reimport | trail.ogg
+[  26% ] reimport | village.ogg
+[  28% ] reimport | Chest.png
+[  30% ] reimport | Controls574.png
+[  32% ] reimport | Pipes.png
+[  34% ] reimport | TilesetElement.png
+[  36% ] reimport | TilesetFloor.png
+[  38% ] reimport | TilesetHouse.png
+[  40% ] reimport | TilesetNature.png
+[  42% ] reimport | TilesetWater.png
+[  44% ] reimport | icon.svg
+[  46% ] reimport | summit.png
+[  48% ] reimport | boar.png
+[  50% ] reimport | hero.png
+[  52% ] reimport | hero_face.png
+[  54% ] reimport | mi.png
+[  56% ] reimport | mi_face.png
+[  58% ] reimport | shi.png
+[  60% ] reimport | shi_face.png
+[  62% ] reimport | NotoSansSC.ttf
+[  64% ] reimport | brook.ogg
+[  66% ] reimport | bamboo.ogg
+[  68% ] reimport | first_snow.ogg
+[  70% ] reimport | surf.ogg
+[  72% ] reimport | trail.ogg
+[  74% ] reimport | village.ogg
+[  76% ] reimport | Chest.png
+[  78% ] reimport | Controls574.png
+[  80% ] reimport | Pipes.png
+[  82% ] reimport | TilesetElement.png
+[  84% ] reimport | TilesetFloor.png
+[  86% ] reimport | TilesetHouse.png
+[  88% ] reimport | TilesetNature.png
+[  90% ] reimport | TilesetWater.png
+[  92% ] reimport | icon.svg
+[  94% ] reimport | summit.png
+[  96% ] reimport | boar.png
+[  98% ] reimport | 正在结束资产导入……
+[ DONE ] reimport
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (49 steps)
+[   0% ] reimport | 正在执行重新加载后的操作……
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started 正在加载编辑器 (5 steps)
+[   0% ] loading_editor_layout | 正在加载编辑器布局……
+[ DONE ] loading_editor_layout

@@ -1,0 +1,20 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS only the last of two calls is reserved
+PASS dispatch automatic field investigation
+PASS direct codec receives optional routes
+PASS synthetic direct reply reaches validated guild queue
+PASS manual reserve blocks further planning on both lanes
+PASS manual message can spend final call
+PASS both replies settled exactly once
+PASS exhaustion stops both manual and automatic sends
+PASS cold meter preserves cap and spend
+PASS waiting to open a negotiation cannot reuse a turn
+PASS only the paired reply can pass the soft gap
+PASS later negotiation cannot reuse this reply slot
+PASS different pair cannot reuse reply slot
+PASS reply still honors short inter-send pause
+PASS reply cannot bypass the rolling minute ceiling
+PASS a reserved last call still takes precedence
+PASS manual recovery remains mandatory
+ALLOCATION575 checks=17 failures=0

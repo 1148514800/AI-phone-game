@@ -1,0 +1,49 @@
+{
+  "commit": "51fdc7248b52c70afa63d24ffbcbb46b3799e52f",
+  "packages": [
+    {
+      "name": "MountainTraveler-Phase5.7.5.apk",
+      "sha256": "cdcbe83c4b48d15915a4af9015f5356c2384299da3507dca15ae00298ac1e224",
+      "bytes": 98991564,
+      "files": 348,
+      "key_pattern_hits": 0
+    },
+    {
+      "name": "MountainTraveler-Phase5.7.5-Standalone.apk",
+      "sha256": "34c7960af20e8d6e1d8884f0b666d8010d841fc0753c2ef13f17faf63c4a367f",
+      "bytes": 98991564,
+      "files": 348,
+      "key_pattern_hits": 0
+    }
+  ],
+  "regular": [
+    "PASS Android Keystore DEX and secure_link.gdc bundled",
+    "Verified using v1 scheme (JAR signing): false",
+    "Verified using v2 scheme (APK Signature Scheme v2): true",
+    "Verified using v3 scheme (APK Signature Scheme v3): true",
+    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+    "Verified using v4 scheme (APK Signature Scheme v4): false",
+    "Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1",
+    "package: name='org.mountaintraveler.snowgarden.phase2' versionCode='26' versionName='0.5.7.5' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+    "sdkVersion:'24'",
+    "targetSdkVersion:'35'",
+    "uses-permission: name='android.permission.INTERNET'",
+    "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "A: android:allowBackup(0x01010280)=(type 0x12)0x0"
+  ],
+  "personal": [
+    "PASS Android Keystore DEX and secure_link.gdc bundled",
+    "Verified using v1 scheme (JAR signing): false",
+    "Verified using v2 scheme (APK Signature Scheme v2): true",
+    "Verified using v3 scheme (APK Signature Scheme v3): true",
+    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+    "Verified using v4 scheme (APK Signature Scheme v4): false",
+    "Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1",
+    "package: name='org.mountaintraveler.snowgarden.personal' versionCode='26' versionName='0.5.7.5' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+    "sdkVersion:'24'",
+    "targetSdkVersion:'35'",
+    "uses-permission: name='android.permission.INTERNET'",
+    "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "A: android:allowBackup(0x01010280)=(type 0x12)0x0"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "revision": "c1536f4756817da0d90363582e578f00d87a43b3",
+  "cpio_sha256": "26f79dc887acc2a75bf56b9c684d68672de9cb05f129f27e92c586ff57eba70e",
+  "linux_sha256": "8ce908a8cb28d55adcacacf8a16609fa400e07a8826f0084ae5b13b8cb91b9ab",
+  "guest_uid": 1000,
+  "network": "loopback only",
+  "verified_gateway_digests": 7,
+  "full": 69,
+  "owner_subset": 3
+}
