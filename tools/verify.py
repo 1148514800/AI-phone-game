@@ -54,7 +54,7 @@ for script, marker in [
                        ('combat_test', 'COMBAT pass=37 fail=0'),
                        ('experience_test','EXPERIENCE pass=44 fail=0'),
                        ('slot_test','SLOT failures=0'),
-                       ('guild_test','GUILD pass=43 fail=0'), ('chapter_test','CHAPTER pass=84 fail=0'), ('boss_test','BOSS pass=78 fail=0'), ('phase21_test','PHASE21 pass=39 fail=0'), ('network_test', 'Failures: 0')]:
+                       ('guild_test','GUILD pass=44 fail=0'), ('chapter_test','CHAPTER pass=84 fail=0'), ('boss_test','BOSS pass=78 fail=0'), ('phase21_test','PHASE21 pass=39 fail=0'), ('network_test', 'Failures: 0')]:
     test(script, [engine,'--path','game','--headless','--script',f'tests/{script}.gd'], marker)
 test('slow41', [engine,'--path','game','--headless','--script','tests/network_test.gd','--','slow'],'Failures: 0')
 test('race41', [sys.executable,'-B','tools/race41.py'],'PASS Race41 loopback only')

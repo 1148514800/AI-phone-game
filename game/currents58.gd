@@ -413,7 +413,7 @@ func journey(g,e,dt):
 		if a.hp<46 and f.rations>1 and not e.share and g.party.can_eat(g,a):
 			f.rations-=1
 			g.party.meal(g,a)
-			a.hp=minf(a.hp+28,100.0)
+			a.hp=mini(g.party.max_hp(id),a.hp+28)
 			g.save_next=true
 		if g.guild.battle(g,id,dt):
 			ready=false
