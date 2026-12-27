@@ -21,7 +21,7 @@ static func copy(g,id):
 				return [title,["山泉进了制冷管，却没流回驿站。","先去东边水尺查验霜晶，再回来调水。"],[["知道了","close",1]]]
 			for mode in ["flow","keep","split"]:
 				if mode!=c.mode: opts.append([ch.NAMES[mode],"garden_"+mode,1])
-			return [title,["放流恢复供水。限流保住花，山下只得到一部分水。","分流两头都顾得上，要先去西工坊修理。",status],opts]
+			return [title,["放流恢复供水。限流保住花，山下只得到一部分水。","分流器已经接好，两头都能供水。" if c.mode=="split" else "阀座已经就绪，可直接选择分流。" if ch.ready(c) else "夹具已备好，先去西边固定漏水阀座。" if c.clamp else "分流两头都顾得上，要先去西工坊修理。",status],opts]
 		"garden_flow":
 			opts=[cancel]
 			if not c.lost and c.seed=="": opts.append(["先去留种","garden_seek"])

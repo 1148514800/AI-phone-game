@@ -144,6 +144,12 @@ func state(g,id):
 	return LABEL[task]
 
 func remember(g,id,key,words,peer="",delta=0,source="亲历",where=null):
+	# Dictionary dot notation can yield StringName when a route comes from
+	# options.keys(). Normalize before dispatching to every memory layer.
+	if key is StringName: key=str(key)
+	if peer is StringName: peer=str(peer)
+	if words is StringName: words=str(words)
+	if source is StringName: source=str(source)
 	var s=g.s
 	var f=s.folk[id]
 	s.market.seq+=1
@@ -218,7 +224,7 @@ func options(g,id):
 		if k in f.known and k not in ["forage","supplies","sleep","remedy"] and f.rounds.get(k,0)>=m.season: continue
 		out[k]=ROUTES[k]
 	if actor(s,id).hp>=35 and id!="tao" and s.camp_stock<2 and f.delivery!=m.season and (f.rations or f.coin):
-		out.supply=ROUTES.supply
+		out["supply"]=ROUTES.supply
 	roam.offer(g,id,out)
 	apprentice.offer(g,id,out)
 	return out

@@ -169,6 +169,9 @@ func validate_people(d):
 			if j not in Apprentice.ACTIONS and j not in East.MISSIONS and j not in East.JOBS and j not in Inquiry.TRIPS and j not in Inquiry.VISITS and j not in ["meet","aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		for e in f.mem:
 			if not e is Dictionary or not e.has_all(["place","serial","key","peer","time","result","source","weight"]) or not e.place is Vector2 or not e.place.is_finite(): return false
+			# Old route keys (notably &"supply") can use Godot's interned
+			# string representation. No other types are coerced.
+			if e.key is StringName: e.key=str(e.key)
 			if not e.key is String or not e.peer is String or not e.result is String or not e.source is String: return false
 			if not e.serial is int or typeof(e.time) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(e.time): return false
 			if typeof(e.weight) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(e.weight): return false

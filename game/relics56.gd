@@ -10,7 +10,7 @@ const POINTS={
 	"chime":[Vector2(97,88),Vector2(114,85),Vector2(108,64)],
 	"foam":[Vector2(159,115),Vector2(185,117),Vector2(181,93)]}
 const SITE={"rill":["鱼骨刻痕","逆泉眼","冬卵石床"],"chime":["哑铃树","悬钟桩","蜡封祭坛"],"foam":["蓝沙脚印","沉船肋骨","星螺浅湾"]}
-const HINT={"rill":["回水铜管西南，找逆流的鱼群","引水填满石鳃，霜结留下鱼形","别砸鱼卵，用火融去外层寒霜","霜脊獾蓄力时侧闪，浸湿再连雷","银鳞可制成回流佩"],
+const HINT={"rill":["回水铜管西南，找逆流的鱼群","引水填满石鳃，霜结留下鱼形","靠近冬卵石床，点石床再选「火球融封」","霜脊獾蓄力时侧闪，浸湿再连雷","银鳞可制成回流佩"],
 	"chime":["鸣铃林营火西南，树影下有空铃","看树上的环数，由少至多敲响","用风扫蜡，或用火慢慢熔开","越过红圈靠近钟心，避开外环","空心蜡可制成鸣铎"],
 	"foam":["白帆渡东侧，循微光找螺群","等潮退再揭帆，退潮术可以提前开路","引蓝光入巢，切勿惊散幼螺","红圈标出落雷，离开锁定位置","星螺壳可制成潮衣"]}
 const TALE={"rill":["水停了，鱼骨却全都指向山上。","鱼鳃里的字倒着刻。冻成冰印就能读了。","‘给它们留一场冬天。’鱼卵还在发亮。","幼鱼撞着石床。守巢的獾从霜下冲了出来！","银鱼游进暗渠。原来冬泉也是育种庭的鱼道。"],
@@ -386,11 +386,11 @@ func action(app,id):
 			w.worn=k
 			if op=="share":
 				t.shared=who
-				g.study.study_hint(g,who,SKILL[k])
-				g.guild.remember(g,who,"field56","和旅人共研"+TITLE[k]+"，抄下术理","player",1)
+				var learned=g.study.study_hint(g,who,SKILL[k])
+				g.guild.remember(g,who,"field56","和旅人共研"+TITLE[k]+("，抄下术理" if learned else "，校对已有术理"),"player",1)
 				g.Social.credit(g,who,"research")
 			else: g.study.study_hint(g,"player",SKILL[k])
-			msg="佩上"+GIFT[k]+" · "+PERK[k]
+			msg="佩上"+GIFT[k]+" · "+(g.guild.tag(who)+"与你共研，记下"+g.study.NAMES[SKILL[k]]+"术理" if op=="share" else PERK[k])
 			g.record("gift56_"+k,TALE[k][4],who=="xia",target)
 	var row=g.Social.start(g,"trail/"+k,"遗迹",["player"],TITLE[k]+" · "+TALE[k][0],1800.0)
 	if op=="help": g.Social.add(g,row,g.guild.tag(who)+"施展"+g.study.NAMES[SKILL[k]],"",who)

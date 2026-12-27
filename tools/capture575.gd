@@ -228,7 +228,8 @@ func connect_live():
 	cfg.key=OS.get_environment("MT_PROVIDER_KEY")
 	OS.unset_environment("MT_PROVIDER_KEY")
 	if cfg.key.is_empty(): return false
-	app.personal.ledger_path=out+"/meter"
+	var ledger=OS.get_environment("MT_TEST_METER")
+	app.personal.ledger_path=ledger if ledger.is_absolute_path() else out+"/meter"
 	app.personal.open(app.ai,cfg)
 	var deadline=Time.get_ticks_msec()+45000
 	while app.ai.source=="checking" and Time.get_ticks_msec()<deadline: await process_frame
