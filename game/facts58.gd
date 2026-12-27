@@ -81,10 +81,20 @@ static func regional(g,id,k):
 static func with_player(e):
 	return e.peer=="player" and provenance(e)=="亲历" and e.key in LEDGER
 
-static func together(g,id,line):
+# In a question to Shi about Wu, “一起” refers to Wu, not the speaker of
+# the question. Do not attach the player's relic rewards to another pair.
+const ROSTER=preload("res://registry.gd")
+static func named_peers(id,line):
+	var peers=[]
+	if not M.has_any(line,JOINT+["合勘","协力","共事","并肩","教过","教会","教给","传授","一同","一道","合作","学过","学会","一起查","同去"]): return peers
+	for who in ROSTER.IDS:
+		if who!=id and ROSTER.CAST[who] in line: peers.append(who)
+	return peers
+
+static func together(g,id,line,peer="player"):
 	var rows=[]
 	for e in g.s.folk[id].mem:
-		if not with_player(e): continue
+		if e.peer!=peer or provenance(e)!="亲历" or e.key not in LEDGER: continue
 		var score=M.score(e,line)
 		rows.append([score+e.weight,e,score])
 	var found=M.select(rows,line,3)
@@ -94,17 +104,24 @@ static func together(g,id,line):
 	var studies=[]
 	var readings=[]
 	for k in g.wild.KEYS:
+		if peer!="player": break
 		if g.s.wild.trails[k].shared==id: studies.append(g.wild.TITLE[k])
 		if g.s.study.get("margins",{}).get(k)==id: readings.append(g.study.Margins.TITLE[k])
-	var out={"共同亲历":facts,"共研":studies,"同读":readings}
-	var tie=g.Social.tie(g,id,"player")
+	var out={"共同亲历":facts}
+	var who="旅人" if peer=="player" else ROSTER.CAST[peer]
+	if peer=="player":
+		out["共研"]=studies
+		out["同读"]=readings
+	else:
+		out["同行双方"]=ROSTER.CAST[id]+"和"+who
+	var tie=g.Social.tie(g,id,peer)
 	if tie:
 		for mark in ["first_kept","setback"]:
 			if tie.has(mark): out["首次守约" if mark=="first_kept" else "未兑现"]=tie[mark].text
 	var r=g.s.saga.links
-	for key in [id+"_player","player_"+id]:
+	for key in [id+"_"+peer,peer+"_"+id]:
 		var skills=r.get(key,{}).get("mentor",[])
-		if skills: out["向旅人学会" if key.begins_with(id) else "教给旅人"]=skills.map(func(v):return g.study.NAMES[v])
+		if skills: out["向"+who+"学会" if key.begins_with(id+"_") else "教给"+who]=skills.map(func(v):return g.study.NAMES[v])
 	return out
 
 static func investigate(line):
@@ -157,6 +174,11 @@ static func topics(g,id,line,thread):
 	elif M.has_any(line,REFER) and M.has_any(line,SEEN+["呢"]):
 		evidence["指代"]="地点不明，先问清地名"
 	if investigate(line): evidence["异象调查"]=survey(g,id,line,sites)
+	var named=named_peers(id,line)
+	if named.size()>2:
+		evidence["指代"]="多名同伴，先问清想了解谁"
+	else:
+		for peer in named: evidence["与"+ROSTER.CAST[peer]]=together(g,id,line,peer)
 	if not sites and not evidence and M.has_any(line,JOINT) and M.has_any(line,SEEN+["做了","做过","干过","经历","冒险过","帮过","打过","击退","教过","学过","补全","同读","合作过"]):
 		evidence["与旅人"]=together(g,id,line)
 	if M.has_any(line,GOODS) and not g.council.ask_trade(line) and not M.has_any(line,["上次","从前","以前","当时","曾经","那次","换","交易","卖","买"]):
@@ -207,13 +229,54 @@ static func wrong_place(g,question,answer,thread=[]):
 			if keys!=ordered: return true
 	return false
 
+static func peer_conflict(g,id,peers,part):
+	if not peers or reported(part) or M.has_any(part,FUTURE+["不记得","不确定","记不清","听说"]): return false
+	var neg=M.has_any(part,["没","从未","未曾","不曾","并未"])
+	for peer in peers:
+		var who=ROSTER.CAST[peer]
+		var taught=M.has_any(part,["教给"+who,"教会"+who,"教过"+who,"传给"+who,"教了"+who,"教"+who,"我教他","我教她"])
+		var learned=M.has_any(part,["向"+who,"从"+who,"跟"+who,who+"教我",who+"教会我","他教我","她教我"]) and M.has_any(part,["学会","学过","学到","教我","教会我"])
+		if taught!=learned:
+			var link=(peer+"_"+id) if taught else (id+"_"+peer)
+			for key in g.study.NAMES:
+				var skill=g.study.NAMES[key]
+				if skill not in part: continue
+				var real=key in g.s.saga.links.get(link,{}).get("mentor",[])
+				if not real:
+					real=g.s.folk[id].mem.any(func(m):return m.peer==peer and m.key=="lesson" and provenance(m)=="亲历" and skill in m.result and ("教会" in m.result)==taught)
+				if real==neg: return true
+		if not M.has_any(part,["一起","合勘","共同","一道","一同","并肩"]): continue
+		for pair in CASES.values():
+			var seen=g.s.folk[id].mem.filter(func(m):return m.key=="venture58" and m.peer==peer and provenance(m)=="亲历" and pair[1] in m.result)
+			for end in g.currents.SITES[pair[0]].slice(2):
+				if end[0] in part and neg and seen.any(func(m):return end[0] in m.result): return true
+			if pair[1] in part and M.has_any(part,["完成","合勘","解决","化解","处理过"]) and neg==(not seen.is_empty()): return true
+	return false
+
 static func false_history(g,id,question,answer,thread=[]):
 	if wrong_place(g,question,answer,thread): return true
 	var f=g.s.folk[id]
+	var peers=named_peers(id,question)
+	var confirmed=[]
+	for peer in peers.slice(0,2):
+		var pair_history=together(g,id,question,peer)
+		if pair_history["共同亲历"] or pair_history.has("首次守约") or pair_history.has("向"+ROSTER.CAST[peer]+"学会") or pair_history.has("教给"+ROSTER.CAST[peer]):
+			confirmed.append(ROSTER.CAST[peer])
+	if confirmed:
+		var broad_denial=RegEx.create_from_string("(?:从没|没(?:有)?|不曾|从未|未曾|未|无)(?:跟|和|与)?(?:有过|过)?(?:任何|什么)?(?:一起|共同|一道)?(?:做过|干过)?(?:任何|什么)?(?:事|经历|记录|合作过?|共事过?|同行过?|并肩过|交集|往来|冒险过)(?:啊|呢|吧|的事)?$")
+		for piece in clauses(answer):
+			if reported(piece): continue
+			for who in confirmed:
+				if who not in piece and (peers.size()!=1 or not named_peers(id,piece).is_empty()): continue
+				if broad_denial.search(piece.replace(who,"").strip_edges()): return true
 	var personal=M.has_any(question,["亲眼","亲见","亲自","见过","所见","你看到","你看见","目睹","亲历","看过","调查时","你查到"])
 	var shared=M.has_any(question,JOINT) and M.has_any(question,["共研","研究","研读","同读","补全"])
 	var denied=RegEx.create_from_string("(?:从没|没(?:有)?|不曾|从未|未曾)(?:亲自|亲眼)?(?:见|看|查|到|调查|勘察)(?:过|到)?$")
 	for part in clauses(answer):
+		var named=ROSTER.IDS.filter(func(other):return other!=id and ROSTER.CAST[other] in part)
+		var traveler=M.has_any(part,["与你","和你","跟你","与旅人","和旅人","咱们"])
+		var peers_here=named if named else ([] if traveler else peers)
+		if peers and peer_conflict(g,id,peers_here,part): return true
 		if unstated(part):
 			if not reported(part) and not M.has_any(part,["一起","共同","我们","你们"]):
 				var places=regions(part)
@@ -227,6 +290,7 @@ static func false_history(g,id,question,answer,thread=[]):
 			continue
 		var seen=personal or M.has_any(part,["亲眼","亲见","我查到","我发现","我看见","我见过","我核实","我亲自","亲手","亲身","我目睹","我看到","我查过","我见到"])
 		var joint=M.has_any(part,["我们","咱们","与你","跟你","和你","与旅人","和旅人","一同","一起","你我"])
+		var actors=peers_here if peers_here else ["player"]
 		var coauthored=shared and not M.has_any(part,["我自己","我独自","独自","我个人"]) or M.has_any(part,["共研","同读"]) or joint and M.has_any(part,["研究","研读","补全"])
 		for k in MARKS:
 			if coauthored and M.has_any(part,MARKS[k][2]) and g.s.wild.trails[k].shared!=id: return true
@@ -235,11 +299,11 @@ static func false_history(g,id,question,answer,thread=[]):
 				for i in 2:
 					if not M.has_any(part,MARKS[k][i]): continue
 					if g.s.wild.notes.get(id,{}).get(k,0)<=i and not f.mem.any(func(e):return e.key=="venture58" and provenance(e)=="亲历" and M.has_any(e.result,MARKS[k][i])): return true
-					if joint and not f.mem.any(func(e):return e.peer=="player" and provenance(e)=="亲历" and M.has_any(e.result,MARKS[k][i])): return true
+					if joint and not f.mem.any(func(e):return e.peer in actors and provenance(e)=="亲历" and M.has_any(e.result,MARKS[k][i])): return true
 			var pair=CASES[k]
 			if pair[1] in part and M.has_any(part,["解决了","完成了","处理过","平息了","查清了","修好了","成功处置","化解了","完成过","合勘过","我解过","我做过"]):
 				if f.rounds.get("field58_"+pair[0],0)<=0: return true
-				if joint and not f.mem.any(func(e):return e.peer=="player" and e.key=="venture58" and pair[1] in e.result): return true
+				if joint and not f.mem.any(func(e):return e.peer in actors and e.key=="venture58" and provenance(e)=="亲历" and pair[1] in e.result): return true
 		if seen and "分流器" in part and "修" in part and not f.mem.any(func(e):return "分流器" in e.result and provenance(e)=="亲历"): return true
 		if seen and M.has_any(part,["解开","解决","破解"]):
 			for site in ["逆水镜","风弦树","归灯台","沉钟合唱席"]:
