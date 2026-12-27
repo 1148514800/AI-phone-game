@@ -154,7 +154,7 @@ static func overlay(ui):
 		ui.draw_polyline(PackedVector2Array([point+Vector2(-16,0),point+Vector2(-2,4),point+Vector2(14,-1),point+Vector2(21,4*sin(s.clock*6))]),JADE,4)
 	if "tide" in s.skills or s.sea.stage>=3:
 		var cd=ceili(maxf(s.sea.tide-s.clock,0))
-		ui.button(Vector2(ui.size.x-ui.safe-76,303),128,"退潮 "+str(cd) if cd else "退潮 18","sea_cast",cd==0,67)
+		ui.button(Vector2(ui.size.x-ui.safe-76,303),128,"退潮 "+str(cd)+"秒" if cd else "退潮 18精","sea_cast",cd==0,67)
 	if r.ring>s.clock:
 		var v=ui.center+(r.center-ui.p)*48
 		for i in 4: ui.draw_arc(v,maxf(2,(0.75+s.clock-r.ring)*340-i*11),0,TAU,64,Color(JADE,(r.ring-s.clock)*1.22),4)

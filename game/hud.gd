@@ -268,7 +268,9 @@ func _draw():
 	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["pause","desk","invite","exchange"] or game.page.begins_with("way_") or game.page.begins_with("study_") or game.page.begins_with("folk_")):
 		var width=minf(size.x-60,minf(820,maxf(300,font.get_string_size(game.message,0,-1,22).x+64)))
 		var z=Vector2(center.x,134) if game.page=="" else Vector2(center.x,39)
-		if game.page=="" and lesson: z.y=193
+		if game.page=="" and lesson:
+			z.y=193
+			if lesson[5]==3 and g.enemy(p,9)!=null: z.y=center.y+129
 		if game.page=="" and g.radio.active(g): z.y=253
 		if game.page=="": z.y+=top_pad
 		if game.page=="" and g.combat.boss.nearby(g)!=null: z.y=210
@@ -485,8 +487,10 @@ func combat_pad(a):
 	if index>=0 or vent or g.enemy(p,7)!=null:
 		var ice=(s.trough.has(index) and not s.ice.has(index)) if index>=0 else (s.get("primed",false) if vent else wet!=null)
 		var at=a+Vector2(-132,-216 if s.study.quick.size()>=2 else -102)
-		round_btn(at,45,"ice" if ice else "water",Color("4677a0") if ice else Color("1f808b"))
-		text(at+Vector2(0,30),"霜结" if ice else "引水",19,PAPER,true,true)
+		var cooling=ice and s.p.cast>0 and (index>=0 or vent)
+		round_btn(at,45,"ice" if ice else "water",Color("4677a0") if ice else Color("1f808b"),1,cooling)
+		if cooling: draw_arc(at,45,-PI/2,-PI/2+TAU*minf(s.p.cast/.32,1),28,GOLD,4)
+		text(at+Vector2(0,30),"蓄势" if cooling else "霜结" if ice else "引水",19,PAPER,true,true)
 		for i in 3: draw_circle(at+Vector2(-11+i*11,-32),3.4,Color.WHITE if i<s.water else INK)
 	var meal=Vector2(safe+275,low-54)
 	var need=s.p.hp<58 or s.energy<30
@@ -521,6 +525,7 @@ func interactions(a):
 		text(center+Vector2(0,118),"泄压槽   ·   引水后霜结",22,PAPER,true,true)
 	if ford>=0:
 		var hint="点水滴，再点雪花过河" if not s.trough.has(ford) else "再点雪花，冰桥就通了"
+		if s.trough.has(ford) and s.p.cast>0: hint="金圈消失再点雪花"
 		if s.ice.has(ford): hint="融化还剩 %d 秒"%ceili(s.ice[ford])
 		var hint_at=center+Vector2(0,147)
 		box(Rect2(hint_at-Vector2(132,22),Vector2(264,44)),PANEL,14)
@@ -541,7 +546,7 @@ func title_screen():
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
-	text(Vector2(size.x-safe-61,size.y-32),"v 5.7.5",18,PAPER,true,true)
+	text(Vector2(size.x-safe-61,size.y-32),"v 5.8",18,PAPER,true,true)
 	button(at+Vector2(0,151),362,"初次启程  ·  第一封信","intro",true,72)
 	button(at+Vector2(-95,235),174,"跳过引导","begin",false,63)
 	button(at+Vector2(95,235),174,"东行灯河镇","begin_east",false,63)
@@ -655,7 +660,7 @@ func copy(id):
 		"pact":
 			return ["出发约定",["共同署名，夏芒保管霜晶。留给驿站，则由柜台保管。","谁的体力先降到约定值，夏芒都会提醒。"],[["共同署名" if game.share else "留给驿站","pledge"],["撤退线 · "+str(game.limit),"limit"],["约好了","invite",1]]]
 		"team":
-			opts=[["跟上我","follow"],["守在这里","hold"],["先回驿站","retreat"],["分工","roles"],["全队撤回","check"],["商量","chat",1]]
+			opts=[["跟上我","follow"],["守在这里","hold"],["先回驿站","retreat"],["分工与离队","roles"],["全队撤回","check"],["商量","chat",1]]
 			var history="我想先找出山泉停流的原因。"
 			for e in s.events:
 				if e.xia and e.id!="cover": history="记得  ·  "+e.text
@@ -668,13 +673,14 @@ func copy(id):
 				if id_ in g.allowed(): opts.append([{"scout":"查线索","gather":"采补给","assist":"转绞盘","cover":"掩护我"}[id_],id_,1])
 			if g.at_desk() and g.together(4) and not (s.sample and not s.paid): opts.append(["暂时分开","leave"])
 			opts.append(["返回","team"])
-			return ["就近分工",["夏芒会自己留意线索、食物和危险。","到目标附近，也可以直接请她帮忙。"],opts]
+			return ["就近分工",["夏芒会自己留意线索、食物和危险。","结清霜晶委托再分开。" if s.sample and not s.paid else "要暂时分开，和夏芒一起回到折枝驿柜台。"],opts]
 		"journal":
 			var lines=["霜晶 %d    矿石 %d    干粮 %d    刻印 +%d    证据 %d/2    %s"%[int("frost" in s.pack),g.ore(),s.food,s.power,clues,"已佩戴霜羽" if s.field_kit else ""]]
 			for i in range(game.scroll,mini(game.scroll+5,s.events.size())):
 				var e=s.events[-1-i]
 				lines.append("%02d:%02d   %s   %s"%[int(e.time/60),e.time%60,"同行" if e.xia else "独行",e.text])
 			opts=[["行旅图","map"],["操作说明","help"],["全队撤回","check"],["远行手册","way_index"]]
+			if game.scroll==0 and s.get("currents",{}).get("book",[]): opts.append(["异象手记","history58",1])
 			if game.scroll>0: opts.append(["更近","newer"])
 			if s.events.size()>game.scroll+5: opts.append(["更早","older"])
 			return ["手记   /   "+g.target()[0],lines,opts]
