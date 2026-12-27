@@ -4,6 +4,8 @@ const Client=preload("res://direct_client.gd")
 const LABELS=["服务地址","API Key","模型名称","次数上限","预算 USD","输入单价","输出单价"]
 const LIMITS=[385,512,96,7,12,12,12]
 var edits=[]
+var limit={"calls":0,"budget":0}
+var last_limit=[]
 
 func page(app,id):
 	for f in edits:
@@ -152,14 +154,20 @@ func draw(ui):
 		f.size=Vector2(687 if i==1 else 824 if i<3 else 332,52)
 		if i==1: ui.button(o+Vector2(937,y+26),119,"粘贴","paste_key",false,52)
 		if i==1 and p.saved and not p.testing: f.placeholder_text="已加密保存 · 地址相同时可留空"
-	ui.text(o+Vector2(40,431),"单价为美元 / 百万 Token。次数与预算累计计算，不能替代供应商限额。",19,ui.PALE)
+	ui.text(o+Vector2(40,431),"单价为美元 / 百万 Token。自动规划预留末段额度给传话，不能替代供应商限额。",19,ui.PALE)
 	ui.box(Rect2(o+Vector2(36,447),Vector2(964,118)),Color("1a4048"),16)
 	var u=p.usage
-	var detail="已用 %d 次   $%.6f   ·   输入 %d   输出 %d   ·   未确认 %d 次已预扣"%[u.calls,u.spent/1000000.0,u.prompt,u.completion,u.uncertain]
+	var inputs=[edits[3].text.strip_edges(),edits[4].text.strip_edges()]
+	if inputs!=last_limit:
+		last_limit=inputs
+		limit.calls=int(inputs[0]) if Client.matches(inputs[0],"^[0-9]{1,7}$") else 0
+		limit.budget=micros(inputs[1])
+	var detail="累计 %d 次 · $%.6f    按填写上限余 %d 次 · $%.6f    待确认 %d"%[u.calls,u.spent/1000000.0,maxi(0,limit.calls-u.calls),maxi(0,limit.budget-u.spent)/1000000.0,u.uncertain]
 	ui.text(o+Vector2(56,478),detail,21,ui.GOLD,false,false,920)
 	var note=p.recovery_note() if p.recovering or p.recovery_left()>0 else p.info if p.info!="" else "仅连接可信服务。测试会计费，游戏时发送人物处境和对话。"
+	var stats=("输入 %d · 输出 %d   "%[u.prompt,u.completion])+app.ai.summary() if app.ai.direct!=null else ""
+	if app.ai.direct!=null and p.letters_only() and not app.ai.blocked() and not p.recovering: stats="仅为手动传话保留余量，日常决定交由本地规则。用完即停。"
 	ui.text(o+Vector2(56,514),note,21,ui.JADE,false,false,920)
-	var stats=app.ai.summary() if app.ai.direct!=null else ""
 	ui.text(o+Vector2(56,546),stats if stats!="" else "测试通过后 Android 加密保存并自动恢复。切换模型、忘记或重启不重置用量。",18,ui.PALE,false,false,914)
 	ui.button(o+Vector2(163,612),248,"测试中…" if p.testing else "测试并连接 · 1 次","test_direct",true,64)
 	ui.button(o+Vector2(414,612),218,"检查中…" if p.recovering else "恢复连接","restore_direct",false,64)

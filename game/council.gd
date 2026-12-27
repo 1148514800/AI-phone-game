@@ -41,6 +41,7 @@ func priority(g,id):
 	if g.tales.held(g,id): return 0
 	if s.has("careers") and s.careers[id].bid_at>s.clock: return 0
 	var party=g.party.id(g)==id
+	if g.wild.inquiry.priority(g,id)>0: return 5.5
 	if not party and f.jobs.is_empty():
 		if f.mind.mode!="" or s.clock<f.mind.retry_at: return 0
 		if s.clock>=f.at and a.hp>=35: return 4
@@ -77,10 +78,10 @@ func budget(g,id,rank):
 
 func dispatch(g,ai,start=""):
 	if not ai.supports_plans: return false
-	var pool=ai.pool if ai.has_method("flights") else null
-	var worker=pool.planning(ai) if pool!=null else ai
-	if worker==null or not worker.ready_for_plan() or not worker.pending.is_empty(): return false
 	if start=="" and g.s.clock<scan: return false
+	var pool=ai.pool if ai.has_method("flights") else null
+	var worker=pool.planning(ai,g) if pool!=null else ai
+	if worker==null or not worker.ready_for_plan() or not worker.pending.is_empty(): return false
 	scan=g.s.clock+0.35
 	var order=[]
 	var ranks={}
@@ -92,19 +93,25 @@ func dispatch(g,ai,start=""):
 		var f=g.s.folk[id]
 		var rank=vocation.RANK if review==id else priority(g,id)
 		if rank<=0: continue
+		if pool!=null and not pool.valuable(ai,g,id,rank): continue
 		if pool!=null and start=="" and not budget(g,id,rank): continue
 		if rank not in [4,parley.RANK,vocation.RANK] and g.s.clock<field_backoff.get(id,0): continue
 		if rank==1 and considered.get(id,[])==[f.trips,f.mission,f.jobs[0]]: continue
 		ranks[id]=rank
 		order.append(id)
 	order.sort_custom(func(a,b):
-		if ranks[a]!=ranks[b]: return ranks[a]>ranks[b]
+		if ranks[a]!=ranks[b]:
+			# A council in session keeps precedence. Alternate equally durable
+			# reviews and research when the last paid turn covered one of them.
+			if pool!=null and ai.direct!=null and ranks[a] in [5.5,6] and ranks[b] in [5.5,6] and pool.last_rank==6:
+				return ranks[a]==5.5
+			return ranks[a]>ranks[b]
 		if important(g,a)!=important(g,b): return important(g,a)
 		return g.s.folk[a].turn<g.s.folk[b].turn)
 	for id in order:
 		var f=g.s.folk[id]
 		var mode="plan" if ranks[id]==4 else "field"
-		if mode=="field" and (not worker.supports_dialog or start!=""): continue
+		if mode=="field" and (not worker.supports_dialog or (start!="" and ranks[id]!=5.5)): continue
 		if id==review:
 			vocation.reviewing=id
 			vocation.expires=g.s.clock+10.0
@@ -114,7 +121,10 @@ func dispatch(g,ai,start=""):
 				sea_window.append(g.s.clock)
 				if important(g,id): sea_headlines[id]=g.s.sea.news_at
 			if id==review: vocation.next_cloud=g.s.clock+vocation.REVIEW_GAP
-			if pool!=null: pool.dispatched()
+			if pool!=null:
+				pool.dispatched()
+				pool.spent_turn(ai,g,id,ranks[id])
+			if ranks[id]==5.5: g.wild.inquiry.sent(g,id)
 			turn(g,id)
 			current=id
 			if ranks[id]==parley.RANK:
@@ -142,7 +152,8 @@ func resolved(g,id,kind,ok):
 		else: g.guild.pending[id]=g.s.clock
 
 func tick(g,ai):
-	if g.s.get("saga",{}).get("dialog",{}): parley.observe(ai)
+	g.wild.inquiry.online=ai.has_method("blocked") and ai.mode=="cloud" and not ai.blocked() and (ai.pool==null or ai.pool.autonomous(ai))
+	if g.s.get("saga",{}).get("dialog",{}): parley.observe(ai,g)
 	dispatch(g,ai)
 	for id in g.guild.IDS:
 		var f=g.s.folk[id]
@@ -214,7 +225,9 @@ func event_source(e):
 	return "旅人视角" if e.key=="deal" and e.get("who","") in ["mi","wu"] and not e.has("swap") else e.source
 
 func event_line(e):
-	return "%ds %s · %s"%[e.time,event_source(e),e.result]
+	var peer=preload("res://registry.gd").CAST.get(e.peer,"旅人" if e.peer=="player" else "")
+	var tag="·"+peer if peer!="" and peer not in e.result else ""
+	return "%ds %s%s · %s"%[e.time,event_source(e),tag,e.result]
 
 func is_trade(e):
 	return e.key in ["east_market","deal","buy","sell","trade"] or e.has("swap")
@@ -263,8 +276,6 @@ func memories(g,id,line,status):
 		if peer!=id and b.tag(peer) in line:
 			people.append(peer)
 			status.bonds[b.tag(peer)]=f.trust.get(peer,0)
-	var social=mentions(line,["结伴","组队","搭伙","同伴","同行","队友","信任","关系"])
-	var lesson=mentions(line,["教","学会","传授","传习","请教","心得"])
 	var items=[]
 	if line!="":
 		for item in b.GOODS.values()+g.study.NAMES.values()+g.study.FORMS.values()+g.study.GEAR.values()+["矿石","口粮","教会","传授"]:
@@ -273,21 +284,13 @@ func memories(g,id,line,status):
 		if trade and is_trade(e): continue
 		var label=b.LABEL.get(e.key,"")
 		var rank=e.weight+int(e.key==f.mission)*4+int(e.peer=="player")*2
-		if e.peer in people: rank+=10
-		if items and mentions(e.result,items): rank+=10
-		if lesson and e.key=="lesson": rank+=15
-		if social and e.key in ["pair","share","join","leave","team","passed"]: rank+=12
-		if label!="" and (label in line or label.right(2) in line): rank+=10
-		rows.append([rank,e])
-	rows.sort_custom(func(a,b_):return a[0]>b_[0] if a[0]!=b_[0] else a[1].serial>b_[1].serial)
-	var seen={}
-	for row in rows:
-		var e=row[1]
-		if e.key in seen: continue
-		seen[e.key]=true
-		var entry=event_line(e)
-		if entry not in status.recent_outcomes: recalled.append(entry)
-		if recalled.size()>=4: break
+		var topic=b.Memory.score(e,line)
+		if e.peer in people: topic+=10
+		if items and mentions(e.result,items): topic+=10
+		if label!="" and (label in line or label.right(2) in line): topic+=10
+		if event_line(e) not in status.recent_outcomes: rows.append([rank+topic,e,topic])
+	for e in b.Memory.select(rows,line,4-recalled.size()):
+		recalled.append(event_line(e))
 	return recalled
 
 func detail(g,id,kind,message):
@@ -299,6 +302,9 @@ func detail(g,id,kind,message):
 	var occupied=g.tales.held(g,id)
 	if occupied and kind!="chat":
 		return parley.context(g,id) if kind=="field" and parley.held(g,id) else {}
+	if kind=="field":
+		var proposal=g.wild.inquiry.context(g,id)
+		if proposal: return proposal
 	if kind=="plan":
 		if blocked(g,id): return {}
 		var base=b.context(g,id)
@@ -342,7 +348,7 @@ func detail(g,id,kind,message):
 			if a.hp<68: opts.turn_back="放弃"+b.LABEL[job]+"，带上已有物品回驿疗伤"
 			if not "survey" in f.known and a.pos.distance_to(b.LOC.survey)<30 and not f.jobs.has("survey"):
 				opts.survey_stop="先探查浅槽，再去"+b.LABEL[job]
-			if s.market.patch>0 and s.market.herbs<3 and f.harvest<s.market.season and not f.jobs.has("forage") and a.pos.distance_to(b.PLOT)<30:
+			if b.can_forage(s,id) and not f.jobs.has("forage") and a.pos.distance_to(b.PLOT)<30:
 				opts.gather_stop="绕到西桥带草药，再去"+b.LABEL[job]
 	if ready and f.rations>0 and not f.jobs.has("aid") and not f.jobs.has("meet") and not party and b.partner(g,id)=="":
 		if (s.food<2 or s.p.hp<55) and a.pos.distance_to(s.p.pos)<36 and a.hp>42:
@@ -463,6 +469,8 @@ func log_choice(g,id,kind,choice,source,say,review=false):
 		if choice=="decline": name_="拒绝结伴"
 		name_="对"+b.tag(d.b if id==d.a else d.a)+" · "+name_
 	if choice.begins_with("invite_"): name_="邀你去"+b.LABEL[choice.trim_prefix("invite_")]
+	if choice.begins_with("invite_seek_") and f.jobs and f.jobs[0]=="meet": name_="邀你去"+b.invitation_target(f)
+	if choice=="stay_course": name_="继续同行"
 	var text=say.left(80)
 	f.brief=name_
 	if source in ["云端","本机模型"]: f.clouds+=1
@@ -504,12 +512,14 @@ func apply(g,id,choice,say,source,kind):
 		broadcast(g,id,kind,choice,source,terms)
 		return true
 	# Ordinary conversation remains verbatim. A refusal conveys no promise.
-	if choice=="decline": say="我先不接这件事。"
+	if choice=="decline" and (kind!="field" or not g.wild.inquiry.context(g,id)): say="我先不接这件事。"
 	if source=="本地": say=ground(g,id,choice,say)
 	var before=s.duplicate(true)
 	var c=detail(g,id,kind,"")
 	if c.is_empty() or (choice!="decline" and not c.options.has(choice)): return false
 	var cancelling=false
+	var investigation=c.status.has("inquiry")
+	var guide=investigation and c.status.with_player and choice.begins_with("invite_seek_")
 	if choice=="decline" and kind=="chat" and g.tales.held(g,id): pass # Player speech cannot answer another traveller.
 	elif choice=="decline":
 		if blocked(g,id): return false
@@ -522,7 +532,9 @@ func apply(g,id,choice,say,source,kind):
 			f.at=f.refuse
 			f.mission="decline"
 		b.remember(g,id,"decline","决定暂不接受新安排")
-	elif choice=="talk": pass
+	elif choice in ["talk","stay_course"] or guide: pass
+	elif investigation and choice.trim_prefix("invite_") in g.wild.inquiry.TRIPS:
+		if not g.wild.inquiry.selected(g,id,choice,source,say): return false
 	elif choice.begins_with("invite_"):
 		if kind!="plan": f.at=s.clock
 		if not b.accept(g,id,choice.trim_prefix("invite_"),say,source,false):
@@ -554,6 +566,7 @@ func apply(g,id,choice,say,source,kind):
 			g.s=before
 			b.refresh(g)
 			return false
+	if investigation: f.rounds.ask575=int(s.clock+185)
 	b.pending.erase(id)
 	if choice!="talk":
 		f.agenda+=1
@@ -563,6 +576,7 @@ func apply(g,id,choice,say,source,kind):
 		g.s=before
 		b.refresh(g)
 		return false
+	if guide: g.wild.inquiry.propose(g,id,choice,say,source)
 	if cancelling: g.radio.dismiss_invite(id)
 	broadcast(g,id,kind,choice,source,say)
 	return true
@@ -624,7 +638,7 @@ func local_chat(g,id,line):
 	elif g.wild.recollect(g,id,clean)!="":
 		text=g.wild.recollect(g,id,clean)
 	elif mentions(clean,["最近怎么样","新鲜事","约定","梦想","近况"]):
-		var life=g.Social.context(g,id)
+		var life=g.Social.context(g,id,clean)
 		var part=life["尚未解决"]+life["重要亲历"]
 		text=(part[0]+"。" if part else "")+"我的打算是"+life["人生志向"]
 	elif f.has("arc") and f.arc.state!="" and mentions(clean,["到哪一步","进度","达成","办得怎样","卡在"]):

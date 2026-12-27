@@ -131,6 +131,15 @@ func weigh(g,id):
 	if ev and (id in {"stores":["tao","mi"],"medicine":["shi","tao"],"tide":["mi","xia"],"ore":["wu","shi"]}[ev.kind] or "guard" in f.study.gear):
 		score.venture+=4
 		reason.venture="看过"+ev.title+"的悬赏，想去护路"
+	# Two verified marks are one lesson, not an endlessly accruing XP bonus.
+	var leads=s.get("wild",{}).get("notes",{}).get(id,{})
+	for k in leads:
+		if leads[k]==1:
+			score.venture+=2
+			reason.venture="在"+g.wild.SITE[k][0]+"见过印记，还想找到下一处"
+		elif g.wild.SKILL[k] in g.study.skills(g,id):
+			score.research+=2
+			reason.research="核过"+g.wild.SITE[k][1]+"，想深研"+g.study.NAMES[g.wild.SKILL[k]]
 	if f.rations<1 and f.coin<2: score.venture-=2
 	var lots=s.econ.orders.filter(func(o):return o.stage=="open")
 	if lots:

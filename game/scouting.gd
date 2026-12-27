@@ -161,12 +161,14 @@ func work(g,dt):
 	var origin=s.readings[key]
 	var gathered=s.mode=="gather"
 	var report={"pipe":"夏芒查到铜管里没有回水","note":"夏芒找到回水闸卡住的记录","view":"夏芒确认冷雾来自种园","cache":"夏芒带回两份干粮","berry":"夏芒带回两份山莓"}
+	var tracing=key=="pipe" and preload("res://first_path.gd").focus(g) and not s.first.has("rubbing")
+	if tracing: report.pipe="夏芒指给你看铜管上的鱼纹"
 	if gathered: s.food+=2
 	else: s.trust+=1
 	s.readings.erase(key)
 	finish(g)
 	if g.commit(prev,key,report[key],true,origin):
-		speak(g,{"pipe":"管子是干的。去北边看水尺。","note":"闸卡住了！再看一眼水尺就能确定。","view":"原来不是整座山都下雪。","cache":"留一份给回程吧。","berry":"尝尝？这回不酸。"}[key])
+		speak(g,"听听管壁。和井边的声音一样吗？" if tracing else {"pipe":"管子是干的。去北边看水尺。","note":"闸卡住了！再看一眼水尺就能确定。","view":"原来不是整座山都下雪。","cache":"留一份给回程吧。","berry":"尝尝？这回不酸。"}[key])
 	else:
 		finish(g)
 		g.s.ai_cool=g.s.clock+30

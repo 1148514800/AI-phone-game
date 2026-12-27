@@ -20,12 +20,13 @@ func title(g,choice):
 		return "提议教"+g.study.NAMES.get(choice.trim_prefix("teach_"),"法术")
 	return LABELS.get(choice,"")
 
-func observe(ai):
+func observe(ai,g=null):
 	# Leave the second reply a chance after both lanes cool down. Normal
 	# conversation, account backoffs and the global sliding cap still win.
 	can_wait=false
 	if not ai.has_method("flights") or not ai.supports_dialog or ai.mode=="" or ai.blocked(): return
 	if ai.pool==null: return
+	if ai.get("direct")!=null and (not ai.pool.autonomous(ai) or (Time.get_ticks_msec()+2000<ai.pool.next_major and not ai.pool.paired(g))): return
 	var plans=ai.pool.plan_times
 	can_wait=ai.pool.quiet_until<=Time.get_ticks_msec()+2000 and (plans.size()<ai.pool.MAX_PLANS or Time.get_ticks_msec()-plans.front()>ai.pool.COOLDOWN-2000)
 

@@ -1,7 +1,9 @@
 extends RefCounted
+const Memory=preload("res://memory575.gd")
 # A plan contains only site jobs. Actions that change ownership require physical contact.
 const IDS=preload("res://registry.gd").IDS
 const PEOPLE=preload("res://registry.gd").PEOPLE
+const Inquiry=preload("res://inquiry575.gd")
 const LOC={"meet":Vector2(35,118),"remedy":Vector2(35,118),"supply":Vector2(44,53),"aid":Vector2(35,118),"forage":Vector2(20,95),"survey":Vector2(36,110),"seed":Vector2(52,11),"pipe":Vector2(60,87),
 	"note":Vector2(19,49),"botany":Vector2(44,53),"supplies":Vector2(46,120),"cook":Vector2(35,118),
 	"buy":Vector2(35,118),"report":Vector2(35,118),"sleep":Vector2(35,118),"pair":Vector2(27,111),
@@ -155,20 +157,7 @@ func remember(g,id,key,words,peer="",delta=0,source="亲历",where=null):
 	var e={"serial":s.market.seq,"key":key,"who":id,"peer":peer,"place":p.round(),"time":int(s.clock),"result":words,"source":source,"weight":abs(delta)+int(key in ["seed","water","report","lost","first","deal"])}
 	if key in roam.MISSIONS or key in apprentice.ACTIONS or key=="master": e.weight+=2
 	f.mem.append(e)
-	if f.mem.size()>32:
-		# Keep one receipt per kind. A later lesson must not erase the last
-		# gear purchase or the sample that paid for a journey.
-		var receipts={}
-		for j in range(f.mem.size()-1,-1,-1):
-			var row=f.mem[j]
-			if row.key!="east_market" and not row.has("swap"): continue
-			var kind=row.key.get_slice("_",0)
-			if kind in ["east","study","equip","deal"] and not receipts.has(kind): receipts[kind]=j
-		var keep=receipts.values()
-		var idx=-1
-		for j in 25:
-			if not j in keep and (idx<0 or f.mem[j].weight<f.mem[idx].weight): idx=j
-		f.mem.remove_at(idx)
+	Memory.prune(f.mem)
 	f.last=key
 	if key in ["share","invite","supply","donate","cancel_aid","remedy"]: g.radio.update(g,id,key)
 
@@ -178,11 +167,9 @@ func recall(g,id,topic,peer="",limit=4):
 		var rank=e.weight+int(e.key==topic)*6+int(peer!="" and e.peer==peer)*5
 		rank+=int(e.place.distance_to(actor(g.s,id).pos)<8)*2
 		rows.append([rank,e])
-	rows.sort_custom(func(a,b): return a[0]>b[0] if a[0]!=b[0] else a[1].serial>b[1].serial)
 	var result=[]
-	for i in mini(limit,rows.size()):
-		var e=rows[i][1]
-		result.append("%ds %s · %s"%[e.time,e.source,e.result])
+	for e in Memory.select(rows,"",limit):
+		result.append(g.council.event_line(e))
 	return result
 
 func water(g,mode):
@@ -194,6 +181,13 @@ func water(g,mode):
 		var change=-2 if id=="mi" and mode=="flow" else 1 if mode=="split" or (mode=="flow" and id=="xia") or (id=="mi" and mode=="keep") else 0
 		var effect={"flow":"山泉恢复，种园失冷","keep":"保留冷却，山下限水","split":"修复了分流器"}[mode]
 		remember(g,id,"water",effect,"player",change,"水闸公报",Vector2(35,14))
+
+# A courier can return with unsold herbs while the keeper is away or broke.
+# Gate new proposals (including detours), not existing cargo or promised work.
+func can_forage(s,id):
+	var f=s.folk[id]
+	var m=s.market
+	return id!="tao" and m.patch>0 and m.herbs<3 and f.harvest<m.season and not "herb" in f.bag
 
 func options(g,id):
 	var s=g.s
@@ -211,11 +205,11 @@ func options(g,id):
 		keys.append("botany")
 		keys.append("survey")
 	elif id=="mi":
-		if m.patch>0 and m.herbs<3 and f.harvest<m.season: keys.append("forage")
+		if can_forage(s,id): keys.append("forage")
 		if not s.garden.lost: keys.append("garden")
 		keys.append("botany")
 	else:
-		if m.patch>0 and m.herbs<3 and f.harvest<m.season: keys.append("forage")
+		if can_forage(s,id): keys.append("forage")
 		keys.append_array(["survey","botany"])
 	if s.done.has("valve") and id in ["shi","xia"] and actor(s,id).hp>=35:
 		keys.push_front("bridge")
@@ -311,6 +305,7 @@ func choose(g,id):
 		if g.plan_request.is_valid() and g.plan_request.call(id):
 			pending[id]=s.clock+14.0
 			return
+	if g.wild.inquiry.local(g,id): return
 	var opts=options(g,id)
 	if opts.is_empty(): return
 	var choice=opts.keys()[0]
@@ -332,6 +327,7 @@ func choose(g,id):
 			g.council.start_meet(g,id)
 
 func host_away(s):
+	if s.folk.tao.mission in Inquiry.TRIPS and s.folk.tao.jobs: return true
 	return s.get("econ",{}).get("orders",[]).any(func(o):return "tao" in o.crew) or "tao" in s.get("saga",{}).get("team",{}).get("ids",[]) or roam.destination(s.folk.tao)!="" or apprentice.away(s.folk.tao)
 
 func reset_xia(g):
@@ -417,6 +413,11 @@ func fail(g,id,reason):
 	var f=s.folk[id]
 	if f.mind.mode!="": g.Agent.finish(g,id,reason)
 	close_pair(g,id)
+	if f.mission in Inquiry.TRIPS and f.jobs and f.jobs[0]!="sleep":
+		var k=f.mission.trim_prefix("seek_")
+		f.rounds["avoid_"+k]=s.market.season
+		f.rounds.ask575=int(s.clock+20)
+		reason=g.wild.SITE[k][mini(1,g.wild.inquiry.rank(g,id,k))]+"受阻 · "+reason
 	remember(g,id,"lost",reason)
 	f.lost=true
 	f.invite_until=0.0
@@ -433,6 +434,8 @@ func route(g,id):
 	var f=g.s.folk[id]
 	if f.jobs[0] in roam.JOBS or f.jobs[0] in roam.MISSIONS: return roam.location(g,f.jobs[0])
 	if f.jobs[0] in apprentice.ACTIONS: return apprentice.site(g,f.jobs[0])
+	if f.jobs[0] in Inquiry.TRIPS or f.jobs[0] in Inquiry.VISITS:
+		return g.wild.pos[f.mission.trim_prefix("seek_")][0 if f.jobs[0] in Inquiry.TRIPS else 1]
 	var at=LOC[f.jobs[0]]
 	if f.jobs[0] in ["meet","aid"]: return g.s.p.pos
 	if f.jobs[0]=="sleep": at=PEOPLE[id][5]
@@ -525,6 +528,7 @@ func run_job(g,id,dt):
 			advance(g,h)
 		elif f.work<6.5: return
 	elif f.work<(3.0 if job=="sleep" else 1.35): return
+	elif job in Inquiry.TRIPS or job in Inquiry.VISITS: return g.wild.inquiry.arrive(g,id,job)
 	elif job in roam.MISSIONS or job in roam.JOBS: return roam.complete(g,id,job)
 	elif job in apprentice.ACTIONS: return apprentice.complete(g,id,job)
 	elif job=="buy":
@@ -566,6 +570,13 @@ func run_job(g,id,dt):
 		f.xp+=1
 		remember(g,id,"remedy","把两株药草制成了两份疗伤药")
 	elif job=="sleep":
+		if f.mission in Inquiry.TRIPS:
+			var k=f.mission.trim_prefix("seek_")
+			if not f.lost and g.wild.inquiry.rank(g,id,k)==2 and not f.rounds.has("return_"+k):
+				f.rounds["return_"+k]=s.market.season
+				if f.rounds.get("joint_"+k,-1)==f.trips: finish_escort(g,id)
+				f.trips+=1
+			f.mission=""
 		f.agenda+=1
 		if a.hp<60 and market.medicine>0:
 			market.medicine-=1
@@ -847,7 +858,11 @@ func can_join(g,id):
 func pass_offer(g,id,offer):
 	if not offered(g,id) or offer!=g.s.folk[id].invite_until: return false
 	var before=g.s.duplicate(true)
-	advance(g,g.s.folk[id])
+	var f=g.s.folk[id]
+	if f.mission in Inquiry.TRIPS:
+		var k=f.mission.trim_prefix("seek_")
+		f.rounds["passed575_"+k]=g.wild.inquiry.rank(g,id,k)
+	advance(g,f)
 	remember(g,id,"passed","旅人不同行，我继续原路","player")
 	var ok=g.commit(before,"",tag(id)+"继续原路")
 	if ok: g.radio.dismiss_invite(id)

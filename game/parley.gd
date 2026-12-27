@@ -1,13 +1,13 @@
 extends RefCounted
 # Only accepted replies are journalled. Raw input and account credentials never enter a journey.
 func action(app,id):
-	if id not in ["follow_up","ask","send_letter","reports","exchange","flip","letter_back"]: return false
+	if id not in ["follow_up","ask","send_letter","reports","exchange","flip","letter_back","shared575"]: return false
 	var who=app.board.current
 	var g=app.g
 	var s=g.s
 	var ai=app.ai
 	match id:
-		"exchange","reports": app.show_page(id)
+		"exchange","reports","shared575": app.show_page(id)
 		"flip": app.scroll=0 if app.scroll+4>=g.s.dispatch_log.size() else app.scroll+4
 		"letter_back": app.show_page("team" if who=="xia" and s.joined else "folk_"+who)
 		"follow_up","ask","send_letter":
@@ -49,8 +49,27 @@ func draw(ui):
 	ui.round_btn(o+Vector2(886,50),31,"close",ui.TEAL)
 	if not listing: b.portrait(ui,who,o+Vector2(69,62),39)
 	ui.text(o+Vector2(44 if listing else 132,43),"公会   /   行程动态" if listing else "传话   /   "+ui.g.guild.tag(who),29,ui.GOLD)
+	if game.page=="shared575":
+		ui.text(o+Vector2(132,84),"行旅手记   ·   按经历时间排列，来自实际发生的事件",20,ui.PALE)
+		var rows=[]
+		for e in f.mem:
+			rows.append([e.weight+int(e.peer=="player")*8+int(e.key in ["field56","water","discover"])*3,e])
+		var memories=preload("res://memory575.gd").select(rows,"",4)
+		memories.sort_custom(func(a,c): return a.time<c.time)
+		if not memories: ui.text(o+Vector2(470,300),"还没有记下特别的经历。",23,ui.PAPER,true)
+		for i in memories.size():
+			var e=memories[i]
+			var at=o+Vector2(42,122+90*i)
+			ui.box(Rect2(at,Vector2(856,81)),Color("1e414b"),12)
+			var label="%02d:%02d   ·   %s"%[int(e.time/60),int(e.time)%60,ui.g.council.event_source(e)]
+			if e.peer=="player": label+="   ·   与你有关"
+			ui.text(at+Vector2(23,22),label,18,ui.JADE)
+			ui.text(at+Vector2(23,54),e.result,21,ui.PAPER,false,false,806)
+		ui.button(o+Vector2(470,531),280,"返回传话","exchange",true)
+		return
+	if not listing: ui.button(o+Vector2(740,46),174,"行旅手记","shared575",false,52)
 	var caption="按收到时间排列，点一条可查看人物。" if listing else ui.g.guild.state(ui.g,who)+"     ·     "+game.ai.status_text()
-	ui.text(o+Vector2(44 if listing else 132,84),caption,20,ui.PALE,false,false,711)
+	ui.text(o+Vector2(44 if listing else 132,84),caption,20,ui.PALE,false,false,711 if listing else 508)
 	var records=s.dispatch_log if listing else f.dialog
 	var thread=ui.g.radio.context(who)
 	if not listing:
@@ -60,7 +79,8 @@ func draw(ui):
 		ui.button(o+Vector2(802,154),188,"发送","send_letter",true,61)
 		var example="可以问「到哪一步了」「你为什么去」，或商量「慢一点」「给我送干粮」。"
 		if game.ai.supports_dialog: example="请用自己的话商量。对方可能拒绝，答应的事仍要到现场完成。"
-		if ui.g.Social.page(ui.g,"meal/"+who): example="对方正在求粮。发送「我来送粮」查看约定，再决定是否答应。"
+		if game.ai.direct!=null and not game.ai.blocked() and game.ai.direct.letters_only(): example="自动行动由本地规则处理，余下云端额度仅用于你主动发出的传话。"
+		elif ui.g.Social.page(ui.g,"meal/"+who): example="对方正在求粮。发送「我来送粮」查看约定，再决定是否答应。"
 		elif thread.size()>0: example="你刚才说   "+thread.back()["旅人"].left(38)
 		ui.text(o+Vector2(46,215),example,19,ui.PALE,false,false,844)
 	var count=4 if listing else 2

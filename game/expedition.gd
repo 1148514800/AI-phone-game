@@ -398,7 +398,7 @@ func interact(key):
 				s.readings.erase(key)
 				if key in ["cache","berry"]: s.food+=2
 				if key in ["pipe","note"] and together(): s.trust+=1
-				if not commit(before,key,{"pipe":"铜管锈痕朝下，回水却停了","note":"维护簿记着制冷取水与回水闸故障","view":"从高台看见白雪只落在育种庭一带","cache":"拾得两份干粮","berry":"采到两份山莓"}[key],together()): return
+				if not commit(before,key,{"pipe":"铜管锈痕沿着鱼头朝下" if s.get("first",{}).get("active",false) and not s.first.has("rubbing") else "铜管锈痕朝下，回水却停了","note":"维护簿记着制冷取水与回水闸故障","view":"从高台看见白雪只落在育种庭一带","cache":"拾得两份干粮","berry":"采到两份山莓"}[key],together()): return
 			panel.emit(key)
 		"valve":
 			if s.done.has(key): notice.emit("东边的浮桥已升起","")

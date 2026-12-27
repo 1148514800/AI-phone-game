@@ -20,6 +20,16 @@ var seen={}
 var last=""
 var flash=0.0
 
+# The same engraved fish on the valve face and the inspection card.
+static func carving(canvas,at,scale):
+	var dark=Color("5b3929")
+	var brass=Color("fbd379")
+	for r in [Rect2(-3,-5,2,2),Rect2(1,-5,2,2),Rect2(-2,-4,4,2),Rect2(-1,-2,2,7),Rect2(-2,-1,4,5),Rect2(-3,0,6,3)]:
+		canvas.draw_rect(Rect2(at+(r.position+Vector2(0,1))*scale,r.size*scale),dark)
+	for r in [Rect2(-3,-5,2,2),Rect2(1,-5,2,2),Rect2(-2,-4,4,2),Rect2(-1,-2,2,7),Rect2(-2,-1,4,5),Rect2(-3,0,6,3)]:
+		canvas.draw_rect(Rect2(at+r.position*scale,r.size*scale),brass)
+	canvas.draw_rect(Rect2(at+Vector2(0,2)*scale,Vector2.ONE*scale),dark)
+
 static func active(g):
 	return g.s.get("first",{}).get("active",false)
 
@@ -98,7 +108,7 @@ func tick(app,dt):
 		elif s.get("first",{}).has("rubbing") and not s.done.has("first_report"): line="铜锈印在你袖口了。快把拓片送回柜台吧。"
 		elif s.done.has("first_report") or s.paid or seen.size()>=5 and s.clock>90:
 			var jobs=g.s.folk[id].jobs
-			line="我正要去"+g.guild.ROUTES.get(jobs[0],"赶路")+"，回头聊！" if jobs else "难得歇脚。要不要坐下来聊两句？"
+			line="我正要去"+g.guild.ROUTES.get(jobs[0],"赶路").trim_prefix("去")+"，回头聊！" if jobs else "难得歇脚。要不要坐下来聊两句？"
 		greeting=g.guild.tag(id)+"  ·  "+line
 		break
 
@@ -189,6 +199,8 @@ func handle(app,id):
 		s.navigation="story"
 		if not s.joined: s.solo=true
 		if g.commit(before,"first_report","送回铜管拓片，阿禾把它钉在了柜台上"):
+			speaker=""
+			greeting=""
 			app.show_page("first_end")
 			app.play("seal")
 		return true
@@ -208,12 +220,12 @@ func copy(id,practice):
 		"first_letter": return ["阿禾    /    折枝驿值夜人",["“陶茵盼了好久的回信！公会终于派人来了。”","“以前只要山上化雪，井边的铜管就会唱歌。","这几天，连一滴水都没回来。”","“去溪对岸看看那段铜管，拓下管上的痕迹带回来。","我在柜台等你。出门前，先去右边的井边装满水。”"],[["再看看","close"],["我去查铜管","first_accept",1]]]
 		"first_rope": return ["井沿下的路铃",["井绳放到最后一结，才听见一声轻响。","一只小铜铃悬在左下方，纸签是夏芒的字。","“割开草绳，系在剑上。遇到野兽别急着冲，","看它低头，往旁边一闪，听铃响。”"],[["去取路铃","first_kit",1]]]
 		"first_sign": return ["浅槽木牌    /    夏芒留下的刻字",["“我在这儿摔湿过三双靴子。你可别笑！”","“靠近水边，先引水填槽，再用霜结搭桥。","冰面撑不了多久，走正中，直往北。”","“没精力就站一会儿，或吃干粮。西边也有木桥。”"],[["去试一次","first_read",1]]]
-		"first_pipe": return ["回水铜管    /    贴近听一听",["铜管上刻着一条游鱼，鱼头朝向山下的折枝驿。","你抹掉青苔。锈痕顺着鱼头往下淌，指腹却沾了干灰。","耳朵贴上冰凉的管壁，只有风。","该给阿禾带回什么消息？"],[["水正往上流","first_wrong"],["回水停了，拓下锈痕","first_copy",1]]]
+		"first_pipe": return ["回水铜管    /    贴近听一听",["铜管上刻着一条游鱼，鱼头朝向山下的折枝驿。","你抹掉青苔。锈痕顺着鱼头往下淌，指腹却沾了干灰。","贴上冰凉的管壁。井边的水会响，这里却只有风。","该给阿禾带回什么消息？"],[["水还在往山下流","first_wrong"],["回水停了，拓下锈痕","first_copy"]]]
 		"first_listen": return ["再看一眼鱼纹",["山上那头高，驿站这头低。鱼头指着下山的路。","旧水痕还在，今天却没有水声。","雪没有化，还是有什么拦住了回水？"],[["拓下断流的痕迹","first_copy",1]]]
 		"first_back": return ["阿禾    /    柜台上空出了一角",["“回来了？你听见铜管唱歌了吗？”","你摇摇头，把纸铺平。鱼纹清晰，纸上一点水都没有。","“那就得查上头的闸了。留张拓片给我吧，","我得让后面来取水的人也知道。”"],[["等一等","close"],["交付拓片","first_paid",1]]]
 		"first_end":
 			var choices=[["追查鱼骨","trails56"],["找人结伴","guild"],["上山找霜晶","close",1]]
 			if practice: choices=[["回到原旅程","return_save",1]]
-			return ["回水无声    /    委托完成",["阿禾在拓片旁画了一朵小雪花。","“替我带一枚山顶水尺上的霜晶回来吧。","我要弄明白，究竟是什么冻住了我们的夏天。”","谢礼已收下    矿石 × 1    干粮 × 2","靠近夏芒可结伴，点「寻迹」一起追查鱼骨。" if not practice else "这次练习的收获只留在回忆里。"],choices]
+			return ["回水无声    /    委托完成",["阿禾在拓片旁画了一朵小雪花。","“替我带一枚山顶水尺上的霜晶回来吧。","我要弄明白，究竟是什么冻住了我们的夏天。”","谢礼已收下    矿石 × 1    干粮 × 2","点「寻迹」查鱼骨。也可以先去找伙伴商量。" if not practice else "这次练习的收获只留在回忆里。"],choices]
 		"first_menu": return ["盛夏的雪园    /    行路",["委托进度会随旅程保存。可随时收起指引，自由探索。","公会里可以邀人同行，打开「人间见闻」能回应求助。"],[["回到路上","close",1],["手记","journal"],["术典","study_magic"],["公会","guild"],["传闻","rumors"],["退出练习" if practice else "跳过引导","free_walk"]]]
 	return []

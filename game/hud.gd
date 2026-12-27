@@ -281,7 +281,7 @@ func guidance():
 	if mode=="echo": return "循铃前行 · 靠近后点金色按钮"
 	if mode=="freight": return game.board.ledger.guide(g)
 	if mode=="saga": return game.board.chronicle.guide(g)
-	if mode=="study": return "到达后点金色按钮 · 多个目标可切换"
+	if mode=="study": return "信物在发光 · 靠近法书补全余篇" if g.study.Margins.open_book(s,s.study.pin) else "到达后点金色按钮 · 多个目标可切换"
 	if mode=="east": return g.reach.hint(g)
 	if s.market.team!="" and g.guild.actor(s,s.market.team).hp<=0: return "靠近"+g.guild.tag(s.market.team)+"救援，或在手记中撤回"
 	if mode=="team": return "跟上队友，协助清敌，回到柜台领口粮" if s.folk[s.market.team].jobs else "同行中 · 可在行旅图选择目的地"
@@ -411,7 +411,7 @@ func overlay():
 			text(Vector2(center.x,128+top_pad),hint,22,PAPER,true,false,w-32)
 	if s.joined or s.market.team!="":
 		if not (s.has("saga") and s.saga.team.get("player",false)):
-			text(Vector2(safe+244,138+top_pad),("云端" if game.ai.mode=="cloud" and not game.ai.blocked() else "模拟" if game.ai.mode=="mock" else "本地"),18,JADE,true,true,63)
+			text(Vector2(safe+244,138+top_pad),("云端" if game.ai.mode=="cloud" and not game.ai.blocked() and (game.ai.direct==null or game.ai.pool.autonomous(game.ai)) else "模拟" if game.ai.mode=="mock" else "本地"),18,JADE,true,true,63)
 		if s.joined and not g.radio.active(g) and g.combat.boss.nearby(g)==null and time<g.scout.speech_until and g.scout.last_phrase!="" and s.x.hp>0 and game.remaining<=0:
 			var bubble=Vector2(center.x,202+top_pad)
 			var w=minf(size.x-2*safe-560,measure(g.scout.last_phrase,20)+144)
@@ -527,7 +527,7 @@ func title_screen():
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
-	text(Vector2(size.x-safe-61,size.y-32),"v 5.7.4",18,PAPER,true,true)
+	text(Vector2(size.x-safe-61,size.y-32),"v 5.7.5",18,PAPER,true,true)
 	button(at+Vector2(0,151),362,"初次启程  ·  第一封信","intro",true,72)
 	button(at+Vector2(-95,235),174,"跳过引导","begin",false,63)
 	button(at+Vector2(95,235),174,"东行灯河镇","begin_east",false,63)
@@ -548,7 +548,7 @@ func dialog():
 	if game.page=="network":
 		game.link.draw(self)
 		return
-	if game.page in ["exchange","reports"]:
+	if game.page in ["exchange","reports","shared575"]:
 		game.conversation.draw(self)
 		return
 	if game.page=="guild":
@@ -581,6 +581,9 @@ func dialog():
 		draw_circle(pos,37,TEAL)
 		icon(pos,{"storm":"bolt","wind":"gale","plume":"dash"}[id],1.25)
 		title_x=126
+	if id in ["first_pipe","first_listen"]:
+		game.opening.carving(self,origin+Vector2(77,54),5.0)
+		title_x=130
 	text(origin+Vector2(title_x,55),content[0],32,GOLD,false,false,w-title_x-106)
 	draw_line(origin+Vector2(46,101),origin+Vector2(w-45,101),Color("8edbc95c"),2)
 	var y=143
@@ -599,7 +602,8 @@ func dialog():
 		button(origin+Vector2(40+width*(0.5+i%3),height-67-(rows-1-int(i/3))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
-	if id=="trails56" or id.begins_with("relic_"): return g.wild.copy(g,id)
+	if id=="trails56": return g.study.Margins.trails(g,g.wild.copy(g,id))
+	if id.begins_with("relic_"): return g.wild.copy(g,id)
 	if id.begins_with("sea_"): return g.sea.UI.copy(g,id)
 	if id.begins_with("first_"): return game.opening.copy(id,game.practice)
 	if id=="rumors" or id.begins_with("echo_"): return g.echo.copy(g,id)
@@ -617,7 +621,7 @@ func copy(id):
 			var hint="新版本保留了你的旧进度。可切到另一段旅程从头试玩。" if s.save_hint else game.ai.status_text()
 			if game.ai.direct!=null:
 				var u=game.personal.usage
-				hint="%s  ·  %d 次  $%.6f  ·  采纳 %d/%d"%[game.ai.status_text(),u.calls,u.spent/1000000.0,game.ai.outcomes.filter(func(v):return v.reason=="ok").size(),game.ai.outcomes.size()]
+				hint="%s  ·  %d/%d 次  $%.6f  ·  采纳 %d/%d"%[game.ai.status_text(),u.calls,game.personal.config.get("calls",u.calls),u.spent/1000000.0,game.ai.outcomes.filter(func(v):return v.reason=="ok").size(),game.ai.outcomes.size()]
 			return ["旅途暂停",["%s    %s    %d 分 %02d 秒    存档 %d"%[slot,g.map.area(p),int(time/60),int(time)%60,g.vault.seq],"下一步    "+g.target()[0],hint],[
 				["跳过引导","free_walk"] if game.opening.active(g) else ["重温序章与引导","rehearse"],["操作说明","help"],["伙伴连接","direct"],["开启声音" if game.muted else "静音","mute"],
 				["切换旅程","book"],["保存并退出","quit"],[game.DISPLAY_LABELS[game.display_mode],"display"],["继续旅途","close",1]]]

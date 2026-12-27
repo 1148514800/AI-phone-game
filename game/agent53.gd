@@ -46,13 +46,23 @@ static func valid(f):
 	if m.mode!="" and (m.goal.length()<2 or m.goal.length()>64 or m.version==0): return false
 	return m.mode!="" or m.todo.is_empty()
 
-static func recall(f):
-	var rows=f.mem.duplicate()
-	rows.sort_custom(func(x,y):
-		var a=x.weight*3+int(x.key in ["replan","pact","help","expedition","lost"])*5+int(x.serial>f.mem.back().serial-12)*4
-		var b=y.weight*3+int(y.key in ["replan","pact","help","expedition","lost"])*5+int(y.serial>f.mem.back().serial-12)*4
-		return a>b if a!=b else x.serial>y.serial)
-	return rows.slice(0,4).map(func(e):return str(e.source)+" · "+str(e.result).left(58))
+static func recall(f,line=""):
+	var memory=preload("res://memory575.gd")
+	var rows=[]
+	for i in f.mem.size():
+		var e=f.mem[i]
+		var topic=memory.score(e,line)
+		var rank=e.weight+topic
+		if i>=f.mem.size()-4: rank+=3
+		if e.source=="传闻" or e.source=="未来计划": rank-=3
+		rows.append([rank,e,topic])
+	var result=[]
+	for e in memory.select(rows,line,4):
+		var peer=R.CAST.get(e.peer,"旅人" if e.peer=="player" else "")
+		if peer!="" and peer not in e.result: peer="·"+peer
+		else: peer=""
+		result.append("%ds %s%s · %s"%[e.time,e.source,peer,e.result.left(58)])
+	return result
 
 static func tools(g,id):
 	var out=TOOLS.duplicate()

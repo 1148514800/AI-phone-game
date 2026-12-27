@@ -271,6 +271,9 @@ def messages(ctx):
         review = ctx.kind == "field" and isinstance(ctx.status.get("horizon"), dict)
         task = CAREER if review else NEGOTIATION if social else JOURNEY_TASK[ctx.kind]
         system = JOURNEY_SYSTEM + "\n" + task
+        survey = ctx.kind == "field" and isinstance(ctx.status.get("inquiry"), dict)
+        if survey:
+            system += "\n调查由自己决定，亲见之外只是传闻，未到不能声称发现、得宝或破解。结合经历、技法、行粮与旅人的能力解释取舍。若已同行，先征求旅人同意才改道。"
         if ctx.kind == "chat" and "同行现场" in ctx.status:
             system += CHAT57
         if review or social:
@@ -302,7 +305,8 @@ def messages(ctx):
         if ctx.status.get("journey") or ctx.status.get("destination"):
             system += "\nstatus.journey记录远行动机或往事，status.destination是当前目的地。仅按可选路线行动，抵达前勿宣称收获。"
         if any(key.startswith("invite_") or key == "meet_up" for key in ctx.options):
-            system += "\n" + INVITATION
+            if not survey or not ctx.status.get("with_player"):
+                system += "\n" + INVITATION
             # Factor out only the game's exact repeated wording. A custom option
             # may include additional conditions and must reach the model intact.
             options = ctx.options.copy()

@@ -27,10 +27,12 @@ var next=0.0
 var quiet=0.0
 var line=""
 var until=0.0
+var inquiry=preload("res://inquiry575.gd").new()
 var flagged={}
 var offer={}
 
 func setup(g):
+	inquiry.setup(g)
 	for k in KEYS:
 		pos[k]=POINTS[k].map(func(at):return g.map.safe(at))
 	if g.s.has("wild"):
@@ -122,7 +124,7 @@ func conversation(g,id):
 	var p=g.guild.actor(s,id)
 	var joint=[]
 	for note in s.folk[id].mem:
-		if note.peer=="player" and note.key=="field56" and note.source=="亲历": joint.append(note.result)
+		if note.peer=="player" and note.key in ["field56","inquiry"] and note.source=="亲历": joint.append(note.result)
 	var danger=g.enemy(p.pos,7)
 	var enemy=NAME.get(danger.get("wild",""),"有魔物") if danger!=null else "视野内安全"
 	var track=s.wild.pin
@@ -190,11 +192,12 @@ func tick(g):
 		var a=g.guild.actor(s,id)
 		if a.hp<=0 or s.folk[id].lost: continue
 		for k in KEYS:
+			if s.folk[id].mission=="seek_"+k and s.folk[id].jobs: continue
 			var rank=w.notes.get(id,{}).get(k,0)
 			if rank>=2: continue
 			var spot=pos[k][rank]
 			if a.pos.distance_squared_to(spot)<=10.24 and g.clear(a.pos,spot): research(g,id,k,rank+1)
-	if offer and (s.clock>offer.until or who!=offer.id or w.trails[offer.k].step!=0):
+	if offer and (w.pin!="" or s.clock>offer.until or who!=offer.id or w.trails[offer.k].step!=0):
 		offer={}
 	if FIRST.focus(g) or s.clock<quiet or g.guild.watch!="" or g.radio.active(g): return
 	for k in KEYS:
@@ -215,9 +218,10 @@ func tick(g):
 		else: continue
 		flagged[tag]=true
 		return
-	if who!="" and w.pin=="" and not flagged.has("invite"+who) and g.enemy(s.p.pos,8)==null:
+	if not inquiry.online and who!="" and not g.council.blocked(g,who) and s.folk[who].rounds.get("ask575",-1)<=s.clock and w.pin=="" and not flagged.has("invite"+who) and g.enemy(s.p.pos,8)==null:
 		for k in w.notes.get(who,{}):
 			if w.trails[k].step!=0 or s.folk[who].trust.get("player",0)<0: continue
+			if s.folk[who].rounds.get("passed575_"+k,-1)==inquiry.rank(g,who,k): continue
 			offer={"id":who,"k":k,"until":s.clock+75.0}
 			flagged["invite"+who]=true
 			speak(g,g.guild.tag(who)+" · 我见过"+SITE[k][0]+"，一起查查？点「寻迹」")
@@ -230,7 +234,7 @@ func copy(g,id):
 	var w=g.s.wild
 	if id=="trails56":
 		var lines=["循着异象找遗迹。换上不同信物，战斗方式也会改变。"]
-		if offer: lines[0]=g.guild.tag(offer.id)+"想去"+SITE[offer.k][0]+"。"+INVITE[g.s.annals.people[offer.id].role]
+		if offer: lines[0]=g.guild.tag(offer.id)+"想去"+SITE[offer.k][0]+"。"+offer.get("say",INVITE[g.s.annals.people[offer.id].role])
 		var opts=[]
 		for k in KEYS:
 			var t=w.trails[k]
@@ -282,7 +286,7 @@ func action(app,id):
 		app.show_page(id)
 		return true
 	if id in ["offer56_yes","offer56_no"]:
-		if app.page!="trails56" or not offer or peer(g)!=offer.id or s.clock>offer.until: return true
+		if app.page!="trails56" or not offer or peer(g)!=offer.id or s.clock>offer.until or w.pin!="" or w.trails[offer.k].step!=0: return true
 		var yes=id=="offer56_yes"
 		var id56=offer.id
 		var site=offer.k
@@ -291,7 +295,9 @@ func action(app,id):
 			w.pin=site
 			s.navigation="wild"
 			g.Social.add(g,row,"旅人愿意一同前往","pledged","player")
-		else: g.Social.add(g,row,"旅人暂时没空，未成约","refused","player")
+		else:
+			s.folk[id56].rounds["passed575_"+site]=inquiry.rank(g,id56,site)
+			g.Social.add(g,row,"旅人暂时没空，未成约","refused","player")
 		g.guild.remember(g,id56,"field56","邀旅人查"+TITLE[site]+("，准备同行" if yes else "，对方另有打算"),"player")
 		offer={}
 		g.save_next=true

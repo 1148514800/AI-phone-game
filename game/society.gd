@@ -461,7 +461,10 @@ func _upkeep(g):
 	for id in NPC:
 		var d=s.folk[id].study
 		# A turn of provisions and board based on the actual surplus.
-		var n=clampi(d.credit-10,0,5)
+		# Keep the first ten. Wealthy couriers spend one extra coin on
+		# local upkeep per thirty surplus, capped at ten per season.
+		var surplus=maxi(0,d.credit-10)
+		var n=mini(surplus,5+mini(5,floori(surplus/30.0)))
 		if n<=0: continue
 		d.credit-=n
 		var civic=mini(n,maxi(0,400-q.reserve))

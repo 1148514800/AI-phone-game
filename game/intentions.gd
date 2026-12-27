@@ -188,7 +188,7 @@ static func context(g,id,kind,message=""):
 	if f.mind.heard: state["待核对的传闻"]=f.mind.heard.duplicate()
 	if s.sea.news_at>=0 and s.clock-s.sea.news_at<42: state["刚收到的潮报"]=s.sea.headline
 	return {"name":R.CAST[id],"goal":R.PEOPLE[id][2],"traits":R.PEOPLE[id][3],"revision":f.revision,"options":options,
-		"memories":g.Agent.recall(f),"status":state}
+		"memories":g.Agent.recall(f,message),"status":state}
 
 static func apply(g,id,kind,choice,line,source):
 	var s=g.s

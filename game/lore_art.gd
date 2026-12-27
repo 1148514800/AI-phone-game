@@ -8,7 +8,7 @@ static func poly(l,p,points,tint):
 static func markers(l):
 	var g=l.g
 	for site in g.study.SITES:
-		if site in g.s.study.reads: continue
+		if site in g.s.study.reads and not g.study.Margins.open_book(g.s,site): continue
 		var row=g.study.SITES[site]
 		if not l.bounds.has_point(row[0]): continue
 		var special=site==g.study.current_site(g)

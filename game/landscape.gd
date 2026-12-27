@@ -142,8 +142,9 @@ func _draw():
 				draw_line(z,z+Vector2(16,0),Color("bdf7fb") if s.trough.has(i) else Color("83cad7"),1.0)
 			if int(q.x)==int(Valley.FORDS[i].x):
 				var mid=r.get_center()
-				draw_line(mid-Vector2(3,0),mid-Vector2(0,3),Color.WHITE,1)
-				draw_line(mid-Vector2(0,3),mid+Vector2(3,0),Color.WHITE,1)
+				var tip=mid+Vector2(0,3 if s.p.pos.y<Valley.FORDS[i].y else -3)
+				draw_line(mid-Vector2(3,0),tip,Color.WHITE,1)
+				draw_line(tip,mid+Vector2(3,0),Color.WHITE,1)
 	scenery(s)
 	east.paint(self)
 	east.titles()
@@ -414,6 +415,7 @@ func scenery_row(props,s,visible_pixels):
 		if prop[5] and at.y>camera.y and (dst.has_point(camera*16) or dst.has_point(s.x.pos*16)): shade.a=0.52
 		if prop[6] and dst.has_point(camera*16): shade.a=0.6
 		draw_texture_rect_region(prop[1],dst,prop[2],shade)
+		if at==Valley.POINTS.pipe[0]: preload("res://first_path.gd").carving(self,at*16-Vector2(0,24),1.0)
 		if prop[6] and shade.a>0.9:
 			var base=at*16
 			for side in [-1,1]:

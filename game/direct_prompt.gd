@@ -206,6 +206,8 @@ static func _journey_messages(ctx: Dictionary, state: Dictionary, kind: String) 
 	var review := kind == "field" and state.get("horizon") is Dictionary
 	var task: String = CAREER if review else NEGOTIATION if social else JOURNEY_TASK[kind]
 	var system := JOURNEY_SYSTEM + "\n" + task
+	var survey := kind == "field" and state.get("inquiry") is Dictionary
+	if survey: system += "\n调查由自己决定，亲见之外只是传闻，未到不能声称发现、得宝或破解。结合经历、技法、行粮与旅人的能力解释取舍。若已同行，先征求旅人同意才改道。"
 	if kind == "chat" and "同行现场" in state:
 		system += CHAT57
 	if review or social:
@@ -237,7 +239,7 @@ static func _journey_messages(ctx: Dictionary, state: Dictionary, kind: String) 
 		system += "\nstatus.journey记录远行动机或往事，status.destination是当前目的地。仅按可选路线行动，抵达前勿宣称收获。"
 	var options: Dictionary = ctx.options
 	if options.keys().any(func(key): return key.begins_with("invite_") or key == "meet_up"):
-		system += "\n" + INVITATION
+		if not survey or not state.get("with_player"): system += "\n" + INVITATION
 		# Keep custom terms intact. Shorten only exact stock variants.
 		for key in options:
 			var invite: String = "invite_" + key

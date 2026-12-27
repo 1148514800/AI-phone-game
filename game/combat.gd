@@ -163,6 +163,12 @@ func _lightning(g,target,orb):
 			target.charged_until=s.clock+5.0
 			boss.expose(g,target,1.65)
 		if wet:
+			if orb.get("who")=="player" and g.study.Margins.active(s,"foam"):
+				for i in range(s.shots.size()-1,-1,-1):
+					var at=s.shots[i].pos
+					if at.distance_squared_to(end)<=12.25 and g.clear(end,at):
+						s.shots.remove_at(i)
+						_effect(s,"shell",at,.24)
 			target.wet=0.0
 			_label(g,target,"导电")
 		_practice(g,orb)
@@ -227,6 +233,9 @@ func _gust(g,blade):
 			if blade.pos.distance_to(shot.pos)<1.38 and g.clear(blade.pos,shot.pos):
 				_effect(s,"gust",shot.pos,0.2,blade.dir)
 				s.shots.remove_at(i)
+				if blade.get("who")=="player" and g.study.Margins.active(s,"chime") and s.dodge>0:
+					s.dodge=0.0
+					_label(g,s.p,"听风")
 				_practice(g,blade)
 	for m in s.monsters:
 		if not _eligible(m,blade.get("solo",false)) or m.id in blade.passed: continue
@@ -501,6 +510,9 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 		if is_player and kind=="fire" and a.frozen>0 and s.wild.worn=="rill":
 			a.frozen=0.0
 			s.energy=minf(100,s.energy+15)
+			if g.study.Margins.active(s,"rill") and s.water<3:
+				s.water+=1
+				_label(g,s.p,"凝露")
 			_label(g,a,"汽爆")
 			_effect(s,"shatter",a.pos,.46)
 			for other in s.monsters:

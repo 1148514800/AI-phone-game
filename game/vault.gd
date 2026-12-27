@@ -1,6 +1,7 @@
 extends RefCounted
 # A generation is visible only after readback and rename. No object decoding.
 const Apprentice=preload("res://apprentice.gd")
+const Inquiry=preload("res://inquiry575.gd")
 const East=preload("res://roaming.gd")
 const Reach=preload("res://reach.gd")
 var folder: String
@@ -158,15 +159,19 @@ func validate_people(d):
 		if not f is Dictionary or not preload("res://agent53.gd").valid(f) or not f.has_all(["actor","jobs","mission","at","revision","mem","known","bag","trust","trips","xp","tool","rations","coin","last","origin","phrase","mate","work","stuck","lost"]): return false
 		for queued in f.get("mind",{}).get("todo",[]):
 			if f.mind.mode=="guild" and queued not in Apprentice.ACTIONS and queued not in East.MISSIONS and queued not in ["sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
-		if f.mission not in Apprentice.ACTIONS and f.mission not in East.MISSIONS and f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
+		if f.mission not in Apprentice.ACTIONS and f.mission not in Inquiry.TRIPS and f.mission not in East.MISSIONS and f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		if not f.trust is Dictionary or not f.mate in ["","shi","mi"]: return false
 		for k in ["mem","known","bag","jobs"]:
 			if not f[k] is Array: return false
 		if not Apprentice.valid(id,f,d.has("reach")) or not East.valid(id,f,d.has("reach")): return false
+		if not Inquiry.valid(f,d.get("wild",{}),id): return false
 		for j in f.jobs:
-			if j not in Apprentice.ACTIONS and j not in East.MISSIONS and j not in East.JOBS and j not in ["meet","aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
+			if j not in Apprentice.ACTIONS and j not in East.MISSIONS and j not in East.JOBS and j not in Inquiry.TRIPS and j not in Inquiry.VISITS and j not in ["meet","aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		for e in f.mem:
-			if not e is Dictionary or not e.has_all(["place","serial","key","peer","time","result","source","weight"]) or not e.place is Vector2: return false
+			if not e is Dictionary or not e.has_all(["place","serial","key","peer","time","result","source","weight"]) or not e.place is Vector2 or not e.place.is_finite(): return false
+			if not e.key is String or not e.peer is String or not e.result is String or not e.source is String: return false
+			if not e.serial is int or typeof(e.time) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(e.time): return false
+			if typeof(e.weight) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(e.weight): return false
 		for key in ["work","stuck","at","coin","xp","rations","revision","trips","harvest"]:
 			if not f.has(key) or typeof(f[key]) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(f[key]): return false
 		if id=="xia": continue

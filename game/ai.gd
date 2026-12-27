@@ -78,7 +78,7 @@ func note_result(q,reason):
 	var now=Time.get_ticks_msec()
 	outcomes.append({"id":q.request_id,"actor":q.actor_id,"kind":q.context.get("kind","plan" if q.context.trigger=="journey" else q.context.trigger),
 		"http":code,"ms":maxi(0,now-started),"reason":reason,"mode":mode,"channel":"direct" if direct!=null else "gateway",
-		"detail":detail(reason),"layer":layer(reason),"transport":transport_result,"provider_http":provider_http})
+		"detail":detail(reason),"layer":layer(reason),"survey":q.context.get("status",{}).has("inquiry"),"transport":transport_result,"provider_http":provider_http})
 	if outcomes.size()>24: outcomes.pop_front()
 
 func summary():
@@ -145,9 +145,11 @@ func status_text():
 		if source=="checking": return "正在测试直连"
 		if rate_left()>0: return "模型限流 %d秒"%ceili(rate_left()/1000.0)
 		if direct.manual_first and not direct.blocked(): return "直连 · 请先手动传话"
+		if not blocked() and direct.letters_only(): return "云端传话余%d次 · 本地行动"%direct.left_calls()
 		if direct.hint()!="": return "规则 · "+direct.hint()
 		return "模型直连 · "+model_name.left(20)
 	var wait=rate_left()
+	if mode=="cloud" and quota_calls==0: return "本地规则 · 网关额度已用完"
 	if mode!="" and wait>0: return "模型限流 %d秒"%ceili(wait/1000.0)
 	if mode!="" and source=="fallback" and failure==CAUSES.upstream_rate: return "限流结束，可重试"
 	match source:
@@ -450,7 +452,7 @@ func request_plan(id,g,message="",kind="plan"):
 			data.status["路线示例"]=routes
 	if supports_goals and g.s.has("annals"):
 		data.goal=g.s.annals.people[id].purpose
-		if not data.status.has("horizon") and not data.status.has("social55"): data.status.social55=g.Social.context(g,id)
+		if not data.status.has("horizon") and not data.status.has("social55"): data.status.social55=g.Social.context(g,id,message)
 	if data.status.has("conversation"):
 		var origin=origin_label()
 		data.status.conversation=data.status.conversation.filter(func(row):return row.get("来源","")==origin)
@@ -733,6 +735,11 @@ func invalid_reason(g,r):
 			if r.action=="ration" and pending.context.message.strip_edges() not in ["买一份行粮","我想买一份行粮","一灯铢买一份行粮"]: return "invalid_action"
 		# A strategic decision cannot fall through to an unrelated field
 		# refusal or apply to a new career cycle after a delayed response.
+		if prior.has("inquiry") or live.status.has("inquiry"):
+			if kind!="field" or not prior.has("inquiry") or not live.status.has("inquiry"): return "action_changed"
+			for key in ["inquiry","life","food","with_player"]:
+				if live.status.get(key)!=prior.get(key): return "facts_changed"
+			if not g.wild.inquiry.consistent(g,who,r.action,r.say): return "fact_conflict"
 		if prior.has("horizon") or live.status.has("horizon"):
 			if kind!="field" or not prior.has("horizon") or not live.status.has("horizon"): return "action_changed"
 			for key in ["horizon","life","growth","food","coins","society"]:
@@ -802,6 +809,9 @@ func poll(g):
 		accept=false
 		reason="commit_failed"
 	note_result(q,"ok" if accept else reason)
+	if accept and journey:
+		# Only the validated option id. Never copy free text or model payloads.
+		outcomes.back()["choice"]=r.action if r.action=="decline" or q.context.get("allowed",[]).has(r.action) else "compose"
 	if accept:
 		if direct!=null: direct.accepted(kind)
 		trouble=0

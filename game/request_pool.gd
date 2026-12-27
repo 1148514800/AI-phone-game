@@ -8,6 +8,54 @@ var second
 var queue=[]
 var plan_times=[]
 var quiet_until=0
+var next_major=0
+var next_routine=0
+var revisit={}
+var last_expedition=-1
+var last_rank=0
+var negotiation=[]
+
+# Give a reply its own opportunity only for the exact pair and round that
+# started this proposal. A later counter or an unrelated turn cannot reuse it.
+func paired(g):
+	if g==null or not negotiation: return false
+	var d=g.s.get("saga",{}).get("dialog",{})
+	return d.get("step")=="reply" and negotiation==[g.s.world,d.seq,d.a,d.b]
+
+# Daily work can proceed locally. Spend infrequent automatic turns on a new
+# lead, a change of direction or a real negotiation. Never gate a letter.
+func autonomous(primary):
+	if primary.direct==null: return true
+	return not primary.direct.manual_first and not primary.direct.letters_only()
+
+func valuable(primary,g,id,rank):
+	if primary.direct==null: return true
+	var now=Time.get_ticks_msec()
+	if not autonomous(primary): return false
+	if rank==7 and paired(g): return true
+	if now<next_major: return false
+	if rank>=5.5:
+		if rank==5.5 and now<last_expedition+55000 and last_expedition>=0: return false
+		return now>=revisit.get(id,0)
+	var f=g.s.folk[id]
+	if rank<4 and not f.get("retry_route",false): return false
+	return now>=next_routine and now>=revisit.get(id,0)
+
+func spent_turn(primary,g,id,rank):
+	if primary.direct==null: return
+	negotiation=[]
+	if rank==7:
+		var d=g.s.saga.dialog
+		if d.get("step")=="open": negotiation=[g.s.world,d.seq,d.a,d.b]
+	var now=Time.get_ticks_msec()
+	var remaining=primary.direct.left_calls()
+	var gap=115000 if remaining>40 else 150000 if remaining>20 else 205000
+	if next_major==0: gap=28000
+	next_major=now+gap
+	next_routine=next_major+10000
+	revisit[id]=now+maxi(85000,gap*2)
+	last_rank=rank
+	if rank==5.5: last_expedition=now
 
 func setup(primary):
 	second=primary.get_script().new()
@@ -29,6 +77,7 @@ func setup(primary):
 		primary.plan_resolved.emit(id,kind,ok))
 
 func reset(reason):
+	negotiation=[]
 	queue.clear()
 	second.invalidate(reason)
 	second.direct=null
@@ -64,7 +113,8 @@ func available(primary,manual):
 		if lane.pending.is_empty() and (manual or lane.ready_for_plan()): return lane
 	return null
 
-func planning(primary):
+func planning(primary,g=null):
+	if primary.get("direct")!=null and (not autonomous(primary) or (Time.get_ticks_msec()<next_major and not paired(g))): return null
 	var now=Time.get_ticks_msec()
 	if now<quiet_until or queue.any(func(row):return not active(primary,row.actor)): return null
 	while plan_times and now-plan_times[0]>=COOLDOWN: plan_times.pop_front()

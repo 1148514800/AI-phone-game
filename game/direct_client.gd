@@ -145,6 +145,17 @@ func restore(ai,link):
 			activate(ai,saved)
 			info="已恢复加密连接，未额外扣次"
 
+func left_calls():
+	return maxi(0,int(config.get("calls",0))-int(usage.calls))
+
+func reserve_letters():
+	return mini(6,ceili(float(config.get("calls",0))*.10))
+
+func letters_only():
+	if config.is_empty(): return false
+	# Leave some headroom for a manually sent message including its usage hold.
+	return left_calls()<=reserve_letters() or config.budget-usage.spent<=mini(int(config.budget/8),cost(config,7200,360))
+
 func blocked():
 	return recovering or fault or pause_reason!="" or config.is_empty() or usage.calls>=config.calls or usage.spent>=config.budget
 

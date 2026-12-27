@@ -56,6 +56,7 @@ func copy(g,page):
 		return [g.guild.tag(peer)+("   /   教给对方" if exchange else "   /   当面请教"),lines,actions]
 	var site=page.trim_prefix("rune_")
 	if site not in b.SITES: return ["已离开",[],[["返回","close"]]]
+	if site in g.s.study.reads and b.Margins.open_book(g.s,site): return b.Margins.copy(g)
 	var key=b.SITES[site][2]
 	var words=[REGIONS[site]]
 	var buttons=[]
@@ -89,6 +90,7 @@ func action(app,id):
 	var b=g.study
 	var d=s.study
 	var page=app.page
+	if id.begins_with("margin_"): return b.Margins.action(app,id)
 	if id==MAGIC or id==KIT:
 		b.normalize(g)
 		app.show_page(id)
@@ -141,7 +143,7 @@ func action(app,id):
 		var old=s.duplicate(true)
 		var msg=b.discover(g,site)
 		g.record("read_"+site,b.SITES[site][1]+" · "+msg,g.together())
-		if save_ui(app,old,msg): app.show_page("")
+		if save_ui(app,old,msg): app.show_page(page if b.Margins.open_book(s,site) else "")
 		return true
 	if page not in [MAGIC,KIT]: return false
 	var cmd=id.get_slice("_",0)

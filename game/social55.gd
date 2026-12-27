@@ -1,6 +1,7 @@
 extends RefCounted
 # Only simulation receipts enter this book. Model sentences remain intentions.
 const R=preload("res://registry.gd")
+const Memory=preload("res://memory575.gd")
 const TITLES={"venture":"走出一条安全的远行路","trade":"让货物和周转金都能回港","research":"把未知术式变成可用的知识","mentor":"把亲自学会的法术教给同伴","lead":"带领伙伴一起兑现委托","care":"守住同行者和织户的补给"}
 const STATES=["open","pledged","kept","failed","expired","broken","refused","resolved"]
 const KINDS=["遗迹","勘灯","委托","运单","行会","求援","转折","竞争","相遇","同行","约定"]
@@ -48,12 +49,15 @@ static func add(g,t,words,status="",actor="",source="现场"):
 		s.market.track=""
 		if s.navigation=="person": s.navigation="auto"
 	var rows=t.events
-	if rows and rows.back().text==words and t.state==status: return
+	var text=words.left(108)
+	if rows:
+		var last=rows.back()
+		if last.text==text and last.status==status and last.actor==actor and last.source==source: return
 	if rows.size()>=12:
 		rows.remove_at(1)
 		rows[1].prev=rows[0].seq
 	a.serial+=1
-	var node={"seq":a.serial,"at":int(s.clock),"prev":0 if not rows else rows.back().seq,"text":words.left(108),"actor":actor,"source":source,"status":status}
+	var node={"seq":a.serial,"at":int(s.clock),"prev":0 if not rows else rows.back().seq,"text":text,"actor":actor,"source":source,"status":status}
 	rows.append(node)
 	t.state=status
 	a.pages.erase(t)
@@ -65,12 +69,9 @@ static func add(g,t,words,status="",actor="",source="现场"):
 				var p=a.people[id]
 				var detail=t.events[0].text if words.begins_with("记录于") else words
 				var item={"at":node.at,"seq":node.seq,"kind":t.kind,"text":detail.left(90),"weight":5 if status in ["broken","kept"] else 4 if t.kind in ["转折","行会","求援"] else 2}
-				p.anchors.push_front(item)
-				if p.anchors.size()>12:
-					var drop=p.anchors.size()-1
-					for i in range(drop-1,3,-1):
-						if p.anchors[i].weight<p.anchors[drop].weight: drop=i
-					p.anchors.remove_at(drop)
+				item.outcome=status
+				if t.ids.size()==2: item.peer=t.ids[1] if id==t.ids[0] else t.ids[0]
+				Memory.anchor(p.anchors,item)
 	if "player" in t.ids or source=="云端": g.save_next=true
 	else: g.world_dirty=true
 
@@ -123,7 +124,8 @@ static func outcome(g,t,status,detail,culprit=""):
 				impact=" · 信任下降"
 		if (status=="refused" and r.refused>=r.kept+2) or (status=="failed" and r.failed>=2+r.kept): r.partners=false
 		if old!=r.partners: impact+=" · "+("成为长期搭档" if r.partners else "暂止长期合作")
-		r.last={"seq":r.serial,"kind":t.kind,"result":status,"text":detail.left(76)}
+		r.last={"seq":r.serial,"at":int(g.s.clock),"kind":t.kind,"result":status,"text":detail.left(76)}
+		Memory.mark(r,r.last,impact)
 		a.ties[key]=r
 	add(g,t,detail+impact,status,culprit)
 
@@ -131,26 +133,19 @@ static func reliability(g,a,b):
 	var r=tie(g,a,b)
 	return clampi(int(r.get("partners",false))*2+r.get("kept",0)-r.get("broken",0)*3-r.get("refused",0)-mini(2,r.get("failed",0)),-5,4)
 
-static func recall(g,id):
-	var p=g.s.annals.people[id]
-	var rows=p.anchors.duplicate()
-	rows.sort_custom(func(l,r):return l.weight>r.weight if l.weight!=r.weight else l.seq>r.seq)
-	var result=[]
-	for e in rows.slice(0,3): result.append("亲历 #%d %s"%( [e.seq,e.text] ))
-	return result
+static func recall(g,id,line=""):
+	return Memory.history(g.s.annals.people[id].anchors,line)
 
-static func context(g,id):
+static func context(g,id,line=""):
 	var p=g.s.annals.people[id]
 	var live=[]
 	for t in g.s.annals.pages:
 		if id in t.ids and t.state in ["open","pledged"]: live.append(t.kind+" · "+t.events.back().text)
-	var partners=[]
-	for other in g.s.folk.keys()+["player"]:
-		var relation=tie(g,id,other)
-		if relation:
-			partners.append({"姓名":g.guild.tag(other),"守约":relation.kept,"撤约":relation.broken,"搭档":relation.partners,"最近":relation.get("last",{}).get("text","")})
-	return {"实地见闻":g.wild.testimony(g,id) if g.s.has("wild") else [],"人生志向":p.purpose,"最初心愿":R.PEOPLE[id][2],"承诺记录":partners.slice(0,3),"上次回执":p.get("receipt",{}),"个人判断":p.why,"志向来源":p.source,"实绩":p.points,"方向":p.role,"阶段贡献":p.wins,
-		"重要亲历":recall(g,id),"尚未解决":live.slice(0,3),"上一次转折":p.turns.slice(-1)}
+	var partners=Memory.tie_rows(g,id,line)
+	var turns=p.turns.slice(-1)
+	if p.turns.size()>1 and Memory.has_any(line,Memory.HISTORIC): turns.push_front(p.turns.front())
+	return {"实地见闻":g.wild.testimony(g,id) if g.s.has("wild") else [],"人生志向":p.purpose,"最初心愿":R.PEOPLE[id][2],"承诺记录":partners,"上次回执":p.get("receipt",{}),"个人判断":p.why,"志向来源":p.source,"实绩":p.points,"方向":p.role,"阶段贡献":p.wins,
+		"重要亲历":recall(g,id,line),"尚未解决":live.slice(0,3),"上一次转折":turns}
 
 static func review(g,id,focus,source,why):
 	var s=g.s
@@ -187,7 +182,15 @@ static func review(g,id,focus,source,why):
 	var why_line="复盘前的亲历 · "+p.anchors[0].text if p.anchors else "截至此时共归来%d次"%owned.trips
 	var turn=g.guild.tag(id)+" · "+TITLES[old_role]+" → "+TITLES[role]
 	p.turns.append({"time":int(s.clock),"from":before,"to":p.purpose,"basis":why_line,"source":source})
-	if p.turns.size()>6: p.turns.pop_front()
+	p.turns.back().changed=changed
+	if p.turns.size()>6:
+		# Keep the earliest recorded change and the two newest reviews.
+		var drop=1
+		for i in 5:
+			if not p.turns[i].get("changed",true):
+				drop=i
+				break
+		p.turns.remove_at(drop)
 	if changed:
 		var t=start(g,"turn/"+id,"转折",[id],why_line)
 		add(g,t,turn,"resolved",id,source)
@@ -442,10 +445,14 @@ static func valid(s):
 			if receipt.actual<receipt.target or receipt.target<=receipt.base: return false
 		for turn in p.turns:
 			if not turn is Dictionary or not turn.get("time") is int: return false
+			if turn.has("changed") and not turn.changed is bool: return false
 			for k in ["from","to","basis","source"]:
 				if not turn.get(k) is String or turn[k].length()>150: return false
 		for e in p.anchors:
 			if not e is Dictionary or not e.get("seq") is int or not e.get("weight") is int or not e.get("text") is String: return false
+			if e.get("kind") not in KINDS or e.text.length()>90 or e.seq<1 or e.seq>a.serial: return false
+			if e.has("peer") and (e.peer not in R.OWNERS or e.peer==id): return false
+			if e.has("outcome") and e.outcome not in Memory.OUTCOME: return false
 		for k in p.scores:
 			if k not in TITLES or not p.scores[k] is int or p.scores[k]<0: return false
 	for key in a.ties:
@@ -458,6 +465,12 @@ static func valid(s):
 			if not r.get(k) is int or r[k]<0: return false
 		if r.has("choices") and (not r.choices is Dictionary or r.choices.size()!=2 or not r.choices.keys().all(func(id):return id in peers and r.choices[id] is bool)): return false
 		if r.has("last") and (not history_valid(r.last,a.serial+1) or r.last.seq!=r.serial): return false
+		for mark in ["first_kept","setback"]:
+			if not r.has(mark): continue
+			var fact=r[mark]
+			if not history_valid(fact,r.serial+1) or not fact.get("at") is int or fact.at<0: return false
+			if mark=="first_kept" and fact.result!="kept" or mark=="setback" and fact.result not in ["failed","broken"]: return false
+			if r[fact.result]<1: return false
 	var seen={}
 	var active={}
 	for t in a.pages:
