@@ -371,7 +371,32 @@ func connected(result,status,_headers,body,sent):
 	mode=info.mode
 	source="mock" if mode=="mock" else "configured"
 
-func scene_facts(g,id):
+# Resolve a single named region only in a recollection, never during routing.
+# All tokens below refer to the three existing trails. Keep other facts for
+# negation checks, but separate them from the specific evidence requested.
+const ABBREV575={"rill":"银鱼","chime":"无声钟","foam":"浮灯归巢"}
+func recall_place(g,line):
+	if not ["亲眼","见过","发现","调查","线索","研究","共研","印记","痕迹","记得","刻痕","看见","见到","亲历"].any(func(w):return w in line): return ""
+	var sites=g.wild.KEYS.filter(func(k):return g.wild.inquiry.AREA[k] in line)
+	return sites[0] if sites.size()==1 else ""
+
+func wrong_place(g,line,answer):
+	var focus=recall_place(g,line)
+	if focus=="": return false
+	var here=focus
+	var normalized=answer
+	for sep in ["，","。","；","！","？",",",";","\n"]: normalized=normalized.replace(sep,"|")
+	for part in normalized.split("|",false):
+		var names=g.wild.KEYS.filter(func(k):return g.wild.inquiry.AREA[k] in part)
+		if names.size()>1: continue
+		if names: here=names[0]
+		if ["不在","不是","没见","没查","没去","无关","听说","不记得","记不清","打算","想去","计划"].any(func(w):return w in part): continue
+		for k in g.wild.KEYS:
+			if k==here: continue
+			if ABBREV575[k] in part or g.wild.SITE[k].any(func(spot):return spot in part): return true
+	return false
+
+func scene_facts(g,id,question=""):
 	var scene=g.wild.conversation(g,id)
 	# A second imprint requires seeing the first. Recover both from the saved rank.
 	var sites=[]
@@ -381,6 +406,12 @@ func scene_facts(g,id):
 	for fact in scene["个人线索"]:
 		if fact not in sites: sites.append(fact)
 	scene["个人线索"]=sites
+	var focus=recall_place(g,question)
+	if focus!="":
+		var seen_count=g.s.wild.notes.get(id,{}).get(focus,0)
+		var shared=g.s.wild.trails[focus].shared==id
+		scene["本次只问此地"]={"地名":g.wild.inquiry.AREA[focus],"亲眼所见":g.wild.SITE[focus].slice(0,seen_count),
+			"与旅人共研":g.wild.TITLE[focus] if shared else "无记录","答复范围":"只按此处记录回忆。异地见闻分开说，不能合并。"}
 	return scene
 
 func scene_changed(g,id,prior):
@@ -466,7 +497,7 @@ func request_plan(id,g,message="",kind="plan"):
 	if kind=="chat":
 		context.message=message
 		if supports_goals and g.s.has("wild"):
-			context.status["同行现场"]=scene_facts(g,id)
+			context.status["同行现场"]=scene_facts(g,id,message)
 	return dispatch(g,id,str(data.revision),int(data.revision),context)
 
 func companion_memories(g,message,sensed):
@@ -727,6 +758,7 @@ func invalid_reason(g,r):
 		# can survive a task completing, but never a newer reply or another world.
 		var prior=pending.context.status
 		if kind=="chat" and prior.has("同行现场") and scene_changed(g,who,prior["同行现场"]): return "facts_changed"
+		if kind=="chat" and prior.has("同行现场") and wrong_place(g,pending.context.message,r.say): return "fact_conflict"
 		if prior.get("shore",false)!=live.status.get("shore",false): return "action_changed"
 		if prior.get("shore",false):
 			for k in ["同伴提议","与旅人结伴","随身盐","灯铢","食物","旅人已查书房","船员信已寄","同行目的地","已掌握的线索"]:
