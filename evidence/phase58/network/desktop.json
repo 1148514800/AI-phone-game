@@ -1,0 +1,109 @@
+{
+  "revision": "c8a0dda901efc33843bb8a1098b07fe2abe4a99c",
+  "platform": "win32",
+  "live_provider_calls": 0,
+  "tests": {
+    "windows": {
+      "exit": 1,
+      "assertion_lines": 0,
+      "status": "POSIX_REQUIRED",
+      "failing_tests": [
+        "test_owner_credential_loading",
+        "test_owner_files",
+        "test_private_pair"
+      ]
+    },
+    "import": {
+      "exit": 0,
+      "assertion_lines": 0,
+      "status": "PASS"
+    },
+    "direct572": {
+      "exit": 0,
+      "assertion_lines": 39,
+      "checks": 39,
+      "status": "PASS"
+    },
+    "direct_prompt": {
+      "exit": 0,
+      "assertion_lines": 0,
+      "checks": 78,
+      "status": "PASS"
+    },
+    "ai573": {
+      "exit": 0,
+      "assertion_lines": 26,
+      "checks": 26,
+      "status": "PASS"
+    },
+    "ai574": {
+      "exit": 0,
+      "assertion_lines": 71,
+      "checks": 71,
+      "status": "PASS"
+    },
+    "rc571": {
+      "exit": 0,
+      "assertion_lines": 6,
+      "status": "PASS"
+    },
+    "inquiry575": {
+      "exit": 0,
+      "assertion_lines": 33,
+      "status": "PASS"
+    },
+    "allocation575": {
+      "exit": 0,
+      "assertion_lines": 17,
+      "checks": 17,
+      "status": "PASS"
+    },
+    "network": {
+      "exit": 0,
+      "assertion_lines": 44,
+      "status": "PASS"
+    },
+    "slow": {
+      "exit": 0,
+      "assertion_lines": 44,
+      "status": "PASS"
+    },
+    "parity": {
+      "exit": 0,
+      "assertion_lines": 2,
+      "status": "PASS"
+    },
+    "agent_parity": {
+      "exit": 0,
+      "assertion_lines": 4,
+      "checks": 71,
+      "status": "PASS"
+    },
+    "inquiry_parity": {
+      "exit": 0,
+      "assertion_lines": 2,
+      "status": "PASS"
+    },
+    "transport": {
+      "exit": 0,
+      "assertion_lines": 21,
+      "status": "PASS"
+    },
+    "tls9": {
+      "exit": 0,
+      "assertion_lines": 1,
+      "checks": 19,
+      "status": "PASS"
+    },
+    "tls20": {
+      "exit": 0,
+      "assertion_lines": 1,
+      "checks": 19,
+      "status": "PASS"
+    }
+  },
+  "test_harness_sha256": {
+    "network575.py": "9200945517965db5fd61f988b24495c01adb462cf182f375dcd2ddca72d85b42",
+    "allocation575.gd": "b3219f476ebb7de46240536d7f7c86c267cfb7efb1bde41ee2dbbe35a983a605"
+  }
+}

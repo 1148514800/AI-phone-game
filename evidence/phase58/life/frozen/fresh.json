@@ -1,0 +1,475 @@
+{
+  "ship58": {
+    "world": "ship58",
+    "game_start": 0,
+    "game_end": 28800,
+    "checks": 5760,
+    "cold_reads": 16,
+    "total_generations": 12722,
+    "final_snapshot_sha256": "19b6f67e417a58ad4915e4c4b04a6534eebd4094d2f9e2f9a323d46f8f9e85bf",
+    "final_snapshot_bytes": 42702,
+    "profiles": {
+      "lian": {
+        "initial": "trade",
+        "final": "trade",
+        "epochs": 0,
+        "orders": 125,
+        "trips": 126,
+        "xp": 495,
+        "credited": 12,
+        "credit": 12,
+        "sold": 0,
+        "initial_herbs": 0,
+        "final_herbs": 0
+      },
+      "mi": {
+        "initial": "research",
+        "final": "venture",
+        "epochs": 1,
+        "orders": 194,
+        "trips": 238,
+        "xp": 688,
+        "credited": 43,
+        "credit": 46,
+        "sold": 23,
+        "initial_herbs": 0,
+        "final_herbs": 0
+      },
+      "shi": {
+        "initial": "venture",
+        "final": "lead",
+        "epochs": 1,
+        "orders": 195,
+        "trips": 246,
+        "xp": 693,
+        "credited": 55,
+        "credit": 58,
+        "sold": 41,
+        "initial_herbs": 0,
+        "final_herbs": 0
+      },
+      "tao": {
+        "initial": "trade",
+        "final": "care",
+        "epochs": 1,
+        "orders": 230,
+        "trips": 270,
+        "xp": 861,
+        "credited": 70,
+        "credit": 73,
+        "sold": 0,
+        "initial_herbs": 0,
+        "final_herbs": 1
+      },
+      "wan": {
+        "initial": "trade",
+        "final": "care",
+        "epochs": 1,
+        "orders": 128,
+        "trips": 129,
+        "xp": 503,
+        "credited": 13,
+        "credit": 13,
+        "sold": 0,
+        "initial_herbs": 0,
+        "final_herbs": 0
+      },
+      "wu": {
+        "initial": "venture",
+        "final": "lead",
+        "epochs": 1,
+        "orders": 182,
+        "trips": 198,
+        "xp": 619,
+        "credited": 13,
+        "credit": 16,
+        "sold": 0,
+        "initial_herbs": 0,
+        "final_herbs": 0
+      },
+      "xia": {
+        "initial": "research",
+        "final": "venture",
+        "epochs": 1,
+        "orders": 173,
+        "trips": 227,
+        "xp": 642,
+        "credited": 54,
+        "credit": 57,
+        "sold": 0,
+        "initial_herbs": 0,
+        "final_herbs": 0
+      },
+      "xiu": {
+        "initial": "venture",
+        "final": "lead",
+        "epochs": 3,
+        "orders": 121,
+        "trips": 126,
+        "xp": 386,
+        "credited": 13,
+        "credit": 13,
+        "sold": 48,
+        "initial_herbs": 0,
+        "final_herbs": 0
+      },
+      "yan": {
+        "initial": "research",
+        "final": "trade",
+        "epochs": 1,
+        "orders": 111,
+        "trips": 122,
+        "xp": 396,
+        "credited": 12,
+        "credit": 12,
+        "sold": 36,
+        "initial_herbs": 0,
+        "final_herbs": 0
+      }
+    },
+    "cash": 2622,
+    "shells": 2416,
+    "tao_reviews": 133,
+    "tao_job_switches": 4,
+    "tao_turns": [
+      {
+        "since_start": 3945,
+        "before": "trade",
+        "after": "care",
+        "aim": "为途中缺粮的人补给",
+        "basis": "自上次定向后，参与互助4次，与同伴共同履约18次"
+      }
+    ],
+    "all_original_sellers_met_or_exceeded_initial_quantity_at_hours": 0.0,
+    "first_zero_sample_hours": 0.0,
+    "copper_samples_tao": [
+      18,
+      17,
+      17,
+      11,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "clinic_samples": [
+      {
+        "hours": 0.0,
+        "carried": 0,
+        "shelf": 0,
+        "paid": 0,
+        "bought": 0,
+        "used_for_injury": 0,
+        "used_for_mixing": 0,
+        "used_at_work": 0,
+        "households": 2048
+      },
+      {
+        "hours": 0.5,
+        "carried": 0,
+        "shelf": 0,
+        "paid": 4,
+        "bought": 2,
+        "used_for_injury": 1,
+        "used_for_mixing": 0,
+        "used_at_work": 1,
+        "households": 1901
+      },
+      {
+        "hours": 1.0,
+        "carried": 1,
+        "shelf": 0,
+        "paid": 4,
+        "bought": 2,
+        "used_for_injury": 1,
+        "used_for_mixing": 0,
+        "used_at_work": 1,
+        "households": 1915
+      },
+      {
+        "hours": 1.5,
+        "carried": 0,
+        "shelf": 0,
+        "paid": 20,
+        "bought": 10,
+        "used_for_injury": 3,
+        "used_for_mixing": 0,
+        "used_at_work": 7,
+        "households": 1855
+      },
+      {
+        "hours": 2.0,
+        "carried": 0,
+        "shelf": 2,
+        "paid": 32,
+        "bought": 16,
+        "used_for_injury": 7,
+        "used_for_mixing": 0,
+        "used_at_work": 9,
+        "households": 1829
+      },
+      {
+        "hours": 2.5,
+        "carried": 2,
+        "shelf": 0,
+        "paid": 50,
+        "bought": 25,
+        "used_for_injury": 8,
+        "used_for_mixing": 0,
+        "used_at_work": 17,
+        "households": 1790
+      },
+      {
+        "hours": 3.0,
+        "carried": 0,
+        "shelf": 0,
+        "paid": 74,
+        "bought": 37,
+        "used_for_injury": 13,
+        "used_for_mixing": 0,
+        "used_at_work": 24,
+        "households": 1782
+      },
+      {
+        "hours": 3.5,
+        "carried": 0,
+        "shelf": 0,
+        "paid": 94,
+        "bought": 47,
+        "used_for_injury": 16,
+        "used_for_mixing": 0,
+        "used_at_work": 31,
+        "households": 1790
+      },
+      {
+        "hours": 4.0,
+        "carried": 1,
+        "shelf": 0,
+        "paid": 110,
+        "bought": 55,
+        "used_for_injury": 18,
+        "used_for_mixing": 0,
+        "used_at_work": 37,
+        "households": 1768
+      },
+      {
+        "hours": 4.5,
+        "carried": 0,
+        "shelf": 0,
+        "paid": 138,
+        "bought": 69,
+        "used_for_injury": 22,
+        "used_for_mixing": 0,
+        "used_at_work": 47,
+        "households": 1766
+      },
+      {
+        "hours": 5.0,
+        "carried": 1,
+        "shelf": 0,
+        "paid": 158,
+        "bought": 79,
+        "used_for_injury": 25,
+        "used_for_mixing": 0,
+        "used_at_work": 54,
+        "households": 1766
+      },
+      {
+        "hours": 5.5,
+        "carried": 0,
+        "shelf": 1,
+        "paid": 180,
+        "bought": 90,
+        "used_for_injury": 30,
+        "used_for_mixing": 0,
+        "used_at_work": 59,
+        "households": 1744
+      },
+      {
+        "hours": 6.0,
+        "carried": 0,
+        "shelf": 0,
+        "paid": 198,
+        "bought": 99,
+        "used_for_injury": 33,
+        "used_for_mixing": 0,
+        "used_at_work": 66,
+        "households": 1737
+      },
+      {
+        "hours": 6.5,
+        "carried": 0,
+        "shelf": 0,
+        "paid": 220,
+        "bought": 110,
+        "used_for_injury": 37,
+        "used_for_mixing": 0,
+        "used_at_work": 73,
+        "households": 1748
+      },
+      {
+        "hours": 7.0,
+        "carried": 0,
+        "shelf": 0,
+        "paid": 238,
+        "bought": 119,
+        "used_for_injury": 40,
+        "used_for_mixing": 0,
+        "used_at_work": 79,
+        "households": 1747
+      },
+      {
+        "hours": 7.5,
+        "carried": 0,
+        "shelf": 1,
+        "paid": 264,
+        "bought": 132,
+        "used_for_injury": 45,
+        "used_for_mixing": 0,
+        "used_at_work": 86,
+        "households": 1768
+      },
+      {
+        "hours": 8.0,
+        "carried": 0,
+        "shelf": 1,
+        "paid": 296,
+        "bought": 148,
+        "used_for_injury": 50,
+        "used_for_mixing": 0,
+        "used_at_work": 97,
+        "households": 1736
+      }
+    ],
+    "purse_samples": [
+      {
+        "time_h": 0.0,
+        "purse": 15,
+        "largest": "mi",
+        "amount": 3,
+        "pct": 20.0
+      },
+      {
+        "time_h": 0.5,
+        "purse": 124,
+        "largest": "tao",
+        "amount": 20,
+        "pct": 16.13
+      },
+      {
+        "time_h": 1.0,
+        "purse": 114,
+        "largest": "mi",
+        "amount": 16,
+        "pct": 14.04
+      },
+      {
+        "time_h": 1.5,
+        "purse": 185,
+        "largest": "shi",
+        "amount": 35,
+        "pct": 18.92
+      },
+      {
+        "time_h": 2.0,
+        "purse": 200,
+        "largest": "tao",
+        "amount": 51,
+        "pct": 25.5
+      },
+      {
+        "time_h": 2.5,
+        "purse": 222,
+        "largest": "tao",
+        "amount": 66,
+        "pct": 29.73
+      },
+      {
+        "time_h": 3.0,
+        "purse": 247,
+        "largest": "tao",
+        "amount": 70,
+        "pct": 28.34
+      },
+      {
+        "time_h": 3.5,
+        "purse": 227,
+        "largest": "tao",
+        "amount": 62,
+        "pct": 27.31
+      },
+      {
+        "time_h": 4.0,
+        "purse": 260,
+        "largest": "tao",
+        "amount": 68,
+        "pct": 26.15
+      },
+      {
+        "time_h": 4.5,
+        "purse": 260,
+        "largest": "tao",
+        "amount": 65,
+        "pct": 25.0
+      },
+      {
+        "time_h": 5.0,
+        "purse": 240,
+        "largest": "tao",
+        "amount": 64,
+        "pct": 26.67
+      },
+      {
+        "time_h": 5.5,
+        "purse": 284,
+        "largest": "tao",
+        "amount": 74,
+        "pct": 26.06
+      },
+      {
+        "time_h": 6.0,
+        "purse": 282,
+        "largest": "tao",
+        "amount": 73,
+        "pct": 25.89
+      },
+      {
+        "time_h": 6.5,
+        "purse": 279,
+        "largest": "tao",
+        "amount": 67,
+        "pct": 24.01
+      },
+      {
+        "time_h": 7.0,
+        "purse": 265,
+        "largest": "tao",
+        "amount": 73,
+        "pct": 27.55
+      },
+      {
+        "time_h": 7.5,
+        "purse": 246,
+        "largest": "tao",
+        "amount": 73,
+        "pct": 29.67
+      },
+      {
+        "time_h": 8.0,
+        "purse": 300,
+        "largest": "tao",
+        "amount": 73,
+        "pct": 24.33
+      }
+    ]
+  }
+}

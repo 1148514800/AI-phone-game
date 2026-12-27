@@ -1,0 +1,1007 @@
+{
+  "build": "5c0ca9a",
+  "resolution": [
+    1280,
+    720
+  ],
+  "fps": 60,
+  "initial": [
+    0.3
+  ],
+  "start": "copy 000000002804.sav",
+  "observations": 59,
+  "actions": 91,
+  "contacts": 103,
+  "trace": [
+    {
+      "observed": 0,
+      "frame": 22,
+      "sha256": "d6b09070ab0fad324a029a687ac615a10370bcef41760055e32c291c6905e755",
+      "kept": "000.jpg",
+      "commands": [
+        [
+          0.18,
+          847,
+          582
+        ]
+      ]
+    },
+    {
+      "observed": 1,
+      "frame": 37,
+      "sha256": "7f849147516be1a3108cd3052d6e133291fd6d0b2587176ed4a9ae7499f03b57",
+      "kept": "001.jpg",
+      "commands": [
+        [
+          0.13,
+          1174,
+          300
+        ]
+      ]
+    },
+    {
+      "observed": 2,
+      "frame": 49,
+      "sha256": "baaff8d59e55671e0be7b17882015eef8bcd5df6d1904c0c217ae2b708fd1949",
+      "kept": null,
+      "commands": [
+        [
+          0.15,
+          127,
+          229
+        ]
+      ]
+    },
+    {
+      "observed": 3,
+      "frame": 62,
+      "sha256": "85ab508338a9286aab6cbb44272d49350e3a573a980c22363bb5d63d05400372",
+      "kept": null,
+      "commands": [
+        [
+          0.17,
+          407,
+          539
+        ]
+      ]
+    },
+    {
+      "observed": 4,
+      "frame": 76,
+      "sha256": "4b44f57853bdb80e3535ba86c38852e8ca70a2a4a807986e38ed95de9b90488c",
+      "kept": null,
+      "commands": [
+        [
+          0.15,
+          267,
+          220
+        ]
+      ]
+    },
+    {
+      "observed": 5,
+      "frame": 89,
+      "sha256": "34387bf99404d885452146a5f75508c18d5aaa181f32418d12580c1e7f05ed74",
+      "kept": "005.jpg",
+      "commands": [
+        [
+          0.17,
+          441,
+          531
+        ]
+      ]
+    },
+    {
+      "observed": 6,
+      "frame": 103,
+      "sha256": "6883457b454ec23c22b8c55590d793d32b31eef9fdf96c111dd1c54fd82566a1",
+      "kept": null,
+      "commands": [
+        [
+          0.15,
+          632,
+          61
+        ]
+      ]
+    },
+    {
+      "observed": 7,
+      "frame": 116,
+      "sha256": "e25a4836438e4f7eafaf916cbb8ade85ea33452ca5eb39de3d73a38cde06080c",
+      "kept": null,
+      "commands": [
+        [
+          0.14,
+          153,
+          630
+        ]
+      ]
+    },
+    {
+      "observed": 8,
+      "frame": 128,
+      "sha256": "c0df7e23e81361acb61829c9abda0176b03e9ef810c14ba741c0f0cbbe65dec0",
+      "kept": null,
+      "commands": [
+        [
+          0.16,
+          895,
+          530
+        ]
+      ]
+    },
+    {
+      "observed": 9,
+      "frame": 142,
+      "sha256": "f0dd897af509a8f53ece12b18e06a9cc1954ad134192d457fff76a5de9fb35e4",
+      "kept": null,
+      "commands": [
+        [
+          1.97,
+          155,
+          580,
+          -9,
+          -75
+        ]
+      ]
+    },
+    {
+      "observed": 10,
+      "frame": 264,
+      "sha256": "5071a81ef14d7513f3463dcacf9ba32e90ca1b4e348bf64bfcad088900b97412",
+      "kept": null,
+      "commands": [
+        [
+          0.15,
+          852,
+          635
+        ]
+      ]
+    },
+    {
+      "observed": 11,
+      "frame": 277,
+      "sha256": "328160c8bd5b15919d97cfda55194d9b217aa6b467ca08e9883ef37667519fc8",
+      "kept": "011.jpg",
+      "commands": [
+        [
+          0.15,
+          1022,
+          243
+        ],
+        [
+          0.15,
+          1193,
+          125
+        ]
+      ]
+    },
+    {
+      "observed": 12,
+      "frame": 303,
+      "sha256": "67c990d0fb0aaa7dec25657cbede89860c853d35d737b8497d641f2f76b39807",
+      "kept": null,
+      "commands": [
+        [
+          0.13,
+          780,
+          155
+        ]
+      ]
+    },
+    {
+      "observed": 13,
+      "frame": 315,
+      "sha256": "fde23a33b35f46fa8c367879a81d39fabace9e64f428c5517d5d76e6e13e8266",
+      "kept": null,
+      "commands": [
+        [
+          0.14,
+          915,
+          495
+        ],
+        [
+          0.15,
+          268,
+          603
+        ]
+      ]
+    },
+    {
+      "observed": 14,
+      "frame": 340,
+      "sha256": "17724c7dd824acf099c3ec891db928c80bbd77754bcb7c3a4240d2bab0025902",
+      "kept": null,
+      "commands": [
+        [
+          0.13,
+          839,
+          467
+        ],
+        [
+          0.15,
+          579,
+          112
+        ]
+      ]
+    },
+    {
+      "observed": 15,
+      "frame": 365,
+      "sha256": "f1b081aface00e1e164ebb215e217774d0ffb8439b24778d1237c9613ce6f30b",
+      "kept": null,
+      "commands": [
+        [
+          0.14,
+          1042,
+          84
+        ],
+        [
+          0.15,
+          994,
+          512
+        ]
+      ]
+    },
+    {
+      "observed": 16,
+      "frame": 390,
+      "sha256": "05a93d185a88e7092b829ecf33c1a5ded96a4e76a50849fa445ed06375dfb405",
+      "kept": null,
+      "commands": [
+        [
+          0.15,
+          334,
+          594
+        ],
+        [
+          0.12,
+          754,
+          509
+        ]
+      ]
+    },
+    {
+      "observed": 17,
+      "frame": 414,
+      "sha256": "d5ad5ce9309590b42027c9635903d51541989aa28d3a050848a0528e5bf096c7",
+      "kept": "017.jpg",
+      "commands": [
+        [
+          0.13,
+          727,
+          90
+        ]
+      ]
+    },
+    {
+      "observed": 18,
+      "frame": 426,
+      "sha256": "abfa68ee6db72da6564aa983a622b7f91716222ba78851cdf67dffd192ebbe58",
+      "kept": null,
+      "commands": [
+        [
+          0.12,
+          1152,
+          95
+        ],
+        [
+          0.15,
+          127,
+          133
+        ]
+      ]
+    },
+    {
+      "observed": 19,
+      "frame": 450,
+      "sha256": "64f42a6c12c4c09e8708f96c5c7cdd37992fdf811b4db02ad807759f5e78aa76",
+      "kept": "019.jpg",
+      "commands": [
+        [
+          0.16,
+          893,
+          500
+        ]
+      ]
+    },
+    {
+      "observed": 20,
+      "frame": 464,
+      "sha256": "19e497d1cd70e8aec909635ef8dffbcefd23db62d11ce99b2b58e619ba651a0b",
+      "kept": null,
+      "commands": [
+        [
+          0.11,
+          1195,
+          125
+        ],
+        [
+          0.12,
+          749,
+          509
+        ]
+      ]
+    },
+    {
+      "observed": 21,
+      "frame": 486,
+      "sha256": "64c58e3cacc2c44b8b1db1543a5961afbf78bb41da01ca7a2aa723d921d562e3",
+      "kept": "021.jpg",
+      "commands": [
+        [
+          0.1,
+          1149,
+          103
+        ],
+        [
+          0.1,
+          122,
+          126
+        ],
+        [
+          0.1,
+          904,
+          585
+        ]
+      ]
+    },
+    {
+      "observed": 22,
+      "frame": 516,
+      "sha256": "b880fd02e14d00d62967cab95ff2174b0a4ee431c9a30d022d4e6e4f0276d9bd",
+      "kept": null,
+      "commands": [
+        [
+          0.1,
+          1057,
+          117
+        ],
+        [
+          0.1,
+          120,
+          124
+        ],
+        [
+          0.1,
+          380,
+          579
+        ]
+      ]
+    },
+    {
+      "observed": 23,
+      "frame": 546,
+      "sha256": "0cc39f25711eb15aba50801b053a43d136f4162541f2a2ef14dad8491cb964e8",
+      "kept": null,
+      "commands": [
+        [
+          0.12,
+          1023,
+          243
+        ],
+        [
+          0.13,
+          1136,
+          46
+        ]
+      ]
+    },
+    {
+      "observed": 24,
+      "frame": 569,
+      "sha256": "d16038100b0ac5d93105d7488f1afbc42a7927408aada761b8c62e15e50586df",
+      "kept": null,
+      "commands": [
+        [
+          0.11,
+          639,
+          497
+        ]
+      ]
+    },
+    {
+      "observed": 25,
+      "frame": 580,
+      "sha256": "a9da110f59db049add27c648cf8b5484c6e4a148a1c1360d849a2e7bbab1672a",
+      "kept": null,
+      "commands": [
+        [
+          0.12,
+          634,
+          555
+        ],
+        [
+          0.12,
+          124,
+          126
+        ],
+        [
+          0.12,
+          641,
+          584
+        ]
+      ]
+    },
+    {
+      "observed": 26,
+      "frame": 613,
+      "sha256": "37fdce7caf681e6e3f32f315c2604ad840fab5c3e57d679e7cd604ab9165691b",
+      "kept": null,
+      "commands": [
+        [
+          0.17,
+          853,
+          460
+        ]
+      ]
+    },
+    {
+      "observed": 27,
+      "frame": 627,
+      "sha256": "07f73272433d289d410eb517519407f33641e8fb04ba33d6b8ad388687e8c3a5",
+      "kept": null,
+      "commands": [
+        [
+          0.36,
+          154,
+          580,
+          64,
+          -30
+        ]
+      ]
+    },
+    {
+      "observed": 28,
+      "frame": 653,
+      "sha256": "875fed0f16a1ea7beab98ef0af0026bb73e24d2dcd886cf23f9eb65eafc15925",
+      "kept": null,
+      "commands": [
+        [
+          0.12,
+          691,
+          341
+        ]
+      ]
+    },
+    {
+      "observed": 29,
+      "frame": 664,
+      "sha256": "d3cbf639733ea0e30db4258af55d51ba332c91d9023d15d8645f2003c4332960",
+      "kept": null,
+      "commands": [
+        [
+          0.11,
+          126,
+          128
+        ],
+        [
+          0.11,
+          902,
+          493
+        ],
+        [
+          1.6,
+          154,
+          580,
+          -71,
+          -12
+        ]
+      ]
+    },
+    {
+      "observed": 30,
+      "frame": 786,
+      "sha256": "9f1683c94aba1adbb70d9d05d2635848e7a02835426d3245bc538a7f681b20d2",
+      "kept": null,
+      "commands": [
+        [
+          0.12,
+          849,
+          641
+        ]
+      ]
+    },
+    {
+      "observed": 31,
+      "frame": 797,
+      "sha256": "55aea3e1e0796503b56af35240943211aafde025e4b5bf2b2facd6e1aa8b8d36",
+      "kept": null,
+      "commands": [
+        [
+          0.12,
+          1022,
+          190
+        ],
+        [
+          0.13,
+          1198,
+          126
+        ],
+        [
+          0.13,
+          770,
+          502
+        ]
+      ]
+    },
+    {
+      "observed": 32,
+      "frame": 832,
+      "sha256": "71a9f1b477b0d0e36b2f7728fc1f31aa22ac63c9a86c23588b10a433230534d8",
+      "kept": null,
+      "commands": [
+        [
+          0.16,
+          284,
+          605
+        ],
+        [
+          2.8,
+          154,
+          580,
+          -64,
+          -35
+        ]
+      ]
+    },
+    {
+      "observed": 33,
+      "frame": 1018,
+      "sha256": "fe14df562254b16ec917cc11c27868a77ab07444f7403501d002c6c476a2fc3d",
+      "kept": null,
+      "commands": [
+        [
+          0.26,
+          154,
+          580,
+          -13,
+          -74,
+          1029,
+          624
+        ],
+        [
+          2.36,
+          154,
+          580,
+          -13,
+          -74
+        ],
+        [
+          0.12,
+          638,
+          66
+        ]
+      ]
+    },
+    {
+      "observed": 34,
+      "frame": 1195,
+      "sha256": "b06a571f4dfbb36db3e4a7aaba317045313a0d8713e1c6e395bd4fba0d7fd19c",
+      "kept": null,
+      "commands": [
+        [
+          0.12,
+          1080,
+          644
+        ],
+        [
+          0.23,
+          154,
+          580,
+          -11,
+          -73,
+          1030,
+          621
+        ],
+        [
+          2.3,
+          154,
+          580,
+          -5,
+          -75
+        ]
+      ]
+    },
+    {
+      "observed": 35,
+      "frame": 1366,
+      "sha256": "c42581e274b72c75e4b796fb1f91dd5d7c2d2b86d2d82deeb76e7fc656790c47",
+      "kept": "035.jpg",
+      "commands": [
+        [
+          0.87,
+          154,
+          580,
+          48,
+          -57,
+          1024,
+          624
+        ],
+        [
+          0.21,
+          1041,
+          500
+        ]
+      ]
+    },
+    {
+      "observed": 36,
+      "frame": 1439,
+      "sha256": "a6ab1069905fe838483fc08b6386fd4cb5d2e8c488ef3ed73cf4b14c472a3b09",
+      "kept": null,
+      "commands": [
+        [
+          0.12,
+          272,
+          226
+        ]
+      ]
+    },
+    {
+      "observed": 37,
+      "frame": 1450,
+      "sha256": "c91b36515191353bf01220fea202317dbf33bc0e7266a3d66bad48f24c07600a",
+      "kept": "037.jpg",
+      "commands": [
+        [
+          0.15,
+          910,
+          535
+        ]
+      ]
+    },
+    {
+      "observed": 38,
+      "frame": 1463,
+      "sha256": "61e01e2ad8a313cbe5d462dedca3cc79422bc09ccd1f2a7568568be0d8549ea0",
+      "kept": "038.jpg",
+      "commands": [
+        [
+          0.11,
+          439,
+          473
+        ]
+      ]
+    },
+    {
+      "observed": 39,
+      "frame": 1474,
+      "sha256": "07daa1894cd4c10ef8bbe16bdfbe64994933fe9d83d512e7a904778d0db8223b",
+      "kept": null,
+      "commands": [
+        [
+          0.1,
+          631,
+          64
+        ]
+      ]
+    },
+    {
+      "observed": 40,
+      "frame": 1484,
+      "sha256": "c66842d96d4a806abeffb9e8a1a0dcb886d73fa601e21de980c794b5d1bae041",
+      "kept": null,
+      "commands": [
+        [
+          0.1,
+          1086,
+          645
+        ],
+        [
+          0.1,
+          119,
+          132
+        ],
+        [
+          0.1,
+          640,
+          586
+        ],
+        [
+          0.1,
+          836,
+          454
+        ]
+      ]
+    },
+    {
+      "observed": 41,
+      "frame": 1524,
+      "sha256": "f5ec471db8978e289ac2161b6392f299f87690afceda7e3b1a7f41beee517d76",
+      "kept": null,
+      "commands": [
+        [
+          0.27,
+          154,
+          580,
+          74,
+          1,
+          1028,
+          621
+        ],
+        [
+          4,
+          154,
+          580,
+          74,
+          1
+        ]
+      ]
+    },
+    {
+      "observed": 42,
+      "frame": 1788,
+      "sha256": "3ef75742b6add3ca6dd6b4af41b3c8761d0a0f4f7975779a2ee52c06047ce81d",
+      "kept": null,
+      "commands": [
+        [
+          0.1,
+          848,
+          638
+        ]
+      ]
+    },
+    {
+      "observed": 43,
+      "frame": 1798,
+      "sha256": "f0d0ee721df39dbb7018f7a3c180b0d76100f52833c9c7bd5758fd13d06752ce",
+      "kept": null,
+      "commands": [
+        [
+          0.11,
+          374,
+          418
+        ]
+      ]
+    },
+    {
+      "observed": 44,
+      "frame": 1809,
+      "sha256": "d7f925d22cd3eea3cb360c06d1d30e8d879d37f32f608e6e21d6134455d2b858",
+      "kept": null,
+      "commands": [
+        [
+          3.05,
+          154,
+          580,
+          75,
+          0,
+          1028,
+          626
+        ],
+        [
+          3.46,
+          154,
+          580,
+          75,
+          0,
+          1028,
+          626
+        ]
+      ]
+    },
+    {
+      "observed": 45,
+      "frame": 2208,
+      "sha256": "2e717541b9e6daac4eea4cd8fcde7b97b52e4056f4ce27173ed9bba4f1ce1204",
+      "kept": null,
+      "commands": [
+        [
+          3.1,
+          154,
+          580,
+          75,
+          0,
+          1028,
+          626
+        ],
+        [
+          3.45,
+          154,
+          580,
+          75,
+          0,
+          1028,
+          626
+        ]
+      ]
+    },
+    {
+      "observed": 46,
+      "frame": 2609,
+      "sha256": "098a11983a56de2cb1bf18cfc80ed40fa06b8af96fc52f3a522da14356f91bd0",
+      "kept": null,
+      "commands": [
+        [
+          2.7,
+          154,
+          580,
+          75,
+          -9,
+          1028,
+          626
+        ]
+      ]
+    },
+    {
+      "observed": 47,
+      "frame": 2775,
+      "sha256": "97b6a816b7ff3cbaa075160950103d0e7dceea4efb2e04b95221fe601c004458",
+      "kept": null,
+      "commands": [
+        [
+          0.64,
+          154,
+          580,
+          0,
+          -75
+        ]
+      ]
+    },
+    {
+      "observed": 48,
+      "frame": 2817,
+      "sha256": "f3badd24ed8515b696fa628e815da9f4bc03aa1cb7b03c1402934e23611af3a4",
+      "kept": null,
+      "commands": [
+        [
+          0.12,
+          856,
+          639
+        ]
+      ]
+    },
+    {
+      "observed": 49,
+      "frame": 2828,
+      "sha256": "36175365f15b3e685970760c4640df4bf6d62287a879f24e6b75ce9cc9f7ad75",
+      "kept": "049.jpg",
+      "commands": [
+        [
+          0.14,
+          445,
+          476
+        ]
+      ]
+    },
+    {
+      "observed": 50,
+      "frame": 2840,
+      "sha256": "79922485dcab9e12c7cd2d6f814a3c9e4027f2f9a0c3f917ca2d011266e9ac46",
+      "kept": null,
+      "commands": [
+        [
+          0.11,
+          635,
+          61
+        ]
+      ]
+    },
+    {
+      "observed": 51,
+      "frame": 2851,
+      "sha256": "96ecc7c11c51ab0aaf65914d2b3eb48b5c7309c8fe4642b65729168c600acff4",
+      "kept": null,
+      "commands": [
+        [
+          0.1,
+          1084,
+          638
+        ],
+        [
+          2.22,
+          154,
+          580,
+          74,
+          -7,
+          1029,
+          623
+        ],
+        [
+          1.7,
+          154,
+          580,
+          0,
+          -75,
+          1029,
+          623
+        ]
+      ]
+    },
+    {
+      "observed": 52,
+      "frame": 3104,
+      "sha256": "332175c204b856cbda191ab580125c16fba0d1ea7681638cb91b253a648b9cc1",
+      "kept": null,
+      "commands": [
+        [
+          2.67,
+          154,
+          580,
+          0,
+          -75,
+          1026,
+          626
+        ]
+      ]
+    },
+    {
+      "observed": 53,
+      "frame": 3268,
+      "sha256": "1cee3f0201cbe922c08d0a0ba2b5980c3044a8f408261adf6c0ef08218be5db0",
+      "kept": null,
+      "commands": [
+        [
+          0.13,
+          856,
+          635
+        ]
+      ]
+    },
+    {
+      "observed": 54,
+      "frame": 3280,
+      "sha256": "2711d2c281e1787595ea087b1abe1d7ae4844851d46b66dc7b79af3c3481a670",
+      "kept": "054.jpg",
+      "commands": [
+        [
+          0.15,
+          902,
+          473
+        ]
+      ]
+    },
+    {
+      "observed": 55,
+      "frame": 3293,
+      "sha256": "8630a0e6ef64ae2bbf9815e4a7228e173ee985df7ad2016111995837f432dde9",
+      "kept": "055.jpg",
+      "commands": [
+        [
+          0.11,
+          1142,
+          48
+        ]
+      ]
+    },
+    {
+      "observed": 56,
+      "frame": 3304,
+      "sha256": "63c36445787affe2e6d70f69872d06b645360e9677460604ded037e9332e63bd",
+      "kept": "056.jpg",
+      "commands": [
+        [
+          0.12,
+          1024,
+          124
+        ],
+        [
+          0.12,
+          271,
+          225
+        ]
+      ]
+    },
+    {
+      "observed": 57,
+      "frame": 3326,
+      "sha256": "3ab7f5faa4f0072ecf2d5971efe6e1f883886819cf557843781bb5edf9a6977b",
+      "kept": null,
+      "commands": [
+        [
+          0.14,
+          903,
+          536
+        ]
+      ]
+    },
+    {
+      "observed": 58,
+      "frame": 3338,
+      "sha256": "975d402f7bb2312ec2960e5e313ded5edc63be6c92f3e428a21206d2fac73db0",
+      "kept": "058.jpg",
+      "commands": []
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+Island lian 54 stock/stamina cases, suggested routes=480
+PASS lian every suggestion satisfies tools, limits, resources and goal check
+PASS lian fresh shore dispatch
+PASS lian empty hands and no stamina require rest then harvest before sale
+PASS lian paid rest offsets one wage and cannot be advertised as net income
+PASS lian preserved tools and full validation snapshot
+Island wan 54 stock/stamina cases, suggested routes=482
+PASS wan every suggestion satisfies tools, limits, resources and goal check
+PASS wan fresh shore dispatch
+PASS wan empty hands and no stamina require rest then harvest before sale
+PASS wan paid rest offsets one wage and cannot be advertised as net income
+PASS wan preserved tools and full validation snapshot
+Island xiu 54 stock/stamina cases, suggested routes=482
+PASS xiu every suggestion satisfies tools, limits, resources and goal check
+PASS xiu fresh shore dispatch
+PASS xiu empty hands and no stamina require rest then harvest before sale
+PASS xiu paid rest offsets one wage and cannot be advertised as net income
+PASS xiu preserved tools and full validation snapshot
+Island yan 54 stock/stamina cases, suggested routes=482
+PASS yan every suggestion satisfies tools, limits, resources and goal check
+PASS yan fresh shore dispatch
+PASS yan empty hands and no stamina require rest then harvest before sale
+PASS yan paid rest offsets one wage and cannot be advertised as net income
+PASS yan preserved tools and full validation snapshot
+PASS dispatch fresh plan with an empty pack and no stamina
+PASS sample includes a feasible sale route
+PASS validated example enters the real NPC scheduler exactly once
+PASS acceptance cannot mint salt, income or a completed goal
+PASS reload preserves the pending physical trip
+Field lian invalid_action / insufficient_resources / model HTTP=200 transport=0
+PASS lian classified insufficient_resources
+PASS lian rejected action never applied, no repeat or unverified refund
+PASS safe outcome has no prompt, URL, model text or key
+Field wan invalid_action / goal_step_mismatch / model HTTP=200 transport=0
+PASS wan classified goal_step_mismatch
+PASS wan rejected action never applied, no repeat or unverified refund
+PASS safe outcome has no prompt, URL, model text or key
+Field wan invalid_action / unreachable / model HTTP=200 transport=0
+PASS wan classified unreachable
+PASS wan rejected action never applied, no repeat or unverified refund
+PASS safe outcome has no prompt, URL, model text or key
+Field wan model_format / unreachable / model HTTP=200 transport=0
+PASS wan classified unreachable
+PASS wan rejected action never applied, no repeat or unverified refund
+PASS safe outcome has no prompt, URL, model text or key
+Field xiu facts_changed / state_changed / local HTTP=200 transport=0
+PASS xiu classified state_changed
+PASS xiu rejected action never applied, no repeat or unverified refund
+PASS safe outcome has no prompt, URL, model text or key
+Field xiu model_format / protocol / model HTTP=200 transport=0
+PASS xiu classified protocol
+PASS xiu rejected action never applied, no repeat or unverified refund
+PASS safe outcome has no prompt, URL, model text or key
+Field lian timeout / timeout / transport HTTP=0 transport=-1
+PASS lian classified timeout
+PASS lian rejected action never applied, no repeat or unverified refund
+PASS safe outcome has no prompt, URL, model text or key
+PASS two active chats and one unsent follow-up
+PASS transport timeout distinct from provider HTTP
+PASS peer receipt settles once and does not resume a frozen connection
+PASS first cooldown blocks immediate manual restore and does not call a model
+PASS late reply ignored, durable debit and lock survive restart
+PASS bounded manual cooldown 6 seconds
+PASS bounded manual cooldown 12 seconds
+PASS bounded manual cooldown 24 seconds
+PASS bounded manual cooldown 48 seconds
+PASS bounded manual cooldown 60 seconds
+PASS bounded manual cooldown 60 seconds
+PASS rate fixture dispatched
+PASS HTTP 429 was a provider response, not a transfer failure
+PASS both lanes honor numeric Retry-After beyond the default 30 seconds
+PASS mode change, probe and restore cannot bypass cooldown
+PASS gateway HTTP 502 isolated from upstream_rate
+PASS gateway HTTP 502 isolated from upstream_http
+PASS gateway HTTP 502 isolated from upstream_network
+PASS background cancels, removes unsent text and keeps interrupted debit
+PASS return from background cannot send a paid retry
+PASS double tapping Restore or Test during a handshake does not replace it or bill
+PASS background closes TLS and resume stays local
+PASS offline disconnect cancels the socket and retains saved settings
+PASS Forget removes saved settings and cancels recovery
+PASS expired TLS probe is closed with no POST, conservative lock and cooldown
+AI574 checks=71 failures=0

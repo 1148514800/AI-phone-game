@@ -1,0 +1,2 @@
+PASS direct and gateway inquiry prompts match, with_player = True
+PASS direct and gateway inquiry prompts match, with_player = False

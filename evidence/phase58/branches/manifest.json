@@ -1,0 +1,42 @@
+{
+  "game_revision": "8c61e45973f29763ea2f30eee901047fb1b7de9f",
+  "engine": "Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org",
+  "provider": "none",
+  "dt": 0.1,
+  "sha256": {
+    "tools/branches58.gd": "1588c4ecdba814cd1dd3b1b13524a96c35aa9d268c0362df9cf71f23a8e14e7c",
+    "evidence/phase575/offline/snapshot/000000002752.sav": "5bff6e0e7aadc4724c25164007756487ef3e06401170569f0a49657462fd3236",
+    "game/currents58.gd": "dd1072c3d9fbceff31c6eff6dd68d9e444405766dc78a3c91e072293534b54f3",
+    "game/current_ui58.gd": "9b7533b41928b09a2d14d7217ecca350e3cb3427b4a53e482c3349d8e030ea39",
+    "game/expedition.gd": "baa018d3ae8b95b5c1f4015ef25403352953ac7bfada4bf858927cfe4fed00e6",
+    "game/vault.gd": "65dae01dc0d9286df1a8020b34f80192a1df794e8efd1c54e8fc5d4847653434",
+    "game/guild.gd": "1a19b2fbcaabaecd05e73184452890cad10d55b6b925c0831ae9b2f30fe011af",
+    "game/society.gd": "fe7fc710c67a423629dbd81f0118e1d5a2f5b02ce7ae0842627f379fddb38909",
+    "game/supply.gd": "49418303cb0145d4658295b9a13876b8af75b013d9212d9ab6d1b751f1dab127",
+    "game/vocation.gd": "8a964e4842a8d5fe04c79e14c33db52d059a5acf91bf7205df1c6fb4c664523d",
+    "game/life41.gd": "626fe9f22e14cf8bef2c045c9c0804f6e3101ff1647f63897bfd1e3279c49b4b",
+    "game/purpose58.gd": "03cceb3c1081d0cff933e2e211df9eb6c73b0f51f001c35679b92ba92400b333",
+    "game/social55.gd": "f5f92f23cc9f3b270d624bb297507007ffcae1427c2ce122d633703cbfce76ae"
+  },
+  "record_counts": {
+    "INPUT": 1,
+    "PRESSURE": 3,
+    "ROOT": 3,
+    "SEARCH": 1,
+    "LOCAL": 3,
+    "REPLAN": 3,
+    "EXPIRY": 3,
+    "BRANCH": 9,
+    "SOLUTION": 8,
+    "SUMMARY": 1
+  },
+  "summary": {
+    "tag": "SUMMARY",
+    "checks": 772,
+    "cold_reads": 63,
+    "copies": 33,
+    "decisions": "synthetic options + engine",
+    "failed": 0,
+    "provider": "none"
+  }
+}

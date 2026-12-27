@@ -1,0 +1,53 @@
+PASS fresh world, registered people, all encounters
+PASS both buyers walk to Tao and pay from private wallets
+PASS mutual agreement at west road
+PASS in-progress team and next step restored
+PASS two distinct harvests at the actual site
+PASS real enemy defeated away from idle player
+PASS shared harvest creates mutual trust
+PASS off-screen return and delivery without player input
+PASS stone gatherer earned improved gear
+PASS real well trip, cooking and trade
+PASS remote seed has not been granted in advance
+PASS identity, relations, equipment, experience and individual inventory survive reload
+PASS Xia independently verifies pipe, personal knowledge does not overwrite player
+PASS face-to-face relay to innkeeper
+shi trips=4 xp=12 known=["forage", "east_cache", "book_reed"] bag=["root", "wild_1", "wild_0"] trust={ "tao": 1, "mi": 2, "smith": 1 }
+PASS sustained simulation shi
+mi trips=4 xp=8 known=["forage", "east_wax", "book_reed"] bag=["water"] trust={ "tao": 1, "shi": 2, "smith": 1, "player": 0 }
+PASS sustained simulation mi
+wu trips=3 xp=10 known=["seed", "study_bolt", "research_gale"] bag=["ore3", "ore4", "ore9", "ore13", "ore12", "seed"] trust={ "tao": 1, "tutor": 1, "xia": 1 }
+PASS sustained simulation wu
+xia trips=3 xp=13 known=["pipe", "research_spike", "east_vault"] bag=["ore0", "ore1", "ore2", "ore15", "ore14", "wild_2", "wild_5", "east_vault"] trust={ "tao": 0, "wu": 1 }
+PASS sustained simulation xia
+tao trips=4 xp=10 known=["pipe", "watch", "east_inn", "book_reed"] bag=[] trust={ "shi": 1, "mi": 1, "wu": 0, "xia": 1, "smith": 1, "player": 0, "yan": 2, "lian": 1 }
+PASS sustained simulation tao
+xiu trips=1 xp=7 known=["east_cache"] bag=[] trust={ &"player": 0, "lian": 4, "yan": 9, "wan": 0, "smith": 1 }
+PASS sustained simulation xiu
+lian trips=1 xp=7 known=["east_inn"] bag=[] trust={ &"player": 0, "xiu": 7, "yan": 0, "wan": 0, "smith": 1, "tao": 1 }
+PASS sustained simulation lian
+yan trips=1 xp=7 known=["east_pump"] bag=[] trust={ &"player": 0, "xiu": 8, "lian": 0, "wan": 5, "tao": 2, "smith": 1 }
+PASS sustained simulation yan
+wan trips=1 xp=6 known=["east_pump"] bag=[] trust={ &"player": 0, "xiu": 0, "lian": 0, "yan": 8, "smith": 1 }
+PASS sustained simulation wan
+PASS currency and medicine balance across repeated journeys
+PASS Wu actually reached the seed before the player
+PASS remote trade prevented
+PASS seed trade transfers single copy
+PASS share seed with Mi, gain persistent frost charm
+PASS important old exchange still retrieved after 42 ordinary memories
+PASS opening a bridge creates an autonomous inspection route
+PASS seed seeker already on his way
+PASS player first discovery persists, no duplicate flower
+PASS rival switches to another real harvest
+PASS field offer originally eligible
+PASS depleted site invalidates late decision
+PASS independent refusal saved
+PASS refusal held across reload
+PASS replans only after refusal expires
+FAIL standalone v1.1 schema fixture without new arrays
+FAIL migration preserves old rewards and adds unique encounters once
+PASS malformed plan cannot replace working generation
+FAIL invalid chapter transaction rejected
+PASS reopen without doubling new world content
+GUILD pass=40 fail=3

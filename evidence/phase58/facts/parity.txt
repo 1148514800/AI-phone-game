@@ -1,0 +1,40 @@
+--- parity ---
+PASS 1 chat choices 7
+PASS 2 chat choices 2
+PASS 3 chat choices 2
+PASS 4 chat choices 2
+PASS 5 chat choices 7
+PASS 6 chat choices 7
+PASS 7 chat choices 7
+PASS 8 chat choices 4
+PASS 9 field choices 5
+PASS 10 field choices 3
+PASS 11 field choices 3
+PASS 12 field choices 3
+FACTS58_PARITY cases=12 direct_gateway_mismatches=0 provider_calls=0
+
+--- promptOld ---
+Phase 5.7.2 | Offline prompt and response comparison
+Run from the repository root with gateway/requirements.txt installed.
+python -B tools/prompt_compare572.py --write-report
+Use --godot PATH to override Godot discovery.
+Python 3.13.13 | Godot 4.5.1-stable (official)
+Reference gateway/app.py messages and parse_choice | Candidate game/direct_prompt.gd build and parse
+Compared message roles and prose verbatim, decoded embedded JSON, sorted object keys, and normalized equal numbers.
+PASS 24 prompt pairs | phase53/54 snapshots 16 | additional contexts 8
+PASS 1198 replies | proposals and field mutations 293 | clue pairs 900 | scene facts 5
+Reference outcomes | accepted 588 | model_action 4 | model_format 259 | model_text 347
+Mismatches 0 | Network calls 0
+SHA-256 of matching normalized results with case labels 1ef463cd776be6abe0a2bdba1e6413470216b281b715d9a8bf975451b1f71fff
+
+--- placeParity ---
+PASS 溪谷 0 无记录
+PASS 溪谷 1 无记录
+PASS 溪谷 2 逆游的银鱼
+PASS 鸣铃林 0 无记录
+PASS 鸣铃林 1 无记录
+PASS 鸣铃林 2 林中无声钟
+PASS 白帆渡 0 无记录
+PASS 白帆渡 1 无记录
+PASS 白帆渡 2 浮灯归巢
+SCOPED_CHAT cases=9 direct/gateway mismatches=0 provider_calls=0

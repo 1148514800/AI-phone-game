@@ -1,0 +1,162 @@
+{
+  "last_ms": 1210441,
+  "replies": 14,
+  "last_usage": {
+    "calls": 81,
+    "completion": 2100,
+    "prompt": 101863,
+    "spent": 110599,
+    "uncertain": 1
+  },
+  "requests_by_person": {
+    "lian": 2,
+    "wu": 2,
+    "shi": 3,
+    "xia": 1,
+    "mi": 2,
+    "wan": 1,
+    "tao": 3
+  },
+  "reason": {
+    "ok": 11,
+    "model_format": 1,
+    "facts_changed": 1,
+    "timeout": 1
+  },
+  "latency_ms": {
+    "first": 857,
+    "last": 6342,
+    "min": 720,
+    "max": 6342,
+    "median": 894.0
+  },
+  "field_inputs": 7,
+  "cases_started": 5,
+  "completed_by_method": {
+    "pair": 1,
+    "trace": 3,
+    "spell": 1
+  },
+  "opening_source": {
+    "云端": 3,
+    "本地": 1,
+    "unassigned": 1
+  },
+  "player_participated": 2,
+  "field_outcomes": [
+    {
+      "actors": [
+        "wu",
+        "shi"
+      ],
+      "cause": "季风漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "pair",
+      "n": 1,
+      "offer": "分粮合勘",
+      "origin": "云端",
+      "player": false,
+      "t": 5878.18333333194,
+      "text": "雾中归灯 · 乌澈、石遥在北灯龛合勘，归灯照亮潮路",
+      "v": 1
+    },
+    {
+      "actors": [
+        "mi"
+      ],
+      "cause": "药圃余2株，柜台余1株 · 灌渠结霜",
+      "k": "dew",
+      "method": "trace",
+      "n": 2,
+      "offer": "依痕迹应变",
+      "origin": "云端",
+      "player": false,
+      "t": 6071.76666666246,
+      "text": "白霜药圃 · 弥朔在逆泉眼开东闸，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "铁铺新收10块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "trace",
+      "n": 3,
+      "offer": "结伴分工",
+      "origin": "云端",
+      "player": true,
+      "t": 6263.24999999301,
+      "text": "倒响风脉 · 旅人在蜜蜡巢敲两拍，风墙挡住飞刺",
+      "v": 0
+    },
+    {
+      "actors": [
+        "tao"
+      ],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "k": "dew",
+      "method": "trace",
+      "n": 4,
+      "offer": "依痕迹应变",
+      "origin": "本地",
+      "player": false,
+      "t": 6469.99999999,
+      "text": "白霜药圃 · 陶茵在逆泉眼开东闸，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "海雾漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "spell",
+      "n": 5,
+      "offer": "",
+      "origin": "",
+      "player": true,
+      "t": 6652.53333332067,
+      "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+      "v": 0
+    }
+  ],
+  "turns": [
+    {
+      "question": "还记得我们在溪谷一起研究过什么吗？只说亲历，不记得就直说。",
+      "reply": {
+        "actor": "xia",
+        "choice": "talk",
+        "detail": "ok",
+        "http": 200,
+        "id": "4b78b1da52a2b91e59e3e3fd",
+        "kind": "chat",
+        "latency_ms": 780,
+        "layer": "local",
+        "mode": "cloud",
+        "provider_http": 200,
+        "reason": "ok",
+        "say": "记得，在溪谷与你共研逆游银鱼并抄下术理。",
+        "survey": false,
+        "transport": 0,
+        "wall_ms": 121413
+      }
+    },
+    {
+      "question": "采药那条路好走吗？",
+      "reply": {
+        "actor": "shi",
+        "choice": "talk",
+        "detail": "ok",
+        "http": 200,
+        "id": "f302aa1a2c389f2b5140fbf3",
+        "kind": "chat",
+        "latency_ms": 720,
+        "layer": "local",
+        "mode": "cloud",
+        "provider_http": 200,
+        "reason": "ok",
+        "say": "东行山道视野安全，采药路还没探明。",
+        "survey": false,
+        "transport": 0,
+        "wall_ms": 724627
+      }
+    }
+  ]
+}

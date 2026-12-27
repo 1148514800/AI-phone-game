@@ -1,0 +1,12 @@
+PASS reject schema 1 with 5.8 expedition data
+PASS write schema 1 test snapshot
+PASS legacy save migrates, identity and inventory retained
+PASS slot two starts clean
+PASS relaunch selected slot while paused
+PASS return to original without overwriting
+PASS lifecycle pause clears input
+PASS direct field interaction selects correct traveller
+PASS joining tracked traveller restores story guidance
+PASS short swipe entirely between frames moves player once
+PASS pause clears queued swipe
+SLOT failures=0

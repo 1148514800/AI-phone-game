@@ -1,0 +1,39 @@
+--- 772281d — prechange ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS mock capture
+INPUT xia 6047 还记得我们在溪谷一起研究过什么吗？只说亲历，不记得就直说。
+PASS mock capture
+INPUT wu 8351 你在溪谷调查时亲眼见过哪两处痕迹？不确定就直说。
+PASS mock capture
+INPUT wu 8216 白帆渡和鸣铃林各看见了什么？
+PASS mock capture
+INPUT tao 9012 你还缺物资吗？
+PASS mock capture
+INPUT xia 5781 我们上次一起做过什么？
+PASS mock capture
+INPUT xia 5576 修复分流器是你亲眼见到还是听说的？
+PASS mock capture
+INPUT xia 5723 能帮我去开绞盘吗？
+PASS mock capture
+INPUT xiu 6861 你在白帆渡亲眼见过哪些痕迹？
+
+--- Phase 5.8 — candidate ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS mock capture
+INPUT xia 1606 还记得我们在溪谷一起研究过什么吗？只说亲历，不记得就直说。
+PASS mock capture
+INPUT wu 1269 你在溪谷调查时亲眼见过哪两处痕迹？不确定就直说。
+PASS mock capture
+INPUT wu 1335 白帆渡和鸣铃林各看见了什么？
+PASS mock capture
+INPUT tao 1286 你还缺物资吗？
+PASS mock capture
+INPUT xia 1581 我们上次一起做过什么？
+PASS mock capture
+INPUT xia 1455 修复分流器是你亲眼见到还是听说的？
+PASS mock capture
+INPUT xia 5896 能帮我去开绞盘吗？
+PASS mock capture
+INPUT xiu 1377 你在白帆渡亲眼见过哪些痕迹？

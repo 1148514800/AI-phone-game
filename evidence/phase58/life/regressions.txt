@@ -1,0 +1,11 @@
+life41_test  PASS life41 checks=33 errors=0  pass_lines=34
+guild_test  GUILD pass=43 fail=0  pass_lines=43
+vocation40_test  VOCATION40 pass=69 fail=0  pass_lines=69
+social55_test  SOCIAL55 failures=0  pass_lines=50
+society40_test  PASS society40 checks=53 errors=0  pass_lines=54
+supply40_test  SUPPLY40 checks=37 failed=0  pass_lines=37
+memory575  MEMORY575 failures=0 provider=none  pass_lines=58
+route_contrast575  CONTRAST575 failures=0  pass_lines=26
+world_supply575  SUPPLY575 checks=11 failures=0  pass_lines=0
+world_edges575  EDGES checks=133 failures=0  pass_lines=0
+life58_cases  CASES pass=192 fail=0  pass_lines=0

@@ -1,0 +1,154 @@
+{
+  "base58": {
+    "start_clock": 0,
+    "end_clock": 28800,
+    "total_checks": 5760,
+    "tao_work_reviews": 145,
+    "tao_job_switches": 93,
+    "new_epochs": {
+      "lian": 32,
+      "mi": 40,
+      "shi": 14,
+      "tao": 94,
+      "wan": 28,
+      "wu": 13,
+      "xia": 44,
+      "xiu": 15,
+      "yan": 68
+    },
+    "tao_trips": 272,
+    "tao_orders": 240,
+    "herbs": 6,
+    "shelf": 0,
+    "clinic": {},
+    "money": 2622,
+    "shell": 2416
+  },
+  "old58": {
+    "start_clock": 28800,
+    "end_clock": 36000,
+    "total_checks": 1440,
+    "tao_work_reviews": 36,
+    "tao_job_switches": 23,
+    "new_epochs": {
+      "lian": 11,
+      "mi": 10,
+      "shi": 0,
+      "tao": 24,
+      "wan": 12,
+      "wu": 0,
+      "xia": 16,
+      "xiu": 4,
+      "yan": 20
+    },
+    "tao_trips": 68,
+    "tao_orders": 56,
+    "herbs": 192,
+    "shelf": 0,
+    "clinic": {},
+    "money": 2622,
+    "shell": 2416
+  },
+  "resolve58": {
+    "start_clock": 0,
+    "end_clock": 28800,
+    "total_checks": 5760,
+    "tao_work_reviews": 136,
+    "tao_job_switches": 36,
+    "new_epochs": {
+      "lian": 1,
+      "mi": 1,
+      "shi": 1,
+      "tao": 2,
+      "wan": 3,
+      "wu": 1,
+      "xia": 1,
+      "xiu": 2,
+      "yan": 2
+    },
+    "tao_trips": 265,
+    "tao_orders": 222,
+    "herbs": 5,
+    "shelf": 0,
+    "clinic": {},
+    "money": 2622,
+    "shell": 2416
+  },
+  "new58": {
+    "start_clock": 0,
+    "end_clock": 28800,
+    "total_checks": 5760,
+    "tao_work_reviews": 138,
+    "tao_job_switches": 34,
+    "new_epochs": {
+      "lian": 1,
+      "mi": 1,
+      "shi": 1,
+      "tao": 2,
+      "wan": 3,
+      "wu": 0,
+      "xia": 1,
+      "xiu": 2,
+      "yan": 1
+    },
+    "tao_trips": 263,
+    "tao_orders": 231,
+    "herbs": 3,
+    "shelf": 0,
+    "clinic": {
+      "aid": 64,
+      "bought": 196,
+      "last": 785,
+      "mixed": 2,
+      "sellers": {
+        "lian": 17,
+        "mi": 43,
+        "shi": 47,
+        "xiu": 48,
+        "yan": 41
+      },
+      "workers": 130
+    },
+    "money": 2622,
+    "shell": 2416
+  },
+  "newold58": {
+    "start_clock": 28800,
+    "end_clock": 57600,
+    "total_checks": 5760,
+    "tao_work_reviews": 139,
+    "tao_job_switches": 50,
+    "new_epochs": {
+      "lian": 0,
+      "mi": 0,
+      "shi": 0,
+      "tao": 1,
+      "wan": 0,
+      "wu": 0,
+      "xia": 1,
+      "xiu": 0,
+      "yan": 0
+    },
+    "tao_trips": 274,
+    "tao_orders": 226,
+    "herbs": 0,
+    "shelf": 1,
+    "clinic": {
+      "aid": 101,
+      "bought": 316,
+      "last": 1596,
+      "mixed": 2,
+      "sellers": {
+        "lian": 6,
+        "mi": 86,
+        "shi": 91,
+        "wan": 8,
+        "xiu": 80,
+        "yan": 45
+      },
+      "workers": 212
+    },
+    "money": 2622,
+    "shell": 2416
+  }
+}

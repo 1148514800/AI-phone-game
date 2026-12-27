@@ -1,0 +1,346 @@
+{
+  "build": "c8a0dda",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 60,
+  "initial": [
+    0.3
+  ],
+  "groups": {
+    "new": {
+      "original": "../new/trace.json",
+      "original_sha256": "4a9ba5516184cc743e01f0b1c08c8939c657396e6bc160d723b2fd7bf7945625",
+      "commands_matched": 73,
+      "trace": [
+        {
+          "observed": 0,
+          "sha256": "596b8022c17b8819eb7e2ea62877cb2f2e1dfbfd3480f65b69aad85e08a59b81",
+          "commands_slice": [
+            0,
+            23
+          ]
+        },
+        {
+          "observed": 1,
+          "sha256": "ff7dac9712f3d66f4a052a0646e586dc8f1b2ff24f5342b8f075e092541422a5",
+          "commands_slice": [
+            23,
+            27
+          ]
+        },
+        {
+          "observed": 2,
+          "sha256": "7353e6492618f38b551e7fbd9cbc06804236d6060b7ae03c9ec7c19a85da866c",
+          "commands_slice": [
+            27,
+            36
+          ]
+        },
+        {
+          "observed": 3,
+          "sha256": "2ca727919e52d76effd1de8a3b8b2596cad9a753d11718177760eff763b6b657",
+          "kept": "new-003.jpg",
+          "commands_slice": [
+            36,
+            38
+          ]
+        },
+        {
+          "observed": 4,
+          "sha256": "a0bd7245035d1894d913dbefe98d6ad7c1339868f77ed63c87a375c4a85ad4c8",
+          "kept": "new-004.jpg",
+          "commands_slice": [
+            38,
+            39
+          ]
+        },
+        {
+          "observed": 5,
+          "sha256": "8cfa89ed0c798e004d4c9f7fe5d332312a9c60bd79d5e3fb33f2495f51c9193a",
+          "commands_slice": [
+            39,
+            54
+          ]
+        },
+        {
+          "observed": 6,
+          "sha256": "7d79119dad091c3fa60fd3380d0692b479bd030b18f206142ea7daf5e517422a",
+          "commands_slice": [
+            54,
+            64
+          ]
+        },
+        {
+          "observed": 7,
+          "sha256": "a145c90d321b21e649fba965d4ea3b37175a19931ea91bdb1fb743c9d76d6a9d",
+          "commands_slice": [
+            64,
+            73
+          ]
+        },
+        {
+          "observed": 8,
+          "sha256": "95beac4ac7d07b6ded0525006848ea862146739f6c27f11907e0ca077baa244c",
+          "after_replay": []
+        }
+      ]
+    },
+    "late": {
+      "original": "../late/trace.json",
+      "original_sha256": "639a6a5d24119c482a6b3930264ac12a91f6863fe5721b1a647d70debf7e02a9",
+      "commands_matched": 91,
+      "trace": [
+        {
+          "observed": 0,
+          "sha256": "d6b09070ab0fad324a029a687ac615a10370bcef41760055e32c291c6905e755",
+          "commands_slice": [
+            0,
+            1
+          ]
+        },
+        {
+          "observed": 1,
+          "sha256": "d2fffb06bde7dec7f713e028ddfb3b780ad6cf06e7ef278c63be34833862be33",
+          "kept": "late-001.jpg",
+          "commands_slice": [
+            1,
+            2
+          ]
+        },
+        {
+          "observed": 2,
+          "sha256": "3243e632c3e7e9bba98d91beccd1e04f650f132d06457031b717f4edba9d72b0",
+          "commands_slice": [
+            2,
+            13
+          ]
+        },
+        {
+          "observed": 3,
+          "sha256": "67c990d0fb0aaa7dec25657cbede89860c853d35d737b8497d641f2f76b39807",
+          "commands_slice": [
+            13,
+            22
+          ]
+        },
+        {
+          "observed": 4,
+          "sha256": "d5ad5ce9309590b42027c9635903d51541989aa28d3a050848a0528e5bf096c7",
+          "commands_slice": [
+            22,
+            25
+          ]
+        },
+        {
+          "observed": 5,
+          "sha256": "5efe7645fc3a3629efa962b93a2e25f8417dc409a48d990cfcfd3494cbd3c4e6",
+          "kept": "late-005.jpg",
+          "commands_slice": [
+            25,
+            34
+          ]
+        },
+        {
+          "observed": 6,
+          "sha256": "7a8b68ce33f243983635645b59673bd10f40eb6f7dfac7a93ee6fa3fab187b9f",
+          "commands_slice": [
+            34,
+            36
+          ]
+        },
+        {
+          "observed": 7,
+          "sha256": "d16038100b0ac5d93105d7488f1afbc42a7927408aada761b8c62e15e50586df",
+          "commands_slice": [
+            36,
+            50
+          ]
+        },
+        {
+          "observed": 8,
+          "sha256": "71a9f1b477b0d0e36b2f7728fc1f31aa22ac63c9a86c23588b10a433230534d8",
+          "commands_slice": [
+            50,
+            62
+          ]
+        },
+        {
+          "observed": 9,
+          "sha256": "61e01e2ad8a313cbe5d462dedca3cc79422bc09ccd1f2a7568568be0d8549ea0",
+          "commands_slice": [
+            62,
+            74
+          ]
+        },
+        {
+          "observed": 10,
+          "sha256": "4b9bd7d9a9dba7c044c175b948581a1807e9ab0f8823160abfcecea8e3209887",
+          "commands_slice": [
+            74,
+            86
+          ]
+        },
+        {
+          "observed": 11,
+          "sha256": "2711d2c281e1787595ea087b1abe1d7ae4844851d46b66dc7b79af3c3481a670",
+          "commands_slice": [
+            86,
+            87
+          ]
+        },
+        {
+          "observed": 12,
+          "sha256": "84712a7e7b8a0195efe9637150c0f67c2db9982c3ebfe3338acbddcaefcaf08d",
+          "commands_slice": [
+            87,
+            88
+          ]
+        },
+        {
+          "observed": 13,
+          "sha256": "05f3f9f924f03abdb671a475fbbf7f46f64378258ce76f0057228b2e1877210e",
+          "commands_slice": [
+            88,
+            91
+          ]
+        },
+        {
+          "observed": 14,
+          "sha256": "975d402f7bb2312ec2960e5e313ded5edc63be6c92f3e428a21206d2fac73db0",
+          "after_replay": [
+            [
+              0.1,
+              1021,
+              244
+            ],
+            [
+              0.1,
+              1132,
+              56
+            ],
+            [
+              0.1,
+              638,
+              581
+            ]
+          ]
+        },
+        {
+          "observed": 15,
+          "sha256": "b129ac43f4ed969809d9d8b4c9b801e58bf16e3a070d502f265138e442baf779",
+          "after_replay": [
+            [
+              0.1,
+              1023,
+              243
+            ],
+            [
+              0.1,
+              1132,
+              56
+            ]
+          ]
+        },
+        {
+          "observed": 16,
+          "sha256": "e52d733b8d4c6b3b8fda79e5977c51d9fc8db6cb1f042871ef95a6209c92d4f1",
+          "kept": "late-016.jpg",
+          "after_replay": [
+            [
+              0.1,
+              638,
+              581
+            ]
+          ]
+        },
+        {
+          "observed": 17,
+          "sha256": "b628a9619029ec37c44b0b3497ab4c050a254b52c428f092b212274c26d27266",
+          "after_replay": [
+            [
+              0.1,
+              1022,
+              245
+            ],
+            [
+              0.1,
+              126,
+              124
+            ],
+            [
+              0.1,
+              639,
+              579
+            ],
+            [
+              0.1,
+              835,
+              464
+            ],
+            [
+              1.23,
+              154,
+              580,
+              -67,
+              -30
+            ],
+            [
+              0.95
+            ]
+          ]
+        },
+        {
+          "observed": 18,
+          "sha256": "a0c08c9860bff722fecfd4d3905a8c14646933ae4fc1e1199c70986c64ef6a35",
+          "after_replay": [
+            [
+              0.1,
+              850,
+              630
+            ]
+          ]
+        },
+        {
+          "observed": 19,
+          "sha256": "d041196a9ab1c1e6308eb6f909ca7ae58c785984f1788e534b397c64e601df16",
+          "after_replay": [
+            [
+              0.1,
+              1022,
+              184
+            ],
+            [
+              0.1,
+              123,
+              126
+            ],
+            [
+              0.1,
+              380,
+              576
+            ]
+          ]
+        },
+        {
+          "observed": 20,
+          "sha256": "1a99d85a8952cb6181fd296c806d4abc002f848c07edf9741586276f231c815a",
+          "kept": "late-020.jpg",
+          "after_replay": [
+            [
+              0.11,
+              440,
+              457
+            ]
+          ]
+        },
+        {
+          "observed": 21,
+          "sha256": "e305a5705b8a51553614fffb70b06955a0d5e52f71636d60c134f91bba094f79",
+          "after_replay": []
+        }
+      ]
+    }
+  }
+}

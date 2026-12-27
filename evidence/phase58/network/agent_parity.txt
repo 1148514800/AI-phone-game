@@ -1,0 +1,5 @@
+AI574 checks=71 failures=0
+PASS all four island prompts match between direct and gateway codecs, including current route examples.
+PASS all four examples pass the gateway route, use the same model messages and yield separate receipts.
+PASS six private provider failures, six duplicate IDs rejected without upstream replay or extra debit.
+PASS gateway exposes only numeric upstream status and allowed Retry-After seconds. No network provider.

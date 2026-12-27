@@ -1,0 +1,107 @@
+{
+ "revision": "c8a0dda901efc33843bb8a1098b07fe2abe4a99c",
+ "baseline_revision": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+ "driver": {
+  "tools/world58.gd": "5de3e93d54ba5b804bca68a32a6cb0d48971804dd38e02b6ab438955d441d1f5",
+  "tools/world58.py": "c69e2b32fd04eab32a3e52dcf02cbe71df54114bb53c4ab3053e3efb97551f6c"
+ },
+ "engine": "Godot 4.5.1.stable.official.f62fdbde1",
+ "method": "sole changed input is MT_SEED58, 16 simulation sessions per seed followed by one cold-read process, 1800 game seconds per simulation session",
+ "mode": "offline --headless, no player input, sequential A B C, 10 Hz",
+ "affinity_logical_0_indexed": "16-27",
+ "raw": {
+  "A.slot/000000012723.sav": {
+   "raw_sha256": "19b6f67e417a58ad4915e4c4b04a6534eebd4094d2f9e2f9a323d46f8f9e85bf",
+   "original_bytes": 42702
+  },
+  "A.summary.json.gz": {
+   "original_bytes": 57663,
+   "raw_sha256": "464538ac7d33b8d15e1c6cb799c5d66c6ad6ad88092c3c16689f39bbd02c622c",
+   "gzip_sha256": "a4f47145828d5703bd7eded07201b470bde1d4cac42330ef750e3a6b95c2a333"
+  },
+  "A.samples.jsonl.gz": {
+   "original_bytes": 317626,
+   "raw_sha256": "f3c4d7f6de6a8090853c119666f9a6e568d39eb7fa907bbba92297a3cba88df8",
+   "gzip_sha256": "b426c1d98c8a0f8a1523e62e44052b27911b2e6cf22822f6b345255273e07406"
+  },
+  "A.baseline-summary.json.gz": {
+   "original_bytes": 57664,
+   "raw_sha256": "edc847729c0938f753c45d35d9b974774d68bb754107faa5ac3a131dfa1b13f0",
+   "gzip_sha256": "0abf3cc03726ab22c28884c5b7939fc4cb3bea83eed2abb30313537ee3110d7e"
+  },
+  "A.baseline-samples.jsonl.gz": {
+   "original_bytes": 317811,
+   "raw_sha256": "c03bb76a65fa783a25113d5458f400698ff857bd96526ff88f59b76564c63bd2",
+   "gzip_sha256": "1f213cb9050b54136ad53358a8e0b48754e5b13e247cb41ccfe2ebfc4e14df1e"
+  },
+  "A.inventory.json.gz": {
+   "original_bytes": 13090,
+   "raw_sha256": "3af54867cc6cbaf419151a9612b20ca6aa8cf705c74d46df649d7951fa4b6fc2",
+   "gzip_sha256": "1ecaf603e68fb6d0961421ca41e55501bc19fe542906be71207f5a7938da85a6"
+  },
+  "B.slot/000000012719.sav": {
+   "raw_sha256": "4a55eaf1472ede12eadf33aee1e7def46de108461fa85d5783f7ac18ccb51944",
+   "original_bytes": 42273
+  },
+  "B.summary.json.gz": {
+   "original_bytes": 57188,
+   "raw_sha256": "4cbbf7e99aa7f66236af7f702246f7fca5e00982e07f9c131c28db18ca2ebba1",
+   "gzip_sha256": "e9502f8beb3b3712f211cc4bab1cf7850deaa0b82a965fa11199f25a3806b566"
+  },
+  "B.samples.jsonl.gz": {
+   "original_bytes": 317991,
+   "raw_sha256": "8bc0a385537c73b89bfab4cb3fdcc47cdab90f4a7ca379c11fe96ac409c4c9e2",
+   "gzip_sha256": "080da82e4dca25541481a2dfed977f7aceac5baf6958096cc09e1ea2d2934bfa"
+  },
+  "B.baseline-summary.json.gz": {
+   "original_bytes": 57192,
+   "raw_sha256": "0a9ad7b5452cd04d7ea2be9faa7c5f25840e4dbc75fc0496583ca6ced1cc3dd9",
+   "gzip_sha256": "4302e0f374633fde24e1613a22facef8c09bd043c7f3156d0a80d001874b2e6f"
+  },
+  "B.baseline-samples.jsonl.gz": {
+   "original_bytes": 318076,
+   "raw_sha256": "888590b95b6f15e1d6f5aecc74d7489c19098eac2f365a864872c2775cd0066a",
+   "gzip_sha256": "cbc3af73f2d7ca86d4ba53cddf81759b4d38984aab230e78a28715dbfc9b270b"
+  },
+  "B.inventory.json.gz": {
+   "original_bytes": 12458,
+   "raw_sha256": "309084d72478f64bb5f55a20fd4c38ea2c9cc4aa509e3eae0f6bbca1cbf421b2",
+   "gzip_sha256": "83c5c4af979fa61835cc1c82bc93b1bd1781c298fb31eb58aa6922bcecea3862"
+  },
+  "C.slot/000000012588.sav": {
+   "raw_sha256": "6d1f4461c05a219fd37b3e3d34c76bf45ba7292b8de2189c9aedb929a79d34ce",
+   "original_bytes": 42355
+  },
+  "C.summary.json.gz": {
+   "original_bytes": 57173,
+   "raw_sha256": "7ecd252e92541d82fec470bb2e42f20d3a80d757ad17ee8eea2a99bfd02e1435",
+   "gzip_sha256": "f2fe7d2c179032b7d380debfc95720614dbe96db457348618d165c9fb6124984"
+  },
+  "C.samples.jsonl.gz": {
+   "original_bytes": 317801,
+   "raw_sha256": "67f8b60ff6d5cb950d2692c9eee54082d020601e6065b7ddc8dda1d57bde44e6",
+   "gzip_sha256": "36531f521cba542c8f616736276df724c0a61bb96e80330bdab579018c2a8ca4"
+  },
+  "C.baseline-summary.json.gz": {
+   "original_bytes": 57171,
+   "raw_sha256": "f8ae7c1e0f4f86a70012362cefbc98efdb87f018d0a31f3309c1b238a3a8075f",
+   "gzip_sha256": "32a29c36bf4515981c47af7574c4967b034fada0f3064d2efb72a1364f9a4d35"
+  },
+  "C.baseline-samples.jsonl.gz": {
+   "original_bytes": 317933,
+   "raw_sha256": "72bcfd6f12d09d161736a7c894793308f21d1b04bcf1353cf80be806a3956195",
+   "gzip_sha256": "6ae52cc666cce96b9c8e1fa460dd4086a0a407c89a8f3d8675ede995a0546437"
+  },
+  "C.inventory.json.gz": {
+   "original_bytes": 12103,
+   "raw_sha256": "09984436de5831f3caaf0a343da3af5c7c28a9b4d59d1277ce86cfd4fd782433",
+   "gzip_sha256": "8fe0e08f58dda26bae30e2b09b64d2fdc104de18c3c34134d698ec330796e1a3"
+  }
+ },
+ "method_totals": {
+  "pair": 95,
+  "spell": 231,
+  "trace": 50
+ },
+ "results_sha256": "92fb20eefbc11716b8674d731ce76bbaf5d2c68d91bc4ff184178d6c0d1e7b6a"
+}

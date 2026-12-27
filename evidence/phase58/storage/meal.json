@@ -1,0 +1,47 @@
+{
+ "driver_sha256": "5ddf496d8893c0a6c8762598ea8f5a8bcbd576f54654d37f6aae53a6c6159fc3",
+ "fixture_sha256": "507adfdac35497a9ccf7a18de5531c0acf994abc7040943cbf4a4ca15594068a",
+ "method": "Isolated offline regression. Historical world, synthetic accepted offer. Set leader to HP 36, two rations, no meal cooldown. One real investigation tick, then require integer 64 HP and exactly one ration on reload. No changes to game source or user files.",
+ "5c0ca9a": {
+  "checks": [
+   "spontaneous investigation with admissible invitation",
+   "selected eligible offer",
+   "offer checkpoint",
+   "failed invitation commit rolled back",
+   "accepted offer after recovery",
+   "reloaded signed mission"
+  ],
+  "errors": [
+   "meal keeps integer HP and consumes one ration",
+   "healed investigator can checkpoint"
+  ],
+  "exit_code": 1,
+  "currents_sha256": "4f01df11bfe8bb2a835ce516bcff7ca335dc10ac86c7629af26cf74fa0ea0ebf"
+ },
+ "8c61e45": {
+  "checks": [
+   "spontaneous investigation with admissible invitation",
+   "selected eligible offer",
+   "offer checkpoint",
+   "failed invitation commit rolled back",
+   "accepted offer after recovery",
+   "reloaded signed mission",
+   "meal keeps integer HP and consumes one ration",
+   "healed investigator can checkpoint",
+   "restored HP, meal cooldown and single debit",
+   "injury invalidates old agreement",
+   "save released team",
+   "no phantom participant after restart",
+   "player can inspect same site",
+   "failed reward commit restored progress",
+   "solo result after interrupted journey",
+   "stale reward button has no effect",
+   "equipment effect persisted",
+   "cooldown and history restored",
+   "restarting cannot refresh equipment effect"
+  ],
+  "errors": [],
+  "exit_code": 0,
+  "currents_sha256": "dd1072c3d9fbceff31c6eff6dd68d9e444405766dc78a3c91e072293534b54f3"
+ }
+}

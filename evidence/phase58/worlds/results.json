@@ -1,0 +1,3413 @@
+{
+ "A": {
+  "seed": "575057505750575057505750",
+  "perf": {
+   "elapsed_process_s": 415.894,
+   "tick": {
+    "steps": 288000,
+    "total_us": 366981019,
+    "mean_ms": 1.2742,
+    "med_of_5m_p95_ms": 1.3945,
+    "med_of_5m_p99_ms": 19.201,
+    "max_of_5m_p99_ms": 30.056,
+    "max_ms": 42.051,
+    "slow_over_16667us": 6990
+   },
+   "write_tick": {
+    "steps": 12696,
+    "total_us": 229985022,
+    "mean_ms": 18.1148,
+    "med_of_5m_p95_ms": 22.765,
+    "med_of_5m_p99_ms": 25.695,
+    "max_of_5m_p99_ms": 41.625,
+    "max_ms": 42.051,
+    "slow_over_16667us": 6990
+   },
+   "write_pct_of_tick_time": 62.67,
+   "slow_without_snapshot": 0,
+   "med_manual_ms": 15.865,
+   "peak_manual_ms": 22.078
+  },
+  "storage": {
+   "automatic_generations": 12706,
+   "automatic_snapshot_bytes": 522908077,
+   "through_8h_seq": 12722,
+   "including_final_read_save": 12723,
+   "extra_in_multi_write_steps": 10,
+   "digests_checked": 16,
+   "digest_last": "62914be79ec30c5137eb36b1e6832ad4a41b338fe61f6afaae639f0de9e0aea7",
+   "changed_on_reload": [],
+   "snapshot_bytes": {
+    "min": 26965,
+    "max": 42683,
+    "first": 26965,
+    "last": 42683
+   },
+   "raw_bytes": {
+    "min": 206740,
+    "max": 351680,
+    "first": 206740,
+    "last": 350000
+   }
+  },
+  "events": {
+   "total": 126,
+   "sites": {
+    "dew": 47,
+    "echo": 47,
+    "wake": 32
+   },
+   "method": {
+    "pair": 35,
+    "spell": 75,
+    "trace": 16
+   },
+   "origin": {
+    "本地": 126
+   },
+   "last_action": {
+    "依痕迹应变": 15,
+    "独自施术": 75,
+    "独自查证": 1,
+    "结伴分工": 35
+   },
+   "distinct_outcomes_ordered": 55,
+   "most_frequent": [
+    {
+     "combination": [
+      "dew",
+      0,
+      "spell",
+      "xia"
+     ],
+     "times": 9
+    },
+    {
+     "combination": [
+      "echo",
+      1,
+      "spell",
+      "wu"
+     ],
+     "times": 6
+    },
+    {
+     "combination": [
+      "echo",
+      1,
+      "spell",
+      "shi"
+     ],
+     "times": 6
+    }
+   ],
+   "actors": {
+    "mi": 30,
+    "shi": 35,
+    "tao": 31,
+    "wu": 28,
+    "xia": 37
+   },
+   "leaders": {
+    "mi": 18,
+    "shi": 30,
+    "tao": 26,
+    "wu": 24,
+    "xia": 28
+   },
+   "partners": {
+    "mi+shi": 4,
+    "mi+tao": 1,
+    "mi+wu": 3,
+    "mi+xia": 1,
+    "shi+mi": 4,
+    "shi+tao": 4,
+    "shi+xia": 5,
+    "tao+mi": 5,
+    "tao+wu": 1,
+    "tao+xia": 3,
+    "wu+mi": 3,
+    "xia+shi": 1
+   },
+   "first_three": [
+    {
+     "actors": [
+      "shi",
+      "mi"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "k": "dew",
+     "method": "pair",
+     "n": 1,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 271.999999999993,
+     "text": "白霜药圃 · 石遥、弥朔在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia",
+      "shi"
+     ],
+     "cause": "铁铺新收12块矿，矿车过林惊起回声",
+     "k": "echo",
+     "method": "pair",
+     "n": 2,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 504.000000000046,
+     "text": "倒响风脉 · 夏芒、石遥在蜜蜡巢合勘，风墙挡住飞刺",
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "k": "dew",
+     "method": "trace",
+     "n": 3,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 734.500000000098,
+     "text": "白霜药圃 · 石遥在西桥药圃开东闸，渠水流回药圃",
+     "v": 0
+    }
+   ],
+   "interval_s": {
+    "min": 196.9,
+    "max": 278.7,
+    "first": 232.0,
+    "last": 215.3
+   },
+   "median_interval_s": 224.3,
+   "variant": {
+    "dew_0": 43,
+    "dew_1": 4,
+    "echo_0": 8,
+    "echo_1": 39,
+    "wake_0": 17,
+    "wake_1": 15
+   }
+  },
+  "economy": {
+   "wealth": {
+    "min": 2622,
+    "max": 2622,
+    "first": 2622,
+    "last": 2622
+   },
+   "shells": {
+    "min": 2416,
+    "max": 2416,
+    "first": 2416,
+    "last": 2416
+   },
+   "household_lamps": {
+    "min": 1728,
+    "max": 1968,
+    "first": 1968,
+    "last": 1736
+   },
+   "reserve": {
+    "min": 376,
+    "max": 400,
+    "first": 376,
+    "last": 382
+   },
+   "shops": {
+    "home": {
+     "lamps": {
+      "min": 40,
+      "max": 64,
+      "first": 50,
+      "last": 50
+     },
+     "stock": {
+      "book": 2,
+      "meal": 8,
+      "ore": 6,
+      "type": 0
+     }
+    },
+    "smith": {
+     "lamps": {
+      "min": 48,
+      "max": 64,
+      "first": 53,
+      "last": 58
+     },
+     "stock": {
+      "book": 0,
+      "meal": 2,
+      "ore": 2,
+      "type": 6
+     }
+    },
+    "tutor": {
+     "lamps": {
+      "min": 52,
+      "max": 64,
+      "first": 56,
+      "last": 56
+     },
+     "stock": {
+      "book": 4,
+      "meal": 0,
+      "ore": 0,
+      "type": 0
+     }
+    }
+   },
+   "tide": {
+    "min": 0,
+    "max": 21,
+    "first": 1,
+    "last": 7
+   },
+   "camp_stock": {
+    "min": 1,
+    "max": 4,
+    "first": 4,
+    "last": 2
+   },
+   "orders": 1405,
+   "goods": {
+    "book": 678,
+    "meal": 758,
+    "ore": 688,
+    "type": 680
+   },
+   "settled_lots": 1402,
+   "cancelled": 0,
+   "shifts": 798,
+   "last_hour_goods": {
+    "book": 88,
+    "meal": 96,
+    "ore": 88,
+    "type": 88
+   }
+  },
+  "npc": {
+   "ever_stationary_180s": [],
+   "profiles": {
+    "shi": {
+     "role": "lead",
+     "shift": 1,
+     "wins": 0,
+     "trips": 246,
+     "shipments": 195,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 693,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 15,
+     "items": 18,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 126,
+     "max_static_in_30m_s": 55,
+     "moves_5s": 4490,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "venture",
+       "epoch": 0
+      },
+      {
+       "sec": 900,
+       "role": "lead",
+       "epoch": 1
+      }
+     ]
+    },
+    "mi": {
+     "role": "venture",
+     "shift": 1,
+     "wins": 0,
+     "trips": 238,
+     "shipments": 194,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 688,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 13,
+     "items": 18,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 120,
+     "max_static_in_30m_s": 40,
+     "moves_5s": 4584,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "research",
+       "epoch": 0
+      },
+      {
+       "sec": 4500,
+       "role": "venture",
+       "epoch": 1
+      }
+     ]
+    },
+    "wu": {
+     "role": "lead",
+     "shift": 1,
+     "wins": 0,
+     "trips": 198,
+     "shipments": 182,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 619,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 15,
+     "items": 12,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 100,
+     "max_static_in_30m_s": 35,
+     "moves_5s": 4719,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "venture",
+       "epoch": 0
+      },
+      {
+       "sec": 11100,
+       "role": "lead",
+       "epoch": 1
+      }
+     ]
+    },
+    "xia": {
+     "role": "venture",
+     "shift": 1,
+     "wins": 0,
+     "trips": 227,
+     "shipments": 173,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 642,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 12,
+     "items": 7,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 115,
+     "max_static_in_30m_s": 40,
+     "moves_5s": 4738,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "research",
+       "epoch": 0
+      },
+      {
+       "sec": 1500,
+       "role": "venture",
+       "epoch": 1
+      }
+     ]
+    },
+    "tao": {
+     "role": "care",
+     "shift": 1,
+     "wins": 0,
+     "trips": 270,
+     "shipments": 230,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 861,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 12,
+     "items": 7,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 137,
+     "max_static_in_30m_s": 45,
+     "moves_5s": 4796,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "trade",
+       "epoch": 0
+      },
+      {
+       "sec": 4200,
+       "role": "care",
+       "epoch": 1
+      }
+     ]
+    },
+    "xiu": {
+     "role": "lead",
+     "shift": 3,
+     "wins": 0,
+     "trips": 126,
+     "shipments": 121,
+     "research": {
+      "chime": 2,
+      "foam": 2
+     },
+     "xp": 386,
+     "skill_count": 6,
+     "fail": 5,
+     "complete": 179,
+     "aim": "won",
+     "known": 11,
+     "items": 0,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 62,
+     "max_static_in_30m_s": 15,
+     "moves_5s": 5725,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "venture",
+       "epoch": 0
+      },
+      {
+       "sec": 2400,
+       "role": "lead",
+       "epoch": 1
+      },
+      {
+       "sec": 12000,
+       "role": "venture",
+       "epoch": 2
+      },
+      {
+       "sec": 14100,
+       "role": "lead",
+       "epoch": 3
+      }
+     ]
+    },
+    "lian": {
+     "role": "trade",
+     "shift": 0,
+     "wins": 183,
+     "trips": 126,
+     "shipments": 125,
+     "research": {
+      "chime": 1,
+      "foam": 2
+     },
+     "xp": 495,
+     "skill_count": 6,
+     "fail": 16,
+     "complete": 183,
+     "aim": "won",
+     "known": 11,
+     "items": 1,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 65,
+     "max_static_in_30m_s": 10,
+     "moves_5s": 5740,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "trade",
+       "epoch": 0
+      }
+     ]
+    },
+    "yan": {
+     "role": "trade",
+     "shift": 1,
+     "wins": 56,
+     "trips": 122,
+     "shipments": 111,
+     "research": {
+      "chime": 1,
+      "foam": 2
+     },
+     "xp": 396,
+     "skill_count": 6,
+     "fail": 1,
+     "complete": 151,
+     "aim": "won",
+     "known": 11,
+     "items": 0,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 62,
+     "max_static_in_30m_s": 15,
+     "moves_5s": 5715,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "research",
+       "epoch": 0
+      },
+      {
+       "sec": 11700,
+       "role": "trade",
+       "epoch": 1
+      }
+     ]
+    },
+    "wan": {
+     "role": "care",
+     "shift": 1,
+     "wins": 245,
+     "trips": 129,
+     "shipments": 128,
+     "research": {
+      "chime": 2,
+      "foam": 2
+     },
+     "xp": 503,
+     "skill_count": 6,
+     "fail": 18,
+     "complete": 257,
+     "aim": "won",
+     "known": 10,
+     "items": 0,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 65,
+     "max_static_in_30m_s": 5,
+     "moves_5s": 5719,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "trade",
+       "epoch": 0
+      },
+      {
+       "sec": 1200,
+       "role": "care",
+       "epoch": 1
+      }
+     ]
+    }
+   },
+   "peak_static_s": 55,
+   "total_pivots": 10,
+   "first_all_skills_last_count_s": 4500,
+   "latest_observed_epoch_change": 14100
+  },
+  "social": {
+   "clubs": 6,
+   "events": 8070,
+   "outcomes": {
+    "expired": 109,
+    "failed": 8,
+    "kept": 1641,
+    "open": 2383,
+    "pledged": 3485,
+    "refused": 82,
+    "resolved": 362
+   },
+   "commissions": 173,
+   "sea_visits": 3684,
+   "battles": 892,
+   "sales": 658,
+   "resident_events": 18196,
+   "player_events": 0
+  },
+  "memory": {
+   "heap_bytes": {
+    "min": 42987555,
+    "max": 44208399,
+    "first": 42987555,
+    "last": 44019619
+   },
+   "nodes": {
+    "min": 1,
+    "max": 1,
+    "first": 1,
+    "last": 1
+   },
+   "objects": {
+    "min": 1474.0,
+    "max": 1474.0,
+    "first": 1474.0,
+    "last": 1474.0
+   },
+   "resource_count": {
+    "min": 52.0,
+    "max": 52.0,
+    "first": 52.0,
+    "last": 52.0
+   },
+   "field_memory": {
+    "min": 1,
+    "max": 8,
+    "first": 1,
+    "last": 8
+   },
+   "pages": {
+    "min": 39,
+    "max": 60,
+    "first": 39,
+    "last": 60
+   },
+   "active": {
+    "min": 0,
+    "max": 7,
+    "first": 6,
+    "last": 3
+   },
+   "journal": {
+    "min": 18,
+    "max": 32,
+    "first": 18,
+    "last": 32
+   },
+   "ties": {
+    "min": 3,
+    "max": 15,
+    "first": 3,
+    "last": 15
+   },
+   "peak_memories": 32,
+   "peak_anchors": 12,
+   "peak_bag": 19,
+   "mem_last_chunk_sampled_delta_bytes": [
+    494888,
+    -115664,
+    -88336,
+    -159372,
+    -161728,
+    -133252,
+    -172824,
+    -152764,
+    -179496,
+    -149784,
+    -123516,
+    -161116,
+    -172428,
+    -169244,
+    -153776,
+    -188780
+   ]
+  },
+  "hourly": [
+   {
+    "hour": 1,
+    "events_this_hour": 15,
+    "methods_this_hour": {
+     "pair": 5,
+     "spell": 8,
+     "trace": 2
+    },
+    "trips": 195,
+    "shifts": 4,
+    "skills": 47,
+    "largest_bag": 8,
+    "goods": 316,
+    "clubs": 4,
+    "social": 1085,
+    "commissions": 23,
+    "raw_bytes": 330836,
+    "snap": 40886,
+    "heap": 43832723,
+    "generations": 1561
+   },
+   {
+    "hour": 2,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "spell": 14,
+     "trace": 2
+    },
+    "trips": 407,
+    "shifts": 6,
+    "skills": 49,
+    "largest_bag": 10,
+    "goods": 672,
+    "clubs": 4,
+    "social": 2069,
+    "commissions": 45,
+    "raw_bytes": 339688,
+    "snap": 41522,
+    "heap": 43961395,
+    "generations": 3159
+   },
+   {
+    "hour": 3,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 5,
+     "spell": 8,
+     "trace": 3
+    },
+    "trips": 618,
+    "shifts": 6,
+    "skills": 49,
+    "largest_bag": 11,
+    "goods": 1014,
+    "clubs": 5,
+    "social": 3074,
+    "commissions": 69,
+    "raw_bytes": 343468,
+    "snap": 42094,
+    "heap": 43976243,
+    "generations": 4747
+   },
+   {
+    "hour": 4,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 7,
+     "spell": 7,
+     "trace": 2
+    },
+    "trips": 830,
+    "shifts": 10,
+    "skills": 49,
+    "largest_bag": 11,
+    "goods": 1366,
+    "clubs": 6,
+    "social": 4086,
+    "commissions": 90,
+    "raw_bytes": 345620,
+    "snap": 41747,
+    "heap": 43986211,
+    "generations": 6333
+   },
+   {
+    "hour": 5,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 2,
+     "spell": 11,
+     "trace": 3
+    },
+    "trips": 1046,
+    "shifts": 10,
+    "skills": 49,
+    "largest_bag": 12,
+    "goods": 1720,
+    "clubs": 6,
+    "social": 5057,
+    "commissions": 111,
+    "raw_bytes": 348476,
+    "snap": 41817,
+    "heap": 44004747,
+    "generations": 7922
+   },
+   {
+    "hour": 6,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 5,
+     "spell": 10,
+     "trace": 1
+    },
+    "trips": 1259,
+    "shifts": 10,
+    "skills": 49,
+    "largest_bag": 14,
+    "goods": 2092,
+    "clubs": 6,
+    "social": 6103,
+    "commissions": 134,
+    "raw_bytes": 350900,
+    "snap": 42019,
+    "heap": 44013539,
+    "generations": 9539
+   },
+   {
+    "hour": 7,
+    "events_this_hour": 15,
+    "methods_this_hour": {
+     "pair": 8,
+     "spell": 6,
+     "trace": 1
+    },
+    "trips": 1466,
+    "shifts": 10,
+    "skills": 49,
+    "largest_bag": 17,
+    "goods": 2444,
+    "clubs": 6,
+    "social": 7092,
+    "commissions": 152,
+    "raw_bytes": 348196,
+    "snap": 42277,
+    "heap": 44007167,
+    "generations": 11116
+   },
+   {
+    "hour": 8,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 3,
+     "spell": 11,
+     "trace": 2
+    },
+    "trips": 1682,
+    "shifts": 10,
+    "skills": 49,
+    "largest_bag": 18,
+    "goods": 2804,
+    "clubs": 6,
+    "social": 8070,
+    "commissions": 173,
+    "raw_bytes": 350000,
+    "snap": 42683,
+    "heap": 44019619,
+    "generations": 12721
+   }
+  ],
+  "final": {
+   "herbs_off_shelf": 0,
+   "market": 1,
+   "clinic": {
+    "aid": 50,
+    "bought": 148,
+    "last": 798,
+    "mixed": 0,
+    "sellers": {
+     "mi": 23,
+     "shi": 41,
+     "xiu": 48,
+     "yan": 36
+    },
+    "workers": 97
+   },
+   "bag": {
+    "wild_1": 1,
+    "moss": 2,
+    "ore_band": 8,
+    "tide": 32,
+    "root": 1,
+    "wild_3": 1,
+    "herb": 1,
+    "ore6": 1,
+    "wild_0": 1,
+    "ore12": 1,
+    "ore13": 1,
+    "ore3": 1,
+    "ore4": 1,
+    "ore7": 1,
+    "ore9": 1,
+    "seed": 1,
+    "wild_2": 1,
+    "wild_5": 1,
+    "ore0": 1,
+    "ore1": 1,
+    "ore14": 1,
+    "ore15": 1,
+    "ore2": 1,
+    "wild_4": 1
+   },
+   "purses": {
+    "lian": 12,
+    "mi": 46,
+    "shi": 58,
+    "tao": 73,
+    "wan": 13,
+    "wu": 16,
+    "xia": 57,
+    "xiu": 13,
+    "yan": 12
+   },
+   "food": {
+    "lian": 3,
+    "mi": 3,
+    "shi": 1,
+    "tao": 130,
+    "wan": 2,
+    "wu": 2,
+    "xia": 3,
+    "xiu": 3,
+    "yan": 3
+   },
+   "ore_codes": 4,
+   "ore_codes_with_multiple_holders": 4,
+   "organizations": [
+    {
+     "name": "涟青社",
+     "purpose": "通商备粮",
+     "members": [
+      "lian"
+     ],
+     "fund": 3
+    },
+    {
+     "name": "石径社",
+     "purpose": "护路清障",
+     "members": [
+      "wu",
+      "mi"
+     ],
+     "fund": 1
+    },
+    {
+     "name": "暖炉团",
+     "purpose": "通商备粮",
+     "members": [
+      "tao"
+     ],
+     "fund": 2
+    },
+    {
+     "name": "岫社",
+     "purpose": "护路清障",
+     "members": [
+      "xiu",
+      "yan"
+     ],
+     "fund": 3
+    },
+    {
+     "name": "石径社5",
+     "purpose": "护路清障",
+     "members": [
+      "shi",
+      "xia"
+     ],
+     "fund": 0
+    },
+    {
+     "name": "晚禾社",
+     "purpose": "通商备粮",
+     "members": [
+      "wan"
+     ],
+     "fund": 2
+    }
+   ],
+   "turns": {
+    "lian": 0,
+    "mi": 1,
+    "shi": 1,
+    "tao": 1,
+    "wan": 1,
+    "wu": 1,
+    "xia": 1,
+    "xiu": 3,
+    "yan": 1
+   },
+   "last_turn": {
+    "lian": null,
+    "mi": {
+     "basis": "自上次定向后，查明5处线索，完成33次行程",
+     "changed": true,
+     "from": "保护育种庭，收集能在雪中萌芽的种子",
+     "source": "本地",
+     "time": 4387,
+     "to": "循着折枝驿的线索开辟新路"
+    },
+    "shi": {
+     "basis": "自上次定向后，与同伴共同履约5次，新增深交1人",
+     "changed": true,
+     "from": "探明安全的采药路，给驿站带药",
+     "source": "本地",
+     "time": 646,
+     "to": "带石径社的伙伴兑现委托"
+    },
+    "tao": {
+     "basis": "自上次定向后，参与互助4次，与同伴共同履约18次",
+     "changed": true,
+     "from": "保证驿站的饮水和药品",
+     "source": "本地",
+     "time": 3945,
+     "to": "为途中缺粮的人补给"
+    },
+    "wan": {
+     "basis": "自上次定向后，参与互助9次，与同伴共同履约3次",
+     "changed": true,
+     "from": "养活渡口的十二户人家",
+     "source": "本地",
+     "time": 1174,
+     "to": "为渡口织户和同行者筹粮"
+    },
+    "wu": {
+     "basis": "自上次定向后，与同伴共同履约19次，新增深交2人",
+     "changed": true,
+     "from": "赶在别人之前拿到霜籽",
+     "source": "本地",
+     "time": 10838,
+     "to": "带石径社的伙伴兑现委托"
+    },
+    "xia": {
+     "basis": "自上次定向后，查明5处线索，完成9次行程",
+     "changed": true,
+     "from": "亲自查证回水停滞的原因",
+     "source": "本地",
+     "time": 1323,
+     "to": "循着折枝驿的线索开辟新路"
+    },
+    "xiu": {
+     "basis": "自上次定向后，与同伴共同履约5次，新增深交1人",
+     "changed": true,
+     "from": "找回母亲留下的织谱",
+     "source": "本地",
+     "time": 14005,
+     "to": "带岫社的伙伴兑现委托"
+    },
+    "yan": {
+     "basis": "自上次定向后，交付42单，与3名新伙伴各履约至少两次",
+     "changed": true,
+     "from": "教每条船用退潮术",
+     "source": "本地",
+     "time": 11433,
+     "to": "和常同行的伙伴把商路走稳"
+    }
+   }
+  },
+  "prior": {
+   "matching_stage_digests": 16,
+   "matching_last_read": true,
+   "matching_field_episodes": true,
+   "sample_comparison_excludes": [
+    "elapsed_ms",
+    "heap_bytes",
+    "nodes",
+    "objects",
+    "resource_count",
+    "tick",
+    "write_tick"
+   ],
+   "sample_differences": [],
+   "prior_game_scripts": "c880ee5d6b962dc1c8411ea82e3d1c8dba3fbbda1ffcb68f59def1829c773489",
+   "prior_last_digest": "62914be79ec30c5137eb36b1e6832ad4a41b338fe61f6afaae639f0de9e0aea7",
+   "prior_perf": {
+    "elapsed_process_s": 660.322,
+    "tick": {
+     "steps": 288000,
+     "total_us": 603648943,
+     "mean_ms": 2.096,
+     "med_of_5m_p95_ms": 2.39,
+     "med_of_5m_p99_ms": 30.278,
+     "max_of_5m_p99_ms": 77.615,
+     "max_ms": 150.781,
+     "slow_over_16667us": 10904
+    },
+    "write_tick": {
+     "steps": 12696,
+     "total_us": 411389404,
+     "mean_ms": 32.4031,
+     "med_of_5m_p95_ms": 37.0025,
+     "med_of_5m_p99_ms": 42.6495,
+     "max_of_5m_p99_ms": 117.252,
+     "max_ms": 150.781,
+     "slow_over_16667us": 10902
+    },
+    "write_pct_of_tick_time": 68.15,
+    "slow_without_snapshot": 2,
+    "med_manual_ms": 23.706,
+    "peak_manual_ms": 74.36
+   },
+   "prior_storage": {
+    "automatic_generations": 12706,
+    "automatic_snapshot_bytes": 522908077,
+    "through_8h_seq": 12722,
+    "including_final_read_save": 12723,
+    "extra_in_multi_write_steps": 10,
+    "digests_checked": 16,
+    "digest_last": "62914be79ec30c5137eb36b1e6832ad4a41b338fe61f6afaae639f0de9e0aea7",
+    "changed_on_reload": [],
+    "snapshot_bytes": {
+     "min": 26965,
+     "max": 42683,
+     "first": 26965,
+     "last": 42683
+    },
+    "raw_bytes": {
+     "min": 206740,
+     "max": 351680,
+     "first": 206740,
+     "last": 350000
+    }
+   }
+  },
+  "game_scripts_sha256": "3fa8a8aed13de821cf96009adf9b609dd8de5f1b054bc18de5e849aa44c38f4c",
+  "disk_hash_last_snapshot": "19b6f67e417a58ad4915e4c4b04a6534eebd4094d2f9e2f9a323d46f8f9e85bf"
+ },
+ "B": {
+  "seed": "285627566111048206684775",
+  "perf": {
+   "elapsed_process_s": 420.761,
+   "tick": {
+    "steps": 288000,
+    "total_us": 371478036,
+    "mean_ms": 1.2899,
+    "med_of_5m_p95_ms": 1.464,
+    "med_of_5m_p99_ms": 20.4765,
+    "max_of_5m_p99_ms": 29.59,
+    "max_ms": 56.802,
+    "slow_over_16667us": 7483
+   },
+   "write_tick": {
+    "steps": 12691,
+    "total_us": 232463835,
+    "mean_ms": 18.3172,
+    "med_of_5m_p95_ms": 23.627,
+    "med_of_5m_p99_ms": 26.169,
+    "max_of_5m_p99_ms": 52.618,
+    "max_ms": 56.802,
+    "slow_over_16667us": 7483
+   },
+   "write_pct_of_tick_time": 62.58,
+   "slow_without_snapshot": 0,
+   "med_manual_ms": 14.471,
+   "peak_manual_ms": 26.283
+  },
+  "storage": {
+   "automatic_generations": 12702,
+   "automatic_snapshot_bytes": 524379221,
+   "through_8h_seq": 12718,
+   "including_final_read_save": 12719,
+   "extra_in_multi_write_steps": 11,
+   "digests_checked": 16,
+   "digest_last": "70d54d2ce621aabba826fa70bb77651825f9c35ed04f91cffcb40b0340259a2e",
+   "changed_on_reload": [],
+   "snapshot_bytes": {
+    "min": 27522,
+    "max": 42722,
+    "first": 27522,
+    "last": 42252
+   },
+   "raw_bytes": {
+    "min": 213020,
+    "max": 354108,
+    "first": 213020,
+    "last": 349384
+   }
+  },
+  "events": {
+   "total": 125,
+   "sites": {
+    "dew": 46,
+    "echo": 46,
+    "wake": 33
+   },
+   "method": {
+    "pair": 30,
+    "spell": 76,
+    "trace": 19
+   },
+   "origin": {
+    "本地": 125
+   },
+   "last_action": {
+    "依痕迹应变": 18,
+    "独自施术": 76,
+    "独自查证": 1,
+    "结伴分工": 30
+   },
+   "distinct_outcomes_ordered": 54,
+   "most_frequent": [
+    {
+     "combination": [
+      "dew",
+      0,
+      "spell",
+      "xia"
+     ],
+     "times": 16
+    },
+    {
+     "combination": [
+      "echo",
+      1,
+      "spell",
+      "wu"
+     ],
+     "times": 8
+    },
+    {
+     "combination": [
+      "dew",
+      0,
+      "spell",
+      "tao"
+     ],
+     "times": 5
+    }
+   ],
+   "actors": {
+    "mi": 21,
+    "shi": 37,
+    "tao": 30,
+    "wu": 31,
+    "xia": 36
+   },
+   "leaders": {
+    "mi": 14,
+    "shi": 29,
+    "tao": 26,
+    "wu": 23,
+    "xia": 33
+   },
+   "partners": {
+    "mi+shi": 3,
+    "mi+wu": 2,
+    "shi+mi": 5,
+    "shi+tao": 4,
+    "shi+wu": 3,
+    "shi+xia": 1,
+    "tao+mi": 2,
+    "tao+shi": 5,
+    "tao+wu": 2,
+    "tao+xia": 2,
+    "xia+wu": 1
+   },
+   "first_three": [
+    {
+     "actors": [
+      "tao",
+      "wu"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "k": "dew",
+     "method": "pair",
+     "n": 1,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 280.099999999995,
+     "text": "白霜药圃 · 陶茵、乌澈在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "铁铺新收10块矿，矿车过林惊起回声",
+     "k": "echo",
+     "method": "spell",
+     "n": 2,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 544.900000000055,
+     "text": "倒响风脉 · 陶茵在蜜蜡巢施术，风墙挡住飞刺",
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "k": "wake",
+     "method": "trace",
+     "n": 3,
+     "offer": "依痕迹应变",
+     "origin": "本地",
+     "player": false,
+     "t": 781.000000000109,
+     "text": "雾中归灯 · 夏芒在北灯龛挂低灯，归灯照亮潮路",
+     "v": 1
+    }
+   ],
+   "interval_s": {
+    "min": 204.4,
+    "max": 277.1,
+    "first": 264.8,
+    "last": 262.0
+   },
+   "median_interval_s": 224.45,
+   "variant": {
+    "dew_0": 43,
+    "dew_1": 3,
+    "echo_0": 6,
+    "echo_1": 40,
+    "wake_0": 19,
+    "wake_1": 14
+   }
+  },
+  "economy": {
+   "wealth": {
+    "min": 2622,
+    "max": 2622,
+    "first": 2622,
+    "last": 2622
+   },
+   "shells": {
+    "min": 2416,
+    "max": 2416,
+    "first": 2416,
+    "last": 2416
+   },
+   "household_lamps": {
+    "min": 1735,
+    "max": 1973,
+    "first": 1973,
+    "last": 1756
+   },
+   "reserve": {
+    "min": 378,
+    "max": 400,
+    "first": 378,
+    "last": 398
+   },
+   "shops": {
+    "home": {
+     "lamps": {
+      "min": 36,
+      "max": 64,
+      "first": 50,
+      "last": 63
+     },
+     "stock": {
+      "book": 1,
+      "meal": 6,
+      "ore": 6,
+      "type": 0
+     }
+    },
+    "smith": {
+     "lamps": {
+      "min": 46,
+      "max": 64,
+      "first": 56,
+      "last": 51
+     },
+     "stock": {
+      "book": 0,
+      "meal": 3,
+      "ore": 2,
+      "type": 6
+     }
+    },
+    "tutor": {
+     "lamps": {
+      "min": 52,
+      "max": 64,
+      "first": 60,
+      "last": 64
+     },
+     "stock": {
+      "book": 5,
+      "meal": 0,
+      "ore": 0,
+      "type": 1
+     }
+    }
+   },
+   "tide": {
+    "min": 0,
+    "max": 22,
+    "first": 10,
+    "last": 0
+   },
+   "camp_stock": {
+    "min": 1,
+    "max": 4,
+    "first": 2,
+    "last": 3
+   },
+   "orders": 1390,
+   "goods": {
+    "book": 668,
+    "meal": 758,
+    "ore": 678,
+    "type": 672
+   },
+   "settled_lots": 1388,
+   "cancelled": 0,
+   "shifts": 798,
+   "last_hour_goods": {
+    "book": 86,
+    "meal": 96,
+    "ore": 82,
+    "type": 84
+   }
+  },
+  "npc": {
+   "ever_stationary_180s": [],
+   "profiles": {
+    "shi": {
+     "role": "lead",
+     "shift": 2,
+     "wins": 0,
+     "trips": 256,
+     "shipments": 204,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 729,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 14,
+     "items": 13,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 127,
+     "max_static_in_30m_s": 45,
+     "moves_5s": 4628,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "venture",
+       "epoch": 0
+      },
+      {
+       "sec": 2400,
+       "role": "mentor",
+       "epoch": 1
+      },
+      {
+       "sec": 4800,
+       "role": "lead",
+       "epoch": 2
+      }
+     ]
+    },
+    "mi": {
+     "role": "mentor",
+     "shift": 1,
+     "wins": 0,
+     "trips": 243,
+     "shipments": 199,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 704,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 14,
+     "items": 10,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 122,
+     "max_static_in_30m_s": 40,
+     "moves_5s": 4574,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "research",
+       "epoch": 0
+      },
+      {
+       "sec": 2100,
+       "role": "mentor",
+       "epoch": 1
+      }
+     ]
+    },
+    "wu": {
+     "role": "venture",
+     "shift": 0,
+     "wins": 0,
+     "trips": 206,
+     "shipments": 174,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 625,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 15,
+     "items": 21,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 99,
+     "max_static_in_30m_s": 35,
+     "moves_5s": 4719,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "venture",
+       "epoch": 0
+      }
+     ]
+    },
+    "xia": {
+     "role": "venture",
+     "shift": 1,
+     "wins": 0,
+     "trips": 214,
+     "shipments": 173,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 630,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 14,
+     "items": 20,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 110,
+     "max_static_in_30m_s": 30,
+     "moves_5s": 4745,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "research",
+       "epoch": 0
+      },
+      {
+       "sec": 1200,
+       "role": "venture",
+       "epoch": 1
+      }
+     ]
+    },
+    "tao": {
+     "role": "care",
+     "shift": 1,
+     "wins": 0,
+     "trips": 263,
+     "shipments": 231,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 866,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 12,
+     "items": 3,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 131,
+     "max_static_in_30m_s": 60,
+     "moves_5s": 4782,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "trade",
+       "epoch": 0
+      },
+      {
+       "sec": 9600,
+       "role": "care",
+       "epoch": 1
+      }
+     ]
+    },
+    "xiu": {
+     "role": "venture",
+     "shift": 0,
+     "wins": 0,
+     "trips": 120,
+     "shipments": 120,
+     "research": {
+      "chime": 2,
+      "foam": 2
+     },
+     "xp": 398,
+     "skill_count": 6,
+     "fail": 2,
+     "complete": 171,
+     "aim": "won",
+     "known": 12,
+     "items": 13,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 61,
+     "max_static_in_30m_s": 10,
+     "moves_5s": 5728,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "venture",
+       "epoch": 0
+      }
+     ]
+    },
+    "lian": {
+     "role": "trade",
+     "shift": 0,
+     "wins": 164,
+     "trips": 122,
+     "shipments": 127,
+     "research": {
+      "chime": 1,
+      "foam": 2
+     },
+     "xp": 483,
+     "skill_count": 6,
+     "fail": 8,
+     "complete": 164,
+     "aim": "won",
+     "known": 11,
+     "items": 0,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 63,
+     "max_static_in_30m_s": 5,
+     "moves_5s": 5741,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "trade",
+       "epoch": 0
+      }
+     ]
+    },
+    "yan": {
+     "role": "lead",
+     "shift": 1,
+     "wins": 0,
+     "trips": 120,
+     "shipments": 112,
+     "research": {
+      "chime": 2,
+      "foam": 2
+     },
+     "xp": 392,
+     "skill_count": 6,
+     "fail": 4,
+     "complete": 182,
+     "aim": "won",
+     "known": 13,
+     "items": 14,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 62,
+     "max_static_in_30m_s": 15,
+     "moves_5s": 5726,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "research",
+       "epoch": 0
+      },
+      {
+       "sec": 3600,
+       "role": "lead",
+       "epoch": 1
+      }
+     ]
+    },
+    "wan": {
+     "role": "care",
+     "shift": 3,
+     "wins": 223,
+     "trips": 127,
+     "shipments": 128,
+     "research": {
+      "chime": 2,
+      "foam": 2
+     },
+     "xp": 497,
+     "skill_count": 6,
+     "fail": 15,
+     "complete": 256,
+     "aim": "won",
+     "known": 11,
+     "items": 0,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 63,
+     "max_static_in_30m_s": 15,
+     "moves_5s": 5706,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "trade",
+       "epoch": 0
+      },
+      {
+       "sec": 1800,
+       "role": "care",
+       "epoch": 1
+      },
+      {
+       "sec": 2700,
+       "role": "research",
+       "epoch": 2
+      },
+      {
+       "sec": 4200,
+       "role": "care",
+       "epoch": 3
+      }
+     ]
+    }
+   },
+   "peak_static_s": 60,
+   "total_pivots": 9,
+   "first_all_skills_last_count_s": 6600,
+   "latest_observed_epoch_change": 9600
+  },
+  "social": {
+   "clubs": 4,
+   "events": 7993,
+   "outcomes": {
+    "expired": 108,
+    "failed": 8,
+    "kept": 1646,
+    "open": 2381,
+    "pledged": 3435,
+    "refused": 74,
+    "resolved": 341
+   },
+   "commissions": 172,
+   "sea_visits": 3755,
+   "battles": 924,
+   "sales": 643,
+   "resident_events": 18541,
+   "player_events": 0
+  },
+  "memory": {
+   "heap_bytes": {
+    "min": 43017775,
+    "max": 44191471,
+    "first": 43017775,
+    "last": 44000591
+   },
+   "nodes": {
+    "min": 1,
+    "max": 1,
+    "first": 1,
+    "last": 1
+   },
+   "objects": {
+    "min": 1474.0,
+    "max": 1474.0,
+    "first": 1474.0,
+    "last": 1474.0
+   },
+   "resource_count": {
+    "min": 52.0,
+    "max": 52.0,
+    "first": 52.0,
+    "last": 52.0
+   },
+   "field_memory": {
+    "min": 1,
+    "max": 8,
+    "first": 1,
+    "last": 8
+   },
+   "pages": {
+    "min": 40,
+    "max": 60,
+    "first": 40,
+    "last": 60
+   },
+   "active": {
+    "min": 0,
+    "max": 7,
+    "first": 7,
+    "last": 1
+   },
+   "journal": {
+    "min": 22,
+    "max": 32,
+    "first": 22,
+    "last": 32
+   },
+   "ties": {
+    "min": 4,
+    "max": 15,
+    "first": 4,
+    "last": 15
+   },
+   "peak_memories": 32,
+   "peak_anchors": 12,
+   "peak_bag": 21,
+   "mem_last_chunk_sampled_delta_bytes": [
+    474488,
+    -90812,
+    -121908,
+    -136552,
+    -191788,
+    -115600,
+    -137148,
+    -174848,
+    -182028,
+    -144728,
+    -136396,
+    -154188,
+    -191652,
+    -144384,
+    -183184,
+    -190880
+   ]
+  },
+  "hourly": [
+   {
+    "hour": 1,
+    "events_this_hour": 15,
+    "methods_this_hour": {
+     "pair": 3,
+     "spell": 9,
+     "trace": 3
+    },
+    "trips": 195,
+    "shifts": 6,
+    "skills": 47,
+    "largest_bag": 7,
+    "goods": 314,
+    "clubs": 4,
+    "social": 1043,
+    "commissions": 23,
+    "raw_bytes": 329300,
+    "snap": 40359,
+    "heap": 43845195,
+    "generations": 1560
+   },
+   {
+    "hour": 2,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 1,
+     "spell": 11,
+     "trace": 4
+    },
+    "trips": 407,
+    "shifts": 8,
+    "skills": 49,
+    "largest_bag": 11,
+    "goods": 664,
+    "clubs": 4,
+    "social": 2012,
+    "commissions": 42,
+    "raw_bytes": 342744,
+    "snap": 41531,
+    "heap": 43965543,
+    "generations": 3152
+   },
+   {
+    "hour": 3,
+    "events_this_hour": 15,
+    "methods_this_hour": {
+     "pair": 5,
+     "spell": 8,
+     "trace": 2
+    },
+    "trips": 621,
+    "shifts": 9,
+    "skills": 49,
+    "largest_bag": 13,
+    "goods": 1018,
+    "clubs": 4,
+    "social": 3031,
+    "commissions": 67,
+    "raw_bytes": 346356,
+    "snap": 41820,
+    "heap": 43973779,
+    "generations": 4765
+   },
+   {
+    "hour": 4,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 3,
+     "spell": 10,
+     "trace": 3
+    },
+    "trips": 833,
+    "shifts": 9,
+    "skills": 49,
+    "largest_bag": 15,
+    "goods": 1364,
+    "clubs": 4,
+    "social": 3993,
+    "commissions": 88,
+    "raw_bytes": 345816,
+    "snap": 41876,
+    "heap": 43988003,
+    "generations": 6341
+   },
+   {
+    "hour": 5,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 7,
+     "spell": 8,
+     "trace": 1
+    },
+    "trips": 1039,
+    "shifts": 9,
+    "skills": 49,
+    "largest_bag": 18,
+    "goods": 1716,
+    "clubs": 4,
+    "social": 5006,
+    "commissions": 108,
+    "raw_bytes": 347284,
+    "snap": 42547,
+    "heap": 44000927,
+    "generations": 7910
+   },
+   {
+    "hour": 6,
+    "events_this_hour": 15,
+    "methods_this_hour": {
+     "pair": 5,
+     "spell": 9,
+     "trace": 1
+    },
+    "trips": 1253,
+    "shifts": 9,
+    "skills": 49,
+    "largest_bag": 21,
+    "goods": 2068,
+    "clubs": 4,
+    "social": 6023,
+    "commissions": 131,
+    "raw_bytes": 350728,
+    "snap": 42697,
+    "heap": 43992399,
+    "generations": 9515
+   },
+   {
+    "hour": 7,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 1,
+     "spell": 11,
+     "trace": 4
+    },
+    "trips": 1460,
+    "shifts": 9,
+    "skills": 49,
+    "largest_bag": 21,
+    "goods": 2428,
+    "clubs": 4,
+    "social": 7030,
+    "commissions": 153,
+    "raw_bytes": 354108,
+    "snap": 42612,
+    "heap": 44017207,
+    "generations": 11129
+   },
+   {
+    "hour": 8,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 5,
+     "spell": 10,
+     "trace": 1
+    },
+    "trips": 1671,
+    "shifts": 9,
+    "skills": 49,
+    "largest_bag": 21,
+    "goods": 2776,
+    "clubs": 4,
+    "social": 7993,
+    "commissions": 172,
+    "raw_bytes": 349384,
+    "snap": 42252,
+    "heap": 44000591,
+    "generations": 12717
+   }
+  ],
+  "final": {
+   "herbs_off_shelf": 1,
+   "market": 1,
+   "clinic": {
+    "aid": 46,
+    "bought": 145,
+    "last": 798,
+    "mixed": 0,
+    "sellers": {
+     "mi": 35,
+     "shi": 27,
+     "xiu": 48,
+     "yan": 35
+    },
+    "workers": 98
+   },
+   "bag": {
+    "moss": 2,
+    "ore_band": 9,
+    "tide": 61,
+    "wild_0": 1,
+    "root": 1,
+    "herb": 2,
+    "ore6": 1,
+    "ore0": 1,
+    "ore12": 1,
+    "ore13": 1,
+    "ore3": 1,
+    "ore4": 1,
+    "ore7": 1,
+    "ore9": 1,
+    "seed": 1,
+    "ore1": 1,
+    "ore14": 1,
+    "ore15": 1,
+    "ore17": 1,
+    "ore2": 1,
+    "wild_5": 1,
+    "wild_1": 1,
+    "wild_2": 1,
+    "wild_4": 1
+   },
+   "purses": {
+    "lian": 15,
+    "mi": 48,
+    "shi": 51,
+    "tao": 70,
+    "wan": 16,
+    "wu": 17,
+    "xia": 21,
+    "xiu": 17,
+    "yan": 12
+   },
+   "food": {
+    "lian": 2,
+    "mi": 2,
+    "shi": 2,
+    "tao": 129,
+    "wan": 3,
+    "wu": 3,
+    "xia": 3,
+    "xiu": 2,
+    "yan": 2
+   },
+   "ore_codes": 4,
+   "ore_codes_with_multiple_holders": 4,
+   "organizations": [
+    {
+     "name": "暖炉团",
+     "purpose": "通商备粮",
+     "members": [
+      "tao"
+     ],
+     "fund": 2
+    },
+    {
+     "name": "涟青社",
+     "purpose": "通商备粮",
+     "members": [
+      "lian",
+      "wan"
+     ],
+     "fund": 1
+    },
+    {
+     "name": "青芽团",
+     "purpose": "护路清障",
+     "members": [
+      "shi",
+      "mi",
+      "xia"
+     ],
+     "fund": 4
+    },
+    {
+     "name": "砚灯社",
+     "purpose": "护路清障",
+     "members": [
+      "yan",
+      "xiu"
+     ],
+     "fund": 1
+    }
+   ],
+   "turns": {
+    "lian": 0,
+    "mi": 1,
+    "shi": 2,
+    "tao": 1,
+    "wan": 3,
+    "wu": 0,
+    "xia": 1,
+    "xiu": 0,
+    "yan": 1
+   },
+   "last_turn": {
+    "lian": null,
+    "mi": {
+     "basis": "自上次定向后，教会同伴3次，新增术法或笔记4项",
+     "changed": true,
+     "from": "保护育种庭，收集能在雪中萌芽的种子",
+     "source": "本地",
+     "time": 1979,
+     "to": "将地脉传给需要的伙伴"
+    },
+    "shi": {
+     "basis": "自上次定向后，与同伴共同履约12次，新增深交1人",
+     "changed": true,
+     "from": "将火球传给需要的伙伴",
+     "source": "本地",
+     "time": 4765,
+     "to": "带青芽团的伙伴兑现委托"
+    },
+    "tao": {
+     "basis": "自上次定向后，参与互助4次，与同伴共同履约17次",
+     "changed": true,
+     "from": "保证驿站的饮水和药品",
+     "source": "本地",
+     "time": 9481,
+     "to": "为途中缺粮的人补给"
+    },
+    "wan": {
+     "basis": "自上次定向后，参与互助19次，与同伴共同履约3次",
+     "changed": true,
+     "from": "研习地脉，找办法养活渡口的十二户人家",
+     "source": "本地",
+     "time": 4154,
+     "to": "为渡口织户和同行者筹粮"
+    },
+    "wu": null,
+    "xia": {
+     "basis": "自上次定向后，查明3处线索，完成9次行程",
+     "changed": true,
+     "from": "亲自查证回水停滞的原因",
+     "source": "本地",
+     "time": 1163,
+     "to": "循着折枝驿的线索开辟新路"
+    },
+    "xiu": null,
+    "yan": {
+     "basis": "自上次定向后，与同伴共同履约7次，新增深交2人",
+     "changed": true,
+     "from": "教每条船用退潮术",
+     "source": "本地",
+     "time": 3480,
+     "to": "带砚灯社的伙伴兑现委托"
+    }
+   }
+  },
+  "prior": {
+   "matching_stage_digests": 16,
+   "matching_last_read": true,
+   "matching_field_episodes": true,
+   "sample_comparison_excludes": [
+    "elapsed_ms",
+    "heap_bytes",
+    "nodes",
+    "objects",
+    "resource_count",
+    "tick",
+    "write_tick"
+   ],
+   "sample_differences": [],
+   "prior_game_scripts": "c880ee5d6b962dc1c8411ea82e3d1c8dba3fbbda1ffcb68f59def1829c773489",
+   "prior_last_digest": "70d54d2ce621aabba826fa70bb77651825f9c35ed04f91cffcb40b0340259a2e",
+   "prior_perf": {
+    "elapsed_process_s": 530.859,
+    "tick": {
+     "steps": 288000,
+     "total_us": 480178603,
+     "mean_ms": 1.6673,
+     "med_of_5m_p95_ms": 1.8385,
+     "med_of_5m_p99_ms": 28.2005,
+     "max_of_5m_p99_ms": 54.129,
+     "max_ms": 610.772,
+     "slow_over_16667us": 10212
+    },
+    "write_tick": {
+     "steps": 12691,
+     "total_us": 324370442,
+     "mean_ms": 25.5591,
+     "med_of_5m_p95_ms": 34.6875,
+     "med_of_5m_p99_ms": 42.3985,
+     "max_of_5m_p99_ms": 212.649,
+     "max_ms": 610.772,
+     "slow_over_16667us": 10211
+    },
+    "write_pct_of_tick_time": 67.55,
+    "slow_without_snapshot": 1,
+    "med_manual_ms": 26.67,
+    "peak_manual_ms": 61.092
+   },
+   "prior_storage": {
+    "automatic_generations": 12702,
+    "automatic_snapshot_bytes": 524379221,
+    "through_8h_seq": 12718,
+    "including_final_read_save": 12719,
+    "extra_in_multi_write_steps": 11,
+    "digests_checked": 16,
+    "digest_last": "70d54d2ce621aabba826fa70bb77651825f9c35ed04f91cffcb40b0340259a2e",
+    "changed_on_reload": [],
+    "snapshot_bytes": {
+     "min": 27522,
+     "max": 42722,
+     "first": 27522,
+     "last": 42252
+    },
+    "raw_bytes": {
+     "min": 213020,
+     "max": 354108,
+     "first": 213020,
+     "last": 349384
+    }
+   }
+  },
+  "game_scripts_sha256": "3fa8a8aed13de821cf96009adf9b609dd8de5f1b054bc18de5e849aa44c38f4c",
+  "disk_hash_last_snapshot": "4a55eaf1472ede12eadf33aee1e7def46de108461fa85d5783f7ac18ccb51944"
+ },
+ "C": {
+  "seed": "555988177132513295703042",
+  "perf": {
+   "elapsed_process_s": 386.216,
+   "tick": {
+    "steps": 288000,
+    "total_us": 339381835,
+    "mean_ms": 1.1784,
+    "med_of_5m_p95_ms": 1.3345,
+    "med_of_5m_p99_ms": 17.8265,
+    "max_of_5m_p99_ms": 23.506,
+    "max_ms": 197.804,
+    "slow_over_16667us": 4660
+   },
+   "write_tick": {
+    "steps": 12563,
+    "total_us": 203668836,
+    "mean_ms": 16.2118,
+    "med_of_5m_p95_ms": 21.005,
+    "med_of_5m_p99_ms": 23.257,
+    "max_of_5m_p99_ms": 29.933,
+    "max_ms": 197.804,
+    "slow_over_16667us": 4660
+   },
+   "write_pct_of_tick_time": 60.01,
+   "slow_without_snapshot": 0,
+   "med_manual_ms": 13.536,
+   "peak_manual_ms": 22.862
+  },
+  "storage": {
+   "automatic_generations": 12571,
+   "automatic_snapshot_bytes": 518377340,
+   "through_8h_seq": 12587,
+   "including_final_read_save": 12588,
+   "extra_in_multi_write_steps": 8,
+   "digests_checked": 16,
+   "digest_last": "9be2b0169027d789a223633d5409bc071de1a13dbb7f14199843be8f5ccd5165",
+   "changed_on_reload": [],
+   "snapshot_bytes": {
+    "min": 27698,
+    "max": 42747,
+    "first": 27698,
+    "last": 42355
+   },
+   "raw_bytes": {
+    "min": 215816,
+    "max": 350752,
+    "first": 215816,
+    "last": 347288
+   }
+  },
+  "events": {
+   "total": 125,
+   "sites": {
+    "dew": 48,
+    "echo": 47,
+    "wake": 30
+   },
+   "method": {
+    "pair": 30,
+    "spell": 80,
+    "trace": 15
+   },
+   "origin": {
+    "本地": 125
+   },
+   "last_action": {
+    "依痕迹应变": 15,
+    "独自施术": 80,
+    "结伴分工": 30
+   },
+   "distinct_outcomes_ordered": 54,
+   "most_frequent": [
+    {
+     "combination": [
+      "dew",
+      0,
+      "spell",
+      "wu"
+     ],
+     "times": 13
+    },
+    {
+     "combination": [
+      "dew",
+      0,
+      "spell",
+      "shi"
+     ],
+     "times": 9
+    },
+    {
+     "combination": [
+      "dew",
+      0,
+      "spell",
+      "xia"
+     ],
+     "times": 9
+    }
+   ],
+   "actors": {
+    "mi": 30,
+    "shi": 40,
+    "tao": 24,
+    "wu": 30,
+    "xia": 31
+   },
+   "leaders": {
+    "mi": 24,
+    "shi": 32,
+    "tao": 20,
+    "wu": 28,
+    "xia": 21
+   },
+   "partners": {
+    "mi+shi": 4,
+    "mi+tao": 2,
+    "shi+mi": 4,
+    "shi+tao": 2,
+    "shi+xia": 7,
+    "tao+mi": 2,
+    "tao+shi": 4,
+    "tao+wu": 2,
+    "tao+xia": 3
+   },
+   "first_three": [
+    {
+     "actors": [
+      "mi",
+      "shi"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "k": "dew",
+     "method": "pair",
+     "n": 1,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 274.599999999994,
+     "text": "白霜药圃 · 弥朔、石遥在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "铁铺新收14块矿，矿车过林惊起回声",
+     "k": "echo",
+     "method": "spell",
+     "n": 2,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 497.300000000045,
+     "text": "倒响风脉 · 弥朔在蜜蜡巢施术，风墙挡住飞刺",
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi",
+      "tao"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "k": "wake",
+     "method": "pair",
+     "n": 3,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 747.500000000101,
+     "text": "雾中归灯 · 石遥、陶茵在北灯龛合勘，归灯照亮潮路",
+     "v": 1
+    }
+   ],
+   "interval_s": {
+    "min": 194.8,
+    "max": 282.8,
+    "first": 222.7,
+    "last": 210.7
+   },
+   "median_interval_s": 226.45,
+   "variant": {
+    "dew_0": 45,
+    "dew_1": 3,
+    "echo_0": 5,
+    "echo_1": 42,
+    "wake_0": 12,
+    "wake_1": 18
+   }
+  },
+  "economy": {
+   "wealth": {
+    "min": 2622,
+    "max": 2622,
+    "first": 2622,
+    "last": 2622
+   },
+   "shells": {
+    "min": 2416,
+    "max": 2416,
+    "first": 2416,
+    "last": 2416
+   },
+   "household_lamps": {
+    "min": 1765,
+    "max": 1964,
+    "first": 1964,
+    "last": 1796
+   },
+   "reserve": {
+    "min": 380,
+    "max": 400,
+    "first": 380,
+    "last": 384
+   },
+   "shops": {
+    "home": {
+     "lamps": {
+      "min": 40,
+      "max": 64,
+      "first": 64,
+      "last": 44
+     },
+     "stock": {
+      "book": 2,
+      "meal": 6,
+      "ore": 6,
+      "type": 0
+     }
+    },
+    "smith": {
+     "lamps": {
+      "min": 50,
+      "max": 64,
+      "first": 56,
+      "last": 53
+     },
+     "stock": {
+      "book": 0,
+      "meal": 0,
+      "ore": 2,
+      "type": 8
+     }
+    },
+    "tutor": {
+     "lamps": {
+      "min": 53,
+      "max": 64,
+      "first": 53,
+      "last": 64
+     },
+     "stock": {
+      "book": 5,
+      "meal": 0,
+      "ore": 0,
+      "type": 0
+     }
+    }
+   },
+   "tide": {
+    "min": 0,
+    "max": 20,
+    "first": 10,
+    "last": 0
+   },
+   "camp_stock": {
+    "min": 1,
+    "max": 4,
+    "first": 3,
+    "last": 3
+   },
+   "orders": 1372,
+   "goods": {
+    "book": 654,
+    "meal": 756,
+    "ore": 668,
+    "type": 660
+   },
+   "settled_lots": 1369,
+   "cancelled": 0,
+   "shifts": 798,
+   "last_hour_goods": {
+    "book": 84,
+    "meal": 94,
+    "ore": 82,
+    "type": 82
+   }
+  },
+  "npc": {
+   "ever_stationary_180s": [],
+   "profiles": {
+    "shi": {
+     "role": "lead",
+     "shift": 1,
+     "wins": 0,
+     "trips": 243,
+     "shipments": 204,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 687,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 14,
+     "items": 17,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 120,
+     "max_static_in_30m_s": 45,
+     "moves_5s": 4548,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "venture",
+       "epoch": 0
+      },
+      {
+       "sec": 1200,
+       "role": "lead",
+       "epoch": 1
+      }
+     ]
+    },
+    "mi": {
+     "role": "venture",
+     "shift": 1,
+     "wins": 0,
+     "trips": 237,
+     "shipments": 188,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 677,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 13,
+     "items": 18,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 117,
+     "max_static_in_30m_s": 40,
+     "moves_5s": 4569,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "research",
+       "epoch": 0
+      },
+      {
+       "sec": 2700,
+       "role": "venture",
+       "epoch": 1
+      }
+     ]
+    },
+    "wu": {
+     "role": "venture",
+     "shift": 0,
+     "wins": 0,
+     "trips": 178,
+     "shipments": 171,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 557,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 15,
+     "items": 4,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 86,
+     "max_static_in_30m_s": 45,
+     "moves_5s": 4606,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "venture",
+       "epoch": 0
+      }
+     ]
+    },
+    "xia": {
+     "role": "venture",
+     "shift": 1,
+     "wins": 0,
+     "trips": 216,
+     "shipments": 175,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 627,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 13,
+     "items": 8,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 108,
+     "max_static_in_30m_s": 30,
+     "moves_5s": 4747,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "research",
+       "epoch": 0
+      },
+      {
+       "sec": 1800,
+       "role": "venture",
+       "epoch": 1
+      }
+     ]
+    },
+    "tao": {
+     "role": "care",
+     "shift": 1,
+     "wins": 0,
+     "trips": 265,
+     "shipments": 223,
+     "research": {
+      "chime": 2,
+      "foam": 2,
+      "rill": 2
+     },
+     "xp": 879,
+     "skill_count": 5,
+     "fail": 0,
+     "complete": 0,
+     "aim": "",
+     "known": 11,
+     "items": 8,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 131,
+     "max_static_in_30m_s": 55,
+     "moves_5s": 4743,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "trade",
+       "epoch": 0
+      },
+      {
+       "sec": 10500,
+       "role": "care",
+       "epoch": 1
+      }
+     ]
+    },
+    "xiu": {
+     "role": "lead",
+     "shift": 1,
+     "wins": 0,
+     "trips": 123,
+     "shipments": 122,
+     "research": {
+      "chime": 2,
+      "foam": 2
+     },
+     "xp": 385,
+     "skill_count": 6,
+     "fail": 4,
+     "complete": 185,
+     "aim": "active",
+     "known": 11,
+     "items": 1,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 63,
+     "max_static_in_30m_s": 15,
+     "moves_5s": 5729,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "venture",
+       "epoch": 0
+      },
+      {
+       "sec": 15300,
+       "role": "lead",
+       "epoch": 1
+      }
+     ]
+    },
+    "lian": {
+     "role": "trade",
+     "shift": 0,
+     "wins": 175,
+     "trips": 126,
+     "shipments": 125,
+     "research": {
+      "chime": 1,
+      "foam": 2
+     },
+     "xp": 492,
+     "skill_count": 6,
+     "fail": 14,
+     "complete": 174,
+     "aim": "active",
+     "known": 12,
+     "items": 1,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 64,
+     "max_static_in_30m_s": 15,
+     "moves_5s": 5728,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "trade",
+       "epoch": 0
+      }
+     ]
+    },
+    "yan": {
+     "role": "trade",
+     "shift": 1,
+     "wins": 96,
+     "trips": 117,
+     "shipments": 111,
+     "research": {
+      "chime": 2,
+      "foam": 2
+     },
+     "xp": 405,
+     "skill_count": 6,
+     "fail": 5,
+     "complete": 156,
+     "aim": "won",
+     "known": 13,
+     "items": 2,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 59,
+     "max_static_in_30m_s": 15,
+     "moves_5s": 5719,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "research",
+       "epoch": 0
+      },
+      {
+       "sec": 3600,
+       "role": "trade",
+       "epoch": 1
+      }
+     ]
+    },
+    "wan": {
+     "role": "care",
+     "shift": 1,
+     "wins": 279,
+     "trips": 126,
+     "shipments": 127,
+     "research": {
+      "chime": 2,
+      "foam": 2
+     },
+     "xp": 494,
+     "skill_count": 6,
+     "fail": 15,
+     "complete": 285,
+     "aim": "won",
+     "known": 11,
+     "items": 0,
+     "mem": 32,
+     "anchors": 12,
+     "last_4h_trips": 63,
+     "max_static_in_30m_s": 15,
+     "moves_5s": 5704,
+     "role_observations": [
+      {
+       "sec": 300,
+       "role": "trade",
+       "epoch": 0
+      },
+      {
+       "sec": 1200,
+       "role": "care",
+       "epoch": 1
+      }
+     ]
+    }
+   },
+   "peak_static_s": 55,
+   "total_pivots": 7,
+   "first_all_skills_last_count_s": 4800,
+   "latest_observed_epoch_change": 15300
+  },
+  "social": {
+   "clubs": 5,
+   "events": 7850,
+   "outcomes": {
+    "expired": 104,
+    "failed": 2,
+    "kept": 1589,
+    "open": 2376,
+    "pledged": 3318,
+    "refused": 141,
+    "resolved": 320
+   },
+   "commissions": 145,
+   "sea_visits": 3672,
+   "battles": 851,
+   "sales": 676,
+   "resident_events": 18161,
+   "player_events": 0
+  },
+  "memory": {
+   "heap_bytes": {
+    "min": 43031895,
+    "max": 44180531,
+    "first": 43031895,
+    "last": 43991143
+   },
+   "nodes": {
+    "min": 1,
+    "max": 1,
+    "first": 1,
+    "last": 1
+   },
+   "objects": {
+    "min": 1474.0,
+    "max": 1474.0,
+    "first": 1474.0,
+    "last": 1474.0
+   },
+   "resource_count": {
+    "min": 52.0,
+    "max": 52.0,
+    "first": 52.0,
+    "last": 52.0
+   },
+   "field_memory": {
+    "min": 1,
+    "max": 8,
+    "first": 1,
+    "last": 8
+   },
+   "pages": {
+    "min": 39,
+    "max": 60,
+    "first": 39,
+    "last": 60
+   },
+   "active": {
+    "min": 0,
+    "max": 7,
+    "first": 5,
+    "last": 2
+   },
+   "journal": {
+    "min": 22,
+    "max": 32,
+    "first": 22,
+    "last": 32
+   },
+   "ties": {
+    "min": 6,
+    "max": 18,
+    "first": 6,
+    "last": 18
+   },
+   "peak_memories": 32,
+   "peak_anchors": 12,
+   "peak_bag": 18,
+   "mem_last_chunk_sampled_delta_bytes": [
+    437160,
+    -127156,
+    -128672,
+    -133592,
+    -135800,
+    -139048,
+    -144956,
+    -162920,
+    -147544,
+    -173776,
+    -172888,
+    -161748,
+    -172188,
+    -158924,
+    -178936,
+    -179164
+   ]
+  },
+  "hourly": [
+   {
+    "hour": 1,
+    "events_this_hour": 15,
+    "methods_this_hour": {
+     "pair": 5,
+     "spell": 10
+    },
+    "trips": 198,
+    "shifts": 5,
+    "skills": 45,
+    "largest_bag": 7,
+    "goods": 330,
+    "clubs": 5,
+    "social": 1075,
+    "commissions": 19,
+    "raw_bytes": 327932,
+    "snap": 40761,
+    "heap": 43818583,
+    "generations": 1585
+   },
+   {
+    "hour": 2,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 6,
+     "spell": 7,
+     "trace": 3
+    },
+    "trips": 407,
+    "shifts": 5,
+    "skills": 49,
+    "largest_bag": 9,
+    "goods": 678,
+    "clubs": 5,
+    "social": 2058,
+    "commissions": 38,
+    "raw_bytes": 342328,
+    "snap": 41839,
+    "heap": 43952431,
+    "generations": 3150
+   },
+   {
+    "hour": 3,
+    "events_this_hour": 15,
+    "methods_this_hour": {
+     "pair": 5,
+     "spell": 8,
+     "trace": 2
+    },
+    "trips": 609,
+    "shifts": 6,
+    "skills": 49,
+    "largest_bag": 9,
+    "goods": 1020,
+    "clubs": 5,
+    "social": 3025,
+    "commissions": 55,
+    "raw_bytes": 346904,
+    "snap": 42329,
+    "heap": 43990455,
+    "generations": 4688
+   },
+   {
+    "hour": 4,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 4,
+     "spell": 11,
+     "trace": 1
+    },
+    "trips": 820,
+    "shifts": 6,
+    "skills": 49,
+    "largest_bag": 10,
+    "goods": 1364,
+    "clubs": 5,
+    "social": 4017,
+    "commissions": 75,
+    "raw_bytes": 347980,
+    "snap": 42367,
+    "heap": 43986087,
+    "generations": 6271
+   },
+   {
+    "hour": 5,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 6,
+     "spell": 8,
+     "trace": 2
+    },
+    "trips": 1017,
+    "shifts": 7,
+    "skills": 49,
+    "largest_bag": 11,
+    "goods": 1712,
+    "clubs": 5,
+    "social": 5021,
+    "commissions": 92,
+    "raw_bytes": 348836,
+    "snap": 41730,
+    "heap": 44006755,
+    "generations": 7849
+   },
+   {
+    "hour": 6,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "pair": 1,
+     "spell": 13,
+     "trace": 2
+    },
+    "trips": 1227,
+    "shifts": 7,
+    "skills": 49,
+    "largest_bag": 13,
+    "goods": 2048,
+    "clubs": 5,
+    "social": 5956,
+    "commissions": 112,
+    "raw_bytes": 349928,
+    "snap": 42317,
+    "heap": 44014107,
+    "generations": 9414
+   },
+   {
+    "hour": 7,
+    "events_this_hour": 15,
+    "methods_this_hour": {
+     "pair": 3,
+     "spell": 9,
+     "trace": 3
+    },
+    "trips": 1431,
+    "shifts": 7,
+    "skills": 49,
+    "largest_bag": 17,
+    "goods": 2396,
+    "clubs": 5,
+    "social": 6925,
+    "commissions": 127,
+    "raw_bytes": 349748,
+    "snap": 41808,
+    "heap": 44011895,
+    "generations": 10997
+   },
+   {
+    "hour": 8,
+    "events_this_hour": 16,
+    "methods_this_hour": {
+     "spell": 14,
+     "trace": 2
+    },
+    "trips": 1631,
+    "shifts": 7,
+    "skills": 49,
+    "largest_bag": 18,
+    "goods": 2738,
+    "clubs": 5,
+    "social": 7850,
+    "commissions": 145,
+    "raw_bytes": 347288,
+    "snap": 42355,
+    "heap": 43991143,
+    "generations": 12586
+   }
+  ],
+  "final": {
+   "herbs_off_shelf": 0,
+   "market": 0,
+   "clinic": {
+    "aid": 46,
+    "bought": 143,
+    "last": 795,
+    "mixed": 0,
+    "sellers": {
+     "lian": 1,
+     "mi": 36,
+     "shi": 33,
+     "xiu": 52,
+     "yan": 21
+    },
+    "workers": 97
+   },
+   "bag": {
+    "ore7": 1,
+    "east_reed": 1,
+    "moss": 3,
+    "tide": 29,
+    "east_pump": 1,
+    "ore_band": 3,
+    "root": 1,
+    "water": 1,
+    "ore13": 1,
+    "ore14": 1,
+    "ore15": 1,
+    "ore3": 1,
+    "ore4": 1,
+    "ore9": 1,
+    "wild_0": 1,
+    "ore12": 1,
+    "seed": 1,
+    "ore0": 1,
+    "ore1": 1,
+    "ore2": 1,
+    "ore6": 1,
+    "wild_2": 1,
+    "wild_3": 1,
+    "wild_5": 1,
+    "wild_1": 1,
+    "east_echo": 1,
+    "wild_4": 1
+   },
+   "purses": {
+    "lian": 12,
+    "mi": 39,
+    "shi": 40,
+    "tao": 72,
+    "wan": 12,
+    "wu": 16,
+    "xia": 24,
+    "xiu": 13,
+    "yan": 10
+   },
+   "food": {
+    "lian": 3,
+    "mi": 1,
+    "shi": 2,
+    "tao": 104,
+    "wan": 2,
+    "wu": 2,
+    "xia": 1,
+    "xiu": 2,
+    "yan": 2
+   },
+   "ore_codes": 1,
+   "ore_codes_with_multiple_holders": 1,
+   "organizations": [
+    {
+     "name": "涟青社",
+     "purpose": "通商备粮",
+     "members": [
+      "lian"
+     ],
+     "fund": 2
+    },
+    {
+     "name": "暖炉团",
+     "purpose": "通商备粮",
+     "members": [
+      "tao"
+     ],
+     "fund": 3
+    },
+    {
+     "name": "岫社",
+     "purpose": "护路清障",
+     "members": [
+      "xiu"
+     ],
+     "fund": 2
+    },
+    {
+     "name": "石径社",
+     "purpose": "护路清障",
+     "members": [
+      "shi",
+      "mi",
+      "xia"
+     ],
+     "fund": 3
+    },
+    {
+     "name": "砚灯社",
+     "purpose": "通商备粮",
+     "members": [
+      "yan",
+      "wan"
+     ],
+     "fund": 3
+    }
+   ],
+   "turns": {
+    "lian": 0,
+    "mi": 1,
+    "shi": 1,
+    "tao": 1,
+    "wan": 1,
+    "wu": 0,
+    "xia": 1,
+    "xiu": 1,
+    "yan": 1
+   },
+   "last_turn": {
+    "lian": null,
+    "mi": {
+     "basis": "自上次定向后，查明5处线索，完成22次行程",
+     "changed": true,
+     "from": "保护育种庭，收集能在雪中萌芽的种子",
+     "source": "本地",
+     "time": 2608,
+     "to": "循着折枝驿的线索开辟新路"
+    },
+    "shi": {
+     "basis": "自上次定向后，与同伴共同履约6次，新增深交2人",
+     "changed": true,
+     "from": "探明安全的采药路，给驿站带药",
+     "source": "本地",
+     "time": 1134,
+     "to": "带石径社的伙伴兑现委托"
+    },
+    "tao": {
+     "basis": "自上次定向后，参与互助5次，与同伴共同履约26次",
+     "changed": true,
+     "from": "保证驿站的饮水和药品",
+     "source": "本地",
+     "time": 10391,
+     "to": "为途中缺粮的人补给"
+    },
+    "wan": {
+     "basis": "自上次定向后，参与互助5次，与同伴共同履约1次",
+     "changed": true,
+     "from": "养活渡口的十二户人家",
+     "source": "本地",
+     "time": 970,
+     "to": "为渡口织户和同行者筹粮"
+    },
+    "wu": null,
+    "xia": {
+     "basis": "自上次定向后，查明3处线索，完成10次行程",
+     "changed": true,
+     "from": "亲自查证回水停滞的原因",
+     "source": "本地",
+     "time": 1521,
+     "to": "循着折枝驿的线索开辟新路"
+    },
+    "xiu": {
+     "basis": "自上次定向后，与同伴共同履约23次，新增深交3人",
+     "changed": true,
+     "from": "找回母亲留下的织谱",
+     "source": "本地",
+     "time": 15246,
+     "to": "带岫社的伙伴兑现委托"
+    },
+    "yan": {
+     "basis": "自上次定向后，交付11单，与2名新伙伴各履约至少两次",
+     "changed": true,
+     "from": "教每条船用退潮术",
+     "source": "本地",
+     "time": 3429,
+     "to": "和常同行的伙伴把商路走稳"
+    }
+   }
+  },
+  "prior": {
+   "matching_stage_digests": 16,
+   "matching_last_read": true,
+   "matching_field_episodes": true,
+   "sample_comparison_excludes": [
+    "elapsed_ms",
+    "heap_bytes",
+    "nodes",
+    "objects",
+    "resource_count",
+    "tick",
+    "write_tick"
+   ],
+   "sample_differences": [],
+   "prior_game_scripts": "c880ee5d6b962dc1c8411ea82e3d1c8dba3fbbda1ffcb68f59def1829c773489",
+   "prior_last_digest": "9be2b0169027d789a223633d5409bc071de1a13dbb7f14199843be8f5ccd5165",
+   "prior_perf": {
+    "elapsed_process_s": 441.854,
+    "tick": {
+     "steps": 288000,
+     "total_us": 396412312,
+     "mean_ms": 1.3764,
+     "med_of_5m_p95_ms": 1.44,
+     "med_of_5m_p99_ms": 22.4635,
+     "max_of_5m_p99_ms": 37.436,
+     "max_ms": 300.698,
+     "slow_over_16667us": 9966
+    },
+    "write_tick": {
+     "steps": 12563,
+     "total_us": 258238332,
+     "mean_ms": 20.5555,
+     "med_of_5m_p95_ms": 26.819,
+     "med_of_5m_p99_ms": 29.959,
+     "max_of_5m_p99_ms": 142.808,
+     "max_ms": 300.698,
+     "slow_over_16667us": 9964
+    },
+    "write_pct_of_tick_time": 65.14,
+    "slow_without_snapshot": 2,
+    "med_manual_ms": 16.338,
+    "peak_manual_ms": 25.956
+   },
+   "prior_storage": {
+    "automatic_generations": 12571,
+    "automatic_snapshot_bytes": 518377340,
+    "through_8h_seq": 12587,
+    "including_final_read_save": 12588,
+    "extra_in_multi_write_steps": 8,
+    "digests_checked": 16,
+    "digest_last": "9be2b0169027d789a223633d5409bc071de1a13dbb7f14199843be8f5ccd5165",
+    "changed_on_reload": [],
+    "snapshot_bytes": {
+     "min": 27698,
+     "max": 42747,
+     "first": 27698,
+     "last": 42355
+    },
+    "raw_bytes": {
+     "min": 215816,
+     "max": 350752,
+     "first": 215816,
+     "last": 347288
+    }
+   }
+  },
+  "game_scripts_sha256": "3fa8a8aed13de821cf96009adf9b609dd8de5f1b054bc18de5e849aa44c38f4c",
+  "disk_hash_last_snapshot": "6d1f4461c05a219fd37b3e3d34c76bf45ba7292b8de2189c9aedb929a79d34ce"
+ }
+}

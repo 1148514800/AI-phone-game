@@ -1,0 +1,49 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS peer scouting
+PASS peer save scout
+PASS peer opportunity during routine cooldown
+PASS peer direct prompt roles
+PASS peer no retry for same proposal
+PASS peer outcome ok
+PASS only designated partner can reply
+PASS reply bypasses soft gap
+PASS agreement survives reload
+PASS meter tallies
+PASS stale scouting
+PASS stale save scout
+PASS stale opportunity during routine cooldown
+PASS stale direct prompt roles
+PASS stale no retry for same proposal
+PASS stale outcome facts_changed
+PASS meter tallies
+PASS cost scouting
+PASS cost save scout
+PASS cost opportunity during routine cooldown
+PASS cost direct prompt roles
+PASS cost no retry for same proposal
+PASS cost outcome facts_changed
+PASS meter tallies
+PASS timeout scouting
+PASS timeout save scout
+PASS timeout opportunity during routine cooldown
+PASS timeout direct prompt roles
+PASS timeout no retry for same proposal
+PASS timeout outcome action_changed
+PASS meter tallies
+PASS wrong scouting
+PASS wrong save scout
+PASS wrong opportunity during routine cooldown
+PASS wrong direct prompt roles
+PASS wrong no retry for same proposal
+PASS wrong outcome fact_conflict
+PASS meter tallies
+PASS refuse scouting
+PASS refuse save scout
+PASS refuse opportunity during routine cooldown
+PASS refuse direct prompt roles
+PASS refuse no retry for same proposal
+PASS refuse outcome ok
+PASS refusal stands
+PASS meter tallies
+WINDOW58 checks=46 errors=0

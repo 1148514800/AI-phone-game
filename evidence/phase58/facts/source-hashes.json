@@ -1,0 +1,18 @@
+{
+  "evidence/phase575/session/snapshot/000000002804.sav": "507adfdac35497a9ccf7a18de5531c0acf994abc7040943cbf4a4ca15594068a",
+  "game/ai.gd": "6f587b64d13f4c62fc0e46a2a1297366acbfadbfcf957eed41c9577cc6d62224",
+  "game/council.gd": "3537884e1733a3d4b88205696032a9b8b3f885419bfea9d14a1b651d2c6eab5b",
+  "game/direct_prompt.gd": "723366e9bed1ee8ccb7f82850946c8252ae35ee45753be1e853a1ff40579be49",
+  "game/facts58.gd": "38cf7c4edcc364b2f3aa26e784225fc0ea9ca4f508f559214210a34e27e7d06b",
+  "game/guild_ui.gd": "b4757b2cbb91750e66937dcaecb29f9b903ba0361efb4942315123c79856a9dd",
+  "game/hud.gd": "d9b04453395ec43b31de75f174558f46a96b561ac12b2cebc9d63775afa461fa",
+  "game/ledger_ui.gd": "100e4ee4899993385af4ba325a46c0619ff4a3ede6ab94a998c723e70bb13d38",
+  "game/memory575.gd": "5ca7336137078be8afb1afa8ed299715e6fe88c54d38f3937d530a040bd696b9",
+  "game/parley.gd": "594da13c22fdf06b899364f19b2ab9650b8bfe1f7139c9a06755135dc2541b63",
+  "game/story_ui55.gd": "035368cc162092c400a1aec5ddf63a360c78ee6e55aaf620d04e4ee8f52a1622",
+  "game/tales.gd": "02878ed049364ae8747f383af5067973442a030b9e027b75d907029e2ff53ec2",
+  "gateway/app.py": "61edc44eb076e1bcf2c176ba1c968fee0434565fdd6dcfc19b8c8d22711b00c6",
+  "tools/facts58.gd": "32d827d0661a0b3eb2d5cbb78141f414764676301873563edbec862bf0b889e3",
+  "tools/facts58_parity.py": "e60f52a7fcbac267416ea49dbd6df65ec83f2bd76d04120c0a34aed7b79a4770",
+  "tools/facts58_size.gd": "ad3bc6e71243e9cb7a0e3fdf0c96f4fafaa506625ac1ae985d1055ed22d90296"
+}

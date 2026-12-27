@@ -1,0 +1,19 @@
+{
+  "revisions": {
+    "before": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+    "after": "8c61e45973f29763ea2f30eee901047fb1b7de9f"
+  },
+  "script_sha256": "5eb2c0996e4ed789c90836f13a41e655aa76f71adacc4a5026f58f3b45f9f78a",
+  "provider": "none",
+  "engine": "Godot 4.5.1.stable.official.f62fdbde1",
+  "dt": 0.1,
+  "before": "RECOVERY before checks=11 errors=0",
+  "after": "RECOVERY after checks=419 errors=0",
+  "evidence_sha256": {
+    "000000024243.sav": "e7a4ce4a510f912f02028e09ca6092d98db1b21c3151238251828699d123e6b9",
+    "after.txt": "b7aa0ba43eef8867df3f4162fb9870cfba677a824640881475404e46d81c1055",
+    "before.txt": "376ba1d0440368c32bf1d0d1721d5607001b2154f9ca4b96652bbfd375155013",
+    "prior_failure.txt": "925da62a1b670fe62363da864731a013e823d5a3602d5b21962b0146c21bcb27",
+    "refused_24244.bin": "594a2d84b97261d176bd386868e25f0c929ef12b5021af8c28b3623152aab3ab"
+  }
+}

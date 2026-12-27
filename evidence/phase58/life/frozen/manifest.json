@@ -1,0 +1,114 @@
+{
+  "test_fixture_only_revision": "612ebc9c84f7408f3b38b2ce3fb4bd99d2f415d1",
+  "engine": "Godot 4.5.1.stable.official.f62fdbde1",
+  "provider": "none",
+  "tests": [
+    {
+      "test": "life41_test",
+      "ref": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+      "summary": "PASS life41 checks=33 errors=0",
+      "pass_lines": 34
+    },
+    {
+      "test": "guild_test",
+      "ref": "612ebc9c84f7408f3b38b2ce3fb4bd99d2f415d1",
+      "summary": "GUILD pass=44 fail=0",
+      "pass_lines": 44
+    },
+    {
+      "test": "vocation40_test",
+      "ref": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+      "summary": "VOCATION40 pass=69 fail=0",
+      "pass_lines": 69
+    },
+    {
+      "test": "social55_test",
+      "ref": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+      "summary": "SOCIAL55 failures=0",
+      "pass_lines": 50
+    },
+    {
+      "test": "society40_test",
+      "ref": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+      "summary": "PASS society40 checks=53 errors=0",
+      "pass_lines": 54
+    },
+    {
+      "test": "supply40_test",
+      "ref": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+      "summary": "SUPPLY40 checks=37 failed=0",
+      "pass_lines": 37
+    },
+    {
+      "test": "memory575",
+      "ref": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+      "summary": "MEMORY575 failures=0 provider=none",
+      "pass_lines": 58
+    },
+    {
+      "test": "route_contrast575",
+      "ref": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+      "summary": "CONTRAST575 failures=0",
+      "pass_lines": 26
+    },
+    {
+      "test": "world_supply575",
+      "ref": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+      "summary": "SUPPLY575 checks=11 failures=0",
+      "pass_lines": 0
+    },
+    {
+      "test": "world_edges575",
+      "ref": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+      "summary": "EDGES checks=133 failures=0",
+      "pass_lines": 0
+    },
+    {
+      "test": "life58_cases",
+      "ref": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+      "summary": "CASES pass=192 fail=0",
+      "pass_lines": 0
+    },
+    {
+      "test": "slot_test",
+      "ref": "612ebc9c84f7408f3b38b2ce3fb4bd99d2f415d1",
+      "summary": "SLOT failures=0",
+      "pass_lines": 11
+    }
+  ],
+  "initial_freeze": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+  "revision_by_run": {
+    "ship58": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+    "patchedold58": "8c61e45973f29763ea2f30eee901047fb1b7de9f",
+    "recovery_before": "5c0ca9a8e4cd00e4f620453fa1026389e71d17cd",
+    "recovery_after": "8c61e45973f29763ea2f30eee901047fb1b7de9f"
+  },
+  "sha256_initial_freeze": {
+    "tools/life58_cases.gd": "8f1b5f630293cec1295161e505b14d60027408035dbbfbff97426ea40d3c2a57",
+    "tools/life58_trace.gd": "6f6389688a7b30c78fd6d16f569fb6df2a1bbda716281b17b99e2b020c57b3e8",
+    "evidence/phase58/life/000000012377.sav": "31dafe1fad8e9b3bde9dc8a918b076535451f913e93eff542d6804c96bfb520e",
+    "game/currents58.gd": "4f01df11bfe8bb2a835ce516bcff7ca335dc10ac86c7629af26cf74fa0ea0ebf",
+    "game/guild.gd": "1a19b2fbcaabaecd05e73184452890cad10d55b6b925c0831ae9b2f30fe011af",
+    "game/life41.gd": "626fe9f22e14cf8bef2c045c9c0804f6e3101ff1647f63897bfd1e3279c49b4b",
+    "game/purpose58.gd": "03cceb3c1081d0cff933e2e211df9eb6c73b0f51f001c35679b92ba92400b333",
+    "game/vocation.gd": "8a964e4842a8d5fe04c79e14c33db52d059a5acf91bf7205df1c6fb4c664523d",
+    "game/society.gd": "fe7fc710c67a423629dbd81f0118e1d5a2f5b02ce7ae0842627f379fddb38909",
+    "game/social55.gd": "f5f92f23cc9f3b270d624bb297507007ffcae1427c2ce122d633703cbfce76ae",
+    "game/supply.gd": "49418303cb0145d4658295b9a13876b8af75b013d9212d9ab6d1b751f1dab127",
+    "game/vault.gd": "65dae01dc0d9286df1a8020b34f80192a1df794e8efd1c54e8fc5d4847653434",
+    "game/tests/guild_test.gd": "3476b006748c776bc1a8f40e765d91bb5045a00cf477ce80d48aa511e704e281",
+    "game/tests/slot_test.gd": "367dee4bf8f53b5698874ba7d3b1f57ffbc60eddc4430a7b618b318cab18b127"
+  },
+  "corrected_currents_sha256": "dd1072c3d9fbceff31c6eff6dd68d9e444405766dc78a3c91e072293534b54f3",
+  "output_sha256": {
+    "fresh.json": "6e5583e99e7174a44e203679d7b57a59f0f8a0cf03278fa14b25d055c9fb5d4e",
+    "guild_original_fixture.txt": "cbdd020701c9e938812be7399d6b8c70987e79a80a94ce0fc5cdaa96d85de2bd",
+    "guild_test.txt": "a2e211a084b9fc31d6f547fbc876358d14b9464387cf4fb77e2060f7a4345408",
+    "life58_cases.txt": "dcf695cb526c50cab5ac30f891e2d2aa59d9a0a511077ad423da6e861ac48255",
+    "old.json": "1f41bb3d0c7ce747b1b6a6660ae834df926ab89d7c16f8c7651244d7a19a58de",
+    "patchedold58.txt": "bf395269714c4fb0d2bb7ebc8e20ce1b15b1c10267b9928f38db594b7a3af762",
+    "README.md": "24303ce230bb39658cc771898cb25b331efe8ddd520b036c81ff553211462264",
+    "ship58.txt": "8df60880fb267d1d92f2f15d35f69ddbd32c0479b02a2c1bf491706d621ed7dd",
+    "slot_test.txt": "884f8118221bba0c373305280ea34b46185a503de60e68d17d22dfb5a4b62192"
+  }
+}

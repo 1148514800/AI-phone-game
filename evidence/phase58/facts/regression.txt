@@ -1,0 +1,439 @@
+--- place ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS xia only witnessed local marks
+PASS xia shared receipt
+PASS xia scoped supplement does not invalidate identical state
+PASS xia replay recorded mistaken reply
+PASS xia true observation allowed
+PASS xia separately located answer
+PASS xia negation allowed
+PASS xia future allowed
+PASS xia multi-region question
+PASS xia unrelated request
+PASS xia missing imprint never leaked
+PASS wu only witnessed local marks
+PASS wu shared receipt
+PASS wu scoped supplement does not invalidate identical state
+PASS wu replay recorded mistaken reply
+PASS wu true observation allowed
+PASS wu separately located answer
+PASS wu negation allowed
+PASS wu future allowed
+PASS wu multi-region question
+PASS wu unrelated request
+PASS wu missing imprint never leaked
+PASS forest
+PASS pier
+PASS other requests unchanged
+PLACE575 failures=0
+
+--- envelope ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS foreign synthetic message opened once
+PASS foreign localized evidence in direct payload
+foreign observed=fact_conflict
+PASS foreign validated reason
+PASS foreign no rejected speech displayed or saved
+PASS foreign one receipt even for rejected speech
+PASS local synthetic message opened once
+PASS local localized evidence in direct payload
+local observed=ok
+PASS local validated reason
+PASS local no rejected speech displayed or saved
+PASS local one receipt even for rejected speech
+PASS separate synthetic message opened once
+PASS separate localized evidence in direct payload
+separate observed=ok
+PASS separate validated reason
+PASS separate no rejected speech displayed or saved
+PASS separate one receipt even for rejected speech
+PASS late synthetic message opened once
+PASS late localized evidence in direct payload
+late observed=facts_changed
+PASS late validated reason
+PASS late no rejected speech displayed or saved
+PASS late one receipt even for rejected speech
+PLACE_ENVELOPE575 checks=20 failures=0
+
+--- legacy ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+direct_prompt_test checks=78 failures=0
+
+--- memory ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS accepted before branch give
+PASS transaction give
+PASS no duplicate settlement
+PASS receipt from engine
+PASS ration / trust delta
+PASS original consequence retained
+PASS retrieved named commitment
+PASS save 1200
+PASS social state across exit 1200
+PASS original consequence retained
+PASS retrieved named commitment
+PASS save 3000
+PASS social state across exit 3000
+PASS original consequence retained
+PASS retrieved named commitment
+PASS save 6000
+PASS social state across exit 6000
+PASS original consequence retained
+PASS retrieved named commitment
+TWIN {"choice":"give","initial_hash":"3c58d866034d65b8b2fd880d98b47ae7265dbb9092c14786a648986d12007ca8","stages":[{"clues":[],"coins":2,"dest":"cache","elapsed_s":0,"events":3,"intent":"找回母亲留下的织谱","pages":1,"plan":"","rations":1,"receipts":{"姓名":"旅人","守约":1,"搭档":false,"撤约":0,"最近":"首次守约","首次守约":"31s 求援 · 旅人送粮给岫，两人互助"},"reliability":1,"role":"venture","skills":["gale"],"trips":0,"trust":1,"xp":0},{"clues":["空心灯芯","双潮刻度","盐封织谱"],"coins":2,"dest":"first","elapsed_s":120,"events":54,"intent":"找回母亲留下的织谱","pages":24,"plan":"lamps","rations":1,"receipts":{"姓名":"旅人","守约":1,"搭档":false,"撤约":0,"最近":"时限已过，未确认共同成果","首次守约":"31s 求援 · 旅人送粮给岫，两人互助"},"reliability":1,"role":"venture","skills":["gale","tide"],"trips":0,"trust":1,"xp":3},{"clues":["空心灯芯","双潮刻度","盐封织谱"],"coins":2,"dest":"loom","elapsed_s":300,"events":121,"intent":"找回母亲留下的织谱","pages":44,"plan":"salvage","rations":3,"receipts":{"姓名":"旅人","守约":1,"搭档":false,"撤约":0,"最近":"时限已过，未确认共同成果","首次守约":"31s 求援 · 旅人送粮给岫，两人互助"},"reliability":1,"role":"venture","skills":["gale","tide"],"trips":0,"trust":1,"xp":4},{"clues":["空心灯芯","双潮刻度","盐封织谱"],"coins":2,"dest":"cache","elapsed_s":600,"events":203,"intent":"找回母亲留下的织谱","pages":60,"plan":"salvage","rations":3,"receipts":{"姓名":"旅人","守约":1,"搭档":false,"撤约":0,"最近":"时限已过，未确认共同成果","首次守约":"31s 求援 · 旅人送粮给岫，两人互助"},"reliability":1,"role":"venture","skills":["gale","tide"],"trips":1,"trust":1,"xp":9}]}
+PASS accepted before branch withdraw
+PASS transaction withdraw
+PASS no duplicate settlement
+PASS receipt from engine
+PASS ration / trust delta
+PASS original consequence retained
+PASS retrieved named commitment
+PASS save 1200
+PASS social state across exit 1200
+PASS original consequence retained
+PASS retrieved named commitment
+PASS save 3000
+PASS social state across exit 3000
+PASS original consequence retained
+PASS retrieved named commitment
+PASS save 6000
+PASS social state across exit 6000
+PASS original consequence retained
+PASS retrieved named commitment
+TWIN {"choice":"withdraw","initial_hash":"3c58d866034d65b8b2fd880d98b47ae7265dbb9092c14786a648986d12007ca8","stages":[{"clues":[],"coins":2,"dest":"cache","elapsed_s":0,"events":3,"intent":"找回母亲留下的织谱","pages":1,"plan":"","rations":0,"receipts":{"姓名":"旅人","守约":0,"搭档":false,"撤约":1,"撤约经历":"31s 求援 · 旅人撤回送粮承诺 · 信任下降","最近":"撤约经历"},"reliability":-3,"role":"venture","skills":["gale"],"trips":0,"trust":-1,"xp":0},{"clues":["空心灯芯","双潮刻度","盐封织谱"],"coins":2,"dest":"first","elapsed_s":120,"events":52,"intent":"找回母亲留下的织谱","pages":23,"plan":"lamps","rations":0,"receipts":{"姓名":"旅人","守约":0,"搭档":false,"撤约":1,"撤约经历":"31s 求援 · 旅人撤回送粮承诺 · 信任下降","最近":"撤约经历"},"reliability":-3,"role":"venture","skills":["gale","tide"],"trips":0,"trust":-1,"xp":3},{"clues":["空心灯芯","双潮刻度","盐封织谱"],"coins":2,"dest":"cache","elapsed_s":300,"events":109,"intent":"找回母亲留下的织谱","pages":38,"plan":"salvage","rations":1,"receipts":{"姓名":"旅人","守约":0,"搭档":false,"撤约":1,"撤约经历":"31s 求援 · 旅人撤回送粮承诺 · 信任下降","最近":"撤约经历"},"reliability":-3,"role":"venture","skills":["gale","tide"],"trips":0,"trust":-1,"xp":4},{"clues":["空心灯芯","双潮刻度","盐封织谱"],"coins":2,"dest":"loom","elapsed_s":600,"events":203,"intent":"找回母亲留下的织谱","pages":60,"plan":"salvage","rations":2,"receipts":{"姓名":"旅人","守约":0,"搭档":false,"撤约":1,"撤约经历":"31s 求援 · 旅人撤回送粮承诺 · 信任下降","最近":"撤约经历"},"reliability":-3,"role":"venture","skills":["gale","tide"],"trips":1,"trust":-1,"xp":10}]}
+PASS identical starting state
+PASS same actor, different future willingness
+PASS two distinct findings survive 100 deliveries
+PASS participant and chronology
+PASS rumour label
+PASS two distinct findings survive 1500 deliveries
+PASS participant and chronology
+PASS rumour label
+PASS latest row and fixed cap
+PASS bounded bytes despite repeated activity
+SYNTHETIC [{"answer_fields":["0s 亲历 · 和旅人共研「风眼」，抄下术理","0s 亲历 · 和旅人共研「水脉」，抄下术理"],"bytes":8304,"early":["0s 亲历 · 向石遥学会岩甲"],"late":["0s 亲历 · 教会石遥冰锥"],"ordinary":100,"question_bytes":117,"rows":32},{"answer_fields":["0s 亲历 · 和旅人共研「风眼」，抄下术理","0s 亲历 · 和旅人共研「水脉」，抄下术理"],"bytes":8304,"early":["0s 亲历 · 向石遥学会岩甲"],"late":["0s 亲历 · 教会石遥冰锥"],"ordinary":1500,"question_bytes":117,"rows":32}]
+PASS aid delivered
+PASS source page aged out
+PASS 60 pages / 12 anchors
+PASS early success, later breach protected
+PASS saturated journal persists
+PASS named player ahead of other contacts
+PASS no extra detail unless requested
+PASS summary retains numeric totals
+PASS bad receipt rejected before retrieval
+PASS counterfeit outcome fails validation
+SYNTHETIC_TIE {"姓名":"旅人","守约":91,"搭档":false,"撤约":1,"撤约经历":"31s 同行 · 旅人中途撤约 · 信任下降","最近":"一起归来 89","首次守约":"31s 求援 · 旅人送粮给岫，两人互助"}
+MEMORY575 failures=0 provider=none
+
+--- rc ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS settlement with unchanged calls and reordered reply
+PASS no dispatch at zero calls
+PASS retry free status check after unavailable service
+PASS second site retains first-hand evidence
+PASS stable scene
+PASS late speech cannot contradict new discovery
+
+--- agent53 ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS old snapshot upgraded
+PASS atomic rejection []
+PASS atomic rejection ["sell"]
+PASS atomic rejection ["study"]
+PASS atomic rejection ["salt", "salt"]
+PASS atomic rejection ["mint"]
+PASS atomic rejection ["salt", "sell", "rest", "north", "south", "feed"]
+PASS atomic rejection ["consult", "copy"]
+PASS independent tools
+PASS no replay
+PASS unknown tool in saves
+PASS physical harvest checkpoint
+PASS failed sale keeps salt and debits nothing
+failed step ["采盐 · 体力2，盐1包，4贝", "心愿 出海补贴家用 · 改道，运盐受阻，须有货且盐栈付得起。余4贝、盐1包、体力2 · 改道 · 运盐回款 0/1"]
+PASS failure wait
+PASS replan without invalid suffix
+replan { "goal": "找回失落的织谱", "steps": ["copy", "north", "rest", "study"] }
+PASS replacement installed
+PASS second plan completed, both ledgers
+PASS outcome reload
+PASS bounded request retries
+PASS expedition
+PASS invitation ahead of dock
+PASS question and consent are different
+PASS player refuses
+PASS cannot reuse offer
+PASS accept and track
+PASS joint discovery
+PASS ground chat in joint discovery
+PASS preserve hearsay source
+PASS verify observation
+PASS verify at actual site
+inland tools ["forage", "survey", "botany", "east_reed", "east_pump", "book_frost", "study_gale", "research_quake"]
+PASS mainland guild queue
+guild outcome { "version": 3, "goal": "采药后巡查", "mode": "", "todo": [], "past": ["已完成西桥药圃 · 1次返程", "已完成北门浅槽 · 2次返程", "心愿 采药后巡查 · 行程结束 · 阶段达成 · 公会交差 2/1"], "failed": 0, "completed": 1, "blocked": 0.0, "last": "survey", "step_at": 124.199999999997, "offers": 0, "invited": 0.0, "outing": "", "trail": "", "attempts": 0, "lessons": {  }, "cloud_errors": 0, "retry_at": 0.0, "started": 1, "source": "本地", "confirmed": true, "heard": {  } } ["equip_blade", "report", "sleep"]
+PASS completed both commissions
+AGENT53 failures=0
+
+--- parley32 ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS New game has a live meeting
+PASS An autonomous encounter appoints a speaker without player action
+PASS Offer has alternatives and a named addressee
+PASS An invitation cannot assert membership
+PASS Listener cannot initiate or take off mid-conversation
+PASS Player cannot make the other person consent
+PASS Only the current speaker can decline
+PASS Live encounter gets priority before ordinary travel
+PASS Hold the speaker while a decision is in flight
+PASS Offer remains valid during deliberation
+PASS Counterparty's resources changed
+PASS Changed trust invalidates intent
+PASS Offer cannot be moved to another incident
+PASS A new conversation cannot inherit an old offer
+PASS Deadline is exclusive
+PASS Do not retry failed deliberation indefinitely
+PASS Cannot sign a nonexistent proposal
+PASS Speaker can propose leader-weighted shares
+PASS Listener receives confirmed terms and source
+PASS A real change to the proposed split is possible
+PASS No self-acceptance
+PASS Listener can counter
+PASS No counteroffer loop
+PASS No team until the first speaker signs
+PASS Sign the new terms
+PASS Persist agreed terms
+PASS Facts distinguish an expedition from membership of the player
+PASS An agreement cannot be applied twice
+PASS Reload preserves the agreement and its exact roster
+PASS A stocked seller can propose terms
+PASS No proposal for an insolvent buyer
+PASS A trade is a proposal
+PASS No advance charge
+PASS Buyer can decline without entering a team
+PASS Refusal conserves resources
+PASS Refusal cannot be overwritten by an old acceptance
+PASS A live channel has a bounded opportunity to decide
+PASS Plan budget exhausted opens local fallback
+PASS Learner is eligible for a spell the teacher actually knows
+PASS Bad relations can withhold instruction
+PASS Offer a specific lesson
+PASS An offer alone transfers no knowledge
+PASS Listener may accept this lesson
+PASS Listener must answer the same interlocutor's utterance
+PASS A lesson can accompany a counteroffer
+PASS New cut preserves the proposed lesson
+PASS Both parties commit to the lesson
+PASS Student can prepare the new spell for battle
+PASS Answer is grounded in the relationship ledger
+PARLEY32 pass=49 fail=0
+
+--- social55 ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS request from actual shortage
+PASS consent reserves no food
+PASS tracked deadline
+PASS pledge reloaded
+PASS no remote transfer
+PASS one ration and trust on receipt
+PASS no double spending
+PASS journal reload
+PASS broken causal chain refused
+PASS request from actual shortage
+PASS consent reserves no food
+PASS tracked deadline
+PASS pledge reloaded
+PASS withdrawal matters
+PASS no double spending
+PASS journal reload
+PASS broken causal chain refused
+PASS request from actual shortage
+PASS consent reserves no food
+PASS tracked deadline
+PASS pledge reloaded
+PASS missed deadline
+PASS no double spending
+PASS journal reload
+PASS broken causal chain refused
+PASS request from actual shortage
+PASS consent reserves no food
+PASS tracked deadline
+PASS pledge reloaded
+PASS need disappeared
+PASS no double spending
+PASS journal reload
+PASS broken causal chain refused
+PASS request from actual shortage
+PASS decline once
+PASS independent handoff
+PASS correct parties
+PASS no double spending
+PASS journal reload
+PASS broken causal chain refused
+PASS rumour is not a commitment
+PASS bad counter ["survey", 1, ["observe"]]
+PASS bad counter ["cash", 3, ["labor"]]
+PASS bad counter ["cash", 1, ["rest"]]
+PASS bad counter ["tide", 2, ["north", "south", "study"]]
+PASS bad counter ["field", 1, ["observe"]]
+PASS equipment is not learning
+PASS bounded history
+PASS partner history survives pruning and ends
+PASS pruned journal reload
+SOCIAL55 failures=0
+
+--- ai573 ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS first chat dispatched
+PASS same active turn not queued twice
+Repeated tap POSTs=1 ledger calls=1
+PASS one paid turn for a double tap
+PASS distinct actors can ask the same thing
+PASS second lane rejects duplicate but permits follow-up
+PASS follow-up uses the committed turn
+PASS two cancellations retain debit and ignore stale callback
+Pre-shift POSTs=0 ledger calls=0
+PASS avoid a paid request just before the shift
+PASS the displaced plan would fail the existing live facts check
+PASS fresh shore planning remains available
+Fresh plan request bytes=4399
+PASS local snapshot retains revisions and purpose
+PASS wire omits control fields and preserves tools and limits
+PASS fresh contract is valid
+PASS later stock change still blocks action and settles receipt
+PASS time-sensitive invitation still sent near a shift
+PASS manual chat remains available near a shift
+PASS reserve at configured rates
+PASS price and model bound once to original dispatch
+PASS inconsistent ledger blocked spent
+PASS inconsistent ledger blocked prompt
+PASS inconsistent ledger blocked completion
+PASS inconsistent ledger blocked inflight
+PASS synthetic connection probe
+PASS unrelated cancellation cannot interrupt probe
+PASS independent timeout probe
+PASS failed probe is closed with durable uncertain debit
+AI573 checks=26 failures=0
+
+--- direct572 ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS official endpoint
+PASS full endpoint
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid URL refused
+PASS invalid credential or ceiling refused
+PASS invalid credential or ceiling refused
+PASS invalid credential or ceiling refused
+PASS invalid credential or ceiling refused
+PASS invalid credential or ceiling refused
+PASS invalid credential or ceiling refused
+PASS save initial route
+PASS reject before dispatch if estimate exceeds cap
+PASS two concurrent reservations
+PASS no third concurrent flight
+PASS force stop preserves full debit
+PASS out of order usage and cache hit
+PASS no double refund
+PASS invalid usage retains debit
+PASS unresolved survives restart
+PASS two lanes one ledger, no gateway credentials
+PASS last call blocks both lanes
+PASS cancel conservatively
+PASS offline or restart never replenishes
+PASS empty existing ledger fails closed
+PASS switch clears direct state
+PASS masked key field
+PASS encrypted settings never prefill key
+PASS edited endpoint requires new key
+PASS rate pause leaves form intact
+PASS reject provider token on gateway
+PASS background clears input
+PASS resume does not resend
+DIRECT572 checks=39 failures=0
+
+--- inquiry575 ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS invitation for refusal test
+PASS decline leaves investigator free to continue
+PASS remember declined lead across reload
+PASS cannot turn investigation into paid contract
+region mi ["seek_rill", "invite_seek_rill", "seek_chime", "invite_seek_chime", "forage", "garden"]
+PASS alternate investigation chime
+region mi [] 1 field56 { "chime": 2 }
+PASS complete and persist chime
+region xiu ["seek_foam", "forage", "survey"]
+PASS alternate investigation foam
+region xiu [] 1 field56 { "foam": 2 }
+PASS complete and persist foam
+PASS eligible reply through mock envelope
+PASS reject unobserved success
+PASS reject inconsistent destination
+PASS request becomes stale when supplies change
+PASS new discovery invalidates outgoing speculation
+PASS joined fixture
+PASS current party may continue instead
+PASS invitation from current companion
+PASS no forced route
+PASS no duplicate
+PASS respect decision to stay the course
+PASS route available
+PASS no profit from a failed trip, choose another lead
+PASS independent investigation invitation
+PASS meeting before provisions, supplies and research
+PASS accept only at physical meeting
+invitation travel [] 0 { &"ask575": 310, "cast_quake": 0, "joint_rill": 0, "return_rill": 1 } (34.25169, 120.6553) (35.31223, 120.8454)
+PASS follow investigator, observe second mark, escort back
+PASS one return after reload
+priority=5.5 options=["seek_rill", "invite_seek_rill", "seek_chime", "invite_seek_chime", "forage", "survey"]
+PASS can investigate without hero
+PASS no duplicate after send
+PASS adopt offered route
+["seek_rill", "trace_rill", "sleep"]
+PASS reject cross-site job
+road 125.1 (35.76312, 120.7631) ["seek_rill", "trace_rill", "sleep"] route
+road 146.799999999999 (53.58353, 91.08833) ["trace_rill", "sleep"] field56
+PASS checkpoint first mark
+road 153.799999999998 (33.45116, 90.09799) ["sleep"] field56
+road 167.899999999998 (35.12189, 120.4405) [] ship
+PASS two physical contacts and rest
+PASS player's puzzle still available
+INQUIRY575 failures=0
+
+--- allocation575 ---
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS only the last of two calls is reserved
+PASS dispatch automatic field investigation
+PASS direct codec receives optional routes
+PASS synthetic direct reply reaches validated guild queue
+PASS manual reserve blocks further planning on both lanes
+PASS manual message can spend final call
+PASS both replies settled exactly once
+PASS exhaustion stops both manual and automatic sends
+PASS cold meter preserves cap and spend
+PASS waiting to open a negotiation cannot reuse a turn
+PASS only the paired reply can pass the soft gap
+PASS later negotiation cannot reuse this reply slot
+PASS different pair cannot reuse reply slot
+PASS reply still honors short inter-send pause
+PASS reply cannot bypass the rolling minute ceiling
+PASS a reserved last call still takes precedence
+PASS manual recovery remains mandatory
+ALLOCATION575 checks=17 failures=0
