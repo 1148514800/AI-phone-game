@@ -1,5 +1,5 @@
 # 山外旅人 5.7.5 个人试玩
-[源码 c1536f4](https://github.com/1148514800/AI-phone-game/commit/c1536f4756817da0d90363582e578f00d87a43b3) · [安装与配置](https://github.com/1148514800/AI-phone-game/blob/codex/phase-5.7.5/docs/quick575.md)
+[源码 06067b1](https://github.com/1148514800/AI-phone-game/commit/06067b1ae59011c2eb8bb841d6cc9a8b557f6d81) · [安装与配置](https://github.com/1148514800/AI-phone-game/blob/codex/phase-5.7.5/docs/quick575.md)
 
 5.7.2、5.7.3 和 5.7.4 请选相同版本覆盖。装过 5.7 或 5.7.1 时请用 Standalone 并排安装。它有独立存档和额度。普通 APK 用于全新安装或同签名覆盖。请保留原包，切勿卸载旧档。两包签名证书 SHA-256 为 `eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1`。下载文件请核对 SHA256SUMS。
 
