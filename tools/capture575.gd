@@ -149,7 +149,9 @@ func advance():
 			if k=="chime": trip+="far_post far_hall:take_bell far_inn:far_rest far_mill far_hive far_pond far_rift far_bell:far_ring far_hall:far_pay "
 			if k=="foam": trip+="sea_ship:sea_board sea_pool:sea_salt sea_well:sea_eat sea_loom:sea_begin sea_first:sea_cast sea_second:sea_cast "
 			if s.wild.trails[k].step<5: trip+="!"+k+" "+("relic_"+k+" ").repeat(5)
-			if not s.study.get("margins",{}).has(k): trip+="+"+k+" "
+			if not s.study.get("margins",{}).has(k):
+				if s.wild.trails[k].step==5: trip+="!"+k+" "
+				trip+="+"+k+" "
 		trip+="sea_trade:sea_sell sea_port:sea_board far_inn:far_rest well garden_gate garden_bed garden_roof garden_shop garden_nut frost view desk:bounty hunt desk:bounty"
 		route=Array(trip.split(" ",false))
 	super.advance()
@@ -220,6 +222,7 @@ func drive():
 			var enemy=g.enemy(s.p.pos,6)
 			if enemy!=null: return fight(g,enemy)
 			if app.shown_site=="rune_"+site: return tap("use",.65)
+			if "cycle" in b and g.nearby().any(func(row):return row[0]=="rune_"+site): return tap("cycle",.45)
 			return walk(g,g.study.SITES[site][0],true)
 	return super.drive()
 

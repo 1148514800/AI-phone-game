@@ -63,6 +63,10 @@ func start():
 		if not commands: break
 		for cmd in commands: await play(cmd)
 		seq+=1
+	app.music.stop()
+	app.breeze.stop()
 	root.remove_child(app)
 	app.free()
+	app=null
+	await create_timer(.5).timeout
 	quit()

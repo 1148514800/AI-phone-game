@@ -95,10 +95,13 @@ func edge(q,data):
 
 func update_camera(shot=null,elapsed=0.0):
 	var size=get_viewport_rect().size
-	scale=Vector2.ONE*3.0
+	# Assigning even an identical transform dirties the entire CanvasItem
+	# subtree. Compare the actual rounded screen offset, not the actor state.
+	if scale!=Vector2(3,3): scale=Vector2(3,3)
 	camera=g.s.p.pos if g.guild.watch=="" else g.guild.actor(g.s,g.guild.watch).pos
 	if shot!=null: camera=shot
-	position=(size*0.5-camera*48).round()
+	var offset=(size*0.5-camera*48).round()
+	if position!=offset: position=offset
 	bounds=Rect2(camera-size/96,size/48).grow(5)
 	t=g.s.clock+elapsed
 	queue_redraw()

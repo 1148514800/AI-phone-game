@@ -11,6 +11,9 @@ def isolated(args,env=None,report=None):
     info.wShowWindow=con.SW_HIDE
     h,thread,pid,tid=proc.CreateProcess(str(args[0]),subprocess.list2cmdline(list(map(str,args))),None,None,False,0x08000000|0x400,env,None,info)
     thread.Close()
+    # Optional processor group for paired benchmark children only. No change to the host or game.
+    if os.environ.get('MT_BENCH_MASK'):
+        proc.SetProcessAffinityMask(h,int(os.environ['MT_BENCH_MASK'],0))
     if env is not None: env.pop("MT_PROVIDER_KEY",None)
     try:
         evt.WaitForSingleObject(h,0xffffffff)
