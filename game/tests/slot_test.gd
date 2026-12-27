@@ -27,6 +27,8 @@ func play():
 	old.monsters=old.monsters.slice(0,18)
 	for key in ["sea","roster","econ","society","careers","study","reach","rules21","folk","market","garden","power","spell_cd","spell_total","missiles","effects","hunt","trip","story11","task_id","task_start","save_hint","skills","answered","ai_cool","retreat_armed","hunt_state"]:
 		old.erase(key)
+	check(not app.g.vault.write(old),"reject schema 1 with 5.8 expedition data")
+	old.erase("currents")
 	check(app.g.vault.write(old),"write schema 1 test snapshot")
 	app.queue_free()
 	await process_frame

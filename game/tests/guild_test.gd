@@ -123,6 +123,8 @@ func migration():
 	old.trust=4
 	old.pack=["ore3"]
 	old.power=2
+	expect(not g.vault.write(old),"reject schema 2 with 5.8 expedition data")
+	old.erase("currents")
 	expect(old.monsters.size()==20 and g.vault.write(old),"standalone v1.1 schema fixture without new arrays")
 	g=Game.new(g.vault.folder)
 	expect(g.s.world==old.world and g.s.schema==3 and g.s.monsters.size()==22 and g.s.pack==old.pack and g.s.desk==old.desk and g.s.skills==old.skills and g.s.power==2 and g.s.trust==4,"migration preserves old rewards and adds unique encounters once")
