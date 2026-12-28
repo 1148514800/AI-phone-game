@@ -1,2 +1,3 @@
 Android APK source https://github.com/1148514800/AI-phone-game/tree/f9e98e95194cf2f7c6fe4e885bc64037d85408e9
 blind591, blind592 = emulator new game, pre-final HUD, offline, two screenrecord clips, gap between recordings.
+Journey59 01–04 = continuous 121 min development capture, desktop 6 fps, touch pilot, live + local. The release fixes follow-up decisions and UI after this run.
