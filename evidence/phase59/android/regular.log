@@ -1,0 +1,13 @@
+    versionCode=22 minSdk=24 targetSdk=35
+    versionName=0.5.7.1
+Performing Streamed Install
+Success
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Status: ok
+LaunchState: COLD
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+TotalTime: 533
+WaitTime: 534
+Complete
+    versionCode=28 minSdk=24 targetSdk=35
+    versionName=0.5.9

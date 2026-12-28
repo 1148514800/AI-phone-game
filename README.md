@@ -1,4 +1,16 @@
-# 山外旅人 · 活世界与多样化冒险
+# 山外旅人 · 术理与异象
+
+Phase 5.9 · Android 横屏 · 2D 试玩版 · `codex/phase-5.9`
+
+[独立版 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/74c50b729d15b423c5875043ad40c0e621d398fc/MountainTraveler-Phase5.9-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/74c50b729d15b423c5875043ad40c0e621d398fc/MountainTraveler-Phase5.9.apk) · [安装指南、研究与验收报告](docs/phase59-report.md) · [录像与校验清单](https://github.com/godblack3610/AI-phone-game/tree/codex/phase-5.9-downloads)
+
+交付第一张拓片后，打开「寻迹 → 术理研习」。试着让连雷和火球在五秒内先后命中。异象初步平息后，回到现场还有机会和伙伴一起消除余患。
+
+已有进度请先核对应用包名与签名。Windows 异签名包不能直接覆盖，请保留原安装和进度。长测仍有明显慢帧，实体 Android 体验待验。
+
+---
+
+## 历史版 · 5.8
 
 Phase 5.8 · Android 横屏 · 2D 个人试玩版 · `codex/phase-5.8`
 

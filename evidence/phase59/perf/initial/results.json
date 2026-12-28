@@ -1,0 +1,130 @@
+{
+  "58-plain": {
+    "p50": 16665,
+    "p95": 17149,
+    "p99": 17639,
+    "max": 69276,
+    "over50": 1,
+    "over100": 0,
+    "slowest": {
+      "frame": "720",
+      "total_us": "69276",
+      "network_intro": "4",
+      "simulation": "0",
+      "steps": "0",
+      "save": "0",
+      "encode": "0",
+      "validate": "0",
+      "compare": "0",
+      "wait_io": "0",
+      "record": "0",
+      "draw_calls": "148.0"
+    },
+    "max_stages": {
+      "simulation": 20371,
+      "network_intro": 360,
+      "save": 18115,
+      "encode": 6738,
+      "compare": 1669,
+      "validate": 8004,
+      "wait_io": 1348,
+      "record": 12
+    }
+  },
+  "58-record": {
+    "p50": 16665,
+    "p95": 17500,
+    "p99": 17718,
+    "max": 76655,
+    "over50": 1,
+    "over100": 0,
+    "slowest": {
+      "frame": "720",
+      "total_us": "76655",
+      "network_intro": "5",
+      "simulation": "0",
+      "steps": "0",
+      "save": "0",
+      "encode": "0",
+      "validate": "0",
+      "compare": "0",
+      "wait_io": "0",
+      "record": "10639",
+      "draw_calls": "108.0"
+    },
+    "max_stages": {
+      "simulation": 18120,
+      "network_intro": 645,
+      "save": 16003,
+      "encode": 5078,
+      "compare": 1142,
+      "validate": 6969,
+      "wait_io": 6,
+      "record": 15368
+    }
+  },
+  "59-plain": {
+    "p50": 16665,
+    "p95": 17429,
+    "p99": 18241,
+    "max": 25672,
+    "over50": 0,
+    "over100": 0,
+    "slowest": {
+      "frame": "720",
+      "total_us": "25672",
+      "network_intro": "6",
+      "simulation": "0",
+      "steps": "0",
+      "save": "0",
+      "encode": "0",
+      "validate": "0",
+      "compare": "0",
+      "wait_io": "0",
+      "record": "1",
+      "draw_calls": "148.0"
+    },
+    "max_stages": {
+      "simulation": 17645,
+      "network_intro": 481,
+      "save": 15633,
+      "encode": 6143,
+      "compare": 2120,
+      "validate": 8243,
+      "wait_io": 12,
+      "record": 10
+    }
+  },
+  "59-record": {
+    "p50": 16665,
+    "p95": 17261,
+    "p99": 17632,
+    "max": 35052,
+    "over50": 0,
+    "over100": 0,
+    "slowest": {
+      "frame": "0",
+      "total_us": "35052",
+      "network_intro": "60",
+      "simulation": "3",
+      "steps": "0",
+      "save": "0",
+      "encode": "0",
+      "validate": "0",
+      "compare": "0",
+      "wait_io": "0",
+      "record": "4517",
+      "draw_calls": "107.0"
+    },
+    "max_stages": {
+      "simulation": 12398,
+      "network_intro": 200,
+      "save": 11648,
+      "encode": 4033,
+      "compare": 2035,
+      "validate": 4861,
+      "wait_io": 3,
+      "record": 12254
+    }
+  }
+}

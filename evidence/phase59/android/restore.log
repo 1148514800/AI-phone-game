@@ -1,0 +1,12 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Status: ok
+LaunchState: COLD
+Activity: org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp
+TotalTime: 509
+WaitTime: 510
+Complete
+    versionCode=28 minSdk=24 targetSdk=35
+    versionName=0.5.9
+0b5faf87ea20ff6e4e29a7e52514983d5e0c3930e37cf692bc0a5ce2c0ab0082

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Journey59-01.mp4",
+    "begin_ms": 0,
+    "end_ms": 1800000,
+    "source_frames": 10799,
+    "size": 71314118
+  },
+  {
+    "name": "Journey59-02.mp4",
+    "begin_ms": 1800000,
+    "end_ms": 3600101,
+    "source_frames": 10801,
+    "size": 71079280
+  },
+  {
+    "name": "Journey59-03.mp4",
+    "begin_ms": 3600101,
+    "end_ms": 5400031,
+    "source_frames": 10800,
+    "size": 71206099
+  },
+  {
+    "name": "Journey59-04.mp4",
+    "begin_ms": 5400031,
+    "end_ms": 7260129,
+    "source_frames": 11160,
+    "size": 73318356
+  }
+]

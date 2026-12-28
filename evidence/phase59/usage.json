@@ -1,0 +1,33 @@
+{
+  "units": "micro USD, client estimates including uncertain holds",
+  "authorized": {
+    "calls": 40,
+    "budget": 100000
+  },
+  "desktop_before": {
+    "calls": 112,
+    "completion": 2849,
+    "prompt": 133984,
+    "spent": 144218,
+    "uncertain": 1
+  },
+  "desktop_end": {
+    "calls": 142,
+    "completion": 3655,
+    "inflight": 0,
+    "locked": false,
+    "prompt": 167120,
+    "route": "offline",
+    "spent": 178966,
+    "uncertain": 1
+  },
+  "android_end": {
+    "calls": 9,
+    "spent": 20355,
+    "source": "android/rcQuota.png"
+  },
+  "delta": {
+    "calls": 39,
+    "spent": 55103
+  }
+}

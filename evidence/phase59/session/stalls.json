@@ -1,0 +1,31 @@
+{
+  "minutes": 121,
+  "over50": 48060,
+  "over100": 26466,
+  "over250": 24,
+  "worst": [
+    1150218,
+    743972,
+    "",
+    [
+      57,
+      73317,
+      13
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    654804,
+    116.0
+  ],
+  "slow_during_save": 163,
+  "slow_with_10ms_save": 143,
+  "slow_with_10ms_simulation": 192,
+  "slow_with_10ms_capture": 1684,
+  "peak_heap": 122547104,
+  "not_saving_or_recording": 45733
+}

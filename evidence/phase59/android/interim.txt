@@ -1,0 +1,22 @@
+0b5faf87ea20ff6e4e29a7e52514983d5e0c3930e37cf692bc0a5ce2c0ab0082  dist/Phase5.9/MountainTraveler-Phase5.9-Standalone.apk
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+package: name='org.mountaintraveler.snowgarden.personal' versionCode='28' versionName='0.5.9' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+uses-permission: name='android.permission.INTERNET'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+aligned
+aa8fac22a6d771d88f0e92e01cd99a02c2f76c618d73757b4c0070373ff7307c  dist/Phase5.9/MountainTraveler-Phase5.9.apk
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Signer #1 certificate SHA-256 digest: 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+package: name='org.mountaintraveler.snowgarden.phase2' versionCode='28' versionName='0.5.9' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+uses-permission: name='android.permission.INTERNET'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+aligned
