@@ -157,6 +157,9 @@ func finish(g,e,group,method):
 			for other in group:
 				if other!=id: share(g,id,other,k)
 	if method in ["gear","spell","pair"]: strength+=1
+	# Returning to a damaged site, two practitioners can cross-check the imprint.
+	if method=="pair" and c.strain[k] and group.size()>1 and group.all(func(id):return g.currents.spell(g,id,k)!=""):
+		strength+=1
 	f.strength=mini(strength,4)
 	f.audit=float(s.clock+64)
 	f.serial=c.n

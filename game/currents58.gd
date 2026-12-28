@@ -167,6 +167,10 @@ func rating(g,e,id):
 	points+=R.VALUES[id].study*.32
 	points-=minf(6,f.rounds.get("field58_"+e.k,0)*.65)
 	if e.k=="wake" and id in R.ISLAND: points+=3
+	if g.s.currents.strain[e.k]:
+		var prior=g.s.currents.lab.get(id,{}).get(e.k,{})
+		if prior and lab.level(prior): points+=4
+		if "tide" in f.bag: points+=2
 	if e.lead!="" and spell(g,id,e.k)!=spell(g,e.lead,e.k): points+=2
 	if e.lead!="" and e.lead!=id:
 		points+=mini(4,f.trust.get(e.lead,0)+g.s.folk[e.lead].trust.get(id,0))
@@ -378,12 +382,16 @@ func local(g,e):
 		choice="assist_field"
 		if f.trust.get(e.lead,0)<0: choice="decline"
 		elif "share_field" in d.options and g.s.folk[e.lead].rations==0: choice="share_field"
-	elif e.phase=="review": choice="take_reading"
+	elif e.phase=="review":
+		choice="take_reading"
+		if g.s.currents.strain[e.k] and "hold_ward" in d.options and g.guild.actor(g.s,id).hp>=55:
+			choice="hold_ward"
 	else:
 		var peers=d.options.keys().filter(func(t):return t.begins_with("seek_peer_"))
 		var bond=f.trust.get("player",0)
 		if "ask_traveler" in d.options and g.near(g.guild.actor(g.s,id).pos,10) and bond>=1 and not f.rounds.has("field58_"+e.k):
 			choice="ask_traveler"
+		elif peers and g.s.currents.strain[e.k]: choice=peers[0]
 		elif "solo_test" in d.options and R.VALUES[id].study>=7 and not lab.level(g.s.currents.lab.get(id,{}).get(e.k,{"seen":0,"lesson":0,"proof":0})): choice="solo_test"
 		elif peers and (not "solo_ward" in d.options or id in ["shi","mi","tao"] or f.rations==0 or g.s.annals.people[id].role=="lead"): choice=peers[0]
 		elif "solo_ward" in d.options: choice="solo_ward"
