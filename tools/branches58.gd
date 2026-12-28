@@ -612,8 +612,9 @@ func receipts591(path,k):
 		else:
 			request(g,id,"solo_ward" if key=="solo_ward" else "solo_test")
 		# Controlled last station, independently vary work, fitness, resource and method.
-		s.monsters=[]
 		a.pos=w.site(e,true)[1]
+		for monster in s.monsters:
+			if monster.pos.distance_to(a.pos)<8: monster.pos=Vector2(36,119)
 		s.p.pos=a.pos
 		s.p.hp=80
 		e.scan=true
