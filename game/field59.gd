@@ -45,6 +45,15 @@ static func valid(c):
 		if not row is Dictionary or not row.get("actors",[]) is Array or not row.get("player",false) is bool: return false
 		for id in row.get("actors",[]):
 			if id not in R.IDS or row.actors.count(id)!=1: return false
+		if not row.get("trials",[]) is Array or row.get("trials",[]).size()>2: return false
+		var authors=[]
+		for trial in row.get("trials",[]):
+			if not trial is Dictionary or row.get("k") not in KEYS or trial.get("spells")!=PAIR[row.k] or trial.get("spent")!=26: return false
+			if not row.get("t") is float or not trial.get("at") is float or not is_finite(trial.at) or trial.at<row.get("t",0): return false
+			var who=trial.get("who")
+			if who in authors or (who!="player" and (who not in row.get("actors",[]) or row.get("method")!="experiment")): return false
+			authors.append(who)
+		if row.get("method")=="experiment" and (row.get("actors",[]).size()!=1 or row.actors[0] not in authors): return false
 		if not row.get("follow","") is String or row.get("follow","").length()>100: return false
 	return true
 
@@ -123,7 +132,7 @@ func hit(g,id,spell):
 func share(g,teacher,pupil,k):
 	var a=note(g.s,teacher,k)
 	var b=note(g.s,pupil,k)
-	if not level(a) or b.lesson or level(b): return false
+	if teacher==pupil or not level(a) or b.lesson or level(b): return false
 	b.lesson=1
 	g.world_dirty=true
 	b.why=g.guild.tag(teacher)+"示范"+NAME[k]
@@ -131,6 +140,26 @@ func share(g,teacher,pupil,k):
 		if id!="player":
 			g.guild.remember(g,id,"experiment59",g.guild.tag(teacher)+"向"+g.guild.tag(pupil)+"示范"+NAME[k],pupil if id==teacher else teacher,1)
 	return true
+
+# A field trial channels two known spells into the same surveyed site.
+# The caller has checked the site, time, work, health and available focus.
+func channel(g,row,id,k,pos):
+	var s=g.s
+	if id=="player":
+		s.energy-=26
+		s.recover_delay=1.6
+		s.spell_cd=1.2
+	else:
+		var actor=g.guild.actor(s,id)
+		actor.focus31=actor.get("focus31",100.0)-26
+		actor.recover32=s.clock+1.5
+		actor.cast=.45
+	for key in PAIR[k]:
+		g.study.practice(g,id,key)
+	if g.near(pos,14): g.combat._effect(s,FX[k],pos,.8)
+	if not row.has("trials"): row.trials=[]
+	row.trials.append({"who":id,"spells":PAIR[k].duplicate(),"spent":26,"at":s.clock})
+	prove(g,id,k,"第%d次异象 · 现场验证"%row.n+idea(g,k))
 
 func finish(g,e,group,method):
 	var s=g.s
@@ -145,8 +174,8 @@ func finish(g,e,group,method):
 	for id in group:
 		observe(g,id,k,g.currents.site(e,true)[0]+"处置异象")
 		var a=note(s,id,k)
-		if ready(g,id,k) and (method=="spell" or method=="pair"):
-			prove(g,id,k,"在"+g.currents.site(e,true)[0]+("合勘" if method=="pair" else "施术复核"))
+		if method=="experiment":
+			channel(g,c.book.back(),id,k,g.currents.site(e,true)[1])
 		if level(a): strength+=1
 		if id!="player" and strength<3 and "tide" in s.folk[id].bag:
 			s.folk[id].bag.erase("tide")
@@ -156,7 +185,7 @@ func finish(g,e,group,method):
 		if group.size()>1:
 			for other in group:
 				if other!=id: share(g,id,other,k)
-	if method in ["gear","spell","pair"]: strength+=1
+	if method in ["gear","spell","pair","experiment"]: strength+=1
 	# Returning to a damaged site, two practitioners can cross-check the imprint.
 	if method=="pair" and c.strain[k] and group.size()>1 and group.all(func(id):return g.currents.spell(g,id,k)!=""):
 		strength+=1
@@ -168,14 +197,15 @@ func finish(g,e,group,method):
 func reinforce(g,k):
 	var s=g.s
 	var f=s.currents.after.get(k,{})
-	if not f.has("audit") or f.strength>=4 or s.clock>=f.audit or s.energy<26 or s.p.hp<=0: return false
+	if not f.has("audit") or not f.won or s.spell_cd>0 or f.strength>=4 or s.clock>=f.audit or s.energy<26 or s.p.hp<=0: return false
 	if not g.in_reach(g.currents.SITES[k][2+f.v][1],3) or not ready(g,"player",k): return false
-	s.energy-=26
-	s.recover_delay=1.6
+	var index=s.currents.book.find_custom(func(r):return r.n==f.serial and r.k==k and r.get("v",0)==f.v)
+	if index<0: return false
+	var row=s.currents.book[index]
+	if row.get("trials",[]).any(func(r):return r.who=="player"): return false
 	f.strength=4
 	observe(g,"player",k,"现场加固")
-	prove(g,"player",k,"复查前在现场验证"+idea(g,k))
-	var row=s.currents.book.back()
+	channel(g,row,"player",k,g.currents.SITES[k][2+f.v][1])
 	row.follow="旅人已加固，等待复查"
 	return true
 
@@ -260,7 +290,7 @@ func panel(g):
 		lines.append("到%s加固 · 需两术与26精力 · %d秒"%[g.currents.SITES[k][2+f.v][0],maxi(0,ceili(f.audit-s.clock))])
 		opts.append(["现场加固","bind59"])
 	elif f.has("audit"): lines.append("已充分加固 · 等待现场复查")
-	else: lines.append("可与伙伴合勘"+g.currents.TITLE[k]+"，验证术理")
+	else: lines.append("合勘只记观察 · 连击或现场加固才算验证")
 	var peer=g.wild.peer(g)
 	if peer!="": opts.append(["与"+g.guild.tag(peer)+"传习","teach59"])
 	opts.append(["异象手记","history58"])
@@ -284,11 +314,11 @@ func action(app,id):
 		ok=reinforce(g,active)
 	else:
 		var peer=g.wild.peer(g)
-		if peer!="" and g.currents.at(g,peer,g.s.p.pos,3) and g.s.folk[peer].trust.get("player",0)>=0 and not g.council.blocked(g,peer):
+		if g.s.p.hp>0 and peer!="" and g.currents.at(g,peer,g.s.p.pos,3) and g.s.folk[peer].trust.get("player",0)>=0 and not g.council.blocked(g,peer):
 			ok=share(g,"player",peer,active) or share(g,peer,"player",active)
 	if not ok:
 		g.s=before
-		app.toast("需一方掌握，另一方未学过，且彼此信任并靠近" if id=="teach59" else "请核对地点、精力、两术和复查时间","")
+		app.toast("需一方掌握，另一方未学过，且彼此信任并靠近" if id=="teach59" else "请核对地点、精力、冷却、两术和复查时间","")
 	elif not g.save(): g.s=before
 	else: app.toast("已记录 · "+NAME[active],"success")
 	return true

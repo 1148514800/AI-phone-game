@@ -392,7 +392,11 @@ func scene_facts(g,id,question="",thread=[]):
 	var lens=Facts58.topics(g,id,question,thread)
 	if lens:
 		scene["核对依据"]=lens
-		if lens.has("本次只问此地"): scene["本次只问此地"]=lens["本次只问此地"]
+		if lens.has("本次只问此地"):
+			var place=lens["本次只问此地"]
+			scene["本次只问此地"]=place
+			scene["个人线索"]=place["亲眼所见"].map(func(v):return "亲见"+v)
+			scene["同路亲历"]=place.get("同路亲历",[])
 	return scene
 
 func scene_changed(g,id,prior,line="",thread=[]):
@@ -456,7 +460,7 @@ func request_plan(id,g,message="",kind="plan"):
 	# Avoid buying a plan against the outgoing shift. A subsequent scan uses
 	# fresh facts if still eligible. Dialogue and invitations are never held.
 	if kind=="field" and mode=="cloud" and data.status.get("agent53",false) and data.status.get("shore",false):
-		if g.s.sea.shift<=g.s.clock+SHIFT_MARGIN: return false
+		if minf(g.s.sea.shift,g.s.folk[id].at)<=g.s.clock+SHIFT_MARGIN: return false
 		if data.status.get("agent54",false) and data.status.has("caps"):
 			var routes=shore_examples(g,id,data.status)
 			# Open goals can still be put on hold or abandoned.
@@ -753,7 +757,15 @@ func invalid_reason(g,r):
 		# refusal or apply to a new career cycle after a delayed response.
 		if prior.has("异象调查") or live.status.has("异象调查"):
 			if kind!="field" or not live.status.has("异象调查") or not prior.has("异象调查"): return "action_changed"
-			for key in ["异象调查","food","life","实际搭档"]:
+			# Only an invitation depends on the traveller's changing area.
+			var old_case=prior["异象调查"].duplicate()
+			var now_case=live.status["异象调查"].duplicate()
+			if r.action in ["solo_test","solo_trace","solo_ward"] and "旅人" not in r.say:
+				for details in [old_case,now_case]:
+					if details.has("旅人"):
+						details["旅人"]=details["旅人"].trim_prefix(details["旅人"].get_slice(" · ",0))
+			if old_case!=now_case: return "facts_changed"
+			for key in ["food","life","实际搭档","提议中"]:
 				if prior.get(key)!=live.status.get(key): return "facts_changed"
 			if not g.currents.consistent(g,who,r.action,r.say): return "fact_conflict"
 		if prior.has("inquiry") or live.status.has("inquiry"):

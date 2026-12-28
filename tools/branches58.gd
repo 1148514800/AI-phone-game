@@ -440,7 +440,7 @@ func attempt(path,k,mode):
 			if mode=="independent":
 				click(g,"spell")
 				break
-			if e.signed and e.read and w.at(g,lead,goal,2.8):
+			if w.join_ready(g,e):
 				click(g,"join")
 				break
 		if reload_now:
@@ -586,11 +586,76 @@ func lost_sign(path,k):
 			click(g,"gear",false)
 			check(s.currents.open,"unequipped item cannot finish")
 
+func receipts591(path,k):
+	for key in ["solo_ward","solo_test","short","early","hurt","other","joined"]:
+		var g=fork(path)
+		var w=g.currents
+		var s=g.s
+		var c=s.currents
+		var e=c.open
+		var id=e.lead
+		var a=g.guild.actor(s,id)
+		var lab=w.lab
+		var n=lab.note(s,id,k)
+		var old=n.proof
+		var trips=s.folk[id].trips
+		for magic in lab.PAIR[k]+[w.SPELL[k]]:
+			g.study.learn(g,id,magic)
+		a.focus31=80.
+		a.hp=g.party.max_hp(id)
+		s.folk[id].rations=2
+		var signed=key in ["early","hurt","other","joined"]
+		if signed:
+			s.folk[id].trust.player=1
+			request(g,id,"ask_traveler")
+			click(g,"yes")
+		else:
+			request(g,id,"solo_ward" if key=="solo_ward" else "solo_test")
+		# Controlled last station, independently vary work, fitness, resource and method.
+		s.monsters=[]
+		a.pos=w.site(e,true)[1]
+		s.p.pos=a.pos
+		s.p.hp=80
+		e.scan=true
+		e.ember=s.clock+50
+		e.read=true
+		e.steps[id].leg=3
+		e.steps[id].work=0.1 if key=="early" else 1.7
+		if key=="hurt": a.hp=18
+		if key=="short": a.focus31=10.
+		s.water=2
+		if signed:
+			click(g,str(e.clue) if key=="other" else "join",false)
+		else:
+			w.journey(g,e,.1)
+		var completes=key in ["solo_test","solo_ward","joined","other"]
+		check(c.open.is_empty()==completes,key+" settlement "+k)
+		check(s.folk[id].trips==trips+int(completes and key!="other"),key+" actual work "+k)
+		check(n.proof==old+int(key=="solo_test"),key+" exclusive proof "+k)
+		if key=="solo_test" and not c.open:
+			check(c.book.back().method=="experiment" and a.focus31==54.,key+" separate execution "+k)
+			var restored=boot(g)
+			var saved=restored.s.currents
+			check(saved.lab[id][k].proof==old+1 and saved.book.back().trials[0].who==id,"unique saved trial")
+			check(not w.finish(g,e,[id],false,"experiment") and n.proof==old+1,"duplicate denied")
+			var broken=restored.s.duplicate(true)
+			broken.currents.book.back().trials[0].who="player"
+			check(not w.valid(broken),"no other author")
+		if key=="short":
+			check(e.phase=="review" and e.steps[id].work==0 and n.miss>0,"short: new decision")
+			request(g,id,"take_reading")
+			w.journey(g,e,.1)
+			check(c.open and n.proof==old,"repeat work after shortage")
+			w.journey(g,e,1.6)
+			check(not c.open and c.book.back().method=="trace" and n.proof==old,"no free proof after recovery")
+		msg("SETTLE",{"k":k,"case":key,"id":id,"delta":n.proof-old,"trips":s.folk[id].trips-trips,"focus":a.focus31,"closed":not c.open})
+
 func run():
 	var args=OS.get_cmdline_user_args()
 	if args.size()<1: quit(2); return
 	var paths=select_roots(args[0].replace("\\","/"))
 	for k in paths:
+		receipts591(paths[k],k)
 		unprompted(paths[k],k)
 		replan(paths[k],k)
 		expire(paths[k],k)

@@ -18,12 +18,26 @@ const SKIP=["请你","帮我去","跟我走","和我去","一起去","邀我","�
 const ORIGINS=["传闻","当面转述","驿站消息","水闸公报"]
 const LEDGER=["experiment59","venture58","field58","lesson","teach","master","learn","inquiry","field56","rescue_mail","battle","boss","rescue","aid","share","sail","team","trace","patrol","road_meal","donate","lamp","expedition","pair","notice","mentor","discovery"]
 
+# Add retrieval tags only. Keep the player's message intact for dialogue.
+const EN_PLACES={"rill":["rill","vine valley","this valley","this stream","creek","vine ravine"],"chime":["chime forest","this forest","bell forest","chiming woods","these woods","mingling forest"],"foam":["white sail","white-sail","this ferry","this harbor","this harbour","baifan"]}
+const EN_PEERS={"shi":"shi yao","xia":"xia mang","mi":"mi shuo","wu":"wu che","tao":"tao yin","xiu":"xiu","lian":"lian qing","yan":"yan deng","wan":"wan he"}
+
+static func tags(line):
+	var english=" "+line.to_lower().replace("?"," ").replace(","," ").replace("."," ")+" "
+	if not M.has_any(english,[" discover"," remember"," saw "," see "," find "," found "," learn"," investigate"," studied"," research"," together"," what about"," explored"," did we "]): return line
+	line+=" 发现"
+	if M.has_any(english,[" together"," we "," with "," us "]): line+=" 一起"
+	if M.has_any(english,[" there "," that place "]): line+=" 那里"
+	for who in EN_PEERS:
+		if (" "+EN_PEERS[who]+" ") in english or (" "+EN_PEERS[who].replace(" ","")+" ") in english: line+=" "+ROSTER.CAST[who]
+	return line
+
 static func regions(line):
 	var found=[]
 	for k in PLACES:
 		var at=line.length()
-		for name_ in PLACES[k]:
-			var pos=line.find(name_)
+		for name_ in PLACES[k]+EN_PLACES[k]:
+			var pos=line.findn(name_)
 			if pos>=0: at=mini(pos,at)
 		if at<line.length(): found.append([at,k])
 	found.sort_custom(func(a,b): return a[0]<b[0])
@@ -34,6 +48,7 @@ static func routing(line):
 	return M.has_any(line.replace("一起去过","到过").replace("和我去过","到过"),SKIP)
 
 static func focus(line,thread=[]):
+	line=tags(line)
 	var sites=regions(line)
 	var named=sites.size()>0
 	if not named and thread and M.has_any(line,REFER):
@@ -85,16 +100,19 @@ static func with_player(e):
 # the question. Do not attach the player's relic rewards to another pair.
 const ROSTER=preload("res://registry.gd")
 static func named_peers(id,line):
+	line=tags(line)
 	var peers=[]
 	if not M.has_any(line,JOINT+["合勘","协力","共事","并肩","教过","教会","教给","传授","一同","一道","合作","学过","学会","一起查","同去"]): return peers
 	for who in ROSTER.IDS:
 		if who!=id and ROSTER.CAST[who] in line: peers.append(who)
 	return peers
 
-static func together(g,id,line,peer="player"):
+static func together(g,id,line,peer="player",scope=[]):
+	var places=scope if scope else regions(line)
 	var rows=[]
 	for e in g.s.folk[id].mem:
 		if e.peer!=peer or provenance(e)!="亲历" or e.key not in LEDGER: continue
+		if places and not places.any(func(k):return M.has_any(e.result,PLACES[k]+g.wild.SITE[k]+[g.wild.TITLE[k],CASES[k][1],g.study.Margins.TITLE[k]])): continue
 		var score=M.score(e,line)
 		rows.append([score+e.weight,e,score])
 	var found=M.select(rows,line,3)
@@ -105,9 +123,9 @@ static func together(g,id,line,peer="player"):
 	var readings=[]
 	for k in g.wild.KEYS:
 		if peer!="player": break
+		if places and k not in places: continue
 		if g.s.wild.trails[k].shared==id: studies.append(g.wild.TITLE[k])
 		if g.s.study.get("margins",{}).get(k)==id: readings.append(g.study.Margins.TITLE[k])
-	var places=regions(line)
 	var named_cases=CASES.values().filter(func(pair):return line.contains(pair[1]))
 	var receipts=[]
 	for row in g.s.get("currents",{}).get("book",[]):
@@ -126,6 +144,7 @@ static func together(g,id,line,peer="player"):
 		out["同读"]=readings
 	else:
 		out["同行双方"]=ROSTER.CAST[id]+"和"+who
+	if places: return out
 	var tie=g.Social.tie(g,id,peer)
 	if tie:
 		for mark in ["first_kept","setback"]:
@@ -172,6 +191,7 @@ static func sources(f,line,sites):
 	return notes.map(func(e):return "%ds %s%s · %s"%[e.time,provenance(e),"（"+e.source+"）" if provenance(e)=="转述" else "",e.result.left(64)])
 
 static func topics(g,id,line,thread):
+	line=tags(line)
 	if line.is_empty() or routing(line): return {}
 	var f=g.s.folk[id]
 	var evidence={}
@@ -190,7 +210,11 @@ static func topics(g,id,line,thread):
 	if named.size()>2:
 		evidence["指代"]="多名同伴，先问清想了解谁"
 	else:
-		for peer in named: evidence["与"+ROSTER.CAST[peer]]=together(g,id,line,peer)
+		for peer in named: evidence["与"+ROSTER.CAST[peer]]=together(g,id,line,peer,sites)
+		if sites and not named and M.has_any(line,JOINT): evidence["与旅人"]=together(g,id,line,"player",sites)
+		if named:
+			for place in evidence.get("逐地核对",[])+([evidence["本次只问此地"]] if evidence.has("本次只问此地") else []):
+				for key in ["与旅人共研","与旅人同读","同路亲历"]: place.erase(key)
 	if not sites and not evidence and M.has_any(line,JOINT) and M.has_any(line,SEEN+["做了","做过","干过","经历","冒险过","帮过","打过","击退","教过","学过","补全","同读","合作过"]):
 		evidence["与旅人"]=together(g,id,line)
 	if M.has_any(line,GOODS) and not g.council.ask_trade(line) and not M.has_any(line,["上次","从前","以前","当时","曾经","那次","换","交易","卖","买"]):
@@ -233,6 +257,7 @@ static func wrong_place(g,question,answer,thread=[]):
 				for term in aliases:
 					var at=part.find(term)
 					if at<0: continue
+					if scope.size()==1 and scope[0]!=k: return true
 					if here!="" and here!=k: return true
 					if not k in positions or positions[k]>at: positions[k]=at
 		if ordered and M.has_any(part,["分别","依次","对应"]) and positions.size()==ordered.size():

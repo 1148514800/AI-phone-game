@@ -33,6 +33,13 @@ func copy_world(source,label):
 	return World.new(dest)
 
 func places(g):
+	var ask="What did we discover together in this forest?"
+	check(F.focus(ask)==["chime"],"English forest scope")
+	check(F.focus("What about there?",[{"旅人":ask}])==["chime"],"English prior")
+	check(F.named_peers("xia","What did you find with Shi Yao in this forest?")==["shi"],"English pair")
+	check(F.wrong_place(g,ask,"鸣铃林有无声钟，溪谷里还见到了银鱼。"),"off-topic other place")
+	check(not F.wrong_place(g,ask,"我在鸣铃林找到了无声钟。"),"accurate answer")
+
 	var q="你在溪谷调查时亲眼见过哪两处痕迹？"
 	var prior=[{"旅人":q,"答复":"鱼骨刻痕和逆泉眼。"}]
 	var pair=[{"旅人":"白帆渡和鸣铃林各看见了什么？","答复":"各有两处。"}]

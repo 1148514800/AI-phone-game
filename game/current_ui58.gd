@@ -45,9 +45,10 @@ static func copy(g):
 		elif k=="echo": lines.append("留意金色风眼 · 风刃能截住倒刺")
 		else: lines.append("手动通渠用一份水 · 施术或借甲可省水")
 		if here:
-			if e.signed and e.read and w.at(g,e.lead,a[1],2.8): opts.append(["一起动手","cur58_join",1])
+			if w.join_ready(g,e): opts.append(["一起动手","cur58_join",1])
+			elif e.signed: lines.append("等同伴完成辨纹再一起动手，独自处置不算合勘")
 			var who=w.ready_peer(g,e)
-			if who!="": opts.append([g.guild.tag(who)+"辨流","cur58_pair"])
+			if who!="": opts.append([g.guild.tag(who)+"辨流 · 26精","cur58_pair"])
 			var spell=w.spell(g,"player",k)
 			if spell!="": opts.append([g.study.NAMES[spell]+" · 26精","cur58_spell"])
 			if g.study.equipped(g,"player",w.EQUIP[k]): opts.append(["借"+g.study.GEAR[w.EQUIP[k]],"cur58_gear"])

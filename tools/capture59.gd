@@ -34,12 +34,85 @@ var frame_ms=[]
 var previous_us=0
 var next_minute=60000
 
+var profile
+var draw_count=0
+var record_images=true
+var rate591=30
+var fixed591=false
+var dense591=false
+var mobs591=0
+var idle591=false
+var cursor591=0
+var forced591=false
+var gpu591=false
+var hidden591=false
+var research591=""
+var checked591=-1
+var last591=Vector2.ZERO
+var length591=0.0
+var input591=[[1,"close"],[3,153,567,64,0],[2,153,567,0,-64],[2,153,567,-64,0],[1,"fire"],[2,153,567,0,64],[1,"dash"],[1,"map"],[1,"close"]]
+
+# Controlled load only. Reposition existing actors in this disposable copy
+# before starting the clock. No stat, AI, quest or rate overrides.
+func arena591():
+	var g=app.g
+	var s=g.s
+	var i=0
+	for id in s.folk:
+		var pos=s.p.pos+Vector2.from_angle(TAU*i/9)*3.5
+		g.guild.actor(s,id).pos=g.map.safe(pos)
+		i+=1
+	for m in s.monsters:
+		if m.hp<=0 or m.elite or m.has("wild"): continue
+		m.pos=g.map.safe(s.p.pos+Vector2.from_angle(TAU*mobs591/10)*4.0)
+		m.home=m.pos
+		mobs591+=1
+		if mobs591==10: break
+	record("fixture",{"relocated_mobs":mobs591,"relocated_people":i})
+
+func next591():
+	if dense591 and app.page=="":
+		var mob=app.g.enemy(app.g.s.p.pos,8)
+		if mob!=null: return fight(app.g,mob)
+	if not fixed591:
+		if profile and app.g.s.currents.has("lab"):
+			var c=app.g.s.currents
+			var b=buttons()
+			if research591!="" and app.page=="trails56" and "lab59_dew" in b: return tap("lab59_dew",1)
+			if research591!="" and app.page=="research59":
+				if app.g.currents.lab.active!=research591: return tap("lab59_"+research591,1.2)
+				research591=""
+				if "bind59" in b: return tap("bind59",1.5)
+				return tap("close",1)
+			if not c.open and c.book and c.n!=checked591 and app.page=="" and "trails56" in b:
+				checked591=c.n
+				if c.book.back().get("player",false):
+					research591=c.book.back().k
+					return tap("trails56",.8)
+		return drive()
+	if idle591 and cursor591: return [1]
+	var row=input591[cursor591]
+	cursor591=1 if cursor591==input591.size()-1 else cursor591+1
+	return row
+
 var diag
 var capture_us=0
 func measure_frames():
 	var stamp=Time.get_ticks_usec()
 	if previous_us:
 		frame_ms.append((stamp-previous_us)*0.001)
+		if profile:
+			var drawn=Engine.get_frames_drawn()
+			var player=app.g.s.p.pos
+			if last591!=Vector2.ZERO and player.distance_to(last591)<2: length591+=player.distance_to(last591)
+			last591=player
+			var costs=[]
+			if gpu591:
+				costs=[RenderingServer.viewport_get_measured_render_time_cpu(root.get_viewport_rid()),RenderingServer.viewport_get_measured_render_time_gpu(root.get_viewport_rid())]
+			profile.store_line(",".join([stamp-start,stamp-previous_us,int(root.has_focus()),int(DisplayServer.window_can_draw()),drawn-draw_count,int(forced591),capture_us,int(Performance.get_monitor(Performance.TIME_PROCESS)*1000000),int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),OS.get_static_memory_usage(),int(app.g.s.clock*1000),app.page]+app.trace59+app.g.vault.timings+costs))
+			draw_count=drawn
+			forced591=false
+			if rendered%300==0: profile.flush()
 		if stamp-previous_us>50000:
 			diag.store_line(JSON.stringify([wall_ms,stamp-previous_us,app.page,app.trace59,app.g.vault.timings,capture_us,Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)]))
 	app.trace59.fill(0)
@@ -137,6 +210,7 @@ func capture():
 	# A covered desktop window may suppress swaps. Sample only real renders,
 	# never padding a missed deadline with a second copy of the last image.
 	if not DisplayServer.window_can_draw() or Engine.get_frames_drawn()==last_render:
+		forced591=true
 		RenderingServer.force_draw(false,0.0)
 	last_render=Engine.get_frames_drawn()
 	var frame=root.get_texture().get_image()
@@ -361,7 +435,9 @@ func run():
 		quit(2)
 		return
 	timeline.store_line("frame,ms")
-	app=capture_script().new()
+	var stock=OS.get_environment("MT_STOCK591")=="1"
+	if stock: root.always_on_top=true
+	app=preload("res://main.gd").new() if stock else capture_script().new()
 	app.name="SnowGarden"
 	app.snapshot_path=out+"/save"
 	root.add_child(app)
@@ -370,27 +446,49 @@ func run():
 		quit(2)
 		return
 	app.g.currents.test_trace=observe
+	if OS.get_environment("MT_PROFILE591")=="1":
+		rate591=int(OS.get_environment("MT_RATE591"))
+		assert(rate591 in [30,60])
+		app.set_display(int(rate591==30),false)
+		dense591=OS.get_environment("MT_ROUTE591")=="dense"
+		fixed591=OS.get_environment("MT_ROUTE591") in ["fixed","idle"]
+		idle591=OS.get_environment("MT_ROUTE591")=="idle"
+		record_images=OS.get_environment("MT_RECORD591")=="1"
+		profile=FileAccess.open(out+"/profile.csv",FileAccess.WRITE)
+		gpu591=OS.get_environment("MT_GPU591")=="1"
+		hidden591=OS.get_environment("MT_HIDE591")=="1"
+		if gpu591: RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
+		profile.store_line("elapsed_us,frame_us,focused,drawable,rendered,forced,readback_us,process_us,draw_calls,heap,game_ms,page,network_us,sim_us,steps,save_us,encode_us,validate_us,compare_us,io_us"+(",render_cpu_ms,render_gpu_ms" if gpu591 else ""))
+		root.grab_focus()
 	if real and not await connect_live():
 		record("connection_failed")
 		app.free()
 		quit(2)
 		return
 	for warmup in 4: await process_frame
-	record("start",{"live":real,"target_s":seconds,"fps":PICTURES_PER_SECOND})
+	if stock:
+		for i in 180:
+			if root.has_focus(): break
+			await process_frame
+	if dense591: arena591()
+	record("start",{"live":real,"target_s":seconds,"fps":PICTURES_PER_SECOND if record_images else 0})
 	start=Time.get_ticks_usec()
 	while failed=="":
 		wall_ms=int((Time.get_ticks_usec()-start)/1000)
 		frames=int(wall_ms*30/1000)
 		measure_frames()
+		if hidden591 and wall_ms>=5000:
+			hidden591=false
+			root.mode=Window.MODE_MINIMIZED
 		if wall_ms>=seconds*1000: break
 		if frames>=until: released()
 		monitor()
-		if wall_ms*PICTURES_PER_SECOND>=samples*1000:
+		if record_images and wall_ms*PICTURES_PER_SECOND>=samples*1000:
 			var t59=Time.get_ticks_usec()
 			capture()
 			capture_us=Time.get_ticks_usec()-t59
 		if frames>=until:
-			var row=drive()
+			var row=next591()
 			if row.size()>1: actions+=1
 			apply(row)
 		rendered+=1
@@ -404,6 +502,10 @@ func run():
 	var verified=saved and restored.s.currents==g.s.currents and restored.s.folk==g.s.folk and restored.s.annals==g.s.annals and restored.s.done==g.s.done
 	var summary=stats()
 	summary.merge({"saved":saved,"verified":verified,"error":failed,"target_s":seconds,"live":real,"outcomes":outcomes})
+	if profile:
+		profile.close()
+		summary.merge({"dense_fixture":dense591,"stock_focus":stock,"movement":length591,"lab":g.s.currents.get("lab",{}),"book":g.s.currents.book})
+		summary.merge({"fps_cap":rate591,"recording":record_images,"fixed_inputs":fixed591})
 	record("end",summary)
 	var report=FileAccess.open(out+"/summary.json",FileAccess.WRITE)
 	if report!=null:

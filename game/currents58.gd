@@ -65,11 +65,13 @@ static func valid(s):
 	if not s.get("folk") is Dictionary or prev>=c.n or not e.has_all(["k","v","cause","born","end","stage","due","crew","lead","steps","phase","scan","signed","miss","try","way","source","share","said","read","tactic","clue"]): return false
 	if e.k not in TYPES or not e.v is int or e.v not in [0,1] or not e.clue is int or e.clue not in [0,1] or e.phase not in PHASE or not e.cause is String or e.cause.length()>64: return false
 	if not number(e.end) or not number(e.born) or e.end<=e.born or e.end>e.born+301 or not number(e.due) or not e.stage is int or e.stage<0 or not e.try is int or e.try<0 or e.try>4: return false
-	if not e.scan is bool or not e.read is bool or not e.signed is bool or not e.share is bool or e.tactic not in ["spell","trace","pair"] or not e.source is String or not e.said is String or e.said.length()>80 or not e.way is String: return false
+	if not e.scan is bool or not e.read is bool or not e.signed is bool or not e.share is bool or e.tactic not in ["spell","trace","pair","experiment"] or not e.source is String or not e.said is String or e.said.length()>80 or not e.way is String: return false
 	if not e.crew is Array or e.crew.size()>2 or not e.steps is Dictionary or not e.miss is Array or e.miss.size()>10: return false
 	if (e.phase=="open")!=e.crew.is_empty() or e.lead!=("" if not e.crew else e.crew[0]): return false
 	if e.phase=="reply" and e.crew.size()!=2 or e.phase in ["offer","scout"] and e.crew.size()!=1: return false
 	if e.signed and (e.phase!="walk" or e.crew.size()!=1 or e.tactic!="pair") or e.read and e.phase not in ["walk","review"]: return false
+	if e.tactic=="experiment" and (e.phase not in ["walk","review"] or e.signed or e.crew.size()!=1): return false
+	if e.phase=="walk" and ((e.crew.size()==2 or e.signed)!=(e.tactic=="pair")): return false
 	if e.phase=="review" and (not e.read or e.crew.size()!=1): return false
 	if not number(e.get("ember",0)) or not number(e.get("shot_at",0)) or not number(e.get("pulse",0)): return false
 	if e.has("shot_at") and (not e.get("aim") is Vector2 or not e.aim.is_finite()): return false
@@ -232,9 +234,9 @@ func context(g,id):
 			actions.solo_test="先辨纹再用26精力试验"+lab.NAME[k]+"，未必成功"
 		reason["旅人"]="在"+g.map.area(s.p.pos)+" · "+("懂"+g.study.NAMES[spell(g,"player",e.k)] if spell(g,"player",e.k)!="" else "未学对应术")+" · 信任%d"%f.trust.get("player",0)
 		actions.solo_trace="独自辨纹找解法，省下施法精力"
-		if spell(g,id,e.k)!="": actions.solo_ward="自己循迹后用法术修复"
+		if spell(g,id,e.k)!="" and a.get("focus31",100)>=26: actions.solo_ward="自己循迹后用单术修复，耗26精力，不验证组合"
 		for who in candidates(g,e).slice(0,5):
-			actions["seek_peer_"+who]="邀"+info(g,who)+"共同查证，各备一粮，共享术理。信任%d"%f.trust.get(who,0)
+			actions["seek_peer_"+who]="邀"+info(g,who)+"共同查证，各备一粮，共享观察。信任%d"%f.trust.get(who,0)
 		if "player" not in e.miss and f.trust.get("player",0)>=0 and s.p.hp>0:
 			actions.ask_traveler="邀旅人实地合勘，不来则自己继续"
 	elif e.phase=="reply":
@@ -244,6 +246,8 @@ func context(g,id):
 		if f.rations>=2: actions.share_field="在第一处给领队一粮，两人同享成果"
 	else:
 		reason["亲历"]=SIGNS[e.k][e.clue]
+		if e.tactic=="experiment" and lab.ready(g,id,k) and a.get("focus31",100)>=26:
+			actions.solo_test="按原计划在第二站用26精力验证"+lab.idea(g,k)
 		actions.take_reading="改用刚看到的印记，不冒险耗法力"
 		if spell(g,id,e.k)!="" and a.get("focus31",100.0)>=26: actions.hold_ward="靠自己的法术消去异象"
 	return {"name":b.tag(id),"goal":s.annals.people[id].purpose,"traits":R.PEOPLE[id][1]+"，"+R.PEOPLE[id][3],"revision":f.agenda,
@@ -315,6 +319,7 @@ func consistent(g,id,key,say):
 		for other in R.IDS:
 			if other!=peer and other!=id and R.CAST[other] in say: return false
 		if "独行" in say or "独自" in say: return false
+	if key=="solo_test" and ("单术" in say or "不施法" in say or "只辨纹" in say): return false
 	if key.begins_with("solo_") and ("一起去" in say or "同行吗" in say): return false
 	if key=="ask_traveler" and ("独自" in say or "独行" in say): return false
 	if key=="decline" and ("答应" in say or "我去" in say or "一起去" in say): return false
@@ -343,7 +348,7 @@ func decide(g,id,choice,source,say):
 		e.tactic="pair"
 		depart(g,e)
 	elif e.phase=="review":
-		e.tactic="spell" if choice=="hold_ward" else "trace"
+		e.tactic="experiment" if choice=="solo_test" else "spell" if choice=="hold_ward" else "trace"
 		e.phase="walk"
 		checkpoint(g,e)
 	elif choice=="ask_traveler":
@@ -358,7 +363,7 @@ func decide(g,id,choice,source,say):
 		e.due=s.clock+12
 		checkpoint(g,e)
 	else:
-		e.tactic="spell" if choice in ["solo_ward","solo_test"] else "trace"
+		e.tactic="experiment" if choice=="solo_test" else "spell" if choice=="solo_ward" else "trace"
 		depart(g,e)
 	if before!=null:
 		g.council.log_choice(g,id,"field",choice,source,say)
@@ -384,7 +389,8 @@ func local(g,e):
 		elif "share_field" in d.options and g.s.folk[e.lead].rations==0: choice="share_field"
 	elif e.phase=="review":
 		choice="take_reading"
-		if g.s.currents.strain[e.k] and "hold_ward" in d.options and g.guild.actor(g.s,id).hp>=55:
+		if "solo_test" in d.options and g.guild.actor(g.s,id).hp>=55: choice="solo_test"
+		elif g.s.currents.strain[e.k] and "hold_ward" in d.options and g.guild.actor(g.s,id).hp>=55:
 			choice="hold_ward"
 	else:
 		var peers=d.options.keys().filter(func(t):return t.begins_with("seek_peer_"))
@@ -439,11 +445,13 @@ func journey(g,e,dt):
 			a.hp=mini(g.party.max_hp(id),a.hp+28)
 			g.save_next=true
 		if g.guild.battle(g,id,dt):
+			e.steps[id].work=0.0
 			ready=false
 			continue
 		var row=e.steps[id]
 		var pos=stop(g,e,id)[1]
 		if not at(g,id,pos):
+			row.work=0.0
 			ready=false
 			if g.guild.walk_to(g,a,pos,g.guild.speed(s,id)*dt): row.stall=0.0
 			else:
@@ -495,7 +503,12 @@ func journey(g,e,dt):
 		e.signed=false
 		e.tactic="trace"
 	var leader=g.guild.actor(s,e.lead)
-	if e.tactic=="spell" and (leader.get("focus31",100.0)<26 or spell(g,e.lead,e.k)==""):
+	if e.tactic in ["spell","experiment"] and (leader.get("focus31",100.0)<26 or spell(g,e.lead,e.k)=="" or (e.tactic=="experiment" and not lab.ready(g,e.lead,e.k))):
+		if e.tactic=="experiment":
+			var n=lab.note(s,e.lead,e.k)
+			n.miss+=1
+			n.why="第二站精力不足，改议办法" if leader.get("focus31",100.0)<26 else "缺少组合前置术"
+		e.steps[e.lead].work=0.0
 		e.phase="review"
 		e.due=s.clock+9
 		e.tactic="trace"
@@ -514,10 +527,35 @@ func teach(g,id,k,cast):
 			a.focus31=a.get("focus31",100.0)-26
 			a.recover32=g.s.clock+1.5
 
+func work_done(g,e):
+	if e.phase!="walk" or not e.read or not e.crew or g.s.clock>=e.end: return false
+	for id in e.crew:
+		var row=e.steps[id]
+		if row.leg!=3 or row.work<1.6 or g.guild.actor(g.s,id).hp<26 or not at(g,id,site(e,true)[1]): return false
+	return true
+
+func join_ready(g,e):
+	return e.signed and e.crew.size()==1 and e.tactic=="pair" and work_done(g,e)
+
 func finish(g,e,participants,player,method):
 	var s=g.s
 	var c=s.currents
-	if not c.open or not is_same(c.open,e): return
+	if not c.open or not is_same(c.open,e): return false
+	if method=="lost":
+		if player or participants or s.clock<e.end: return false
+	elif player:
+		if not e.scan or s.p.hp<=0 or s.clock>=e.end or not g.in_reach(site(e,true)[1],2.5): return false
+		if e.k=="wake" and s.clock>=e.get("ember",0): return false
+		if method=="pair":
+			if participants==e.crew and participants:
+				if not join_ready(g,e): return false
+			elif participants.size()!=1 or participants[0]!=ready_peer(g,e): return false
+		elif participants or method not in ["spell","gear","trace"]: return false
+	else:
+		if e.signed or e.tactic!=method or participants!=e.crew or not work_done(g,e): return false
+		if (method=="pair")!=(participants.size()==2): return false
+		if method in ["spell","experiment"] and (spell(g,e.lead,e.k)=="" or g.guild.actor(s,e.lead).get("focus31",100)<26): return false
+		if method=="experiment" and not lab.ready(g,e.lead,e.k): return false
 	var k=e.k
 	var won=method!="lost"
 	var end=site(e,true)
@@ -525,7 +563,7 @@ func finish(g,e,participants,player,method):
 	if player: names.append("旅人")
 	for id in participants: names.append(g.guild.tag(id))
 	var group="、".join(names)
-	var resolution={"spell":"施术","trace":HAND[k][e.clue],"pair":"合勘","gear":"借装备校准","lost":"错过"}[method]
+	var resolution={"experiment":"实验证实"+lab.NAME[k],"spell":"施术","trace":HAND[k][e.clue],"pair":"合勘","gear":"借装备校准","lost":"错过"}[method]
 	var result={"dew":"渠水流回药圃","echo":"风墙挡住飞刺","wake":"归灯照亮潮路"}[k]
 	var line=TITLE[k]+" · "+group+"在"+end[0]+resolution+"，"+result if won else TITLE[k]+"无人化解，下回会移位"
 	if won:
@@ -535,7 +573,9 @@ func finish(g,e,participants,player,method):
 			var f=s.folk[id]
 			var peer="player" if player else participants[1-participants.find(id)] if participants.size()==2 else ""
 			f.rounds["field58_"+k]=f.rounds.get("field58_"+k,0)+1
-			teach(g,id,k,method=="spell" and not player and id==e.lead)
+			var support=player and method=="pair" and id not in e.crew
+			teach(g,id,k,support or (method=="spell" and not player and id==e.lead))
+			if support: g.combat._effect(s,lab.FX[k],end[1],.6)
 			g.guild.remember(g,id,"venture58",line,peer,1)
 			g.Social.credit(g,id,"research")
 			if id in e.crew: f.trips+=1
@@ -562,6 +602,7 @@ func finish(g,e,participants,player,method):
 	g.save_next=true
 	if test_trace.is_valid(): test_trace.call(g,e)
 	if not player: tell(g,line)
+	return true
 
 func tick(g,dt):
 	var s=g.s
@@ -646,6 +687,7 @@ func nearby(g,list):
 func ready_peer(g,e):
 	var peer=g.party.id(g)
 	if peer=="" or g.council.blocked(g,peer) or not at(g,peer,site(e,true)[1],3.5): return ""
+	if peer in e.crew or g.guild.actor(g.s,peer).hp<26 or g.guild.actor(g.s,peer).get("focus31",100)<26: return ""
 	if g.s.folk[peer].trust.get("player",0)<0 or spell(g,peer,e.k)=="": return ""
 	return peer
 
@@ -719,6 +761,7 @@ func action(app,id):
 		msg=SIGNS[e.k][e.clue]+" · 去"+site(e,true)[0]
 		g.combat._effect(s,"gust",s.p.pos,.4)
 	elif e.scan and key in ["0","1","pair","gear","spell","join"]:
+		if e.k=="wake" and s.clock>=e.get("ember",0): return true
 		var together=[]
 		var approach="trace"
 		var k=e.k
@@ -728,7 +771,7 @@ func action(app,id):
 			together.append(who)
 			approach="pair"
 		elif key=="join":
-			if not e.signed or not e.read or not e.crew or not at(g,e.lead,site(e,true)[1],2.8): return true
+			if not join_ready(g,e): return true
 			together=e.crew.duplicate()
 			approach="pair"
 		elif key=="gear":
@@ -750,8 +793,10 @@ func action(app,id):
 				app.toast("通渠需要一份水 · 到井边取水或用其他办法","")
 				return true
 			s.water-=1
-		if e.signed and e.crew and not together and at(g,e.lead,site(e,true)[1],2.8) and e.read: together=e.crew.duplicate()
-		finish(g,e,together,true,approach)
+		if not finish(g,e,together,true,approach):
+			g.s=before
+			g.guild.refresh(g)
+			return true
 		msg=SKILL[k]+" · "+EFFECT[k]
 	else: return true
 	if not g.save():
