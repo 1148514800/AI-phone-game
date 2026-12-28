@@ -127,6 +127,7 @@ func _launch_spell(g,who,a,id,target,aim,solo):
 func _practice(g,orb):
 	if orb.get("practiced",false) or orb.get("kind","") not in COST: return
 	orb.practiced=true
+	g.currents.lab.hit(g,orb.get("who","player"),orb.kind)
 	g.study.practice(g,orb.get("who","player"),orb.kind)
 
 # A guild member can be doing something else by the time a missile lands.
@@ -496,7 +497,7 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 	var s=g.s
 	if a.hp<=0 or n<=0: return
 	if not a.has("id"):
-		if a.hurt>0 or a.get("evade_end",0.0)>s.clock or (is_same(a,s.p) and (s.roll>0 or a.get("protected_until",0)>s.clock)): return
+		if a.hurt>0 or a.get("evade_end",0.0)>s.clock or (is_same(a,s.p) and s.roll>0) or a.get("protected_until",0)>s.clock: return
 		var who=_wearer(g,a)
 		if who!="" and (kind=="shot" or n>=17) and s.clock>=a.get("shell_ready",0.0) and g.study.equipped(g,who,"shell"):
 			a.shell_ready=s.clock+10.0

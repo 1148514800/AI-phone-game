@@ -84,15 +84,15 @@ static func trail(ui,task):
 		var pin=ui.center+dir*(89+4*sin(t*4))
 		var wing=dir.orthogonal()*10
 		var points=[pin-dir*12-wing,pin,pin-dir*12+wing]
-		ui.line(points,ui.INK,8)
-		ui.line(points,ui.GOLD,4)
+		ui.line(points,ui.INK,11)
+		ui.line(points,ui.GOLD,6)
 		var route=ui.route_cache
 		for i in range(1,mini(7,route.size())):
 			var off=(Vector2(route[i])-ui.p)*48
 			if off.length()<40 or off.length()>245: continue
 			var n=ui.center+off+Vector2.from_angle(off.angle()+PI/2)*(-6 if i%2 else 6)
-			ui.draw_circle(n,6,ui.INK)
-			ui.draw_circle(n,4.7,ui.GOLD if i!=int(t*5)%7 else Color.WHITE)
+			ui.draw_circle(n,8,ui.INK)
+			ui.draw_circle(n,5.8,ui.GOLD if i!=int(t*5)%7 else Color.WHITE)
 	if delta.length()<6 and task[3] not in ["fire","dash","map"]:
 		ui.draw_arc(pos,34+sin(t*4)*3,0,TAU,44,ui.GOLD,3)
 		if pos.y>273 and task[4]=="desk": ui.text(pos-Vector2(0,97),"值夜人 · 阿禾",20,ui.PAPER,true,true)

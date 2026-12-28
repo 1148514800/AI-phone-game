@@ -245,7 +245,39 @@ func terminal(path,k,key):
 		check(s.spell_cd>0 and g.currents.spell(g,"player",k) in s.study.notes,"casting and practice")
 	msg("SOLUTION",{"k":k,"input":key,"receipt":entry,"energy_before":old.energy,"energy_after":s.energy,"water_before":old.water,"water_after":s.water,"visible":C.SIGNS[k][answer]})
 	g=replay(g)
-	if key=="trace": powers(g,k)
+	if key=="trace":
+		if g.s.currents.has("lab"): reviews(snapshot(g),k)
+		powers(g,k)
+
+func reviews(path,k):
+	# Same real endpoint, inject the same accumulated strain, vary only the decision.
+	for bind in [false,true]:
+		var g=fork(path)
+		var s=g.s
+		var c=s.currents
+		var lab=g.currents.lab
+		var f=c.after[k]
+		for magic in lab.PAIR[k]: g.study.learn(g,"player",magic)
+		c.strain[k]=3
+		s.energy=25
+		check(not lab.reinforce(g,k) and s.energy==25,"no unpaid reinforcement")
+		s.energy=100
+		if bind:
+			check(lab.reinforce(g,k) and s.energy==74,"resource spent for field trial")
+			check(not lab.reinforce(g,k) and s.energy==74,"unique intervention")
+		g=boot(g)
+		s=g.s
+		c=s.currents
+		f=c.after[k]
+		var before=[c.checks59,c.repairs59,s.sea.shell_bank,s.market.patch]
+		s.clock=f.audit+.01
+		g.currents.lab.tick(g)
+		g.currents.lab.tick(g)
+		check(c.checks59==before[0]+1 and c.repairs59==before[1]+int(bind),"exactly one review")
+		check(f.won==bind and c.strain[k]==(0 if bind else 3),"outcome reflects intervention")
+		check(not g.currents.lab.reinforce(g,k),"review has closed")
+		msg("REVIEW59",{"site":k,"root":FileAccess.get_sha256(path),"bind":bind,"before":before,"after":[c.checks59,c.repairs59,s.sea.shell_bank,s.market.patch],"energy":s.energy,"follow":c.book.back().follow,"strain":c.strain[k]})
+		boot(g)
 
 func expire(path,k):
 	# Artificial deadlines only in this disposable arm.
@@ -534,7 +566,8 @@ func lost_sign(path,k):
 	bad.currents.open.clue=7
 	check(not g.vault.write(bad),"invalid clue cannot enter save "+k)
 	bad=s.duplicate(true)
-	bad.currents.open.steps[e.lead].leg=-1
+	if e.lead!="": bad.currents.open.steps[e.lead].leg=-1
+	else: bad.currents.open.steps["shi"]={"leg":-1}
 	check(not g.vault.write(bad),"invalid route cannot enter save "+k)
 	check(s==old and g.vault.restore()==s,"failed writes preserve checkpoint")
 	if k=="wake":

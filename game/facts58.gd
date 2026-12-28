@@ -16,7 +16,7 @@ const HEARD=["听说","据说","听闻","传闻","传言","转述","听人","听
 const NEGATIVE=["不是","并非","没有","没去","没见","没查","没看","不在","未见","未去","无关","没印象","未曾","不曾","从未","没一起","没跟","没和","没参与","没碰","没能","没共研","没亲","不记得","记不清","不清楚","无记录","不确定","不敢说","没记录","没有记录","没留下","还没","不肯定","未经证实"]
 const SKIP=["请你","帮我去","跟我走","和我去","一起去","邀我","加入","出发","带我去","然后去","到哪里","怎么走","带路","给我送","买一份","卖给","打算去哪","接下来","下一步","下一站"]
 const ORIGINS=["传闻","当面转述","驿站消息","水闸公报"]
-const LEDGER=["venture58","field58","lesson","teach","master","learn","inquiry","field56","rescue_mail","battle","boss","rescue","aid","share","sail","team","trace","patrol","road_meal","donate","lamp","expedition","pair","notice","mentor","discovery"]
+const LEDGER=["experiment59","venture58","field58","lesson","teach","master","learn","inquiry","field56","rescue_mail","battle","boss","rescue","aid","share","sail","team","trace","patrol","road_meal","donate","lamp","expedition","pair","notice","mentor","discovery"]
 
 static func regions(line):
 	var found=[]
@@ -107,6 +107,18 @@ static func together(g,id,line,peer="player"):
 		if peer!="player": break
 		if g.s.wild.trails[k].shared==id: studies.append(g.wild.TITLE[k])
 		if g.s.study.get("margins",{}).get(k)==id: readings.append(g.study.Margins.TITLE[k])
+	var places=regions(line)
+	var named_cases=CASES.values().filter(func(pair):return line.contains(pair[1]))
+	var receipts=[]
+	for row in g.s.get("currents",{}).get("book",[]):
+		if places and not places.any(func(place):return CASES[place][0]==row.k): continue
+		if named_cases and not named_cases.any(func(pair):return pair[0]==row.k): continue
+		var ids=row.get("actors",[])
+		if id not in ids or not (row.get("player",false) if peer=="player" else peer in ids): continue
+		var label="%ds %s"%[int(row.t),row.text]
+		if label not in facts: receipts.append(label)
+	# Preserve the relevance-ranked memories; don't let a busy week replace them.
+	facts.append_array(receipts.slice(-maxi(1,4-facts.size())))
 	var out={"共同亲历":facts}
 	var who="旅人" if peer=="player" else ROSTER.CAST[peer]
 	if peer=="player":

@@ -328,12 +328,17 @@ func direction():
 	var d=Vector2(int(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-int(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),int(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))-int(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)))
 	return stick if joystick>=0 else d.normalized()
 
+var trace59=[0,0,0]
 func _process(delta):
 	if paused: return
+	atlas.warm(g)
+	var mark59=Time.get_ticks_usec()
 	if not practice: link.tick(ai,Time.get_ticks_msec())
 	opening.tick(self,delta)
 	remaining=maxf(0,remaining-delta)
 	if page in ["","exchange","guild","reports"] or page.begins_with("folk_"): ai.pool.poll(ai,g)
+	trace59[0]+=Time.get_ticks_usec()-mark59
+	mark59=Time.get_ticks_usec()
 	if page=="":
 		facing=direction()
 		# Identical simulation steps at 30/60 Hz. Bound catch-up after a stall.
@@ -349,7 +354,9 @@ func _process(delta):
 			g.council.tick(g,ai)
 			g.brain_busy=ai.party_busy()
 			var watching=g.guild.watch!=""
+			trace59[2]+=1
 			g.tick(STEP,Vector2.ZERO if watching else move,not watching and attack)
+		trace59[1]+=Time.get_ticks_usec()-mark59
 		land.update_camera()
 		set_song()
 	refresh-=delta

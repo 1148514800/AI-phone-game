@@ -546,7 +546,7 @@ func title_screen():
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
-	text(Vector2(size.x-safe-61,size.y-32),"v 5.8",18,PAPER,true,true)
+	text(Vector2(size.x-safe-61,size.y-32),"v 5.9",18,PAPER,true,true)
 	button(at+Vector2(0,151),362,"初次启程  ·  第一封信","intro",true,72)
 	button(at+Vector2(-95,235),174,"跳过引导","begin",false,63)
 	button(at+Vector2(95,235),174,"东行灯河镇","begin_east",false,63)
@@ -622,7 +622,8 @@ func dialog():
 	
 func copy(id):
 	if id=="current58": return g.currents.UI.copy(g)
-	if id=="history58": return g.currents.UI.history(g)
+	if id=="history58": return g.currents.lab.journal(g)
+	if id=="research59": return g.currents.lab.panel(g)
 	if id=="trails56": return g.currents.UI.trails(g,g.study.Margins.trails(g,g.wild.copy(g,id)))
 	if id.begins_with("relic_"): return g.wild.copy(g,id)
 	if id.begins_with("sea_"): return g.sea.UI.copy(g,id)

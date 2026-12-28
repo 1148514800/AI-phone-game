@@ -101,14 +101,14 @@ func sample(g,offset):
 		var m=f.get("mind",{})
 		people[id]={"role":p.role,"shift":p.epoch,"wins":p.wins,"trips":f.trips,"xp":f.xp,
 			"shipments":s.society.trips[id],"mem":f.mem.size(),"anchors":p.anchors.size(),
-			"items":f.bag.size(),"known":f.known.size(),"skill_count":f.study.skills.size(),
+			"ore59":f.bag.count("tide"),"coin59":f.coin,"lab59":s.currents.get("lab",{}).get(id,{}),"items":f.bag.size(),"known":f.known.size(),"skill_count":f.study.skills.size(),
 			"research":s.wild.notes.get(id,{}),"fail":m.get("failed",0),"complete":m.get("completed",0),
 			"aim":f.get("arc",{}).get("state",""),"longest_static_s":maximum[id],"moves":moves[id]}
 	var shops={}
 	for id in s.econ.shops:
 		var v=s.econ.shops[id]
 		shops[id]=[v.cash,v.stock]
-	var row={"seconds":roundi(s.clock),"elapsed_ms":Time.get_ticks_msec()-first_tick,
+	var row={"audit59":[s.currents.get("checks59",0),s.currents.get("repairs59",0),s.currents.get("used59",0)],"recent59":s.currents.book.slice(-4),"seconds":roundi(s.clock),"elapsed_ms":Time.get_ticks_msec()-first_tick,
 		"tick":timing(ticks),"write_tick":timing(writes),"seq":g.vault.seq,
 		"step":offset,"bytes_written":bytes_written,"raw_bytes":var_to_bytes(s).size()+32,"snapshot_bytes":FileAccess.open(g.vault.folder.path_join("%012d.sav"%g.vault.seq),FileAccess.READ).get_length(),"seed":s.world,"completed":s.currents.n-int(not s.currents.open.is_empty()),"field_memory":s.currents.book.size(),
 		"heap_bytes":OS.get_static_memory_usage(),"nodes":get_node_count(),

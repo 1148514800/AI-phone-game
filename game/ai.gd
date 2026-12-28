@@ -386,7 +386,7 @@ func scene_facts(g,id,question="",thread=[]):
 	for fact in scene["个人线索"]:
 		if fact not in sites: sites.append(fact)
 	scene["个人线索"]=sites
-	scene["同路亲历"]=g.s.folk[id].mem.filter(func(e):return e.key in ["field56","inquiry"] and Facts58.with_player(e)).slice(-3).map(func(e):return e.result)
+	scene["同路亲历"]=g.s.folk[id].mem.filter(func(e):return e.key in ["field56","inquiry","venture58","experiment59"] and Facts58.with_player(e)).slice(-3).map(func(e):return e.result)
 	if question!="": scene["刚说过"]=thread.slice(-3).map(func(e):return e["答复"].left(48))
 	scene["对旅人信任"]=g.guild.Memory.trust(g.s,id)
 	var lens=Facts58.topics(g,id,question,thread)

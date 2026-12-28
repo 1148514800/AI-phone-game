@@ -9,7 +9,8 @@ static func trails(g,content):
 		content[2].append([text,"current58",1])
 		if not g.wild.offer and (g.s.wild.worn=="" or e.phase=="offer"):
 			content[1][0]=g.guild.tag(e.lead)+"想邀你同行 · 点「同行邀约」" if e.phase=="offer" else e.cause
-	elif c.book: content[2].append(["异象手记","current58"])
+	elif c.book: content[2].append(["异象手记","history58"])
+	if g.s.done.has("first_report") or g.s.clock>=205 or c.book: content[2].append(["术理研习","lab59_dew"])
 	return content
 
 static func copy(g):
@@ -77,8 +78,15 @@ static func draw(land):
 	for k in c.after:
 		var f=c.after[k]
 		var site=w.SITES[k][2+f.v][1]
+		if f.until>s.clock and not f.won and land.bounds.has_point(site):
+			land.draw_arc(site*16,14+sin(land.t*3),.4,5.1,16,Color("ff9274"),2)
 		if f.until>s.clock and f.won and land.bounds.has_point(site):
 			emblem(land,k,site*16,land.t,true)
+			if f.has("audit"):
+				var ring=clampf((f.audit-s.clock)/64.0,0,1)
+				land.draw_arc(site*16,20,-PI/2,TAU*ring-PI/2,28,Color(HUE[k]),1.5)
+				for i in 4:
+					land.draw_rect(Rect2(site*16+Vector2(i*5-9,-25),Vector2(3,3)),Color(HUE[k]) if i<f.strength else Color("243444"))
 	if e:
 		for j in 2:
 			var at=w.site(e,j==1)[1]

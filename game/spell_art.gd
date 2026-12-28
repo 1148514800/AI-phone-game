@@ -341,6 +341,26 @@ func _effect(l,e,t):
 	var v=clampf(e.ttl/e.span,0.01,0.999)
 	var u=1-v
 	match e.kind:
+		"mantle59":
+			for i in 8:
+				var d=Vector2.UP.rotated(i*PI/4+.42*u)
+				var ice=p+d*(30-13*u)
+				_diamond(l,ice,d,3*v,8*v,Color(ARC if i%2 else FLAME,v))
+				_diamond(l,ice,d,1.5*v,4*v,Color(CORE,v))
+			_ring(l,p,17,Color(MINT,v),2.0)
+		"vortex59":
+			for i in 3:
+				var a=i*TAU/3+u*3.4
+				var r=14+46*(1-v*v)
+				l.draw_arc(p,r,a-1.6,a,12,Color(MINT,v),2)
+				var d=Vector2.RIGHT.rotated(a)
+				_diamond(l,p+d*r,d.orthogonal(),3*v,7*v,Color(SUN,v))
+		"beacon59":
+			for i in 5:
+				var d=Vector2.UP.rotated(i*TAU/5-u*2)
+				var pt=p+d*(8+14*v)+Vector2.UP*30*u
+				l.draw_line(pt,pt+Vector2.DOWN*9*v,Color(FLAME,v),3)
+				_diamond(l,pt,Vector2.UP,2*v,6*v,Color(SUN if i%2 else ARC,v))
 		"burst": _burst(l,p,u,Combat.FIRE_RADIUS)
 		"lava": _burst(l,p,u,Combat.LAVA_RADIUS)
 		"spread": _burst(l,p,u,Combat.SPREAD_RADIUS)

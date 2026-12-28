@@ -1,0 +1,291 @@
+extends RefCounted
+# A hypothesis needs both observation and application. Only an actual hit
+# or a completed experiment at a field site can supply an application.
+const R=preload("res://registry.gd")
+const KEYS=["dew","echo","wake"]
+const PAIR={"dew":["fire","spike"],"echo":["gale","quake"],"wake":["bolt","fire"]}
+const NAME={"dew":"雾衣","echo":"回风阵","wake":"引航焰"}
+const EFFECT={"dew":"护身挡击","echo":"截断身边飞刺","wake":"补充施法精力"}
+const LORE={"dew":"rill","echo":"chime","wake":"foam"}
+const FX={"dew":"mantle59","echo":"vortex59","wake":"beacon59"}
+const PROBLEM={"dew":"支渠再次结冰","echo":"护墙被矿车震松","wake":"潮雾吞没灯光"}
+const FIX={"dew":"水道稳住，药圃得水","echo":"复核风眼，拦截飞刺","wake":"稳住航标，近处可避险"}
+var page=0
+var active=""
+var hits={}
+var clock=0.0
+
+func setup(s):
+	s.currents.merge({"lab":{},"strain":{"dew":0,"echo":0,"wake":0},"used59":0,"checks59":0,"repairs59":0})
+	clock=s.clock
+	hits.clear()
+	page=0
+	active=""
+
+static func valid(c):
+	if not c.has("lab"):
+		return not c.has("strain") and not c.after.values().any(func(f):return f.has("audit"))
+	if not c.lab is Dictionary or not c.get("strain") is Dictionary: return false
+	for key in ["used59","checks59","repairs59"]:
+		if not c.get(key) is int or c[key]<0: return false
+	for k in KEYS:
+		if c.strain.get(k) not in [0,1,2,3]: return false
+		var field=c.after.get(k,{})
+		if field.has("audit"):
+			if not field.audit is float or not is_finite(field.audit) or not field.get("strength") is int or field.strength not in [1,2,3,4] or not field.get("serial") is int: return false
+	for id in c.lab:
+		if id not in R.OWNERS or not c.lab[id] is Dictionary: return false
+		for k in c.lab[id]:
+			var a=c.lab[id][k]
+			if k not in KEYS or not a is Dictionary: return false
+			for key in ["seen","proof","miss","used","lesson"]:
+				if not a.get(key) is int or a[key]<0: return false
+			if not a.get("why") is String or a.why.length()>80: return false
+	for row in c.book:
+		if not row is Dictionary or not row.get("actors",[]) is Array or not row.get("player",false) is bool: return false
+		for id in row.get("actors",[]):
+			if id not in R.IDS or row.actors.count(id)!=1: return false
+		if not row.get("follow","") is String or row.get("follow","").length()>100: return false
+	return true
+
+func note(s,id,k):
+	var lab=s.currents.lab
+	if not lab.has(id): lab[id]={}
+	if not lab[id].has(k):
+		lab[id][k]={"seen":0,"proof":0,"miss":0,"used":0,"lesson":0,"why":""}
+	return lab[id][k]
+
+func level(a):
+	if a.seen+a.lesson==0 or a.proof<2: return 0
+	return 2 if a.proof>=5 and a.seen+a.lesson>=2 else 1
+
+func ready(g,id,k):
+	var skills=g.study.skills(g,id)
+	return PAIR[k].all(func(v): return v in skills)
+
+func idea(g,k):
+	return g.study.NAMES[PAIR[k][0]]+" → "+g.study.NAMES[PAIR[k][1]]
+
+func prove(g,id,k,why):
+	var a=note(g.s,id,k)
+	var old=level(a)
+	a.proof+=1
+	a.why=why
+	if level(a)>old:
+		var text=("掌握" if old==0 else "精研")+NAME[k]+" · "+EFFECT[k]
+		if id=="player": g.notice.emit(text,"success")
+		else: g.guild.remember(g,id,"experiment59",text+" · "+why)
+	g.world_dirty=true
+
+func observe(g,id,k,why):
+	var a=note(g.s,id,k)
+	a.seen+=1
+	a.why=why
+	g.world_dirty=true
+
+func hit(g,id,spell):
+	var s=g.s
+	if not s.has("currents") or not s.currents.has("lab") or id not in R.OWNERS: return
+	var prev=hits.get(id,[])
+	hits[id]=[spell,s.clock]
+	if not prev or prev[0]==spell: return
+	for k in KEYS:
+		if PAIR[k]!=[prev[0],spell] or not ready(g,id,k): continue
+		var a=note(s,id,k)
+		if s.clock-prev[1]>5:
+			a.miss+=1
+			a.why="间隔太长，前一击的余势已散"
+			if id=="player": g.notice.emit(NAME[k]+" · 需在五秒内接续命中","")
+			return
+		if not a.seen and not a.lesson:
+			observe(g,id,k,"战斗中发现两术共鸣")
+			if id=="player": g.notice.emit("发现"+NAME[k]+" · 寻迹中查看研习","collect")
+			return
+		prove(g,id,k,"两术先后命中")
+		var rank=level(a)
+		if not rank: return
+		var body=s.p if id=="player" else g.guild.actor(s,id)
+		if body.hp<=0: return
+		a.used+=1
+		match k:
+			"dew": body.protected_until=maxf(body.get("protected_until",0.0),s.clock+1.0+.6*rank)
+			"echo":
+				for i in range(s.shots.size()-1,-1,-1):
+					if s.shots[i].pos.distance_to(body.pos)<3+rank: s.shots.remove_at(i)
+			"wake":
+				if id=="player": s.energy=minf(100,s.energy+8+4*rank)
+				else: body.focus31=minf(100,body.get("focus31",0)+8+4*rank)
+		if g.near(body.pos,14):
+			g.combat._effect(s,FX[k],body.pos,.65,body.look)
+			g.fx.append([body.pos+Vector2(-1,-1),.85,NAME[k]])
+		return
+
+func share(g,teacher,pupil,k):
+	var a=note(g.s,teacher,k)
+	var b=note(g.s,pupil,k)
+	if not level(a) or b.lesson or level(b): return false
+	b.lesson=1
+	g.world_dirty=true
+	b.why=g.guild.tag(teacher)+"示范"+NAME[k]
+	for id in [teacher,pupil]:
+		if id!="player":
+			g.guild.remember(g,id,"experiment59",g.guild.tag(teacher)+"向"+g.guild.tag(pupil)+"示范"+NAME[k],pupil if id==teacher else teacher,1)
+	return true
+
+func finish(g,e,group,method):
+	var s=g.s
+	var c=s.currents
+	var k=e.k
+	var f=c.after[k]
+	if not f.won:
+		c.strain[k]=mini(3,c.strain[k]+1)
+		c.book.back().follow=PROBLEM[k]+" · 下次需补勘"
+		return
+	var strength=1
+	for id in group:
+		observe(g,id,k,g.currents.site(e,true)[0]+"处置异象")
+		var a=note(s,id,k)
+		if ready(g,id,k) and (method=="spell" or method=="pair"):
+			prove(g,id,k,"在"+g.currents.site(e,true)[0]+("合勘" if method=="pair" else "施术复核"))
+		if level(a): strength+=1
+		if id!="player" and strength<3 and "tide" in s.folk[id].bag:
+			s.folk[id].bag.erase("tide")
+			c.used59+=1
+			strength+=1
+			g.guild.remember(g,id,"experiment59","用夜潮矿加固"+g.currents.site(e,true)[0])
+		if group.size()>1:
+			for other in group:
+				if other!=id: share(g,id,other,k)
+	if method in ["gear","spell","pair"]: strength+=1
+	f.strength=mini(strength,4)
+	f.audit=float(s.clock+64)
+	f.serial=c.n
+	c.book.back().follow="暂时平息 · 64秒后复查"
+
+func reinforce(g,k):
+	var s=g.s
+	var f=s.currents.after.get(k,{})
+	if not f.has("audit") or f.strength>=4 or s.clock>=f.audit or s.energy<26 or s.p.hp<=0: return false
+	if not g.in_reach(g.currents.SITES[k][2+f.v][1],3) or not ready(g,"player",k): return false
+	s.energy-=26
+	s.recover_delay=1.6
+	f.strength=4
+	observe(g,"player",k,"现场加固")
+	prove(g,"player",k,"复查前在现场验证"+idea(g,k))
+	var row=s.currents.book.back()
+	row.follow="旅人已加固，等待复查"
+	return true
+
+func tick(g):
+	var s=g.s
+	var c=s.currents
+	for k in c.after:
+		var f=c.after[k]
+		if not f.has("audit") or s.clock<f.audit: continue
+		var need=1+c.strain[k]
+		if k=="dew" and s.market.patch<2: need+=1
+		if k=="echo" and s.econ.sent.ore>c.seen.echo: need+=1
+		if k=="wake" and g.sea.Folk.weather(s)!=0: need+=1
+		need=mini(4,need)
+		var success=f.strength>=need
+		c.checks59+=1
+		if success:
+			if c.strain[k]: c.repairs59+=1
+			c.strain[k]=0
+			if k=="dew": s.market.patch=mini(3,s.market.patch+1)
+			if k=="wake" and s.sea.fund>=5 and s.sea.stock<=21:
+				s.sea.fund-=5
+				s.sea.shell_bank+=5
+				s.sea.stock+=3
+				g.sea.folk.news(s,"归灯复明，船社花5贝运回3包盐",true)
+		else:
+			c.strain[k]=mini(3,c.strain[k]+1)
+			f.won=false
+			if k=="echo" and s.reach.flow=="" and s.reach.alarm==1:
+				s.reach.matures=minf(s.reach.matures,s.clock+12)
+			f.until=minf(f.until,f.audit+60)
+			if k not in c.missed: c.missed.append(k)
+		var line=(FIX[k] if success else PROBLEM[k]+" · 只暂缓")+"（强度%d／需%d）"%[f.strength,need]
+		for row in c.book:
+			if row.n==f.serial:
+				row.follow=("旅人加固 · " if row.get("follow","").begins_with("旅人已加固") else "")+line
+				if row.get("player",false): g.notice.emit(line,"collect")
+				for who in row.get("actors",[]): g.guild.remember(g,who,"experiment59",g.currents.TITLE[k]+"复查 · "+line)
+		f.erase("audit")
+		g.save_next=true
+	# A strip of night moth ore is expended to bind a real wound.
+	if s.clock<clock: return
+	clock=s.clock+4
+	for id in R.IDS:
+		var f=s.folk[id]
+		var a=g.guild.actor(s,id)
+		if not g.currents.held(g,id) and a.hp>0 and a.hp<=g.party.max_hp(id)-12 and "tide" in f.bag and a.hurt<=0:
+			f.bag.erase("tide")
+			a.hp+=12
+			c.used59+=1
+			g.guild.remember(g,id,"experiment59","将夜潮矿磨成止血粉，恢复12生命")
+			g.save_next=true
+
+func journal(g):
+	var rows=g.s.currents.book
+	if not rows: return ["异象手记",["还没有结案的调查。"],[["回寻迹","trails56"]]]
+	var idx=clampi(rows.size()-1-page,0,rows.size()-1)
+	var row=rows[idx]
+	var lines=["第%d次 · %d分 · "%[row.n,int(row.t/60)]+row.cause.left(24),row.text.left(33)]
+	if row.text.length()>33: lines.append(row.text.substr(33,33))
+	lines.append(row.get("follow","旧记录 · 未作复查"))
+	var options=[]
+	if idx>0: options.append(["更早","older59"])
+	if idx<rows.size()-1: options.append(["较新","newer59"])
+	options.append(["回寻迹","trails56"])
+	return ["异象手记   /   %d · %d"%[idx+1,rows.size()],lines,options]
+
+func panel(g):
+	var s=g.s
+	var k=active if active in KEYS else "dew"
+	var a=s.currents.lab.get("player",{}).get(k,{"seen":0,"lesson":0,"proof":0,"why":""})
+	var lines=[idea(g,k)+" · 五秒内先后命中 · "+EFFECT[k]]
+	var tips="先学会两术 · 术典可查书页" if not ready(g,"player",k) else "先观察共鸣，再完成两次验证"
+	if level(a)==1: tips="再观察一次，累计验证五次可精研"
+	if level(a)==2: tips="可教给在身边的同行者"
+	lines.append(["假设","掌握","精研"][level(a)]+" · "+tips)
+	lines.append("观察 %d　验证 %d　受教 %d　·　%s"%[a.seen,a.proof,a.lesson,a.why.left(15)])
+	var f=s.currents.after.get(k,{})
+	var opts=[]
+	for other in KEYS: opts.append([NAME[other],"lab59_"+other,int(k==other)])
+	if f.has("audit") and f.strength<4:
+		lines.append("到%s加固 · 需两术与26精力 · %d秒"%[g.currents.SITES[k][2+f.v][0],maxi(0,ceili(f.audit-s.clock))])
+		opts.append(["现场加固","bind59"])
+	elif f.has("audit"): lines.append("已充分加固 · 等待现场复查")
+	else: lines.append("可与伙伴合勘"+g.currents.TITLE[k]+"，验证术理")
+	var peer=g.wild.peer(g)
+	if peer!="": opts.append(["与"+g.guild.tag(peer)+"传习","teach59"])
+	opts.append(["异象手记","history58"])
+	return ["术理研习   /   "+NAME[k],lines,opts]
+
+func action(app,id):
+	var g=app.g
+	if id=="history58": page=0
+	if id in ["older59","newer59"] and app.page=="history58":
+		page=maxi(0,page+(1 if id=="older59" else -1))
+		app.show_page("history58")
+		return true
+	if id.begins_with("lab59_") and id.substr(6) in KEYS:
+		active=id.substr(6)
+		app.show_page("research59")
+		return true
+	if id not in ["teach59","bind59"] or app.page!="research59" or active not in KEYS: return false
+	var before=g.s.duplicate(true)
+	var ok=false
+	if id=="bind59":
+		ok=reinforce(g,active)
+	else:
+		var peer=g.wild.peer(g)
+		if peer!="" and g.currents.at(g,peer,g.s.p.pos,3) and g.s.folk[peer].trust.get("player",0)>=0 and not g.council.blocked(g,peer):
+			ok=share(g,"player",peer,active) or share(g,peer,"player",active)
+	if not ok:
+		g.s=before
+		app.toast("需一方掌握，另一方未学过，且彼此信任并靠近" if id=="teach59" else "请核对地点、精力、两术和复查时间","")
+	elif not g.save(): g.s=before
+	else: app.toast("已记录 · "+NAME[active],"success")
+	return true

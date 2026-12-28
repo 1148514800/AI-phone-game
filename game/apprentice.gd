@@ -268,6 +268,13 @@ func cast(g,id,m):
 		if skill=="spike" and m.warn>0: score+=18
 		if skill=="fire" and m.thorn: score+=12
 		if skill=="quake" and dist<=2.4: score+=12
+		var lab=g.currents.lab
+		var prior=lab.hits.get(id,[])
+		for k in lab.KEYS:
+			if not lab.ready(g,id,k): continue
+			var pair=lab.PAIR[k]
+			if prior and s.clock-prior[1]<=5 and prior[0]==pair[0] and skill==pair[1]: score+=88
+			elif skill==pair[0] and k in s.currents.lab.get(id,{}): score+=12
 		if score>best:
 			best=score
 			pick=skill

@@ -154,16 +154,28 @@ func destination(g,k,p):
 
 # A cached pixel map of this world's real terrain. Temporary ice and opened
 # bridges are drawn separately so they follow the same state as pathfinding.
-func build(g):
-	map_id=g.map.get_instance_id()
+var draft59
+var row59=-20
+var rng59=RandomNumberGenerator.new()
+var draft_map59=0
+
+func warm(g):
+	if terrain==null or map_id!=g.map.get_instance_id(): build(g,4)
+
+func build(g,rows=10000):
 	var world=g.map.EXTENT
-	var img=Image.create((world.x+2*PAD)*PIX,(world.y+2*PAD)*PIX,false,Image.FORMAT_RGBA8)
-	img.fill(Color("184247"))
-	var rng=RandomNumberGenerator.new()
-	rng.seed=14363
+	if draft59==null or draft_map59!=g.map.get_instance_id():
+		draft_map59=g.map.get_instance_id()
+		draft59=Image.create((world.x+2*PAD)*PIX,(world.y+2*PAD)*PIX,false,Image.FORMAT_RGBA8)
+		draft59.fill(Color("184247"))
+		row59=-20
+		rng59.seed=14363
+	var rng=rng59
+	var img=draft59
 	var floor_=[Color("b9d8ce"),Color("66987b"),Color("679358"),Color("8ca857")]
 	var forest=[Color("6f9d9c"),Color("2a6457"),Color("265d45"),Color("436931")]
-	for y in range(-20,world.y+24):
+	var stop59=mini(row59+rows,world.y+24)
+	for y in range(row59,stop59):
 		var zone=0 if y<30 else 1 if y<60 else 2 if y<105 else 3
 		for x in range(-18,world.x+18):
 			var q=Vector2i(x,y)
@@ -187,6 +199,10 @@ func build(g):
 				elif not g.map.water.has(q+Vector2i.DOWN): img.fill_rect(Rect2i(px+Vector2i(0,3),Vector2i(4,1)),Color("74d0dc"))
 				elif rng.randf()<0.22: img.fill_rect(Rect2i(px+Vector2i(1,2),Vector2i(3,1)),Color("56b9ca"))
 			elif rng.randf()<0.30: img.set_pixelv(px+Vector2i(1,1),c.lightened(0.18))
+	row59=stop59
+	if stop59<world.y+24: return
+	map_id=draft_map59
+	draft59=null
 	terrain=ImageTexture.create_from_image(img)
 	features.clear()
 	for prop in g.map.props:

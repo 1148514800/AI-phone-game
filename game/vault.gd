@@ -54,7 +54,7 @@ func read(path):
 func _decode(payload):
 	return _checked(bytes_to_var(payload),true)
 
-func _checked(data,normalize=false):
+func _checked(data,normalize=false,parallel_social=false):
 	if typeof(data) != TYPE_DICTIONARY or not data.get("schema") in [1,2,3]:
 		return {}
 	if not data.has_all(["world","clock","mode","food","energy","water","plan","joined","sample","paid","lever","channel","limit","trust","pledge","warned","conflict","upgrade","rank","route","share","roll","dodge","dash","expedition"]):
@@ -94,7 +94,7 @@ func _checked(data,normalize=false):
 	if not Reach.valid(data): return {}
 	if not preload("res://echo.gd").valid(data): return {}
 	if not preload("res://society.gd").valid(data): return {}
-	if data.schema==3 and not validate_people(data,normalize): return {}
+	if data.schema==3 and not validate_people(data,normalize,parallel_social): return {}
 	if data.schema==3 and data.has("rules21") and not validate_rules(data): return {}
 	if data.get("navigation")=="current" and not data.has("currents"): return {}
 	if data.has("currents") and (data.schema!=3 or not preload("res://currents58.gd").valid(data)): return {}
@@ -164,7 +164,7 @@ func validate_rules(d):
 			if not n is int: return false
 	return true
 
-func validate_people(d,normalize=false):
+func validate_people(d,normalize=false,parallel_social=false):
 	if not d.get("folk") is Dictionary or not d.get("market") is Dictionary or not d.get("garden") is Dictionary: return false
 	if d.garden.get("mode") not in ["","flow","keep","split"] or not d.garden.has_all(["lost","charted","clamp","mended","seal","route","relic","seed","switches"]): return false
 	if d.garden.get("seed") not in ["","cut","full"] or d.garden.get("route") not in ["","seed","repair"] or not d.garden.switches is int: return false
@@ -177,7 +177,7 @@ func validate_people(d,normalize=false):
 	if m.team!="" and (not m.team in d.folk or d.joined): return false
 	if not m.pocket is Array or not m.patch is int or m.patch<0 or not m.herbs is int: return false
 	if not preload("res://relics56.gd").valid(d): return false
-	if not preload("res://social55.gd").valid(d): return false
+	if not parallel_social and not preload("res://social55.gd").valid(d): return false
 	if not d.folk.has_all(preload("res://registry.gd").LEGACY): return false
 	if d.has("roster") and (not d.roster is Array or d.roster.size()!=d.folk.size() or not d.roster.all(func(k):return k in d.folk and d.roster.count(k)==1)): return false
 	for id in d.folk:
@@ -249,14 +249,24 @@ func _stage(tmp:String,payload:PackedByteArray,result:Dictionary):
 
 func _parse(raw:PackedByteArray,decoded:Dictionary):
 	decoded.data=bytes_to_var(raw)
+	decoded.social=decoded.data is Dictionary and (decoded.data.get("schema")!=3 or (decoded.data.get("folk") is Dictionary and preload("res://social55.gd").valid(decoded.data)))
 
+var timings=[0,0,0,0,0]
 func write(state):
+	var start59=Time.get_ticks_usec()
+	var answer=_write59(state)
+	timings[0]+=Time.get_ticks_usec()-start59
+	return answer
+
+func _write59(state):
 	if folder=="": return true # Isolated, non-persistent rehearsal.
 	failed = true
 	if damaged:
 		return false
 	var tmp = folder.path_join("pending")
+	var mark59=Time.get_ticks_usec()
 	var payload = var_to_bytes(state)
+	timings[1]+=Time.get_ticks_usec()-mark59
 	if payload.is_empty(): return false
 	var result={"ok":false}
 	var task=WorkerThreadPool.add_task(_stage.bind(tmp,payload,result),true,"Journey readback")
@@ -267,12 +277,18 @@ func write(state):
 		# a byte-identical decompressed readback. Never publish a stale result.
 		var decoded={}
 		var check=WorkerThreadPool.add_task(_parse.bind(payload,decoded),true,"Journey decode")
-		var accepted=not _checked(state).is_empty()
-		valid=WorkerThreadPool.wait_for_task_completion(check)==OK and accepted and decoded.get("data")==state
+		mark59=Time.get_ticks_usec()
+		var accepted=not _checked(state,false,true).is_empty()
+		timings[2]+=Time.get_ticks_usec()-mark59
+		mark59=Time.get_ticks_usec()
+		valid=WorkerThreadPool.wait_for_task_completion(check)==OK and accepted and decoded.get("social",false) and decoded.get("data")==state
+		timings[3]+=Time.get_ticks_usec()-mark59
 	else:
 		valid=not _decode(payload).is_empty()
+	mark59=Time.get_ticks_usec()
 	if WorkerThreadPool.wait_for_task_completion(task)!=OK or not result.ok or not valid:
 		return false
+	timings[4]+=Time.get_ticks_usec()-mark59
 	var dest = folder.path_join("%012d.sav" % (seq+1))
 	if DirAccess.rename_absolute(tmp,dest) != OK:
 		return false
