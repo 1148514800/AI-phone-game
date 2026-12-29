@@ -367,6 +367,27 @@ func vitals():
 		text(at+Vector2(182,0),value,19,color,true)
 	hits.append([Rect2(o,Vector2(302,85)),"journal"])
 
+func afterglow():
+	# At a failed audit the faded ring is a trailhead, not the repair.
+	# Keep the task pin unchanged and fade the clue away from the site.
+	var w=g.currents
+	for k in s.currents.after:
+		var f=s.currents.after[k]
+		if f.won or not w.relief.active(g,k): continue
+		var site=w.SITES[k][2+f.v][1]
+		if p.distance_to(site)>4.8: continue
+		var dir=p.direction_to(w.relief.POINT[k])
+		var tip=center+dir*97
+		var arm=dir.orthogonal()*9
+		var path=[tip-dir*11-arm,tip,tip-dir*11+arm]
+		line(path,Color("102b37"),8)
+		line(path,GOLD,4)
+		var label="补救 · "+w.relief.hint(g,k)
+		var origin=center-Vector2(0,149)
+		box(Rect2(origin-Vector2(204,22),Vector2(408,44)),PANEL,12,GOLD)
+		text(origin,label,20,GOLD,true,false,387)
+		return
+
 func moon_key():
 	if s.echo.solved:
 		var r=g.echo
@@ -397,6 +418,7 @@ func overlay():
 	else: avatar(Vector2(safe+35,136+top_pad),game.board.likeness(g,"xia"),s.x.hp,82,"夏芒 · "+(MODES.get(s.mode,"同行") if s.joined else "在外" if s.folk.xia.jobs.size() else "邀约"),true)
 	var compact=g.enemy(p,7)!=null or s.navigation=="wild" and p.distance_to(g.target()[1])<=9
 	trail_keys(compact)
+	if not compact and s.currents.after: afterglow()
 	moon_key()
 	var top=Vector2(center.x,54+top_pad)
 	box(Rect2(top-Vector2(202,38),Vector2(404,78)),Color("102a35e8"),20,Color("fcdb904d"))

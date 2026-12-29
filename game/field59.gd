@@ -334,6 +334,27 @@ func panel(g):
 	opts.append(["异象手记","history58"])
 	return ["术理研习   /   "+NAME[k],lines,opts]
 
+func obstacle(g,k,transfer):
+	var s=g.s
+	if transfer:
+		var peer=g.wild.peer(g)
+		if peer=="" or not g.currents.at(g,peer,s.p.pos,3): return "走到同伴身边再传习"
+		if g.council.blocked(g,peer) or s.folk[peer].trust.get("player",0)<0: return "同伴暂不愿传习"
+		var left=s.currents.lab.get("player",{}).get(k,{})
+		var right=s.currents.lab.get(peer,{}).get(k,{})
+		var taught=left and level(left)>0
+		var other=right and level(right)>0
+		if not taught and not other: return "两人都还在摸索 · 先观察，再验证两次"
+		return "已学过这门术理 · 试试亲手验证"
+	var field=g.s.currents.after.get(k,{})
+	if not field.has("audit") or s.clock>=field.audit: return "复查已结束 · 翻看手记里的余迹"
+	if not g.in_reach(g.currents.SITES[k][2+field.v][1],3): return "回到"+g.currents.SITES[k][2+field.v][0]+"的金圈内"
+	for key in PAIR[k]:
+		if key not in g.study.skills(g,"player"): return "加固还缺"+g.study.NAMES[key]+" · 在术典查找学法"
+	if s.energy<26: return "加固需要26精力"
+	if s.spell_cd>0: return "等法术冷却后再试"
+	return "本轮已验证过 · 等待复查"
+
 func action(app,id):
 	var g=app.g
 	if id=="history58": page=0
@@ -356,7 +377,7 @@ func action(app,id):
 			ok=share(g,"player",peer,active) or share(g,peer,"player",active)
 	if not ok:
 		g.s=before
-		app.toast("需一方掌握，另一方未学过，且彼此信任并靠近" if id=="teach59" else "请核对地点、精力、冷却、两术和复查时间","")
+		app.toast(obstacle(g,active,id=="teach59"),"")
 	elif not g.save(): g.s=before
 	else: app.toast("已记录 · "+NAME[active],"success")
 	return true

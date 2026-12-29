@@ -64,6 +64,9 @@ static func copy(g):
 		var suggestion="辨纹1层起，施术2层起，可加固"
 		if who!="" and w.relief.complements(g,k,"player",who): suggestion=g.guild.tag(who)+"与你互补"
 		lines.append(pressure.cause+" · 复查约需%d层 · "%pressure.need+suggestion)
+		if pressure.need<4:
+			var risk={"echo":"若有矿车再过","dew":"若药草短缺","wake":"若海上变天"}
+			lines.append(risk[k]+"，所需强度可能上升。未稳住可循残环补救。")
 	elif lines.size()<5: lines.append(w.SKILL[k]+" · "+w.EFFECT[k])
 	if not here and s.navigation!="current": opts.append(["标出路线","cur58_track",1])
 	if s.navigation=="current" and not here: opts.append(["放下追踪","cur58_unpin"])
