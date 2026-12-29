@@ -1,0 +1,81 @@
+{
+  "game": "f21c5f5959d15add08e37f60533a124cd6c0cf1a",
+  "frames": {
+    "cast.png": {
+      "sha256": "5d8ad4fa0f28f16e400ba23aec23bf59e9a294c540f691339ac74b46a359bc8f",
+      "equal_to_3c8d944": true
+    },
+    "forest.png": {
+      "sha256": "c3c15c12c6085bb4b48852deac17acd8f9abfbf20eb9b784b0073c48d36d202e",
+      "equal_to_3c8d944": true
+    },
+    "guild.png": {
+      "sha256": "50d987d820c9c95bc1eb68ea75b77656f4e8297a4f34d70fd735a989e1a05e26",
+      "equal_to_3c8d944": true
+    },
+    "hall.png": {
+      "sha256": "9460a9500a0e5c3e31e340f75e40ae891b8c9faa977043fde0bae8a9b13d8c61",
+      "equal_to_3c8d944": true
+    },
+    "isles.png": {
+      "sha256": "f32abb678e203cf007b0a4810754ccf1e3ef42b0a5732bb2afe6b1ff222f1d65",
+      "equal_to_3c8d944": true
+    },
+    "journal.png": {
+      "sha256": "87d7e119f6c7aee743f9af510b6d11a2a6f70c1f3cf89d2a7b3ddfca6cc360a4",
+      "equal_to_3c8d944": true
+    },
+    "map.png": {
+      "sha256": "4663c642ad5fd7e268c655edc59981dc42b2de0f29baa0bc3a2deb1cbfcc3002",
+      "equal_to_3c8d944": true
+    },
+    "mood.png": {
+      "sha256": "efbb1d9e9f85fa4fd01da4da919f28d89b38cd21573a3383dbd5d0abedef1247",
+      "equal_to_3c8d944": true
+    },
+    "night.png": {
+      "sha256": "c3042c86f8de947c19d3dee0a80c1236cc955d04af4fe1cc49039e45044ce2d0",
+      "equal_to_3c8d944": true
+    },
+    "pass.png": {
+      "sha256": "810f48d2372382d0f8a350237202e58a50c2ca8d7243573d327763f3b3083575",
+      "equal_to_3c8d944": true
+    },
+    "port.png": {
+      "sha256": "9f073b3d512480cea9f82e5584c06652755bf66c153bfae732a005b1ca529395",
+      "equal_to_3c8d944": true
+    },
+    "reef.png": {
+      "sha256": "d0a9116822ae1c4c1a8ea99352e58ac82c1860404ead5a7147207ec41295f9de",
+      "equal_to_3c8d944": true
+    },
+    "seal.png": {
+      "sha256": "98e5b5cf0546116ecbb3e2a8dc62c1ab08e4be14258e08909a6181ca4faab563",
+      "equal_to_3c8d944": true
+    },
+    "snow.png": {
+      "sha256": "86d94568cb4d3b17dad5bf84887437ea582bfd3f391c8ad5c85ba3fb0ef2692f",
+      "equal_to_3c8d944": true
+    },
+    "title.png": {
+      "sha256": "1e31e4959499f18c2195a718270df70fad49e3cb21d57f0907e541ddb732ad61",
+      "equal_to_3c8d944": true
+    },
+    "understory.png": {
+      "sha256": "cab1dec9a42bd3e407d4600bef66ea1083f5924dbd532c71c32e052a883e134e",
+      "equal_to_3c8d944": true
+    },
+    "valley.png": {
+      "sha256": "cb597c98534059d90f4055c1e9d92df00e331de29bb882aef4122bec3b073676",
+      "equal_to_3c8d944": true
+    },
+    "vault.png": {
+      "sha256": "445d1f86825a6c27d83f2df43cfd7602f87e89cbbacccd13ca8374755b273a2b",
+      "equal_to_3c8d944": true
+    },
+    "walk.png": {
+      "sha256": "e1909584b5c50c761e90d8e8014b62acdaf46b2a83efb5c59c4b04895415e4ef",
+      "equal_to_3c8d944": true
+    }
+  }
+}

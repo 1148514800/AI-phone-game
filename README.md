@@ -1,3 +1,19 @@
+# 山外旅人 · AI 原生体验与游戏品质收口
+
+Phase 5.11 · Android 横屏 · 2D · `codex/phase-5.11`
+
+[下载独立试游版](https://raw.githubusercontent.com/godblack3610/AI-phone-game/b9ca4fae9d1878f4b6f9c07b0e1f3d21f9aafa1b/MountainTraveler-5.11-Standalone-Windows.apk) · [常规试游版](https://raw.githubusercontent.com/godblack3610/AI-phone-game/b9ca4fae9d1878f4b6f9c07b0e1f3d21f9aafa1b/MountainTraveler-5.11-Regular-Windows.apk) · [游戏录像](https://raw.githubusercontent.com/godblack3610/AI-phone-game/355026b125a1f1ec6c2453e22fcbdc721548545d/Journey511.mp4) · [安装与验收报告](docs/phase511-report.md)
+
+个人试玩建议只装独立版。两份是不同包名的 Windows 签名 Android 试游包，与正式 Mac 版并存。请保留旧应用。旧应用的数据不会自动复制过来。游戏内可用模型直连、游戏网关或本地规则。
+
+先和橙衣夏芒见面。之后可给公会成员传话，问伤员、捷径或他们记得的上次调查。点「寻迹」看异象。别人抢先处置时，还能补强现场，或在复查后追随余辉。守路印记会展示你如何练成一门本领。
+
+[云端与离线](docs/phase511-ai.md) · [长期成长](docs/phase511-growth.md) · [异象与秘密](docs/phase511-world.md) · [美术对照](docs/art511.md) · [独立盲玩](docs/phase511-blind.md) · [回归](docs/phase511-checks.md) · [性能](docs/phase511-performance.md)
+
+---
+
+## 以下是旧版本记录
+
 # 山外旅人 · 守路人的印记
 
 Phase 5.10 · Android 横屏 · 2D · `codex/phase-5.10`
