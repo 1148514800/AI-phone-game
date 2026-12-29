@@ -14,7 +14,7 @@ sdk = tools / "sdk"
 bin_dir = sdk / "build-tools/35.0.0"
 jdk = tools / "jdk/Contents/Home"
 godot = tools / "engine/Godot.app/Contents/MacOS/Godot"
-target = root / "dist/Phase5.11/MountainTraveler-Phase5.11.apk"
+target = root / "dist/Phase5.12/MountainTraveler-Phase5.12.apk"
 
 def build(personal=False):
     os.environ.setdefault("MT_EXPECTED_CERT_SHA256","6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283")
@@ -40,7 +40,7 @@ def build(personal=False):
         subprocess.run([bin_dir / "zipalign", "-c", "-P", "16", "4", apk], check=True)
         info = subprocess.check_output([bin_dir / "aapt", "dump", "badging", apk], text=True)
         print(info.splitlines()[0])
-        if (f"name='{package}' versionCode='31' versionName='0.5.11'" not in info
+        if (f"name='{package}' versionCode='32' versionName='0.5.12'" not in info
                 or "arm64-v8a" not in info or "application-debuggable" in info):
             raise ValueError("Unexpected manifest")
         shutil.copyfile(apk, output)

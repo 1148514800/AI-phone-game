@@ -378,6 +378,8 @@ func wrong_place(g,line,answer):
 
 func scene_facts(g,id,question="",thread=[]):
 	var scene=g.wild.conversation(g,id)
+	var reports=g.voyages.dispatch(g,id)
+	if reports: scene["实地调查"]=reports
 	var road=g.currents.road
 	scene["表达习惯"]=road.VOICE.get(id,"按自己的性格说话")+" 不要照念习惯。"
 	scene["近期身手"]=road.TRAIN.get(road.style(g.s,id),"尚未定型")
@@ -782,7 +784,10 @@ func invalid_reason(g,r):
 			if kind!="field" or not prior.has("inquiry") or not live.status.has("inquiry"): return "action_changed"
 			for key in ["inquiry","life","food","with_player"]:
 				if live.status.get(key)!=prior.get(key): return "facts_changed"
-			if not g.wild.inquiry.consistent(g,who,r.action,r.say): return "fact_conflict"
+			if prior.inquiry.has("个人调查"):
+				if pending.context.options!=live.options: return "action_changed"
+				if not g.voyages.valid_speech(g,who,r.action,r.say): return "fact_conflict"
+			elif not g.wild.inquiry.consistent(g,who,r.action,r.say): return "fact_conflict"
 		if prior.has("horizon") or live.status.has("horizon"):
 			if kind!="field" or not prior.has("horizon") or not live.status.has("horizon"): return "action_changed"
 			for key in ["horizon","life","growth","food","coins","society"]:

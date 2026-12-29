@@ -8,7 +8,7 @@ var route_time=-1.0
 var route_goal=Vector2.ZERO
 var route_flags=[]
 var route_distance=0
-const HERO=preload("res://actors/hero_face.png")
+var HERO=preload("res://traveler512.gd").portrait()
 const XIA=preload("res://actors/xia_face.png")
 const FONT=preload("res://NotoSansSC.ttf")
 const INK=Color("132e38")
@@ -287,6 +287,7 @@ func guidance():
 		if e.scan and e.k=="wake": return "护送引火 · 余%d秒"%maxi(0,ceili(e.get("ember",s.clock)-s.clock))
 		if e.signed: return "约好与"+g.guild.tag(e.lead)+"合勘 · "+("在终点会合" if e.scan else "先核对痕迹")
 		return g.currents.TITLE[e.k]+" · 靠近后点金色按钮"
+	if mode=="voyage": return g.voyages.guide(g)
 	if mode=="wild":
 		var k=s.wild.pin
 		if s.wild.trails[k].step==3 and g.near(g.target()[1],9):
@@ -526,10 +527,12 @@ func combat_pad(a):
 	var index=g.ford_index()
 	var vent=g.in_reach(Valley.POINTS.vent[0],3.5) and not s.sample
 	var wet=g.enemy(p,7 if s.upgrade=="water" else 5,true)
-	if index>=0 or vent or g.enemy(p,7)!=null:
+	var spring=g.wild.at_spring(g)
+	if spring or index>=0 or vent or g.enemy(p,7)!=null:
 		var ice=(s.trough.has(index) and not s.ice.has(index)) if index>=0 else (s.get("primed",false) if vent else wet!=null)
+		if spring: ice=s.wild.trails.rill.wet
 		var at=a+Vector2(-132,-216 if s.study.quick.size()>=2 else -102)
-		var cooling=ice and s.p.cast>0 and (index>=0 or vent)
+		var cooling=ice and s.p.cast>0 and (index>=0 or vent or spring)
 		round_btn(at,45,"ice" if ice else "water",Color("4677a0") if ice else Color("1f808b"),1,cooling)
 		if cooling: draw_arc(at,45,-PI/2,-PI/2+TAU*minf(s.p.cast/.32,1),28,GOLD,4)
 		text(at+Vector2(0,30),"蓄势" if cooling else "霜结" if ice else "引水",19,PAPER,true,true)
@@ -670,6 +673,7 @@ func dialog():
 		button(origin+Vector2(40+width*(0.5+i%per_row),height-67-(rows-1-int(i/per_row))*79),width-(8 if cols==4 else 12),actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
+	if id.begins_with("voyage_"): return g.voyages.story(g,id)
 	if id.begins_with("post_"): return g.currents.road.page(g,id.trim_prefix("post_"))
 	if id=="current58": return g.currents.UI.copy(g)
 	if id=="history58": return g.currents.lab.journal(g)

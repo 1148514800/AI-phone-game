@@ -107,6 +107,8 @@ static func brief(g,id,k="",recent=true):
 	if site!="": out["驿报"]="另一处"+site+"留有读数。改用两术实测可交叉校验，加一层。"
 	var tools=[]
 	if explored(g,id,k): tools.append("知旧迹，辨纹更稳")
+	if w.road.deployed(s,id,"scout"): tools.append("循迹能预防复查时新增的压力")
+	if w.lab.solo_bonus(g,id,k,"spell"): tools.append("单术能借用已验证的共鸣")
 	if g.study.equipped(g,id,w.EQUIP[k]): tools.append("有对应装备")
 	if "tide" in s.folk[id].bag: tools.append("有夜潮矿可消耗")
 	if s.folk[id].rations==0: tools.append("先备粮或受赠")

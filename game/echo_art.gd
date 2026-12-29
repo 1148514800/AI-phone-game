@@ -121,6 +121,7 @@ static func spirit(l,a,p,tint):
 	if a.glass_warn>0:
 		var q=a.glass_at*16
 		l.draw_circle(q,29.6,Color("fe404259"))
+		preload("res://encounters512.gd").evade(l,q,29.6,false,a.glass_warn/1.15)
 		l.draw_arc(q,29.6,0,TAU,44,Color("ff7157"),2)
 		l.draw_arc(q,29.6*a.glass_warn/1.15,0,TAU,44,IVORY,1)
 	var v=p+Vector2(0,sin(l.t*4)*2-8)
@@ -132,7 +133,8 @@ static func spirit(l,a,p,tint):
 	l.draw_arc(v,8,0,TAU,6,Color("bd99fd")*tint,2)
 	l.draw_circle(v,5,Color("7951af"))
 	stone(l,v.round(),-4,-2,8,4,IVORY)
-	stone(l,v.round(),-1,-2,2,4,Color("ef5185"))
+	var pupil=v if a.glass_warn<=0 else v+a.pos.direction_to(a.glass_at)*2
+	stone(l,pupil.round(),-1,-2,2,4,Color("ef5185"))
 
 static func trail(l):
 	var r=l.g.echo

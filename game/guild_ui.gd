@@ -58,11 +58,13 @@ func action(app,id):
 			m.track="" if m.track==current else current
 			app.show_page("")
 			g.save()
-		"escort","accept_meet","pass_meet":
+		"escort","accept_meet","pass_meet","aid_meet","suggest_feed","suggest_pool","suggest_chart":
 			if app.page!="folk_"+current: return true
 			var bound=offer
 			app.show_page("")
-			if id=="pass_meet":
+			if id=="aid_meet" or id.begins_with("suggest_"):
+				if not b.pass_offer(g,current,bound,"food" if id=="aid_meet" else id.trim_prefix("suggest_")): app.toast("条件变了，请重新核对邀请","")
+			elif id=="pass_meet":
 				if not b.pass_offer(g,current,bound): app.toast("邀请已经结束","")
 			elif id=="accept_meet" and bound<=0: app.toast("邀请已经结束","")
 			elif id=="escort" and (bound>0 or b.offered(g,current)): app.toast("请查看当前邀请","")
@@ -90,52 +92,98 @@ func action(app,id):
 		_: return false
 	return true
 
+# Resolve labels in screen pixels, using the same offset as Landscape
+# when an ally and the traveller share a tile. A dropped caption is less
+# misleading than a name plate placed on another person's face.
+const NAME_OFFSETS=[
+	Vector2(0,-94),Vector2(0,-126),Vector2(-36,-112),Vector2(36,-112),
+	Vector2(-74,-94),Vector2(74,-94),Vector2(0,-158),
+	Vector2(-74,-128),Vector2(74,-128),Vector2(0,44),
+	Vector2(-44,48),Vector2(44,48)]
+var name_boxes={}
+
+func free_label(rect,blocks):
+	for b in blocks:
+		if rect.intersects(b): return false
+	return true
+
+func name_rect(foot,region,blocks):
+	for offset in NAME_OFFSETS:
+		var rect=Rect2((foot+offset).round()-Vector2(36,14),Vector2(72,28))
+		if region.encloses(rect) and free_label(rect,blocks): return rect
+	return Rect2()
+
 func names(ui):
 	var g=ui.g
 	var b=g.guild
 	var s=g.s
-	var used=[]
-	var sites=[]
+	var land=ui.game.land
+	var blocks=[]
 	var captions=[]
 	var team=s.get("saga",{}).get("team",{})
-	var badge=ui.game.land.freight_badge
-	# Build nearby label positions once for the whole crowd.
-	if b.watch=="":
-		var points=g.reach.SITES if s.has("reach") and s.p.pos.x>=54 else g.Valley.POINTS
-		for place in points:
-			var pt=points[place][0]
-			if pt.distance_squared_to(s.p.pos)<36: sites.append(ui.center+(pt-s.p.pos)*48-Vector2(0,86))
+	var badge=land.freight_badge
+	var screen=Rect2(ui.safe+12,111+ui.top_pad,ui.size.x-2*ui.safe-24,ui.size.y-178-ui.top_pad)
+	var feet={}
+	name_boxes.clear()
 	for id in b.IDS:
-		if id=="xia" and s.joined: continue
 		var a=b.actor(s,id)
-		var pos=ui.center+(a.pos-ui.game.land.camera)*48-Vector2(0,91)
-		if pos.y<111 or pos.y>ui.size.y-58 or pos.x<ui.safe+55 or pos.x>ui.size.x-ui.safe-55: continue
-		if b.watch!="" and b.watch!=id and a.pos.distance_to(ui.game.land.camera)<0.65: continue
-		if b.watch=="" and (pos.x<ui.safe+284 or pos.x>ui.size.x-ui.safe-230 and pos.y>235): continue
-		if b.watch=="" and pos.distance_to(ui.center)<82: pos.y=ui.center.y-104
-		for label in sites:
-			if absf(label.x-pos.x)<88 and absf(label.y-pos.y)<29:
-				pos.x=label.x+(91 if pos.x>label.x else -91)
-		if badge!=Vector2.ZERO and absf(badge.x-pos.x)<77 and absf(badge.y-pos.y)<65:
-			pos.x=badge.x+(80 if badge.x<ui.size.x-ui.safe-140 else -80)
-		for pass_ in 3:
-			if not used.any(func(v):return absf(v.x-pos.x)<76 and absf(v.y-pos.y)<29): break
-			pos.y-=32
-		if pos.y<111: continue
-		used.append(pos)
-		var text=b.tag(id)
-		if team.get("lead")==id: text="领·"+text
-		elif s.market.team==id or (team and id in team.ids): text="◆ "+text
-		ui.box(Rect2(pos-Vector2(36,14),Vector2(72,28)),Color("112e38dc"),9)
-		ui.text(pos,text,18,ACCENT[id],true)
-		if a.hp>0 and (id==b.watch or (b.watch=="" and fmod(s.clock,8.0)<3.7 and pos.y>207 and pos.y<478 and pos.x>ui.safe+330 and pos.x<ui.size.x-ui.safe-250)):
-			var line=g.society.life.talk(g,id)
-			if line!="": captions.append([pos-Vector2(0,34),line,id])
+		if not land.bounds.has_point(a.pos): continue
+		var foot=land.to_global(land.foot(a,true,id))
+		blocks.append(Rect2(foot-Vector2(33,68),Vector2(66,91)))
+		if id=="xia" and s.joined: continue
+		if b.watch!="" and b.watch!=id and a.pos.distance_to(land.camera)<0.65: continue
+		if not screen.grow(28).has_point(foot): continue
+		feet[id]=foot
+	if not feet.is_empty():
+		blocks.append(Rect2(land.to_global(s.p.pos*16)-Vector2(40,64),Vector2(80,91)))
+		if badge!=Vector2.ZERO: blocks.append(Rect2(badge-Vector2(40,52),Vector2(80,92)))
+		if b.watch=="":
+			blocks.append(Rect2(0,0,ui.safe+240,ui.size.y))
+			blocks.append(Rect2(ui.size.x-ui.safe-214,211,ui.safe+214,ui.size.y))
+			blocks.append(Rect2(0,0,ui.size.x,169+ui.top_pad))
+			if ui.game.remaining>0: blocks.append(Rect2(ui.center.x-310,169,620,63))
+			blocks.append_array(land.east.title_boxes)
+			var points=g.Valley.POINTS
+			for place in points:
+				var pt=points[place][0]
+				if pt.distance_squared_to(s.p.pos)<36:
+					blocks.append(Rect2(ui.center+(pt-s.p.pos)*48-Vector2(56,101),Vector2(112,30)))
+		for m in s.monsters:
+			if m.hp<=0 or not land.bounds.has_point(m.pos): continue
+			blocks.append(Rect2(land.to_global(m.pos*16)-Vector2(42,94),Vector2(84,120)))
+		var priority=b.watch if b.watch!="" else s.market.team
+		var order=feet.keys()
+		if priority in feet:
+			order.erase(priority)
+			order.push_front(priority)
+		for id in order:
+			var rect=name_rect(feet[id],screen,blocks)
+			if not rect.has_area(): continue
+			name_boxes[id]=rect
+			blocks.append(rect.grow(3))
+			var pos=rect.get_center()
+			var up=pos.y<feet[id].y
+			var anchor=feet[id]+Vector2(0,-66 if up else 23)
+			if pos.distance_to(anchor)>35:
+				var tip=Vector2(clampf(anchor.x,rect.position.x+6,rect.end.x-6),rect.end.y if up else rect.position.y)
+				ui.draw_line(tip,anchor,Color("15293bbc"),4)
+				ui.draw_line(tip,anchor,ACCENT[id],1.6)
+		for id in name_boxes:
+			var rect=name_boxes[id]
+			var pos=rect.get_center()
+			var text=b.tag(id)
+			if team.get("lead")==id: text="领·"+text
+			elif s.market.team==id or (team and id in team.ids): text="◆ "+text
+			ui.box(rect,Color("112e38ec"),9)
+			ui.text(pos,text,18,ACCENT[id],true,false,68)
+			if b.actor(s,id).hp>0 and (id==b.watch or (b.watch=="" and fmod(s.clock,8.0)<3.7 and pos.y>207 and pos.y<478 and pos.x>ui.safe+330 and pos.x<ui.size.x-ui.safe-250)):
+				var line=g.society.life.talk(g,id)
+				if line!="": captions.append([pos-Vector2(0,34),line,id])
 	for note in captions:
-		var place=note[0]
-		if place.y<155 or (sites+used).any(func(v):return absf(v.x-place.x)<150 and absf(v.y-place.y)<32): continue
-		ui.box(Rect2(place-Vector2(110,16),Vector2(220,32)),Color("102f39ee"),11,ACCENT[note[2]],1)
-		ui.text(place,note[1],18,ui.PAPER,true,false,208)
+		var rect=Rect2(note[0]-Vector2(110,16),Vector2(220,32))
+		if not screen.encloses(rect) or not free_label(rect,blocks): continue
+		ui.box(rect,Color("102f39ee"),11,ACCENT[note[2]],1)
+		ui.text(note[0],note[1],18,ui.PAPER,true,false,208)
 		break
 	if b.watch=="":
 		for pair in [[b.PLOT,s.market.patch>0,"药圃"],[b.SEED,s.market.owner=="","霜籽"]]:
@@ -323,6 +371,10 @@ func copy(g,id):
 		goal=g.Agent.Goals.summary(g,who)+"  心愿 "+f.arc.title.left(14)
 	var leg=preload("res://voice511.gd").itinerary(g,who)
 	if leg!="": plan=leg+"   "+plan
+	if s.voyages.methods.has(who):
+		goal="此行 · "+g.voyages.OUT[s.voyages.methods[who]]+" / "+g.voyages.INTEREST[who][2]
+	elif s.voyages.reports.has(who) and not f.jobs:
+		goal="亲历 · "+g.voyages.dispatch(g,who).back()
 	var lines=[goal,plan.left(38),
 		"%s   生命 %d   口粮 %d   铜钱 %d   灯铢 %d   历练 %d"%[f.tool,a.hp,f.rations,f.coin,p.credit,f.xp],
 		"、".join(learned)+"   ·   "+("、".join(gear) if gear else "暂无装备"),
@@ -362,6 +414,12 @@ func copy(g,id):
 		if f.mission in b.apprentice.BOOKS:
 			var site=b.apprentice.BOOKS[f.mission]
 			invite.append("你已经读过这本书，可以陪同探索。" if site in s.study.reads else "一起抵达，研读"+g.study.NAMES[b.apprentice.ACTIONS[f.mission]]+"的进阶术式。")
+		if s.voyages.methods.has(who):
+			var other=g.voyages.suggest(g,who)
+			invite[1]=f.phrase if f.origin=="云端" else g.voyages.INTEREST[who][2]
+			invite.append("原计划 · "+g.voyages.OUT[s.voyages.methods[who]]+"。支援或建议后由对方独行。")
+			if s.food>0: opts.append(["赠粮 1 · 不同行","aid_meet"])
+			if other!="": opts.append(["建议"+g.voyages.OUT[other],"suggest_"+other])
 		invite.append("邀请还剩 %d 秒，查看时暂停计时。"%ceili(f.invite_until-s.clock))
 		return [d[0]+"   /   邀你同行",invite,opts]
 	elif b.can_join(g,who):

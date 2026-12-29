@@ -27,6 +27,7 @@ var land
 var t=0.0
 var r={}
 var labels=[]
+var title_boxes=[]
 
 func icon(id,p,scale=1.0,tint=Color.WHITE):
 	var region=tiles[id]
@@ -165,6 +166,7 @@ func paint(l):
 			land.mark(pos*16-Vector2(0,20+sin(t*4)*2),TEAL)
 
 func titles():
+	title_boxes.clear()
 	# Keep letterforms at screen resolution under the 3x pixel-art transform.
 	var half=land.get_viewport_rect().size*0.5
 	for item in labels:
@@ -176,6 +178,7 @@ func titles():
 			p.y=round(land.camera.y*16+(16 if delta.y>0 else -26))
 		var size=20
 		var width=land.font.get_string_size(item[1],0,-1,size).x
+		title_boxes.append(Rect2(land.to_global(p)-Vector2(width/2+14,17),Vector2(width+28,34)))
 		land.draw_set_transform(p,0,Vector2.ONE/land.scale)
 		box(Vector2.ZERO,-width*0.5-11,-16,width+22,32,"142838ee")
 		box(Vector2.ZERO,-width*0.5-13,-11,3,22,item[2])
@@ -426,12 +429,21 @@ func monster(a,p,c):
 			pos.y+=round(sin(t*4)*2)
 			glow(pos,40,TEAL,0.36)
 			for side in [-1,1]:
-				var scale=0.6+sin(t*15)*0.21
+				var scale=1.3+sin(t*23)*0.11 if a.warn>0 else 0.68+sin(t*15)*0.23
 				land.draw_set_transform(pos,0,Vector2(side*scale,1))
 				icon("wing",Vector2(-5,0),1.15,c)
 			land.draw_set_transform(Vector2.ZERO)
-		"warden": icon("warden",pos,1.4,c)
+		"warden":
+			if a.warn>0 or a.rush>0:
+				var turn=a.aim.angle()
+				land.draw_arc(pos,16,turn-0.95,turn+0.95,12,INK,4)
+				land.draw_arc(pos,16,turn-0.95,turn+0.95,12,GOLD,2)
+			icon("warden",pos,1.4,c)
 		"bell":
 			var peaceful=r.tuned.size()==2
 			glow(pos,50,TEAL if peaceful else EMBER,0.45)
-			icon("giant",pos,1.52,c if not peaceful else Color("89f1ff"))
+			var angle=sin(t*14)*0.16 if a.warn>0 or a.get("roar",0)>0 else 0.0
+			var windup=clampf(a.get("stomp",0)/land.g.combat.boss.STOMP,0,1)
+			land.draw_set_transform(pos-Vector2(0,round(7*windup)),angle)
+			icon("giant",Vector2.ZERO,1.52,c if not peaceful else Color("89f1ff"))
+			land.draw_set_transform(Vector2.ZERO)

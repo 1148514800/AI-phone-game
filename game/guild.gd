@@ -83,6 +83,7 @@ func tag(id):
 	return PEOPLE[id][0] if id in PEOPLE else "旅人"
 
 func enemy_name(m):
+	if m.id=="ironjaw512": return "守夹兽"
 	if m.has("wild"): return preload("res://relics56.gd").NAME[m.wild]
 	if m.id=="nightglass": return "镜魇"
 	if m.id.begins_with("reef_"):
@@ -312,6 +313,7 @@ func choose(g,id):
 		if g.plan_request.is_valid() and g.plan_request.call(id):
 			pending[id]=s.clock+14.0
 			return
+	if g.voyages.local(g,id): return
 	if g.wild.inquiry.local(g,id): return
 	var opts=options(g,id)
 	if opts.is_empty(): return
@@ -334,10 +336,13 @@ func choose(g,id):
 			g.council.start_meet(g,id)
 
 func host_away(s):
-	if s.folk.tao.mission in Inquiry.TRIPS and s.folk.tao.jobs: return true
+	if (s.folk.tao.mission in Inquiry.TRIPS or s.folk.tao.mission in preload("res://voyages512.gd").START) and s.folk.tao.jobs: return true
 	return s.get("econ",{}).get("orders",[]).any(func(o):return "tao" in o.crew) or "tao" in s.get("saga",{}).get("team",{}).get("ids",[]) or roam.destination(s.folk.tao)!="" or apprentice.away(s.folk.tao)
 
 func reset_xia(g):
+	if g.s.folk.xia.mission in g.voyages.START:
+		g.s.voyages.methods.erase("xia")
+		g.s.folk.xia.mission=""
 	if g.s.market.track=="xia": g.s.market.track=""
 	pending.erase("xia")
 	var f=g.s.folk.xia
@@ -410,12 +415,14 @@ func stop_team(g,id):
 		f.stance=""
 		f.until=0.0
 		if f.jobs.is_empty() or actor(g.s,id).hp<=0:
+			g.voyages.setback(g,id)
 			f.jobs=["sleep"]
 			f.work=0.0
 			f.stuck=0.0
 			f.revision+=1
 
 func fail(g,id,reason):
+	g.voyages.setback(g,id)
 	var s=g.s
 	var f=s.folk[id]
 	if f.mind.mode!="": g.Agent.finish(g,id,reason)
@@ -442,6 +449,7 @@ func route(g,id):
 	var f=g.s.folk[id]
 	if f.jobs[0] in roam.JOBS or f.jobs[0] in roam.MISSIONS: return roam.location(g,f.jobs[0])
 	if f.jobs[0] in apprentice.ACTIONS: return apprentice.site(g,f.jobs[0])
+	if f.jobs[0] in g.voyages.START or f.jobs[0] in g.voyages.END or f.jobs[0]=="read_mirror": return g.voyages.route(f.jobs[0])
 	if f.jobs[0] in Inquiry.TRIPS or f.jobs[0] in Inquiry.VISITS:
 		return g.wild.pos[f.mission.trim_prefix("seek_")][0 if f.jobs[0] in Inquiry.TRIPS else 1]
 	var at=LOC[f.jobs[0]]
@@ -536,6 +544,7 @@ func run_job(g,id,dt):
 			advance(g,h)
 		elif f.work<6.5: return
 	elif f.work<(3.0 if job=="sleep" else 1.35): return
+	elif job in g.voyages.START or job in g.voyages.END or job=="read_mirror": return g.voyages.arrive(g,id,job)
 	elif job in Inquiry.TRIPS or job in Inquiry.VISITS: return g.wild.inquiry.arrive(g,id,job)
 	elif job in roam.MISSIONS or job in roam.JOBS: return roam.complete(g,id,job)
 	elif job in apprentice.ACTIONS: return apprentice.complete(g,id,job)
@@ -578,6 +587,7 @@ func run_job(g,id,dt):
 		g.currents.road.record(g,id,"aid","medicine")
 		remember(g,id,"remedy","把两株药草制成了两份疗伤药")
 	elif job=="sleep":
+		if f.mission in g.voyages.START: f.mission=""
 		if f.mission in Inquiry.TRIPS:
 			var k=f.mission.trim_prefix("seek_")
 			if not f.lost and g.wild.inquiry.rank(g,id,k)==2 and not f.rounds.has("return_"+k):
@@ -871,16 +881,31 @@ func can_join(g,id):
 	if f.jobs[0]=="meet": return offered(g,id)
 	return f.jobs[0] not in ["sleep","report","east_home","aid","remedy"] and (f.jobs[0]!="cook" or f.mission in roam.MISSIONS or f.mission in apprentice.BOOKS)
 
-func pass_offer(g,id,offer):
+func pass_offer(g,id,offer,option=""):
 	if not offered(g,id) or offer!=g.s.folk[id].invite_until: return false
-	var before=g.s.duplicate(true)
 	var f=g.s.folk[id]
+	if option=="food" and g.s.food<1: return false
+	if option not in ["","food"] and g.voyages.suggest(g,id)!=option: return false
+	var before=g.s.duplicate(true)
+	if option!="" and (f.mission not in g.voyages.START or not g.s.voyages.methods.has(id)): return false
+	if f.mission in g.voyages.START: f.rounds["passed512_"+f.mission.trim_prefix("voy_")]=f.trips
+	var reply="旅人不同行，我继续原路"
+	var message=tag(id)+"继续原路"
+	if option=="food":
+		g.s.food-=1
+		f.rations+=1
+		reply="旅人不同行，但给了我一份干粮"
+		message="交给"+tag(id)+"一份干粮 · 对方独行"
+	elif option!="":
+		g.s.voyages.methods[id]=option
+		reply="旅人不同行，听取建议改为"+g.voyages.OUT[option]
+		message=tag(id)+"接受建议 · "+g.voyages.OUT[option]
 	if f.mission in Inquiry.TRIPS:
 		var k=f.mission.trim_prefix("seek_")
 		f.rounds["passed575_"+k]=g.wild.inquiry.rank(g,id,k)
 	advance(g,f)
-	remember(g,id,"passed","旅人不同行，我继续原路","player")
-	var ok=g.commit(before,"",tag(id)+"继续原路")
+	remember(g,id,"passed",reply,"player",int(option!=""))
+	var ok=g.commit(before,"",message)
 	if ok: g.radio.dismiss_invite(id)
 	return ok
 

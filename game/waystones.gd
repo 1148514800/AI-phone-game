@@ -61,6 +61,16 @@ static func specialty(s,id):
 static func trained(s,id,key):
 	return Craft.trained(s,id,key)
 
+static func deployed(s,id,key):
+	return style(s,id)==key and Craft.applied(s,id,key)
+
+static func adventure(g,id,key):
+	if id not in R.OWNERS or key not in TRAIN: return false
+	var track=g.s.currents.get("expertise",{}).get(id,{}).get("skills",{}).get(key,{})
+	if "venture" in track.get("deeds",[]): return false
+	record(g,id,key,"venture")
+	return true
+
 static func proof(s,id):
 	var best=specialty(s,id)
 	return TRAIN[best]+" · "+Craft.facts(s,id,best) if best!="" else ""
@@ -86,22 +96,29 @@ static func habit(s,id):
 			n=h.count(key)
 	return best
 
-static func record(g,id,key,deed=""):
+static func record(g,id,key,deed="",drill=true):
 	var s=g.s
 	var c=s.currents
 	if not c.has("habits") or id not in R.OWNERS or key not in TRAIN: return
 	var old=style(s,id) if id=="player" else specialty(s,id)
-	if not c.habits.has(id): c.habits[id]=[]
-	var h=c.habits[id]
-	h.append(key)
-	if h.size()>6: h.pop_front()
-	var learned=deed!="" and Craft.add(s,id,key,deed)
+	if drill:
+		if not c.habits.has(id): c.habits[id]=[]
+		var h=c.habits[id]
+		h.append(key)
+		if h.size()>6: h.pop_front()
+	elif not c.get("expertise",{}).get(id,{}).get("skills",{}).has(key): return
+	var advanced=deed!="" and Craft.applied(s,id,key)
+	var learned=deed!="" and Craft.add(s,id,key,deed,drill)
+	var applied=deed!="" and not advanced and Craft.applied(s,id,key)
 	var now=style(s,id) if id=="player" else specialty(s,id)
 	if id=="player":
-		if learned: g.notice.emit("练成"+TRAIN[key]+" · "+Craft.ADVANTAGE[key],"success")
+		if applied: g.notice.emit(TRAIN[key]+"活用 · "+Craft.USE[key],"success")
+		elif learned: g.notice.emit("练成"+TRAIN[key]+" · "+Craft.ADVANTAGE[key],"success")
 		elif now!="" and now!=old: g.notice.emit(TRAIN[now]+" · "+EFFECT[now],"collect")
 	elif now!="" and now!=old:
 		g.guild.remember(g,id,"discipline","凭"+Craft.facts(s,id,now)+"练就"+TRAIN[now])
+	elif applied:
+		g.guild.remember(g,id,"discipline",TRAIN[key]+"活用 · "+Craft.facts(s,id,key))
 	g.world_dirty=true
 
 # Share a page the teacher has actually mastered. It cannot teach a missing
@@ -124,11 +141,18 @@ static func sweep(g,id,a):
 	var active=style(s,id)
 	var reacted=false
 	if active=="guard":
+		var peer=g.party.id(g)
+		var shielded=null
+		if peer!="" and id in ["player",peer] and Craft.applied(s,id,"guard"):
+			var b=s.p if id==peer else g.party.member(g)
+			if b.hp>0 and a.pos.distance_to(b.pos)<4 and g.clear(a.pos,b.pos): shielded=b
 		for i in range(s.shots.size()-1,-1,-1):
 			var p=s.shots[i].pos
-			if p.distance_squared_to(a.pos)<7.84 and g.clear(p,a.pos):
+			var cover=shielded!=null and p.distance_squared_to(shielded.pos)<2.25 and g.clear(p,shielded.pos)
+			if (cover or p.distance_squared_to(a.pos)<7.84) and g.clear(p,a.pos):
 				s.shots.remove_at(i)
 				reacted=true
+				if cover: g.combat._effect(s,"vortex59",shielded.pos,.42,shielded.look)
 		if reacted:
 			if trained(s,id,"guard"): a.protected_until=maxf(a.get("protected_until",0),s.clock+.55)
 			g.combat._effect(s,"vortex59",a.pos,.42,a.look)
@@ -167,11 +191,21 @@ func page(g,k):
 	var partner=g.party.id(g)
 	var lines=[]
 	var opts=[]
+	if k=="skills":
+		var id="player"
+		lines.append("首门靠相关经历入门，兼修须活用。两轮实践相隔45秒。")
+		for key in TRAIN:
+			var label="活用" if Craft.applied(s,id,key) else "已学" if trained(s,id,key) else "待习"
+			var tip=Craft.USE[key] if label=="活用" else Craft.LESSON[key]
+			if specialty(s,id)=="": tip=Craft.BEGIN[key]
+			lines.append(TRAIN[key]+" · "+label+"　"+tip)
+		lines.append("险途中的实际贡献也能与相关经历相印证。")
+		return ["习艺   /   仅当前身手生效",lines,[["回到印记","stone_guide"],["回到旅途","close"]]]
 	if k=="guide":
 		var best=specialty(s,"player")
 		var carrying="carry" in stones.values()
 		if best=="":
-			lines.append("近六次常用成习。两种成果、两次相隔45秒的实践可练成专长。")
+			lines.append("近六次常用成习。到「习艺」查看怎样用相关经历练成专长。")
 		else:
 			lines.append("专长 · "+proof(s,"player")+"　近习 · "+TRAIN.get(habit(s,"player"),"未定"))
 		var source="借印" if carrying else "身手"
@@ -182,7 +216,8 @@ func page(g,k):
 			lines.append(PLACE[key]+" · "+NAME[key]+"　"+{"carry":"随身","local":"镇守"}.get(stones.get(key,""),"传闻有三道刻印"))
 		var other=Craft.next_style(s)
 		if other!="": opts.append(["改用"+TRAIN[other],"stone_practice"])
-		opts.append_array([["回到寻迹","trails56"],["回到旅途","close",1]])
+		opts.append_array([["习艺","stone_skills"],["回到寻迹","trails56"]])
+		if other=="": opts.append(["回到旅途","close",1])
 		return ["守路人的印记",lines,opts]
 	lines=[STORY[k]]
 	var tip=g.currents.relief.hint(g,k)
@@ -206,8 +241,11 @@ func action(app,id):
 	if id=="stone_practice" and app.page=="post_guide":
 		Craft.choose(g)
 		return true
+	if id=="stone_skills" and app.page=="post_guide":
+		app.show_page("post_skills")
+		return true
 	var k=app.page.trim_prefix("post_")
-	if id=="stone_guide" and (app.page=="trails56" or (app.page.begins_with("post_") and close_to(g,k))):
+	if id=="stone_guide" and (app.page in ["trails56","post_skills"] or (app.page.begins_with("post_") and close_to(g,k))):
 		app.show_page("post_guide")
 		return true
 	if not app.page.begins_with("post_") or not close_to(g,k): return true

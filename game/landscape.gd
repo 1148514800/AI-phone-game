@@ -5,8 +5,7 @@ const TEX={
 "Element":preload("res://tiles/TilesetElement.png"),"Pipes":preload("res://tiles/Pipes.png"),
 "Floor":preload("res://tiles/TilesetFloor.png"),"Water":preload("res://tiles/TilesetWater.png"),
 "mi":preload("res://actors/mi.png"),"wu":preload("res://actors/wu.png"),
-"tao":preload("res://actors/tao.png"),"shi":preload("res://actors/shi.png"),
-"hero":preload("res://actors/hero.png")}
+"tao":preload("res://actors/tao.png"),"shi":preload("res://actors/shi.png")}
 var g
 var map
 var camera
@@ -21,6 +20,7 @@ var low=false
 var terrain=preload("res://daylight_art.gd").new()
 var spell_art=preload("res://spell_art.gd").new()
 var east=preload("res://reach_art.gd").new()
+const Traveler=preload("res://traveler512.gd")
 const Moon=preload("res://echo_art.gd")
 const CHEST=preload("res://tiles/Chest.png")
 const GOLD=Color("ffdc81")
@@ -193,6 +193,7 @@ func _draw():
 	g.wild.draw(self)
 	g.currents.UI.draw(self)
 	g.currents.road.draw(self)
+	g.voyages.draw(self)
 	for m in s.monsters:
 		if m.hp<=0 or not bounds.has_point(m.pos): continue
 		if m.warn>0:
@@ -317,16 +318,20 @@ func freight_site(s):
 	crate(icon,c)
 	mark(icon-Vector2(0,16),c)
 
-func actor(a,key):
-	if not bounds.has_point(a.pos): return
-	var player=key=="hero"
-	var friend=key in g.guild.IDS
+func foot(a,friend,key):
 	# Match the camera's output-pixel snap. Snapping this a second time to
 	# 16px cells moved a walking hero a pixel either side of screen centre.
 	var p=(a.pos*48).round()/3.0
 	if friend and g.guild.watch!=key and a.pos.distance_to(camera)<1.1:
 		# Keep both silhouettes readable at a shared mechanism.
 		p.x+=signf(-1 if a.pos.x<=camera.x else 1)*round((1.1-a.pos.distance_to(camera))*15)
+	return p
+
+func actor(a,key):
+	if not bounds.has_point(a.pos): return
+	var player=key=="hero"
+	var friend=key in g.guild.IDS
+	var p=foot(a,friend,key)
 	if friend and g.party.id(g)==key and a.hp>0:
 		var badge=p+Vector2(0,-31+sin(t*3))
 		draw_arc(p+Vector2(0,1),12,0.12,PI-0.12,15,Color("80fff1cf"),1.25)
@@ -339,24 +344,29 @@ func actor(a,key):
 	var row=[0,1,0,2][int(stride)%4] if a.walk else 0
 	if a.swing>0: row=3
 	if a.cast>0: row=4
-	if player and g.s.roll>0:
-		row=4
-		spell_art.dash(self,p,col)
+	if player:
+		row=Traveler.pose(a,g.s.roll,row)
+		if g.s.roll>0: spell_art.dash(self,p,col)
 	if a.hp<=0: row=5
 	if a.hurt>0 and sin(t*34)>0: c=Color(1,0.43,0.36,0.8)
 	if mob and a.frozen>0: c=Color("8deaef")
 	var elite=mob and a.get("elite",false)
-	var width=(32 if elite else 24) if mob else (26 if player else 24)
+	var width=32 if elite else 24
 	var lift=0.5+0.5*sin(t*3+p.x*0.01) if row<3 else 0.0
 	var step=Vector2.ZERO
 	if a.walk and row<3:
 		lift=1.5*absf(sin(stride*PI/2))
 	elif player and g.s.roll>0:
 		lift=4*sin(PI*g.s.roll/0.26)
+	elif player and row==Traveler.HURT:
+		step=-a.look*3*sin(PI*clampf((a.hurt-0.62)/0.16,0,1))
 	elif a.swing>0:
 		step=a.look*4*sin(PI*clampf(a.swing/0.24,0,1))
 	elif a.cast>0:
 		step=a.look*2*sin(PI*clampf(a.cast/0.31,0,1))
+	if mob and a.warn>0 and not a.thorn:
+		# Plant the feet and coil away from the locked rush direction.
+		step-=a.aim*clampf(1-a.warn/a.get("tell",0.8),0,1)*3
 	if mob and a.hurt>0: step-=a.look*3*sin(PI*a.hurt/0.16)
 	var body=p+((step+Vector2(0,-lift))*3).round()/3.0
 	if player:
@@ -366,9 +376,6 @@ func actor(a,key):
 			var flutter=sin(t*(15.7 if a.walk else 5))
 			draw_set_transform(body+Vector2(-7*turn,-4),turn*flutter*0.24,Vector2(turn,1))
 			east.icon("sash",Vector2(-6 if a.walk else -4,0),1.45 if a.walk else 1.1)
-			if row<3:
-				draw_set_transform(body+Vector2(9*turn,-1),-0.31*turn)
-				east.icon("blade",Vector2.ZERO,1.0)
 			draw_set_transform(Vector2.ZERO)
 	elif friend and row<3 and key in east.tiles:
 		var side=1 if a.look.x>=0 else -1
@@ -385,7 +392,9 @@ func actor(a,key):
 		east.pixel(Rect2((trail-a.look*4+Vector2.UP*phase*3).round(),Vector2(2,1)),Color(dust,0.6-phase*0.5))
 	draw_texture_rect_region(east.atlas.texture,Rect2(p-Vector2(9,-3),Vector2(18,7)),east.tiles.shadow,Color(1,1,1,0.42-0.035*lift))
 	var dest=Rect2(body-Vector2(width/2.0,width-7),Vector2(width,width))
-	if mob and a.id.begins_with("reef_"): preload("res://sea_art.gd").beast(self,a,p,c)
+	if mob and a.id=="ironjaw512": preload("res://encounters512.gd").ironjaw(self,a,body,c)
+	elif mob and a.has("wild"): preload("res://encounters512.gd").guardian(self,a,body,c)
+	elif mob and a.id.begins_with("reef_"): preload("res://sea_art.gd").beast(self,a,p,c)
 	elif mob and a.id=="nightglass": Moon.spirit(self,a,p,c)
 	elif mob and a.get("breed","")=="prism": preload("res://lore_art.gd").prism(self,a,p,c)
 	elif mob and a.get("breed","") in ["moth","bell","warden"]: east.monster(a,p+step,c)
@@ -394,6 +403,7 @@ func actor(a,key):
 		var scale=1.33 if elite else 1.02
 		east.icon("bramble",body+Vector2(0,-5+round(sin(t*5)*1.45)),scale+0.08*int(a.warn>0),c)
 	else: east.sprite(key,dest,col,row,c)
+	if player: Traveler.gear(self,body,a,row,c)
 	if elite:
 		east.icon("crest",body+Vector2(0,-24),1.0,Color("ffc369") if a.hp*2<=a.max_hp else Color.WHITE)
 	if not mob and row!=5:
@@ -415,7 +425,7 @@ func actor(a,key):
 		if a.wet>0 or a.frozen>0:
 			color=Color("81f3ff")
 			draw_arc(p,13,0,TAU,6 if a.frozen>0 else 32,color,1.4)
-		var height=32 if elite else 27 if a.get("breed","")=="bell" or a.id=="reef_mother" else 22
+		var height=32 if elite else 27 if a.get("breed","") in ["bell","prism"] or a.id=="reef_mother" or a.has("wild") else 22
 		if a.get("breed","")=="bell" and g.s.reach.tuned.size()==2: color=Color("75f7da")
 		draw_rect(Rect2(p-Vector2(10,height),Vector2(20,3)),INK)
 		draw_rect(Rect2(p-Vector2(9,height-1),Vector2(18.0*a.hp/a.get("max_hp",52 if a.thorn else 70),1)),color)

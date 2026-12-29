@@ -27,6 +27,7 @@ def main():
     parser.add_argument("--seconds", type=int, default=8*3600)
     parser.add_argument("--chunk", type=int, default=1800)
     parser.add_argument("--seed", default="575057505750575057505750")
+    parser.add_argument("--ledger", action="store_true", help="Observe individual night ore receipts, wounds, freight and salt shortages")
     args = parser.parse_args()
     assert len(args.seed) == 24 and all(i in "0123456789abcdef" for i in args.seed)
     assert args.seconds >= 300 and args.chunk >= 300
@@ -36,6 +37,7 @@ def main():
     profile = out / 'profile'
     profile.mkdir()
     env = dict(os.environ, MT_SEED58=args.seed)
+    env["MT_LEDGER512"] = "1" if args.ledger else ""
     for k in ('MT_PROVIDER_KEY', 'MT_TEST_TOKEN'):
         env.pop(k, None)
     for k in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"):
@@ -44,6 +46,8 @@ def main():
               "mode":"headless offline, no player input", "driver_sha256":sha(SCRIPT),
               "game_scripts_sha256":hashlib.sha256("".join(f.name+sha(f) for f in sorted(game.glob("*.gd"))).encode()).hexdigest(),
               "segments":[], "restarts":[], "warnings":[]}
+    if args.ledger:
+        totals["ledger"] = True
     started = time.monotonic()
     for n in list(range(0,args.seconds,args.chunk)) + [args.seconds]:
         seconds = min(args.chunk, args.seconds-n)

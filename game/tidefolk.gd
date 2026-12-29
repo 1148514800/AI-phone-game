@@ -146,13 +146,22 @@ func arrive(g,id,tool=""):
 	elif where=="pool":
 		a.salt=2 if s.reach.flow!="" or c.ending=="fleet" or Plan.R.VALUES[id].trade>=8 else 1
 		a.effort-=1
+		# A regular carrier on a direct run can work a second pan in a
+		# shortage. Never spend the effort needed by a planned tool sequence.
+		if tool=="" and a.aim in ["freight","relief"] and c.stock<2 and a.salt==1 and a.effort>=1 and c.shell_bank>=3:
+			a.salt+=1
+			a.effort-=1
+			g.guild.remember(g,id,"work","盐栈不足两包，趁有余力多晒了一包盐")
 	elif where=="trade" and a.salt>0:
 		var earned=a.salt+int(weather(s)==3)
+		if c.stock+a.salt>24:
+			Plan.fail(g,id,"盐栈放不下整批盐，先留货")
+			return
 		if c.shell_bank<earned:
 			Plan.fail(g,id,"盐栈周转金不足，留货")
 			return
 		c.ships+=1
-		c.stock=mini(24,c.stock+a.salt)
+		c.stock+=a.salt
 		c.shell_bank-=earned
 		f.shells+=earned
 		a.salt=0
@@ -214,11 +223,13 @@ func shift(g):
 					a.job=job
 					g.guild.remember(g,id,"work",WEATHER[w]+("，应船社之邀改任" if i in c.club else "，靠自己的手艺改任")+job)
 					news(s,CREW[i][0]+"改任"+job)
-		if c.fund>=5:
-			c.fund-=5
-			c.shell_bank+=5
-			c.stock=mini(24,c.stock+3)
-			news(s,c.name+"出资修复浮标，三包盐平安到港",true)
+	# Dispatch before the usual six shifts when there isn't enough salt for
+	# one shift. The same club pays in full, and only for a complete delivery.
+	if c.fund>=5 and c.stock<=21 and (c.turns%6==0 or c.stock<2):
+		c.fund-=5
+		c.shell_bank+=5
+		c.stock+=3
+		news(s,c.name+"出资修复浮标，三包盐平安到港",true)
 	if c.ending=="school" and c.pupils<12 and c.turns%2==0:
 		c.homes[c.pupils].trained=true
 		c.pupils+=1
@@ -228,8 +239,8 @@ func shift(g):
 		h.work+=1
 		h.port=(h.port+1+h.craft)%STOPS.size()
 		h.store=mini(6,h.store+1+int(h.trained))
-		if h.craft==1 and h.store>=3:
-			c.stock=mini(24,c.stock+1)
+		if h.craft==1 and h.store>=3 and c.stock<24:
+			c.stock+=1
 			h.store-=3
 	c.stock=maxi(0,c.stock-(1 if c.ending=="fleet" else 2)-3*int(weather(s)==3))
 	if c.pupils>=6 and c.turns%6==0: s.market.medicine=mini(6,s.market.medicine+1) if s.market.medicine<6 else s.market.medicine

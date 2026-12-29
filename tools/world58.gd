@@ -4,7 +4,85 @@ extends SceneTree
 const R = preload("res://registry.gd")
 const Society = preload("res://society.gd")
 const Supply = preload("res://supply.gd")
+class Observer extends "res://guild.gd":
+	# Collect receipts as they are written. Old memories are pruned by the game.
+	var flow=[]
+	var carried={}
+	var here={}
+	var dry=0
+	var wakes=0
+	var alarm=0
+	var hold={}
+	var spare=0
+	var wounds=0
+	var cast=0
+
+	func record(g,kind,id,details={}):
+		var a=actor(g.s,id)
+		var line={"t":snappedf(g.s.clock,.01),"event":kind,"id":id,"at":[roundi(a.pos.x),roundi(a.pos.y)],
+			"stock":g.s.folk[id].bag.count("tide")}
+		line.merge(details)
+		flow.append(line)
+
+	func remember(g,id,key,words,peer="",delta=0,source="亲历",where=null):
+		super(g,id,key,words,peer,delta,source,where)
+		if key=="experiment59":
+			if words.begins_with("用夜潮矿加固"): record(g,"bind",id,{"n":g.s.currents.n})
+			if words.begins_with("将夜潮矿磨成止血粉"): record(g,"heal",id,{"hp":actor(g.s,id).hp})
+		if key=="ore512":
+			var target=g.supply.SITES.smith if peer=="" else actor(g.s,peer).pos
+			var use="forge" if peer=="" else "survey" if g.currents.held(g,peer) else "wound"
+			var payee=g.s.folk[id].study.credit
+			var payer=g.s.econ.shops.smith.cash if peer=="" else g.s.folk[peer].study.credit
+			record(g,"sale",id,{"peer":peer,"receipt":words,"purpose":use,"seller_after":payee,
+				"buyer_after":payer,"n":g.s.currents.n,"distance":actor(g.s,id).pos.distance_to(target)})
+
+	func survey(g,e):
+		var s=g.s
+		var c=s.currents
+		if c.open or not c.book or c.book.back().n!=c.n: return
+		var f=c.after[e.k]
+		var stock={}
+		for id in IDS:
+			var qty=s.folk[id].bag.count("tide")
+			if qty: stock[id]=qty
+		var need=g.currents.relief.assessment(g,e.k,f).need if f.has("load511") else -1
+		flow.append({"t":snappedf(s.clock,.01),"event":"survey","n":c.n,"k":e.k,"need":need,
+			"method":c.book.back().method,"crew":c.book.back().actors,"strength":f.get("strength",0),
+			"stock":stock,"ward":int(c.stones.get(e.k)=="local")})
+
+	func inventory(g,elapsed):
+		var s=g.s
+		var holders=0
+		var injured=0
+		for id in IDS:
+			var a=actor(s,id)
+			var qty=s.folk[id].bag.count("tide")
+			if qty:
+				holders+=qty
+				hold[id]=hold.get(id,0)+elapsed*qty
+				if here.has(id): carried[id]=carried.get(id,0.0)+a.pos.distance_to(here[id])
+				here[id]=a.pos
+			else:
+				here.erase(id)
+				if a.hp>0 and a.hp<=g.party.max_hp(id)-12 and a.hurt<=0 and not g.currents.held(g,id): injured+=1
+		wounds+=injured*elapsed
+		if holders: spare+=injured*elapsed
+
 class World extends "res://expedition.gd":
+	func _init(path):
+		if OS.get_environment("MT_LEDGER512")!="": guild=Observer.new()
+		super(path)
+		if guild is Observer:
+			currents.test_trace=guild.survey
+			guild.alarm=s.reach.alarm
+			guild.cast=s.econ.get("tide512",{}).get("cast",0)
+
+	func on_kill(m,is_player,caster=""):
+		var who=fighter
+		super(m,is_player,caster)
+		if guild is Observer and m.id=="tide" and who!="": guild.record(self,"drop",who)
+
 	func fresh():
 		var state=super()
 		state.world=OS.get_environment("MT_SEED58")
@@ -46,6 +124,7 @@ func timing(values):
 
 func watch(g,elapsed):
 	var s=g.s
+	if g.guild is Observer: g.guild.inventory(g,elapsed)
 	expect(g.currents.valid(s),"current state")
 	for row in s.currents.book:
 		if row.n>start_case and (not fields or fields.back().n<row.n): fields.append(row)
@@ -99,12 +178,23 @@ func sample(g,offset):
 		var f=s.folk[id]
 		var p=s.annals.people[id]
 		var m=f.get("mind",{})
-		people[id]={"habit510":g.currents.road.style(s,id),"expert511":s.currents.get("expertise",{}).get(id,{}),"recent511":g.currents.road.habit(s,id),
+		var recent=g.currents.road.habit(s,id) if g.currents.road.has_method("habit") else g.currents.road.style(s,id)
+		people[id]={"habit510":g.currents.road.style(s,id),"expert511":s.currents.get("expertise",{}).get(id,{}),"recent511":recent,
 			"last510":s.currents.habits.get(id,[]).duplicate(),"role":p.role,"shift":p.epoch,"wins":p.wins,"trips":f.trips,"xp":f.xp,
 			"shipments":s.society.trips[id],"mem":f.mem.size(),"anchors":p.anchors.size(),
 			"ore59":f.bag.count("tide"),"coin59":f.coin,"lab59":s.currents.get("lab",{}).get(id,{}),"items":f.bag.size(),"known":f.known.size(),"skill_count":f.study.skills.size(),
 			"research":s.wild.notes.get(id,{}),"fail":m.get("failed",0),"complete":m.get("completed",0),
 			"aim":f.get("arc",{}).get("state",""),"longest_static_s":maximum[id],"moves":moves[id]}
+		if g.guild is Observer:
+			people[id].credit=f.study.credit
+			people[id].voyages512=s.get("voyages",{}).get("reports",{}).get(id,{})
+			if g.currents.road.has_method("deployed"):
+				people[id].applied512=["guard","scout","weave","aid"].filter(func(key):return g.currents.road.Craft.applied(s,id,key))
+			people[id].shells=f.get("shells",0)
+			people[id].job=f.jobs.front() if f.jobs else ""
+			people[id].mission=f.mission
+			people[id].hp=g.guild.actor(s,id).hp
+			people[id].salt=f.get("shore",{}).get("salt",0)
 	var shops={}
 	for id in s.econ.shops:
 		var v=s.econ.shops[id]
@@ -122,6 +212,20 @@ func sample(g,offset):
 		"goods_sent":s.econ.sent,"shops":shops,"loads":s.econ.loads,"commissions":s.saga.completed,
 		"wealth":g.society.wealth(g),"reserve":s.society.reserve,"shells":g.People.shell_total(s),"households":s.econ.residents,
 		"food":s.camp_stock,"tide":s.sea.stock,"completed_flags":s.done.size()}
+	if g.guild is Observer:
+		var obs=g.guild
+		row.economy={"flow":obs.flow,"dry_steps":obs.dry,"spawns":obs.wakes,"held_unit_s":obs.hold,
+			"carried_distance":obs.carried,"wound_s":obs.wounds,"wound_with_spare_s":obs.spare,
+			"sea_fund":s.sea.fund,"shell_bank":s.sea.shell_bank,"short":s.econ.short,
+			"made":s.econ.made,"used":s.econ.used,"purse":g.supply.totals(g),"credits":s.society.earned,
+			"escrow_orders":s.econ.orders.size(),"returns":s.econ.returned,"pump":s.reach.flow,"smelting":s.econ.get("tide512",{})}
+		obs.flow=[]
+		obs.hold={}
+		obs.carried={}
+		obs.spare=0
+		obs.wounds=0
+		obs.dry=0
+		obs.wakes=0
 	print("SAMPLE ",JSON.stringify(row))
 	ticks.clear()
 	writes.clear()
@@ -161,6 +265,13 @@ func run():
 		var t=Time.get_ticks_usec()
 		g.tick(1.0/hz,Vector2.ZERO,false)
 		var elapsed=Time.get_ticks_usec()-t
+		if g.guild is Observer:
+			if g.s.sea.stock==0: g.guild.dry+=1
+			if g.s.econ.has("tide512") and g.s.econ.tide512.cast>g.guild.cast:
+				g.guild.flow.append({"t":snappedf(g.s.clock,.01),"event":"smelt","shift":g.s.econ.shifts})
+				g.guild.cast=g.s.econ.tide512.cast
+			if g.s.reach.alarm==2 and g.guild.alarm!=2: g.guild.wakes+=1
+			g.guild.alarm=g.s.reach.alarm
 		ticks.append(elapsed)
 		if g.vault.seq!=seq:
 			writes.append(elapsed)

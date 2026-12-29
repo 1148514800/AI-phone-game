@@ -42,7 +42,41 @@ func _target(g, at, reach, skip=[], favor_wet=false, solo=false):
 	return pick
 
 func cost(g,id,who="player"):
-	return COST[id]-(5 if g.study.equipped(g,who,"lens") else 0)
+	var price=COST[id]-(5 if g.study.equipped(g,who,"lens") else 0)
+	if id=="bolt" and g.s.has("voyages") and g.voyages.done(g.s,"post",who)=="beacon":
+		var caster=g.s.p if who=="player" else g.guild.actor(g.s,who)
+		if caster.pos.x>=132: price-=4
+	return price
+
+# Transient cast feedback only. No delayed effect, saved target or new cost.
+var fire_guide={}
+
+func _miss_fire(g):
+	var origin=g.s.p.pos
+	var nearest=null
+	var distance=REACH.fire+4.0
+	for m in g.s.monsters:
+		if not _eligible(m,false): continue
+		var d=origin.distance_to(m.pos)
+		if d<distance:
+			nearest=m
+			distance=d
+	var reach=int(REACH.fire)
+	fire_guide={"at":origin,"end":origin,"kind":"empty","until":g.s.clock+0.94}
+	if nearest==null: return "火球射程 %d 步 · 靠近敌人再试"%reach
+	if distance>REACH.fire:
+		fire_guide.kind="far"
+		fire_guide.end=origin+origin.direction_to(nearest.pos)*REACH.fire
+		return "火球射程 %d 步 · 再靠近约 %d 步"%[reach,ceili(distance-REACH.fire)]
+	# Lock has already failed. Stop the guide at the first obstructed
+	# sample rather than showing the exact location of a hidden enemy.
+	fire_guide.kind="wall"
+	var count=maxi(1,ceili(distance*5))
+	for i in range(1,count+1):
+		var point=origin.lerp(nearest.pos,float(i)/count)
+		fire_guide.end=point
+		if not g.clear(origin,point): break
+	return "火球被挡住了 · 绕开障碍再施法"
 
 func cast(g,id):
 	var s=g.s
@@ -64,8 +98,9 @@ func cast(g,id):
 				aim=shot.pos
 				best=d
 	if aim==null:
-		g.notice.emit("靠近看得见的敌人，再施法。","")
+		g.notice.emit(_miss_fire(g) if id=="fire" else "靠近看得见的敌人，再施法。","")
 		return false
+	fire_guide.clear()
 	s.energy-=price
 	s.recover_delay=1.35
 	s.spell_cd=COOL[id]

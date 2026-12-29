@@ -1,6 +1,7 @@
 extends RefCounted
 # A generation is visible only after readback and rename. No object decoding.
 const Apprentice=preload("res://apprentice.gd")
+const Voyages=preload("res://voyages512.gd")
 const Inquiry=preload("res://inquiry575.gd")
 const East=preload("res://roaming.gd")
 const Reach=preload("res://reach.gd")
@@ -140,7 +141,7 @@ func valid_orb(orb):
 	return true
 
 func validate_rules(d):
-	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east","study","saga","freight","echo","sea","wild","current"]: return false
+	if d.get("navigation") not in ["auto","story","person","team","hunt","quest","east","study","saga","freight","echo","sea","wild","current","voyage"]: return false
 	for k in ["meal_cd","recover_delay","round_turn","camp_stock"]:
 		if typeof(d.get(k)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[k]) or d[k]<0: return false
 	if not d.market.get("medicine") is int or not d.get("dispatch_log") is Array or d.dispatch_log.size()>18: return false
@@ -186,14 +187,14 @@ func validate_people(d,normalize=false,parallel_social=false):
 		if not f is Dictionary or not preload("res://agent53.gd").valid(f) or not f.has_all(["actor","jobs","mission","at","revision","mem","known","bag","trust","trips","xp","tool","rations","coin","last","origin","phrase","mate","work","stuck","lost"]): return false
 		for queued in f.get("mind",{}).get("todo",[]):
 			if f.mind.mode=="guild" and queued not in Apprentice.ACTIONS and queued not in East.MISSIONS and queued not in ["sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
-		if f.mission not in Apprentice.ACTIONS and f.mission not in Inquiry.TRIPS and f.mission not in East.MISSIONS and f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
+		if f.mission not in Apprentice.ACTIONS and f.mission not in Voyages.START and f.mission not in Inquiry.TRIPS and f.mission not in East.MISSIONS and f.mission not in ["","decline","sleep","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		if not f.trust is Dictionary or not f.mate in ["","shi","mi"]: return false
 		for k in ["mem","known","bag","jobs"]:
 			if not f[k] is Array: return false
 		if not Apprentice.valid(id,f,d.has("reach")) or not East.valid(id,f,d.has("reach")): return false
 		if not Inquiry.valid(f,d.get("wild",{}),id): return false
 		for j in f.jobs:
-			if j not in Apprentice.ACTIONS and j not in East.MISSIONS and j not in East.JOBS and j not in Inquiry.TRIPS and j not in Inquiry.VISITS and j not in ["meet","aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
+			if j not in Apprentice.ACTIONS and j not in East.MISSIONS and j not in East.JOBS and j not in Voyages.START and j not in Voyages.END and j!="read_mirror" and j not in Inquiry.TRIPS and j not in Inquiry.VISITS and j not in ["meet","aid","buy","sleep","pair","cook","report","survey","pipe","note","forage","supplies","watch","bridge","seed","botany","garden","supply","remedy"]: return false
 		for e in f.mem:
 			if not e is Dictionary or not e.has_all(["place","serial","key","peer","time","result","source","weight"]) or not e.place is Vector2 or not e.place.is_finite(): return false
 			# Old route keys (notably &"supply") can use Godot's interned
@@ -209,7 +210,7 @@ func validate_people(d,normalize=false,parallel_social=false):
 		if not a is Dictionary or not a.has_all(["pos","hp","walk","look","hurt","swing","cast","cd"]): return false
 		if not a.pos is Vector2 or not a.pos.is_finite() or not a.hp is int or not a.look is Vector2: return false
 		if not valid_focus(a): return false
-	return true
+	return Voyages.valid(d)
 
 func digest(payload):
 	var ctx = HashingContext.new()

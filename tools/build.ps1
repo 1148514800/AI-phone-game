@@ -18,11 +18,11 @@ if ($WindowsTrial) {
     }
     if (!$Apk) {
         $flavour = if ($Personal) { '-Standalone' } else { '' }
-        $Apk = "$PSScriptRoot\..\dist\Phase5.11\MountainTraveler-Phase5.11$flavour-Windows.apk"
+        $Apk = "$PSScriptRoot\..\dist\Phase5.12\MountainTraveler-Phase5.12$flavour-Windows.apk"
     }
 }
-if (!$Apk -and $Personal) { $Apk = "$PSScriptRoot\..\dist\Phase5.11\MountainTraveler-Phase5.11-Standalone.apk" }
-if (!$Apk) { $Apk = "$PSScriptRoot\..\dist\Phase5.11\MountainTraveler-Phase5.11.apk" }
+if (!$Apk -and $Personal) { $Apk = "$PSScriptRoot\..\dist\Phase5.12\MountainTraveler-Phase5.12-Standalone.apk" }
+if (!$Apk) { $Apk = "$PSScriptRoot\..\dist\Phase5.12\MountainTraveler-Phase5.12.apk" }
 if ($Prepare) {
     [IO.Directory]::CreateDirectory($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ToolRoot)) | Out-Null
 }

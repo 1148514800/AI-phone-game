@@ -245,7 +245,7 @@ func rations(g):
 	s.food+=2
 	return g.commit(before,"","折枝驿 · 干粮 +2，灯铢 −1")
 
-func purchase(g,site,amount):
+func purchase(g,site,amount,night_seller=""):
 	if site not in ["home","smith"] or not amount is int or amount!=2: return false
 	var e=g.s.econ
 	var shop=e.shops[site]
@@ -257,8 +257,106 @@ func purchase(g,site,amount):
 	shop.cash-=amount
 	shop.purchases+=amount
 	if site=="home": _retail(e,site,amount)
-	_log(g,"%s花%d铢%s"%[NAMES[site],amount,"收矿石一块" if site=="smith" else "收星草，居民买药用去"])
+	var what="收矿石一块" if site=="smith" else "收星草，居民买药用去"
+	if night_seller!="": what="向"+g.guild.tag(night_seller)+"收夜潮矿一块"
+	_log(g,"%s花%d铢%s"%[NAMES[site],amount,what])
 	return true
+
+# Personal ore travels with its owner. Keep one piece for the road, and
+# leave a traveller's companions and anyone working a field site alone.
+func _seller(g,point,buyer=""):
+	var s=g.s
+	var chosen=""
+	var best=1
+	for id in g.guild.IDS:
+		var f=s.folk[id]
+		var units=f.bag.count("tide")
+		if units<=best or id==buyer or id in g.guild.pending or f.lost: continue
+		if g.party.allied(g,id) or g.currents.held(g,id): continue
+		if buyer!="" and (f.trust.get(buyer,0)<0 or s.folk[buyer].trust.get(id,0)<0): continue
+		var a=g.guild.actor(s,id)
+		if a.hp<=g.party.max_hp(id)-12 or a.hurt>0 or a.pos.distance_to(point)>2.4 or not g.clear(a.pos,point): continue
+		chosen=id
+		best=units
+	return chosen
+
+func _pay_supplier(g,id,buyer):
+	var f=g.s.folk[id]
+	f.bag.erase("tide")
+	f.study.credit+=2
+	f.revision+=1
+	f.agenda+=1
+	var name=NAMES.smith if buyer=="" else g.guild.tag(buyer)
+	g.guild.remember(g,id,"ore512","卖给"+name+"一块夜潮矿，收2灯铢",buyer)
+	g.save_next=true
+
+func _buy_ore(g,id,reason):
+	var s=g.s
+	if id not in g.guild.IDS or g.party.allied(g,id) or id in g.guild.pending: return false
+	var a=g.guild.actor(s,id)
+	var f=s.folk[id]
+	if a.hp<=0 or a.hurt>0 or "tide" in f.bag or f.study.credit<3: return false
+	var seller=_seller(g,a.pos,id)
+	if seller=="": return false
+	f.study.credit-=2
+	f.bag.append("tide")
+	f.revision+=1
+	f.agenda+=1
+	_pay_supplier(g,seller,id)
+	g.guild.remember(g,id,"trade",reason+"，付2灯铢向"+g.guild.tag(seller)+"买了一块夜潮矿",seller)
+	return true
+
+func buy_for_wound(g,id):
+	if id not in g.guild.IDS or g.currents.held(g,id): return false
+	if g.guild.actor(g.s,id).hp>g.party.max_hp(id)-12: return false
+	return _buy_ore(g,id,"伤口要止血")
+
+# A lone investigator may buy one piece on the way to a site. A revised
+# plan or easing pressure leaves it in their bag until a real need arises.
+func provision(g):
+	var s=g.s
+	var c=s.currents
+	var e=c.open
+	if not e or e.phase!="walk" or e.signed or e.crew.size()!=1 or e.tactic not in ["spell","trace"]: return false
+	var id=e.lead
+	if id!=e.crew[0] or "tide" in s.folk[id].bag: return false
+	var lab=g.currents.lab
+	var prior=c.lab.get(id,{}).get(e.k,{})
+	var forecast=1+int(e.tactic=="spell")+int(c.stones.get(e.k)=="local")
+	forecast+=lab.solo_bonus(g,id,e.k,e.tactic)
+	if prior and lab.level(prior): forecast+=1
+	if forecast>=g.currents.relief.assessment(g,e.k,e).need: return false
+	return _buy_ore(g,id,g.currents.TITLE[e.k]+"要加固")
+
+# One local replacement only when the furnace is starved and the output
+# bin has room. Existing freight, including its escrow, stays untouched.
+func furnace(g):
+	var e=g.s.econ
+	var ledger=e.get("tide512",{})
+	if e.shops.smith.stock.ore or e.shifts<=ledger.get("last",0) or _room(e,"smith","type")<1: return false
+	var seller=_seller(g,SITES.smith)
+	if seller=="" or not purchase(g,"smith",2,seller): return false
+	if not ledger:
+		ledger={"bought":0,"cast":0,"last":0,"sellers":{}}
+		e.tide512=ledger
+	ledger.bought+=1
+	ledger.last=e.shifts
+	ledger.sellers[seller]=ledger.sellers.get(seller,0)+1
+	_pay_supplier(g,seller,"")
+	return true
+
+static func _ore_valid(e):
+	if not e.has("tide512"): return true
+	var l=e.tide512
+	if not _counts(l,["bought","cast","last"]) or not l.get("sellers") is Dictionary: return false
+	if l.bought<1 or l.last<l.bought or l.last>e.shifts or l.cast>e.used.ore: return false
+	if l.bought*2>e.shops.smith.purchases or l.bought-l.cast!=int(l.last==e.shifts): return false
+	if l.bought-l.cast>e.shops.smith.stock.ore: return false
+	var n=0
+	for id in l.sellers:
+		if id not in preload("res://registry.gd").IDS or not l.sellers[id] is int or l.sellers[id]<1 or l.sellers[id]>l.bought: return false
+		n+=l.sellers[id]
+	return n==l.bought
 
 # The apothecary can take a second, funded offer when Tao's personal copper
 # is gone. It uses the station's actual unreserved till and shelf, never
@@ -409,6 +507,10 @@ func tick(g,_dt):
 	e.used.type+=books
 	e.used.book+=reads
 	e.used.meal+=eaten
+	# The night ore entered an empty bin and is first into the furnace.
+	if cast and e.has("tide512") and e.tide512.cast<e.tide512.bought:
+		e.tide512.cast+=1
+		_log(g,"灯河铁铺用一块夜潮矿铸成一份铜活字")
 	_dressings(g,reads)
 	# Keep the unsold local output at retail value. It can be bought when
 	# households have funds again, without debt or a free merchant refill.
@@ -529,5 +631,6 @@ static func valid(s):
 	if e.returned>e.cancelled or e.loads!=settled+e.returned+carrying: return false
 	for site in SITES:
 		if not _balanced(e,site): return false
+	if not _ore_valid(e): return false
 	var a=account(e)
 	return a.shops+a.escrow+a.residents+a.earned+a.purchases-a.spent==CAPITAL

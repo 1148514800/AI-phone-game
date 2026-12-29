@@ -285,10 +285,8 @@ func bake(l,canopy,leaves,roof):
 		var staff=l.TEX[key].get_image().get_region(Rect2i(0,0,16,16))
 		if staff.get_format()!=Image.FORMAT_RGBA8: staff.convert(Image.FORMAT_RGBA8)
 		_add(sprites,"host_"+key,staff)
-	var body=l.TEX.hero.get_image()
-	if body.get_format()!=Image.FORMAT_RGBA8: body.convert(Image.FORMAT_RGBA8)
-	_traveler(body)
-	_add(actors,"hero",body)
+	preload("res://traveler512.gd").install(self)
+	preload("res://encounters512.gd").install(self)
 	# Drop the padding from the temporary 80x96 canopy cells.
 	for key in canopy.regions:
 		_add(canopy.regions,key,canopy.image.get_region(Rect2i(canopy.regions[key])))
@@ -310,22 +308,6 @@ func bake(l,canopy,leaves,roof):
 	texture=ImageTexture.create_from_image(sheet)
 	_parts.clear()
 	canopy.texture=texture
-
-func _traveler(body):
-	# Follow the painted contours of each frame, including the turned and
-	# fallen poses. A warm rim picks out the traveller in a busy market.
-	var colors={0x8f3e56:Color("90334e"),0xd14b34:Color("e8442d"),
-		0x4a5270:Color("344663"),0x548789:Color("51b5b0")}
-	for y in body.get_height():
-		for x in body.get_width():
-			var c=body.get_pixel(x,y)
-			if c.a<0.5: continue
-			var rgb=c.to_rgba32()>>8
-			if rgb not in colors: continue
-			var shade=colors[rgb]
-			if rgb==0xd14b34 and y%16>0 and (body.get_pixel(x,y-1).to_rgba32()>>8)==0x141b1b:
-				shade=Color("ffad5f")
-			body.set_pixel(x,y,shade)
 
 func _init():
 	_sprite("sash",SASH,["211e38","62263b","963345","e33d32","ff8045","ffe28d"])

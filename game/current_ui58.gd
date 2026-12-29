@@ -61,7 +61,7 @@ static func copy(g):
 	var pressure=w.relief.assessment(g,k,e)
 	if pressure.need>1 and lines.size()<6:
 		var who=w.ready_peer(g,e)
-		var suggestion="辨纹1层起，施术2层起，可加固"
+		var suggestion="辨纹%d层起，单术%d层起"%[1+w.lab.solo_bonus(g,"player",k,"trace"),2+w.lab.solo_bonus(g,"player",k,"spell")]
 		if who!="" and w.relief.complements(g,k,"player",who): suggestion=g.guild.tag(who)+"与你互补"
 		lines.append(pressure.cause+" · 复查约需%d层 · "%pressure.need+suggestion)
 		if pressure.need<4:

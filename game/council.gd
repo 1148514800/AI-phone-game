@@ -42,6 +42,7 @@ func priority(g,id):
 	if g.tales.held(g,id): return 0
 	if s.has("careers") and s.careers[id].bid_at>s.clock: return 0
 	var party=g.party.id(g)==id
+	if g.voyages.ready(g,id): return 5.5
 	if g.wild.inquiry.priority(g,id)>0: return 5.5
 	if not party and f.jobs.is_empty():
 		if f.mind.mode!="" or s.clock<f.mind.retry_at: return 0
@@ -127,7 +128,9 @@ func dispatch(g,ai,start=""):
 			if pool!=null:
 				pool.dispatched()
 				pool.spent_turn(ai,g,id,ranks[id])
-			if ranks[id]==5.5: g.wild.inquiry.sent(g,id)
+			if ranks[id]==5.5:
+				g.wild.inquiry.sent(g,id)
+				g.voyages.quiet[id]=g.s.clock+32
 			turn(g,id)
 			current=id
 			if ranks[id]==parley.RANK:
@@ -316,7 +319,8 @@ func detail(g,id,kind,message):
 	if occupied and kind!="chat":
 		return parley.context(g,id) if kind=="field" and parley.held(g,id) else {}
 	if kind=="field":
-		var proposal=g.wild.inquiry.context(g,id)
+		var proposal=g.voyages.proposal(g,id)
+		if not proposal: proposal=g.wild.inquiry.context(g,id)
 		if proposal: return proposal
 	if kind=="plan":
 		if blocked(g,id): return {}
@@ -527,7 +531,7 @@ func apply(g,id,choice,say,source,kind):
 		broadcast(g,id,kind,choice,source,terms)
 		return true
 	# Ordinary conversation remains verbatim. A refusal conveys no promise.
-	if choice=="decline" and (kind!="field" or not g.wild.inquiry.context(g,id)) and preload("res://voice511.gd").reason(say)=="": say="我先不接这件事。"
+	if choice=="decline" and preload("res://voice511.gd").reason(say)=="": say="我先不接这件事。"
 	if source=="本地": say=ground(g,id,choice,say)
 	var before=s.duplicate(true)
 	var c=detail(g,id,kind,"")
@@ -548,6 +552,8 @@ func apply(g,id,choice,say,source,kind):
 			f.mission="decline"
 		b.remember(g,id,"decline","决定暂不接受新安排")
 	elif choice in ["talk","stay_course"] or guide: pass
+	elif investigation and choice.trim_prefix("invite_") in g.voyages.START:
+		if not g.voyages.depart(g,id,choice,source,say): return false
 	elif investigation and choice.trim_prefix("invite_") in g.wild.inquiry.TRIPS:
 		if not g.wild.inquiry.selected(g,id,choice,source,say): return false
 	elif choice.begins_with("invite_"):
@@ -581,6 +587,7 @@ func apply(g,id,choice,say,source,kind):
 			g.s=before
 			b.refresh(g)
 			return false
+	if investigation and c.status.inquiry.has("个人调查") and choice=="decline": f.rounds.proposal512=int(s.clock+260)
 	if investigation: f.rounds.ask575=int(s.clock+185)
 	b.pending.erase(id)
 	if choice!="talk":

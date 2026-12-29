@@ -1,6 +1,7 @@
 extends RefCounted
 # Render in the same 16-pixel space as Landscape. Animation is sampled from
 # game time. No particles run independently while a menu is open.
+const Encounters=preload("res://encounters512.gd")
 const Combat=preload("res://combat.gd")
 const FLAME=Color("ff632b")
 const RED=Color("a72b37")
@@ -61,7 +62,7 @@ func dash(l,p,col):
 	for i in range(2 if l.low else 4,0,-1):
 		var offset=d*minf(45*u,i*6)
 		var glow=apex*(0.44-0.08*i)
-		l.east.sprite("hero",Rect2(center-offset-Vector2(13,13),Vector2(26,26)),col,4,Color(0.52,1,0.92,glow))
+		l.east.sprite("hero",Rect2(center-offset-Vector2(12,11),Vector2(24,24)),col,preload("res://traveler512.gd").DASH,Color(0.52,1,0.92,glow))
 	if l.low: return
 	for side in [-1,1]:
 		var at=center+d.orthogonal()*side*(7+apex*6)-d*(8+side*3)
@@ -91,12 +92,18 @@ func slash(l,a,p,key="hero"):
 	var finish=a.get("combo",0)==2
 	var radius=31 if finish else 26
 	var tint=FLAME if finish else SUN
+	var tool=key
+	if key=="hero":
+		var slots=l.g.s.study.slots
+		tool=preload("res://traveler512.gd").weapon(slots)
+		if slots.weapon=="arc": tint=MOON
+		elif slots.weapon=="blade" and finish: tint=Color("ff9646")
 	if u>0.02 and absf(theta-start)>0.02:
 		l.draw_arc(p,radius-3,start,theta,15,Color(tint,0.36),7.0)
 		l.draw_arc(p,radius,start,theta,15,tint,3.5)
 		l.draw_arc(p,radius+1,lerpf(start,theta,0.17),theta,13,CORE,1.6)
 	l.draw_set_transform(p+head*(radius-9),theta+PI/2)
-	l.east.icon(key if key in l.g.guild.IDS else "blade",Vector2.ZERO,1.42)
+	l.east.icon(tool,Vector2.ZERO,1.17 if tool=="arc_sword" else 1.42)
 	l.draw_set_transform(Vector2.ZERO)
 	if not l.low:
 		l.east.glow(p+head*radius,32,tint,0.88)
@@ -110,9 +117,41 @@ func charge(l,m,p,tip):
 	var v=m.aim.orthogonal()*3
 	var center=p.lerp(tip,0.23+0.65*progress)
 	l.draw_polyline(PackedVector2Array([center+v,center+m.aim*4,center-v]),CORE,1.8)
+	if m.get("elite",false) and not m.thorn:
+		# Show the committed stop. The damaging stomp still has its own tell.
+		l.draw_arc(tip,6.5,0,TAU,8,INK,3)
+		l.draw_arc(tip,6.5,0,TAU,8,SUN,1)
 	if l.low: return
 	l.east.glow(center,23,SUN,0.65)
 	l.east.glow(p-Vector2(0,5),45,FLAME,0.32+0.4*progress)
+
+func _guide(l):
+	var cue=l.g.combat.fire_guide
+	if not cue or cue.until<=l.t or l.g.guild.watch!="": return
+	var at=cue.at*16
+	var tip=cue.end*16
+	var alpha=clampf((cue.until-l.t)*4.0,0,1)
+	var hue=Color(FLAME if cue.kind=="wall" else SUN,alpha)
+	if cue.kind!="wall":
+		var radius=Combat.REACH.fire*16
+		for i in 16:
+			var start=i*TAU/16
+			l.draw_arc(at,radius,start,start+0.23,6,Color(INK,0.68*alpha),2.8)
+			l.draw_arc(at,radius,start,start+0.23,6,hue,1.1)
+	if cue.kind=="empty": return
+	var dir=at.direction_to(tip)
+	for i in range(15,int(at.distance_to(tip))-5,8):
+		var p=at+dir*i
+		l.draw_line(p,p+dir*4,Color(INK,0.72*alpha),2.7)
+		l.draw_line(p,p+dir*4,hue,1.3)
+	if cue.kind=="wall":
+		l.east.disc(tip,7,Color(INK,0.88*alpha))
+		for i in [-1,1]:
+			var axis=Vector2(i,1)*3.5
+			l.draw_line(tip-axis,tip+axis,hue,2.2)
+	else:
+		_diamond(l,tip,dir,7,4,Color(INK,alpha))
+		_diamond(l,tip,dir,5,2.4,hue)
 
 func _fire(l,b,t):
 	var d=b.dir
@@ -435,6 +474,7 @@ func _boss(l,m,p):
 		_ring(l,p,r,RED,3.5)
 		_ring(l,p,r,SUN)
 		_ring(l,p,r*clampf(m.roar/b.ROAR,0,1),CORE,1.8)
+		Encounters.evade(l,p,r,false,m.roar/b.ROAR)
 		for k in 10:
 			var u=Vector2.RIGHT.rotated(k*TAU/10)
 			_diamond(l,p+u*(r+3),u,5,2.7,RED)
@@ -456,6 +496,7 @@ func _boss(l,m,p):
 			_ring(l,p,lerpf(inner,radius,v),CORE,1.6)
 			_ring(l,p,inner,SEA,3)
 			_ring(l,p,inner,MINT,1.25)
+			Encounters.evade(l,p,inner,true,v)
 			for k in 8:
 				var u=Vector2.RIGHT.rotated(k*TAU/8+0.4)
 				_diamond(l,p+u*(inner+7),u,4,2,CORE)
@@ -478,6 +519,7 @@ func _boss(l,m,p):
 
 func paint(land):
 	var s=land.g.s
+	_guide(land)
 	for b in s.missiles:
 		if not land.bounds.has_point(b.pos): continue
 		match b.kind:
@@ -517,6 +559,7 @@ func paint(land):
 		if m.get("stomp",0)>0:
 			var r=Combat.STOMP_RADIUS*16
 			land.draw_circle(p,r,Color("e6383766"))
+			Encounters.evade(land,p,r,false,m.stomp/land.g.combat.boss.STOMP)
 			_ring(land,p,r,Color("ab152d"),3)
 			_ring(land,p,r,Color("ffe274"),1)
 			_ring(land,p,r*clampf(1.01-m.stomp/land.g.combat.boss.STOMP,0.02,1),CORE,1.6)

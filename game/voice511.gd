@@ -21,6 +21,8 @@ static func describe(g,id,data,kind):
 	var note=data.status
 	if kind=="chat":
 		tone+="像熟人说话，不报家门。假设只谈会怎么做。不同意可提出另一条路；答应办事必须选择对应动作。"
+	elif note.get("inquiry",{}).has("个人调查"):
+		tone+="传闻还没查过。只说这次选的路及代价，邀请要先问，拒绝不要许下额外承诺。"
 	elif note.has("异象调查"):
 		tone+="说清一个实际取舍，向打算同行的人说明需要什么。拒绝也可解释顾虑。"
 	elif note.has("negotiation"):
@@ -34,7 +36,7 @@ static func describe(g,id,data,kind):
 static func reason(text):
 	# Keep a character's dissent but never publish an invented agreement.
 	if text.length()>0 and RegEx.create_from_string("不(去|接|想|打算|愿|行|成|能|方便|同意|合适|值|够)|先缓|再议|改天|算了|别去|拒绝|暂缓|等一等|走不开").search(text):
-		if not RegEx.create_from_string("答应|成交|没问题|说定|我(这就|马上|会|去|来|负责|已经|已)|一起去|跟你走|交给我|给你|[0-9]|灯铢|铜钱|平分|已(经|完成|收到)").search(text):
+		if not RegEx.create_from_string("保证|包在|送到|算我|有我|准时|一定|到时|说好|替你|留给|等我|明[天早晚日]|回头.{0,5}[送带给找去来]|[一二两三四五六七八九十]+[枚份袋斤个壶]|答应|成交|没问题|说定|我(这就|马上|会|去|来|负责|已经|已)|一起去|跟你走|交给我|给你|[0-9]|灯铢|铜钱|平分|已(经|完成|收到)").search(text):
 			return text
 	return ""
 

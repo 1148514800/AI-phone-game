@@ -52,6 +52,8 @@ signal panel(id)
 signal sound(id)
 signal decision(prompt)
 
+var voyages=preload("res://voyages512.gd").new()
+
 func _init(path="user://journey"):
 	super(path)
 	map.refresh(s)
@@ -86,6 +88,7 @@ func _init(path="user://journey"):
 	Social.setup(self)
 	wild.setup(self)
 	currents.setup(self)
+	voyages.setup(self)
 	guild.refresh(self)
 
 func make_enemy(id,pos,thorn,hp=0,elite=false):
@@ -189,6 +192,9 @@ func unseal(key):
 		panel.emit(key)
 
 func on_kill(m,is_player,caster=""):
+	if m.id==voyages.FOE:
+		save_next=true
+		return
 	if m.has("wild"): return wild.fell(self,m)
 	if m.id=="nightglass":
 		m.glass_warn=0.0
@@ -318,6 +324,7 @@ func nearby():
 	sea.nearby(self,list)
 	wild.nearby(self,list)
 	currents.nearby(self,list)
+	voyages.nearby(self,list)
 	var who=party.id(self)
 	var aid_key=""
 	if who!="" and party.member(self).hp<=0:
@@ -333,6 +340,7 @@ func nearby():
 	return list
 
 func site_weight(key):
+	if key.begins_with("voyage_"): return -2.5
 	if key.begins_with("audit_"): return -2.0
 	if key=="current58": return -5.0 if s.navigation=="current" else 0.2
 	if key.begins_with("relic_"): return -3.5
@@ -354,7 +362,7 @@ func interact(key):
 		currents.lab.active=key.trim_prefix("audit_")
 		panel.emit("research59")
 		return
-	if key.begins_with("post_") or key=="current58" or key.begins_with("relic_") or key.begins_with("sea_"):
+	if key.begins_with("voyage_") or key.begins_with("post_") or key=="current58" or key.begins_with("relic_") or key.begins_with("sea_"):
 		panel.emit(key)
 		return
 	if key=="freight": return society.command(self,"handoff")
@@ -545,6 +553,9 @@ func tell(text,sfx):
 
 func cast(ice):
 	if s.p.hp<=0 or s.p.cast>0: return
+	if wild.at_spring(self):
+		wild.spring_spell(self,ice)
+		return
 	if s.energy<14: return tell("引水和霜结各需 14 精力","")
 	var i=ford_index()
 	var vent=in_reach(Valley.POINTS.vent[0],3.5) and not s.sample and s.get("vent_time",0.0)<=0
@@ -597,6 +608,7 @@ func cast(ice):
 
 func dodge(dir):
 	var cost=8 if s.field_kit else 16
+	if voyages.done(s,voyages.district(s.p.pos)) in ["snare","chart"]: cost-=3
 	if s.dodge>0 or s.energy<cost or s.p.hp<=0: return
 	s.dodge=0.82 if s.field_kit else 1.2
 	s.roll=0.26
@@ -638,6 +650,7 @@ func resources(dt,dir):
 		check_danger=s.clock+0.22
 		danger=enemy(s.p.pos,8.5)!=null
 	var rate=2.4 if danger else (5.0 if dir.length()>0.1 else 7.0)
+	if not danger and dir.length()>0.1 and voyages.boost(s): rate+=2.0
 	s.energy=minf(100,s.energy+rate*dt)
 
 func turn_handle(who):
@@ -723,6 +736,7 @@ func cooldowns(a:Dictionary,dt:float):
 
 func tick(dt,dir,attack):
 	s.clock+=dt
+	voyages.tick(self)
 	radio.tick(self)
 	if s.joined and s.p.hp>s.limit and s.x.hp>s.limit and not s.warned:
 		s.retreat_armed=true

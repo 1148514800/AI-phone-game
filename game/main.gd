@@ -201,25 +201,42 @@ func _exit_tree():
 func silence_effects():
 	for voice in voices: voice.stop()
 
-func set_song():
+# Fade out before changing loops. A brief step across a border reverses
+# the fade on the same player, keeping the current playback position.
+func _loop(player,old,goal,level,dt):
+	if old!="" and old!=goal:
+		player.volume_db=move_toward(player.volume_db,-48,dt*105)
+		if player.volume_db>-48: return old
+	if old!=goal:
+		player.stream=load("res://audio/"+goal+".ogg")
+		player.volume_db=level if old=="" else -48
+		player.play()
+		player.stream_paused=muted
+	else:
+		var speed=65 if player.volume_db<level-9 else 36
+		player.volume_db=move_toward(player.volume_db,level,dt*speed)
+	return goal
+
+func set_song(delta=1.0/60):
 	if DisplayServer.get_name()=="headless": return
-	var area="surf" if g.s.p.pos.x>=132 else "bamboo" if g.s.p.pos.x>=80 else "brook"
-	if landscape_sound!=area:
-		landscape_sound=area
-		breeze.stream=load("res://audio/"+area+".ogg")
-		breeze.volume_db=-19 if area=="surf" else -21
-		breeze.play()
-		breeze.stream_paused=muted
-	var name_="village" if g.s.p.pos.y>105 else "trail"
-	if not g.s.get("begun",false): name_="first_snow"
-	# Ease the score behind a nearby hazard instead of starting another loop.
-	var desired=1.0 if g.s.p.hurt>0 or g.s.p.swing>0 or g.s.p.cast>0 else 0.0
-	mix=move_toward(mix,desired,.09 if desired>0 else .009)
-	# Leave space for a message and for attack cues without restarting loops.
+	var dt=minf(delta,0.1)
+	var pos=g.s.p.pos
+	var sea=pos.x>=132
+	var vault=pos.x>=80 and pos.y<48 and not sea
+	var snow=pos.x<80 and pos.y<=30
+	var area="surf" if sea else "bamboo" if pos.x>=80 or snow else "brook"
+	var name_="village" if pos.y>105 else "trail"
+	if not g.s.get("begun",false) or snow: name_="first_snow"
+	var danger=g.s.p.hurt>0 or g.s.p.swing>0 or g.s.p.cast>0 or g.s.roll>0
+	var alert=Time.get_ticks_msec()-sound_at.get("alert",-2000)<950
+	mix=move_toward(mix,1.0 if danger or alert else 0.0,dt*(8 if danger or alert else 1.4))
 	var reading=page in ["exchange","conversation","reports","journal"] or page.begins_with("folk_")
-	hush=move_toward(hush,1.0 if reading else 0.0,.035)
-	breeze.volume_db=(-19 if area=="surf" else -21)-mix*5-hush*2
-	music.volume_db=(-16 if name_=="trail" else -12)-mix*4-hush*3
+	hush=move_toward(hush,1.0 if reading else 0.0,dt*2.5)
+	var bed=-19 if sea else -27 if vault else -24 if snow else -21
+	if sea and g.sea.Folk.weather(g.s)==1: bed+=2
+	var level=-18 if vault else -16 if name_=="trail" or snow else -12
+	landscape_sound=_loop(breeze,landscape_sound,area,bed-mix*6-hush*2,dt)
+	song=_loop(music,song,name_,level-mix*4-hush*3,dt)
 	if page=="" and not opening.focus(g):
 		var road=g.currents.road
 		if approached!="" and not g.near(road.POST[approached],10): approached=""
@@ -229,12 +246,6 @@ func set_song():
 					approached=k
 					play({"dew":"droplet","echo":"reprise","wake":"water"}[k])
 					break
-	if name_==song: return
-	song=name_
-	music.stream=load("res://audio/"+song+".ogg")
-	music.volume_db=-16 if song=="trail" else -12
-	music.play()
-	music.stream_paused=muted
 
 func play(id):
 	if id=="" or muted or DisplayServer.get_name()=="headless": return
@@ -378,8 +389,7 @@ func _process(delta):
 			g.tick(STEP,Vector2.ZERO if watching else move,not watching and attack)
 		trace59[1]+=Time.get_ticks_usec()-mark59
 		land.update_camera()
-	elif page in ["exchange","reports","journal"] or page.begins_with("folk_"):
-		set_song()
+	set_song(delta)
 	refresh-=delta
 	if page in ["","overture","title","exchange","network","direct","chat"] or refresh<=0:
 		refresh=0.2
@@ -456,6 +466,7 @@ func action(id):
 		return
 	if g.guild.watch!="" and not id in ["guild","watch_end","close"]: return
 	if g.currents.action(self,id): return
+	if g.voyages.action(self,id): return
 	if g.wild.action(self,id): return
 	if g.sea.action(self,id): return
 	if g.echo.action(self,id): return

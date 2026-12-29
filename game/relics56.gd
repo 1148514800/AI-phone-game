@@ -10,7 +10,7 @@ const POINTS={
 	"chime":[Vector2(97,88),Vector2(114,85),Vector2(108,64)],
 	"foam":[Vector2(159,115),Vector2(185,117),Vector2(181,93)]}
 const SITE={"rill":["鱼骨刻痕","逆泉眼","冬卵石床"],"chime":["哑铃树","悬钟桩","蜡封祭坛"],"foam":["蓝沙脚印","沉船肋骨","星螺浅湾"]}
-const HINT={"rill":["回水铜管西南，找逆流的鱼群","引水填满石鳃，霜结留下鱼形","靠近冬卵石床，点石床再选「火球融封」","霜脊獾蓄力时侧闪，浸湿再连雷","银鳞可制成回流佩"],
+const HINT={"rill":["回水铜管西南，找逆流的鱼群","点逆泉眼引水，再用霜结留下鱼形","靠近冬卵石床，点石床再选「火球融封」","霜脊獾蓄力时侧闪，浸湿再连雷","银鳞可制成回流佩"],
 	"chime":["鸣铃林营火西南，树影下有空铃","看树上的环数，由少至多敲响","用风扫蜡，或用火慢慢熔开","越过红圈靠近钟心，避开外环","空心蜡可制成鸣铎"],
 	"foam":["白帆渡东侧，循微光找螺群","等潮退再揭帆，退潮术可以提前开路","引蓝光入巢，切勿惊散幼螺","红圈标出落雷，离开锁定位置","星螺壳可制成潮衣"]}
 const TALE={"rill":["水停了，鱼骨却全都指向山上。","鱼鳃里的字倒着刻。冻成冰印就能读了。","‘给它们留一场冬天。’鱼卵还在发亮。","幼鱼撞着石床。守巢的獾从霜下冲了出来！","银鱼游进暗渠。原来冬泉也是育种庭的鱼道。"],
@@ -100,6 +100,45 @@ func nearby(g,rows):
 		if t.step in [3,5]: continue
 		var target=aim(g,k)
 		if g.in_reach(target[1],2.5): rows.append(["relic_"+k,target[0],target[1]])
+
+# The spring and the second herb survey share a tile. Only the relic's own
+# mechanism takes water / ice input. Combat keeps its usual target priority.
+func at_spring(g):
+	return g.s.wild.trails.rill.step==1 and not FIRST.focus(g) and g.in_reach(pos.rill[1],2.5) and g.enemy(g.s.p.pos,7)==null
+
+func spring_spell(g,ice):
+	var s=g.s
+	var t=s.wild.trails.rill
+	var point=pos.rill[1]
+	if s.p.hp<=0 or t.step!=1 or FIRST.focus(g) or not g.in_reach(point,2.5): return false
+	if ice!=t.wet:
+		g.notice.emit("先向石鳃引水，再用霜结" if ice else "石鳃已满 · 用霜结拓印","")
+		return false
+	if s.roll>0 or s.p.cast>0 or s.spell_cd>0:
+		g.notice.emit("等动作结束、法术冷却后再试","")
+		return false
+	if s.energy<14:
+		g.notice.emit("引水和霜结各需 14 精力","")
+		return false
+	var before=s.duplicate(true)
+	s.energy-=14
+	s.recover_delay=1.0
+	s.p.cast=.32
+	t.wet=true
+	if ice: t.step=2
+	var msg=hint(g,"rill") if ice else "石鳃已满 · 稍候点霜结拓印"
+	var row=g.Social.start(g,"trail/rill","遗迹",["player"],TITLE.rill+" · "+TALE.rill[0],1800.0)
+	g.Social.add(g,row,"逆泉眼 · "+msg,"","player")
+	s.wild.pin="rill"
+	s.navigation="wild"
+	if not g.save():
+		g.s=before
+		g.guild.refresh(g)
+		g.notice.emit("未能保存，机关已复原","")
+		return false
+	g.combat._effect(s,"snow" if ice else "gust",point,.42)
+	g.notice.emit(msg,"seal")
+	return true
 
 func peer(g):
 	if g.party.together(g,5): return g.party.id(g)
@@ -263,7 +302,9 @@ func copy(g,id):
 		0: opts=[["拓下线索","wild56_trace",1]]
 		1:
 			match k:
-				"rill": opts=[["霜结拓印","wild56_ice",1]] if t.wet else [["引水入鳃","wild56_water",1]]
+				"rill":
+					lines.append("引水、霜结各耗14精力 · 使用泉水，不耗水囊")
+					opts=[["霜结拓印","wild56_ice",1]] if t.wet else [["引水入鳃","wild56_water",1]]
 				"chime":
 					lines.append("旧刻 · 西一环，东两环，中间三环。　已鸣 %d / 3"%t.dial)
 					opts=[["西钟","wild56_west"],["中钟","wild56_mid"],["东钟","wild56_east"]]
@@ -329,12 +370,16 @@ func action(app,id):
 	var k=app.page.trim_prefix("relic_")
 	if k not in KEYS or not g.in_reach(aim(g,k)[1],2.5) or s.p.hp<=0: return true
 	if not copy(g,app.page)[2].any(func(row):return row[1]==id): return true
+	if k=="rill" and id in ["wild56_water","wild56_ice"]:
+		app.show_page("")
+		spring_spell(g,id=="wild56_ice")
+		return true
 	var before=s.duplicate(true)
 	var op=id.trim_prefix("wild56_")
 	var t=w.trails[k]
 	var who=peer(g)
 	var target=aim(g,k)[1]
-	var cost=g.combat.cost(g,op) if op in g.combat.COST else {"ice":14,"water":14,"tide":18}.get(op,0)
+	var cost=g.combat.cost(g,op) if op in g.combat.COST else (18 if op=="tide" else 0)
 	if cost>0:
 		if s.energy<cost or s.p.cast>0 or s.roll>0 or s.spell_cd>0 or (op=="tide" and s.sea.tide>s.clock):
 			app.show_page("")
@@ -370,10 +415,7 @@ func action(app,id):
 		if pact and pact.state=="pledged" and s.clock<pact.until and who!="" and who==pact.ids[0] and g.guild.actor(s,who).pos.distance_to(target)<5:
 			g.Social.outcome(g,pact,"kept","两人到场，拓下"+SITE[k][0])
 			g.guild.remember(g,who,"field56","带旅人找到"+SITE[k][0],"player",1)
-	if op=="water":
-		t.wet=true
-		msg="石鳃蓄满了，霜结能拓下鱼纹"
-	elif op in ["west","east","mid"] and (op!=["west","east","mid"][t.dial] or t.dial<2):
+	if op in ["west","east","mid"] and (op!=["west","east","mid"][t.dial] or t.dial<2):
 		if op==["west","east","mid"][t.dial]:
 			t.dial+=1
 			msg="第 %d 声，蜂蜡裂开了。"%t.dial

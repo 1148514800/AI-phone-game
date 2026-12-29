@@ -108,6 +108,7 @@ static func beast(l,a,p,tint):
 	var queen=a.id=="reef_mother"
 	if a.get("foam",0)>l.t and queen:
 		l.draw_circle(p,67,Color("fa684e35"))
+		preload("res://encounters512.gd").evade(l,p,4.2*16,false,(a.foam-l.t)/1.8)
 		l.draw_arc(p,67,0,TAU,44,Color("ff8162"),2)
 		l.draw_arc(p,67*(1-(a.foam-l.t)/1.8),0,TAU,44,IVORY,1.5)
 	var q=p-Vector2(0,6+round(2*sin(l.t*4)))

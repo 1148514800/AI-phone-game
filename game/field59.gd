@@ -33,6 +33,9 @@ static func valid(c):
 		var field=c.after.get(k,{})
 		if field.has("audit"):
 			if not field.audit is float or not is_finite(field.audit) or not field.get("strength") is int or field.strength not in [1,2,3,4] or not field.get("serial") is int: return false
+		if field.has("forecast512"):
+			if not field.has("audit") or not field.forecast512 is int or field.forecast512 not in [1,2,3]: return false
+			if not c.book.any(func(row):return row is Dictionary and row.get("n")==field.serial and row.get("k")==k and row.get("method")=="trace"): return false
 	for id in c.lab:
 		if id not in R.OWNERS or not c.lab[id] is Dictionary: return false
 		for k in c.lab[id]:
@@ -54,6 +57,10 @@ static func valid(c):
 			if who in authors or (who!="player" and (who not in row.get("actors",[]) or row.get("method")!="experiment")): return false
 			authors.append(who)
 		if row.get("method")=="experiment" and (row.get("actors",[]).size()!=1 or row.actors[0] not in authors): return false
+		if row.has("lesson512"):
+			var note512=row.lesson512
+			if row.get("k") not in KEYS or row.get("method")!="pair" or not row.get("player") or row.get("actors",[]).size()!=1 or not note512 is Dictionary: return false
+			if note512.size()!=2 or note512.get("teacher") not in ["player",row.actors[0]] or note512.get("spell") not in PAIR[row.k]: return false
 		if not row.get("follow","") is String or row.get("follow","").length()>100: return false
 	return true
 
@@ -166,6 +173,17 @@ func channel(g,row,id,k,pos):
 	row.trials.append({"who":id,"spells":PAIR[k].duplicate(),"spent":26,"at":s.clock})
 	prove(g,id,k,"第%d次异象 · 现场验证"%row.n+idea(g,k))
 
+# Only an active specialist can convert a second source of knowledge into a
+# field advantage. A borrowed seal alone lacks the underlying experience.
+func solo_bonus(g,id,k,method):
+	var road=g.currents.road
+	if method=="trace":
+		return int(road.style(g.s,id)=="scout")+int(g.currents.relief.explored(g,id,k))
+	if method=="spell" and road.deployed(g.s,id,"weave") and ready(g,id,k):
+		var d=g.s.currents.expertise[id].skills.weave.deeds
+		return int("duo_"+k in d and ("test_"+k in d or "venture" in d))
+	return 0
+
 func finish(g,e,group,method):
 	var s=g.s
 	var c=s.currents
@@ -182,10 +200,11 @@ func finish(g,e,group,method):
 		return
 	var strength=1
 	var mastered=false
+	var prepared=method=="trace" and g.currents.road.deployed(s,group[0],"scout")
 	for id in group:
 		observe(g,id,k,g.currents.site(e,true)[0]+"处置异象")
+		strength+=solo_bonus(g,id,k,method)
 		if method=="trace":
-			if g.currents.road.style(s,id)=="scout" or relief.explored(g,id,k): strength+=1
 			g.currents.road.record(g,id,"scout","trace_"+k)
 		var a=note(s,id,k)
 		if method=="experiment":
@@ -200,8 +219,9 @@ func finish(g,e,group,method):
 	if method in ["gear","spell","pair","experiment"]: strength+=1
 	# Independent bearings and spell practice help with different parts of the repair.
 	if method=="pair" and group.size()==2:
-		if relief.complements(g,k,group[0],group[1]): strength+=1
-		if c.strain[k] and group.all(func(id):return g.currents.spell(g,id,k)!=""): strength+=1
+		if relief.complements(g,k,group[0],group[1]):
+			strength+=1
+			if c.strain[k] and group.all(func(id):return g.currents.spell(g,id,k)!=""): strength+=1
 	if method=="experiment":
 		if relief.explored(g,group[0],k): strength+=1
 		var station=relief.prior_station(g,k,e.v)
@@ -210,6 +230,8 @@ func finish(g,e,group,method):
 			g.guild.remember(g,group[0],"experiment59","对照"+station+"的旧读数，在"+g.currents.site(e,true)[0]+"实测"+NAME[k])
 	if method=="gear" and s.wild.worn==LORE[k]: strength+=1
 	var need=relief.assessment(g,k,f).need
+	if prepared and need<4:
+		f.forecast512=need
 	for id in group:
 		if strength+int(c.stones.get(k)=="local")>=need: break
 		if id=="player" or not "tide" in s.folk[id].bag: continue
@@ -225,7 +247,7 @@ func finish(g,e,group,method):
 func reinforce(g,k):
 	var s=g.s
 	var f=s.currents.after.get(k,{})
-	if not f.has("audit") or not f.won or s.spell_cd>0 or f.strength>=4 or s.clock>=f.audit or s.energy<26 or s.p.hp<=0: return false
+	if not f.has("audit") or not f.won or s.spell_cd>0 or s.p.cast>0 or s.roll>0 or f.strength>=4 or s.clock>=f.audit or s.energy<26 or s.p.hp<=0: return false
 	if not g.in_reach(g.currents.SITES[k][2+f.v][1],3) or not ready(g,"player",k): return false
 	var index=s.currents.book.find_custom(func(r):return r.n==f.serial and r.k==k and r.get("v",0)==f.v)
 	if index<0: return false
@@ -245,6 +267,9 @@ func tick(g):
 		if not f.has("audit") or s.clock<f.audit: continue
 		var pressure=g.currents.relief.assessment(g,k,f)
 		var need=pressure.need
+		var forecast=need>f.get("forecast512",4) and f.strength<need
+		f.erase("forecast512")
+		if forecast: f.strength+=1
 		if f.has("load511"): f.need511=need
 		var ward=c.stones.get(k)=="local" and f.strength<4
 		if ward: f.strength+=1
@@ -266,9 +291,15 @@ func tick(g):
 				s.reach.matures=minf(s.reach.matures,s.clock+12)
 			f.until=minf(f.until,f.audit+(160 if f.has("load511") else 60))
 			if k not in c.missed: c.missed.append(k)
-		var line=pressure.cause+" · "+(g.currents.road.NAME[k]+"镇守 · " if ward else "")+(FIX[k] if success else PROBLEM[k]+" · 只暂缓")+"（强度%d／需%d）"%[f.strength,need]
+		var line=pressure.cause+" · "+("辨迹留备 · " if forecast else "")+(g.currents.road.NAME[k]+"镇守 · " if ward else "")+(FIX[k] if success else PROBLEM[k]+" · 只暂缓")+"（强度%d／需%d）"%[f.strength,need]
 		for row in c.book:
 			if row.n==f.serial:
+				# A delayed outcome is evidence, never an extra practice round.
+				if success and need>=2 and row.get("method")=="trace" and not row.get("trials",[]) and not ward:
+					for who in row.get("actors",[])+(["player"] if row.get("player",false) else []):
+						var deeds=c.get("expertise",{}).get(who,{}).get("skills",{}).get("scout",{}).get("deeds",[])
+						if "trace_"+k in deeds and "verify_"+k not in deeds:
+							g.currents.road.record(g,who,"scout","verify_"+k,false)
 				row.follow=("旅人加固 · " if row.get("follow","").begins_with("旅人已加固") else "")+line
 				if row.get("player",false): g.notice.emit(line,"collect")
 				for who in row.get("actors",[]): g.guild.remember(g,who,"experiment59",g.currents.TITLE[k]+"复查 · "+line)
@@ -280,7 +311,8 @@ func tick(g):
 	for id in R.IDS:
 		var f=s.folk[id]
 		var a=g.guild.actor(s,id)
-		if not g.currents.held(g,id) and a.hp>0 and a.hp<=g.party.max_hp(id)-12 and "tide" in f.bag and a.hurt<=0:
+		if not g.currents.held(g,id) and a.hp>0 and a.hp<=g.party.max_hp(id)-12 and a.hurt<=0:
+			if "tide" not in f.bag and not g.supply.buy_for_wound(g,id): continue
 			f.bag.erase("tide")
 			a.hp+=12
 			c.used59+=1
@@ -306,6 +338,58 @@ func journal(g):
 	options.append(["回寻迹","trails56"])
 	return ["异象手记   /   %d · %d"%[idx+1,rows.size()],lines,options]
 
+# One field lesson per actual joint case, charged to the traveller. A
+# willing partner can explain the spell used together even if it isn't
+# their starting spell. Never grant XP or a combo proof here.
+func field_lesson(g,k):
+	var s=g.s
+	var peer=g.wild.peer(g)
+	if peer=="" or s.p.hp<=0 or not g.currents.at(g,peer,s.p.pos,3): return {}
+	if g.council.blocked(g,peer) or s.folk[peer].trust.get("player",0)<0 or g.enemy(s.p.pos,6)!=null: return {}
+	var book=s.currents.book
+	for i in range(book.size()-1,-1,-1):
+		var row=book[i]
+		if row.k!=k or not row.get("player",false) or row.get("actors",[])!=[peer] or row.get("method")!="pair": continue
+		if row.has("lesson512"): return {}
+		for teacher in [peer,"player"]:
+			if not g.currents.road.deployed(s,teacher,"aid"): continue
+			var student="player" if teacher==peer else peer
+			for spell in PAIR[k]:
+				if spell in g.study.skills(g,student) or spell not in g.study.skills(g,teacher): continue
+				return {"row":row,"teacher":teacher,"student":student,"spell":spell,"peer":peer,
+					"action":"lesson512_%d_%s_%s_%s"%[row.n,peer,teacher,spell]}
+		return {}
+	return {}
+
+func exchange(app,id):
+	var g=app.g
+	var s=g.s
+	if app.page!="research59" or active not in KEYS: return
+	var lesson=field_lesson(g,active)
+	if not lesson or lesson.action!=id:
+		app.toast("需与合勘的同伴在安全处当面传习","")
+		return
+	if s.food<1:
+		app.toast("结伴复习需一份干粮","")
+		return
+	var old=s.duplicate(true)
+	var alternate=g.study.alternate
+	if not g.study.learn(g,lesson.student,lesson.spell): return
+	s.food-=1
+	lesson.row.lesson512={"teacher":lesson.teacher,"spell":lesson.spell}
+	g.tales.taught(g,lesson.teacher,lesson.student,lesson.spell)
+	var msg=g.guild.tag(lesson.student)+"学会"+g.study.NAMES[lesson.spell]+" · 干粮−1"
+	g.guild.remember(g,lesson.peer,"lesson","复习第%d次合勘 · "%lesson.row.n+msg,"player",1)
+	var f=s.folk[lesson.peer]
+	f.agenda+=1
+	f.revision+=1
+	if not g.save():
+		g.s=old
+		g.study.alternate=alternate
+		g.guild.refresh(g)
+		return
+	app.toast(msg,"success")
+
 func panel(g):
 	var s=g.s
 	var k=active if active in KEYS else "dew"
@@ -328,10 +412,16 @@ func panel(g):
 	if f.has("audit"):
 		var pressure=g.currents.relief.assessment(g,k,f)
 		lines.append(pressure.cause+" · 强度%d／预计需%d"%[f.strength,pressure.need]+("，镇守另加一" if s.currents.stones.get(k)=="local" and f.strength<4 else ""))
+		if f.has("forecast512"): lines.append("辨迹留备 · 若需求升至%d层以上，可挡一次新增压力"%f.forecast512)
 	elif g.currents.relief.active(g,k): lines.append(g.currents.relief.hint(g,k))
 	var peer=g.wild.peer(g)
+	var lesson=field_lesson(g,k)
+	if lesson:
+		var label=("学" if lesson.student=="player" else "教")+g.study.NAMES[lesson.spell]+" · 1粮"
+		opts.append([label,lesson.action])
+		lines[1]="第%d次合勘 · 可与%s复习一术，旅人出一粮"%[lesson.row.n,g.guild.tag(peer)]
 	if peer!="": opts.append(["与"+g.guild.tag(peer)+"传习","teach59"])
-	opts.append(["异象手记","history58"])
+	if opts.size()<6: opts.append(["异象手记","history58"])
 	return ["术理研习   /   "+NAME[k],lines,opts]
 
 func obstacle(g,k,transfer):
@@ -348,15 +438,21 @@ func obstacle(g,k,transfer):
 		return "已学过这门术理 · 试试亲手验证"
 	var field=g.s.currents.after.get(k,{})
 	if not field.has("audit") or s.clock>=field.audit: return "复查已结束 · 翻看手记里的余迹"
+	if field.strength>=4:
+		var done=s.currents.book.any(func(r):return r.n==field.serial and r.get("trials",[]).any(func(t):return t.who=="player"))
+		return "本轮已验证过 · 等待复查" if done else "已充分加固 · 等待现场复查"
 	if not g.in_reach(g.currents.SITES[k][2+field.v][1],3): return "回到"+g.currents.SITES[k][2+field.v][0]+"的光圈内"
 	for key in PAIR[k]:
 		if key not in g.study.skills(g,"player"): return "加固还缺"+g.study.NAMES[key]+" · 在术典查找学法"
 	if s.energy<26: return "加固需要26精力"
-	if s.spell_cd>0: return "等法术冷却后再试"
+	if s.spell_cd>0 or s.p.cast>0 or s.roll>0: return "等法术冷却后再试"
 	return "本轮已验证过 · 等待复查"
 
 func action(app,id):
 	var g=app.g
+	if id.begins_with("lesson512_"):
+		exchange(app,id)
+		return true
 	if id=="history58": page=0
 	if id in ["older59","newer59"] and app.page=="history58":
 		page=maxi(0,page+(1 if id=="older59" else -1))

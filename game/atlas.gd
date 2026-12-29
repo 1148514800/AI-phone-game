@@ -1,8 +1,8 @@
 extends RefCounted
 # Navigation is shared by the HUD and the paused map. Selection never signs
 # a contract, teleports anyone, or ends a party just to view a different route.
-const TINT={"current":Color("ffcf7f"),"wild":Color("90f3db"),"sea":Color("8ff4dd"),"echo":Color("aaefff"),"freight":Color("ffd279"),"saga":Color("ffb375"),"study":Color("9bf0ff"),"east":Color("ffad77"),"story":Color("ffcf67"),"quest":Color("75eac9"),"hunt":Color("ff9280"),"person":Color("d9baff"),"team":Color("8bddff")}
-const KIND={"current":"异象","wild":"寻迹","sea":"潮绫","echo":"传闻","freight":"商路","saga":"小队","study":"研习","east":"远行","story":"主线","quest":"委托","hunt":"悬赏","person":"追踪","team":"同行"}
+const TINT={"voyage":Color("fbe691"),"current":Color("ffcf7f"),"wild":Color("90f3db"),"sea":Color("8ff4dd"),"echo":Color("aaefff"),"freight":Color("ffd279"),"saga":Color("ffb375"),"study":Color("9bf0ff"),"east":Color("ffad77"),"story":Color("ffcf67"),"quest":Color("75eac9"),"hunt":Color("ff9280"),"person":Color("d9baff"),"team":Color("8bddff")}
+const KIND={"voyage":"探访","current":"异象","wild":"寻迹","sea":"潮绫","echo":"传闻","freight":"商路","saga":"小队","study":"研习","east":"远行","story":"主线","quest":"委托","hunt":"悬赏","person":"追踪","team":"同行"}
 const PLAYER=Color("76ecff")
 const PAPER=Color("fff4d7")
 const NAVY=Color("0d2633")
@@ -33,6 +33,7 @@ static func kind(g):
 	var m=g.s.market
 	var explicit=g.s.get("navigation","auto")
 	if explicit=="current" and g.s.currents.open: return "current"
+	if explicit=="voyage" and g.s.voyages.pin!="": return "voyage"
 	if explicit=="wild" and g.s.wild.pin!="": return "wild"
 	if explicit=="sea": return "sea"
 	if explicit=="echo" and g.s.echo.pin!="": return "echo"
@@ -55,6 +56,7 @@ static func goal(g,key):
 	var m=s.market
 	match key:
 		"current": return g.currents.target(g)
+		"voyage": return g.voyages.goal(g)
 		"wild": return g.wild.aim(g,s.wild.pin)
 		"sea": return g.sea.goal(g)
 		"echo": return g.echo.goal(g)
@@ -128,6 +130,7 @@ func action(app,id):
 
 func destination(g,k,p):
 	if k=="current": return g.currents.target(g)[0]
+	if k=="voyage": return g.voyages.goal(g)[0]
 	if k=="wild": return g.wild.aim(g,g.s.wild.pin)[0]
 	if preload("res://first_path.gd").focus(g): return target(g)[0]
 	if k=="sea": return g.sea.goal(g)[0]
@@ -415,6 +418,7 @@ func hint(g,k):
 		var id=g.s.market.track
 		var next=preload("res://voice511.gd").itinerary(g,id)
 		return g.guild.tag(id)+" · "+(next if next!="" else g.guild.state(g,id))
+	if k=="voyage": return g.voyages.guide(g)
 	if k=="wild": return g.wild.hint(g,g.s.wild.pin)
 	if path.is_empty(): return "通路已变，先寻找附近的安全落脚点"
 	if last_walk<=2:

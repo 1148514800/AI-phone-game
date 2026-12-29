@@ -441,16 +441,25 @@ func local(g,e):
 	else:
 		var peers=d.options.keys().filter(func(t):return t.begins_with("seek_peer_"))
 		var bond=f.trust.get("player",0)
+		var known=g.s.currents.lab.get(id,{}).get(e.k,{})
+		var mastery=int(not known.is_empty() and lab.level(known)>0)
+		var need=relief.assessment(g,e.k,e).need
+		var trace=1+lab.solo_bonus(g,id,e.k,"trace")+mastery
+		var spell_power=2+lab.solo_bonus(g,id,e.k,"spell")+mastery
+		var prior=relief.prior_station(g,e.k,e.v)!=""
+		var matched=peers.filter(func(p):return relief.complements(g,e.k,id,p.trim_prefix("seek_peer_")))
 		if "ask_traveler" in d.options and g.near(g.guild.actor(g.s,id).pos,10) and bond>=1 and not f.rounds.has("field58_"+e.k):
 			choice="ask_traveler"
+		elif road.style(g.s,id)=="scout" and trace>=need and trace>=spell_power: choice="solo_trace"
+		elif "solo_test" in d.options and prior and (not matched or road.style(g.s,id)=="weave"): choice="solo_test"
 		elif peers and g.s.currents.strain[e.k]:
-			var matched=peers.filter(func(p):return relief.complements(g,e.k,id,p.trim_prefix("seek_peer_")))
 			choice=matched[0] if matched else peers[0]
-		elif "solo_test" in d.options and relief.prior_station(g,e.k,e.v)!="": choice="solo_test"
+		elif "solo_test" in d.options and prior: choice="solo_test"
 		elif peers and road.style(g.s,id)=="aid": choice=peers[0]
 		elif "solo_test" in d.options and road.style(g.s,id)=="weave" and lab.level(g.s.currents.lab.get(id,{}).get(e.k,{"seen":0,"lesson":0,"proof":0}))<2: choice="solo_test"
 		elif "solo_test" in d.options and R.VALUES[id].study>=7 and not lab.level(g.s.currents.lab.get(id,{}).get(e.k,{"seen":0,"lesson":0,"proof":0})): choice="solo_test"
-		elif peers and (not "solo_ward" in d.options or id in ["shi","mi","tao"] or f.rations==0 or g.s.annals.people[id].role=="lead"): choice=peers[0]
+		elif matched and need>maxi(trace,spell_power): choice=matched[0]
+		elif peers and (not "solo_ward" in d.options or f.rations==0 or g.s.annals.people[id].role in ["lead","care"]): choice=peers[0]
 		elif "solo_trace" in d.options and road.style(g.s,id)=="scout": choice="solo_trace"
 		elif "solo_ward" in d.options: choice="solo_ward"
 		else: choice="solo_trace"
