@@ -653,19 +653,21 @@ func dialog():
 	text(origin+Vector2(title_x,55),content[0],32,GOLD,false,false,w-title_x-106)
 	draw_line(origin+Vector2(46,101),origin+Vector2(w-45,101),Color("8edbc95c"),2)
 	var y=143
+	var stride=37 if id.begins_with("folk_") or (id=="current58" and content[1].size()>6) else 43
 	for word in content[1]:
 		text(origin+Vector2(48,y),word,23,PAPER,false,false,w-96)
-		y+=37 if id.begins_with("folk_") else 43
+		y+=stride
 	if id=="chat":
 		for i in game.fields.size():
 			game.fields[i].position=origin+Vector2(45,193+i*68)
 			game.fields[i].size=Vector2(780,55)
 	var actions=content[2]
-	var rows=ceili(actions.size()/3.0)
+	var per_row=4 if id=="current58" and actions.size()>6 else 3
+	var rows=ceili(float(actions.size())/per_row)
 	for i in actions.size():
-		var cols=mini(3,actions.size()-int(i/3)*3)
+		var cols=mini(per_row,actions.size()-int(i/per_row)*per_row)
 		var width=790.0/cols
-		button(origin+Vector2(40+width*(0.5+i%3),height-67-(rows-1-int(i/3))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
+		button(origin+Vector2(40+width*(0.5+i%per_row),height-67-(rows-1-int(i/per_row))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
 	if id.begins_with("post_"): return g.currents.road.page(g,id.trim_prefix("post_"))
