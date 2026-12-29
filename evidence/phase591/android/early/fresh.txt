@@ -1,0 +1,29 @@
+org.mountaintraveler.snowgarden.personal
+Performing Streamed Install
+Success
+    versionCode=29 minSdk=24 targetSdk=35
+    versionName=0.5.9.1
+    firstInstallTime=2026-12-29 00:03:46
+    lastUpdateTime=2026-12-29 00:03:46
+a262c001790edb2de876ed4a7349cef6424a9291e63fcc36ce09803c87b55d16
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Status: ok
+LaunchState: COLD
+Activity: org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp
+TotalTime: 2049
+WaitTime: 2053
+org.mountaintraveler.snowgarden.phase2
+Performing Streamed Install
+Success
+    versionCode=29 minSdk=24 targetSdk=35
+    versionName=0.5.9.1
+    firstInstallTime=2026-12-29 00:03:57
+    lastUpdateTime=2026-12-29 00:03:57
+5a82fc1dbe876343f4cebe71b67804ed78b479106794ff2f2b8847c3665df48e
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Status: ok
+LaunchState: COLD
+Activity: org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp
+TotalTime: 2368
+WaitTime: 2372
+       0

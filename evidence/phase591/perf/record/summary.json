@@ -1,0 +1,226 @@
+{
+  "accepted": 0,
+  "actions": 1517,
+  "annals": 1868,
+  "area": "灯河镇",
+  "book": [
+    {
+      "actors": [
+        "wu",
+        "wan"
+      ],
+      "cause": "季风漫过渡口，灯船偏离航道",
+      "follow": "稳住航标，近处可避险（强度2／需2）",
+      "k": "wake",
+      "method": "pair",
+      "n": 1,
+      "offer": "结伴分工",
+      "origin": "本地",
+      "player": false,
+      "t": 5902.44999999826,
+      "text": "雾中归灯 · 乌澈、晚禾在北灯龛合勘，归灯照亮潮路",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+      "follow": "旅人加固 · 水道稳住，药圃得水（强度4／需1）",
+      "k": "dew",
+      "method": "gear",
+      "n": 2,
+      "offer": "",
+      "origin": "",
+      "player": true,
+      "t": 6095.94999999544,
+      "text": "白霜药圃 · 旅人在逆泉眼借装备校准，渠水流回药圃",
+      "trials": [
+        {
+          "at": 6097.34999999542,
+          "spells": [
+            "fire",
+            "spike"
+          ],
+          "spent": 26,
+          "who": "player"
+        }
+      ],
+      "v": 1
+    }
+  ],
+  "chats": 1,
+  "dense_fixture": false,
+  "distance": 641.55,
+  "done": [
+    "path_letter",
+    "path_well",
+    "path_sign",
+    "storm",
+    "pipe",
+    "path_rubbing",
+    "first_report",
+    "team1",
+    "cache",
+    "wind",
+    "valve",
+    "note",
+    "berry",
+    "garden_shop",
+    "sample",
+    "garden_cut",
+    "view",
+    "plume",
+    "garden_nut",
+    "garden_water1",
+    "garden_bed",
+    "garden_roof",
+    "settled",
+    "study",
+    "far_caravan",
+    "far_reed",
+    "far_hive",
+    "far_flow",
+    "far_pond",
+    "far_glade",
+    "far_rift",
+    "far_ring",
+    "far_vault",
+    "paid_pump",
+    "sea_promise",
+    "sea_spell",
+    "sea_verdict",
+    "sea_cloak",
+    "sea_archive",
+    "sea_mail",
+    "paid_bell",
+    "hunt1",
+    "reward1",
+    "hunt2",
+    "reward2",
+    "hunt3",
+    "reward3",
+    "hunt4",
+    "reward4",
+    "hunt5",
+    "reward5",
+    "hunt6"
+  ],
+  "error": "",
+  "fights": 45,
+  "fixed_inputs": false,
+  "fps_cap": 30,
+  "frames": 2790,
+  "game_sec": 6193.02,
+  "goal": "far_tutor",
+  "hp": 100,
+  "lab": {
+    "player": {
+      "dew": {
+        "lesson": 0,
+        "miss": 0,
+        "proof": 1,
+        "seen": 2,
+        "used": 0,
+        "why": "第2次异象 · 现场验证火球 → 冰锥"
+      },
+      "wake": {
+        "lesson": 0,
+        "miss": 0,
+        "proof": 0,
+        "seen": 1,
+        "used": 0,
+        "why": "战斗中发现两术共鸣"
+      }
+    },
+    "shi": {
+      "echo": {
+        "lesson": 0,
+        "miss": 0,
+        "proof": 0,
+        "seen": 1,
+        "used": 0,
+        "why": "战斗中发现两术共鸣"
+      }
+    },
+    "wan": {
+      "wake": {
+        "lesson": 0,
+        "miss": 0,
+        "proof": 0,
+        "seen": 1,
+        "used": 0,
+        "why": "北灯龛处置异象"
+      }
+    },
+    "wu": {
+      "echo": {
+        "lesson": 0,
+        "miss": 0,
+        "proof": 0,
+        "seen": 1,
+        "used": 0,
+        "why": "战斗中发现两术共鸣"
+      },
+      "wake": {
+        "lesson": 0,
+        "miss": 0,
+        "proof": 0,
+        "seen": 1,
+        "used": 0,
+        "why": "北灯龛处置异象"
+      }
+    }
+  },
+  "live": false,
+  "margins": {
+    "chime": "xia",
+    "rill": "xia"
+  },
+  "max_gap_ms": 178,
+  "max_page_ms": 4234,
+  "mem_count": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+  ],
+  "memory": 128881998,
+  "mode": "",
+  "movement": 853.286851741374,
+  "nodes": 17,
+  "outcomes": [],
+  "page": "",
+  "pending": 0,
+  "position": [
+    114.52,
+    105.09
+  ],
+  "recording": true,
+  "relics": [
+    5,
+    5,
+    5
+  ],
+  "render_ticks": 13951,
+  "resolved": 0,
+  "saved": true,
+  "saves": 3000,
+  "stock_focus": true,
+  "target_s": 465,
+  "team": "xia",
+  "usage": {
+    "calls": 0,
+    "completion": 0,
+    "prompt": 0,
+    "spent": 0,
+    "uncertain": 0
+  },
+  "verified": true,
+  "walks": 1211,
+  "wall_ms": 465007,
+  "worn": "chime"
+}

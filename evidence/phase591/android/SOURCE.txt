@@ -1,0 +1,7 @@
+山外旅人 5.9.1 · 2D · Android versionCode 29
+https://github.com/godblack3610/AI-phone-game/commit/586aef2c6ea7b4260fd5cc2356e3e324416bcbba
+https://github.com/godblack3610/AI-phone-game/blob/codex/phase-5.9.1/docs/phase591-report.md
+Signer SHA-256 6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283
+Standalone   org.mountaintraveler.snowgarden.personal
+Regular      org.mountaintraveler.snowgarden.phase2
+异签名旧包无法覆盖。请保留旧应用及数据。

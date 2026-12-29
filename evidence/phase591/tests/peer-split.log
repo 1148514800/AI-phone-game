@@ -1,0 +1,79 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS generation 3289 loaded
+PASS shi actual field witness
+PASS shi actual lesson receipt
+PASS wu actual field witness
+PASS wu actual lesson receipt
+PASS 乌澈为学生，石遥为导师
+PASS 石遥 → 乌澈 · 你和乌澈一起做过什么？
+PASS 石遥 → 乌澈 · 你跟乌澈搭档做过什么？
+PASS 石遥 → 乌澈 · 你们和乌澈合勘过吗？
+PASS 石遥 → 乌澈 · 你和乌澈一同做过什么？
+PASS 石遥 → 乌澈 · 你跟乌澈学过什么？
+PASS 石遥 → 乌澈 · 你教给乌澈什么？
+PASS 石遥 → 乌澈 · 你从乌澈学会了什么？
+PASS 互相亲历，不倒置教学
+PASS 同一人双向教学不混淆
+PASS 双人分别查账，无交叉归属
+PASS 多个同伴先澄清
+PASS 旅人不继承两人收据
+PASS 邀请和指令不抢话题
+PASS 拒绝 · 你和乌澈一起做过什么？ / 我没和乌澈一起做过事，记录里没有共同经历。
+PASS 拒绝 · 你和乌澈一起做过什么？ / 我们没有共同经历。
+PASS 拒绝 · 你和乌澈一起做过什么？ / 我和乌澈没有任何交集。
+PASS 拒绝 · 你和乌澈一起做过什么？ / 我和乌澈没有一起去过北灯龛。
+PASS 拒绝 · 你和乌澈一起做过什么？ / 我和陶茵一起完成了雾中归灯。
+PASS 拒绝 · 你和乌澈一起做过什么？ / 我和旅人一起完成了雾中归灯。
+PASS 拒绝 · 你和乌澈一起做过什么？ / 我从乌澈学会了地脉。
+PASS 拒绝 · 你和乌澈一起做过什么？ / 我没教过乌澈地脉。
+PASS 拒绝 · 你和乌澈一起做过什么？ / 乌澈教会我地脉。
+PASS 拒绝 · 你和乌澈一起做过什么？ / 我教过乌澈火球。
+PASS 拒绝 · 你和乌澈一起做过什么？ / 我和乌澈没有一起完成过雾中归灯。
+PASS 放行 · 你和乌澈一起做过什么？ / 我教过乌澈地脉，还和乌澈一起完成了雾中归灯。
+PASS 放行 · 你和乌澈一起做过什么？ / 我和乌澈在北灯龛合勘。
+PASS 放行 · 你和乌澈一起做过什么？ / 听说乌澈和我没有共同经历。
+PASS 放行 · 你和乌澈一起做过什么？ / 我没跟乌澈一起做过饭。
+PASS 放行 · 你和乌澈一起做过什么？ / 我没和夏芒一起做过事。
+PASS 放行 · 你和乌澈一起做过什么？ / 下次我想和陶茵一起去看看。
+PASS 放行 · 你和乌澈一起做过什么？ / 我没教过乌澈火球。
+PASS 放行 · 你和乌澈一起做过什么？ / 我没从乌澈学过地脉。
+PASS 放行 · 你和乌澈一起做过什么？ / 我和乌澈没有一起完成过白霜药圃。
+PASS 放行 · 你和乌澈一起做过什么？ / 我和乌澈在北灯龛合勘，没和旅人一起做过事。
+PASS 拒绝 · 你和弥朔、乌澈一起做过什么？ / 我和弥朔一起完成了雾中归灯。
+PASS 放行 · 你和弥朔、乌澈一起做过什么？ / 我和乌澈一起完成了雾中归灯。
+PASS 拒绝 · 你与陶茵一同做过什么？ / 我与陶茵一同完成了雾中归灯。
+PASS 放行 · 你从陶茵学会了什么？ / 我从陶茵学会了火球。
+PASS 拒绝 · 你和我一起经历过什么？ / 我和你一起完成了雾中归灯。
+PASS inspection leaves world byte-identical
+PASS 合成请求拦截 denial
+WIRE {"evidence":{"与乌澈":{"共同亲历":["751s 教会乌澈地脉","5878s 雾中归灯 · 乌澈、石遥在北灯龛合勘，归灯照亮潮路"],"同行双方":"石遥和乌澈","教给乌澈":["地脉"],"首次守约":"石滩清障 · 分得灯铢 · 石遥2、乌澈2、弥朔2、陶茵2"}},"fixture":"denial","question":"你和乌澈一起做过什么？","synthetic_answer":"我没和乌澈一起做过事，记录里没有共同经历。"}
+PASS 直连提示词 · 同行凭据 denial
+RESULT {"fixture":"denial","intercepted":1,"writes_dialogue":false}
+PASS 合成应答落库 denial
+PASS 无重发或待决请求 denial
+PASS 合成请求拦截 truth
+WIRE {"evidence":{"与乌澈":{"共同亲历":["751s 教会乌澈地脉","5878s 雾中归灯 · 乌澈、石遥在北灯龛合勘，归灯照亮潮路"],"同行双方":"石遥和乌澈","教给乌澈":["地脉"],"首次守约":"石滩清障 · 分得灯铢 · 石遥2、乌澈2、弥朔2、陶茵2"}},"fixture":"truth","question":"你和乌澈一起做过什么？","synthetic_answer":"我教过乌澈地脉，还和乌澈一起完成了雾中归灯。"}
+PASS 直连提示词 · 同行凭据 truth
+RESULT {"fixture":"truth","intercepted":1,"writes_dialogue":true}
+PASS 合成应答落库 truth
+PASS 无重发或待决请求 truth
+PASS 合成请求拦截 changed
+WIRE {"evidence":{"与乌澈":{"共同亲历":["751s 教会乌澈地脉","5878s 雾中归灯 · 乌澈、石遥在北灯龛合勘，归灯照亮潮路"],"同行双方":"石遥和乌澈","教给乌澈":["地脉"],"首次守约":"石滩清障 · 分得灯铢 · 石遥2、乌澈2、弥朔2、陶茵2"}},"fixture":"changed","question":"你和乌澈一起做过什么？","synthetic_answer":"我教过乌澈地脉，还和乌澈一起完成了雾中归灯。"}
+PASS 直连提示词 · 同行凭据 changed
+PASS 模拟等待期间凭据变化使原请求失效
+PASS 模拟等待后答句本身仍然属实
+RESULT {"fixture":"changed","intercepted":1,"writes_dialogue":false}
+PASS 合成应答落库 changed
+PASS 无重发或待决请求 changed
+LEDGER [{"actors":["wu","shi"],"cause":"季风漫过渡口，灯船偏离航道","k":"wake","method":"pair","n":1,"offer":"分粮合勘","origin":"云端","player":false,"t":5878.18333333194,"text":"雾中归灯 · 乌澈、石遥在北灯龛合勘，归灯照亮潮路","v":1}]
+PASS 短记忆逐出后保留真实合勘回执
+FAIL 回执可单独证明亲历
+FAIL 回执可反驳失忆
+PASS 其他人物不能继承回执
+PASS 合成来源 · 计划、转述、判断和邀约均不算共同亲历
+PASS 合成截断 · 教学账本在原记忆行逐出后仍保留
+PASS 合成来源 · 转述不能单独证明参与
+PASS 合成截断 · 剩余凭据仍可反驳全面否认
+PASS original and read-only copy unchanged
+SUMMARY {"checks":69,"failures":2,"phase":"after","provider_calls":0,"source_sha256":"de1df50b8aff573cbd8a00878f161608076fa275c7889231335c9be9b95169de"}

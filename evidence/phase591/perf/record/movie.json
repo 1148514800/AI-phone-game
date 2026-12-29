@@ -1,0 +1,10 @@
+{
+  "name": "Journey591.mp4",
+  "bytes": 43425299,
+  "sha256": "f1c2620c24f6dcf39c9c5c51675a49006fa956443e8b5dc1af3568a4230ad548",
+  "input_count": 2790,
+  "fps": 6,
+  "max_gap_ms": 178,
+  "wall_ms": 465007,
+  "decoded": true
+}

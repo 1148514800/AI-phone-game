@@ -1,0 +1,12 @@
+org.mountaintraveler.snowgarden.personal
+    versionCode=28 minSdk=24 targetSdk=35
+    versionName=0.5.9
+    firstInstallTime=2026-12-28 23:23:22
+    lastUpdateTime=2026-12-28 23:23:53
+a4847d215cf2cfbd7ad5c2fa6992a1f72555052902df872d1cd2159d914c2ce2
+org.mountaintraveler.snowgarden.phase2
+    versionCode=28 minSdk=24 targetSdk=35
+    versionName=0.5.9
+    firstInstallTime=2026-12-28 23:29:12
+    lastUpdateTime=2026-12-28 23:29:12
+fcef2e6e6c3de93dfdaa1c8357c1f3d9cad9da98d3cd5e2dae21305cc133e56c

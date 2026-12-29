@@ -1,0 +1,24 @@
+arm64-v8a
+30
+Performing Streamed Install
+Success
+844c46b93d82d0007f89e4d17e7c2a860a8bdc50a612726773b1e6f9a9881c15  dist/Phase5.8/MountainTraveler-Phase5.8-original.apk
+    versionCode=27 minSdk=24 targetSdk=35
+    versionName=0.5.8
+Performing Streamed Install
+adb: failed to install dist/Phase5.9.1/MountainTraveler-Phase5.9.1.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package org.mountaintraveler.snowgarden.phase2 signatures do not match previously installed version; ignoring!]
+
+    versionCode=27 minSdk=24 targetSdk=35
+    versionName=0.5.8
+3fea6c72b8c2509104a1fefe2f4d7146be6bc37307f922a1bc64f21c6eab8f6f  tmp/59/original.apk
+Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1
+Performing Streamed Install
+Success
+    versionCode=27 minSdk=24 targetSdk=35
+    versionName=0.5.8
+run-as: package not debuggable: org.mountaintraveler.snowgarden.personal
+Performing Streamed Install
+adb: failed to install dist/Phase5.9.1/MountainTraveler-Phase5.9.1-Standalone.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package org.mountaintraveler.snowgarden.personal signatures do not match previously installed version; ignoring!]
+
+    versionCode=27 minSdk=24 targetSdk=35
+    versionName=0.5.8

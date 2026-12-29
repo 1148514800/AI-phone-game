@@ -1,0 +1,173 @@
+{
+  "accepted": 0,
+  "actions": 86,
+  "annals": 1806,
+  "area": "灯河镇",
+  "book": [
+    {
+      "actors": [
+        "wu",
+        "wan"
+      ],
+      "cause": "季风漫过渡口，灯船偏离航道",
+      "follow": "暂时平息 · 64秒后复查",
+      "k": "wake",
+      "method": "pair",
+      "n": 1,
+      "offer": "结伴分工",
+      "origin": "本地",
+      "player": false,
+      "t": 5902.51666666492,
+      "text": "雾中归灯 · 乌澈、晚禾在北灯龛合勘，归灯照亮潮路",
+      "v": 1
+    }
+  ],
+  "chats": 0,
+  "distance": 0.0,
+  "done": [
+    "path_letter",
+    "path_well",
+    "path_sign",
+    "storm",
+    "pipe",
+    "path_rubbing",
+    "first_report",
+    "team1",
+    "cache",
+    "wind",
+    "valve",
+    "note",
+    "berry",
+    "garden_shop",
+    "sample",
+    "garden_cut",
+    "view",
+    "plume",
+    "garden_nut",
+    "garden_water1",
+    "garden_bed",
+    "garden_roof",
+    "settled",
+    "study",
+    "far_caravan",
+    "far_reed",
+    "far_hive",
+    "far_flow",
+    "far_pond",
+    "far_glade",
+    "far_rift",
+    "far_ring",
+    "far_vault",
+    "paid_pump",
+    "sea_promise",
+    "sea_spell",
+    "sea_verdict",
+    "sea_cloak",
+    "sea_archive",
+    "sea_mail",
+    "paid_bell",
+    "hunt1",
+    "reward1",
+    "hunt2",
+    "reward2",
+    "hunt3",
+    "reward3",
+    "hunt4",
+    "reward4",
+    "hunt5",
+    "reward5",
+    "hunt6"
+  ],
+  "error": "",
+  "fights": 0,
+  "fixed_inputs": true,
+  "fps_cap": 30,
+  "frames": 840,
+  "game_sec": 5935.67,
+  "goal": "",
+  "hp": 100,
+  "lab": {
+    "shi": {
+      "echo": {
+        "lesson": 0,
+        "miss": 0,
+        "proof": 0,
+        "seen": 1,
+        "used": 0,
+        "why": "战斗中发现两术共鸣"
+      }
+    },
+    "wan": {
+      "wake": {
+        "lesson": 0,
+        "miss": 0,
+        "proof": 1,
+        "seen": 1,
+        "used": 0,
+        "why": "在北灯龛合勘"
+      }
+    },
+    "wu": {
+      "wake": {
+        "lesson": 0,
+        "miss": 0,
+        "proof": 1,
+        "seen": 1,
+        "used": 0,
+        "why": "在北灯龛合勘"
+      }
+    }
+  },
+  "live": false,
+  "margins": {
+
+  },
+  "max_gap_ms": 723,
+  "max_page_ms": 968,
+  "mem_count": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+  ],
+  "memory": 124968938,
+  "mode": "",
+  "movement": 292.681144714355,
+  "nodes": 13,
+  "outcomes": [],
+  "page": "",
+  "pending": 0,
+  "position": [
+    104.85,
+    119.33
+  ],
+  "recording": true,
+  "relics": [
+    5,
+    5,
+    5
+  ],
+  "render_ticks": 4181,
+  "resolved": 0,
+  "saved": true,
+  "saves": 2865,
+  "stock_focus": false,
+  "target_s": 140,
+  "team": "xia",
+  "usage": {
+    "calls": 0,
+    "completion": 0,
+    "prompt": 0,
+    "spent": 0,
+    "uncertain": 0
+  },
+  "verified": true,
+  "walks": 0,
+  "wall_ms": 140020,
+  "worn": "foam"
+}

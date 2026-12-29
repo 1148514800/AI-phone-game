@@ -1,5 +1,19 @@
 # 山外旅人 · 术理与异象
 
+Phase 5.9.1 · Android 横屏 · 2D · `codex/phase-5.9.1`
+
+[独立版 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/cb9ab3d0351a53e87319063e387bfeb18731784f/MountainTraveler-Phase5.9.1-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/cb9ab3d0351a53e87319063e387bfeb18731784f/MountainTraveler-Phase5.9.1.apk) · [桌面试玩录像](https://raw.githubusercontent.com/godblack3610/AI-phone-game/b61bba61585b1b5c53c91588450f3eb6eb7a31bf/Journey591.mp4) · [验收报告与兼容说明](docs/phase591-report.md) · [游戏源码 586aef2](https://github.com/godblack3610/AI-phone-game/commit/586aef2c6ea7b4260fd5cc2356e3e324416bcbba)
+
+初次试玩可选独立版。升级时选与原安装一致的包名。Mac 签名的 5.9 可覆盖，Windows 原签名的 5.8 无法覆盖。请保留旧应用和存档。
+
+在「寻迹 → 术理研习」看自己的观察和验证。合勘要等伙伴完成辨纹，一起调查可以积累观察。想验证组合，可在战斗中五秒内接续命中，或在异象复查前回到现场加固。
+
+桌面 121 分钟前台无录制长测平均 30.00 FPS，P99 为 35.217 毫秒。历史持续低帧率的根因仍未确定。本轮未接通真实模型，实体 Android 仍待验。
+
+---
+
+## 历史版 · 5.9
+
 Phase 5.9 · Android 横屏 · 2D 试玩版 · `codex/phase-5.9`
 
 [独立版 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/74c50b729d15b423c5875043ad40c0e621d398fc/MountainTraveler-Phase5.9-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/74c50b729d15b423c5875043ad40c0e621d398fc/MountainTraveler-Phase5.9.apk) · [安装指南、研究与验收报告](docs/phase59-report.md) · [录像与校验清单](https://github.com/godblack3610/AI-phone-game/tree/codex/phase-5.9-downloads)
