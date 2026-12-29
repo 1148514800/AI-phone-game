@@ -107,6 +107,23 @@ static func named_peers(id,line):
 		if who!=id and ROSTER.CAST[who] in line: peers.append(who)
 	return peers
 
+# The short journal and the event book are independent evidence.
+# A public report, a solo resolution or an invitation cannot prove a pair.
+static func paired(row,id,peer):
+	var actors=row.get("actors",[])
+	if id==peer or id not in actors or row.get("method")!="pair": return false
+	if peer=="player": return row.get("player",false) and actors.size()==1
+	return not row.get("player",false) and actors.size()==2 and peer in actors
+
+static func joint_results(g,id,peer,pair):
+	var lines=[]
+	for e in g.s.folk[id].mem:
+		if e.peer==peer and e.key=="venture58" and provenance(e)=="亲历" and pair[1] in e.result:
+			lines.append(e.result)
+	for row in g.s.get("currents",{}).get("book",[]):
+		if row.k==pair[0] and paired(row,id,peer) and row.text not in lines: lines.append(row.text)
+	return lines
+
 static func together(g,id,line,peer="player",scope=[]):
 	var places=scope if scope else regions(line)
 	var rows=[]
@@ -131,8 +148,7 @@ static func together(g,id,line,peer="player",scope=[]):
 	for row in g.s.get("currents",{}).get("book",[]):
 		if places and not places.any(func(place):return CASES[place][0]==row.k): continue
 		if named_cases and not named_cases.any(func(pair):return pair[0]==row.k): continue
-		var ids=row.get("actors",[])
-		if id not in ids or not (row.get("player",false) if peer=="player" else peer in ids): continue
+		if not paired(row,id,peer): continue
 		var label="%ds %s"%[int(row.t),row.text]
 		if label not in facts: receipts.append(label)
 	# Preserve the relevance-ranked memories; don't let a busy week replace them.
@@ -284,9 +300,9 @@ static func peer_conflict(g,id,peers,part):
 				if real==neg: return true
 		if not M.has_any(part,["一起","合勘","共同","一道","一同","并肩"]): continue
 		for pair in CASES.values():
-			var seen=g.s.folk[id].mem.filter(func(m):return m.key=="venture58" and m.peer==peer and provenance(m)=="亲历" and pair[1] in m.result)
+			var seen=joint_results(g,id,peer,pair)
 			for end in g.currents.SITES[pair[0]].slice(2):
-				if end[0] in part and neg and seen.any(func(m):return end[0] in m.result): return true
+				if end[0] in part and neg and seen.any(func(line):return end[0] in line): return true
 			if pair[1] in part and M.has_any(part,["完成","合勘","解决","化解","处理过"]) and neg==(not seen.is_empty()): return true
 	return false
 
@@ -340,7 +356,7 @@ static func false_history(g,id,question,answer,thread=[]):
 			var pair=CASES[k]
 			if pair[1] in part and M.has_any(part,["解决了","完成了","处理过","平息了","查清了","修好了","成功处置","化解了","完成过","合勘过","我解过","我做过"]):
 				if f.rounds.get("field58_"+pair[0],0)<=0: return true
-				if joint and not f.mem.any(func(e):return e.peer in actors and e.key=="venture58" and provenance(e)=="亲历" and pair[1] in e.result): return true
+				if joint and not actors.all(func(peer):return not joint_results(g,id,peer,pair).is_empty()): return true
 		if seen and "分流器" in part and "修" in part and not f.mem.any(func(e):return "分流器" in e.result and provenance(e)=="亲历"): return true
 		if seen and M.has_any(part,["解开","解决","破解"]):
 			for site in ["逆水镜","风弦树","归灯台","沉钟合唱席"]:

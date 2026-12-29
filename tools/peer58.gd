@@ -85,6 +85,15 @@ func non_witnesses(g):
 	var invitation=receipt.duplicate(true)
 	invitation.key="invite"
 	f.mem.append(invitation)
+	# The 3289 fixture has a second, independent source since 5.9.
+	# First retain the real receipt, then isolate the non-witness rows alone.
+	var book=g.s.currents.book
+	print("LEDGER ",JSON.stringify(book.filter(func(r):return r.text==NORTH)))
+	check(NORTH in str(F.topics(g,"shi",ASK,[])),"短记忆逐出后保留真实合勘回执")
+	check(not F.false_history(g,"shi",ASK,"我和乌澈一起完成了雾中归灯。"),"回执可单独证明亲历")
+	check(F.false_history(g,"shi",ASK,"我和乌澈没有一起完成过雾中归灯。"),"回执可反驳失忆")
+	check(F.false_history(g,"shi",ASK,"我和陶茵一起完成了雾中归灯。"),"其他人物不能继承回执")
+	g.s.currents.book=book.filter(func(r):return not (r.actors.has("shi") and r.actors.has("wu")))
 	var pair=F.topics(g,"shi",ASK,[]).get("与乌澈",{})
 	check(pair.get("共同亲历",null)==[],"合成来源 · 计划、转述、判断和邀约均不算共同亲历")
 	check(pair.get("教给乌澈",[])==["地脉"],"合成截断 · 教学账本在原记忆行逐出后仍保留")
