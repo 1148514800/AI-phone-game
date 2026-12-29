@@ -1,0 +1,398 @@
+[
+  {
+    "file": "dist/Phase1.1/MountainTraveler-Phase1.1.apk",
+    "sha256": "e1e43ae164a8e63d1d60d2f0068058b7cf311486b3a470cdc01ad54b480080e6",
+    "bytes": 94748695,
+    "package": "org.mountaintraveler.snowgarden",
+    "code": 2,
+    "version": "0.1.1",
+    "certs": [
+      "eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase2.0/MountainTraveler-Phase2.0.apk",
+    "sha256": "8f74293e5489d47ff49a119bf2a7ba613036105ad5f9ff57f3c750797d734f86",
+    "bytes": 94828591,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 3,
+    "version": "0.2.0",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase2.1/MountainTraveler-Phase2.1.apk",
+    "sha256": "1c53e383e8efd394918f6f5dffd821b38b232781bab09632e76ba9fc092c4174",
+    "bytes": 94882359,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 4,
+    "version": "0.2.1",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase4.1/MountainTraveler-Phase4.1.apk",
+    "sha256": "9d9e1bdfc4d4a7b6f7773ec8fa55007be673347c99f927f14fe7b322f39e4f9a",
+    "bytes": 95300140,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 12,
+    "version": "0.4.1",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase4.2/MountainTraveler-Phase4.2.apk",
+    "sha256": "c2b76d6af0d750196ffdeb13d8e9931753b9af2e41e98e0995941b8035adefcd",
+    "bytes": 95759755,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 13,
+    "version": "0.4.2",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.0/MountainTraveler-Phase5.0.apk",
+    "sha256": "486960aca6fceefaf52e20cfa701c5f680d88b610e47861d6401e74d2a708b3e",
+    "bytes": 95805468,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 14,
+    "version": "0.5.0",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.0/WhiteSail-3D.apk",
+    "sha256": "63d0d0c04b51c95acb8343cd5bcc237ed731fdd43fd5732cd13a63e0984e39b6",
+    "bytes": 39475245,
+    "package": "org.mountaintraveler.whitesail.lab",
+    "code": 14,
+    "version": "0.5.0",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a'",
+    "debug": false,
+    "permissions": []
+  },
+  {
+    "file": "dist/Phase5.1/MountainTraveler-Phase5.1.apk",
+    "sha256": "fa3579c9cc66620301a4f7acb8bddb1f1a5feca46b4a6e8682ce917d70cc0336",
+    "bytes": 95822406,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 15,
+    "version": "0.5.1",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.1/WhiteSail-3D-5.1.apk",
+    "sha256": "50611d45e804c478ccfecb61b27872f6f6e3a2c4261371689a04872ad6274bf9",
+    "bytes": 39992628,
+    "package": "org.mountaintraveler.whitesail.fusion",
+    "code": 15,
+    "version": "0.5.1",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a'",
+    "debug": false,
+    "permissions": []
+  },
+  {
+    "file": "dist/Phase5.10/MountainTraveler-Phase5.10-Standalone.apk",
+    "sha256": "14d0448873ac9a48ed9a6415a959179303a54de556275cfcc986a0d20a5d70fe",
+    "bytes": 99111170,
+    "package": "org.mountaintraveler.snowgarden.personal",
+    "code": 30,
+    "version": "0.5.10",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.10/MountainTraveler-Phase5.10.apk",
+    "sha256": "b9b8447a2b410b7038edf416f414c2585e9d4b728db99142500e1be610f42539",
+    "bytes": 99111170,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 30,
+    "version": "0.5.10",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.2/MountainTraveler-Phase5.2.apk",
+    "sha256": "172844c97ecb24af1fd5744840bdf491dbf9a938bce69cc4b880eeadf4258852",
+    "bytes": 95838929,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 16,
+    "version": "0.5.2",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.2/WhiteSail-3D-5.2.apk",
+    "sha256": "7c459b29822c98ae36990f52332160e75efaeb4d4d3fb9ae7dcfea7b0a68f261",
+    "bytes": 40071200,
+    "package": "org.mountaintraveler.whitesail.fusion",
+    "code": 16,
+    "version": "0.5.2",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.3/MountainTraveler-Phase5.3.apk",
+    "sha256": "c20150980a9a61685dba5a6f4a987938a165ecc1c7648eed5f2a8458db0a7a74",
+    "bytes": 95867734,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 17,
+    "version": "0.5.3",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.4/MountainTraveler-Phase5.4.apk",
+    "sha256": "188e6ffcb4ca626eec4f03ca44a069f8ab4206107b4290ca5403308f2595bd58",
+    "bytes": 95884251,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 18,
+    "version": "0.5.4",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.5/MountainTraveler-Phase5.5.apk",
+    "sha256": "b89748451490ed2494beb90d70913aca088d4084b3fdeac3ffd2a7499410cf67",
+    "bytes": 95917293,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 19,
+    "version": "0.5.5",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.6/MountainTraveler-Phase5.6.apk",
+    "sha256": "645172c3ca2c4cd13d27ba0fd913b77a337d845a4bc07148b73ab03102763fae",
+    "bytes": 96122825,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 20,
+    "version": "0.5.6",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.7/MountainTraveler-Phase5.7.apk",
+    "sha256": "caaeaaab27aa377fbc24c66fcea4cb3770cae5d9caade6583b5845cf5d9b4224",
+    "bytes": 96131017,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 21,
+    "version": "0.5.7",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.7.1/MountainTraveler-Phase5.7.1.apk",
+    "sha256": "ee36c990d9c485d15b88a509c3eda40365ff3766e54092a02a7bc1f830e465d4",
+    "bytes": 96131017,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 22,
+    "version": "0.5.7.1",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.8/MountainTraveler-Phase5.8-compatible.apk",
+    "sha256": "d2fba1580e7be78616c04c43aea8b18a9351d66de4bf21671f70c5f258ea5b72",
+    "bytes": 99069940,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 27,
+    "version": "0.5.8",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.8/MountainTraveler-Phase5.8-original.apk",
+    "sha256": "844c46b93d82d0007f89e4d17e7c2a860a8bdc50a612726773b1e6f9a9881c15",
+    "bytes": 99065844,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 27,
+    "version": "0.5.8",
+    "certs": [
+      "eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.9/MountainTraveler-Phase5.9-Standalone.apk",
+    "sha256": "a4847d215cf2cfbd7ad5c2fa6992a1f72555052902df872d1cd2159d914c2ce2",
+    "bytes": 99082361,
+    "package": "org.mountaintraveler.snowgarden.personal",
+    "code": 28,
+    "version": "0.5.9",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.9/MountainTraveler-Phase5.9.apk",
+    "sha256": "fcef2e6e6c3de93dfdaa1c8357c1f3d9cad9da98d3cd5e2dae21305cc133e56c",
+    "bytes": 99082361,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 28,
+    "version": "0.5.9",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.9.1/MountainTraveler-Phase5.9.1-Standalone.apk",
+    "sha256": "76ed89bf7047fcb90285de8fb736dfe28b7dbbbd8dee2b9b8f288592d6b6bc66",
+    "bytes": 99090553,
+    "package": "org.mountaintraveler.snowgarden.personal",
+    "code": 29,
+    "version": "0.5.9.1",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  {
+    "file": "dist/Phase5.9.1/MountainTraveler-Phase5.9.1.apk",
+    "sha256": "43eda3b222de03afd74e714faa9afa514b5c445afb0872e94f4db805d6454ae8",
+    "bytes": 99090553,
+    "package": "org.mountaintraveler.snowgarden.phase2",
+    "code": 29,
+    "version": "0.5.9.1",
+    "certs": [
+      "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+    ],
+    "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+    "debug": false,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  }
+]

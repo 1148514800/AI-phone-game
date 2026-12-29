@@ -1,0 +1,479 @@
+{
+  "A": {
+    "cases": 126,
+    "audits": 126,
+    "relapses": 3,
+    "repairs": 2,
+    "participations": {
+      "shi": 27,
+      "mi": 19,
+      "xia": 29,
+      "yan": 12,
+      "wu": 24,
+      "xiu": 10,
+      "wan": 8,
+      "tao": 20,
+      "lian": 9
+    },
+    "relapses_by_site": {
+      "wake": 1,
+      "echo": 2
+    },
+    "max_ore": 5,
+    "max_single_bag": 13,
+    "max_seconds_unchanged": 50,
+    "hours": {
+      "2": {
+        "skills": 49,
+        "mastered": 8,
+        "expert": 2,
+        "proofs": 53,
+        "lessons": 3,
+        "activations": 40,
+        "ore": 2,
+        "used": 7,
+        "wallet": 36,
+        "largest_share": 0.222,
+        "salt": 0,
+        "bytes": 43839,
+        "heap": 44182435,
+        "wealth": 2622,
+        "shells": 2416
+      },
+      "4": {
+        "skills": 49,
+        "mastered": 12,
+        "expert": 5,
+        "proofs": 144,
+        "lessons": 5,
+        "activations": 117,
+        "ore": 3,
+        "used": 13,
+        "wallet": 36,
+        "largest_share": 0.25,
+        "salt": 16,
+        "bytes": 44541,
+        "heap": 44226867,
+        "wealth": 2622,
+        "shells": 2416
+      },
+      "6": {
+        "skills": 49,
+        "mastered": 17,
+        "expert": 10,
+        "proofs": 231,
+        "lessons": 6,
+        "activations": 191,
+        "ore": 1,
+        "used": 21,
+        "wallet": 36,
+        "largest_share": 0.25,
+        "salt": 4,
+        "bytes": 44448,
+        "heap": 44233323,
+        "wealth": 2622,
+        "shells": 2416
+      },
+      "8": {
+        "skills": 49,
+        "mastered": 18,
+        "expert": 13,
+        "proofs": 311,
+        "lessons": 7,
+        "activations": 265,
+        "ore": 2,
+        "used": 31,
+        "wallet": 36,
+        "largest_share": 0.25,
+        "salt": 14,
+        "bytes": 44751,
+        "heap": 44214531,
+        "wealth": 2622,
+        "shells": 2416
+      }
+    },
+    "seed": "575057505750575057505750",
+    "final_habit": {
+      "lian": "aid",
+      "mi": "weave",
+      "shi": "weave",
+      "tao": "weave",
+      "wan": "aid",
+      "wu": "weave",
+      "xia": "weave",
+      "xiu": "aid",
+      "yan": "aid"
+    },
+    "samples_by_habit": {
+      "scout": 89,
+      "unset": 3,
+      "aid": 372,
+      "weave": 352,
+      "guard": 48
+    },
+    "per_person": {
+      "lian": {
+        "scout": 21,
+        "aid": 75
+      },
+      "mi": {
+        "scout": 7,
+        "aid": 6,
+        "weave": 76,
+        "guard": 7
+      },
+      "shi": {
+        "scout": 12,
+        "aid": 1,
+        "weave": 82,
+        "guard": 1
+      },
+      "tao": {
+        "unset": 1,
+        "scout": 20,
+        "guard": 6,
+        "weave": 67,
+        "aid": 2
+      },
+      "wan": {
+        "aid": 96
+      },
+      "wu": {
+        "unset": 1,
+        "scout": 17,
+        "guard": 12,
+        "aid": 2,
+        "weave": 64
+      },
+      "xia": {
+        "unset": 1,
+        "scout": 11,
+        "aid": 8,
+        "weave": 54,
+        "guard": 22
+      },
+      "xiu": {
+        "scout": 1,
+        "aid": 95
+      },
+      "yan": {
+        "aid": 87,
+        "weave": 9
+      }
+    }
+  },
+  "B": {
+    "cases": 127,
+    "audits": 127,
+    "relapses": 0,
+    "repairs": 0,
+    "participations": {
+      "tao": 25,
+      "wu": 25,
+      "xiu": 10,
+      "wan": 7,
+      "xia": 30,
+      "lian": 9,
+      "mi": 22,
+      "yan": 9,
+      "shi": 19
+    },
+    "relapses_by_site": {},
+    "max_ore": 11,
+    "max_single_bag": 12,
+    "max_seconds_unchanged": 45,
+    "hours": {
+      "2": {
+        "skills": 49,
+        "mastered": 11,
+        "expert": 3,
+        "proofs": 61,
+        "lessons": 1,
+        "activations": 41,
+        "ore": 5,
+        "used": 10,
+        "wallet": 36,
+        "largest_share": 0.25,
+        "salt": 0,
+        "bytes": 44091,
+        "heap": 44153639,
+        "wealth": 2622,
+        "shells": 2416
+      },
+      "4": {
+        "skills": 49,
+        "mastered": 14,
+        "expert": 10,
+        "proofs": 150,
+        "lessons": 2,
+        "activations": 118,
+        "ore": 6,
+        "used": 24,
+        "wallet": 36,
+        "largest_share": 0.25,
+        "salt": 0,
+        "bytes": 44745,
+        "heap": 44210607,
+        "wealth": 2622,
+        "shells": 2416
+      },
+      "6": {
+        "skills": 49,
+        "mastered": 15,
+        "expert": 11,
+        "proofs": 230,
+        "lessons": 4,
+        "activations": 192,
+        "ore": 8,
+        "used": 38,
+        "wallet": 36,
+        "largest_share": 0.25,
+        "salt": 8,
+        "bytes": 44923,
+        "heap": 44215127,
+        "wealth": 2622,
+        "shells": 2416
+      },
+      "8": {
+        "skills": 49,
+        "mastered": 16,
+        "expert": 13,
+        "proofs": 304,
+        "lessons": 6,
+        "activations": 262,
+        "ore": 5,
+        "used": 54,
+        "wallet": 36,
+        "largest_share": 0.25,
+        "salt": 2,
+        "bytes": 44454,
+        "heap": 44229311,
+        "wealth": 2622,
+        "shells": 2416
+      }
+    },
+    "seed": "285627566111048206684775",
+    "final_habit": {
+      "lian": "aid",
+      "mi": "weave",
+      "shi": "weave",
+      "tao": "weave",
+      "wan": "aid",
+      "wu": "aid",
+      "xia": "weave",
+      "xiu": "aid",
+      "yan": "aid"
+    },
+    "samples_by_habit": {
+      "scout": 89,
+      "unset": 4,
+      "aid": 347,
+      "weave": 413,
+      "guard": 11
+    },
+    "per_person": {
+      "lian": {
+        "scout": 40,
+        "aid": 56
+      },
+      "mi": {
+        "unset": 3,
+        "scout": 7,
+        "weave": 82,
+        "guard": 4
+      },
+      "shi": {
+        "scout": 10,
+        "guard": 1,
+        "weave": 85
+      },
+      "tao": {
+        "scout": 6,
+        "weave": 88,
+        "aid": 1,
+        "guard": 1
+      },
+      "wan": {
+        "aid": 96
+      },
+      "wu": {
+        "scout": 17,
+        "weave": 76,
+        "aid": 3
+      },
+      "xia": {
+        "unset": 1,
+        "scout": 9,
+        "weave": 81,
+        "guard": 5
+      },
+      "xiu": {
+        "aid": 96
+      },
+      "yan": {
+        "aid": 95,
+        "weave": 1
+      }
+    }
+  },
+  "C": {
+    "cases": 126,
+    "audits": 126,
+    "relapses": 2,
+    "repairs": 2,
+    "participations": {
+      "lian": 4,
+      "mi": 27,
+      "shi": 26,
+      "wu": 16,
+      "xia": 31,
+      "tao": 29,
+      "wan": 7,
+      "yan": 12,
+      "xiu": 14
+    },
+    "relapses_by_site": {
+      "echo": 2
+    },
+    "max_ore": 7,
+    "max_single_bag": 9,
+    "max_seconds_unchanged": 60,
+    "hours": {
+      "2": {
+        "skills": 49,
+        "mastered": 7,
+        "expert": 4,
+        "proofs": 55,
+        "lessons": 3,
+        "activations": 37,
+        "ore": 1,
+        "used": 6,
+        "wallet": 36,
+        "largest_share": 0.222,
+        "salt": 6,
+        "bytes": 43954,
+        "heap": 44192587,
+        "wealth": 2622,
+        "shells": 2416
+      },
+      "4": {
+        "skills": 49,
+        "mastered": 10,
+        "expert": 6,
+        "proofs": 136,
+        "lessons": 7,
+        "activations": 112,
+        "ore": 4,
+        "used": 13,
+        "wallet": 36,
+        "largest_share": 0.222,
+        "salt": 0,
+        "bytes": 44223,
+        "heap": 44215267,
+        "wealth": 2622,
+        "shells": 2416
+      },
+      "6": {
+        "skills": 49,
+        "mastered": 16,
+        "expert": 9,
+        "proofs": 223,
+        "lessons": 9,
+        "activations": 186,
+        "ore": 7,
+        "used": 22,
+        "wallet": 36,
+        "largest_share": 0.222,
+        "salt": 5,
+        "bytes": 44648,
+        "heap": 44243283,
+        "wealth": 2622,
+        "shells": 2416
+      },
+      "8": {
+        "skills": 49,
+        "mastered": 17,
+        "expert": 9,
+        "proofs": 299,
+        "lessons": 10,
+        "activations": 259,
+        "ore": 5,
+        "used": 30,
+        "wallet": 36,
+        "largest_share": 0.222,
+        "salt": 1,
+        "bytes": 45434,
+        "heap": 44245251,
+        "wealth": 2622,
+        "shells": 2416
+      }
+    },
+    "seed": "555988177132513295703042",
+    "final_habit": {
+      "lian": "aid",
+      "mi": "weave",
+      "shi": "weave",
+      "tao": "weave",
+      "wan": "aid",
+      "wu": "weave",
+      "xia": "weave",
+      "xiu": "aid",
+      "yan": "aid"
+    },
+    "samples_by_habit": {
+      "scout": 48,
+      "unset": 5,
+      "guard": 35,
+      "aid": 471,
+      "weave": 305
+    },
+    "per_person": {
+      "lian": {
+        "scout": 7,
+        "aid": 89
+      },
+      "mi": {
+        "unset": 1,
+        "scout": 5,
+        "aid": 3,
+        "weave": 87
+      },
+      "shi": {
+        "guard": 10,
+        "scout": 6,
+        "aid": 1,
+        "weave": 79
+      },
+      "tao": {
+        "unset": 2,
+        "scout": 15,
+        "aid": 35,
+        "weave": 39,
+        "guard": 5
+      },
+      "wan": {
+        "aid": 96
+      },
+      "wu": {
+        "unset": 1,
+        "scout": 4,
+        "aid": 52,
+        "guard": 20,
+        "weave": 19
+      },
+      "xia": {
+        "unset": 1,
+        "scout": 10,
+        "weave": 81,
+        "aid": 4
+      },
+      "xiu": {
+        "aid": 95,
+        "scout": 1
+      },
+      "yan": {
+        "aid": 96
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+org.mountaintraveler.snowgarden.personal
+    versionCode=27 minSdk=24 targetSdk=35
+    versionName=0.5.8
+    firstInstallTime=2026-12-29 00:03:04
+    lastUpdateTime=2026-12-29 00:03:04
+3fea6c72b8c2509104a1fefe2f4d7146be6bc37307f922a1bc64f21c6eab8f6f
+Performing Streamed Install
+adb: failed to install dist/Phase5.10/MountainTraveler-Phase5.10-Standalone.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package org.mountaintraveler.snowgarden.personal signatures do not match previously installed version; ignoring!]
+
+org.mountaintraveler.snowgarden.personal
+    versionCode=27 minSdk=24 targetSdk=35
+    versionName=0.5.8
+    firstInstallTime=2026-12-29 00:03:04
+    lastUpdateTime=2026-12-29 00:03:04
+3fea6c72b8c2509104a1fefe2f4d7146be6bc37307f922a1bc64f21c6eab8f6f
+org.mountaintraveler.snowgarden.phase2
+    versionCode=27 minSdk=24 targetSdk=35
+    versionName=0.5.8
+    firstInstallTime=2026-12-29 00:02:18
+    lastUpdateTime=2026-12-29 00:02:18
+844c46b93d82d0007f89e4d17e7c2a860a8bdc50a612726773b1e6f9a9881c15
+Performing Streamed Install
+adb: failed to install dist/Phase5.10/MountainTraveler-Phase5.10.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package org.mountaintraveler.snowgarden.phase2 signatures do not match previously installed version; ignoring!]
+
+org.mountaintraveler.snowgarden.phase2
+    versionCode=27 minSdk=24 targetSdk=35
+    versionName=0.5.8
+    firstInstallTime=2026-12-29 00:02:18
+    lastUpdateTime=2026-12-29 00:02:18
+844c46b93d82d0007f89e4d17e7c2a860a8bdc50a612726773b1e6f9a9881c15

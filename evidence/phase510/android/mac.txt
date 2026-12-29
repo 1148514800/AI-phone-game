@@ -1,0 +1,42 @@
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Status: ok
+LaunchState: COLD
+Activity: org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp
+TotalTime: 1576
+WaitTime: 1577
+Complete
+org.mountaintraveler.snowgarden.personal
+    versionCode=29 minSdk=24 targetSdk=35
+    versionName=0.5.9.1
+    firstInstallTime=2026-12-28 23:23:22
+    lastUpdateTime=2026-12-29 08:39:48
+76ed89bf7047fcb90285de8fb736dfe28b7dbbbd8dee2b9b8f288592d6b6bc66
+Performing Streamed Install
+Success
+org.mountaintraveler.snowgarden.personal
+    versionCode=30 minSdk=24 targetSdk=35
+    versionName=0.5.10
+    firstInstallTime=2026-12-28 23:23:22
+    lastUpdateTime=2026-12-29 13:50:04
+14d0448873ac9a48ed9a6415a959179303a54de556275cfcc986a0d20a5d70fe
+org.mountaintraveler.snowgarden.phase2
+    versionCode=29 minSdk=24 targetSdk=35
+    versionName=0.5.9.1
+    firstInstallTime=2026-12-28 23:29:12
+    lastUpdateTime=2026-12-29 08:39:49
+43eda3b222de03afd74e714faa9afa514b5c445afb0872e94f4db805d6454ae8
+Performing Streamed Install
+Success
+org.mountaintraveler.snowgarden.phase2
+    versionCode=30 minSdk=24 targetSdk=35
+    versionName=0.5.10
+    firstInstallTime=2026-12-28 23:29:12
+    lastUpdateTime=2026-12-29 13:50:05
+b9b8447a2b410b7038edf416f414c2585e9d4b728db99142500e1be610f42539
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Status: ok
+LaunchState: COLD
+Activity: org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp
+TotalTime: 1216
+WaitTime: 1218
+Complete

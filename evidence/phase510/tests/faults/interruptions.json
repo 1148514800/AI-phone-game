@@ -1,0 +1,304 @@
+{
+  "test_sha256": "77ed806a6018de383d5f56a413fab65112236686d1f3448855a253051002b7f5",
+  "vault_sha256": "d8b3b40428ccc09e2ee267bc61c1c98f4c4347e15911415997f3f74e58c64c8d",
+  "vault_unchanged_from_base": false,
+  "method": "Local headless Godot. Force-stop only the launched engine PID. Quota is injected on a copy at the pending file handle (8 or 4096 bytes), not a physically full volume. Partial writes flush before kill. All restarts use uninstrumented game code. No power-loss or fsync claim.",
+  "results": {
+    "partial": {
+      "forced_process_exit": true,
+      "published_before_restart": 1,
+      "pending_bytes": 4096,
+      "pending_digest_ok": false,
+      "restart": [
+        "expected generation and recovery status",
+        "previous generation intact",
+        "retry publishes two generations",
+        "exactly one payment",
+        "both replays rejected",
+        "restart rejects replay"
+      ]
+    },
+    "staged": {
+      "forced_process_exit": true,
+      "published_before_restart": 1,
+      "pending_bytes": 6081,
+      "pending_digest_ok": true,
+      "restart": [
+        "expected generation and recovery status",
+        "previous generation intact",
+        "retry publishes two generations",
+        "exactly one payment",
+        "both replays rejected",
+        "restart rejects replay"
+      ]
+    },
+    "first": {
+      "forced_process_exit": true,
+      "published_before_restart": 2,
+      "restart": [
+        "expected generation and recovery status",
+        "exactly one payment",
+        "both replays rejected",
+        "restart rejects replay"
+      ]
+    },
+    "acknowledged": {
+      "forced_process_exit": true,
+      "published_before_restart": 3,
+      "restart": [
+        "expected generation and recovery status",
+        "exactly one payment",
+        "both replays rejected",
+        "restart rejects replay"
+      ]
+    },
+    "header": {
+      "checks": [
+        "failed write visible",
+        "whole transaction rolled back",
+        "disk unchanged"
+      ],
+      "published_before_restart": 1,
+      "pending_bytes": 8,
+      "pending_digest_ok": false,
+      "restart": [
+        "expected generation and recovery status",
+        "previous generation intact",
+        "retry publishes two generations",
+        "exactly one payment",
+        "both replays rejected",
+        "restart rejects replay"
+      ]
+    },
+    "body": {
+      "checks": [
+        "failed write visible",
+        "whole transaction rolled back",
+        "disk unchanged"
+      ],
+      "published_before_restart": 1,
+      "pending_bytes": 4096,
+      "pending_digest_ok": false,
+      "restart": [
+        "expected generation and recovery status",
+        "previous generation intact",
+        "retry publishes two generations",
+        "exactly one payment",
+        "both replays rejected",
+        "restart rejects replay"
+      ]
+    },
+    "silent_short": {
+      "checks": [
+        "failed write visible",
+        "whole transaction rolled back",
+        "disk unchanged"
+      ],
+      "published_before_restart": 1,
+      "pending_bytes": 4096,
+      "pending_digest_ok": false,
+      "restart": [
+        "expected generation and recovery status",
+        "previous generation intact",
+        "retry publishes two generations",
+        "exactly one payment",
+        "both replays rejected",
+        "restart rejects replay"
+      ]
+    },
+    "second_copy": {
+      "checks": [
+        "failed write visible",
+        "acknowledged first copy remains committed"
+      ],
+      "published_before_restart": 2,
+      "pending_bytes": 4096,
+      "pending_digest_ok": false,
+      "restart": [
+        "expected generation and recovery status",
+        "exactly one payment",
+        "both replays rejected",
+        "restart rejects replay"
+      ]
+    },
+    "checksum_recovery": {
+      "checks": [
+        "expected generation and recovery status",
+        "exactly one payment",
+        "both replays rejected",
+        "restart rejects replay"
+      ]
+    },
+    "all_damaged": {
+      "checks": [
+        "no overwrite when every generation is damaged"
+      ]
+    },
+    "scheduler": {
+      "checks": [
+        "initial manual generation",
+        "239 notifications coalesced",
+        "continuous activity cannot postpone four-second deadline",
+        "urgent wins over queued activity",
+        "immediate party transaction",
+        "covered changes not written twice",
+        "quiet ten-second checkpoint",
+        "I/O error keeps request pending",
+        "failed checkpoint backoff",
+        "retry after storage recovers",
+        "urgent event bypasses backoff",
+        "five-generation rotation",
+        "invalid semantic state refused"
+      ]
+    },
+    "freight": {
+      "checks": [
+        "single freight reservation",
+        "pickup checkpoint",
+        "failed delivery rolls back cargo and balances",
+        "delivery pays once",
+        "delivery cannot be reclaimed after restart",
+        "closed ledger, one receipt"
+      ]
+    },
+    "schema1": {
+      "checks": [
+        "generated legacy fixture",
+        "historical load without fallback",
+        "retained world",
+        "retained clock",
+        "retained trust",
+        "retained rank",
+        "retained pack",
+        "retained desk",
+        "retained xia_pack",
+        "retained sample",
+        "retained paid",
+        "retained done",
+        "retained food",
+        "all learned skills and historical tide unlock",
+        "legacy hint and initial spell",
+        "migrated roundtrip",
+        "restored histories",
+        "restored accounts"
+      ],
+      "migration_sha256": "b812a6d00080cb77a402a560f7796e2d0870c437009c1a0d1657c86bfb792154",
+      "same_as_base": true
+    },
+    "schema2": {
+      "checks": [
+        "generated legacy fixture",
+        "historical load without fallback",
+        "retained world",
+        "retained clock",
+        "retained trust",
+        "retained rank",
+        "retained pack",
+        "retained desk",
+        "retained xia_pack",
+        "retained sample",
+        "retained paid",
+        "retained done",
+        "retained food",
+        "all learned skills and historical tide unlock",
+        "migrated roundtrip",
+        "restored histories",
+        "restored accounts"
+      ],
+      "migration_sha256": "5f73b689e09f724c6e13d2ee7ab083f2e2fd57fcc88ebee7543300292960f0a4",
+      "same_as_base": true
+    },
+    "legacy50.sav": {
+      "checks": [
+        "historical load without fallback",
+        "retained world",
+        "retained clock",
+        "retained trust",
+        "retained rank",
+        "retained pack",
+        "retained desk",
+        "retained xia_pack",
+        "retained sample",
+        "retained paid",
+        "retained done",
+        "retained food",
+        "all learned skills and historical tide unlock",
+        "migrated roundtrip",
+        "restored histories",
+        "restored accounts"
+      ],
+      "migration_sha256": "49ad3797eac4157172a993b86b2651feb96374fdc2e0f7d1aac2522c35014bda",
+      "same_as_base": true,
+      "fixture_sha256": "45b026c6b23a70aca8943dc6a639a0145d77955867f580c2bc83a5395d5f6674"
+    },
+    "shore51.sav": {
+      "checks": [
+        "historical load without fallback",
+        "retained world",
+        "retained clock",
+        "retained trust",
+        "retained rank",
+        "retained pack",
+        "retained desk",
+        "retained xia_pack",
+        "retained sample",
+        "retained paid",
+        "retained done",
+        "retained food",
+        "all learned skills and historical tide unlock",
+        "migrated roundtrip",
+        "restored histories",
+        "restored accounts"
+      ],
+      "migration_sha256": "13b48aebdd9336524e455d3dc5c956f268fb1937cc05c5d74bab28dec9ce9a2f",
+      "same_as_base": true,
+      "fixture_sha256": "d073fd952242e2ca4bc9898908c9bef95e82a851bcabfdc66c7c0766012b5d2d"
+    },
+    "harbor51.sav": {
+      "checks": [
+        "historical load without fallback",
+        "retained world",
+        "retained clock",
+        "retained trust",
+        "retained rank",
+        "retained pack",
+        "retained desk",
+        "retained xia_pack",
+        "retained sample",
+        "retained paid",
+        "retained done",
+        "retained food",
+        "all learned skills and historical tide unlock",
+        "migrated roundtrip",
+        "restored histories",
+        "restored accounts"
+      ],
+      "migration_sha256": "2dc8c0e0a714d95f80bdf0cb5d6ed7733e4624831469c1b07a5d9c2fcd8f7bfe",
+      "same_as_base": true,
+      "fixture_sha256": "f5cc90c9f16a9acbd90d7278ab1800ebebc89570170c50597a26923c299c6729"
+    },
+    "return53.sav": {
+      "checks": [
+        "historical load without fallback",
+        "retained world",
+        "retained clock",
+        "retained trust",
+        "retained rank",
+        "retained pack",
+        "retained desk",
+        "retained xia_pack",
+        "retained sample",
+        "retained paid",
+        "retained done",
+        "retained food",
+        "all learned skills and historical tide unlock",
+        "migrated roundtrip",
+        "restored histories",
+        "restored accounts"
+      ],
+      "migration_sha256": "cdbcbe13f1cdfc5bf3bc9f3aaf75f335ca07d1ed59ac8b0c8010f223779a8e82",
+      "same_as_base": true,
+      "fixture_sha256": "219ae37e6c92f4e2a947f6b87b2903013f54503a766c4bdf9426ee87e8a519d5"
+    }
+  }
+}

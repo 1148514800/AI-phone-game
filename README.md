@@ -1,4 +1,18 @@
-# 山外旅人 · 术理与异象
+# 山外旅人 · 守路人的印记
+
+Phase 5.10 · Android 横屏 · 2D · `codex/phase-5.10`
+
+[独立版 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/db873695844d007824c8ab00fa5d6af6486c8d0b/MountainTraveler-Phase5.10-Standalone.apk) · [常规版 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/db873695844d007824c8ab00fa5d6af6486c8d0b/MountainTraveler-Phase5.10.apk) · [离线试玩录像](https://raw.githubusercontent.com/godblack3610/AI-phone-game/cd3f914c5524e9329833515d91948311290e5e93/Journey510.mp4) · [开发、体验与验收报告](docs/phase510-report.md)
+
+第一次玩选独立版，点「初次启程」。已有存档请用相同包名和签名覆盖安装。Windows 签名的 5.8 无法直接覆盖，请保留原应用和数据。
+
+交完第一封信，留意三根发光的路柱。可以把守印留给当地，也能借来换一种战法。「寻迹 → 守路印记」可查自己的习惯。伙伴抢先处置异象时，可赶到现场加固。
+
+桌面前台 121 分钟平均 30.00 FPS，P99 为 35.233 毫秒。独立盲玩由智能体完成。本轮未验证真实云端或实体手机。
+
+---
+
+## 历史版 · 5.9.1
 
 Phase 5.9.1 · Android 横屏 · 2D · `codex/phase-5.9.1`
 
