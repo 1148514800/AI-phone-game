@@ -481,6 +481,7 @@ func request_plan(id,g,message="",kind="plan"):
 	if data.status.has("conversation"):
 		var origin=origin_label()
 		data.status.conversation=data.status.conversation.filter(func(row):return row.get("来源","")==origin)
+	preload("res://voice511.gd").describe(g,id,data,kind)
 	if data.options.has("talk")!=(kind=="chat"): return false
 	if g.s.has("sea") and (g.council.important(g,id) or (kind=="chat" and g.s.sea.headline!="" and ("海" in message or "船" in message or "盐" in message))):
 		data.status["潮绫传闻"]=g.s.sea.headline.left(52)

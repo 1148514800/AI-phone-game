@@ -64,11 +64,16 @@ func terms(g,d,offer,split):
 # offer. The speaker cannot make a binding claim through the free-text channel.
 func spoken(g,id,choice,_say):
 	var d=g.s.saga.dialog
+	if choice=="decline" and preload("res://voice511.gd").reason(_say)!="": return _say
 	if choice=="decline": return "这趟我不跟"+g.guild.tag(d.b if id==d.a else d.a)+"结伴，条件作罢。"
-	if choice=="agree": return "同意！"+terms(g,d,d.offer,d.split)
-	if choice=="counter":
-		return "改成"+terms(g,d,d.offer,"equal" if d.split=="lead" else "lead")+"？"
-	return "提议"+terms(g,d,choice,"lead" if choice=="claim" else "equal")+"？"
+	var offer="提议"+terms(g,d,choice,"lead" if choice=="claim" else "equal")+"？"
+	if choice=="agree": offer="同意！"+terms(g,d,d.offer,d.split)
+	if choice=="counter": offer="改成"+terms(g,d,d.offer,"equal" if d.split=="lead" else "lead")+"？"
+	# Keep only a short subjective motive, never model-supplied deal terms.
+	var idea=_say.get_slice("。",0)
+	if idea.length() in range(4,23) and RegEx.create_from_string("^我(担心|怕|想先|在意|看重|更在意|更看重|盼着)").search(idea) and not RegEx.create_from_string("[0-9一二三四五六七八九十两份铢钱付给教分粮买卖换队已过撤拒不]|答应|成交|记得|同意|承诺|分成").search(idea):
+		return offer+"　"+idea+"。"
+	return offer
 
 func options(g,id):
 	if id=="" or id!=g.tales.speaker(g): return {}

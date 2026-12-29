@@ -1,6 +1,7 @@
 extends RefCounted
 # A road keeper can lend a counterweight to one traveller OR run the local works.
-# No seeded rolls, navigation pins, or extra items. Only the last six deeds matter.
+# No seeded rolls, navigation pins, or extra items. See expertise511 for long-term evidence.
+const Craft=preload("res://expertise511.gd")
 const R=preload("res://registry.gd")
 const POST={"dew":Vector2(39,97),"echo":Vector2(100,89),"wake":Vector2(166,110)}
 const NAME={"dew":"分水鹿","echo":"听风梭","wake":"迎潮舟"}
@@ -28,7 +29,7 @@ const VOICE={
 	"yan":"谨慎好问，爱找反例，区分文字记载、传闻和亲眼所见。",
 	"wan":"温和有主意，会替落单的人想一想，也敢拒绝勉强的约定。"}
 const TRAIN={"scout":"辨迹","guard":"折锋","weave":"续咏","aid":"同袍"}
-const EFFECT={"scout":"循迹处置能加强复查，护送引火多十八秒","guard":"三段剑收招可震落近身飞刺","weave":"术理共鸣后，下一次施法更快就绪","aid":"合勘成习，三段剑同时护住身边的同伴"}
+const EFFECT={"scout":"循迹处置能加强复查，护送引火多十八秒","guard":"三段剑收招可震落近身飞刺","weave":"术理共鸣后，下一次施法更快就绪","aid":"三段剑同时护住身边的同伴"}
 const GIFT={"dew":"guard","echo":"weave","wake":"aid"}
 var error=""
 var failed=0
@@ -38,7 +39,7 @@ func setup(c):
 	error=""
 	failed=0
 
-static func valid(c):
+static func valid(c,now=INF):
 	var stones=c.get("stones",{})
 	var habits=c.get("habits",{})
 	if not stones is Dictionary or not habits is Dictionary: return false
@@ -52,14 +53,30 @@ static func valid(c):
 		if id not in R.OWNERS or not habits[id] is Array or habits[id].size()>6: return false
 		for act in habits[id]:
 			if act not in TRAIN: return false
-	return true
+	return Craft.valid(c,now)
+
+static func specialty(s,id):
+	return s.currents.get("expertise",{}).get(id,{}).get("best","")
+
+static func trained(s,id,key):
+	return Craft.trained(s,id,key)
+
+static func proof(s,id):
+	var best=specialty(s,id)
+	return TRAIN[best]+" · "+Craft.facts(s,id,best) if best!="" else ""
 
 static func style(s,id):
 	var c=s.currents
 	if id=="player":
 		for k in c.get("stones",{}):
 			if c.stones[k]=="carry": return GIFT[k]
-	var h=c.get("habits",{}).get(id,[])
+		var picked=c.get("expertise",{}).get(id,{}).get("pick","")
+		if picked!="": return picked
+	var best=specialty(s,id)
+	return best if best!="" else habit(s,id)
+
+static func habit(s,id):
+	var h=s.currents.get("habits",{}).get(id,[])
 	if h.size()<2: return ""
 	var best=""
 	var n=1
@@ -69,26 +86,41 @@ static func style(s,id):
 			n=h.count(key)
 	return best
 
-static func record(g,id,key):
-	var c=g.s.currents
-	if not c.has("habits") or id not in R.OWNERS: return
-	var old=style(g.s,id)
+static func record(g,id,key,deed=""):
+	var s=g.s
+	var c=s.currents
+	if not c.has("habits") or id not in R.OWNERS or key not in TRAIN: return
+	var old=style(s,id) if id=="player" else specialty(s,id)
 	if not c.habits.has(id): c.habits[id]=[]
 	var h=c.habits[id]
 	h.append(key)
 	if h.size()>6: h.pop_front()
-	var now=style(g.s,id)
-	if now!="" and now!=old:
-		if id=="player": g.notice.emit(TRAIN[now]+" · "+EFFECT[now],"collect")
-		else: g.guild.remember(g,id,"discipline","最近练成"+TRAIN[now]+" · "+EFFECT[now])
+	var learned=deed!="" and Craft.add(s,id,key,deed)
+	var now=style(s,id) if id=="player" else specialty(s,id)
+	if id=="player":
+		if learned: g.notice.emit("练成"+TRAIN[key]+" · "+Craft.ADVANTAGE[key],"success")
+		elif now!="" and now!=old: g.notice.emit(TRAIN[now]+" · "+EFFECT[now],"collect")
+	elif now!="" and now!=old:
+		g.guild.remember(g,id,"discipline","凭"+Craft.facts(s,id,now)+"练就"+TRAIN[now])
 	g.world_dirty=true
+
+# Share a page the teacher has actually mastered. It cannot teach a missing
+# spell, grant a cast or complete an untested experiment.
+static func tutor(g,teacher,pupil,k):
+	if teacher==pupil or style(g.s,teacher)!="aid" or not trained(g.s,teacher,"aid"): return
+	for spell in g.currents.lab.PAIR.get(k,[k]):
+		if spell not in g.study.skills(g,pupil) or not g.study.advanced(g,teacher,spell): continue
+		if not g.study.study_hint(g,pupil,spell): continue
+		var note=g.guild.tag(teacher)+"传下"+g.study.NAMES[spell]+"进阶笔记"
+		if pupil=="player": g.notice.emit(note,"collect")
+		else: g.guild.remember(g,pupil,"discipline",note,teacher)
+		g.world_dirty=true
+		return
 
 static func sweep(g,id,a):
 	var s=g.s
-	var companion=g.party.id(g)
-	var ally=g.party.member(g) if id=="player" else s.p if id==companion else null
-	var aiding=style(s,id)=="aid" and ally!=null and ally.hp>0 and a.pos.distance_to(ally.pos)<4 and g.clear(a.pos,ally.pos)
-	record(g,id,"aid" if aiding else "guard")
+	# The swing is a sword habit. Automatic shielding must not train itself.
+	record(g,id,"guard")
 	var active=style(s,id)
 	var reacted=false
 	if active=="guard":
@@ -97,7 +129,9 @@ static func sweep(g,id,a):
 			if p.distance_squared_to(a.pos)<7.84 and g.clear(p,a.pos):
 				s.shots.remove_at(i)
 				reacted=true
-		if reacted: g.combat._effect(s,"vortex59",a.pos,.42,a.look)
+		if reacted:
+			if trained(s,id,"guard"): a.protected_until=maxf(a.get("protected_until",0),s.clock+.55)
+			g.combat._effect(s,"vortex59",a.pos,.42,a.look)
 	elif active=="aid":
 		var peer=g.party.id(g)
 		if peer=="" or not id in ["player",peer]: return
@@ -108,8 +142,8 @@ static func sweep(g,id,a):
 			reacted=true
 	if reacted and g.near(a.pos,10): g.combat._label(g,a,TRAIN[active])
 
-static func resonance(g,id,body):
-	record(g,id,"weave")
+static func resonance(g,id,body,k=""):
+	record(g,id,"weave","duo_"+k if k in POST else "")
 	if style(g.s,id)!="weave": return
 	if id=="player": g.s.spell_cd=maxf(0,g.s.spell_cd-.5)
 	else: body.spell_ready31=maxf(g.s.clock,body.get("spell_ready31",0)-.5)
@@ -126,6 +160,7 @@ static func close_to(g,k):
 	return k in POST and g.s.p.hp>0 and g.in_reach(POST[k],2.25) and not preload("res://first_path.gd").focus(g)
 
 func page(g,k):
+	if k.begins_with("trail_"): return g.currents.relief.page(g,k.trim_prefix("trail_"))
 	var s=g.s
 	var stones=s.currents.stones
 	var act=style(s,"player")
@@ -133,13 +168,25 @@ func page(g,k):
 	var lines=[]
 	var opts=[]
 	if k=="guide":
-		lines.append("最近六次出手、验证、循迹或互助，最常用的会成习。")
-		lines.append("旅人 · "+TRAIN.get(act,"尚在摸索")+"　"+EFFECT.get(act,"至少两次同类经历可成习"))
+		var best=specialty(s,"player")
+		var carrying="carry" in stones.values()
+		if best=="":
+			lines.append("近六次常用成习。两种成果、两次相隔45秒的实践可练成专长。")
+		else:
+			lines.append("专长 · "+proof(s,"player")+"　近习 · "+TRAIN.get(habit(s,"player"),"未定"))
+		var source="借印" if carrying else "身手"
+		lines.append(source+" · "+TRAIN.get(act,"尚在摸索")+"　"+EFFECT.get(act,"两次同类经历可成习"))
+		if trained(s,"player",act): lines.append("精通 · "+Craft.ADVANTAGE[act])
 		if partner!="": lines.append(g.guild.tag(partner)+" · "+TRAIN.get(style(s,partner),"尚在摸索"))
 		for key in POST:
 			lines.append(PLACE[key]+" · "+NAME[key]+"　"+{"carry":"随身","local":"镇守"}.get(stones.get(key,""),"传闻有三道刻印"))
-		return ["守路人的印记",lines,[["回到寻迹","trails56"],["回到旅途","close",1]]]
+		var other=Craft.next_style(s)
+		if other!="": opts.append(["改用"+TRAIN[other],"stone_practice"])
+		opts.append_array([["回到寻迹","trails56"],["回到旅途","close",1]])
+		return ["守路人的印记",lines,opts]
 	lines=[STORY[k]]
+	var tip=g.currents.relief.hint(g,k)
+	if tip!="": lines.append(tip)
 	if k in stones:
 		var loan=stones[k]=="carry"
 		lines.append("驻守 · 当地异象复查强度加一，下一次异象间隔延长。")
@@ -156,6 +203,9 @@ func page(g,k):
 func action(app,id):
 	if not id.begins_with("stone_"): return false
 	var g=app.g
+	if id=="stone_practice" and app.page=="post_guide":
+		Craft.choose(g)
+		return true
 	var k=app.page.trim_prefix("post_")
 	if id=="stone_guide" and (app.page=="trails56" or (app.page.begins_with("post_") and close_to(g,k))):
 		app.show_page("post_guide")

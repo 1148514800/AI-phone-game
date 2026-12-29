@@ -81,7 +81,7 @@ func weave(l,a,body):
 		var dir=Vector2.from_angle(u*3+i*TAU/3)
 		_diamond(l,hand+dir*(radius+3),dir,3.5,1.6,MINT)
 
-func slash(l,a,p):
+func slash(l,a,p,key="hero"):
 	var u=clampf(1-a.swing/0.24,0,1)
 	var side=-1 if a.get("combo",0)==1 else 1
 	var start=a.look.angle()-1.25*side
@@ -96,7 +96,7 @@ func slash(l,a,p):
 		l.draw_arc(p,radius,start,theta,15,tint,3.5)
 		l.draw_arc(p,radius+1,lerpf(start,theta,0.17),theta,13,CORE,1.6)
 	l.draw_set_transform(p+head*(radius-9),theta+PI/2)
-	l.east.icon("blade",Vector2.ZERO,1.42)
+	l.east.icon(key if key in l.g.guild.IDS else "blade",Vector2.ZERO,1.42)
 	l.draw_set_transform(Vector2.ZERO)
 	if not l.low:
 		l.east.glow(p+head*radius,32,tint,0.88)
@@ -340,6 +340,8 @@ func _effect(l,e,t):
 	var p=e.pos*16
 	var v=clampf(e.ttl/e.span,0.01,0.999)
 	var u=1-v
+	if not l.low and e.kind in ["mantle59","vortex59","beacon59"]:
+		preload("res://creatures511.gd").seal(l,p,e.kind,u)
 	match e.kind:
 		"mantle59":
 			for i in 8:

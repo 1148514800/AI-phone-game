@@ -236,7 +236,7 @@ func support(g,id,dt):
 				s.shots.erase(shot)
 				a.cast=0.32
 				a.cd=0.95
-				g.currents.road.record(g,id,"aid")
+				g.currents.road.record(g,id,"aid","screen")
 				if m!=null: _record(g,m,id,"替旅人挡住飞刺")
 				return true
 	if m==null or not g.near(m.pos,7.0): return false

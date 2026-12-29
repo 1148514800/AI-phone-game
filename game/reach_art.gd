@@ -46,7 +46,8 @@ func disc(p,radius,c):
 	land.draw_texture_rect_region(atlas.texture,Rect2(p-v,v*2),tiles.orb,c)
 
 func sprite(key,dst,col,row,c):
-	var region=Rect2(atlas.actors[key].position+Vector2(col,row)*16,Vector2(16,16))
+	var cell=atlas.actors[key].size.x*0.25
+	var region=Rect2(atlas.actors[key].position+Vector2(col,row)*cell,Vector2(cell,cell))
 	land.draw_texture_rect_region(atlas.texture,dst,region,c)
 
 func tile(id,x,y,w,h,p,tint=Color.WHITE,scale=1.0):
@@ -196,7 +197,7 @@ func _coach(p,station):
 	tile("Element",0,1,1,1,p+Vector2(1,-2))
 
 func _npc(p,key,shade):
-	tile(key,0,0,1,1,p-Vector2(0,1+round(sin(t*3))),shade,1.45)
+	icon("host_"+key,p-Vector2(0,1+round(sin(t*3))),1.45,shade)
 
 func _stall(p,inn):
 	var tint=Color("ffbcb0") if inn else Color("79eadf")
@@ -234,6 +235,7 @@ func _gate(p):
 		box(p,x-3,-36,6,2,"efa540")
 
 func _town():
+	preload("res://sunlit511.gd").town(self)
 	for at in LIGHTS:
 		var q=Vector2(at[0],at[1])
 		if land.bounds.has_point(q): _lamp(q*16)
@@ -328,12 +330,13 @@ func _mill(p):
 	if r.flow!="": glow(hub,60,TEAL)
 
 func _grove():
+	preload("res://sunlit511.gd").grove(self)
 	for at in [[85,85],[105,91],[125,85],[112,61],[104,54],[117,55]]:
 		var q=Vector2(at[0],at[1])
-		if land.bounds.has_point(q): tile("Nature",0,5,4,3,q*16,CANOPY)
+		if land.bounds.has_point(q): tile("Nature",0,5,4,3,q*16,Color(CANOPY,0.32+0.68*smoothstep(1.0,3.0,land.camera.distance_to(q))))
 	for at in [[103,96],[90,89],[124,85],[93,80],[114,68],[88,62],[96,57],[105,55],[123,57]]:
 		var q=Vector2(at[0],at[1])
-		if land.bounds.has_point(q): tile("Nature",3,18,3,3,q*16,Color("9ad4bd"),0.65)
+		if land.bounds.has_point(q): tile("Nature",3,18,3,3,q*16,Color(Color("9ad4bd"),0.35+0.65*smoothstep(0.8,2.0,land.camera.distance_to(q))),0.65)
 	if land.camera.y>101: return
 	if not land.low:
 		for at in [[95,92],[88,86],[108,92],[105,92],[96,84],[103,78],[115,78],[120,64],[111,68],[87,62],[99,57],[125,61]]:

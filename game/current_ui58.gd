@@ -9,7 +9,9 @@ static func trails(g,content):
 		content[2].append([text,"current58",1])
 		if not g.wild.offer and (g.s.wild.worn=="" or e.phase=="offer"):
 			content[1][0]=g.guild.tag(e.lead)+"想邀你同行 · 点「同行邀约」" if e.phase=="offer" else e.cause
-	elif c.book: content[2].append(["异象手记","history58"])
+	elif c.book:
+		var active=c.after.keys().any(func(key):return g.currents.relief.active(g,key))
+		content[2].append(["手记 · 有余波" if active else "异象手记","history58"])
 	if g.s.done.has("first_report") or g.s.clock>=205 or c.book: content[2].append(["术理研习","lab59_dew"])
 	if not preload("res://first_path.gd").focus(g): content[2].append(["守路印记","stone_guide"])
 	return content
@@ -56,7 +58,13 @@ static func copy(g):
 			for j in 2: opts.append([w.HAND[k][j],"cur58_"+str(j)])
 	elif here: opts.append(["取引火" if k=="wake" else "取水辨纹" if k=="dew" else "察看痕迹","cur58_scan",1])
 	else: lines.append("先到"+a[0]+"找痕迹。也可以先让别人去。")
-	if lines.size()<5: lines.append(w.SKILL[k]+" · "+w.EFFECT[k])
+	var pressure=w.relief.assessment(g,k,e)
+	if pressure.need>1 and lines.size()<6:
+		var who=w.ready_peer(g,e)
+		var suggestion="辨纹1层起，施术2层起，可加固"
+		if who!="" and w.relief.complements(g,k,"player",who): suggestion=g.guild.tag(who)+"与你互补"
+		lines.append(pressure.cause+" · 复查约需%d层 · "%pressure.need+suggestion)
+	elif lines.size()<5: lines.append(w.SKILL[k]+" · "+w.EFFECT[k])
 	if not here and s.navigation!="current": opts.append(["标出路线","cur58_track",1])
 	if s.navigation=="current" and not here: opts.append(["放下追踪","cur58_unpin"])
 	if not here and c.book: opts.append(["近日见闻","history58"])
@@ -80,6 +88,12 @@ static func draw(land):
 	for k in c.after:
 		var f=c.after[k]
 		var site=w.SITES[k][2+f.v][1]
+		if f.has("need511") and f.until>s.clock and (f.get("side511",false) or w.relief.active(g,k)):
+			var point=w.relief.POINT[k]
+			if land.bounds.grow(5).has_point(point):
+				var relic=g.wild.pos[w.lab.LORE[k]][0]
+				if f.get("side511",false): emblem(land,k,point*16,land.t,true)
+				else: trail(land,k,relic,point,f.won)
 		if f.until>s.clock and not f.won and land.bounds.has_point(site):
 			land.draw_arc(site*16,14+sin(land.t*3),.4,5.1,16,Color("ff9274"),2)
 		if f.until>s.clock and f.won and land.bounds.has_point(site):
@@ -137,3 +151,41 @@ static func emblem(land,k,at,t,calm):
 			for j in 3:
 				var wave=a+Vector2(7*side+sin(2*t+j)*3,3*j)
 				land.draw_line(wave,wave+Vector2(7*side,0),tint,1)
+
+
+# Tiny flecks lead from each old carving to the uncovered side mechanism.
+# No navigation target — follow fish, falling wings or drifting foam.
+static func trail(land,k,relic,point,stable):
+	var t=land.t
+	var direction=relic.direction_to(point)
+	var normal=direction.orthogonal()
+	var tint=Color(HUE[k])
+	var ink=Color("142a38")
+	for i in 5:
+		var phase=fposmod(t*.23+i*.2,1.)
+		var at=(relic.lerp(point,.15+.73*phase)*16+normal*roundf(3*sin(phase*TAU+t*2))).round()
+		var tip=at+direction*3
+		var tail=at-direction*2
+		if k=="dew":
+			land.draw_line(tail,tip,ink,4)
+			land.draw_line(at,tip,tint,2)
+			land.draw_line(tail+normal*2,tail-normal*2,tint,1)
+		elif k=="echo":
+			var flap=normal*(2+roundf(sin(t*5+i)))
+			land.draw_line(tail-flap,tip,ink,3)
+			land.draw_line(tip,tail+flap,ink,3)
+			land.draw_line(tail-flap,tip,tint,1)
+			land.draw_line(tip,tail+flap,tint,1)
+		else:
+			land.draw_circle(at,3,ink)
+			land.draw_circle(at,2,tint)
+			land.draw_circle(at+Vector2(1,-1),1,Color.WHITE)
+	var foot=point*16
+	land.draw_rect(Rect2(foot-Vector2(11,1),Vector2(22,5)),ink)
+	for i in 3:
+		var a=foot+Vector2((i-1)*6,0)
+		var height=5+i*3
+		var lit=stable or i!=1
+		land.draw_rect(Rect2(a-Vector2(3,height+1),Vector2(6,height+2)),ink)
+		land.draw_rect(Rect2(a-Vector2(2,height),Vector2(4,height)),tint if lit else Color("e2765b"))
+		land.draw_rect(Rect2(a-Vector2(1,height),Vector2(2,2)),Color.WHITE)

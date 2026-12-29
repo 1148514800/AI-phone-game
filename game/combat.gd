@@ -303,6 +303,7 @@ func _quake(g,orb,initial):
 		if not _inside(g,orb,m,QUAKE_RADIUS): continue
 		if (initial or not m.thorn) and (not m.elite or boss.open(m)):
 			if m.rush>0 or m.warn>0:
+				g.currents.road.record(g,orb.get("who","player"),"guard","interrupt")
 				_label(g,m,"震断")
 				_effect(g.s,"fault_stop",m.pos,0.33,m.aim)
 			_interrupt(m,0.48)
@@ -503,7 +504,7 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 		var who=_wearer(g,a)
 		if who!="" and (kind=="shot" or n>=17) and s.clock>=a.get("shell_ready",0.0) and g.study.equipped(g,who,"shell"):
 			a.shell_ready=s.clock+10.0
-			g.currents.road.record(g,who,"guard")
+			g.currents.road.record(g,who,"guard","parry")
 			_effect(s,"shell",a.pos,0.55,a.look)
 			_label(g,a,"格挡")
 			return "shell"
@@ -514,6 +515,7 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 	else:
 		if a.get("breed","")=="moth" and a.warn>0 and kind=="gale":
 			_interrupt(a,.85)
+			g.currents.road.record(g,"player" if is_player else caster,"guard","interrupt")
 			_effect(s,"gust",a.pos,.4,a.aim)
 			_label(g,a,"折翼")
 		if a.has("wild"):
@@ -542,6 +544,10 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 	g.fx.append([a.pos,0.45,"-"+str(n)])
 	if a.hp!=0: return
 	if a.has("id"):
+		if a.get("elite",false) or a.has("wild"):
+			g.currents.road.record(g,"player" if is_player else caster,"guard","champion")
+		elif kind in ["melee","finish","ally"] and not a.get("starter",false):
+			g.currents.road.record(g,"player" if is_player else caster,"guard","thorn" if a.get("thorn",false) else "duel")
 		_effect(s,"fall",a.pos,0.41)
 		g.on_kill(a,is_player,caster)
 	elif not is_same(a,s.p):

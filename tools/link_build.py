@@ -50,6 +50,13 @@ def prepare(project, tools, stock):
         settings = settings.replace('package/unique_name="org.mountaintraveler.snowgarden.phase2"',
                                     'package/unique_name="org.mountaintraveler.snowgarden.personal"')
         settings = settings.replace('package/name="山外旅人 2"', 'package/name="山外旅人 直连"')
+    if "--windows-trial" in sys.argv:
+        settings, count = re.subn(r'(?m)^(package/unique_name="org\.mountaintraveler\.snowgarden\.(?:personal|phase2))"$',
+                                  r'\1.windows"', settings)
+        if count != 1:
+            raise ValueError("Trial package must not reuse an existing package")
+        settings = settings.replace('package/name="山外旅人 直连"', 'package/name="山外旅人 直连试游"')
+        settings = settings.replace('package/name="山外旅人 2"', 'package/name="山外旅人 试游"')
     preset.write_text(settings, encoding="utf8")
     print(project)
 

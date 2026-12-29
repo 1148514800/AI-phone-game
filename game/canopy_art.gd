@@ -131,4 +131,25 @@ func prop(l,raw):
 		color=(GROVE if at.x>=80 and at.y<100 else TINT)[n]
 		if at.y<30: color=Color("eaf4ff")
 		elif raw[2].position==Vector2(192,32): color=Color(1,0.87+0.03*n,0.91+0.02*n)
+	# Clip the visual overhang of dense rows at build time. Keep roots and
+	# collision in the original cell, regardless of camera and draw rate.
+	if plant and dst.size.y>=48:
+		var q=Vector2i(at)
+		var centered=l.map.roads.has(q) and l.map.open(at)
+		var side=l.map.roads.has(q+Vector2i.LEFT) or l.map.roads.has(q+Vector2i.RIGHT)
+		for depth in [1,2]:
+			var north=q+Vector2i.UP*depth
+			if centered or side or l.map.roads.has(north) or l.map.roads.has(north+Vector2i.RIGHT) or l.map.roads.has(north+Vector2i.LEFT):
+				# Grow shorter, narrower trees below a path. Scale around
+				# the roots, not the shadow, preserving the crown's shape.
+				if depth==1 and raw[2].position!=Vector2(48,288):
+					var hedge="frost" if q.y<30 else "rose" if raw[2].position in [Vector2(192,32),Vector2(0,288)] else "hedge"
+					tex=texture
+					source=l.east.tiles[hedge]
+					dst=Rect2(at*16-Vector2(11,11 if centered else 9),source.size)
+				else:
+					var ratio=0.39 if depth==1 else 0.75
+					dst.position=(at*16+(dst.position-at*16)*ratio).round()
+					dst.size=(dst.size*ratio).round()
+				break
 	return [at,tex,source,dst,color,plant,home]

@@ -52,6 +52,7 @@ var breeze=AudioStreamPlayer.new()
 var landscape_sound=""
 var muted=false
 var song=""
+var hush=0.0
 var sound_bank={}
 var snapshot_path="user://journey"
 var second=false
@@ -214,7 +215,11 @@ func set_song():
 	# Ease the score behind a nearby hazard instead of starting another loop.
 	var desired=1.0 if g.s.p.hurt>0 or g.s.p.swing>0 or g.s.p.cast>0 else 0.0
 	mix=move_toward(mix,desired,.09 if desired>0 else .009)
-	music.volume_db=(-16 if name_=="trail" else -12)-mix*4
+	# Leave space for a message and for attack cues without restarting loops.
+	var reading=page in ["exchange","conversation","reports","journal"] or page.begins_with("folk_")
+	hush=move_toward(hush,1.0 if reading else 0.0,.035)
+	breeze.volume_db=(-19 if area=="surf" else -21)-mix*5-hush*2
+	music.volume_db=(-16 if name_=="trail" else -12)-mix*4-hush*3
 	if page=="" and not opening.focus(g):
 		var road=g.currents.road
 		if approached!="" and not g.near(road.POST[approached],10): approached=""
@@ -373,6 +378,7 @@ func _process(delta):
 			g.tick(STEP,Vector2.ZERO if watching else move,not watching and attack)
 		trace59[1]+=Time.get_ticks_usec()-mark59
 		land.update_camera()
+	elif page in ["exchange","reports","journal"] or page.begins_with("folk_"):
 		set_song()
 	refresh-=delta
 	if page in ["","overture","title","exchange","network","direct","chat"] or refresh<=0:

@@ -278,11 +278,17 @@ func bake(l,canopy,leaves,roof):
 		if src.get_format()!=Image.FORMAT_RGBA8: src.convert(Image.FORMAT_RGBA8)
 		patches[key]={}
 		for rect in posters[key]: _add(patches[key],rect,src.get_region(Rect2i(rect)))
-	for key in ["hero","xia","shi","mi","wu","tao","boar","thorn"]:
-		var body=l.TEX[key].get_image()
-		if body.get_format()!=Image.FORMAT_RGBA8: body.convert(Image.FORMAT_RGBA8)
-		if key=="hero": _traveler(body)
-		_add(actors,key,body)
+	for key in preload("res://registry.gd").IDS:
+		_add(actors,key,preload("res://cast511.gd").sheet(key))
+	# A shopkeeper's portrait must never duplicate the new named adventurer.
+	for key in ["shi","mi","tao","wu"]:
+		var staff=l.TEX[key].get_image().get_region(Rect2i(0,0,16,16))
+		if staff.get_format()!=Image.FORMAT_RGBA8: staff.convert(Image.FORMAT_RGBA8)
+		_add(sprites,"host_"+key,staff)
+	var body=l.TEX.hero.get_image()
+	if body.get_format()!=Image.FORMAT_RGBA8: body.convert(Image.FORMAT_RGBA8)
+	_traveler(body)
+	_add(actors,"hero",body)
 	# Drop the padding from the temporary 80x96 canopy cells.
 	for key in canopy.regions:
 		_add(canopy.regions,key,canopy.image.get_region(Rect2i(canopy.regions[key])))
@@ -333,6 +339,10 @@ func _init():
 	_sprite("wu",BOW,BRONZE)
 	_sprite("tao",POT,BRONZE)
 	_sprite("xia",BLADE,SLATE)
+	_sprite("xiu",["...0.", "..080", ".0880", "08870", "08770", "0770.", "080..", "0550.", ".03..", ".03..", ".00.."],["19243d","492639","9f3343","df7739","fc8e47","ffbc64","ffe787","66dbc7","fffeca"])
+	_sprite("lian",[".0.","050","040","020","020","040","020","040","020","020","040","040","050","000"],BRONZE)
+	_sprite("yan",[".00000.", "0355540","0344440","0100400","...02..","...04..","...04..","...02..","...04..","...05..","...00.."],BRONZE)
+	_sprite("wan",["..0..",".050.","04540","04140","04140","05150","04340","04540",".040.","..0.."],BRONZE)
 	_sprite("bell",BELL,BRONZE)
 	_sprite("crystal",CRYSTAL,JADE)
 	_sprite("lantern",LAMP,BRONZE)
@@ -367,6 +377,8 @@ func _init():
 	_sprite("spore",["....111....","...12221...","..1231221..",".122222221.",".030333030.","....242.11.","....24.1211","..0.44.0300",".000440024.","00000000000"],["183c43","46cfc0","ccffd5","146f82","589594"])
 	_hearth()
 	_festival()
+	preload("res://sunlit511.gd").install(self)
+	preload("res://creatures511.gd").install(self)
 
 func _sprite(id,rows,palette):
 	_add(sprites,id,_paint(rows,palette))

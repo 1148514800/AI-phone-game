@@ -385,7 +385,7 @@ func overlay():
 		var name_=s.market.team
 		var leader=g.guild.actor(s,name_)
 		avatar(Vector2(safe+35,136+top_pad),game.board.FACES[name_],leader.hp,108 if name_=="shi" else 82 if name_=="xia" else 90,g.guild.tag(name_)+(" · 领路" if s.folk[name_].jobs else " · 同行"),true)
-	else: avatar(Vector2(safe+35,136+top_pad),XIA,s.x.hp,82,"夏芒 · "+(MODES.get(s.mode,"同行") if s.joined else "在外" if s.folk.xia.jobs.size() else "邀约"),true)
+	else: avatar(Vector2(safe+35,136+top_pad),game.board.likeness(g,"xia"),s.x.hp,82,"夏芒 · "+(MODES.get(s.mode,"同行") if s.joined else "在外" if s.folk.xia.jobs.size() else "邀约"),true)
 	var compact=g.enemy(p,7)!=null or s.navigation=="wild" and p.distance_to(g.target()[1])<=9
 	trail_keys(compact)
 	if s.echo.solved:
@@ -558,11 +558,16 @@ func title_screen():
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x*0.56,0),Vector2(size.x*0.56,size.y),Vector2(0,size.y)]),PackedColorArray([shade,Color.TRANSPARENT,Color.TRANSPARENT,shade]))
 	Dawn.motes(self,game.opening.age,true)
 	var at=Vector2(maxf(288,size.x*0.22),center.y-30)
+	for sign_ in [-1,1]:
+		var tip=at+Vector2(sign_*154,-157)
+		draw_line(tip,tip+Vector2(sign_*42,0),GOLD,2)
+		for j in range(3):
+			draw_rect(Rect2(tip+Vector2(sign_*(46+5*j)-2,-2-3*(j%2)),Vector2(4,4+6*(j%2))),GOLD)
 	text(at-Vector2(0,151),"T H E    S N O W    G A R D E N",18,JADE,true,true)
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
-	text(Vector2(size.x-safe-61,size.y-32),"v 5.10",18,PAPER,true,true)
+	text(Vector2(size.x-safe-61,size.y-32),"v 5.11",18,PAPER,true,true)
 	button(at+Vector2(0,151),362,"初次启程  ·  第一封信","intro",true,72)
 	button(at+Vector2(-95,235),174,"跳过引导","begin",false,63)
 	button(at+Vector2(95,235),174,"东行灯河镇","begin_east",false,63)
@@ -606,7 +611,7 @@ func dialog():
 	var title_x=45
 	if id in ["invite","team","roles","pact","chat"]:
 		draw_circle(origin+Vector2(67,52),39,TEAL)
-		draw_texture_rect(XIA,Rect2(origin+Vector2(34,19),Vector2(66,66)),false)
+		draw_texture_rect(game.board.likeness(g,"xia"),Rect2(origin+Vector2(34,19),Vector2(66,66)),false)
 		title_x=129
 	if id.begins_with("folk_"):
 		game.board.portrait(self,id.trim_prefix("folk_"),origin+Vector2(67,52),37)

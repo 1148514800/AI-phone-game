@@ -70,7 +70,10 @@ func willing(g,teacher,student,key):
 
 func taught(g,teacher,student,key):
 	var rel=link(g,student,teacher)
-	if key not in rel.mentor: rel.mentor.append(key)
+	if key not in rel.mentor:
+		rel.mentor.append(key)
+		g.currents.road.record(g,teacher,"aid","teach")
+		g.currents.road.tutor(g,teacher,student,key)
 	log_event(g,g.guild.tag(student)+"向"+g.guild.tag(teacher)+"学会"+g.study.NAMES[key],"现场",teacher)
 
 func can_teach(g,a,b,key):

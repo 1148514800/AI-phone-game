@@ -170,7 +170,7 @@ func research(g,id,k,rank):
 	if book.get(k,0)>=rank: return
 	book[k]=rank
 	w.notes[id]=book
-	g.currents.road.record(g,id,"scout")
+	g.currents.road.record(g,id,"scout","find_"+k)
 	var t=w.trails[k]
 	var msg=g.guild.tag(id)+("发现了"+SITE[k][0] if rank==1 else "核实了"+SITE[k][1]+"的线索")
 	g.guild.remember(g,id,"field56",msg)
@@ -182,6 +182,9 @@ func research(g,id,k,rank):
 		if SKILL[k] in g.study.skills(g,id) and g.study.study_hint(g,id,SKILL[k]):
 			g.guild.remember(g,id,"field56","对照两处痕迹，写下"+g.study.NAMES[SKILL[k]]+"进阶笔记")
 	g.save_next=true
+
+static func pathfinder(s,g,id):
+	return g.currents.road.style(s,id)=="scout" and g.currents.road.trained(s,id,"scout")
 
 func tick(g):
 	var s=g.s
@@ -197,7 +200,9 @@ func tick(g):
 			var rank=w.notes.get(id,{}).get(k,0)
 			if rank>=2: continue
 			var spot=pos[k][rank]
-			if a.pos.distance_squared_to(spot)<=10.24 and g.clear(a.pos,spot): research(g,id,k,rank+1)
+			var dist=a.pos.distance_squared_to(spot)
+			if dist>10.24 and (dist>25 or not pathfinder(s,g,id)): continue
+			if g.clear(a.pos,spot): research(g,id,k,rank+1)
 	if offer and (w.pin!="" or s.clock>offer.until or who!=offer.id or w.trails[offer.k].step!=0):
 		offer={}
 	if FIRST.focus(g) or s.clock<quiet or g.guild.watch!="" or g.radio.active(g): return
@@ -206,7 +211,8 @@ func tick(g):
 		if t.step==5: continue
 		var point=aim(g,k)[1]
 		var tag=k+str(t.step)+who
-		if tag in flagged or not g.near(point,6.5): continue
+		if tag in flagged or not g.near(point,10): continue
+		if not g.near(point,6.5) and not pathfinder(s,g,"player"): continue
 		if who!="" and g.guild.actor(s,who).pos.distance_to(point)<8 and g.clear(g.guild.actor(s,who).pos,point):
 			var knows=w.notes.get(who,{}).get(k,0)>0
 			var intro="小心，" if t.step==3 else "我见过这道纹，" if knows else "想查查这里。"
@@ -358,6 +364,7 @@ func action(app,id):
 		g.guild.remember(g,who,"field56","替旅人解开"+SITE[k][t.step]+"的机关","player",1)
 	var msg=""
 	if op=="trace":
+		g.currents.road.record(g,"player","scout","find_"+k)
 		offer={}
 		var pact=g.Social.page(g,"guide56/"+k)
 		if pact and pact.state=="pledged" and s.clock<pact.until and who!="" and who==pact.ids[0] and g.guild.actor(s,who).pos.distance_to(target)<5:
@@ -387,6 +394,8 @@ func action(app,id):
 			w.worn=k
 			if op=="share":
 				t.shared=who
+				g.currents.road.record(g,"player","aid","share")
+				g.currents.road.record(g,who,"aid","share")
 				var learned=g.study.study_hint(g,who,SKILL[k])
 				g.guild.remember(g,who,"field56","和旅人共研"+TITLE[k]+("，抄下术理" if learned else "，校对已有术理"),"player",1)
 				g.Social.credit(g,who,"research")

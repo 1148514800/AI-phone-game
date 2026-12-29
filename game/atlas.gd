@@ -411,7 +411,10 @@ func choose(ui,r,key,words,selected,button):
 
 func hint(g,k):
 	if k=="current": return g.s.currents.open.cause
-	if k=="person" and last_walk>2: return g.guild.tag(g.s.market.track)+" · "+g.guild.state(g,g.s.market.track)
+	if k=="person" and last_walk>2:
+		var id=g.s.market.track
+		var next=preload("res://voice511.gd").itinerary(g,id)
+		return g.guild.tag(id)+" · "+(next if next!="" else g.guild.state(g,id))
 	if k=="wild": return g.wild.hint(g,g.s.wild.pin)
 	if path.is_empty(): return "通路已变，先寻找附近的安全落脚点"
 	if last_walk<=2:

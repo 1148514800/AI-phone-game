@@ -575,7 +575,7 @@ func run_job(g,id,dt):
 		g.supply.consume_herbs(g,2,"mixed")
 		market.medicine+=2
 		f.xp+=1
-		g.currents.road.record(g,id,"aid")
+		g.currents.road.record(g,id,"aid","medicine")
 		remember(g,id,"remedy","把两株药草制成了两份疗伤药")
 	elif job=="sleep":
 		if f.mission in Inquiry.TRIPS:

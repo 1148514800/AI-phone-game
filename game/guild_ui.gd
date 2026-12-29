@@ -1,5 +1,5 @@
 extends RefCounted
-const BASE_FACES={"shi":preload("res://actors/shi_face.png"),"mi":preload("res://actors/mi_face.png"),"wu":preload("res://actors/wu_face.png"),"tao":preload("res://actors/tao_face.png"),"xia":preload("res://actors/xia_face.png")}
+var expressions={}
 var ACCENT={}
 var FACES={}
 var stories=preload("res://story_ui55.gd").new()
@@ -9,8 +9,8 @@ const Registry=preload("res://registry.gd")
 func _init():
 	for id in Registry.IDS:
 		ACCENT[id]=Color(Registry.COLOR[id])
-		var n=Registry.ISLAND.find(id)
-		FACES[id]=preload("res://island_faces.gd").make(n) if n>=0 else BASE_FACES[Registry.FACE[id]]
+		expressions[id]=preload("res://cast511.gd").portraits(id)
+		FACES[id]=expressions[id][0]
 
 func page_ids():
 	return Registry.IDS.slice(roster_page*5,roster_page*5+5)
@@ -202,9 +202,15 @@ func overlay(ui):
 		ui.box(Rect2(o-Vector2(w/2,22),Vector2(w,44)),ui.PANEL,17)
 		ui.text(o,b.spoken,20,ui.JADE,true,false,w-26)
 
+func likeness(g,id):
+	var a=g.guild.actor(g.s,id)
+	var concerned=a.hp<=32 or a.hurt>0
+	var close=preload("res://memory575.gd").trust(g.s,id)>=3
+	return expressions[id][2 if concerned else 1 if close else 0]
+
 func portrait(ui,id,pos,r):
 	ui.box(Rect2(pos-Vector2.ONE*(r+2),Vector2.ONE*(2*r+4)),Color("101c23"),8,ACCENT[id],1.5)
-	ui.draw_texture_rect(FACES[id],Rect2(pos-Vector2.ONE*(r-2),Vector2.ONE*(2*r-4)),false)
+	ui.draw_texture_rect(likeness(ui.g,id),Rect2(pos-Vector2.ONE*(r-2),Vector2.ONE*(2*r-4)),false)
 
 func panel(ui):
 	var g=ui.g
@@ -315,6 +321,8 @@ func copy(g,id):
 		if active and todo!="": plan=(("当前 "+plan+"，随后 ") if f.mind.mode=="guild" else "")+todo
 	if f.arc.metric!="" and (f.mind.mode!="" or f.arc.state in ["waiting","review","paused","won"]):
 		goal=g.Agent.Goals.summary(g,who)+"  心愿 "+f.arc.title.left(14)
+	var leg=preload("res://voice511.gd").itinerary(g,who)
+	if leg!="": plan=leg+"   "+plan
 	var lines=[goal,plan.left(38),
 		"%s   生命 %d   口粮 %d   铜钱 %d   灯铢 %d   历练 %d"%[f.tool,a.hp,f.rations,f.coin,p.credit,f.xp],
 		"、".join(learned)+"   ·   "+("、".join(gear) if gear else "暂无装备"),
@@ -383,6 +391,10 @@ func copy(g,id):
 				lines[0]="长期志向 · "+short_wish
 			elif f.arc.metric!="" and f.mind.mode!="":
 				lines[0]=g.Agent.Goals.summary(g,who)+"  ·  "+(wish.purpose if wish.purpose.length()<=17 else wish.purpose.left(16)+"…")
+	var evidence=g.currents.road.proof(s,who)
+	if evidence!="":
+		var recent=g.currents.road.habit(s,who)
+		lines.insert(5,"拿手 · "+evidence+("   近来常用"+g.currents.road.TRAIN[recent] if recent!="" and recent!=g.currents.road.specialty(s,who) else ""))
 	while lines.size()>7: lines.remove_at(6)
 	return [d[0]+"   /   "+d[1]+"   ·   "+g.map.area(a.pos),lines,opts]
 

@@ -107,6 +107,8 @@ func dispatch(g,ai,start=""):
 			if pool!=null and ai.direct!=null and ranks[a] in [5.5,6] and ranks[b] in [5.5,6] and pool.last_rank==6:
 				return ranks[a]==5.5
 			return ranks[a]>ranks[b]
+		if pool!=null and ai.direct!=null and pool.reconsider(g,a,ranks[a])!=pool.reconsider(g,b,ranks[b]):
+			return pool.reconsider(g,a,ranks[a])
 		if important(g,a)!=important(g,b): return important(g,a)
 		return g.s.folk[a].turn<g.s.folk[b].turn)
 	for id in order:
@@ -525,7 +527,7 @@ func apply(g,id,choice,say,source,kind):
 		broadcast(g,id,kind,choice,source,terms)
 		return true
 	# Ordinary conversation remains verbatim. A refusal conveys no promise.
-	if choice=="decline" and (kind!="field" or not g.wild.inquiry.context(g,id)): say="我先不接这件事。"
+	if choice=="decline" and (kind!="field" or not g.wild.inquiry.context(g,id)) and preload("res://voice511.gd").reason(say)=="": say="我先不接这件事。"
 	if source=="本地": say=ground(g,id,choice,say)
 	var before=s.duplicate(true)
 	var c=detail(g,id,kind,"")
@@ -648,6 +650,10 @@ func local_chat(g,id,line):
 			text="好，我来"+ORDERS.get(action.trim_prefix("party_"),TITLES.get(action,b.ROUTES.get(action,action)))+"。"
 			if action.begins_with("invite_"): text="我先来找你，一起去"+b.LABEL[action.trim_prefix("invite_")]+"吗？"
 		else: text="现在办不到。"+("我得先休息。" if blocked(g,id) else "我眼下在"+b.state(g,id)+"。")
+	elif clean.begins_with("这次调查你觉得") and g.s.currents.open and id in g.s.currents.open.crew:
+		text=g.currents.status(g,id)+"。"+g.s.currents.open.cause
+	elif clean.begins_with("你现在最拿手") and g.currents.road.proof(s,id)!="":
+		text=g.currents.road.proof(s,id)+"。"+b.state(g,id)
 	elif g.wild.recollect(g,id,clean)!="":
 		text=g.wild.recollect(g,id,clean)
 	elif mentions(clean,["最近怎么样","新鲜事","约定","梦想","近况"]):

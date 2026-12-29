@@ -196,6 +196,8 @@ static func begin(g,id,goal,steps,source,contract={}):
 		g.council.broadcast(g,id,"field" if island else "plan","compose",source,f.arc.log.back())
 		return true
 	var line="我打算"+describe(g,id,steps)+"。"
+	if contract and source=="云端" and f.arc.reason.length()+line.length()<=74:
+		line+="考量 · "+f.arc.reason
 	g.guild.pending.erase(id)
 	m.version+=1
 	m.todo=steps.duplicate()

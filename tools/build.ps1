@@ -6,13 +6,23 @@ param(
     [switch] $Prepare,
     [switch] $Probe,
     [switch] $Personal,
+    [switch] $WindowsTrial,
     [switch] $Stock
 )
 $ErrorActionPreference = 'Stop'
 if (!$Project) { $Project = "$PSScriptRoot\..\game" }
 if (!$ToolRoot) { $ToolRoot = "$PSScriptRoot\..\tmp\android" }
-if (!$Apk -and $Personal) { $Apk = "$PSScriptRoot\..\dist\Phase5.10\MountainTraveler-Phase5.10-Standalone.apk" }
-if (!$Apk) { $Apk = "$PSScriptRoot\..\dist\Phase5.10\MountainTraveler-Phase5.10.apk" }
+if ($WindowsTrial) {
+    if (!$env:MT_EXPECTED_CERT_SHA256 -or !$env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH -or $Probe) {
+        throw 'Select an existing pinned Windows keystore for the trial release.'
+    }
+    if (!$Apk) {
+        $flavour = if ($Personal) { '-Standalone' } else { '' }
+        $Apk = "$PSScriptRoot\..\dist\Phase5.11\MountainTraveler-Phase5.11$flavour-Windows.apk"
+    }
+}
+if (!$Apk -and $Personal) { $Apk = "$PSScriptRoot\..\dist\Phase5.11\MountainTraveler-Phase5.11-Standalone.apk" }
+if (!$Apk) { $Apk = "$PSScriptRoot\..\dist\Phase5.11\MountainTraveler-Phase5.11.apk" }
 if ($Prepare) {
     [IO.Directory]::CreateDirectory($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ToolRoot)) | Out-Null
 }
@@ -133,6 +143,7 @@ try {
         }
     }
     $linkArgs = @('prepare', $Project, $ToolRoot)
+    if ($WindowsTrial) { $linkArgs += '--windows-trial' }
     if ($Personal) { $linkArgs += '--personal' }
     if ($Stock) { $linkArgs += '--stock' }
     $Project = & python "$PSScriptRoot\link_build.py" @linkArgs
@@ -155,6 +166,7 @@ try {
     $badging = & "$tools\aapt.exe" dump badging $tmp
     $expectedPackage = 'org.mountaintraveler.snowgarden.phase2'
     if ($Personal) { $expectedPackage = 'org.mountaintraveler.snowgarden.personal' }
+    if ($WindowsTrial) { $expectedPackage += '.windows' }
     if ($Probe) { $expectedPackage += '.linkprobe' }
     if ($LASTEXITCODE -or !($badging -match ("package: name='" + [regex]::Escape($expectedPackage) + "'")) -or
         !($badging -match "uses-permission: name='android\.permission\.INTERNET'") -or

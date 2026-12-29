@@ -48,7 +48,15 @@ func run(path,original):
 	check(DirAccess.copy_absolute(success,ProjectSettings.globalize_path(root_dir.path_join(success.get_file())))==OK,"copy committed")
 	check(DirAccess.copy_absolute(refused,ProjectSettings.globalize_path(root_dir.path_join("pending")))==OK,"copy interrupted")
 	var g=World.new(root_dir)
-	if not check(g.s==previous and g.vault.seq==24243 and not g.vault.recovered and not g.vault.damaged,"ignore unpublished pending on boot"): return
+	# The disk image must match exactly. Only the documented empty fields
+	# from newer engines may appear on the freshly loaded in-memory copy.
+	var expected=previous.duplicate(true)
+	if ResourceLoader.exists("res://field59.gd"):
+		expected.currents.merge({"lab":{},"strain":{"dew":0,"echo":0,"wake":0},"used59":0,"checks59":0,"repairs59":0})
+	if ResourceLoader.exists("res://waystones.gd"):
+		expected.currents.merge({"stones":{},"habits":{}})
+	if not check(g.s==expected and g.vault.seq==24243 and not g.vault.recovered and not g.vault.damaged,"ignore unpublished pending on boot"): return
+	if not check(g.vault.restore()==previous,"migration never edits original committed generation"): return
 	print("BOOT ",JSON.stringify(sample(g)))
 	var eaten=false
 	var prior=health(g)

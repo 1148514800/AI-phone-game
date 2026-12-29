@@ -9,6 +9,31 @@ var queue=[]
 var plan_times=[]
 var quiet_until=0
 var next_major=0
+# A cloud goal which actually failed has a single chance to be reconsidered
+# ahead of routine work. The receipt is per world, actor and goal version.
+var reviewed={}
+var next_review=0
+var rescan_at=0
+var seen_review=false
+
+func reconsider(g,id,rank):
+	if rank not in [4,5] or Time.get_ticks_msec()<next_review: return false
+	var f=g.s.folk[id]
+	var arc=f.get("arc",{})
+	return arc.get("state")=="review" and arc.get("origin")=="云端" and f.mind.mode=="" and f.mind.cloud_errors==0 and reviewed.get(id,[])!=[g.s.world,arc.version]
+
+func review_due(g):
+	if g==null or not g.s.has("folk") or Time.get_ticks_msec()<next_review: return false
+	var now=Time.get_ticks_msec()
+	if now>=rescan_at:
+		rescan_at=now+500
+		seen_review=false
+		for id in g.s.folk:
+			if reconsider(g,id,4):
+				seen_review=true
+				break
+	return seen_review
+
 var next_routine=0
 var last_priority=[]
 var priority_times=[]
@@ -21,7 +46,7 @@ func urgent(g):
 	if e.phase not in ["scout","reply","review"] or last_priority==g.currents.stamp(g): return false
 	var now=Time.get_ticks_msec()
 	while priority_times and priority_times.front()<=now-180000: priority_times.pop_front()
-	return priority_times.size()<3 and (not priority_times or e.phase=="reply" or now-priority_times.back()>=15000)
+	return priority_times.size()<3 and (not priority_times or e.phase=="reply" or (e.phase=="scout" and e.has("rethink")) or now-priority_times.back()>=15000)
 var revisit={}
 var last_expedition=-1
 var last_rank=0
@@ -46,6 +71,7 @@ func valuable(primary,g,id,rank):
 	if not autonomous(primary): return false
 	if rank in [8,9]: return urgent(g)
 	if rank==7 and paired(g): return true
+	if reconsider(g,id,rank): return true
 	if now<next_major: return false
 	if rank>=5.5:
 		if rank==5.5 and now<last_expedition+55000 and last_expedition>=0: return false
@@ -63,6 +89,9 @@ func spent_turn(primary,g,id,rank):
 		# Advancing an investigation replaces the next routine turn.
 		next_major=maxi(next_major,Time.get_ticks_msec()+120000)
 		return
+	if reconsider(g,id,rank):
+		reviewed[id]=[g.s.world,g.s.folk[id].arc.version]
+		next_review=Time.get_ticks_msec()+180000
 	negotiation=[]
 	if rank==7:
 		var d=g.s.saga.dialog
@@ -134,7 +163,7 @@ func available(primary,manual):
 	return null
 
 func planning(primary,g=null):
-	if primary.get("direct")!=null and (not autonomous(primary) or (Time.get_ticks_msec()<next_major and not paired(g) and not urgent(g))): return null
+	if primary.get("direct")!=null and (not autonomous(primary) or (Time.get_ticks_msec()<next_major and not paired(g) and not urgent(g) and not review_due(g))): return null
 	var now=Time.get_ticks_msec()
 	if now<quiet_until or queue.any(func(row):return not active(primary,row.actor)): return null
 	while plan_times and now-plan_times[0]>=COOLDOWN: plan_times.pop_front()

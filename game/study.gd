@@ -88,6 +88,7 @@ func advanced(g,who,key):
 	return key in d.notes and d.xp.get(key,0)>=NEED and key in skills(g,who)
 
 func mastery(g,who,key):
+	g.currents.road.record(g,who,"weave","master_"+key)
 	if who=="player":
 		g.notice.emit("进阶 · "+NAMES[key]+"「"+FORMS[key]+"」","success")
 		g.record("master_"+key,NAMES[key]+"已掌握「"+FORMS[key]+"」")

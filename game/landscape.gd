@@ -6,8 +6,7 @@ const TEX={
 "Floor":preload("res://tiles/TilesetFloor.png"),"Water":preload("res://tiles/TilesetWater.png"),
 "mi":preload("res://actors/mi.png"),"wu":preload("res://actors/wu.png"),
 "tao":preload("res://actors/tao.png"),"shi":preload("res://actors/shi.png"),
-"hero":preload("res://actors/hero.png"),"xia":preload("res://actors/xia.png"),
-"boar":preload("res://actors/boar.png"),"thorn":preload("res://actors/thorn.png")}
+"hero":preload("res://actors/hero.png")}
 var g
 var map
 var camera
@@ -150,8 +149,9 @@ func _draw():
 				draw_line(tip,mid+Vector2(3,0),Color.WHITE,1)
 	scenery(s)
 	east.paint(self)
-	east.titles()
 	preload("res://sea_art.gd").paint(self)
+	preload("res://sunlit511.gd").paint(self)
+	east.titles()
 	g.chapter.paint(self)
 	garden_items(s)
 	Moon.sites(self)
@@ -232,7 +232,7 @@ func _draw():
 			var tint=GOLD if team.lead==id else Color("7ff4d3")
 			draw_arc(a.pos*16+Vector2(0,3),10,0.3,PI-0.3,12,INK,2.8)
 			draw_arc(a.pos*16+Vector2(0,3),10,0.3,PI-0.3,12,tint,1.5)
-		if id not in g.People.R.ISLAND or not g.People.on_duty(g,id): actor(a,id)
+		actor(a,id)
 	actor(s.p,"hero")
 	if s.has("econ"):
 		for order in s.econ.orders:
@@ -389,11 +389,13 @@ func actor(a,key):
 	elif mob and a.id=="nightglass": Moon.spirit(self,a,p,c)
 	elif mob and a.get("breed","")=="prism": preload("res://lore_art.gd").prism(self,a,p,c)
 	elif mob and a.get("breed","") in ["moth","bell","warden"]: east.monster(a,p+step,c)
-	else: east.sprite(preload("res://registry.gd").FACE.get(key,key),dest,col,row,c)
+	elif mob and a.id=="watcher": east.sprite("rime",dest,col,row,c)
+	elif mob and a.thorn:
+		var scale=1.33 if elite else 1.02
+		east.icon("bramble",body+Vector2(0,-5+round(sin(t*5)*1.45)),scale+0.08*int(a.warn>0),c)
+	else: east.sprite(key,dest,col,row,c)
 	if elite:
 		east.icon("crest",body+Vector2(0,-24),1.0,Color("ffc369") if a.hp*2<=a.max_hp else Color.WHITE)
-	elif friend and key in g.People.R.ISLAND and row!=5:
-		east.icon("hat",body+Vector2(0,-14),1.45)
 	if not mob and row!=5:
 		var road=g.currents.road
 		var habit=road.style(g.s,"player" if player else key)
@@ -406,7 +408,7 @@ func actor(a,key):
 			if habit=="weave": draw_rect(Rect2(hem+Vector2(0,-4),Vector2(1,2)),hue)
 			if a.cast>0 or a.swing>0:
 				draw_arc(p+Vector2(0,3),12,-t*5,PI-t*5,12,hue,1.2)
-	if a.swing>0 and not mob: spell_art.slash(self,a,p)
+	if a.swing>0 and not mob: spell_art.slash(self,a,p,key)
 	if a.cast>0 and not mob: spell_art.weave(self,a,body)
 	if mob:
 		var color=Color("f4815c")
@@ -446,11 +448,33 @@ func scenery_row(props,s,visible_pixels):
 		var dst=prop[3]
 		if not visible_pixels.intersects(dst): continue
 		var shade=prop[4]
-		if prop[5] and at.y>camera.y and (dst.has_point(camera*16) or dst.has_point(s.x.pos*16)): shade.a=0.52
-		if prop[6] and dst.has_point(camera*16): shade.a=0.6
-		draw_texture_rect_region(prop[1],dst,prop[2],shade)
+		if prop[5] or prop[6]:
+			# Fade on approach instead of waiting for trunk overlap. This
+			# also handles a watched ally and ordinary roads under two rows.
+			var c=camera*16
+			var cut=dst.grow(6)
+			if cut.has_point(c):
+				var d=minf(minf(cut.end.x-c.x,c.x-cut.position.x),minf(c.y-cut.position.y,cut.end.y-c.y))
+				shade.a=1.0-smoothstep(0,14,d)*(0.7 if prop[5] else 0.58)
+			elif prop[5] and at.y>camera.y and dst.has_point(s.x.pos*16): shade.a=0.52
+			if prop[6]:
+				for id in g.guild.IDS:
+					var foot=g.guild.actor(s,id).pos*16
+					if not cut.has_point(foot): continue
+					var d=minf(minf(cut.end.x-foot.x,foot.x-cut.position.x),minf(foot.y-cut.position.y,cut.end.y-foot.y))
+					shade.a=minf(shade.a,1.0-0.53*smoothstep(0,14,d))
+		if prop[6] and shade.a<0.99:
+			# Only the roof overhang can hide a traversable tile. Leave
+			# doorways, walls and the collision footprint fully opaque.
+			var cornice=dst.size.y-minf(37,floorf(dst.size.y*0.43))
+			var roof=Vector2(dst.size.x,cornice)
+			var offset=Vector2(0,cornice)
+			draw_texture_rect_region(prop[1],Rect2(dst.position,roof),Rect2(prop[2].position,roof),shade)
+			draw_texture_rect_region(prop[1],Rect2(dst.position+offset,dst.size-offset),Rect2(prop[2].position+offset,dst.size-offset))
+		else:
+			draw_texture_rect_region(prop[1],dst,prop[2],shade)
 		if at==Valley.POINTS.pipe[0]: preload("res://first_path.gd").carving(self,at*16-Vector2(0,24),1.0)
-		if prop[6] and shade.a>0.9:
+		if prop[6]:
 			var base=at*16
 			for side in [-1,1]:
 				var lamp=base+Vector2(side*25,-3)

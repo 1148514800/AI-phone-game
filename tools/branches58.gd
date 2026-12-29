@@ -362,6 +362,10 @@ func attempt(path,k,mode):
 		check(g.s==before,"stale offer ignored")
 		click(g,"yes" if player else "no")
 		check(g.s.currents.open.signed==player,"player choice respected")
+		if mode=="refuse":
+			var again=g.plan_context(lead,"field")
+			if not check(h.phase=="scout" and "player" in h.miss and h.get("rethink")=="旅人" and not again.options.has("ask_traveler"),"declined once, no second invitation"): return
+			if not request(g,lead,"solo_trace"): return
 	g=boot(g)
 	var s=g.s
 	var w=g.currents
@@ -373,6 +377,7 @@ func attempt(path,k,mode):
 	var start_world=world(g,k)
 	var before={}
 	var distances={"player":0.0}
+	var observed=s.wild.notes.duplicate(true)
 	var at_read=false
 	var chose=false
 	var endpoints=""
@@ -456,7 +461,17 @@ func attempt(path,k,mode):
 		var partner=before[id].partner
 		var now=capture(g,id,k,partner)
 		after[id]=now
-		check(now.cases==before[id].cases+1 and now.trips==before[id].trips+1 and now.research==before[id].research+1,"one physical adventure per traveller "+id)
+		# A route may cross a second relic clue. Account only for independently
+		# verified rank changes, never an arbitrary extra research credit.
+		var finds=0
+		for relic in g.wild.KEYS:
+			if observed.get(id,{}).get(relic,0)==2 or s.wild.notes.get(id,{}).get(relic,0)!=2: continue
+			var point=g.wild.pos[relic][1]
+			var site=g.wild.SITE[relic][1]
+			var evidence=s.folk[id].mem.filter(func(m):return m.key=="field56" and m.source=="亲历" and m.time>=int(start) and m.place.distance_to(point)<=5 and g.clear(m.place,point) and "核实了"+site+"的线索" in m.result)
+			check(evidence.size()==1,"one physical relic discovery "+id+"/"+relic)
+			finds+=1
+		check(now.cases==before[id].cases+1 and now.trips==before[id].trips+1 and now.research==before[id].research+1+finds,"one physical adventure per traveller "+id)
 		check(g.currents.at(g,id,goal,2.8),"participant on site "+id)
 		check(s.folk[id].mem.any(func(r):return r.key=="venture58" and r.result==entry.text and r.peer==partner),"firsthand memory "+id)
 		if partner!="": check(now.trust==mini(9,before[id].trust+1+int(share)),"earned trust "+id)

@@ -23,6 +23,10 @@ static func lantern(l,p):
 static func house(l,p,high):
 	l.east.icon("tower" if high else "ferry",p-Vector2(0,25 if high else 18))
 	for x in [-24,24]: lantern(l,p+Vector2(x,1))
+	l.east.icon("canvas",p-Vector2(1,12),1.2)
+	if not l.low:
+		l.east.icon("reed",p+Vector2(-29,3))
+		l.east.icon("reed",p+Vector2(28,3),0.8)
 
 static func sail(l,p):
 	rect(l,p,-1,-39,2,41,INK)
@@ -84,56 +88,30 @@ static func paint(l):
 	for i in 12:
 		var h=s.sea.homes[i]
 		var v=l.g.sea.folk.resident_pos(h,i)
-		if l.bounds.has_point(v) and map.open(v) and i%3==s.sea.turns%3: person(l,v*16,i%4,false)
+		if l.bounds.has_point(v) and map.open(v) and i%3==s.sea.turns%3: person(l,v*16,i%4)
 	for i in 4:
 		var a=s.folk[s.sea.crew[i]].actor
-		if l.g.People.on_duty(l.g,s.sea.crew[i]) and l.bounds.has_point(a.pos): person(l,(a.pos*16).round(),i,true)
+		if l.bounds.has_point(a.pos) and l.g.People.on_duty(l.g,s.sea.crew[i]):
+			var p=(a.pos*16).round()
+			if l.g.Agent.invitation(l.g,s.sea.crew[i]):
+				var at=p-Vector2(0,30+round(sin(l.t*7+i)))
+				l.draw_circle(at,6,INK)
+				rect(l,at,-1,-4,2,5,GOLD)
+				rect(l,at,-1,2,2,2,GOLD)
+			else: l.mark(p-Vector2(0,25),JADE)
 
-static func person(l,p,i,named):
-	var col=[Color("207d93"),RED,Color("544079"),Color("348868")][i]
-	var dy=round(sin(l.t*7+i))
-	rect(l,p,-6,3,12,3,Color("24334466"))
-	rect(l,p,-4,1,3,4+dy,INK)
-	rect(l,p,1,1,3,4-dy,INK)
-	rect(l,p,-6,-9,12,11,INK)
-	rect(l,p,-5,-9,10,10,col if named else Color("996453"))
-	rect(l,p,-5,-4,10,2,GOLD)
-	rect(l,p,-4,-8,2,4,IVORY)
-	rect(l,p,-4,-2,2,4,col)
-	rect(l,p,3,-7,2,3,Color("fff2bc"))
-	rect(l,p,-6,-17,12,10,INK)
-	rect(l,p,-4,-15,8,7,Color("ffd094"))
-	for x in [-3,2]: rect(l,p,x,-13,1,2,INK)
-	l.east.icon("hat",p+Vector2(0,-18),1.25,Color.WHITE if named else Color("d6c0a8"))
-	rect(l,p,-9,-16,18,2,col)
-	if named:
-		var id=l.g.s.sea.crew[i]
-		if l.g.Agent.invitation(l.g,id):
-			var at=p-Vector2(0,30+dy)
-			l.draw_circle(at,6,INK)
-			rect(l,at,-1,-4,2,5,GOLD)
-			rect(l,at,-1,2,2,2,GOLD)
-		else: l.mark(p-Vector2(0,25),JADE)
+static func person(l,p,i):
+	l.east.icon("shadow",p+Vector2(0,4),0.85,Color(Color.WHITE,0.32))
+	l.east.icon("dock"+str(i),p-Vector2(0,6+round(sin(l.t*3+i))),1.12)
 
 static func beast(l,a,p,tint):
 	var queen=a.id=="reef_mother"
-	var color=Color("6f447d") if a.thorn else Color("ca473d") if not queen else Color("235167")
 	if a.get("foam",0)>l.t and queen:
 		l.draw_circle(p,67,Color("fa684e35"))
 		l.draw_arc(p,67,0,TAU,44,Color("ff8162"),2)
 		l.draw_arc(p,67*(1-(a.foam-l.t)/1.8),0,TAU,44,IVORY,1.5)
 	var q=p-Vector2(0,6+round(2*sin(l.t*4)))
-	for i in [-1,1]:
-		for j in 3:
-			l.draw_line(q+Vector2(i*4,-4+j*4),q+Vector2(i*(16-j),j*5-5),INK,3)
-		l.draw_circle(q+Vector2(i*14,-5),6,color*tint)
-		rect(l,q,i*14-3,-11,6,3,IVORY)
-	l.draw_circle(q,12,INK)
-	l.draw_circle(q,10,color*tint)
-	for i in [-1,1]: rect(l,q,i*4-1,-4,3,4,GOLD)
-	if queen:
-		if a.get("crack",0)<=l.t: l.draw_arc(q,15,0,TAU,8,JADE,2)
-		poly(l,q,[[-7,-9],[-9,-18],[0,-14],[9,-18],[7,-9]],GOLD)
+	preload("res://creatures511.gd").reef(l,a,q,tint)
 
 static func overlay(ui):
 	var g=ui.g

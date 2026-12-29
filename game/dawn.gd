@@ -24,7 +24,7 @@ static func scene(ui):
 	ui.draw_line(o+Vector2(22,20),o+Vector2(22,155),ui.GOLD,3)
 	ui.text(o+Vector2(48,38),row[0],23,ui.GOLD)
 	for j in 2: ui.text(o+Vector2(48,88+j*42),row[j+1],26,ui.PAPER,false,false,665)
-	var face=[ui.HERO,preload("res://actors/tao_face.png"),null,ui.XIA][f]
+	var face=[ui.HERO,ui.game.board.likeness(ui.g,"tao"),null,ui.game.board.likeness(ui.g,"xia")][f]
 	if face!=null:
 		var z=o+Vector2(807,8+sin(t*2)*3)
 		ui.draw_circle(z,56,ui.INK)

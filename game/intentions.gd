@@ -196,7 +196,8 @@ static func apply(g,id,kind,choice,line,source):
 	var a=f.shore
 	var data=context(g,id,kind)
 	if choice!="decline" and not data.options.has(choice): return false
-	if choice in ["agree","reserve","tandem","suggest","sail_with","ration","decline"]:
+	if choice in ["reserve","decline"] and preload("res://voice511.gd").reason(line)!="": pass
+	elif choice in ["agree","reserve","tandem","suggest","sail_with","ration","decline"]:
 		line={"agree":"我愿意一起去核对双灯。","reserve":"我还得忙手里的事，这次先不去了。","tandem":"我想找人一起核对灯纹。","suggest":"去书房找船员吧，你愿意同行吗？","sail_with":"一起出发，路上互相照应。","ration":"一灯铢一份行粮，收好。","decline":"这次我想先缓一缓。"}[choice]
 	var prior=s.duplicate(true)
 	g.guild.pending.erase(id)

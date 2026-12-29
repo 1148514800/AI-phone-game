@@ -22,6 +22,7 @@ const FAV={"dew":["tao","mi","xia"],"echo":["wu","shi"],"wake":["mi","xia","wu"]
 const PHASE=["open","scout","reply","offer","walk","review"]
 var road=preload("res://waystones.gd").new()
 var lab=preload("res://field59.gd").new()
+const relief=preload("res://relief511.gd")
 var pulse=0.0
 var wait=0.0
 var opened=-1
@@ -42,7 +43,7 @@ static func number(v):
 
 static func valid(s):
 	var c=s.get("currents")
-	if c is Dictionary and not preload("res://waystones.gd").valid(c): return false
+	if c is Dictionary and not preload("res://waystones.gd").valid(c,s.get("clock",INF)): return false
 	if not c is Dictionary or not c.has_all(["n","next","open","after","book","lore","seen","missed"]): return false
 	if not c.n is int or c.n<0 or not number(c.next) or not c.open is Dictionary or not c.after is Dictionary or not c.seen is Dictionary or not c.lore is Dictionary: return false
 	if not c.book is Array or c.book.size()>36 or not c.missed is Array or c.missed.size()>3: return false
@@ -63,6 +64,7 @@ static func valid(s):
 		if not row is Dictionary or not row.get("n") is int or row.n<=prev or row.n>c.n or row.get("k") not in TYPES or not row.get("text") is String or row.text.length()>140 or not number(row.get("t")) or not row.get("cause") is String or row.cause.length()>64: return false
 		if row.get("v",0) not in [0,1]: return false
 		prev=row.n
+	if not relief.valid(c): return false
 	var e=c.open
 	if e.is_empty(): return s.get("navigation","")!="current"
 	if not s.get("folk") is Dictionary or prev>=c.n or not e.has_all(["k","v","cause","born","end","stage","due","crew","lead","steps","phase","scan","signed","miss","try","way","source","share","said","read","tactic","clue"]): return false
@@ -81,6 +83,8 @@ static func valid(s):
 	if e.steps.size()!=e.crew.size() or e.share and e.crew.size()!=2: return false
 	for id in e.miss:
 		if id not in R.IDS+["player"] or e.miss.count(id)>1: return false
+	if e.has("rethink"):
+		if not e.rethink is String or not e.miss.any(func(id):return e.rethink==("旅人" if id=="player" else R.CAST[id])): return false
 	for id in e.crew:
 		if id not in R.IDS or e.crew.count(id)!=1 or not s.folk.has(id) or not e.steps.get(id) is Dictionary: return false
 		var a=e.steps[id]
@@ -147,6 +151,7 @@ func spawn(g):
 		c.next=s.clock+30.0
 		g.world_dirty=true
 		return
+	var stress=relief.opening(s,k,ore-c.seen.echo,weather)
 	c.seen[k]=int({"dew":s.market.season,"echo":ore,"wake":s.sea.turns}[k])
 	var v=int({"dew":s.garden.mode=="split" or s.market.patch<2,"echo":s.econ.shops.smith.stock.ore>0,"wake":weather==1}[k])
 	if k in c.missed:
@@ -155,7 +160,7 @@ func spawn(g):
 				v=1-int(c.book[i].get("v",v))
 				break
 	c.n+=1
-	c.open={"k":k,"v":v,"cause":cause[k],"born":s.clock,"end":s.clock+250.0,"stage":0,"due":s.clock+3,
+	c.open={"k":k,"v":v,"load511":stress,"cause":cause[k],"born":s.clock,"end":s.clock+250.0,"stage":0,"due":s.clock+3,
 		"crew":[],"lead":"","steps":{},"phase":"open","scan":false,"signed":false,"miss":[],"try":0,"way":"","source":"","said":"","share":false,"read":false,"tactic":"trace",
 		"clue":posmod(c.seen[k]+v+s.market.herbs,2)}
 	if k in c.missed: c.open.cause="上回未解，异象移位。"+cause[k]
@@ -186,12 +191,13 @@ func rating(g,e,id):
 		var prior=g.s.currents.lab.get(id,{}).get(e.k,{})
 		if prior and lab.level(prior): points+=4
 		if "tide" in f.bag: points+=2
-	if e.lead!="" and spell(g,id,e.k)!=spell(g,e.lead,e.k): points+=2
+		if lab.ready(g,id,e.k) and a.get("focus31",100)>=26: points+=2
+	if e.lead!="" and e.lead!=id and relief.complements(g,e.k,e.lead,id): points+=3
 	var habit=road.style(g.s,id)
-	if habit=="aid" and e.lead!="" and e.lead!=id: points+=3
-	if habit=="weave" and lab.ready(g,id,e.k): points+=2
-	if habit=="guard" and e.k=="echo": points+=2
-	if habit=="scout" and e.k in g.s.currents.missed: points+=3
+	if habit=="aid" and e.lead!="" and e.lead!=id: points+=1
+	if habit=="weave" and lab.ready(g,id,e.k): points+=1
+	if habit=="guard" and e.k=="echo": points+=1
+	if habit=="scout" and e.k in g.s.currents.missed: points+=1
 	if e.lead!="" and e.lead!=id:
 		points+=mini(4,f.trust.get(e.lead,0)+g.s.folk[e.lead].trust.get(id,0))
 	return points-a.pos.distance_to(site(e,false)[1])/40.0
@@ -232,6 +238,8 @@ func info(g,id):
 	var text=g.guild.tag(id)+" · "+str(f.rations)+"粮"
 	var k=spell(g,id,g.s.currents.open.k)
 	if k!="": text+=" · "+g.study.NAMES[k]
+	var e=g.s.currents.open
+	if id!=e.lead and e.lead!="" and relief.complements(g,e.k,e.lead,id): text+=" · 互补"
 	return text
 
 func context(g,id):
@@ -248,9 +256,11 @@ func context(g,id):
 	var study=s.currents.lab.get(id,{}).get(k,{})
 	reason["行动习惯"]=road.TRAIN.get(road.style(s,id),"尚未定型")
 	reason["当地守印"]=road.NAME[k]+"守护复查" if s.currents.stones.get(k)=="local" else "无"
-	reason["上回亲历"]=s.currents.book.filter(func(row):return row.k==k and id in row.get("actors",[])).slice(-1).map(func(row):return [row.text,row.get("follow","未复查")])
+	reason["上回亲历"]=s.currents.book.filter(func(row):return row.k==k and id in row.get("actors",[])).slice(-1).map(func(row):return [row.text,row.get("follow","未复查").get_slice("｜",0)])
+	reason.merge(relief.brief(g,id,k,false))
 	reason["研究"]=[lab.NAME[k],lab.idea(g,k),study.get("proof",0),study.get("why",""),"上回余患",s.currents.strain[k]]
 	if e.phase=="scout":
+		if e.has("rethink"): reason["改案"]=e.rethink+"已婉拒。算上所余口粮与同伴的专长，另寻合作、自己去或放弃。"
 		if lab.ready(g,id,k) and a.get("focus31",100)>=26:
 			actions.solo_test="先辨纹再用26精力试验"+lab.NAME[k]+"，未必成功"
 		reason["旅人"]="在"+g.map.area(s.p.pos)+" · "+("懂"+g.study.NAMES[spell(g,"player",e.k)] if spell(g,"player",e.k)!="" else "未学对应术")+" · 信任%d"%f.trust.get("player",0)
@@ -259,7 +269,7 @@ func context(g,id):
 		for who in candidates(g,e).slice(0,5):
 			actions["seek_peer_"+who]="邀"+info(g,who)+"共同查证，各备一粮，共享观察。信任%d"%f.trust.get(who,0)
 		if "player" not in e.miss and f.trust.get("player",0)>=0 and s.p.hp>0:
-			actions.ask_traveler="邀旅人实地合勘，不来则自己继续"
+			actions.ask_traveler="邀旅人实地合勘，未答应前不能算作同行"
 	elif e.phase=="reply":
 		reason["邀者原意"]=e.said
 		reason["提议"]=info(g,e.lead)+"想和你一起查，领队辨纹，你协助定向，各一粮，同享见闻"
@@ -267,8 +277,8 @@ func context(g,id):
 		if f.rations>=2: actions.share_field="在第一处给领队一粮，两人同享成果"
 	else:
 		reason["亲历"]=SIGNS[e.k][e.clue]
-		if e.tactic=="experiment" and lab.ready(g,id,k) and a.get("focus31",100)>=26:
-			actions.solo_test="按原计划在第二站用26精力验证"+lab.idea(g,k)
+		if (e.tactic=="experiment" or relief.prior_station(g,k,e.v)!="") and lab.ready(g,id,k) and a.get("focus31",100)>=26:
+			actions.solo_test="在第二站用26精力验证"+lab.idea(g,k)
 		actions.take_reading="改用刚看到的印记，不冒险耗法力"
 		if spell(g,id,e.k)!="" and a.get("focus31",100.0)>=26: actions.hold_ward="靠自己的法术消去异象"
 	return {"name":b.tag(id),"goal":s.annals.people[id].purpose,"traits":R.PEOPLE[id][1]+"，"+R.PEOPLE[id][3],"revision":f.agenda,
@@ -320,6 +330,7 @@ func decline(g,e,id):
 		g.guild.remember(g,id,"decline","不接这次"+TITLE[e.k])
 		release(g,e,id)
 	if id==e.lead:
+		e.erase("rethink")
 		e.lead=""
 		e.phase="open"
 		e.due=g.s.clock+8
@@ -328,7 +339,21 @@ func decline(g,e,id):
 		e.share=false
 		checkpoint(g,e)
 	else:
-		if e.lead!="": g.guild.remember(g,e.lead,"replan",g.guild.tag(id)+"没有同行，决定独行")
+		var who="旅人" if id=="player" else g.guild.tag(id)
+		# A single new round. A late refusal or a second refusal cannot
+		# consume the rest of the event. miss excludes every past invitee.
+		if not e.has("rethink") and e.end-g.s.clock>=64 and e.lead!="":
+			e.rethink=who
+			e.phase="scout"
+			e.share=false
+			e.said=""
+			e.way="另作打算"
+			e.due=g.s.clock+12
+			g.s.folk[e.lead].agenda+=1
+			g.guild.remember(g,e.lead,"replan",who+"婉拒合勘，重新权衡人选和办法")
+			checkpoint(g,e)
+			return
+		if e.lead!="": g.guild.remember(g,e.lead,"replan",who+"没有同行，决定独行")
 		depart(g,e)
 
 func consistent(g,id,key,say):
@@ -411,14 +436,18 @@ func local(g,e):
 	elif e.phase=="review":
 		choice="take_reading"
 		if "solo_test" in d.options and g.guild.actor(g.s,id).hp>=55: choice="solo_test"
-		elif g.s.currents.strain[e.k] and "hold_ward" in d.options and g.guild.actor(g.s,id).hp>=55:
+		elif (g.s.currents.strain[e.k] or e.get("load511",0)>0) and "hold_ward" in d.options and g.guild.actor(g.s,id).hp>=55:
 			choice="hold_ward"
 	else:
 		var peers=d.options.keys().filter(func(t):return t.begins_with("seek_peer_"))
 		var bond=f.trust.get("player",0)
 		if "ask_traveler" in d.options and g.near(g.guild.actor(g.s,id).pos,10) and bond>=1 and not f.rounds.has("field58_"+e.k):
 			choice="ask_traveler"
-		elif peers and (g.s.currents.strain[e.k] or road.style(g.s,id)=="aid"): choice=peers[0]
+		elif peers and g.s.currents.strain[e.k]:
+			var matched=peers.filter(func(p):return relief.complements(g,e.k,id,p.trim_prefix("seek_peer_")))
+			choice=matched[0] if matched else peers[0]
+		elif "solo_test" in d.options and relief.prior_station(g,e.k,e.v)!="": choice="solo_test"
+		elif peers and road.style(g.s,id)=="aid": choice=peers[0]
 		elif "solo_test" in d.options and road.style(g.s,id)=="weave" and lab.level(g.s.currents.lab.get(id,{}).get(e.k,{"seen":0,"lesson":0,"proof":0}))<2: choice="solo_test"
 		elif "solo_test" in d.options and R.VALUES[id].study>=7 and not lab.level(g.s.currents.lab.get(id,{}).get(e.k,{"seen":0,"lesson":0,"proof":0})): choice="solo_test"
 		elif peers and (not "solo_ward" in d.options or id in ["shi","mi","tao"] or f.rations==0 or g.s.annals.people[id].role=="lead"): choice=peers[0]
@@ -432,6 +461,7 @@ func abandon(g,e,reason):
 		if not id in e.miss: e.miss.append(id)
 		release(g,e,id,TITLE[e.k]+" · "+reason)
 	e.try+=1
+	e.erase("rethink")
 	if e.signed and not "player" in e.miss: e.miss.append("player")
 	e.signed=false
 	e.said=""
@@ -515,7 +545,7 @@ func journey(g,e,dt):
 			e.steps[id].work=0.0
 			g.guild.remember(g,id,"field58","在"+site(e,false)[0]+"辨出"+SIGNS[e.k][e.clue])
 		e.read=true
-		if e.tactic!="pair" and (e.k in s.currents.missed or g.guild.actor(s,e.lead).hp<55 or e.v==1 and e.clue==0):
+		if e.tactic!="pair" and (e.k in s.currents.missed or g.guild.actor(s,e.lead).hp<55 or e.v==1 and e.clue==0 or e.get("load511",0)>1 and e.tactic=="trace"):
 			e.phase="review"
 			e.due=s.clock+10
 		checkpoint(g,e)
@@ -588,7 +618,7 @@ func finish(g,e,participants,player,method):
 	var group="、".join(names)
 	var resolution={"experiment":"实验证实"+lab.NAME[k],"spell":"施术","trace":HAND[k][e.clue],"pair":"合勘","gear":"借装备校准","lost":"错过"}[method]
 	var result={"dew":"渠水流回药圃","echo":"风墙挡住飞刺","wake":"归灯照亮潮路"}[k]
-	var line=TITLE[k]+" · "+group+"在"+end[0]+resolution+"，"+result if won else TITLE[k]+"无人化解，下回会移位"
+	var line=TITLE[k]+" · "+group+"在"+end[0]+resolution+"，"+result if won else TITLE[k]+"未能及时化解，留下余患"
 	if won:
 		c.missed.erase(k)
 		if k=="dew": s.market.patch=mini(3,s.market.patch+1)
@@ -645,14 +675,15 @@ func tick(g,dt):
 				continue
 			var pos=SITES[k][2+field.v][1]
 			if not field.won or s.clock<field.pulse: continue
+			var side=field.get("side511",false)
 			if k=="echo":
 				for i in range(s.shots.size()-1,-1,-1):
 					var shot=s.shots[i]
-					if shot.pos.distance_to(pos)<7 and g.clear(pos,shot.pos):
+					if shot.pos.distance_to(pos)<7 and g.clear(pos,shot.pos) or side and shot.pos.distance_to(relief.POINT[k])<5 and g.clear(relief.POINT[k],shot.pos):
 						if g.near(pos,14): g.combat._effect(s,"gust",shot.pos,.26)
 						s.shots.remove_at(i)
 				field.pulse=s.clock+1.5
-			elif g.in_reach(pos,4.5) and s.p.hp>0:
+			elif s.p.hp>0 and (g.in_reach(pos,4.5) or side and g.in_reach(relief.POINT[k],4.5)):
 				if k=="dew" and s.water<3:
 					s.water+=1
 					g.combat._effect(s,"snow",s.p.pos,.45)
@@ -707,6 +738,7 @@ func tick(g,dt):
 
 func nearby(g,list):
 	if not preload("res://first_path.gd").focus(g):
+		relief.nearby(g,list)
 		for k in g.s.currents.after:
 			var f=g.s.currents.after[k]
 			if not f.has("audit") or f.strength>=4 or g.s.clock>=f.audit: continue
@@ -754,6 +786,7 @@ func status(g,id):
 	return "复核"+TITLE[e.k] if e.phase=="review" else "调查 · "+stop(g,e,id)[0]
 
 func action(app,id):
+	if relief.action(app,id): return true
 	if road.action(app,id): return true
 	if lab.action(app,id): return true
 	if id=="history58":
@@ -776,7 +809,7 @@ func action(app,id):
 		e.signed=key=="yes"
 		if not e.signed:
 			decline(g,e,"player")
-			msg=g.guild.tag(e.lead)+"将自行调查"
+			msg=g.guild.tag(e.lead)+("另作打算" if e.phase=="scout" else "将自行调查")
 		else:
 			e.tactic="pair"
 			depart(g,e)

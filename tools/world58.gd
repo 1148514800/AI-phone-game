@@ -99,7 +99,8 @@ func sample(g,offset):
 		var f=s.folk[id]
 		var p=s.annals.people[id]
 		var m=f.get("mind",{})
-		people[id]={"habit510":g.currents.road.style(s,id),"last510":s.currents.habits.get(id,[]).duplicate(),"role":p.role,"shift":p.epoch,"wins":p.wins,"trips":f.trips,"xp":f.xp,
+		people[id]={"habit510":g.currents.road.style(s,id),"expert511":s.currents.get("expertise",{}).get(id,{}),"recent511":g.currents.road.habit(s,id),
+			"last510":s.currents.habits.get(id,[]).duplicate(),"role":p.role,"shift":p.epoch,"wins":p.wins,"trips":f.trips,"xp":f.xp,
 			"shipments":s.society.trips[id],"mem":f.mem.size(),"anchors":p.anchors.size(),
 			"ore59":f.bag.count("tide"),"coin59":f.coin,"lab59":s.currents.get("lab",{}).get(id,{}),"items":f.bag.size(),"known":f.known.size(),"skill_count":f.study.skills.size(),
 			"research":s.wild.notes.get(id,{}),"fail":m.get("failed",0),"complete":m.get("completed",0),
