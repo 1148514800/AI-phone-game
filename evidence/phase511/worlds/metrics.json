@@ -1,0 +1,2875 @@
+{
+  "A": {
+    "510": {
+      "seed": "575057505750575057505750",
+      "participants": {
+        "lian": {
+          "primary": "aid",
+          "observed_changes": 1,
+          "appearances": 9,
+          "samples_by_style": {
+            "scout": 21,
+            "aid": 75
+          },
+          "shipments": 127,
+          "trips": 126,
+          "role": "trade",
+          "proofs": 0
+        },
+        "mi": {
+          "primary": "weave",
+          "observed_changes": 9,
+          "appearances": 19,
+          "samples_by_style": {
+            "scout": 7,
+            "aid": 6,
+            "weave": 76,
+            "guard": 7
+          },
+          "shipments": 192,
+          "trips": 246,
+          "role": "lead",
+          "proofs": 80
+        },
+        "shi": {
+          "primary": "weave",
+          "observed_changes": 5,
+          "appearances": 27,
+          "samples_by_style": {
+            "scout": 12,
+            "aid": 1,
+            "weave": 82,
+            "guard": 1
+          },
+          "shipments": 203,
+          "trips": 255,
+          "role": "lead",
+          "proofs": 93
+        },
+        "tao": {
+          "primary": "weave",
+          "observed_changes": 5,
+          "appearances": 20,
+          "samples_by_style": {
+            "": 1,
+            "scout": 20,
+            "guard": 6,
+            "weave": 67,
+            "aid": 2
+          },
+          "shipments": 230,
+          "trips": 267,
+          "role": "care",
+          "proofs": 62
+        },
+        "wan": {
+          "primary": "aid",
+          "observed_changes": 0,
+          "appearances": 8,
+          "samples_by_style": {
+            "aid": 96
+          },
+          "shipments": 130,
+          "trips": 129,
+          "role": "care",
+          "proofs": 0
+        },
+        "wu": {
+          "primary": "weave",
+          "observed_changes": 15,
+          "appearances": 24,
+          "samples_by_style": {
+            "": 1,
+            "scout": 17,
+            "guard": 12,
+            "aid": 2,
+            "weave": 64
+          },
+          "shipments": 181,
+          "trips": 221,
+          "role": "venture",
+          "proofs": 30
+        },
+        "xia": {
+          "primary": "weave",
+          "observed_changes": 11,
+          "appearances": 29,
+          "samples_by_style": {
+            "": 1,
+            "scout": 11,
+            "aid": 8,
+            "weave": 54,
+            "guard": 22
+          },
+          "shipments": 172,
+          "trips": 206,
+          "role": "venture",
+          "proofs": 28
+        },
+        "xiu": {
+          "primary": "aid",
+          "observed_changes": 1,
+          "appearances": 10,
+          "samples_by_style": {
+            "scout": 1,
+            "aid": 95
+          },
+          "shipments": 121,
+          "trips": 123,
+          "role": "lead",
+          "proofs": 3
+        },
+        "yan": {
+          "primary": "aid",
+          "observed_changes": 4,
+          "appearances": 12,
+          "samples_by_style": {
+            "aid": 87,
+            "weave": 9
+          },
+          "shipments": 114,
+          "trips": 125,
+          "role": "trade",
+          "proofs": 15
+        }
+      },
+      "active": {
+        "aid": 4,
+        "weave": 5
+      },
+      "cases": 126,
+      "audits": 126,
+      "relapses": 3,
+      "repairs": 2,
+      "by_method": {
+        "pair": 32,
+        "trace": 13,
+        "experiment": 35,
+        "spell": 46
+      },
+      "relapses_by_site": {
+        "wake": 1,
+        "echo": 2
+      },
+      "by_hour": {
+        "1": {
+          "arrivals": 15,
+          "relapses": 0
+        },
+        "2": {
+          "arrivals": 15,
+          "relapses": 3
+        },
+        "3": {
+          "arrivals": 16,
+          "relapses": 0
+        },
+        "4": {
+          "arrivals": 16,
+          "relapses": 0
+        },
+        "5": {
+          "arrivals": 16,
+          "relapses": 0
+        },
+        "6": {
+          "arrivals": 16,
+          "relapses": 0
+        },
+        "7": {
+          "arrivals": 16,
+          "relapses": 0
+        },
+        "8": {
+          "arrivals": 16,
+          "relapses": 0
+        }
+      },
+      "hours": {
+        "2": {
+          "skills": 49,
+          "mastered": 8,
+          "expert": 2,
+          "proofs": 53,
+          "lessons": 3,
+          "activations": 40,
+          "ore": 2,
+          "used": 7,
+          "wallet": 36,
+          "largest_share": 0.222,
+          "salt": 0,
+          "bytes": 43839,
+          "heap": 44182435,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "4": {
+          "skills": 49,
+          "mastered": 12,
+          "expert": 5,
+          "proofs": 144,
+          "lessons": 5,
+          "activations": 117,
+          "ore": 3,
+          "used": 13,
+          "wallet": 36,
+          "largest_share": 0.25,
+          "salt": 16,
+          "bytes": 44541,
+          "heap": 44226867,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "6": {
+          "skills": 49,
+          "mastered": 17,
+          "expert": 10,
+          "proofs": 231,
+          "lessons": 6,
+          "activations": 191,
+          "ore": 1,
+          "used": 21,
+          "wallet": 36,
+          "largest_share": 0.25,
+          "salt": 4,
+          "bytes": 44448,
+          "heap": 44233323,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "8": {
+          "skills": 49,
+          "mastered": 18,
+          "expert": 13,
+          "proofs": 311,
+          "lessons": 7,
+          "activations": 265,
+          "ore": 2,
+          "used": 31,
+          "wallet": 36,
+          "largest_share": 0.25,
+          "salt": 14,
+          "bytes": 44751,
+          "heap": 44214531,
+          "wealth": 2622,
+          "shells": 2416
+        }
+      },
+      "active_samples": {
+        "scout": 89,
+        "": 3,
+        "aid": 372,
+        "weave": 352,
+        "guard": 48
+      },
+      "observed_changes": 51,
+      "max_still_s": 50,
+      "max_bag": 13,
+      "stationary_180s": 0,
+      "final_heap": 44214531,
+      "max_heap": 44420899,
+      "max_snap": 45567,
+      "final_snap": 44751,
+      "final_uncompressed": 373472,
+      "final_wealth": 2622,
+      "final_shells": 2416,
+      "goods_sent": {
+        "book": 672,
+        "meal": 772,
+        "ore": 684,
+        "type": 676
+      },
+      "events": 8180,
+      "commission_count": 183,
+      "world_steps": 288000,
+      "write_steps": 12899,
+      "written_bytes": 562315102,
+      "median_of_300s_p95_us": 1080.0,
+      "median_of_300s_p99_us": 11171.5,
+      "max_step_us": 77045,
+      "max_write_step_us": 77045,
+      "steps_over_16667us": 282,
+      "write_steps_over_16667us": 280,
+      "peak_ore_stock": 5,
+      "top_ore_stock": 4,
+      "method_audits": {
+        "pair": 32,
+        "trace": 11,
+        "experiment": 35,
+        "spell": 45,
+        "trace_miss": 2,
+        "spell_miss": 1
+      },
+      "max_consecutive_misses": {
+        "dew": 0,
+        "echo": 2,
+        "wake": 1
+      },
+      "open_miss_streak": {
+        "dew": 0,
+        "echo": 0,
+        "wake": 0
+      },
+      "resolved_streaks": {
+        "wake": 1,
+        "echo": 1
+      },
+      "trials": 35,
+      "trial_energy": 910,
+      "zero_salt_samples": 14,
+      "zero_camp_food_samples": 0,
+      "wallet_peak_share": 0.472,
+      "max_pages": 60,
+      "max_memories": 32
+    },
+    "511": {
+      "seed": "575057505750575057505750",
+      "participants": {
+        "lian": {
+          "primary": "scout",
+          "observed_changes": 0,
+          "appearances": 7,
+          "samples_by_style": {
+            "scout": 96
+          },
+          "shipments": 126,
+          "trips": 124,
+          "role": "trade",
+          "proofs": 1,
+          "learned": {
+            "aid": [
+              "relief",
+              "joint",
+              "pair_wake",
+              "pair_echo"
+            ],
+            "guard": [
+              "duel",
+              "interrupt"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_first",
+              "clue_second",
+              "find_chime",
+              "trace_wake",
+              "find_rill",
+              "trace_dew"
+            ],
+            "weave": [
+              "master_tide",
+              "test_dew"
+            ]
+          },
+          "specialty": "scout",
+          "habit": "aid",
+          "retrainings": 0,
+          "primary_since": 595
+        },
+        "mi": {
+          "primary": "weave",
+          "observed_changes": 1,
+          "appearances": 24,
+          "samples_by_style": {
+            "guard": 7,
+            "weave": 89
+          },
+          "shipments": 192,
+          "trips": 237,
+          "role": "lead",
+          "proofs": 68,
+          "learned": {
+            "aid": [
+              "pair_dew",
+              "pair_echo",
+              "pair_wake"
+            ],
+            "guard": [
+              "interrupt",
+              "duel",
+              "evade"
+            ],
+            "scout": [
+              "find_rill",
+              "find_chime",
+              "find_foam"
+            ],
+            "weave": [
+              "master_gale",
+              "test_echo",
+              "master_quake",
+              "master_spike",
+              "duo_echo",
+              "master_fire",
+              "test_dew",
+              "master_bolt",
+              "test_wake"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "guard",
+          "retrainings": 1,
+          "primary_since": 2365
+        },
+        "shi": {
+          "primary": "weave",
+          "observed_changes": 1,
+          "appearances": 24,
+          "samples_by_style": {
+            "guard": 9,
+            "weave": 87
+          },
+          "shipments": 198,
+          "trips": 256,
+          "role": "lead",
+          "proofs": 115,
+          "learned": {
+            "aid": [
+              "teach",
+              "pair_dew",
+              "pair_echo",
+              "pair_wake",
+              "teach_echo"
+            ],
+            "guard": [
+              "interrupt",
+              "duel",
+              "thorn",
+              "evade"
+            ],
+            "scout": [
+              "find_rill",
+              "find_chime",
+              "find_foam"
+            ],
+            "weave": [
+              "master_quake",
+              "master_gale",
+              "duo_echo",
+              "test_echo",
+              "master_fire",
+              "test_dew",
+              "test_wake",
+              "master_bolt"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "guard",
+          "retrainings": 1,
+          "primary_since": 2994
+        },
+        "tao": {
+          "primary": "weave",
+          "observed_changes": 1,
+          "appearances": 21,
+          "samples_by_style": {
+            "guard": 82,
+            "weave": 14
+          },
+          "shipments": 221,
+          "trips": 263,
+          "role": "care",
+          "proofs": 43,
+          "learned": {
+            "aid": [
+              "teach",
+              "pair_echo",
+              "pair_dew",
+              "pair_wake",
+              "teach_echo"
+            ],
+            "guard": [
+              "duel",
+              "thorn",
+              "evade",
+              "interrupt"
+            ],
+            "scout": [
+              "find_chime",
+              "find_rill",
+              "find_foam"
+            ],
+            "weave": [
+              "master_gale",
+              "duo_echo",
+              "master_quake",
+              "master_fire",
+              "master_bolt",
+              "test_echo"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "weave",
+          "retrainings": 1,
+          "primary_since": 24621
+        },
+        "wan": {
+          "primary": "scout",
+          "observed_changes": 0,
+          "appearances": 11,
+          "samples_by_style": {
+            "scout": 96
+          },
+          "shipments": 129,
+          "trips": 127,
+          "role": "care",
+          "proofs": 2,
+          "learned": {
+            "aid": [
+              "relief",
+              "joint",
+              "pair_dew",
+              "pair_echo",
+              "pair_wake"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_second",
+              "clue_first",
+              "find_chime",
+              "trace_wake",
+              "find_rill",
+              "trace_echo"
+            ],
+            "weave": [
+              "master_tide",
+              "test_wake",
+              "master_gale",
+              "test_echo"
+            ]
+          },
+          "specialty": "scout",
+          "habit": "aid",
+          "retrainings": 0,
+          "primary_since": 148
+        },
+        "wu": {
+          "primary": "guard",
+          "observed_changes": 0,
+          "appearances": 35,
+          "samples_by_style": {
+            "guard": 96
+          },
+          "shipments": 189,
+          "trips": 212,
+          "role": "venture",
+          "proofs": 24,
+          "learned": {
+            "aid": [
+              "teach",
+              "pair_dew",
+              "pair_echo",
+              "pair_wake",
+              "teach_wake"
+            ],
+            "guard": [
+              "evade",
+              "duel",
+              "thorn",
+              "interrupt"
+            ],
+            "scout": [
+              "find_chime",
+              "find_foam",
+              "trace_wake",
+              "find_rill"
+            ],
+            "weave": [
+              "master_gale",
+              "master_quake",
+              "master_spike",
+              "duo_echo",
+              "master_bolt",
+              "master_fire",
+              "duo_wake",
+              "test_dew"
+            ]
+          },
+          "specialty": "guard",
+          "habit": "weave",
+          "retrainings": 0,
+          "primary_since": 161
+        },
+        "xia": {
+          "primary": "weave",
+          "observed_changes": 3,
+          "appearances": 22,
+          "samples_by_style": {
+            "guard": 11,
+            "scout": 14,
+            "weave": 71
+          },
+          "shipments": 177,
+          "trips": 208,
+          "role": "venture",
+          "proofs": 36,
+          "learned": {
+            "aid": [
+              "pair_echo",
+              "teach",
+              "pair_dew",
+              "pair_wake",
+              "teach_wake"
+            ],
+            "guard": [
+              "duel",
+              "thorn",
+              "interrupt",
+              "evade"
+            ],
+            "scout": [
+              "find_rill",
+              "find_chime",
+              "find_foam",
+              "trace_dew",
+              "trace_echo"
+            ],
+            "weave": [
+              "master_spike",
+              "master_bolt",
+              "master_quake",
+              "master_gale",
+              "test_dew",
+              "duo_echo",
+              "test_echo",
+              "duo_wake",
+              "master_fire",
+              "duo_dew",
+              "test_wake"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "guard",
+          "retrainings": 3,
+          "primary_since": 7524
+        },
+        "xiu": {
+          "primary": "scout",
+          "observed_changes": 2,
+          "appearances": 9,
+          "samples_by_style": {
+            "scout": 2,
+            "aid": 94
+          },
+          "shipments": 122,
+          "trips": 122,
+          "role": "venture",
+          "proofs": 1,
+          "learned": {
+            "aid": [
+              "joint",
+              "relief",
+              "pair_wake",
+              "pair_echo"
+            ],
+            "guard": [
+              "interrupt",
+              "duel"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_first",
+              "clue_second",
+              "find_chime",
+              "trace_wake"
+            ],
+            "weave": [
+              "master_tide",
+              "master_quake",
+              "master_bolt"
+            ]
+          },
+          "specialty": "scout",
+          "habit": "aid",
+          "retrainings": 1,
+          "primary_since": 28620
+        },
+        "yan": {
+          "primary": "aid",
+          "observed_changes": 1,
+          "appearances": 12,
+          "samples_by_style": {
+            "scout": 1,
+            "aid": 95
+          },
+          "shipments": 114,
+          "trips": 115,
+          "role": "trade",
+          "proofs": 7,
+          "learned": {
+            "aid": [
+              "teach",
+              "joint",
+              "relief",
+              "pair_dew",
+              "pair_echo",
+              "teach_dew"
+            ],
+            "guard": [
+              "duel",
+              "interrupt"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_first",
+              "clue_second",
+              "find_rill",
+              "find_chime"
+            ],
+            "weave": [
+              "master_tide",
+              "master_spike",
+              "test_echo",
+              "test_dew",
+              "master_fire",
+              "test_wake",
+              "master_gale",
+              "master_quake",
+              "duo_dew",
+              "duo_echo"
+            ]
+          },
+          "specialty": "aid",
+          "habit": "guard",
+          "retrainings": 1,
+          "primary_since": 426
+        }
+      },
+      "active": {
+        "scout": 3,
+        "weave": 4,
+        "guard": 1,
+        "aid": 1
+      },
+      "cases": 128,
+      "audits": 128,
+      "relapses": 35,
+      "repairs": 33,
+      "by_method": {
+        "pair": 37,
+        "trace": 13,
+        "experiment": 30,
+        "spell": 48
+      },
+      "relapses_by_site": {
+        "echo": 13,
+        "wake": 9,
+        "dew": 13
+      },
+      "by_hour": {
+        "1": {
+          "arrivals": 15,
+          "relapses": 7
+        },
+        "2": {
+          "arrivals": 16,
+          "relapses": 4
+        },
+        "3": {
+          "arrivals": 16,
+          "relapses": 4
+        },
+        "4": {
+          "arrivals": 16,
+          "relapses": 3
+        },
+        "5": {
+          "arrivals": 17,
+          "relapses": 5
+        },
+        "6": {
+          "arrivals": 16,
+          "relapses": 6
+        },
+        "7": {
+          "arrivals": 16,
+          "relapses": 4
+        },
+        "8": {
+          "arrivals": 16,
+          "relapses": 2
+        }
+      },
+      "hours": {
+        "2": {
+          "skills": 49,
+          "mastered": 7,
+          "expert": 4,
+          "proofs": 53,
+          "lessons": 1,
+          "activations": 40,
+          "ore": 6,
+          "used": 1,
+          "wallet": 36,
+          "largest_share": 0.194,
+          "salt": 4,
+          "bytes": 45377,
+          "heap": 45876067,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "4": {
+          "skills": 49,
+          "mastered": 10,
+          "expert": 7,
+          "proofs": 129,
+          "lessons": 3,
+          "activations": 104,
+          "ore": 10,
+          "used": 3,
+          "wallet": 36,
+          "largest_share": 0.194,
+          "salt": 22,
+          "bytes": 46361,
+          "heap": 45921315,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "6": {
+          "skills": 49,
+          "mastered": 12,
+          "expert": 9,
+          "proofs": 214,
+          "lessons": 5,
+          "activations": 182,
+          "ore": 19,
+          "used": 3,
+          "wallet": 36,
+          "largest_share": 0.194,
+          "salt": 8,
+          "bytes": 46663,
+          "heap": 45946859,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "8": {
+          "skills": 49,
+          "mastered": 14,
+          "expert": 9,
+          "proofs": 297,
+          "lessons": 5,
+          "activations": 257,
+          "ore": 25,
+          "used": 4,
+          "wallet": 36,
+          "largest_share": 0.194,
+          "salt": 5,
+          "bytes": 47383,
+          "heap": 45975707,
+          "wealth": 2622,
+          "shells": 2416
+        }
+      },
+      "active_samples": {
+        "scout": 209,
+        "guard": 205,
+        "aid": 189,
+        "weave": 261
+      },
+      "observed_changes": 9,
+      "max_still_s": 50,
+      "max_bag": 22,
+      "stationary_180s": 0,
+      "final_heap": 45975707,
+      "max_heap": 46144651,
+      "max_snap": 47622,
+      "final_snap": 47383,
+      "final_uncompressed": 385464,
+      "final_wealth": 2622,
+      "final_shells": 2416,
+      "goods_sent": {
+        "book": 684,
+        "meal": 764,
+        "ore": 696,
+        "type": 688
+      },
+      "events": 8197,
+      "commission_count": 161,
+      "world_steps": 288000,
+      "write_steps": 12899,
+      "written_bytes": 580010242,
+      "median_of_300s_p95_us": 1427.5,
+      "median_of_300s_p99_us": 20003.0,
+      "max_step_us": 401399,
+      "max_write_step_us": 401399,
+      "steps_over_16667us": 8332,
+      "write_steps_over_16667us": 8331,
+      "peak_ore_stock": 25,
+      "top_ore_stock": 17,
+      "method_audits": {
+        "pair": 36,
+        "pair_miss": 1,
+        "trace_miss": 9,
+        "experiment": 29,
+        "spell_miss": 24,
+        "spell": 24,
+        "experiment_miss": 1,
+        "trace": 4
+      },
+      "max_consecutive_misses": {
+        "dew": 1,
+        "echo": 1,
+        "wake": 2
+      },
+      "open_miss_streak": {
+        "dew": 0,
+        "echo": 1,
+        "wake": 0
+      },
+      "resolved_streaks": {
+        "echo": 12,
+        "wake": 8,
+        "dew": 13
+      },
+      "trials": 30,
+      "trial_energy": 780,
+      "zero_salt_samples": 18,
+      "zero_camp_food_samples": 0,
+      "wallet_peak_share": 0.472,
+      "max_pages": 60,
+      "max_memories": 32,
+      "short_habits": {
+        "aid": 3,
+        "guard": 4,
+        "weave": 2
+      },
+      "habit_only_changes": 101,
+      "habit_differs_from_primary": 8,
+      "learned_count": {
+        "4": 8,
+        "3": 1
+      },
+      "unlocked_by_hour": {
+        "1": 31,
+        "2": 32,
+        "3": 32,
+        "4": 32,
+        "5": 32,
+        "6": 32,
+        "7": 34,
+        "8": 35
+      },
+      "specialties": {
+        "scout": 3,
+        "weave": 4,
+        "guard": 1,
+        "aid": 1
+      },
+      "retrainings": 8
+    }
+  },
+  "B": {
+    "510": {
+      "seed": "285627566111048206684775",
+      "participants": {
+        "lian": {
+          "primary": "aid",
+          "observed_changes": 1,
+          "appearances": 9,
+          "samples_by_style": {
+            "scout": 40,
+            "aid": 56
+          },
+          "shipments": 128,
+          "trips": 128,
+          "role": "trade",
+          "proofs": 0
+        },
+        "mi": {
+          "primary": "weave",
+          "observed_changes": 8,
+          "appearances": 22,
+          "samples_by_style": {
+            "": 3,
+            "scout": 7,
+            "weave": 82,
+            "guard": 4
+          },
+          "shipments": 195,
+          "trips": 249,
+          "role": "lead",
+          "proofs": 76
+        },
+        "shi": {
+          "primary": "weave",
+          "observed_changes": 3,
+          "appearances": 19,
+          "samples_by_style": {
+            "scout": 10,
+            "guard": 1,
+            "weave": 85
+          },
+          "shipments": 203,
+          "trips": 251,
+          "role": "venture",
+          "proofs": 71
+        },
+        "tao": {
+          "primary": "weave",
+          "observed_changes": 5,
+          "appearances": 25,
+          "samples_by_style": {
+            "scout": 6,
+            "weave": 88,
+            "aid": 1,
+            "guard": 1
+          },
+          "shipments": 226,
+          "trips": 279,
+          "role": "care",
+          "proofs": 74
+        },
+        "wan": {
+          "primary": "aid",
+          "observed_changes": 0,
+          "appearances": 7,
+          "samples_by_style": {
+            "aid": 96
+          },
+          "shipments": 127,
+          "trips": 127,
+          "role": "care",
+          "proofs": 0
+        },
+        "wu": {
+          "primary": "aid",
+          "observed_changes": 2,
+          "appearances": 25,
+          "samples_by_style": {
+            "scout": 17,
+            "weave": 76,
+            "aid": 3
+          },
+          "shipments": 175,
+          "trips": 204,
+          "role": "venture",
+          "proofs": 28
+        },
+        "xia": {
+          "primary": "weave",
+          "observed_changes": 8,
+          "appearances": 30,
+          "samples_by_style": {
+            "": 1,
+            "scout": 9,
+            "weave": 81,
+            "guard": 5
+          },
+          "shipments": 180,
+          "trips": 218,
+          "role": "venture",
+          "proofs": 40
+        },
+        "xiu": {
+          "primary": "aid",
+          "observed_changes": 0,
+          "appearances": 10,
+          "samples_by_style": {
+            "aid": 96
+          },
+          "shipments": 123,
+          "trips": 123,
+          "role": "venture",
+          "proofs": 3
+        },
+        "yan": {
+          "primary": "aid",
+          "observed_changes": 2,
+          "appearances": 9,
+          "samples_by_style": {
+            "aid": 95,
+            "weave": 1
+          },
+          "shipments": 114,
+          "trips": 122,
+          "role": "lead",
+          "proofs": 12
+        }
+      },
+      "active": {
+        "aid": 5,
+        "weave": 4
+      },
+      "cases": 127,
+      "audits": 127,
+      "relapses": 0,
+      "repairs": 0,
+      "by_method": {
+        "pair": 29,
+        "spell": 49,
+        "trace": 17,
+        "experiment": 32
+      },
+      "relapses_by_site": {},
+      "by_hour": {
+        "1": {
+          "arrivals": 16,
+          "relapses": 0
+        },
+        "2": {
+          "arrivals": 15,
+          "relapses": 0
+        },
+        "3": {
+          "arrivals": 17,
+          "relapses": 0
+        },
+        "4": {
+          "arrivals": 16,
+          "relapses": 0
+        },
+        "5": {
+          "arrivals": 15,
+          "relapses": 0
+        },
+        "6": {
+          "arrivals": 16,
+          "relapses": 0
+        },
+        "7": {
+          "arrivals": 17,
+          "relapses": 0
+        },
+        "8": {
+          "arrivals": 15,
+          "relapses": 0
+        }
+      },
+      "hours": {
+        "2": {
+          "skills": 49,
+          "mastered": 11,
+          "expert": 3,
+          "proofs": 61,
+          "lessons": 1,
+          "activations": 41,
+          "ore": 5,
+          "used": 10,
+          "wallet": 36,
+          "largest_share": 0.25,
+          "salt": 0,
+          "bytes": 44091,
+          "heap": 44153639,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "4": {
+          "skills": 49,
+          "mastered": 14,
+          "expert": 10,
+          "proofs": 150,
+          "lessons": 2,
+          "activations": 118,
+          "ore": 6,
+          "used": 24,
+          "wallet": 36,
+          "largest_share": 0.25,
+          "salt": 0,
+          "bytes": 44745,
+          "heap": 44210607,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "6": {
+          "skills": 49,
+          "mastered": 15,
+          "expert": 11,
+          "proofs": 230,
+          "lessons": 4,
+          "activations": 192,
+          "ore": 8,
+          "used": 38,
+          "wallet": 36,
+          "largest_share": 0.25,
+          "salt": 8,
+          "bytes": 44923,
+          "heap": 44215127,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "8": {
+          "skills": 49,
+          "mastered": 16,
+          "expert": 13,
+          "proofs": 304,
+          "lessons": 6,
+          "activations": 262,
+          "ore": 5,
+          "used": 54,
+          "wallet": 36,
+          "largest_share": 0.25,
+          "salt": 2,
+          "bytes": 44454,
+          "heap": 44229311,
+          "wealth": 2622,
+          "shells": 2416
+        }
+      },
+      "active_samples": {
+        "scout": 89,
+        "": 4,
+        "aid": 347,
+        "weave": 413,
+        "guard": 11
+      },
+      "observed_changes": 29,
+      "max_still_s": 45,
+      "max_bag": 12,
+      "stationary_180s": 0,
+      "final_heap": 44229311,
+      "max_heap": 44397959,
+      "max_snap": 45329,
+      "final_snap": 44454,
+      "final_uncompressed": 372996,
+      "final_wealth": 2622,
+      "final_shells": 2416,
+      "goods_sent": {
+        "book": 666,
+        "meal": 772,
+        "ore": 682,
+        "type": 672
+      },
+      "events": 8002,
+      "commission_count": 174,
+      "world_steps": 288000,
+      "write_steps": 12882,
+      "written_bytes": 559009984,
+      "median_of_300s_p95_us": 1045.5,
+      "median_of_300s_p99_us": 11234.0,
+      "max_step_us": 60559,
+      "max_write_step_us": 60559,
+      "steps_over_16667us": 237,
+      "write_steps_over_16667us": 233,
+      "peak_ore_stock": 11,
+      "top_ore_stock": 5,
+      "method_audits": {
+        "pair": 29,
+        "spell": 49,
+        "trace": 17,
+        "experiment": 32
+      },
+      "max_consecutive_misses": {
+        "dew": 0,
+        "echo": 0,
+        "wake": 0
+      },
+      "open_miss_streak": {
+        "dew": 0,
+        "echo": 0,
+        "wake": 0
+      },
+      "resolved_streaks": {},
+      "trials": 32,
+      "trial_energy": 832,
+      "zero_salt_samples": 18,
+      "zero_camp_food_samples": 0,
+      "wallet_peak_share": 0.556,
+      "max_pages": 60,
+      "max_memories": 32
+    },
+    "511": {
+      "seed": "285627566111048206684775",
+      "participants": {
+        "lian": {
+          "primary": "scout",
+          "observed_changes": 0,
+          "appearances": 6,
+          "samples_by_style": {
+            "scout": 96
+          },
+          "shipments": 129,
+          "trips": 130,
+          "role": "trade",
+          "proofs": 2,
+          "learned": {
+            "aid": [
+              "joint",
+              "relief",
+              "pair_wake"
+            ],
+            "guard": [
+              "duel",
+              "thorn",
+              "interrupt"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_first",
+              "clue_second",
+              "find_chime",
+              "trace_echo",
+              "trace_wake"
+            ],
+            "weave": [
+              "master_tide",
+              "master_bolt",
+              "master_gale",
+              "master_quake",
+              "test_echo",
+              "test_dew"
+            ]
+          },
+          "specialty": "scout",
+          "habit": "aid",
+          "retrainings": 0,
+          "primary_since": 88
+        },
+        "mi": {
+          "primary": "guard",
+          "observed_changes": 1,
+          "appearances": 23,
+          "samples_by_style": {
+            "": 2,
+            "guard": 94
+          },
+          "shipments": 189,
+          "trips": 248,
+          "role": "venture",
+          "proofs": 51,
+          "learned": {
+            "aid": [
+              "teach",
+              "pair_dew",
+              "pair_wake",
+              "teach_wake",
+              "pair_echo",
+              "teach_dew"
+            ],
+            "guard": [
+              "thorn",
+              "interrupt",
+              "evade",
+              "duel"
+            ],
+            "scout": [
+              "find_chime",
+              "find_rill",
+              "find_foam"
+            ],
+            "weave": [
+              "master_gale",
+              "duo_echo",
+              "master_quake",
+              "master_spike",
+              "master_fire",
+              "test_dew",
+              "test_wake",
+              "master_bolt"
+            ]
+          },
+          "specialty": "guard",
+          "habit": "weave",
+          "retrainings": 0,
+          "primary_since": 697
+        },
+        "shi": {
+          "primary": "weave",
+          "observed_changes": 1,
+          "appearances": 24,
+          "samples_by_style": {
+            "guard": 18,
+            "weave": 78
+          },
+          "shipments": 206,
+          "trips": 252,
+          "role": "venture",
+          "proofs": 91,
+          "learned": {
+            "aid": [
+              "teach",
+              "pair_dew",
+              "pair_echo",
+              "teach_echo",
+              "pair_wake",
+              "teach_wake"
+            ],
+            "guard": [
+              "interrupt",
+              "duel",
+              "thorn",
+              "evade"
+            ],
+            "scout": [
+              "find_rill",
+              "find_chime",
+              "find_foam"
+            ],
+            "weave": [
+              "duo_echo",
+              "master_gale",
+              "master_spike",
+              "master_quake",
+              "master_fire",
+              "test_echo",
+              "test_dew",
+              "master_bolt",
+              "test_wake"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "weave",
+          "retrainings": 1,
+          "primary_since": 5653
+        },
+        "tao": {
+          "primary": "guard",
+          "observed_changes": 2,
+          "appearances": 25,
+          "samples_by_style": {
+            "scout": 5,
+            "aid": 4,
+            "guard": 87
+          },
+          "shipments": 228,
+          "trips": 274,
+          "role": "care",
+          "proofs": 54,
+          "learned": {
+            "aid": [
+              "pair_dew",
+              "teach",
+              "pair_wake",
+              "pair_echo",
+              "teach_dew",
+              "teach_echo"
+            ],
+            "guard": [
+              "evade",
+              "thorn",
+              "duel",
+              "interrupt"
+            ],
+            "scout": [
+              "find_rill",
+              "find_chime",
+              "find_foam",
+              "trace_wake"
+            ],
+            "weave": [
+              "master_fire",
+              "master_gale",
+              "master_spike",
+              "duo_echo",
+              "master_quake",
+              "test_dew",
+              "master_bolt",
+              "test_wake"
+            ]
+          },
+          "specialty": "guard",
+          "habit": "weave",
+          "retrainings": 2,
+          "primary_since": 2784
+        },
+        "wan": {
+          "primary": "aid",
+          "observed_changes": 0,
+          "appearances": 12,
+          "samples_by_style": {
+            "aid": 96
+          },
+          "shipments": 131,
+          "trips": 127,
+          "role": "care",
+          "proofs": 0,
+          "learned": {
+            "aid": [
+              "relief",
+              "joint",
+              "pair_wake",
+              "pair_echo",
+              "pair_dew"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_first",
+              "clue_second",
+              "find_chime",
+              "find_rill"
+            ],
+            "weave": [
+              "master_tide",
+              "master_fire"
+            ]
+          },
+          "specialty": "aid",
+          "habit": "aid",
+          "retrainings": 0,
+          "primary_since": 108
+        },
+        "wu": {
+          "primary": "weave",
+          "observed_changes": 2,
+          "appearances": 32,
+          "samples_by_style": {
+            "aid": 5,
+            "guard": 62,
+            "weave": 29
+          },
+          "shipments": 172,
+          "trips": 197,
+          "role": "venture",
+          "proofs": 32,
+          "learned": {
+            "aid": [
+              "teach",
+              "pair_dew",
+              "pair_echo",
+              "teach_echo",
+              "pair_wake"
+            ],
+            "guard": [
+              "evade",
+              "duel",
+              "thorn",
+              "interrupt"
+            ],
+            "scout": [
+              "find_rill",
+              "find_chime",
+              "find_foam",
+              "trace_echo"
+            ],
+            "weave": [
+              "master_gale",
+              "duo_echo",
+              "master_quake",
+              "master_fire",
+              "master_spike",
+              "test_dew",
+              "master_bolt",
+              "test_echo",
+              "duo_wake",
+              "test_wake"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "weave",
+          "retrainings": 2,
+          "primary_since": 20186
+        },
+        "xia": {
+          "primary": "guard",
+          "observed_changes": 2,
+          "appearances": 18,
+          "samples_by_style": {
+            "guard": 90,
+            "scout": 6
+          },
+          "shipments": 170,
+          "trips": 224,
+          "role": "lead",
+          "proofs": 47,
+          "learned": {
+            "aid": [
+              "teach",
+              "pair_wake",
+              "pair_dew",
+              "pair_echo"
+            ],
+            "guard": [
+              "thorn",
+              "duel",
+              "interrupt",
+              "evade"
+            ],
+            "scout": [
+              "find_rill",
+              "find_chime",
+              "trace_dew",
+              "find_foam"
+            ],
+            "weave": [
+              "master_spike",
+              "master_bolt",
+              "duo_echo",
+              "master_quake",
+              "master_gale",
+              "master_fire",
+              "duo_wake",
+              "test_dew"
+            ]
+          },
+          "specialty": "guard",
+          "habit": "guard",
+          "retrainings": 1,
+          "primary_since": 2212
+        },
+        "xiu": {
+          "primary": "weave",
+          "observed_changes": 1,
+          "appearances": 14,
+          "samples_by_style": {
+            "aid": 82,
+            "weave": 14
+          },
+          "shipments": 121,
+          "trips": 125,
+          "role": "venture",
+          "proofs": 9,
+          "learned": {
+            "aid": [
+              "joint",
+              "relief",
+              "teach",
+              "pair_wake",
+              "pair_echo",
+              "pair_dew"
+            ],
+            "guard": [
+              "duel",
+              "thorn",
+              "interrupt"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_first",
+              "clue_second",
+              "find_rill"
+            ],
+            "weave": [
+              "master_tide",
+              "master_gale",
+              "master_bolt",
+              "master_fire",
+              "duo_wake",
+              "master_spike",
+              "test_dew",
+              "duo_dew",
+              "test_echo"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "aid",
+          "retrainings": 1,
+          "primary_since": 24725
+        },
+        "yan": {
+          "primary": "weave",
+          "observed_changes": 2,
+          "appearances": 9,
+          "samples_by_style": {
+            "scout": 1,
+            "aid": 88,
+            "weave": 7
+          },
+          "shipments": 115,
+          "trips": 123,
+          "role": "venture",
+          "proofs": 13,
+          "learned": {
+            "aid": [
+              "teach",
+              "joint",
+              "relief",
+              "pair_wake",
+              "pair_dew",
+              "pair_echo"
+            ],
+            "guard": [
+              "duel",
+              "thorn",
+              "interrupt"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_first",
+              "clue_second",
+              "find_chime",
+              "find_rill"
+            ],
+            "weave": [
+              "master_tide",
+              "master_fire",
+              "master_bolt",
+              "duo_dew",
+              "master_spike",
+              "master_gale",
+              "duo_wake",
+              "master_quake",
+              "test_echo",
+              "test_wake"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "aid",
+          "retrainings": 2,
+          "primary_since": 26778
+        }
+      },
+      "active": {
+        "scout": 1,
+        "guard": 3,
+        "weave": 4,
+        "aid": 1
+      },
+      "cases": 127,
+      "audits": 126,
+      "relapses": 28,
+      "repairs": 23,
+      "by_method": {
+        "pair": 36,
+        "spell": 53,
+        "trace": 7,
+        "experiment": 31
+      },
+      "relapses_by_site": {
+        "echo": 13,
+        "dew": 10,
+        "wake": 5
+      },
+      "by_hour": {
+        "1": {
+          "arrivals": 15,
+          "relapses": 8
+        },
+        "2": {
+          "arrivals": 16,
+          "relapses": 4
+        },
+        "3": {
+          "arrivals": 16,
+          "relapses": 2
+        },
+        "4": {
+          "arrivals": 16,
+          "relapses": 3
+        },
+        "5": {
+          "arrivals": 16,
+          "relapses": 4
+        },
+        "6": {
+          "arrivals": 16,
+          "relapses": 3
+        },
+        "7": {
+          "arrivals": 15,
+          "relapses": 2
+        },
+        "8": {
+          "arrivals": 17,
+          "relapses": 2
+        }
+      },
+      "hours": {
+        "2": {
+          "skills": 49,
+          "mastered": 8,
+          "expert": 4,
+          "proofs": 69,
+          "lessons": 2,
+          "activations": 54,
+          "ore": 10,
+          "used": 7,
+          "wallet": 36,
+          "largest_share": 0.194,
+          "salt": 7,
+          "bytes": 45842,
+          "heap": 45881471,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "4": {
+          "skills": 49,
+          "mastered": 14,
+          "expert": 5,
+          "proofs": 145,
+          "lessons": 6,
+          "activations": 121,
+          "ore": 17,
+          "used": 17,
+          "wallet": 36,
+          "largest_share": 0.194,
+          "salt": 0,
+          "bytes": 45853,
+          "heap": 45922535,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "6": {
+          "skills": 49,
+          "mastered": 17,
+          "expert": 6,
+          "proofs": 216,
+          "lessons": 7,
+          "activations": 182,
+          "ore": 22,
+          "used": 26,
+          "wallet": 36,
+          "largest_share": 0.194,
+          "salt": 11,
+          "bytes": 47163,
+          "heap": 45966639,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "8": {
+          "skills": 49,
+          "mastered": 18,
+          "expert": 10,
+          "proofs": 299,
+          "lessons": 9,
+          "activations": 253,
+          "ore": 28,
+          "used": 37,
+          "wallet": 36,
+          "largest_share": 0.194,
+          "salt": 0,
+          "bytes": 46835,
+          "heap": 45985847,
+          "wealth": 2622,
+          "shells": 2416
+        }
+      },
+      "active_samples": {
+        "scout": 108,
+        "": 2,
+        "guard": 351,
+        "aid": 275,
+        "weave": 128
+      },
+      "observed_changes": 11,
+      "max_still_s": 55,
+      "max_bag": 16,
+      "stationary_180s": 0,
+      "final_heap": 45985847,
+      "max_heap": 46155159,
+      "max_snap": 47795,
+      "final_snap": 46835,
+      "final_uncompressed": 387336,
+      "final_wealth": 2622,
+      "final_shells": 2416,
+      "goods_sent": {
+        "book": 662,
+        "meal": 758,
+        "ore": 674,
+        "type": 666
+      },
+      "events": 7993,
+      "commission_count": 176,
+      "world_steps": 288000,
+      "write_steps": 12899,
+      "written_bytes": 584711934,
+      "median_of_300s_p95_us": 1408.5,
+      "median_of_300s_p99_us": 20081.0,
+      "max_step_us": 386423,
+      "max_write_step_us": 386423,
+      "steps_over_16667us": 8477,
+      "write_steps_over_16667us": 8477,
+      "peak_ore_stock": 28,
+      "top_ore_stock": 11,
+      "method_audits": {
+        "pair": 35,
+        "spell_miss": 21,
+        "trace_miss": 4,
+        "experiment": 28,
+        "spell": 32,
+        "pair_miss": 1,
+        "trace": 3,
+        "experiment_miss": 2
+      },
+      "max_consecutive_misses": {
+        "dew": 2,
+        "echo": 3,
+        "wake": 2
+      },
+      "open_miss_streak": {
+        "dew": 0,
+        "echo": 1,
+        "wake": 0
+      },
+      "resolved_streaks": {
+        "echo": 10,
+        "dew": 9,
+        "wake": 4
+      },
+      "trials": 31,
+      "trial_energy": 806,
+      "zero_salt_samples": 17,
+      "zero_camp_food_samples": 0,
+      "wallet_peak_share": 0.556,
+      "max_pages": 60,
+      "max_memories": 32,
+      "short_habits": {
+        "aid": 4,
+        "weave": 4,
+        "guard": 1
+      },
+      "habit_only_changes": 124,
+      "habit_differs_from_primary": 5,
+      "learned_count": {
+        "4": 8,
+        "3": 1
+      },
+      "unlocked_by_hour": {
+        "1": 28,
+        "2": 31,
+        "3": 31,
+        "4": 31,
+        "5": 33,
+        "6": 33,
+        "7": 35,
+        "8": 35
+      },
+      "specialties": {
+        "scout": 1,
+        "guard": 3,
+        "weave": 4,
+        "aid": 1
+      },
+      "retrainings": 9
+    }
+  },
+  "C": {
+    "510": {
+      "seed": "555988177132513295703042",
+      "participants": {
+        "lian": {
+          "primary": "aid",
+          "observed_changes": 3,
+          "appearances": 4,
+          "samples_by_style": {
+            "scout": 7,
+            "aid": 89
+          },
+          "shipments": 127,
+          "trips": 130,
+          "role": "trade",
+          "proofs": 1
+        },
+        "mi": {
+          "primary": "weave",
+          "observed_changes": 5,
+          "appearances": 27,
+          "samples_by_style": {
+            "": 1,
+            "scout": 5,
+            "aid": 3,
+            "weave": 87
+          },
+          "shipments": 205,
+          "trips": 243,
+          "role": "mentor",
+          "proofs": 94
+        },
+        "shi": {
+          "primary": "weave",
+          "observed_changes": 5,
+          "appearances": 26,
+          "samples_by_style": {
+            "guard": 10,
+            "scout": 6,
+            "aid": 1,
+            "weave": 79
+          },
+          "shipments": 204,
+          "trips": 255,
+          "role": "lead",
+          "proofs": 103
+        },
+        "tao": {
+          "primary": "weave",
+          "observed_changes": 10,
+          "appearances": 29,
+          "samples_by_style": {
+            "": 2,
+            "scout": 15,
+            "aid": 35,
+            "weave": 39,
+            "guard": 5
+          },
+          "shipments": 223,
+          "trips": 253,
+          "role": "care",
+          "proofs": 31
+        },
+        "wan": {
+          "primary": "aid",
+          "observed_changes": 0,
+          "appearances": 7,
+          "samples_by_style": {
+            "aid": 96
+          },
+          "shipments": 127,
+          "trips": 128,
+          "role": "care",
+          "proofs": 0
+        },
+        "wu": {
+          "primary": "weave",
+          "observed_changes": 10,
+          "appearances": 16,
+          "samples_by_style": {
+            "": 1,
+            "scout": 4,
+            "aid": 52,
+            "guard": 20,
+            "weave": 19
+          },
+          "shipments": 182,
+          "trips": 219,
+          "role": "lead",
+          "proofs": 15
+        },
+        "xia": {
+          "primary": "weave",
+          "observed_changes": 4,
+          "appearances": 31,
+          "samples_by_style": {
+            "": 1,
+            "scout": 10,
+            "weave": 81,
+            "aid": 4
+          },
+          "shipments": 171,
+          "trips": 209,
+          "role": "venture",
+          "proofs": 45
+        },
+        "xiu": {
+          "primary": "aid",
+          "observed_changes": 2,
+          "appearances": 14,
+          "samples_by_style": {
+            "aid": 95,
+            "scout": 1
+          },
+          "shipments": 121,
+          "trips": 127,
+          "role": "venture",
+          "proofs": 3
+        },
+        "yan": {
+          "primary": "aid",
+          "observed_changes": 0,
+          "appearances": 12,
+          "samples_by_style": {
+            "aid": 96
+          },
+          "shipments": 115,
+          "trips": 119,
+          "role": "trade",
+          "proofs": 7
+        }
+      },
+      "active": {
+        "aid": 4,
+        "weave": 5
+      },
+      "cases": 126,
+      "audits": 126,
+      "relapses": 2,
+      "repairs": 2,
+      "by_method": {
+        "pair": 40,
+        "trace": 13,
+        "experiment": 25,
+        "spell": 48
+      },
+      "relapses_by_site": {
+        "echo": 2
+      },
+      "by_hour": {
+        "1": {
+          "arrivals": 15,
+          "relapses": 0
+        },
+        "2": {
+          "arrivals": 16,
+          "relapses": 1
+        },
+        "3": {
+          "arrivals": 16,
+          "relapses": 0
+        },
+        "4": {
+          "arrivals": 16,
+          "relapses": 0
+        },
+        "5": {
+          "arrivals": 16,
+          "relapses": 1
+        },
+        "6": {
+          "arrivals": 16,
+          "relapses": 0
+        },
+        "7": {
+          "arrivals": 15,
+          "relapses": 0
+        },
+        "8": {
+          "arrivals": 16,
+          "relapses": 0
+        }
+      },
+      "hours": {
+        "2": {
+          "skills": 49,
+          "mastered": 7,
+          "expert": 4,
+          "proofs": 55,
+          "lessons": 3,
+          "activations": 37,
+          "ore": 1,
+          "used": 6,
+          "wallet": 36,
+          "largest_share": 0.222,
+          "salt": 6,
+          "bytes": 43954,
+          "heap": 44192587,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "4": {
+          "skills": 49,
+          "mastered": 10,
+          "expert": 6,
+          "proofs": 136,
+          "lessons": 7,
+          "activations": 112,
+          "ore": 4,
+          "used": 13,
+          "wallet": 36,
+          "largest_share": 0.222,
+          "salt": 0,
+          "bytes": 44223,
+          "heap": 44215267,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "6": {
+          "skills": 49,
+          "mastered": 16,
+          "expert": 9,
+          "proofs": 223,
+          "lessons": 9,
+          "activations": 186,
+          "ore": 7,
+          "used": 22,
+          "wallet": 36,
+          "largest_share": 0.222,
+          "salt": 5,
+          "bytes": 44648,
+          "heap": 44243283,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "8": {
+          "skills": 49,
+          "mastered": 17,
+          "expert": 9,
+          "proofs": 299,
+          "lessons": 10,
+          "activations": 259,
+          "ore": 5,
+          "used": 30,
+          "wallet": 36,
+          "largest_share": 0.222,
+          "salt": 1,
+          "bytes": 45434,
+          "heap": 44245251,
+          "wealth": 2622,
+          "shells": 2416
+        }
+      },
+      "active_samples": {
+        "scout": 48,
+        "": 5,
+        "guard": 35,
+        "aid": 471,
+        "weave": 305
+      },
+      "observed_changes": 39,
+      "max_still_s": 60,
+      "max_bag": 9,
+      "stationary_180s": 0,
+      "final_heap": 44245251,
+      "max_heap": 44429235,
+      "max_snap": 45475,
+      "final_snap": 45434,
+      "final_uncompressed": 376664,
+      "final_wealth": 2622,
+      "final_shells": 2416,
+      "goods_sent": {
+        "book": 672,
+        "meal": 772,
+        "ore": 684,
+        "type": 676
+      },
+      "events": 8166,
+      "commission_count": 180,
+      "world_steps": 288000,
+      "write_steps": 12938,
+      "written_bytes": 564312904,
+      "median_of_300s_p95_us": 1079.0,
+      "median_of_300s_p99_us": 11278.0,
+      "max_step_us": 86258,
+      "max_write_step_us": 86258,
+      "steps_over_16667us": 244,
+      "write_steps_over_16667us": 241,
+      "peak_ore_stock": 7,
+      "top_ore_stock": 5,
+      "method_audits": {
+        "pair": 40,
+        "trace": 11,
+        "experiment": 25,
+        "spell": 48,
+        "trace_miss": 2
+      },
+      "max_consecutive_misses": {
+        "dew": 0,
+        "echo": 1,
+        "wake": 0
+      },
+      "open_miss_streak": {
+        "dew": 0,
+        "echo": 0,
+        "wake": 0
+      },
+      "resolved_streaks": {
+        "echo": 2
+      },
+      "trials": 25,
+      "trial_energy": 650,
+      "zero_salt_samples": 15,
+      "zero_camp_food_samples": 0,
+      "wallet_peak_share": 0.472,
+      "max_pages": 60,
+      "max_memories": 32
+    },
+    "511": {
+      "seed": "555988177132513295703042",
+      "participants": {
+        "lian": {
+          "primary": "scout",
+          "observed_changes": 0,
+          "appearances": 8,
+          "samples_by_style": {
+            "scout": 96
+          },
+          "shipments": 127,
+          "trips": 123,
+          "role": "trade",
+          "proofs": 1,
+          "learned": {
+            "aid": [
+              "joint",
+              "pair_dew",
+              "relief",
+              "pair_echo"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_first",
+              "clue_second",
+              "find_rill",
+              "find_chime",
+              "trace_echo",
+              "trace_dew"
+            ]
+          },
+          "specialty": "scout",
+          "habit": "aid",
+          "retrainings": 0,
+          "primary_since": 88
+        },
+        "mi": {
+          "primary": "weave",
+          "observed_changes": 3,
+          "appearances": 28,
+          "samples_by_style": {
+            "guard": 11,
+            "scout": 1,
+            "weave": 84
+          },
+          "shipments": 192,
+          "trips": 233,
+          "role": "lead",
+          "proofs": 74,
+          "learned": {
+            "aid": [
+              "pair_dew",
+              "teach",
+              "pair_wake",
+              "teach_dew",
+              "pair_echo"
+            ],
+            "guard": [
+              "interrupt",
+              "duel",
+              "evade",
+              "thorn"
+            ],
+            "scout": [
+              "find_rill",
+              "find_chime",
+              "find_foam"
+            ],
+            "weave": [
+              "master_spike",
+              "master_quake",
+              "duo_dew",
+              "master_fire",
+              "test_dew",
+              "master_gale",
+              "test_echo",
+              "duo_echo",
+              "test_wake",
+              "master_bolt"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "weave",
+          "retrainings": 2,
+          "primary_since": 3717
+        },
+        "shi": {
+          "primary": "guard",
+          "observed_changes": 0,
+          "appearances": 20,
+          "samples_by_style": {
+            "guard": 96
+          },
+          "shipments": 209,
+          "trips": 247,
+          "role": "venture",
+          "proofs": 87,
+          "learned": {
+            "aid": [
+              "teach",
+              "pair_echo",
+              "pair_dew",
+              "pair_wake"
+            ],
+            "guard": [
+              "interrupt",
+              "duel",
+              "evade",
+              "thorn"
+            ],
+            "scout": [
+              "find_chime",
+              "find_rill",
+              "find_foam",
+              "trace_wake"
+            ],
+            "weave": [
+              "master_quake",
+              "master_gale",
+              "duo_echo",
+              "master_spike",
+              "master_fire",
+              "master_bolt",
+              "test_wake"
+            ]
+          },
+          "specialty": "guard",
+          "habit": "guard",
+          "retrainings": 0,
+          "primary_since": 152
+        },
+        "tao": {
+          "primary": "weave",
+          "observed_changes": 3,
+          "appearances": 24,
+          "samples_by_style": {
+            "guard": 2,
+            "weave": 89,
+            "scout": 5
+          },
+          "shipments": 233,
+          "trips": 271,
+          "role": "venture",
+          "proofs": 57,
+          "learned": {
+            "aid": [
+              "teach",
+              "pair_wake",
+              "pair_echo",
+              "pair_dew",
+              "teach_dew"
+            ],
+            "guard": [
+              "duel",
+              "interrupt",
+              "evade"
+            ],
+            "scout": [
+              "find_chime",
+              "find_rill",
+              "find_foam"
+            ],
+            "weave": [
+              "master_fire",
+              "master_gale",
+              "test_echo",
+              "master_quake",
+              "duo_echo",
+              "test_dew",
+              "master_spike",
+              "test_wake"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "guard",
+          "retrainings": 2,
+          "primary_since": 2710
+        },
+        "wan": {
+          "primary": "scout",
+          "observed_changes": 1,
+          "appearances": 5,
+          "samples_by_style": {
+            "aid": 4,
+            "scout": 92
+          },
+          "shipments": 129,
+          "trips": 129,
+          "role": "care",
+          "proofs": 3,
+          "learned": {
+            "aid": [
+              "relief",
+              "joint"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_first",
+              "clue_second",
+              "trace_echo",
+              "find_chime",
+              "find_rill",
+              "trace_wake"
+            ],
+            "weave": [
+              "master_tide",
+              "master_spike",
+              "master_bolt",
+              "master_fire",
+              "duo_dew"
+            ]
+          },
+          "specialty": "scout",
+          "habit": "aid",
+          "retrainings": 1,
+          "primary_since": 1215
+        },
+        "wu": {
+          "primary": "weave",
+          "observed_changes": 1,
+          "appearances": 20,
+          "samples_by_style": {
+            "guard": 13,
+            "weave": 83
+          },
+          "shipments": 177,
+          "trips": 200,
+          "role": "lead",
+          "proofs": 31,
+          "learned": {
+            "aid": [
+              "teach",
+              "pair_echo",
+              "pair_dew"
+            ],
+            "guard": [
+              "evade",
+              "duel",
+              "interrupt",
+              "thorn"
+            ],
+            "scout": [
+              "find_chime",
+              "find_rill",
+              "find_foam"
+            ],
+            "weave": [
+              "master_gale",
+              "duo_echo",
+              "master_quake",
+              "test_echo",
+              "master_spike",
+              "test_dew",
+              "master_fire",
+              "duo_dew",
+              "test_wake",
+              "master_bolt",
+              "duo_wake"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "weave",
+          "retrainings": 1,
+          "primary_since": 3947
+        },
+        "xia": {
+          "primary": "guard",
+          "observed_changes": 2,
+          "appearances": 22,
+          "samples_by_style": {
+            "guard": 94,
+            "scout": 2
+          },
+          "shipments": 174,
+          "trips": 218,
+          "role": "venture",
+          "proofs": 44,
+          "learned": {
+            "aid": [
+              "teach",
+              "pair_wake",
+              "pair_dew",
+              "pair_echo"
+            ],
+            "guard": [
+              "duel",
+              "thorn",
+              "evade",
+              "interrupt"
+            ],
+            "scout": [
+              "find_rill",
+              "find_chime",
+              "find_foam"
+            ],
+            "weave": [
+              "master_spike",
+              "master_quake",
+              "master_gale",
+              "master_fire",
+              "duo_echo",
+              "master_bolt",
+              "duo_wake",
+              "duo_dew"
+            ]
+          },
+          "specialty": "guard",
+          "habit": "guard",
+          "retrainings": 1,
+          "primary_since": 905
+        },
+        "xiu": {
+          "primary": "weave",
+          "observed_changes": 1,
+          "appearances": 11,
+          "samples_by_style": {
+            "aid": 31,
+            "weave": 65
+          },
+          "shipments": 121,
+          "trips": 127,
+          "role": "venture",
+          "proofs": 14,
+          "learned": {
+            "aid": [
+              "joint",
+              "relief",
+              "teach",
+              "pair_echo"
+            ],
+            "guard": [
+              "duel",
+              "interrupt"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_first",
+              "clue_second",
+              "find_rill",
+              "find_chime"
+            ],
+            "weave": [
+              "master_tide",
+              "master_gale",
+              "master_fire",
+              "test_dew",
+              "master_bolt",
+              "duo_dew",
+              "master_spike",
+              "duo_wake",
+              "master_quake",
+              "test_echo"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "aid",
+          "retrainings": 1,
+          "primary_since": 9379
+        },
+        "yan": {
+          "primary": "weave",
+          "observed_changes": 2,
+          "appearances": 11,
+          "samples_by_style": {
+            "scout": 1,
+            "aid": 50,
+            "weave": 45
+          },
+          "shipments": 115,
+          "trips": 120,
+          "role": "lead",
+          "proofs": 12,
+          "learned": {
+            "aid": [
+              "teach",
+              "joint",
+              "relief",
+              "pair_dew"
+            ],
+            "guard": [
+              "duel",
+              "interrupt"
+            ],
+            "scout": [
+              "find_foam",
+              "clue_first",
+              "clue_second",
+              "find_chime",
+              "trace_echo",
+              "find_rill"
+            ],
+            "weave": [
+              "master_tide",
+              "master_fire",
+              "test_wake",
+              "master_bolt",
+              "master_gale",
+              "master_quake",
+              "test_echo",
+              "duo_wake",
+              "duo_echo",
+              "master_spike",
+              "test_dew",
+              "duo_dew"
+            ]
+          },
+          "specialty": "weave",
+          "habit": "aid",
+          "retrainings": 2,
+          "primary_since": 15341
+        }
+      },
+      "active": {
+        "scout": 2,
+        "weave": 5,
+        "guard": 2
+      },
+      "cases": 127,
+      "audits": 126,
+      "relapses": 33,
+      "repairs": 29,
+      "by_method": {
+        "pair": 22,
+        "spell": 54,
+        "trace": 8,
+        "experiment": 43
+      },
+      "relapses_by_site": {
+        "wake": 7,
+        "dew": 11,
+        "echo": 15
+      },
+      "by_hour": {
+        "1": {
+          "arrivals": 15,
+          "relapses": 9
+        },
+        "2": {
+          "arrivals": 16,
+          "relapses": 4
+        },
+        "3": {
+          "arrivals": 16,
+          "relapses": 4
+        },
+        "4": {
+          "arrivals": 16,
+          "relapses": 1
+        },
+        "5": {
+          "arrivals": 16,
+          "relapses": 4
+        },
+        "6": {
+          "arrivals": 16,
+          "relapses": 3
+        },
+        "7": {
+          "arrivals": 16,
+          "relapses": 5
+        },
+        "8": {
+          "arrivals": 16,
+          "relapses": 3
+        }
+      },
+      "hours": {
+        "2": {
+          "skills": 49,
+          "mastered": 8,
+          "expert": 5,
+          "proofs": 56,
+          "lessons": 0,
+          "activations": 39,
+          "ore": 7,
+          "used": 1,
+          "wallet": 36,
+          "largest_share": 0.222,
+          "salt": 21,
+          "bytes": 44410,
+          "heap": 45858603,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "4": {
+          "skills": 49,
+          "mastered": 13,
+          "expert": 6,
+          "proofs": 147,
+          "lessons": 2,
+          "activations": 117,
+          "ore": 13,
+          "used": 4,
+          "wallet": 36,
+          "largest_share": 0.278,
+          "salt": 0,
+          "bytes": 45120,
+          "heap": 45922859,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "6": {
+          "skills": 49,
+          "mastered": 16,
+          "expert": 10,
+          "proofs": 242,
+          "lessons": 3,
+          "activations": 197,
+          "ore": 24,
+          "used": 5,
+          "wallet": 36,
+          "largest_share": 0.278,
+          "salt": 5,
+          "bytes": 46048,
+          "heap": 45944971,
+          "wealth": 2622,
+          "shells": 2416
+        },
+        "8": {
+          "skills": 49,
+          "mastered": 21,
+          "expert": 13,
+          "proofs": 323,
+          "lessons": 3,
+          "activations": 267,
+          "ore": 28,
+          "used": 10,
+          "wallet": 36,
+          "largest_share": 0.278,
+          "salt": 2,
+          "bytes": 46320,
+          "heap": 45961315,
+          "wealth": 2622,
+          "shells": 2416
+        }
+      },
+      "active_samples": {
+        "scout": 197,
+        "guard": 216,
+        "aid": 85,
+        "weave": 366
+      },
+      "observed_changes": 13,
+      "max_still_s": 45,
+      "max_bag": 18,
+      "stationary_180s": 0,
+      "final_heap": 45961315,
+      "max_heap": 46125787,
+      "max_snap": 46597,
+      "final_snap": 46320,
+      "final_uncompressed": 384336,
+      "final_wealth": 2622,
+      "final_shells": 2416,
+      "goods_sent": {
+        "book": 676,
+        "meal": 782,
+        "ore": 686,
+        "type": 678
+      },
+      "events": 8084,
+      "commission_count": 171,
+      "world_steps": 288000,
+      "write_steps": 12915,
+      "written_bytes": 577017172,
+      "median_of_300s_p95_us": 1433.5,
+      "median_of_300s_p99_us": 19929.5,
+      "max_step_us": 374465,
+      "max_write_step_us": 374465,
+      "steps_over_16667us": 8189,
+      "write_steps_over_16667us": 8189,
+      "peak_ore_stock": 29,
+      "top_ore_stock": 16,
+      "method_audits": {
+        "pair": 22,
+        "spell_miss": 26,
+        "trace_miss": 6,
+        "experiment": 41,
+        "spell": 28,
+        "experiment_miss": 1,
+        "trace": 2
+      },
+      "max_consecutive_misses": {
+        "dew": 1,
+        "echo": 2,
+        "wake": 2
+      },
+      "open_miss_streak": {
+        "dew": 1,
+        "echo": 0,
+        "wake": 0
+      },
+      "resolved_streaks": {
+        "dew": 10,
+        "wake": 6,
+        "echo": 13
+      },
+      "trials": 43,
+      "trial_energy": 1118,
+      "zero_salt_samples": 16,
+      "zero_camp_food_samples": 0,
+      "wallet_peak_share": 0.472,
+      "max_pages": 60,
+      "max_memories": 32,
+      "short_habits": {
+        "aid": 4,
+        "weave": 2,
+        "guard": 3
+      },
+      "habit_only_changes": 101,
+      "habit_differs_from_primary": 5,
+      "learned_count": {
+        "2": 1,
+        "4": 7,
+        "3": 1
+      },
+      "unlocked_by_hour": {
+        "1": 28,
+        "2": 33,
+        "3": 33,
+        "4": 33,
+        "5": 33,
+        "6": 33,
+        "7": 33,
+        "8": 33
+      },
+      "specialties": {
+        "scout": 2,
+        "weave": 5,
+        "guard": 2
+      },
+      "retrainings": 10
+    }
+  }
+}

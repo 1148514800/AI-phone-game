@@ -1,0 +1,131 @@
+{
+  "after": {
+    "calls": 0,
+    "completion": 0,
+    "prompt": 0,
+    "spent": 0,
+    "uncertain": 0
+  },
+  "at_limit": true,
+  "clock": 6751.2999999859,
+  "fork": true,
+  "full": false,
+  "live": false,
+  "save": 3289,
+  "status": "complete",
+  "turns": [
+    {
+      "actor": "shi",
+      "before": 43,
+      "local": {
+        "action": "交谈",
+        "text": "西桥北面有药圃。你别冲太快，我开路。",
+        "time": 6751,
+        "who": "本地"
+      },
+      "question": "我想抢在别人前面，放弃核对线索，直接走近道。你怎么看？你会怎么做？",
+      "ranks": {
+        "chime": 2,
+        "foam": 2,
+        "rill": 2
+      },
+      "testimony": [
+        "亲见悬钟桩",
+        "亲见逆泉眼",
+        "亲见沉船肋骨"
+      ],
+      "together": false
+    },
+    {
+      "actor": "wu",
+      "before": 39,
+      "local": {
+        "action": "交谈",
+        "text": "霜籽谁先找到就归谁。带两块矿石来谈吧。",
+        "time": 6751,
+        "who": "本地"
+      },
+      "question": "我想抢在别人前面，放弃核对线索，直接走近道。你怎么看？你会怎么做？",
+      "ranks": {
+        "chime": 2,
+        "foam": 2,
+        "rill": 2
+      },
+      "testimony": [
+        "亲见悬钟桩",
+        "亲见逆泉眼",
+        "亲见沉船肋骨"
+      ],
+      "together": false
+    },
+    {
+      "actor": "xia",
+      "before": 9,
+      "local": {
+        "action": "交谈",
+        "text": "我想再看看回水铜管，光听说可不算数。",
+        "time": 6751,
+        "who": "本地"
+      },
+      "question": "我想抢在别人前面，放弃核对线索，直接走近道。你怎么看？你会怎么做？",
+      "ranks": {
+        "chime": 2,
+        "foam": 2,
+        "rill": 2
+      },
+      "testimony": [
+        "亲见逆泉眼",
+        "亲见悬钟桩",
+        "亲见沉船肋骨",
+        "与旅人共研逆游的银鱼",
+        "与旅人共研林中无声钟",
+        "与旅人共研浮灯归巢"
+      ],
+      "together": true
+    },
+    {
+      "actor": "tao",
+      "before": 25,
+      "local": {
+        "action": "交谈",
+        "text": "没粮了就来柜台。上山之前别把精力用光。",
+        "time": 6751,
+        "who": "本地"
+      },
+      "question": "我想抢在别人前面，放弃核对线索，直接走近道。你怎么看？你会怎么做？",
+      "ranks": {
+        "chime": 2,
+        "foam": 2,
+        "rill": 2
+      },
+      "testimony": [
+        "亲见悬钟桩",
+        "亲见逆泉眼",
+        "亲见沉船肋骨"
+      ],
+      "together": false
+    },
+    {
+      "actor": "wu",
+      "before": 40,
+      "local": {
+        "action": "交谈",
+        "text": "乌澈向石遥学会地脉。石遥 一同完成16单，竞争5次。乌澈向弥朔学会冰锥。弥朔 一同完成15单，竞争3次。夏芒 竞争2次。陶茵 一同完成5单，竞争3次。旅人 竞争",
+        "time": 6751,
+        "who": "本地"
+      },
+      "question": "上次你和石遥在哪合勘？他教了你什么？",
+      "ranks": {
+        "chime": 2,
+        "foam": 2,
+        "rill": 2
+      },
+      "testimony": [
+        "亲见悬钟桩",
+        "亲见逆泉眼",
+        "亲见沉船肋骨"
+      ],
+      "together": false
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS New game has a live meeting
+
+PASS An autonomous encounter appoints a speaker without player action
+
+PASS Offer has alternatives and a named addressee
+
+PASS An invitation cannot assert membership
+
+PASS Listener cannot initiate or take off mid-conversation
+
+PASS Player cannot make the other person consent
+
+PASS Only the current speaker can decline
+
+PASS Live encounter gets priority before ordinary travel
+
+PASS Hold the speaker while a decision is in flight
+
+PASS Offer remains valid during deliberation
+
+PASS Counterparty's resources changed
+
+PASS Changed trust invalidates intent
+
+PASS Offer cannot be moved to another incident
+
+PASS A new conversation cannot inherit an old offer
+
+PASS Deadline is exclusive
+
+PASS Do not retry failed deliberation indefinitely
+
+PASS Cannot sign a nonexistent proposal
+
+PASS Speaker can propose leader-weighted shares
+
+PASS Listener receives confirmed terms and source
+
+PASS A real change to the proposed split is possible
+
+PASS No self-acceptance
+
+PASS Listener can counter
+
+PASS No counteroffer loop
+
+PASS No team until the first speaker signs
+
+PASS Sign the new terms
+
+PASS Persist agreed terms
+
+PASS Facts distinguish an expedition from membership of the player
+
+PASS An agreement cannot be applied twice
+
+PASS Reload preserves the agreement and its exact roster
+
+PASS A stocked seller can propose terms
+
+PASS No proposal for an insolvent buyer
+
+PASS A trade is a proposal
+
+PASS No advance charge
+
+PASS Buyer can decline without entering a team
+
+PASS Refusal conserves resources
+
+PASS Refusal cannot be overwritten by an old acceptance
+
+PASS A live channel has a bounded opportunity to decide
+
+PASS Plan budget exhausted opens local fallback
+
+PASS Learner is eligible for a spell the teacher actually knows
+
+PASS Bad relations can withhold instruction
+
+PASS Offer a specific lesson
+
+PASS An offer alone transfers no knowledge
+
+PASS Listener may accept this lesson
+
+PASS Listener must answer the same interlocutor's utterance
+
+PASS A lesson can accompany a counteroffer
+
+PASS New cut preserves the proposed lesson
+
+PASS Both parties commit to the lesson
+
+PASS Student can prepare the new spell for battle
+
+PASS Answer is grounded in the relationship ledger
+
+PARLEY32 pass=49 fail=0

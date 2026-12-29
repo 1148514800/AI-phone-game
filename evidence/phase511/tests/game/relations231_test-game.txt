@@ -1,0 +1,81 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS AI agreement is reciprocal and shown on the board
+
+PASS No third party by direct join or UI
+
+PASS Injury invalidates both ends before the next update
+
+PASS Independent injured traveller returns to recovery
+
+PASS Legacy double membership fixture
+
+PASS Legacy double membership preserves the player agreement
+
+PASS No lost objectives or fabricated rewards on repair
+
+PASS Player joining first skips AI rendezvous
+
+PASS Two separate harvests never pay a pair bonus
+
+PASS Downed player companion retains the rescue slot without a join card
+
+PASS Released injured companion no longer asks for party rescue
+
+PASS Legitimate invitation shi
+
+PASS Inviter and bystander can both reply
+
+PASS Replies cannot displace or extend a live offer
+
+PASS Local invitation survives clearing endpoint-specific history
+
+PASS Reloaded card and acceptance share the same deadline
+
+PASS Failed decline and acceptance preserve the original offer
+
+PASS Pass closes the invitation once
+
+PASS Superseded action skipped and queued letter shown
+
+PASS Neither expired handler can reuse the old token
+
+PASS Legitimate invitation mi
+
+PASS Updated trust and food requirements apply to both card and acceptance
+
+PASS Persist unavailable offer before tick
+
+PASS Unavailable offer cannot reappear after reload
+
+PASS Fresh joining is possible without reviving the old invitation
+
+PASS Legitimate invitation shi
+
+PASS Offer preview lists the exact route after acceptance
+
+PASS Accepting forage retains the purchase but skips AI pair formation
+
+PASS Legitimate invitation shi
+
+PASS Joining then leaving another party cannot revive the old offer in the same frame
+
+PASS Legitimate invitation shi
+
+PASS Xia can sign an available story agreement
+
+PASS Story pact takes the same party slot and invalidates offers
+
+PASS Story rescue retains membership
+
+PASS Unaffiliated downed Xia cannot be invited
+
+PASS Invitation to an intermediate destination
+
+PASS Invitation and board name the actual first stop
+
+PASS An obsolete offer cannot start a rest-only escort
+
+RELATIONS231 pass=38 fail=0

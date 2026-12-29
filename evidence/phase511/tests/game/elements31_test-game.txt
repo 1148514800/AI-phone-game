@@ -1,0 +1,113 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS no lock, no expense
+
+PASS ice cost and shared cooldown
+
+PASS wet target freezes longer and gains immunity
+
+PASS ice pierces along a single line and cancels the warning
+
+PASS one cast, two hits and one practice
+
+PASS wind follow-up within freeze window
+
+PASS two shatters from one wind cast
+
+PASS freeze immunity survives shatter
+
+PASS armoured boss shrugs off dry ice
+
+PASS wet boss can be frozen
+
+PASS overlapping fan hits only once
+
+PASS checkpoint with active effect
+
+PASS snapshot restores rays, practice flag and owners
+
+PASS both outside paths persist after loading
+
+PASS an aimed miss grants no practice
+
+PASS quake spends 30 and stops a rush
+
+PASS new rushes blocked by residual ground but ordinary shots fly through
+
+PASS lava consumes fracture and adds radius and damage
+
+PASS field and chain do not inflate experience
+
+PASS checkpoint with active effect
+
+PASS snapshot restores rays, practice flag and owners
+
+PASS upgraded field shields its footprint after reload
+
+PASS ground expires in three seconds
+
+PASS advanced fire launches
+
+PASS fire leaves a hazard at the impact point
+
+PASS four ground pulses punish a late entrant, not a target who left
+
+PASS delayed lightning telegraphs before resolving
+
+PASS second lightning strikes the original location
+
+PASS wind reverses after first pass
+
+PASS return path parries a late projectile and hits again
+
+PASS wind consumes embers to spread fire off the blade path
+
+PASS a real parry is practice too
+
+PASS lens retains its slot alongside weapon and armour
+
+PASS third slash launches one separate sword wave
+
+PASS wave reaches through a second enemy
+
+PASS one projectile blocked by armour
+
+PASS next heavy hit during cooldown still lands
+
+PASS heavy hit blocked once cooldown expires
+
+PASS a parried rush cannot immediately hit the same traveller again
+
+PASS world tick identifies and blocks weak projectiles too
+
+PASS prism adapts to a repeated element
+
+PASS element switch breaks the previous facet
+
+PASS melee breaks the prism's resistance
+
+PASS solo NPC cannot target boss or gate
+
+PASS guild caster launches a real missile
+
+PASS checkpoint with active effect
+
+PASS snapshot restores rays, practice flag and owners
+
+PASS blast cannot tag protected neighbours
+
+PASS practice belongs to original caster
+
+PASS delayed solo burn credits the caster and restores fighter
+
+PASS team caster uses learned advanced ice
+
+PASS team kill grants shared loot and fan freezes the flank
+
+PASS traveller can shatter the ally's ice
+
+PASS NPC three-hit bonus, focus and armour are personal
+
+ELEMENTS31 pass=54 fail=0

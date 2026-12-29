@@ -1,0 +1,161 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS new life totals apply at spawn
+
+PASS armoured watcher resists fire
+
+PASS wet lightning interrupts charge, breaks armour and spends wet status
+
+PASS massive followup cannot skip the second phase
+
+PASS save during lethal transition
+
+PASS roar resumes from snapshot
+
+PASS unguarded roar damages and displaces
+
+PASS dodging negates both damage and knockback
+
+PASS second phase adds an announced outer wave after stomp
+
+PASS outer wave saved
+
+PASS outer band punishes lingering and opens counter after reload
+
+PASS inside the green ring is safe
+
+PASS a resisted element deals full damage during an opening
+
+PASS counter window shuts
+
+PASS briar resists dry lightning without losing its attack
+
+PASS initial three-spike fan telegraphs an echo
+
+PASS delayed four-spike volley interleaves trajectories
+
+PASS second-stage root tracks three locations once
+
+PASS standing on a flanking circle takes damage, no free opening
+
+PASS avoid all three marks to open the core
+
+PASS freeze cancels pending fan echo
+
+PASS solo traveller cannot steal an elite xia
+
+PASS coordinated strike opens armour xia
+
+PASS real shared action recorded xia
+
+PASS protect interrupts an incoming spike instead of attacking xia
+
+PASS protect shields without faking an injury xia
+
+PASS ally kill preserves bounty and player loot xia
+
+PASS solo traveller cannot steal an elite shi
+
+PASS coordinated strike opens armour shi
+
+PASS real shared action recorded shi
+
+PASS protect interrupts an incoming spike instead of attacking shi
+
+PASS protect shields without faking an injury shi
+
+PASS ally kill preserves bounty and player loot shi
+
+PASS solo traveller cannot steal an elite mi
+
+PASS coordinated strike opens armour mi
+
+PASS real shared action recorded mi
+
+PASS protect interrupts an incoming spike instead of attacking mi
+
+PASS protect shields without faking an injury mi
+
+PASS ally kill preserves bounty and player loot mi
+
+PASS solo traveller cannot steal an elite wu
+
+PASS coordinated strike opens armour wu
+
+PASS real shared action recorded wu
+
+PASS protect interrupts an incoming spike instead of attacking wu
+
+PASS protect shields without faking an injury wu
+
+PASS ally kill preserves bounty and player loot wu
+
+PASS legacy wounded guardian and defeated briar can be loaded together
+
+PASS old damage ratio and telegraph survive health migration
+
+PASS no resurrection after migration
+
+PASS upgraded life never multiplies twice
+
+PASS new bounty scales before entering map
+
+PASS starter keeps one fireball difficulty
+
+PASS off-party traveller excluded xia
+
+PASS windup selects actual nearby teammate xia
+
+PASS windup cannot retarget mid-cue xia
+
+PASS no dead target or body blocking xia
+
+PASS closer player selected without shield xia
+
+PASS stance permits ally to draw aggro xia
+
+PASS off-party traveller excluded shi
+
+PASS windup selects actual nearby teammate shi
+
+PASS windup cannot retarget mid-cue shi
+
+PASS no dead target or body blocking shi
+
+PASS closer player selected without shield shi
+
+PASS stance permits ally to draw aggro shi
+
+PASS off-party traveller excluded mi
+
+PASS windup selects actual nearby teammate mi
+
+PASS windup cannot retarget mid-cue mi
+
+PASS no dead target or body blocking mi
+
+PASS closer player selected without shield mi
+
+PASS stance permits ally to draw aggro mi
+
+PASS off-party traveller excluded wu
+
+PASS windup selects actual nearby teammate wu
+
+PASS windup cannot retarget mid-cue wu
+
+PASS no dead target or body blocking wu
+
+PASS closer player selected without shield wu
+
+PASS stance permits ally to draw aggro wu
+
+PASS briar commits roots to a guild ally
+
+PASS ally actually takes predicted root damage
+
+PASS elite projectile strikes once and ignores spectator
+
+BOSS pass=78 fail=0

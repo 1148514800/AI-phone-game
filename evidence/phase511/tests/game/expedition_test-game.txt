@@ -1,0 +1,203 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS permanent path: desk
+
+PASS permanent path: well
+
+PASS permanent path: sign
+
+PASS permanent path: cache
+
+PASS permanent path: pipe
+
+PASS permanent path: valve
+
+PASS permanent path: spring
+
+PASS permanent path: sign2
+
+PASS permanent path: note
+
+PASS permanent path: camp
+
+PASS permanent path: berry
+
+PASS permanent path: leak
+
+PASS permanent path: vent
+
+PASS permanent path: frost
+
+PASS permanent path: view
+
+PASS permanent path: storm
+
+PASS permanent path: wind
+
+PASS permanent path: plume
+
+PASS permanent path: garden_gate
+
+PASS permanent path: garden_roof
+
+PASS permanent path: garden_shop
+
+PASS permanent path: garden_nut
+
+PASS permanent path: garden_bed
+
+PASS all monsters on open cells
+
+PASS walk to (42.0, 118.0)
+
+PASS make agreement
+
+PASS walk to (39.0, 107.0)
+
+PASS ice opens crossing
+
+PASS walk to (39.0, 99.0)
+
+PASS xia crosses with player
+
+PASS walk to (60.0, 87.0)
+
+PASS walk to (56.0, 78.0)
+
+PASS Xia turns winch under live combat
+
+PASS walk to (54.0, 67.0)
+
+PASS walk to (44.0, 53.0)
+
+PASS walk to (19.0, 49.0)
+
+PASS walk to (30.0, 36.0)
+
+PASS walk to (30.0, 30.0)
+
+PASS walk to (41.0, 14.0)
+
+PASS actual sample
+
+PASS walk to (50.0, 39.0)
+
+PASS walk to (54.0, 76.0)
+
+PASS walk to (35.0, 118.0)
+
+PASS arrival and handoff
+
+PASS load outcome
+
+Route true time=88.3599999999996 trust=7 events=[{ "id": "team1", "time": 0, "pos": (41.0, 118.0), "text": "夏芒同行 · 共同署名 · 体力 35 时提醒", "xia": true }, { "id": "guard", "time": 2, "pos": (39.0, 111.0), "text": "夏芒击退了岩背兽", "xia": true }, { "id": "first", "time": 2, "pos": (39.0, 111.0), "text": "北门的兽倒下了", "xia": true }, { "id": "guard", "time": 11, "pos": (48.0, 92.0), "text": "夏芒击退了棘藤", "xia": true }, { "id": "pipe", "time": 13, "pos": (59.0, 87.0), "text": "铜管锈痕朝下，回水却停了", "xia": true }, { "id": "valve", "time": 20, "pos": (55.0, 78.0), "text": "夏芒转动绞盘，东侧浮桥升起", "xia": true }, { "id": "guard", "time": 22, "pos": (52.0, 79.0), "text": "夏芒击退了棘藤", "xia": true }, { "id": "cover", "time": 28, "pos": (55.0, 58.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "cover", "time": 35, "pos": (24.0, 52.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "note", "time": 37, "pos": (20.0, 49.0), "text": "维护簿记着制冷取水与回水闸故障", "xia": true }, { "id": "guard", "time": 37, "pos": (24.0, 52.0), "text": "夏芒击退了岩背兽", "xia": true }, { "id": "cover", "time": 38, "pos": (17.0, 46.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "cover", "time": 46, "pos": (35.0, 21.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "guard", "time": 47, "pos": (35.0, 21.0), "text": "夏芒击退了棘藤", "xia": true }, { "id": "sample", "time": 49, "pos": (41.0, 15.0), "text": "对照刻度，取下霜晶，证实回水停滞", "xia": true }, { "id": "ally_meal", "time": 50, "pos": (39.0, 19.0), "text": "夏芒用了干粮疗伤，留下一份应急", "xia": true }, { "id": "guard", "time": 53, "pos": (42.0, 19.0), "text": "夏芒击退了岩背兽", "xia": true }, { "id": "cover", "time": 54, "pos": (50.0, 31.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "notice_1", "time": 59, "pos": (50.0, 48.0), "text": "山道运粮 · 领到2灯铢", "xia": false }, { "id": "cover", "time": 61, "pos": (55.0, 58.0), "text": "夏芒用冰针掩护了我", "xia": true }, { "id": "guard", "time": 63, "pos": (55.0, 58.0), "text": "夏芒击退了棘藤", "xia": true }, { "id": "sight_mirror", "time": 73, "pos": (24.0, 97.0), "text": "听见了逆水镜的回响", "xia": false }, { "id": "ally_meal", "time": 78, "pos": (24.0, 107.0), "text": "夏芒用了干粮疗伤，留下一份应急", "xia": true }, { "id": "pledge1", "time": 80, "pos": (30.0, 116.0), "text": "兑现了撤退约定", "xia": true }, { "id": "settled", "time": 88, "pos": (34.0, 118.0), "text": "共同署名，夏芒收下霜晶，获得两份干粮与术式研习资格", "xia": true }] hp=68
+
+PASS permanent path: desk
+
+PASS permanent path: well
+
+PASS permanent path: sign
+
+PASS permanent path: cache
+
+PASS permanent path: pipe
+
+PASS permanent path: valve
+
+PASS permanent path: spring
+
+PASS permanent path: sign2
+
+PASS permanent path: note
+
+PASS permanent path: camp
+
+PASS permanent path: berry
+
+PASS permanent path: leak
+
+PASS permanent path: vent
+
+PASS permanent path: frost
+
+PASS permanent path: view
+
+PASS permanent path: storm
+
+PASS permanent path: wind
+
+PASS permanent path: plume
+
+PASS permanent path: garden_gate
+
+PASS permanent path: garden_roof
+
+PASS permanent path: garden_shop
+
+PASS permanent path: garden_nut
+
+PASS permanent path: garden_bed
+
+PASS all monsters on open cells
+
+PASS walk to (22.0, 100.0)
+
+PASS walk to (13.0, 68.0)
+
+PASS walk to (19.0, 49.0)
+
+PASS walk to (33.0, 22.0)
+
+PASS single clue needs a safe window
+
+PASS vent works on spring alone
+
+PASS walk to (41.0, 14.0)
+
+PASS actual sample
+
+PASS walk to (13.0, 76.0)
+
+PASS walk to (35.0, 118.0)
+
+PASS arrival and handoff
+
+PASS load outcome
+
+Route false time=83.7400000000005 trust=0 events=[{ "id": "sight_mirror", "time": 6, "pos": (24.0, 97.0), "text": "听见了逆水镜的回响", "xia": false }, { "id": "note", "time": 22, "pos": (19.0, 50.0), "text": "维护簿记着制冷取水与回水闸故障", "xia": false }, { "id": "sample", "time": 42, "pos": (41.0, 15.0), "text": "霜结泄压，取下霜晶，证实回水停滞", "xia": false }, { "id": "first", "time": 80, "pos": (34.0, 118.0), "text": "北门的兽倒下了", "xia": false }, { "id": "settled", "time": 83, "pos": (34.0, 118.0), "text": "霜晶已存驿站，调查归档，获得两份干粮与术式研习资格", "xia": false }] hp=6
+
+PASS melt brings player to bank
+
+PASS no water no wet
+
+PASS wet/freeze and immunity
+
+PASS available dodge, not already immune
+
+PASS dodge invulnerability
+
+PASS partner rescue
+
+PASS player rescue
+
+PASS defeat protects key item
+
+PASS repeat defeat no duplication
+
+PASS recovery exactly once
+
+PASS pledge stays binding
+
+PASS manual winch under attack
+
+PASS temporary pressure seal
+
+PASS pressure seal expires
+
+PASS cannot bypass pressure
+
+PASS combat solution using melee hits
+
+TOTAL pass=97 fail=0

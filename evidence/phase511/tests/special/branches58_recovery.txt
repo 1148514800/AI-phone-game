@@ -1,0 +1,8 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+SOURCE {"failure_time":55578.0999994717,"hp_type":"float","lead":"wu","phase":"walk","prior":"e7a4ce4a510f912f02028e09ca6092d98db1b21c3151238251828699d123e6b9","prior_time":55575.6999994718,"refused":"594a2d84b97261d176bd386868e25f0c929ef12b5021af8c28b3623152aab3ab"}
+BOOT {"clinic":{"aid":92,"bought":283,"last":1536,"mixed":0,"sellers":{"lian":6,"mi":81,"shi":72,"wan":8,"xiu":70,"yan":46},"workers":191},"events":117,"herbs":0,"purse":2622,"shelf":0,"shells":2416,"state":{"hp":66,"meal":45721.2999996152,"rations":2,"seq":24243,"time":55575.7,"type":"int","write_failed":false,"x":92.1697158813477,"y":80.7666625976563},"tao_income":71}
+ATE {"from":{"hp":36,"meal":45721.2999996152,"rations":2,"seq":24243,"time":55578.0,"type":"int","write_failed":false,"x":96.2988967895508,"y":80.4421997070313},"to":{"hp":64,"meal":55583.0999994717,"rations":1,"seq":24244,"time":55578.1,"type":"int","write_failed":false,"x":96.2988967895508,"y":80.4421997070313}}
+FINISH {"actors":["wu"],"cause":"铁铺新收12块矿，矿车过林惊起回声","follow":"暂时平息 · 64秒后复查，强度2／预计需2","k":"echo","method":"spell","n":117,"offer":"独自施术","origin":"本地","player":false,"t":55589.2999994716,"text":"倒响风脉 · 乌澈在蜜蜡巢施术，风墙挡住飞刺","v":0}
+END {"clinic":{"aid":92,"bought":294,"last":1595,"mixed":0,"sellers":{"lian":6,"mi":83,"shi":75,"wan":8,"xiu":75,"yan":47},"workers":201},"events":126,"herbs":0,"purse":2622,"shelf":1,"shells":2416,"state":{"hp":90,"meal":55583.0999994717,"rations":1,"seq":25147,"time":57600.0,"type":"int","write_failed":false,"x":110.745330810547,"y":85.2908554077148},"tao_income":63}
+RECOVERY after checks=420 errors=0

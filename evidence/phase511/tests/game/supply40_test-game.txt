@@ -1,0 +1,81 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS Four funded notices, first pickup at home
+
+PASS Invalid manifests cannot reserve stock
+
+PASS Independent simultaneous contracts
+
+PASS Shipment and purse enter escrow once
+
+PASS No double-booking or settlement before loading
+
+PASS Both carriers must arrive
+
+PASS Cannot pick up through a wall
+
+PASS Goods remain in transit at their source
+
+PASS Reload retains both locked quotes, no autonomous delivery
+
+PASS Full warehouse still accepts its reserved return
+
+PASS Injured carrier cannot sign a receipt
+
+PASS Only physical handoff pays the crew and delivers ore
+
+PASS Settled number cannot be reused
+
+PASS Fresh serials and lower price after supply recovers
+
+PASS Counter cannot sell inventory reserved for a delivery
+
+PASS Inn and ore sales transfer real funds
+
+PASS A real food shipment supplies a smith's customer
+
+PASS A listed crate is unavailable for tuition
+
+PASS Carry movable type to the printer
+
+PASS Printing consumes type, real lesson adds practice only
+
+PASS Printed books get a separate return journey
+
+PASS Shared books speed up meal production
+
+PASS Ore counter protects space for pending deliveries
+
+PASS Only funded and bounded road dues enter the resident pool
+
+SUPPLY shifts=120 sent={ "ore": 142, "type": 132, "book": 124, "meal": 122 } made={ "ore": 146, "type": 138, "book": 129, "meal": 124 } used={ "ore": 138, "type": 129, "book": 121, "meal": 120 } totals={ "shops": 180, "escrow": 0, "residents": 1165, "earned": 847, "spent": 0, "purchases": 0 }
+
+PASS Cash and every bin reconcile over 120 shifts, logs stay bounded
+
+PASS All four routes still deliver during the final ten shifts without an external cash injection
+
+PASS Exhausted residents cannot finance new orders
+
+PASS Return part of the carrier's accumulated earnings to the local market
+
+PASS Returning money restarts all four routes
+
+PASS Idle merchants cannot transport goods or issue freight payments
+
+PASS Malformed cargo or pricing data cannot load
+
+PASS A forged shipment cannot bypass pickup
+
+PASS A silent inter-shop transfer fails per-account reconciliation
+
+PASS An extra crate in an otherwise balanced snapshot fails validation
+
+PASS Duplicate shipment rejected
+
+PASS Pre-market journey remains loadable
+
+PASS First migration issues a single opening balance
+
+SUPPLY40 checks=37 failed=0

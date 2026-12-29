@@ -1,0 +1,79 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS no target does not consume energy
+
+PASS unknown spells cannot be cast
+
+PASS insufficient energy
+
+PASS fire orb launches
+
+PASS cooldown rejects repeated input
+
+PASS charge and travel precede fire damage
+
+PASS in-flight checkpoint
+
+PASS flight and cooldown survive load
+
+PASS fire center, splash and out-of-range damage differ
+
+PASS three burn ticks and wet extinguishing
+
+PASS fire kill uses normal drop path
+
+PASS dead targets cannot drop twice
+
+PASS house blocks target lock
+
+PASS chain jumps once per target with falloff
+
+PASS lightning interrupts charge
+
+PASS wet conductor gains damage and fourth link
+
+PASS wind launches
+
+PASS wind shatters ice and cuts only the corridor once
+
+PASS wind dispels thorns and pushes back
+
+PASS defensive wind still targets an incoming thorn after caster death
+
+PASS world tick resolves the parry before contact
+
+PASS combo first cut
+
+PASS third cut finishes ordinary enemy
+
+PASS frontal slash glances off a charging boar
+
+PASS sidestep bypasses charge armor
+
+PASS finisher breaks ordinary armor and interrupts the rush
+
+PASS upgrades strengthen melee
+
+PASS upgrades strengthen magic
+
+PASS thorn opens with a single shot
+
+PASS second volley is a telegraphed fan
+
+PASS elite telegraphs before charging
+
+PASS elite rush prepares second strike
+
+PASS king stops at the warned strike point
+
+PASS dodge avoids stomp
+
+PASS first encounter waits outside the inn
+
+PASS first encounter telegraph can be countered with fire
+
+PASS first fire strike wins without harm and grants real loot
+
+COMBAT pass=37 fail=0

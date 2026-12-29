@@ -1,0 +1,119 @@
+[
+  {
+    "file": "510-running",
+    "revision": "c5f11f0",
+    "live": true,
+    "steps": 4,
+    "calls": 5,
+    "completion": 99,
+    "prompt": 10560,
+    "spent": 10758,
+    "uncertain": 0,
+    "results": {
+      "facts_changed": 1,
+      "ok": 3
+    },
+    "median_ms": 1104.0,
+    "p95_ms": 1445,
+    "max_ms": 1445
+  },
+  {
+    "file": "510-dialogue",
+    "revision": "c5f11f0",
+    "live": true,
+    "steps": 4,
+    "calls": 5,
+    "completion": 88,
+    "prompt": 10557,
+    "spent": 10733,
+    "uncertain": 0,
+    "results": {
+      "ok": 4
+    },
+    "median_ms": 728.5,
+    "p95_ms": 811,
+    "max_ms": 811
+  },
+  {
+    "file": "510-local",
+    "revision": "c5f11f0",
+    "live": false,
+    "steps": 13
+  },
+  {
+    "file": "511-dialogue",
+    "revision": "f4d43b7",
+    "live": true,
+    "steps": 13,
+    "calls": 14,
+    "completion": 342,
+    "prompt": 24956,
+    "spent": 25640,
+    "uncertain": 0,
+    "results": {
+      "ok": 13
+    },
+    "median_ms": 691,
+    "p95_ms": 947,
+    "max_ms": 947
+  },
+  {
+    "file": "511-local",
+    "revision": "f4d43b7",
+    "live": false,
+    "steps": 13
+  },
+  {
+    "file": "511-world",
+    "revision": "f4d43b7",
+    "live": true,
+    "steps": 19,
+    "calls": 20,
+    "completion": 534,
+    "prompt": 28481,
+    "spent": 29549,
+    "uncertain": 0,
+    "results": {
+      "ok": 18,
+      "facts_changed": 1
+    },
+    "median_ms": 963,
+    "p95_ms": 1660,
+    "max_ms": 1660
+  },
+  {
+    "file": "511-world-local",
+    "revision": "f4d43b7",
+    "live": false,
+    "steps": 0
+  },
+  {
+    "file": "511-crossroads",
+    "revision": "f21c5f5",
+    "live": true,
+    "steps": 5,
+    "calls": 6,
+    "completion": 131,
+    "prompt": 11252,
+    "spent": 11514,
+    "uncertain": 0,
+    "results": {
+      "ok": 5
+    },
+    "median_ms": 671,
+    "p95_ms": 695,
+    "max_ms": 695
+  },
+  {
+    "file": "511-crossroads-local",
+    "revision": "f21c5f5",
+    "live": false,
+    "steps": 5
+  },
+  {
+    "file": "511-world-local-replay",
+    "revision": "f21c5f5",
+    "live": false,
+    "steps": 0
+  }
+]

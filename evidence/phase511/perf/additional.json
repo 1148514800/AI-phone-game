@@ -1,0 +1,32 @@
+{
+  "film511": {
+    "tag": "early concurrent capture",
+    "summary": true,
+    "complete_rows": 13506,
+    "sample_seconds": 465.000046,
+    "fps": 29.045158417038092,
+    "over_50": 65,
+    "max_us": 6026296,
+    "p99_us": 44025
+  },
+  "cleanclip": {
+    "tag": "published capture",
+    "summary": true,
+    "complete_rows": 13951,
+    "sample_seconds": 465.028457,
+    "fps": 30.000314582898742,
+    "over_50": 1,
+    "max_us": 52627,
+    "p99_us": 33438
+  },
+  "marathon": {
+    "tag": "interrupted process, incomplete, no stitching",
+    "summary": false,
+    "complete_rows": 20075,
+    "sample_seconds": 669.754012,
+    "fps": 29.973691296081405,
+    "over_50": 5,
+    "max_us": 283878,
+    "p99_us": 33412
+  }
+}

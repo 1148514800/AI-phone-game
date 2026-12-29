@@ -1,0 +1,83 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS no waste at full supplies
+
+PASS cast at gate
+
+PASS cast pauses energy regeneration
+
+PASS dodge competes for energy
+
+PASS full health can spend food for immediate energy
+
+PASS food cooldown
+
+PASS meal and cooldown restored together
+
+PASS one ration restores 36 life and 42 energy
+
+PASS no partial rest while under threat
+
+PASS camp bounded recovery and real reserve
+
+PASS cannot farm infinite camp supplies
+
+PASS withdraw for preparation
+
+PASS spring only refills water
+
+PASS safe village rest
+
+PASS distinct dialogue histories, no implied order: shi
+
+PASS distinct dialogue histories, no implied order: mi
+
+PASS distinct dialogue histories, no implied order: wu
+
+PASS distinct dialogue histories, no implied order: xia
+
+PASS distinct dialogue histories, no implied order: tao
+
+PASS distinct dialogue histories, no implied order: xiu
+
+PASS distinct dialogue histories, no implied order: lian
+
+PASS distinct dialogue histories, no implied order: yan
+
+PASS distinct dialogue histories, no implied order: wan
+
+PASS wrongly attributed teammate corrected from event
+
+PASS ordinary speech preserved
+
+PASS chat refusal recorded
+
+PASS field refusal blocks immediate rule replacement
+
+PASS refusal and log survive load
+
+PASS reject invalid memory schema
+
+PASS reject invalid resource cooldown
+
+PASS meal delivery picked
+
+PASS no remote transfer
+
+PASS contact transfers exactly one from real stock
+
+PASS second delivery picked
+
+PASS abort unreachable delivery after 24s
+
+PASS moving actor chooses cautious travel
+
+PASS tactic changes actual speed without abandoning the mission
+
+PASS timed stance expires
+
+PASS failed write cannot manufacture dialogue
+
+PHASE21 pass=39 fail=0

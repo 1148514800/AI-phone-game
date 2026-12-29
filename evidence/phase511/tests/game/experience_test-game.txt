@@ -1,0 +1,93 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS speech is not an order: 不要跟我走
+
+PASS speech is not an order: 你说守住这里是什么意思？
+
+PASS speech is not an order: 能不能不要撤退
+
+PASS speech is not an order: 我开机关
+
+PASS speech is not an order: 你守得住吗？
+
+PASS speech is not an order: 别开机关
+
+PASS speech is not an order: 我说‘撤’了吗？
+
+PASS explicit guard order
+
+PASS low HP reminder keeps companion
+
+PASS first trip honored
+
+PASS duplicate retreat no points
+
+PASS later failure scored independently
+
+PASS walking home resolves only retreat history
+
+PASS walking out wounded cannot farm retreat trust
+
+PASS walking home and withdrawal cannot double claim
+
+PASS actual field contact before reporting
+
+PASS cancel fieldwork before delivery
+
+PASS autonomous return and sourced observation
+
+PASS real wild foraging while player idle
+
+PASS no duplicate gathering
+
+PASS first charge starts
+
+PASS leaving gate does not freeze charge
+
+PASS cannot talk across closed terrain
+
+PASS chest is unique
+
+PASS bad write rolls back unlock
+
+PASS hidden magic survives restart
+
+PASS guardian protects rare accessory
+
+PASS fought and defeated elite
+
+PASS equipped frost plume changes dodge
+
+PASS invalid logical snapshot rejected
+
+PASS retains last valid after bad snapshot
+
+PASS previous journey settled
+
+PASS exactly one active bounty
+
+PASS returning player walks to river
+
+PASS repeat ice bridge
+
+PASS second adventure reaches bounty
+
+PASS elite killed, remote redemption refused
+
+PASS new boss ore recovered
+
+PASS reward pending across restart, old pact kept
+
+PASS walk back from hunt
+
+PASS claim without duplicating crystal
+
+PASS two ore consumed, no repeated upgrade
+
+PASS next hunt varies, no payout exploit
+
+PASS saves new target and growth
+
+EXPERIENCE pass=44 fail=0

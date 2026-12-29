@@ -1,0 +1,58 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS copy
+PASS remote denied dew
+PASS walkable dew
+PASS unlocked puzzle dew
+PASS no reward for wrong pin dew0
+PASS no reward for wrong pin dew2
+PASS progressive clue dew
+PASS local first dew
+PASS switch dew
+PASS return dew
+PASS remote denied echo
+PASS walkable echo
+PASS unlocked puzzle echo
+PASS no reward for wrong pin echo0
+PASS no reward for wrong pin echo2
+PASS progressive clue echo
+PASS local first echo
+PASS switch echo
+PASS return echo
+PASS remote denied wake
+PASS walkable wake
+PASS unlocked puzzle wake
+PASS no reward for wrong pin wake1
+PASS no reward for wrong pin wake2
+PASS progressive clue wake
+PASS local first wake
+PASS switch wake
+PASS return wake
+PASS three posts survive cold load
+PASS reject invalid state { "stones": { "dew": "carry", "echo": "carry" } }
+PASS reject invalid state { "stones": { "void": "local" } }
+PASS reject invalid state { "habits": { "xia": ["weave", "fake"] } }
+PASS reject invalid state { "habits": { "ghost": ["aid"] } }
+PASS reject invalid state { "habits": { "shi": ["guard", "guard", "guard", "guard", "guard", "guard", "guard"] } }
+PASS one hit not a style
+PASS sweep limited to vicinity
+PASS recent tie, actual timer
+PASS shared guard
+PASS no remote guard
+PASS moth wing interrupt
+PASS safe eye counter window
+PASS inner counter has extra 0.7s
+PASS ordinary counter outside
+PASS local intervention turns failed audit
+PASS no second grant
+PASS carried seal leaves real risk
+PASS different voice cue shi
+PASS different voice cue mi
+PASS different voice cue wu
+PASS different voice cue xia
+PASS different voice cue tao
+PASS different voice cue xiu
+PASS different voice cue lian
+PASS different voice cue yan
+PASS different voice cue wan
+RESULT 55 failed=0

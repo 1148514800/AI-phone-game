@@ -1,0 +1,49 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Isolated paired journey persisted
+PASS Loopback mock handshake
+PASS Legacy reply valid before reload
+PASS Identical slot and plan cannot inherit a cached order
+PASS Two HTTP flights and a waiting message
+PASS Both original dialogue offers valid
+PASS Reload drops both replies and queued text without signalling the new council
+PASS Round 0 old order arrived
+PASS Round 0 switch away, reload and send
+PASS Round 0 stale callback cannot claim the new flight
+PASS Round 0 new HTTP order wins
+PASS Round 0 exactly one resolution
+PASS Round 1 old order arrived
+PASS Round 1 switch away, reload and send
+PASS Round 1 stale callback cannot claim the new flight
+PASS Round 1 newer local order wins
+PASS Round 1 exactly one resolution
+PASS Round 2 old order arrived
+PASS Round 2 switch away, reload and send
+PASS Round 2 stale callback cannot claim the new flight
+PASS Round 2 new HTTP order wins
+PASS Round 2 exactly one resolution
+PASS Round 3 old order arrived
+PASS Round 3 switch away, reload and send
+PASS Round 3 stale callback cannot claim the new flight
+PASS Round 3 newer local order wins
+PASS Round 3 exactly one resolution
+PASS Round 4 old order arrived
+PASS Round 4 switch away, reload and send
+PASS Round 4 stale callback cannot claim the new flight
+PASS Round 4 new HTTP order wins
+PASS Round 4 exactly one resolution
+PASS Round 5 old order arrived
+PASS Round 5 switch away, reload and send
+PASS Round 5 stale callback cannot claim the new flight
+PASS Round 5 newer local order wins
+PASS Round 5 exactly one resolution
+PASS background both lanes received by server and three queued
+PASS Background releases each lane once and drops queued messages
+PASS Both cancelled server handlers finished during pause
+PASS Foreground retains the paused save and no late delivery
+PASS load both lanes received by server and three queued
+PASS 5000 excess requests bounded while both actors held
+FAIL Five travellers answered once each after saturation
+RACE41 failures=1
+
+Mock POST counts {'order': 13, 'orphan': 2, 'background': 2, 'load': 5} unique 22 errors []

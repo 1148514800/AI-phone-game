@@ -1,0 +1,4760 @@
+{
+  "after": {
+    "calls": 156,
+    "completion": 3912,
+    "prompt": 208538,
+    "spent": 220898,
+    "uncertain": 1
+  },
+  "before": {
+    "calls": 136,
+    "completion": 3378,
+    "prompt": 180057,
+    "spent": 191349,
+    "uncertain": 1
+  },
+  "clock": 6751.2999999859,
+  "connection": {
+    "calls": 137,
+    "completion": 3383,
+    "prompt": 180112,
+    "spent": 191414,
+    "uncertain": 1
+  },
+  "end": {
+    "lian": {
+      "decisions": 4,
+      "expertise": "",
+      "food": 3,
+      "goal": "把盐换成生活费",
+      "receipts": [
+        {
+          "key": "east_inn",
+          "peer": "",
+          "place": "(102.0, 123.0)",
+          "result": "在灯岸客栈学做了麦饼",
+          "serial": 4942,
+          "source": "亲历",
+          "time": 7984,
+          "weight": 2,
+          "who": "lian"
+        },
+        {
+          "key": "east_market",
+          "peer": "smith",
+          "place": "(112.0, 119.0)",
+          "result": "用麦饼向岚铎换了口粮和 2 灯铢，修好撑篙",
+          "serial": 4943,
+          "source": "亲历",
+          "swap": {
+            "交出": "麦饼",
+            "修好": "撑篙",
+            "对方": "岚铎",
+            "换回": "口粮 1 份、2 灯铢"
+          },
+          "time": 7989,
+          "weight": 1,
+          "who": "lian"
+        },
+        {
+          "key": "east_home",
+          "peer": "",
+          "place": "(36.0, 118.0)",
+          "result": "从灯岸客栈回驿休整",
+          "serial": 4963,
+          "source": "亲历",
+          "time": 8013,
+          "weight": 0,
+          "who": "lian"
+        }
+      ],
+      "stage": "won",
+      "trips": 31,
+      "trust": {
+        "player": 1,
+        "smith": 9,
+        "tao": 9,
+        "wan": 9,
+        "xiu": 0,
+        "yan": 9
+      },
+      "xp": 116
+    },
+    "mi": {
+      "decisions": 13,
+      "expertise": "折锋 · 近战制敌、避开蓄击、打断扑击",
+      "food": 3,
+      "goal": "",
+      "receipts": [
+        {
+          "key": "east_pier",
+          "peer": "",
+          "place": "(88.0, 118.0)",
+          "result": "在灯河车站吃了一份干粮，接着去鸣铃林割荧穗",
+          "serial": 4937,
+          "source": "亲历",
+          "time": 7977,
+          "weight": 0,
+          "who": "mi"
+        },
+        {
+          "key": "east_reed",
+          "peer": "",
+          "place": "(87.0, 82.0)",
+          "result": "在鸣铃林割了一束荧穗",
+          "serial": 4944,
+          "source": "亲历",
+          "time": 7990,
+          "weight": 2,
+          "who": "mi"
+        },
+        {
+          "key": "east_market",
+          "peer": "smith",
+          "place": "(112.0, 117.0)",
+          "result": "用荧穗向岚铎换了口粮和 2 灯铢，修好鸣铃霜杖",
+          "serial": 4958,
+          "source": "亲历",
+          "swap": {
+            "交出": "荧穗",
+            "修好": "鸣铃霜杖",
+            "对方": "岚铎",
+            "换回": "口粮 1 份、2 灯铢"
+          },
+          "time": 8004,
+          "weight": 1,
+          "who": "mi"
+        }
+      ],
+      "stage": "",
+      "trips": 66,
+      "trust": {
+        "lian": -1,
+        "player": -2,
+        "shi": 9,
+        "smith": 9,
+        "tao": 9,
+        "wan": -1,
+        "wu": 9,
+        "xia": -2,
+        "yan": -1
+      },
+      "xp": 202
+    },
+    "shi": {
+      "decisions": 14,
+      "expertise": "折锋 · 打断扑击、近战制敌、避开蓄击",
+      "food": 2,
+      "goal": "",
+      "receipts": [
+        {
+          "key": "east_market",
+          "peer": "smith",
+          "place": "(112.0, 117.0)",
+          "result": "用荧穗向岚铎换了口粮和 2 灯铢，修好嵌铜短斧",
+          "serial": 4948,
+          "source": "亲历",
+          "swap": {
+            "交出": "荧穗",
+            "修好": "嵌铜短斧",
+            "对方": "岚铎",
+            "换回": "口粮 1 份、2 灯铢"
+          },
+          "time": 7992,
+          "weight": 1,
+          "who": "shi"
+        },
+        {
+          "key": "east_home",
+          "peer": "",
+          "place": "(36.0, 118.0)",
+          "result": "从荧穗滩回驿休整",
+          "serial": 4961,
+          "source": "亲历",
+          "time": 8012,
+          "weight": 0,
+          "who": "shi"
+        },
+        {
+          "key": "ship",
+          "peer": "",
+          "place": "(36.0, 120.0)",
+          "result": "接下运单342 · 取矿石 · 折枝驿",
+          "serial": 4966,
+          "source": "亲历",
+          "time": 8017,
+          "weight": 0,
+          "who": "shi"
+        }
+      ],
+      "stage": "",
+      "trips": 72,
+      "trust": {
+        "lian": -1,
+        "mi": 9,
+        "player": -1,
+        "smith": 9,
+        "tao": 9,
+        "wan": -1,
+        "wu": 9,
+        "xia": -1,
+        "yan": -1
+      },
+      "xp": 214
+    },
+    "tao": {
+      "decisions": 11,
+      "expertise": "",
+      "food": 32,
+      "goal": "完成一次公会交差，赚取运费补充送货铜钱",
+      "receipts": [
+        {
+          "key": "route",
+          "peer": "",
+          "place": "(35.0, 118.0)",
+          "result": "决定到灯河镇学烤麦饼",
+          "serial": 4951,
+          "source": "亲历",
+          "time": 7998,
+          "weight": 0,
+          "who": "tao"
+        },
+        {
+          "key": "east_pier",
+          "peer": "",
+          "place": "(87.0, 118.0)",
+          "result": "在灯河车站吃了一份干粮，接着到灯河镇学烤麦饼",
+          "serial": 4962,
+          "source": "亲历",
+          "time": 8013,
+          "weight": 0,
+          "who": "tao"
+        },
+        {
+          "key": "east_inn",
+          "peer": "",
+          "place": "(101.0, 123.0)",
+          "result": "在灯岸客栈学做了麦饼",
+          "serial": 4967,
+          "source": "亲历",
+          "time": 8019,
+          "weight": 2,
+          "who": "tao"
+        }
+      ],
+      "stage": "won",
+      "trips": 77,
+      "trust": {
+        "lian": 9,
+        "mi": 9,
+        "player": 0,
+        "shi": 9,
+        "smith": 9,
+        "wan": 7,
+        "wu": 9,
+        "xia": -1,
+        "xiu": 7,
+        "yan": 5
+      },
+      "xp": 239
+    },
+    "wan": {
+      "decisions": 9,
+      "expertise": "同袍 · 送米汤、合校潮纹",
+      "food": 2,
+      "goal": "让缺粮的织户有饭吃",
+      "receipts": [
+        {
+          "key": "review",
+          "peer": "",
+          "place": "(150.0, 118.0)",
+          "result": "心愿 让缺粮的织户有饭吃 · 行程结束 · 阶段达成 · 米汤送达 1/1",
+          "serial": 4953,
+          "source": "个人判断 · 亲历",
+          "time": 7998,
+          "weight": 0,
+          "who": "wan"
+        },
+        {
+          "key": "purpose",
+          "peer": "",
+          "place": "(150.0, 118.0)",
+          "result": "让缺粮的织户有饭吃 · 我打算助织户 → 采盐 → 运盐。",
+          "serial": 4956,
+          "source": "未来计划",
+          "time": 8001,
+          "weight": 0,
+          "who": "wan"
+        },
+        {
+          "key": "help",
+          "peer": "",
+          "place": "(155.0, 120.0)",
+          "result": "给余粮最少的织户送了米汤",
+          "serial": 4957,
+          "source": "亲历",
+          "time": 8003,
+          "weight": 0,
+          "who": "wan"
+        }
+      ],
+      "stage": "active",
+      "trips": 34,
+      "trust": {
+        "lian": 9,
+        "player": 1,
+        "smith": 9,
+        "tao": 7,
+        "xiu": 9,
+        "yan": 9
+      },
+      "xp": 121
+    },
+    "wu": {
+      "decisions": 13,
+      "expertise": "折锋 · 避开蓄击、近战制敌",
+      "food": 2,
+      "goal": "走访北门水槽，完成一次野外行程并回驿交差",
+      "receipts": [
+        {
+          "key": "east_pier",
+          "peer": "",
+          "place": "(87.0, 118.0)",
+          "result": "在灯河车站吃了一份干粮，接着在鸣铃林树洞寻宝",
+          "serial": 4934,
+          "source": "亲历",
+          "time": 7969,
+          "weight": 0,
+          "who": "wu"
+        },
+        {
+          "key": "east_cache",
+          "peer": "",
+          "place": "(127.0, 60.0)",
+          "result": "摸到树洞深处，找到了琥珀",
+          "serial": 4947,
+          "source": "亲历",
+          "time": 7991,
+          "weight": 2,
+          "who": "wu"
+        },
+        {
+          "key": "east_market",
+          "peer": "smith",
+          "place": "(112.0, 117.0)",
+          "result": "用琥珀向岚铎换了口粮和 2 灯铢，修好角背猎弓",
+          "serial": 4960,
+          "source": "亲历",
+          "swap": {
+            "交出": "琥珀",
+            "修好": "角背猎弓",
+            "对方": "岚铎",
+            "换回": "口粮 1 份、2 灯铢"
+          },
+          "time": 8012,
+          "weight": 1,
+          "who": "wu"
+        }
+      ],
+      "stage": "won",
+      "trips": 61,
+      "trust": {
+        "mi": 9,
+        "player": -1,
+        "shi": 9,
+        "smith": 9,
+        "tao": 9,
+        "xia": -2
+      },
+      "xp": 192
+    },
+    "xia": {
+      "decisions": 9,
+      "expertise": "折锋 · 避开蓄击、近战制敌",
+      "food": 0,
+      "goal": "",
+      "receipts": [
+        {
+          "key": "notice",
+          "peer": "",
+          "place": "(45.0, 81.0)",
+          "result": "山道运粮 · 分得6灯铢",
+          "serial": 4741,
+          "source": "亲历",
+          "time": 7655,
+          "weight": 0,
+          "who": "xia"
+        },
+        {
+          "key": "cast_spike",
+          "peer": "",
+          "place": "(45.0, 81.0)",
+          "result": "对岩背兽施展了冰锥",
+          "serial": 4919,
+          "source": "亲历",
+          "time": 7944,
+          "weight": 0,
+          "who": "xia"
+        },
+        {
+          "key": "notice",
+          "peer": "",
+          "place": "(45.0, 81.0)",
+          "result": "山道运粮 · 分得6灯铢",
+          "serial": 4923,
+          "source": "亲历",
+          "time": 7952,
+          "weight": 0,
+          "who": "xia"
+        }
+      ],
+      "stage": "",
+      "trips": 9,
+      "trust": {
+        "player": 9
+      },
+      "xp": 23
+    },
+    "xiu": {
+      "decisions": 2,
+      "expertise": "同袍 · 送米汤、合校潮纹",
+      "food": 2,
+      "goal": "让缺粮的织户有饭吃",
+      "receipts": [
+        {
+          "key": "route",
+          "peer": "",
+          "place": "(182.0, 115.0)",
+          "result": "决定在鸣铃林树洞寻宝",
+          "serial": 4936,
+          "source": "亲历",
+          "time": 7972,
+          "weight": 0,
+          "who": "xiu"
+        },
+        {
+          "key": "east_pier",
+          "peer": "",
+          "place": "(89.0, 118.0)",
+          "result": "在灯河车站吃了一份干粮，接着在鸣铃林树洞寻宝",
+          "serial": 4954,
+          "source": "亲历",
+          "time": 7998,
+          "weight": 0,
+          "who": "xiu"
+        },
+        {
+          "key": "east_cache",
+          "peer": "",
+          "place": "(128.0, 60.0)",
+          "result": "摸到树洞深处，找到了琥珀",
+          "serial": 4968,
+          "source": "亲历",
+          "time": 8020,
+          "weight": 2,
+          "who": "xiu"
+        }
+      ],
+      "stage": "won",
+      "trips": 31,
+      "trust": {
+        "lian": 0,
+        "player": 1,
+        "smith": 9,
+        "tao": 7,
+        "wan": 9,
+        "yan": 9
+      },
+      "xp": 112
+    },
+    "yan": {
+      "decisions": 2,
+      "expertise": "同袍 · 送米汤、合校潮纹",
+      "food": 3,
+      "goal": "把盐换成生活费",
+      "receipts": [
+        {
+          "key": "help",
+          "peer": "",
+          "place": "(155.0, 120.0)",
+          "result": "给余粮最少的织户送了米汤",
+          "serial": 4959,
+          "source": "亲历",
+          "time": 8011,
+          "weight": 0,
+          "who": "yan"
+        },
+        {
+          "key": "review",
+          "peer": "",
+          "place": "(150.0, 118.0)",
+          "result": "为渡口织户筹粮告一段落，盐栈余8包",
+          "serial": 4964,
+          "source": "个人判断 · 亲历",
+          "time": 8014,
+          "weight": 0,
+          "who": "yan"
+        },
+        {
+          "key": "purpose",
+          "peer": "",
+          "place": "(150.0, 118.0)",
+          "result": "把盐换成生活费 · 我打算采盐 → 运盐。",
+          "serial": 4965,
+          "source": "未来计划",
+          "time": 8017,
+          "weight": 0,
+          "who": "yan"
+        }
+      ],
+      "stage": "active",
+      "trips": 30,
+      "trust": {
+        "lian": 9,
+        "player": 1,
+        "smith": 9,
+        "tao": 6,
+        "wan": 9,
+        "xiu": 9
+      },
+      "xp": 110
+    }
+  },
+  "events": [
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 5,
+      "saga": -1,
+      "settled": {
+        "actors": [],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "k": "wake",
+        "method": "spell",
+        "n": 5,
+        "offer": "",
+        "origin": "",
+        "player": true,
+        "t": 6652.53333332067,
+        "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 6751.3,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 5,
+      "saga": 56,
+      "settled": {
+        "actors": [],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "k": "wake",
+        "method": "spell",
+        "n": 5,
+        "offer": "",
+        "origin": "",
+        "player": true,
+        "t": 6652.53333332067,
+        "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "open",
+      "t": 6807.5,
+      "team": [],
+      "why": "",
+      "words": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 5,
+      "saga": 56,
+      "settled": {
+        "actors": [],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "k": "wake",
+        "method": "spell",
+        "n": 5,
+        "offer": "",
+        "origin": "",
+        "player": true,
+        "t": 6652.53333332067,
+        "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "reply",
+      "t": 6809.4,
+      "team": [],
+      "why": "",
+      "words": "提议弥朔领队，全队平分？"
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 5,
+      "saga": -1,
+      "settled": {
+        "actors": [],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "k": "wake",
+        "method": "spell",
+        "n": 5,
+        "offer": "",
+        "origin": "",
+        "player": true,
+        "t": 6652.53333332067,
+        "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 6810.7,
+      "team": [
+        "mi",
+        "wu"
+      ],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 5,
+      "saga": -1,
+      "settled": {
+        "actors": [],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "k": "wake",
+        "method": "spell",
+        "n": 5,
+        "offer": "",
+        "origin": "",
+        "player": true,
+        "t": 6652.53333332067,
+        "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 6810.7,
+      "team": [
+        "mi",
+        "wu",
+        "shi"
+      ],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 6,
+      "saga": -1,
+      "stage": 1,
+      "state": "open",
+      "step": "",
+      "t": 6817.8,
+      "team": [
+        "mi",
+        "wu",
+        "shi"
+      ],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "tao"
+      ],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 6,
+      "saga": -1,
+      "stage": 2,
+      "state": "scout",
+      "step": "",
+      "t": 6843.3,
+      "team": [
+        "mi",
+        "wu",
+        "shi"
+      ],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "tao"
+      ],
+      "intent": [
+        "独自查证",
+        "云端",
+        "粮还够，先独自辨纹，摸清风脉再说。"
+      ],
+      "method": "trace",
+      "n": 6,
+      "saga": -1,
+      "stage": 3,
+      "state": "walk",
+      "step": "",
+      "t": 6844.4,
+      "team": [
+        "mi",
+        "wu",
+        "shi"
+      ],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "tao"
+      ],
+      "intent": [
+        "独自查证",
+        "云端",
+        "粮还够，先独自辨纹，摸清风脉再说。"
+      ],
+      "method": "trace",
+      "n": 6,
+      "saga": -1,
+      "stage": 3,
+      "state": "walk",
+      "step": "",
+      "t": 6845.0,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "tao"
+      ],
+      "intent": [
+        "独自查证",
+        "云端",
+        "粮还够，先独自辨纹，摸清风脉再说。"
+      ],
+      "method": "trace",
+      "n": 6,
+      "saga": -1,
+      "stage": 4,
+      "state": "walk",
+      "step": "",
+      "t": 6871.5,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 6,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "tao"
+        ],
+        "cause": "铁铺新收10块矿，矿车过林惊起回声",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+        "k": "echo",
+        "method": "trace",
+        "n": 6,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 6882.34999998638,
+        "text": "倒响风脉 · 陶茵在蜜蜡巢敲两拍，风墙挡住飞刺",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 6882.3,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 6,
+      "saga": 57,
+      "settled": {
+        "actors": [
+          "tao"
+        ],
+        "cause": "铁铺新收10块矿，矿车过林惊起回声",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+        "k": "echo",
+        "method": "trace",
+        "n": 6,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 6882.34999998638,
+        "text": "倒响风脉 · 陶茵在蜜蜡巢敲两拍，风墙挡住飞刺",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "open",
+      "t": 6910.5,
+      "team": [],
+      "why": "",
+      "words": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 6,
+      "saga": 57,
+      "settled": {
+        "actors": [
+          "tao"
+        ],
+        "cause": "铁铺新收10块矿，矿车过林惊起回声",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+        "k": "echo",
+        "method": "trace",
+        "n": 6,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 6882.34999998638,
+        "text": "倒响风脉 · 陶茵在蜜蜡巢敲两拍，风墙挡住飞刺",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "reply",
+      "t": 6914.9,
+      "team": [],
+      "why": "",
+      "words": "提议弥朔领队，全队平分？"
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 6,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "tao"
+        ],
+        "cause": "铁铺新收10块矿，矿车过林惊起回声",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+        "k": "echo",
+        "method": "trace",
+        "n": 6,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 6882.34999998638,
+        "text": "倒响风脉 · 陶茵在蜜蜡巢敲两拍，风墙挡住飞刺",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 6917.0,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 6,
+      "saga": 58,
+      "settled": {
+        "actors": [
+          "tao"
+        ],
+        "cause": "铁铺新收10块矿，矿车过林惊起回声",
+        "follow": "重车压道、矿车又至 · 护墙被矿车震松 · 只暂缓（强度2／需3）",
+        "k": "echo",
+        "method": "trace",
+        "n": 6,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 6882.34999998638,
+        "text": "倒响风脉 · 陶茵在蜜蜡巢敲两拍，风墙挡住飞刺",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "open",
+      "t": 7035.1,
+      "team": [],
+      "why": "",
+      "words": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 6,
+      "saga": 58,
+      "settled": {
+        "actors": [
+          "tao"
+        ],
+        "cause": "铁铺新收10块矿，矿车过林惊起回声",
+        "follow": "重车压道、矿车又至 · 护墙被矿车震松 · 只暂缓（强度2／需3）",
+        "k": "echo",
+        "method": "trace",
+        "n": 6,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 6882.34999998638,
+        "text": "倒响风脉 · 陶茵在蜜蜡巢敲两拍，风墙挡住飞刺",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "reply",
+      "t": 7039.3,
+      "team": [],
+      "why": "",
+      "words": "提议石遥领队，全队平分？"
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 6,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "tao"
+        ],
+        "cause": "铁铺新收10块矿，矿车过林惊起回声",
+        "follow": "重车压道、矿车又至 · 护墙被矿车震松 · 只暂缓（强度2／需3）",
+        "k": "echo",
+        "method": "trace",
+        "n": 6,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 6882.34999998638,
+        "text": "倒响风脉 · 陶茵在蜜蜡巢敲两拍，风墙挡住飞刺",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7043.3,
+      "team": [
+        "shi",
+        "tao"
+      ],
+      "why": ""
+    },
+    {
+      "case": "dew",
+      "crew": [],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 7,
+      "saga": -1,
+      "stage": 1,
+      "state": "open",
+      "step": "",
+      "t": 7047.3,
+      "team": [
+        "shi",
+        "tao"
+      ],
+      "why": ""
+    },
+    {
+      "case": "dew",
+      "crew": [
+        "wu"
+      ],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 7,
+      "saga": -1,
+      "stage": 2,
+      "state": "scout",
+      "step": "",
+      "t": 7052.8,
+      "team": [
+        "shi",
+        "tao"
+      ],
+      "why": ""
+    },
+    {
+      "case": "dew",
+      "crew": [
+        "wu"
+      ],
+      "intent": [
+        "独立验证雾衣",
+        "云端",
+        "先辨纹再试雾衣，火球配冰锥或成。"
+      ],
+      "method": "experiment",
+      "n": 7,
+      "saga": -1,
+      "stage": 3,
+      "state": "walk",
+      "step": "",
+      "t": 7053.7,
+      "team": [
+        "shi",
+        "tao"
+      ],
+      "why": ""
+    },
+    {
+      "case": "dew",
+      "crew": [
+        "wu"
+      ],
+      "intent": [
+        "独立验证雾衣",
+        "云端",
+        "先辨纹再试雾衣，火球配冰锥或成。"
+      ],
+      "method": "experiment",
+      "n": 7,
+      "saga": -1,
+      "stage": 4,
+      "state": "review",
+      "step": "",
+      "t": 7058.6,
+      "team": [
+        "shi",
+        "tao"
+      ],
+      "why": ""
+    },
+    {
+      "case": "dew",
+      "crew": [
+        "wu"
+      ],
+      "intent": [
+        "依痕迹应变",
+        "云端",
+        "先辨旧迹，验证术式再定，别急耗法力。"
+      ],
+      "method": "trace",
+      "n": 7,
+      "saga": -1,
+      "stage": 5,
+      "state": "walk",
+      "step": "",
+      "t": 7069.0,
+      "team": [
+        "shi",
+        "tao"
+      ],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 7,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "wu"
+        ],
+        "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+        "k": "dew",
+        "method": "trace",
+        "n": 7,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7079.3999999871,
+        "text": "白霜药圃 · 乌澈在逆泉眼开东闸，渠水流回药圃",
+        "v": 1
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7079.4,
+      "team": [
+        "shi",
+        "tao"
+      ],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 7,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "wu"
+        ],
+        "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+        "k": "dew",
+        "method": "trace",
+        "n": 7,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7079.3999999871,
+        "text": "白霜药圃 · 乌澈在逆泉眼开东闸，渠水流回药圃",
+        "v": 1
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7080.1,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "wake",
+      "crew": [],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 8,
+      "saga": -1,
+      "stage": 1,
+      "state": "open",
+      "step": "",
+      "t": 7244.8,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "wake",
+      "crew": [
+        "wan"
+      ],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 8,
+      "saga": -1,
+      "stage": 2,
+      "state": "scout",
+      "step": "",
+      "t": 7255.3,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "wake",
+      "crew": [
+        "wan"
+      ],
+      "intent": [
+        "邀旅人合勘",
+        "云端",
+        "我想邀旅人合勘归灯，你愿搭把手吗？"
+      ],
+      "method": "trace",
+      "n": 8,
+      "saga": -1,
+      "stage": 3,
+      "state": "offer",
+      "step": "",
+      "t": 7256.3,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "wake",
+      "crew": [
+        "wan"
+      ],
+      "intent": [
+        "另作打算",
+        "云端",
+        ""
+      ],
+      "method": "trace",
+      "n": 8,
+      "saga": -1,
+      "stage": 4,
+      "state": "scout",
+      "step": "",
+      "t": 7256.4,
+      "team": [],
+      "why": "旅人"
+    },
+    {
+      "case": "wake",
+      "crew": [
+        "wan"
+      ],
+      "intent": [
+        "独自查证",
+        "云端",
+        "先辨纹，摸清再动手。"
+      ],
+      "method": "trace",
+      "n": 8,
+      "saga": -1,
+      "stage": 5,
+      "state": "walk",
+      "step": "",
+      "t": 7257.7,
+      "team": [],
+      "why": "旅人"
+    },
+    {
+      "case": "wake",
+      "crew": [
+        "wan"
+      ],
+      "intent": [
+        "独自查证",
+        "云端",
+        "先辨纹，摸清再动手。"
+      ],
+      "method": "trace",
+      "n": 8,
+      "saga": -1,
+      "stage": 6,
+      "state": "walk",
+      "step": "",
+      "t": 7261.2,
+      "team": [],
+      "why": "旅人"
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 8,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+        "k": "wake",
+        "method": "trace",
+        "n": 8,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 7269.24999998779,
+        "text": "雾中归灯 · 晚禾在南灯龛挂低灯，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7269.2,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 8,
+      "saga": 59,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+        "k": "wake",
+        "method": "trace",
+        "n": 8,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 7269.24999998779,
+        "text": "雾中归灯 · 晚禾在南灯龛挂低灯，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "open",
+      "t": 7285.9,
+      "team": [],
+      "why": "",
+      "words": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 8,
+      "saga": 59,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+        "k": "wake",
+        "method": "trace",
+        "n": 8,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 7269.24999998779,
+        "text": "雾中归灯 · 晚禾在南灯龛挂低灯，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "reply",
+      "t": 7291.3,
+      "team": [],
+      "why": "",
+      "words": "提议石遥领队，全队平分？"
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 8,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+        "k": "wake",
+        "method": "trace",
+        "n": 8,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 7269.24999998779,
+        "text": "雾中归灯 · 晚禾在南灯龛挂低灯，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7295.3,
+      "team": [
+        "shi",
+        "wu"
+      ],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 8,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+        "k": "wake",
+        "method": "trace",
+        "n": 8,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 7269.24999998779,
+        "text": "雾中归灯 · 晚禾在南灯龛挂低灯，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7330.1,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 8,
+      "saga": 60,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+        "k": "wake",
+        "method": "trace",
+        "n": 8,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 7269.24999998779,
+        "text": "雾中归灯 · 晚禾在南灯龛挂低灯，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "open",
+      "t": 7395.6,
+      "team": [],
+      "why": "",
+      "words": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 8,
+      "saga": 60,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+        "k": "wake",
+        "method": "trace",
+        "n": 8,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 7269.24999998779,
+        "text": "雾中归灯 · 晚禾在南灯龛挂低灯，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "reply",
+      "t": 7398.9,
+      "team": [],
+      "why": "",
+      "words": "提议石遥领队，全队平分？"
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 8,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "海雾漫过渡口，灯船偏离航道",
+        "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+        "k": "wake",
+        "method": "trace",
+        "n": 8,
+        "offer": "独自查证",
+        "origin": "云端",
+        "player": false,
+        "t": 7269.24999998779,
+        "text": "雾中归灯 · 晚禾在南灯龛挂低灯，归灯照亮潮路",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7402.1,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 9,
+      "saga": -1,
+      "stage": 1,
+      "state": "open",
+      "step": "",
+      "t": 7434.3,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "mi"
+      ],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 9,
+      "saga": -1,
+      "stage": 2,
+      "state": "scout",
+      "step": "",
+      "t": 7437.3,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "mi"
+      ],
+      "intent": [
+        "独自查证",
+        "云端",
+        "先辨纹找解法，暂不动用精力施法。"
+      ],
+      "method": "trace",
+      "n": 9,
+      "saga": -1,
+      "stage": 3,
+      "state": "walk",
+      "step": "",
+      "t": 7438.3,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "mi"
+      ],
+      "intent": [
+        "独自查证",
+        "云端",
+        "先辨纹找解法，暂不动用精力施法。"
+      ],
+      "method": "trace",
+      "n": 9,
+      "saga": -1,
+      "stage": 4,
+      "state": "review",
+      "step": "",
+      "t": 7468.5,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "mi"
+      ],
+      "intent": [
+        "依痕迹应变",
+        "云端",
+        "先记下印记，再对照风轮泵旧迹"
+      ],
+      "method": "trace",
+      "n": 9,
+      "saga": -1,
+      "stage": 5,
+      "state": "walk",
+      "step": "",
+      "t": 7469.8,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 9,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "mi"
+        ],
+        "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+        "follow": "暂时平息 · 64秒后复查，强度3／预计需3",
+        "k": "echo",
+        "method": "trace",
+        "n": 9,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7477.59999998855,
+        "text": "倒响风脉 · 弥朔在隐树洞敲两拍，风墙挡住飞刺",
+        "v": 1
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7477.6,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 9,
+      "saga": 61,
+      "settled": {
+        "actors": [
+          "mi"
+        ],
+        "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+        "follow": "暂时平息 · 64秒后复查，强度3／预计需3",
+        "k": "echo",
+        "method": "trace",
+        "n": 9,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7477.59999998855,
+        "text": "倒响风脉 · 弥朔在隐树洞敲两拍，风墙挡住飞刺",
+        "v": 1
+      },
+      "stage": -1,
+      "state": "",
+      "step": "open",
+      "t": 7541.2,
+      "team": [],
+      "why": "",
+      "words": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 9,
+      "saga": 61,
+      "settled": {
+        "actors": [
+          "mi"
+        ],
+        "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+        "follow": "重车压道、余患1、矿车又至 · 护墙被矿车震松 · 只暂缓（强度3／需4）",
+        "k": "echo",
+        "method": "trace",
+        "n": 9,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7477.59999998855,
+        "text": "倒响风脉 · 弥朔在隐树洞敲两拍，风墙挡住飞刺",
+        "v": 1
+      },
+      "stage": -1,
+      "state": "",
+      "step": "reply",
+      "t": 7545.4,
+      "team": [],
+      "why": "",
+      "words": "提议石遥领队，全队平分？"
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 9,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "mi"
+        ],
+        "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+        "follow": "重车压道、余患1、矿车又至 · 护墙被矿车震松 · 只暂缓（强度3／需4）",
+        "k": "echo",
+        "method": "trace",
+        "n": 9,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7477.59999998855,
+        "text": "倒响风脉 · 弥朔在隐树洞敲两拍，风墙挡住飞刺",
+        "v": 1
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7549.4,
+      "team": [
+        "shi",
+        "tao"
+      ],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 9,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "mi"
+        ],
+        "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+        "follow": "重车压道、余患1、矿车又至 · 护墙被矿车震松 · 只暂缓（强度3／需4）",
+        "k": "echo",
+        "method": "trace",
+        "n": 9,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7477.59999998855,
+        "text": "倒响风脉 · 弥朔在隐树洞敲两拍，风墙挡住飞刺",
+        "v": 1
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7557.7,
+      "team": [
+        "shi",
+        "tao",
+        "mi"
+      ],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 9,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "mi"
+        ],
+        "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+        "follow": "重车压道、余患1、矿车又至 · 护墙被矿车震松 · 只暂缓（强度3／需4）",
+        "k": "echo",
+        "method": "trace",
+        "n": 9,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7477.59999998855,
+        "text": "倒响风脉 · 弥朔在隐树洞敲两拍，风墙挡住飞刺",
+        "v": 1
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7583.1,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "dew",
+      "crew": [],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 10,
+      "saga": -1,
+      "stage": 1,
+      "state": "open",
+      "step": "",
+      "t": 7642.8,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "dew",
+      "crew": [
+        "shi"
+      ],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 10,
+      "saga": -1,
+      "stage": 2,
+      "state": "scout",
+      "step": "",
+      "t": 7645.8,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "dew",
+      "crew": [
+        "shi"
+      ],
+      "intent": [
+        "独自查证",
+        "云端",
+        "先辨支渠霜纹，摸清余患再定。"
+      ],
+      "method": "trace",
+      "n": 10,
+      "saga": -1,
+      "stage": 3,
+      "state": "walk",
+      "step": "",
+      "t": 7646.8,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "dew",
+      "crew": [
+        "shi"
+      ],
+      "intent": [
+        "独自查证",
+        "云端",
+        "先辨支渠霜纹，摸清余患再定。"
+      ],
+      "method": "trace",
+      "n": 10,
+      "saga": -1,
+      "stage": 4,
+      "state": "review",
+      "step": "",
+      "t": 7664.7,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "dew",
+      "crew": [
+        "shi"
+      ],
+      "intent": [
+        "依痕迹应变",
+        "云端",
+        "先认印记，余患未清前不冒险耗法力。"
+      ],
+      "method": "trace",
+      "n": 10,
+      "saga": -1,
+      "stage": 5,
+      "state": "walk",
+      "step": "",
+      "t": 7665.8,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 10,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "shi"
+        ],
+        "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需4",
+        "k": "dew",
+        "method": "trace",
+        "n": 10,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7677.39999998927,
+        "text": "白霜药圃 · 石遥在西桥药圃开西闸，渠水流回药圃",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7677.4,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 10,
+      "saga": 62,
+      "settled": {
+        "actors": [
+          "shi"
+        ],
+        "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需4",
+        "k": "dew",
+        "method": "trace",
+        "n": 10,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7677.39999998927,
+        "text": "白霜药圃 · 石遥在西桥药圃开西闸，渠水流回药圃",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "open",
+      "t": 7730.4,
+      "team": [],
+      "why": "",
+      "words": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 10,
+      "saga": 62,
+      "settled": {
+        "actors": [
+          "shi"
+        ],
+        "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需4",
+        "k": "dew",
+        "method": "trace",
+        "n": 10,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7677.39999998927,
+        "text": "白霜药圃 · 石遥在西桥药圃开西闸，渠水流回药圃",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "reply",
+      "t": 7734.7,
+      "team": [],
+      "why": "",
+      "words": "提议石遥领队，全队平分？"
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 10,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "shi"
+        ],
+        "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+        "follow": "暂时平息 · 64秒后复查，强度2／预计需4",
+        "k": "dew",
+        "method": "trace",
+        "n": 10,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7677.39999998927,
+        "text": "白霜药圃 · 石遥在西桥药圃开西闸，渠水流回药圃",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7738.7,
+      "team": [
+        "shi",
+        "mi"
+      ],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 10,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "shi"
+        ],
+        "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+        "follow": "水渠吃紧、余患1、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需4）",
+        "k": "dew",
+        "method": "trace",
+        "n": 10,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7677.39999998927,
+        "text": "白霜药圃 · 石遥在西桥药圃开西闸，渠水流回药圃",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7775.5,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 10,
+      "saga": 63,
+      "settled": {
+        "actors": [
+          "shi"
+        ],
+        "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+        "follow": "水渠吃紧、余患1、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需4）",
+        "k": "dew",
+        "method": "trace",
+        "n": 10,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7677.39999998927,
+        "text": "白霜药圃 · 石遥在西桥药圃开西闸，渠水流回药圃",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "open",
+      "t": 7841.1,
+      "team": [],
+      "why": "",
+      "words": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 10,
+      "saga": 63,
+      "settled": {
+        "actors": [
+          "shi"
+        ],
+        "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+        "follow": "水渠吃紧、余患1、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需4）",
+        "k": "dew",
+        "method": "trace",
+        "n": 10,
+        "offer": "依痕迹应变",
+        "origin": "云端",
+        "player": false,
+        "t": 7677.39999998927,
+        "text": "白霜药圃 · 石遥在西桥药圃开西闸，渠水流回药圃",
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "reply",
+      "t": 7842.4,
+      "team": [],
+      "why": "",
+      "words": "提议弥朔领队，全队平分？"
+    },
+    {
+      "case": "echo",
+      "crew": [],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 11,
+      "saga": 63,
+      "stage": 1,
+      "state": "open",
+      "step": "reply",
+      "t": 7842.8,
+      "team": [],
+      "why": "",
+      "words": "提议弥朔领队，全队平分？"
+    },
+    {
+      "case": "echo",
+      "crew": [],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 11,
+      "saga": -1,
+      "stage": 1,
+      "state": "open",
+      "step": "",
+      "t": 7843.8,
+      "team": [
+        "mi",
+        "wu"
+      ],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 11,
+      "saga": -1,
+      "stage": 1,
+      "state": "open",
+      "step": "",
+      "t": 7844.6,
+      "team": [
+        "mi",
+        "wu",
+        "shi"
+      ],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "wan"
+      ],
+      "intent": [
+        "",
+        "",
+        ""
+      ],
+      "method": "trace",
+      "n": 11,
+      "saga": -1,
+      "stage": 2,
+      "state": "scout",
+      "step": "",
+      "t": 7848.3,
+      "team": [
+        "mi",
+        "wu",
+        "shi"
+      ],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "wan"
+      ],
+      "intent": [
+        "独立验证回风阵",
+        "本地",
+        ""
+      ],
+      "method": "experiment",
+      "n": 11,
+      "saga": -1,
+      "stage": 3,
+      "state": "walk",
+      "step": "",
+      "t": 7860.3,
+      "team": [
+        "mi",
+        "wu",
+        "shi"
+      ],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "wan"
+      ],
+      "intent": [
+        "独立验证回风阵",
+        "本地",
+        ""
+      ],
+      "method": "experiment",
+      "n": 11,
+      "saga": -1,
+      "stage": 3,
+      "state": "walk",
+      "step": "",
+      "t": 7879.7,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "wan"
+      ],
+      "intent": [
+        "独立验证回风阵",
+        "本地",
+        ""
+      ],
+      "method": "experiment",
+      "n": 11,
+      "saga": -1,
+      "stage": 4,
+      "state": "review",
+      "step": "",
+      "t": 7885.3,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "echo",
+      "crew": [
+        "wan"
+      ],
+      "intent": [
+        "独立验证回风阵",
+        "本地",
+        ""
+      ],
+      "method": "experiment",
+      "n": 11,
+      "saga": -1,
+      "stage": 5,
+      "state": "walk",
+      "step": "",
+      "t": 7895.3,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 11,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收10块矿，矿车过林惊起回声",
+        "follow": "暂时平息 · 64秒后复查，强度4／预计需4",
+        "k": "echo",
+        "method": "experiment",
+        "n": 11,
+        "offer": "独立验证回风阵",
+        "origin": "本地",
+        "player": false,
+        "t": 7906.1499999901,
+        "text": "倒响风脉 · 晚禾在蜜蜡巢实验证实回风阵，风墙挡住飞刺",
+        "trials": [
+          {
+            "at": 7906.1499999901,
+            "spells": [
+              "gale",
+              "quake"
+            ],
+            "spent": 26,
+            "who": "wan"
+          }
+        ],
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7906.1,
+      "team": [],
+      "why": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 11,
+      "saga": 64,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收10块矿，矿车过林惊起回声",
+        "follow": "暂时平息 · 64秒后复查，强度4／预计需4",
+        "k": "echo",
+        "method": "experiment",
+        "n": 11,
+        "offer": "独立验证回风阵",
+        "origin": "本地",
+        "player": false,
+        "t": 7906.1499999901,
+        "text": "倒响风脉 · 晚禾在蜜蜡巢实验证实回风阵，风墙挡住飞刺",
+        "trials": [
+          {
+            "at": 7906.1499999901,
+            "spells": [
+              "gale",
+              "quake"
+            ],
+            "spent": 26,
+            "who": "wan"
+          }
+        ],
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "open",
+      "t": 7945.3,
+      "team": [],
+      "why": "",
+      "words": ""
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 11,
+      "saga": 64,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收10块矿，矿车过林惊起回声",
+        "follow": "暂时平息 · 64秒后复查，强度4／预计需4",
+        "k": "echo",
+        "method": "experiment",
+        "n": 11,
+        "offer": "独立验证回风阵",
+        "origin": "本地",
+        "player": false,
+        "t": 7906.1499999901,
+        "text": "倒响风脉 · 晚禾在蜜蜡巢实验证实回风阵，风墙挡住飞刺",
+        "trials": [
+          {
+            "at": 7906.1499999901,
+            "spells": [
+              "gale",
+              "quake"
+            ],
+            "spent": 26,
+            "who": "wan"
+          }
+        ],
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "reply",
+      "t": 7949.6,
+      "team": [],
+      "why": "",
+      "words": "提议弥朔领队，全队平分？"
+    },
+    {
+      "case": "",
+      "crew": [],
+      "method": "",
+      "n": 11,
+      "saga": -1,
+      "settled": {
+        "actors": [
+          "wan"
+        ],
+        "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收10块矿，矿车过林惊起回声",
+        "follow": "暂时平息 · 64秒后复查，强度4／预计需4",
+        "k": "echo",
+        "method": "experiment",
+        "n": 11,
+        "offer": "独立验证回风阵",
+        "origin": "本地",
+        "player": false,
+        "t": 7906.1499999901,
+        "text": "倒响风脉 · 晚禾在蜜蜡巢实验证实回风阵，风墙挡住飞刺",
+        "trials": [
+          {
+            "at": 7906.1499999901,
+            "spells": [
+              "gale",
+              "quake"
+            ],
+            "spent": 26,
+            "who": "wan"
+          }
+        ],
+        "v": 0
+      },
+      "stage": -1,
+      "state": "",
+      "step": "",
+      "t": 7952.5,
+      "team": [],
+      "why": ""
+    }
+  ],
+  "final_clock": 8021.29999999052,
+  "full": true,
+  "history": [
+    {
+      "actors": [
+        "wu",
+        "shi"
+      ],
+      "cause": "季风漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "pair",
+      "n": 1,
+      "offer": "分粮合勘",
+      "origin": "云端",
+      "player": false,
+      "t": 5878.18333333194,
+      "text": "雾中归灯 · 乌澈、石遥在北灯龛合勘，归灯照亮潮路",
+      "v": 1
+    },
+    {
+      "actors": [
+        "mi"
+      ],
+      "cause": "药圃余2株，柜台余1株 · 灌渠结霜",
+      "k": "dew",
+      "method": "trace",
+      "n": 2,
+      "offer": "依痕迹应变",
+      "origin": "云端",
+      "player": false,
+      "t": 6071.76666666246,
+      "text": "白霜药圃 · 弥朔在逆泉眼开东闸，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "铁铺新收10块矿，矿车过林惊起回声",
+      "k": "echo",
+      "method": "trace",
+      "n": 3,
+      "offer": "结伴分工",
+      "origin": "云端",
+      "player": true,
+      "t": 6263.24999999301,
+      "text": "倒响风脉 · 旅人在蜜蜡巢敲两拍，风墙挡住飞刺",
+      "v": 0
+    },
+    {
+      "actors": [
+        "tao"
+      ],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "k": "dew",
+      "method": "trace",
+      "n": 4,
+      "offer": "依痕迹应变",
+      "origin": "本地",
+      "player": false,
+      "t": 6469.99999999,
+      "text": "白霜药圃 · 陶茵在逆泉眼开东闸，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [],
+      "cause": "海雾漫过渡口，灯船偏离航道",
+      "k": "wake",
+      "method": "spell",
+      "n": 5,
+      "offer": "",
+      "origin": "",
+      "player": true,
+      "t": 6652.53333332067,
+      "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+      "v": 0
+    },
+    {
+      "actors": [
+        "tao"
+      ],
+      "cause": "铁铺新收10块矿，矿车过林惊起回声",
+      "follow": "重车压道、矿车又至 · 护墙被矿车震松 · 只暂缓（强度2／需3）",
+      "k": "echo",
+      "method": "trace",
+      "n": 6,
+      "offer": "独自查证",
+      "origin": "云端",
+      "player": false,
+      "t": 6882.34999998638,
+      "text": "倒响风脉 · 陶茵在蜜蜡巢敲两拍，风墙挡住飞刺",
+      "v": 0
+    },
+    {
+      "actors": [
+        "wu"
+      ],
+      "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+      "follow": "水渠吃紧、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需3）",
+      "k": "dew",
+      "method": "trace",
+      "n": 7,
+      "offer": "依痕迹应变",
+      "origin": "云端",
+      "player": false,
+      "t": 7079.3999999871,
+      "text": "白霜药圃 · 乌澈在逆泉眼开东闸，渠水流回药圃",
+      "v": 1
+    },
+    {
+      "actors": [
+        "wan"
+      ],
+      "cause": "海雾漫过渡口，灯船偏离航道",
+      "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+      "k": "wake",
+      "method": "trace",
+      "n": 8,
+      "offer": "独自查证",
+      "origin": "云端",
+      "player": false,
+      "t": 7269.24999998779,
+      "text": "雾中归灯 · 晚禾在南灯龛挂低灯，归灯照亮潮路",
+      "v": 0
+    },
+    {
+      "actors": [
+        "mi"
+      ],
+      "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+      "follow": "重车压道、余患1、矿车又至 · 护墙被矿车震松 · 只暂缓（强度3／需4）",
+      "k": "echo",
+      "method": "trace",
+      "n": 9,
+      "offer": "依痕迹应变",
+      "origin": "云端",
+      "player": false,
+      "t": 7477.59999998855,
+      "text": "倒响风脉 · 弥朔在隐树洞敲两拍，风墙挡住飞刺",
+      "v": 1
+    },
+    {
+      "actors": [
+        "shi"
+      ],
+      "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+      "follow": "水渠吃紧、余患1、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需4）",
+      "k": "dew",
+      "method": "trace",
+      "n": 10,
+      "offer": "依痕迹应变",
+      "origin": "云端",
+      "player": false,
+      "t": 7677.39999998927,
+      "text": "白霜药圃 · 石遥在西桥药圃开西闸，渠水流回药圃",
+      "v": 0
+    },
+    {
+      "actors": [
+        "wan"
+      ],
+      "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收10块矿，矿车过林惊起回声",
+      "follow": "重车压道、余患2、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+      "k": "echo",
+      "method": "experiment",
+      "n": 11,
+      "offer": "独立验证回风阵",
+      "origin": "本地",
+      "player": false,
+      "t": 7906.1499999901,
+      "text": "倒响风脉 · 晚禾在蜜蜡巢实验证实回风阵，风墙挡住飞刺",
+      "trials": [
+        {
+          "at": 7906.1499999901,
+          "spells": [
+            "gale",
+            "quake"
+          ],
+          "spent": 26,
+          "who": "wan"
+        }
+      ],
+      "v": 0
+    }
+  ],
+  "live": true,
+  "reloaded": true,
+  "save": 3289,
+  "start": {
+    "lian": {
+      "decisions": 4,
+      "expertise": "",
+      "food": 3,
+      "goal": "把盐换成生活费",
+      "receipts": [
+        {
+          "key": "joint",
+          "peer": "wan",
+          "place": "(166.0, 104.0)",
+          "result": "和晚禾合校南灯龛",
+          "serial": 4135,
+          "source": "亲历",
+          "time": 6702,
+          "weight": 1,
+          "who": "lian"
+        },
+        {
+          "key": "route",
+          "peer": "",
+          "place": "(166.0, 101.0)",
+          "result": "决定到灯河镇学烤麦饼",
+          "serial": 4140,
+          "source": "亲历",
+          "time": 6705,
+          "weight": 0,
+          "who": "lian"
+        },
+        {
+          "key": "cook",
+          "peer": "",
+          "place": "(35.0, 119.0)",
+          "result": "用井水备了2份行粮",
+          "serial": 4183,
+          "source": "亲历",
+          "time": 6751,
+          "weight": 0,
+          "who": "lian"
+        }
+      ],
+      "stage": "won",
+      "trips": 25,
+      "trust": {
+        "player": 1,
+        "smith": 9,
+        "tao": 8,
+        "wan": 9,
+        "xiu": 0,
+        "yan": 5
+      },
+      "xp": 93
+    },
+    "mi": {
+      "decisions": 8,
+      "expertise": "",
+      "food": 3,
+      "goal": "",
+      "receipts": [
+        {
+          "key": "forage",
+          "peer": "",
+          "place": "(20.0, 96.0)",
+          "result": "过西桥采药",
+          "serial": 4178,
+          "source": "亲历",
+          "time": 6740,
+          "weight": 0,
+          "who": "mi"
+        },
+        {
+          "key": "report",
+          "peer": "",
+          "place": "(34.0, 119.0)",
+          "result": "陶茵在外，西桥药圃的收获先随身带着",
+          "serial": 4181,
+          "source": "亲历",
+          "time": 6749,
+          "weight": 1,
+          "who": "mi"
+        },
+        {
+          "key": "clinic",
+          "peer": "",
+          "place": "(34.0, 119.0)",
+          "result": "在折枝驿药柜交一株药草，收两灯铢",
+          "serial": 4182,
+          "source": "亲历",
+          "time": 6750,
+          "weight": 0,
+          "who": "mi"
+        }
+      ],
+      "stage": "",
+      "trips": 56,
+      "trust": {
+        "lian": -1,
+        "player": -2,
+        "shi": 9,
+        "smith": 9,
+        "tao": 9,
+        "wan": -1,
+        "wu": 9,
+        "xia": -2,
+        "yan": -1
+      },
+      "xp": 169
+    },
+    "shi": {
+      "decisions": 11,
+      "expertise": "",
+      "food": 2,
+      "goal": "",
+      "receipts": [
+        {
+          "key": "east_market",
+          "peer": "smith",
+          "place": "(112.0, 117.0)",
+          "result": "用荧穗向岚铎换了口粮和 2 灯铢，修好嵌铜短斧",
+          "serial": 4147,
+          "source": "亲历",
+          "swap": {
+            "交出": "荧穗",
+            "修好": "嵌铜短斧",
+            "对方": "岚铎",
+            "换回": "口粮 1 份、2 灯铢"
+          },
+          "time": 6718,
+          "weight": 1,
+          "who": "shi"
+        },
+        {
+          "key": "east_home",
+          "peer": "",
+          "place": "(36.0, 118.0)",
+          "result": "从荧穗滩回驿休整",
+          "serial": 4170,
+          "source": "亲历",
+          "time": 6738,
+          "weight": 0,
+          "who": "shi"
+        },
+        {
+          "key": "ship",
+          "peer": "",
+          "place": "(36.0, 120.0)",
+          "result": "接下运单284 · 取术书 · 铃禾书坊",
+          "serial": 4179,
+          "source": "亲历",
+          "time": 6742,
+          "weight": 0,
+          "who": "shi"
+        }
+      ],
+      "stage": "",
+      "trips": 61,
+      "trust": {
+        "lian": -1,
+        "mi": 9,
+        "player": -1,
+        "smith": 9,
+        "tao": 9,
+        "wan": -1,
+        "wu": 9,
+        "xia": -1,
+        "yan": -1
+      },
+      "xp": 179
+    },
+    "tao": {
+      "decisions": 9,
+      "expertise": "",
+      "food": 26,
+      "goal": "接下一张折枝驿至灯河铁铺的矿石运单并完成交付，实收运费以补充送货生计的铜钱",
+      "receipts": [
+        {
+          "key": "east_home",
+          "peer": "",
+          "place": "(36.0, 118.0)",
+          "result": "从灯岸客栈回驿休整",
+          "serial": 4154,
+          "source": "亲历",
+          "time": 6726,
+          "weight": 0,
+          "who": "tao"
+        },
+        {
+          "key": "ship",
+          "peer": "",
+          "place": "(35.0, 118.0)",
+          "result": "接下运单285 · 取行粮 · 折枝驿",
+          "serial": 4157,
+          "source": "亲历",
+          "time": 6729,
+          "weight": 0,
+          "who": "tao"
+        },
+        {
+          "key": "shipping",
+          "peer": "",
+          "place": "(111.0, 118.0)",
+          "result": "送达灯河铁铺，实收3灯铢",
+          "serial": 4184,
+          "source": "亲历",
+          "time": 6751,
+          "weight": 0,
+          "who": "tao"
+        }
+      ],
+      "stage": "won",
+      "trips": 65,
+      "trust": {
+        "lian": 7,
+        "mi": 9,
+        "player": 0,
+        "shi": 9,
+        "smith": 9,
+        "wan": 7,
+        "wu": 9,
+        "xia": -1,
+        "xiu": 5,
+        "yan": 4
+      },
+      "xp": 198
+    },
+    "wan": {
+      "decisions": 5,
+      "expertise": "",
+      "food": 2,
+      "goal": "让缺粮的织户有饭吃",
+      "receipts": [
+        {
+          "key": "help",
+          "peer": "",
+          "place": "(155.0, 120.0)",
+          "result": "给余粮最少的织户送了米汤",
+          "serial": 4168,
+          "source": "亲历",
+          "time": 6737,
+          "weight": 0,
+          "who": "wan"
+        },
+        {
+          "key": "review",
+          "peer": "",
+          "place": "(155.0, 120.0)",
+          "result": "心愿 让缺粮的织户有饭吃 · 行程结束 · 阶段达成 · 米汤送达 1/1",
+          "serial": 4169,
+          "source": "个人判断 · 亲历",
+          "time": 6737,
+          "weight": 0,
+          "who": "wan"
+        },
+        {
+          "key": "purpose",
+          "peer": "",
+          "place": "(155.0, 120.0)",
+          "result": "为渡口织户筹粮 · 十二户要开饭，火塘余粮3",
+          "serial": 4177,
+          "source": "未来计划",
+          "time": 6740,
+          "weight": 0,
+          "who": "wan"
+        }
+      ],
+      "stage": "won",
+      "trips": 28,
+      "trust": {
+        "lian": 9,
+        "player": 1,
+        "smith": 9,
+        "tao": 7,
+        "xiu": 9,
+        "yan": 9
+      },
+      "xp": 102
+    },
+    "wu": {
+      "decisions": 9,
+      "expertise": "",
+      "food": 3,
+      "goal": "走访北门水槽，完成一次野外行程并回驿交差",
+      "receipts": [
+        {
+          "key": "east_home",
+          "peer": "",
+          "place": "(36.0, 118.0)",
+          "result": "从灯河铁铺回驿休整",
+          "serial": 4162,
+          "source": "亲历",
+          "time": 6733,
+          "weight": 0,
+          "who": "wu"
+        },
+        {
+          "key": "career",
+          "peer": "",
+          "place": "(30.0, 119.0)",
+          "result": "上一阶段已达成。这阵子我想专心冒险，完成行程 0/2。看过石滩清障的悬赏，想去护路",
+          "serial": 4172,
+          "source": "个人判断 · 本地",
+          "time": 6738,
+          "weight": 0,
+          "who": "wu"
+        },
+        {
+          "key": "ship",
+          "peer": "",
+          "place": "(30.0, 119.0)",
+          "result": "接下运单282 · 取矿石 · 折枝驿",
+          "serial": 4174,
+          "source": "亲历",
+          "time": 6740,
+          "weight": 0,
+          "who": "wu"
+        }
+      ],
+      "stage": "won",
+      "trips": 52,
+      "trust": {
+        "mi": 9,
+        "player": -1,
+        "shi": 9,
+        "smith": 9,
+        "tao": 9,
+        "xia": -2
+      },
+      "xp": 162
+    },
+    "xia": {
+      "decisions": 9,
+      "expertise": "",
+      "food": 0,
+      "goal": "",
+      "receipts": [
+        {
+          "key": "notice",
+          "peer": "",
+          "place": "(49.0, 80.0)",
+          "result": "山道运粮 · 分得3灯铢",
+          "serial": 3656,
+          "source": "亲历",
+          "time": 5937,
+          "weight": 0,
+          "who": "xia"
+        },
+        {
+          "key": "field56",
+          "peer": "player",
+          "place": "(92.0, 62.0)",
+          "result": "与旅人补全月潭风卷的「听风」",
+          "serial": 3775,
+          "source": "亲历",
+          "time": 6130,
+          "weight": 1,
+          "who": "xia"
+        },
+        {
+          "key": "cast_spike",
+          "peer": "",
+          "place": "(32.0, 89.0)",
+          "result": "对铁甲卫施展了冰锥",
+          "serial": 4173,
+          "source": "亲历",
+          "time": 6739,
+          "weight": 0,
+          "who": "xia"
+        }
+      ],
+      "stage": "",
+      "trips": 4,
+      "trust": {
+        "player": 9
+      },
+      "xp": 13
+    },
+    "xiu": {
+      "decisions": 2,
+      "expertise": "",
+      "food": 3,
+      "goal": "把盐换成生活费",
+      "receipts": [
+        {
+          "key": "help",
+          "peer": "",
+          "place": "(155.0, 120.0)",
+          "result": "给余粮最少的织户送了米汤",
+          "serial": 4163,
+          "source": "亲历",
+          "time": 6734,
+          "weight": 0,
+          "who": "xiu"
+        },
+        {
+          "key": "review",
+          "peer": "",
+          "place": "(155.0, 120.0)",
+          "result": "心愿 让缺粮的织户有饭吃 · 行程结束 · 阶段达成 · 米汤送达 1/1",
+          "serial": 4164,
+          "source": "个人判断 · 亲历",
+          "time": 6734,
+          "weight": 0,
+          "who": "xiu"
+        },
+        {
+          "key": "purpose",
+          "peer": "",
+          "place": "(155.0, 120.0)",
+          "result": "把盐换成生活费 · 我打算采盐 → 运盐。",
+          "serial": 4167,
+          "source": "未来计划",
+          "time": 6737,
+          "weight": 0,
+          "who": "xiu"
+        }
+      ],
+      "stage": "active",
+      "trips": 26,
+      "trust": {
+        "lian": 0,
+        "player": 1,
+        "smith": 9,
+        "tao": 5,
+        "wan": 9,
+        "yan": 9
+      },
+      "xp": 94
+    },
+    "yan": {
+      "decisions": 2,
+      "expertise": "",
+      "food": 3,
+      "goal": "把盐换成生活费",
+      "receipts": [
+        {
+          "key": "help",
+          "peer": "",
+          "place": "(155.0, 120.0)",
+          "result": "给余粮最少的织户送了米汤",
+          "serial": 4175,
+          "source": "亲历",
+          "time": 6740,
+          "weight": 0,
+          "who": "yan"
+        },
+        {
+          "key": "review",
+          "peer": "",
+          "place": "(155.0, 120.0)",
+          "result": "心愿 让缺粮的织户有饭吃 · 行程结束 · 阶段达成 · 米汤送达 1/1",
+          "serial": 4176,
+          "source": "个人判断 · 亲历",
+          "time": 6740,
+          "weight": 0,
+          "who": "yan"
+        },
+        {
+          "key": "purpose",
+          "peer": "",
+          "place": "(155.0, 120.0)",
+          "result": "把盐换成生活费 · 我打算采盐 → 运盐。",
+          "serial": 4180,
+          "source": "未来计划",
+          "time": 6743,
+          "weight": 0,
+          "who": "yan"
+        }
+      ],
+      "stage": "active",
+      "trips": 25,
+      "trust": {
+        "lian": 5,
+        "player": 1,
+        "smith": 9,
+        "tao": 5,
+        "wan": 9,
+        "xiu": 9
+      },
+      "xp": 90
+    }
+  },
+  "status": "complete",
+  "turns": [
+    {
+      "action": "east_wax",
+      "actor": "wan",
+      "allowed": [
+        "forage",
+        "survey",
+        "botany",
+        "east_pump",
+        "east_wax",
+        "equip_shell",
+        "decline"
+      ],
+      "kind": "plan",
+      "meter": {
+        "calls": 138,
+        "completion": 3406,
+        "prompt": 181746,
+        "spent": 193094,
+        "uncertain": 1
+      },
+      "n": 5,
+      "outcome": {
+        "actor": "wan",
+        "channel": "direct",
+        "choice": "east_wax",
+        "detail": "ok",
+        "http": 200,
+        "id": "5cb0441652e43aafb26f0f60",
+        "kind": "plan",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 819,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 128,
+        "charge_nusd": 1680000,
+        "completion": 23,
+        "model": "deepseek-flash",
+        "prompt": 1634,
+        "reasoning": 0,
+        "request_id": "5cb0441652e43aafb26f0f60"
+      },
+      "reply": "采蜜蜡换粮，十二户先开饭。",
+      "sent": 6764.19999998595,
+      "shown": [
+        {
+          "action": "进鸣铃林采蜜蜡",
+          "text": "采蜜蜡换粮，十二户先开饭。",
+          "time": 6764,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+
+      },
+      "time": 6764.94999998595
+    },
+    {
+      "action": "rally",
+      "actor": "mi",
+      "allowed": [
+        "rally",
+        "claim",
+        "barter",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 139,
+        "completion": 3428,
+        "prompt": 183653,
+        "spent": 195045,
+        "uncertain": 1
+      },
+      "n": 5,
+      "outcome": {
+        "actor": "mi",
+        "channel": "direct",
+        "choice": "rally",
+        "detail": "ok",
+        "http": 200,
+        "id": "107768f49a3f7349a94b7eba",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 1165,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 128,
+        "charge_nusd": 1951000,
+        "completion": 22,
+        "model": "deepseek-flash",
+        "prompt": 1907,
+        "reasoning": 0,
+        "request_id": "107768f49a3f7349a94b7eba"
+      },
+      "reply": "上回清障均分守约，这回也平分吧。",
+      "sent": 6808.24999998611,
+      "shown": [
+        {
+          "action": "对乌澈 · 提议均分",
+          "text": "提议弥朔领队，全队平分？",
+          "time": 6809,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "事件编号": 54,
+        "关系": {
+          "交易": 0,
+          "信任": 9,
+          "共同约定": {
+            "broken": 0,
+            "choices": {
+              "mi": true,
+              "wu": true
+            },
+            "expired": 0,
+            "failed": 0,
+            "first_kept": {
+              "at": 2387,
+              "kind": "委托",
+              "result": "kept",
+              "seq": 771,
+              "text": "石滩清障 · 分得灯铢 · 乌澈4、弥朔4"
+            },
+            "kept": 12,
+            "last": {
+              "at": 6200,
+              "kind": "运单",
+              "result": "kept",
+              "seq": 1890,
+              "text": "交付矿石 · 运费4灯铢"
+            },
+            "partners": true,
+            "refused": 0,
+            "serial": 1890
+          },
+          "共同行程": 15,
+          "向对方学过": [],
+          "教过对方": [
+            "冰锥"
+          ],
+          "竞争": 3
+        },
+        "协商编号": 56,
+        "发言对象": "乌澈",
+        "发起人": "弥朔",
+        "固定领队": "弥朔",
+        "委托": "石滩清障",
+        "存活敌人": 3,
+        "对方信任": 9,
+        "对方干粮": 3,
+        "对方志向": "眼下冒险 · 完成行程 0/2 · 本地",
+        "对方法术": "风刃·回锋 3/3、地脉·石阵 3/3、冰锥·霜扇 3/3、火球 1/3、连雷 0/3",
+        "对方生命": 90,
+        "对方目标": "赶在别人之前拿到霜籽",
+        "对方铜钱": 6,
+        "报酬池": "8灯铢，余数按战斗贡献分配",
+        "缘由": "发现石滩兽迹，打通铁铺矿道",
+        "阶段": "主动提议"
+      },
+      "time": 6809.39999998611
+    },
+    {
+      "action": "agree",
+      "actor": "wu",
+      "allowed": [
+        "agree",
+        "counter",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 140,
+        "completion": 3446,
+        "prompt": 185683,
+        "spent": 197111,
+        "uncertain": 1
+      },
+      "n": 5,
+      "outcome": {
+        "actor": "wu",
+        "channel": "direct",
+        "choice": "agree",
+        "detail": "ok",
+        "http": 200,
+        "id": "b60ecdd801427e7dcb293c38",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 914,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 256,
+        "charge_nusd": 2066000,
+        "completion": 18,
+        "model": "deepseek-flash",
+        "prompt": 2030,
+        "reasoning": 0,
+        "request_id": "b60ecdd801427e7dcb293c38"
+      },
+      "reply": "平分就好，上次清障也是这规矩。",
+      "sent": 6809.74999998612,
+      "shown": [
+        {
+          "action": "对弥朔 · 接受条件",
+          "text": "同意！弥朔领队，全队平分",
+          "time": 6810,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "事件编号": 54,
+        "关系": {
+          "交易": 0,
+          "信任": 9,
+          "共同约定": {
+            "broken": 0,
+            "choices": {
+              "mi": true,
+              "wu": true
+            },
+            "expired": 0,
+            "failed": 0,
+            "first_kept": {
+              "at": 2387,
+              "kind": "委托",
+              "result": "kept",
+              "seq": 771,
+              "text": "石滩清障 · 分得灯铢 · 乌澈4、弥朔4"
+            },
+            "kept": 12,
+            "last": {
+              "at": 6200,
+              "kind": "运单",
+              "result": "kept",
+              "seq": 1890,
+              "text": "交付矿石 · 运费4灯铢"
+            },
+            "partners": true,
+            "refused": 0,
+            "serial": 1890
+          },
+          "共同行程": 15,
+          "向对方学过": [
+            "冰锥"
+          ],
+          "教过对方": [],
+          "竞争": 3
+        },
+        "协商编号": 56,
+        "发言对象": "弥朔",
+        "发起人": "弥朔",
+        "固定领队": "弥朔",
+        "委托": "石滩清障",
+        "存活敌人": 3,
+        "对方信任": 9,
+        "对方原话": "提议弥朔领队，全队平分？",
+        "对方干粮": 3,
+        "对方志向": "眼下冒险 · 完成行程 2/2 · 本地",
+        "对方来源": "云端",
+        "对方法术": "冰锥·霜扇 3/3、地脉·石阵 3/3、风刃·回锋 3/3、连雷 0/3、火球 2/3",
+        "对方生命": 90,
+        "对方目标": "保护育种庭，收集能在雪中萌芽的种子",
+        "对方铜钱": 2,
+        "当前条件": "弥朔领队，全队平分",
+        "报酬池": "8灯铢，余数按战斗贡献分配",
+        "缘由": "发现石滩兽迹，打通铁铺矿道",
+        "阶段": "应邀表态"
+      },
+      "time": 6810.64999998612
+    },
+    {
+      "action": "solo_trace",
+      "actor": "tao",
+      "allowed": [
+        "solo_test",
+        "solo_trace",
+        "solo_ward",
+        "ask_traveler",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 141,
+        "completion": 3471,
+        "prompt": 186887,
+        "spent": 198365,
+        "uncertain": 1
+      },
+      "n": 6,
+      "outcome": {
+        "actor": "tao",
+        "channel": "direct",
+        "choice": "solo_trace",
+        "detail": "ok",
+        "http": 200,
+        "id": "413d24d1ec07312776d7f0c9",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 1018,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 0,
+        "charge_nusd": 1254000,
+        "completion": 25,
+        "model": "deepseek-flash",
+        "prompt": 1204,
+        "reasoning": 0,
+        "request_id": "413d24d1ec07312776d7f0c9"
+      },
+      "reply": "粮还够，先独自辨纹，摸清风脉再说。",
+      "sent": 6843.34999998624,
+      "shown": [
+        {
+          "action": "独自查证",
+          "text": "粮还够，先独自辨纹，摸清风脉再说。",
+          "time": 6844,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "上回亲历": [],
+        "复查": "倒响风脉 · 重车压道，预计需2层，收尾后64秒看实况。",
+        "局面": "scout",
+        "序": 6,
+        "异象": "倒响风脉",
+        "当前状态": "尚未出发。先备粮与核实，再到第二站协作或独立处置",
+        "当地守印": "无",
+        "我的应对": "知旧迹，辨纹更稳、有对应装备。单术或合勘起步两层，辨纹一层；两人术式互补或一人懂旧迹、一人知术可加强。",
+        "打算": "止住矿车震出的逆风",
+        "旅人": "在响石支渠 · 懂风刃 · 信任0",
+        "研究": [
+          "回风阵",
+          "风刃 → 地脉",
+          0,
+          "",
+          "上回余患",
+          0
+        ],
+        "第一站": "荧穗滩",
+        "第二站": "蜜蜡巢",
+        "线索（待证）": "铁铺新收10块矿，矿车过林惊起回声",
+        "自己": "陶茵 · 26粮 · 风刃",
+        "行动习惯": "尚未定型",
+        "阶段": 2
+      },
+      "time": 6844.34999998624
+    },
+    {
+      "action": "compose",
+      "actor": "tao",
+      "allowed": [
+        "compose",
+        "decline"
+      ],
+      "kind": "plan",
+      "meter": {
+        "calls": 142,
+        "completion": 3555,
+        "prompt": 188613,
+        "spent": 200259,
+        "uncertain": 1
+      },
+      "n": 6,
+      "outcome": {
+        "actor": "tao",
+        "channel": "direct",
+        "choice": "compose",
+        "detail": "ok",
+        "http": 200,
+        "id": "bd1d74db07d1a35b5ddf859d",
+        "kind": "plan",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 1267,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 256,
+        "charge_nusd": 1894000,
+        "completion": 84,
+        "model": "deepseek-flash",
+        "prompt": 1726,
+        "reasoning": 0,
+        "request_id": "bd1d74db07d1a35b5ddf859d"
+      },
+      "reply": "完成一次公会交差，赚取运费补充送货铜钱",
+      "sent": 6976.09999998672,
+      "shown": [
+        {
+          "action": "自主计划",
+          "text": "我打算巡查北门 → 到灯河镇学锻造。考量 · 上阶段已达成公会交差，行粮和体力尚可，先巡查北门确认路况，再进灯河镇备粮学锻造，稳妥推进下一趟运单。",
+          "time": 6977,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "advanced": true,
+        "amount": 1,
+        "attempts": 1,
+        "goal": "接下一张折枝驿至灯河铁铺的矿石运单并完成交付，实收运费以补充送货生计的铜钱",
+        "history": [
+          "阶段达成 · 公会交差 4/1 · 心愿 完成一次公会交差以赚取运费，维持送货生计 · 趁行粮和体力尚可，优先跑一趟公会运单补足铜钱",
+          "阶段达成 · 公会交差 3/1 · 心愿 接下一张折枝驿至灯河铁铺的矿石运单并完成交付，实收运费以补充送货生计的铜钱 · 上阶段已达成公会交差，行粮和体力尚可，应继续跑运单赚运费"
+        ],
+        "metric": "trip",
+        "previous": "watch,east_forge",
+        "progress": "阶段达成 · 公会交差 3/1",
+        "promises": [],
+        "reason": "上阶段已达成公会交差，行粮和体力尚可，应继续跑运单赚运费",
+        "state": "won",
+        "version": 4
+      },
+      "time": 6977.29999998673
+    },
+    {
+      "action": "solo_test",
+      "actor": "wu",
+      "allowed": [
+        "solo_test",
+        "solo_trace",
+        "solo_ward",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 143,
+        "completion": 3581,
+        "prompt": 189723,
+        "spent": 201421,
+        "uncertain": 1
+      },
+      "n": 7,
+      "outcome": {
+        "actor": "wu",
+        "channel": "direct",
+        "choice": "solo_test",
+        "detail": "ok",
+        "http": 200,
+        "id": "4f9a6d82a4d65a389f24d225",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 815,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 0,
+        "charge_nusd": 1162000,
+        "completion": 26,
+        "model": "deepseek-flash",
+        "prompt": 1110,
+        "reasoning": 0,
+        "request_id": "4f9a6d82a4d65a389f24d225"
+      },
+      "reply": "先辨纹再试雾衣，火球配冰锥或成。",
+      "sent": 7052.849999987,
+      "shown": [
+        {
+          "action": "独立验证雾衣",
+          "text": "先辨纹再试雾衣，火球配冰锥或成。",
+          "time": 7053,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "上回亲历": [],
+        "复查": "白霜药圃 · 水渠吃紧、药柜空缺，预计需3层，收尾后64秒看实况。",
+        "局面": "scout",
+        "序": 7,
+        "异象": "白霜药圃",
+        "当前状态": "尚未出发。先备粮与核实，再到第二站协作或独立处置",
+        "当地守印": "无",
+        "我的应对": "知旧迹，辨纹更稳。单术或合勘起步两层，辨纹一层；两人术式互补或一人懂旧迹、一人知术可加强。",
+        "打算": "疏通冻住的药圃水道",
+        "旅人": "在响石支渠 · 懂火球 · 信任-1",
+        "研究": [
+          "雾衣",
+          "火球 → 冰锥",
+          0,
+          "",
+          "上回余患",
+          0
+        ],
+        "第一站": "北门水槽",
+        "第二站": "逆泉眼",
+        "线索（待证）": "药圃余3株，柜台余0株 · 灌渠结霜",
+        "自己": "乌澈 · 3粮 · 火球",
+        "行动习惯": "尚未定型",
+        "阶段": 2
+      },
+      "time": 7053.649999987
+    },
+    {
+      "action": "take_reading",
+      "actor": "wu",
+      "allowed": [
+        "solo_test",
+        "take_reading",
+        "hold_ward",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 144,
+        "completion": 3607,
+        "prompt": 190811,
+        "spent": 202561,
+        "uncertain": 1
+      },
+      "n": 7,
+      "outcome": {
+        "actor": "wu",
+        "channel": "direct",
+        "choice": "take_reading",
+        "detail": "ok",
+        "http": 200,
+        "id": "25b5cecf69c4c6f155a57057",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 1115,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 128,
+        "charge_nusd": 1140000,
+        "completion": 26,
+        "model": "deepseek-flash",
+        "prompt": 1088,
+        "reasoning": 0,
+        "request_id": "25b5cecf69c4c6f155a57057"
+      },
+      "reply": "先辨旧迹，验证术式再定，别急耗法力。",
+      "sent": 7067.89999998705,
+      "shown": [
+        {
+          "action": "依痕迹应变",
+          "text": "先辨旧迹，验证术式再定，别急耗法力。",
+          "time": 7068,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "上回亲历": [],
+        "亲历": "顺着暖流，打开东闸",
+        "复查": "白霜药圃 · 水渠吃紧、药柜空缺，预计需3层，收尾后64秒看实况。",
+        "局面": "review",
+        "序": 7,
+        "异象": "白霜药圃",
+        "当前状态": "刚核实第一站，考虑是否调整方法",
+        "当地守印": "无",
+        "我的应对": "知旧迹，辨纹更稳。单术或合勘起步两层，辨纹一层；两人术式互补或一人懂旧迹、一人知术可加强。",
+        "打算": "疏通冻住的药圃水道",
+        "研究": [
+          "雾衣",
+          "火球 → 冰锥",
+          0,
+          "",
+          "上回余患",
+          0
+        ],
+        "第一站": "北门水槽",
+        "第二站": "逆泉眼",
+        "线索（待证）": "药圃余3株，柜台余0株 · 灌渠结霜",
+        "自己": "乌澈 · 2粮 · 火球",
+        "行动习惯": "尚未定型",
+        "阶段": 4
+      },
+      "time": 7068.99999998706
+    },
+    {
+      "action": "career_trade",
+      "actor": "mi",
+      "allowed": [
+        "career_venture",
+        "career_trade",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 145,
+        "completion": 3635,
+        "prompt": 192063,
+        "spent": 203869,
+        "uncertain": 1
+      },
+      "n": 7,
+      "outcome": {
+        "actor": "mi",
+        "channel": "direct",
+        "choice": "career_trade",
+        "detail": "ok",
+        "http": 200,
+        "id": "971aed85e73ac92405d6d32b",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 1213,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 128,
+        "charge_nusd": 1308000,
+        "completion": 28,
+        "model": "deepseek-flash",
+        "prompt": 1252,
+        "reasoning": 0,
+        "request_id": "971aed85e73ac92405d6d32b"
+      },
+      "reply": "先接折枝驿行粮单向铁铺，粮备足再验路",
+      "sent": 7189.3499999875,
+      "shown": [
+        {
+          "action": "生涯 · 商贸",
+          "text": "这阵子我想专心商贸，交付运单 0/2。",
+          "time": 7190,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+
+      },
+      "time": 7190.5499999875
+    },
+    {
+      "action": "ask_traveler",
+      "actor": "wan",
+      "allowed": [
+        "solo_test",
+        "solo_trace",
+        "solo_ward",
+        "ask_traveler",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 146,
+        "completion": 3661,
+        "prompt": 193200,
+        "spent": 205058,
+        "uncertain": 1
+      },
+      "n": 8,
+      "outcome": {
+        "actor": "wan",
+        "channel": "direct",
+        "choice": "ask_traveler",
+        "detail": "ok",
+        "http": 200,
+        "id": "c9e0782aba4ef88e81760660",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 963,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 0,
+        "charge_nusd": 1189000,
+        "completion": 26,
+        "model": "deepseek-flash",
+        "prompt": 1137,
+        "reasoning": 0,
+        "request_id": "c9e0782aba4ef88e81760660"
+      },
+      "reply": "我想邀旅人合勘归灯，你愿搭把手吗？",
+      "sent": 7255.34999998774,
+      "shown": [
+        {
+          "action": "邀旅人合勘",
+          "text": "我想邀旅人合勘归灯，你愿搭把手吗？",
+          "time": 7256,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "上回亲历": [],
+        "复查": "雾中归灯 · 灯船受阻、海雾，预计需3层，收尾后64秒看实况。",
+        "局面": "scout",
+        "序": 8,
+        "异象": "雾中归灯",
+        "当前状态": "尚未出发。先备粮与核实，再到第二站协作或独立处置",
+        "当地守印": "无",
+        "我的应对": "知旧迹，辨纹更稳。单术或合勘起步两层，辨纹一层；两人术式互补或一人懂旧迹、一人知术可加强。",
+        "打算": "给失航的渡船引路",
+        "旅人": "在响石支渠 · 懂连雷 · 信任1",
+        "研究": [
+          "引航焰",
+          "连雷 → 火球",
+          0,
+          "",
+          "上回余患",
+          0
+        ],
+        "第一站": "白帆渡",
+        "第二站": "南灯龛",
+        "线索（待证）": "海雾漫过渡口，灯船偏离航道",
+        "自己": "晚禾 · 2粮 · 连雷",
+        "行动习惯": "同袍",
+        "阶段": 2
+      },
+      "time": 7256.29999998774
+    },
+    {
+      "action": "solo_trace",
+      "actor": "wan",
+      "allowed": [
+        "solo_test",
+        "solo_trace",
+        "solo_ward",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 147,
+        "completion": 3681,
+        "prompt": 194325,
+        "spent": 206223,
+        "uncertain": 1
+      },
+      "n": 8,
+      "outcome": {
+        "actor": "wan",
+        "channel": "direct",
+        "choice": "solo_trace",
+        "detail": "ok",
+        "http": 200,
+        "id": "b82ffac295425d27dd0020bb",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 812,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 128,
+        "charge_nusd": 1165000,
+        "completion": 20,
+        "model": "deepseek-flash",
+        "prompt": 1125,
+        "reasoning": 0,
+        "request_id": "b82ffac295425d27dd0020bb"
+      },
+      "reply": "先辨纹，摸清再动手。",
+      "sent": 7256.84999998774,
+      "shown": [
+        {
+          "action": "独自查证",
+          "text": "先辨纹，摸清再动手。",
+          "time": 7257,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "上回亲历": [],
+        "复查": "雾中归灯 · 灯船受阻、海雾，预计需3层，收尾后64秒看实况。",
+        "局面": "scout",
+        "序": 8,
+        "异象": "雾中归灯",
+        "当前状态": "尚未出发。先备粮与核实，再到第二站协作或独立处置",
+        "当地守印": "无",
+        "我的应对": "知旧迹，辨纹更稳。单术或合勘起步两层，辨纹一层；两人术式互补或一人懂旧迹、一人知术可加强。",
+        "打算": "给失航的渡船引路",
+        "改案": "旅人已婉拒。算上所余口粮与同伴的专长，另寻合作、自己去或放弃。",
+        "旅人": "在响石支渠 · 懂连雷 · 信任1",
+        "研究": [
+          "引航焰",
+          "连雷 → 火球",
+          0,
+          "",
+          "上回余患",
+          0
+        ],
+        "第一站": "白帆渡",
+        "第二站": "南灯龛",
+        "线索（待证）": "海雾漫过渡口，灯船偏离航道",
+        "自己": "晚禾 · 2粮 · 连雷",
+        "行动习惯": "同袍",
+        "阶段": 4
+      },
+      "time": 7257.64999998775
+    },
+    {
+      "action": "rally",
+      "actor": "shi",
+      "allowed": [
+        "rally",
+        "claim",
+        "barter",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 148,
+        "completion": 3704,
+        "prompt": 196297,
+        "spent": 208241,
+        "uncertain": 1
+      },
+      "n": 8,
+      "outcome": {
+        "actor": "shi",
+        "channel": "direct",
+        "choice": "rally",
+        "detail": "ok",
+        "http": 200,
+        "id": "c836bb9d1a8d36c0e4ee9f9c",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 1660,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 128,
+        "charge_nusd": 2018000,
+        "completion": 23,
+        "model": "deepseek-flash",
+        "prompt": 1972,
+        "reasoning": 0,
+        "request_id": "c836bb9d1a8d36c0e4ee9f9c"
+      },
+      "reply": "乌澈，石滩清障的默契还在，平分最稳妥。",
+      "sent": 7397.19999998825,
+      "shown": [
+        {
+          "action": "对乌澈 · 提议均分",
+          "text": "提议石遥领队，全队平分？",
+          "time": 7398,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "事件编号": 59,
+        "关系": {
+          "交易": 0,
+          "信任": 9,
+          "共同约定": {
+            "broken": 0,
+            "choices": {
+              "shi": true,
+              "wu": true
+            },
+            "expired": 1,
+            "failed": 0,
+            "first_kept": {
+              "at": 785,
+              "kind": "委托",
+              "result": "kept",
+              "seq": 272,
+              "text": "石滩清障 · 分得灯铢 · 石遥2、乌澈2、弥朔2、陶茵2"
+            },
+            "kept": 16,
+            "last": {
+              "at": 7330,
+              "kind": "委托",
+              "result": "kept",
+              "seq": 2188,
+              "text": "石滩清障 · 分得灯铢 · 石遥4、乌澈4"
+            },
+            "partners": true,
+            "refused": 0,
+            "serial": 2188
+          },
+          "共同行程": 18,
+          "向对方学过": [],
+          "教过对方": [
+            "地脉"
+          ],
+          "竞争": 7
+        },
+        "协商编号": 60,
+        "发言对象": "乌澈",
+        "发起人": "石遥",
+        "固定领队": "石遥",
+        "委托": "山道运粮",
+        "存活敌人": 2,
+        "对方信任": 9,
+        "对方干粮": 2,
+        "对方志向": "眼下冒险 · 完成行程 1/2 · 本地",
+        "对方法术": "风刃·回锋 3/3、地脉·石阵 3/3、冰锥·霜扇 3/3、火球 2/3、连雷 0/3",
+        "对方生命": 90,
+        "对方目标": "赶在别人之前拿到霜籽",
+        "对方铜钱": 6,
+        "报酬池": "6灯铢，余数按战斗贡献分配",
+        "缘由": "火塘存粮2份，护送驿站补给",
+        "阶段": "主动提议"
+      },
+      "time": 7398.84999998826
+    },
+    {
+      "actor": "wu",
+      "allowed": [
+        "agree",
+        "counter",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 149,
+        "completion": 3724,
+        "prompt": 198249,
+        "spent": 210233,
+        "uncertain": 1
+      },
+      "n": 8,
+      "outcome": {
+        "actor": "wu",
+        "channel": "direct",
+        "detail": "state_changed",
+        "http": 200,
+        "id": "6b1cf441c82662b0679ad434",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 937,
+        "provider_http": 200,
+        "reason": "facts_changed",
+        "survey": false,
+        "transport": 0
+      },
+      "sent": 7398.84999998826,
+      "situation": {
+        "事件编号": 59,
+        "关系": {
+          "交易": 0,
+          "信任": 9,
+          "共同约定": {
+            "broken": 0,
+            "choices": {
+              "shi": true,
+              "wu": true
+            },
+            "expired": 1,
+            "failed": 0,
+            "first_kept": {
+              "at": 785,
+              "kind": "委托",
+              "result": "kept",
+              "seq": 272,
+              "text": "石滩清障 · 分得灯铢 · 石遥2、乌澈2、弥朔2、陶茵2"
+            },
+            "kept": 16,
+            "last": {
+              "at": 7330,
+              "kind": "委托",
+              "result": "kept",
+              "seq": 2188,
+              "text": "石滩清障 · 分得灯铢 · 石遥4、乌澈4"
+            },
+            "partners": true,
+            "refused": 0,
+            "serial": 2188
+          },
+          "共同行程": 18,
+          "向对方学过": [
+            "地脉"
+          ],
+          "教过对方": [],
+          "竞争": 7
+        },
+        "协商编号": 60,
+        "发言对象": "石遥",
+        "发起人": "石遥",
+        "固定领队": "石遥",
+        "委托": "山道运粮",
+        "存活敌人": 2,
+        "对方信任": 9,
+        "对方原话": "提议石遥领队，全队平分？",
+        "对方干粮": 1,
+        "对方志向": "眼下冒险 · 完成行程 1/2 · 本地",
+        "对方来源": "云端",
+        "对方法术": "地脉·石阵 3/3、风刃·回锋 3/3、冰锥·霜扇 3/3、火球 2/3、连雷 2/3",
+        "对方生命": 108,
+        "对方目标": "探明安全的采药路，给驿站带药",
+        "对方铜钱": 4,
+        "当前条件": "石遥领队，全队平分",
+        "报酬池": "6灯铢，余数按战斗贡献分配",
+        "缘由": "火塘存粮2份，护送驿站补给",
+        "阶段": "应邀表态"
+      },
+      "time": 7399.79999998826
+    },
+    {
+      "action": "solo_trace",
+      "actor": "mi",
+      "allowed": [
+        "solo_test",
+        "solo_trace",
+        "solo_ward",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 150,
+        "completion": 3748,
+        "prompt": 199376,
+        "spent": 211408,
+        "uncertain": 1
+      },
+      "n": 9,
+      "outcome": {
+        "actor": "mi",
+        "channel": "direct",
+        "choice": "solo_trace",
+        "detail": "ok",
+        "http": 200,
+        "id": "1b6ca0406f10ce7520944c8f",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 963,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 0,
+        "charge_nusd": 1175000,
+        "completion": 24,
+        "model": "deepseek-flash",
+        "prompt": 1127,
+        "reasoning": 0,
+        "request_id": "1b6ca0406f10ce7520944c8f"
+      },
+      "reply": "先辨纹找解法，暂不动用精力施法。",
+      "sent": 7437.3499999884,
+      "shown": [
+        {
+          "action": "独自查证",
+          "text": "先辨纹找解法，暂不动用精力施法。",
+          "time": 7438,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "上回亲历": [],
+        "复查": "倒响风脉 · 重车压道、余患1，预计需3层，收尾后64秒看实况。",
+        "局面": "scout",
+        "序": 9,
+        "异象": "倒响风脉",
+        "当前状态": "尚未出发。先备粮与核实，再到第二站协作或独立处置",
+        "当地守印": "无",
+        "我的应对": "知旧迹，辨纹更稳、有夜潮矿可消耗。单术或合勘起步两层，辨纹一层；两人术式互补或一人懂旧迹、一人知术可加强。",
+        "打算": "止住矿车震出的逆风",
+        "旅人": "在响石支渠 · 懂风刃 · 信任-2",
+        "研究": [
+          "回风阵",
+          "风刃 → 地脉",
+          0,
+          "",
+          "上回余患",
+          1
+        ],
+        "第一站": "风轮泵",
+        "第二站": "隐树洞",
+        "线索（待证）": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+        "自己": "弥朔 · 3粮 · 风刃",
+        "行动习惯": "尚未定型",
+        "阶段": 2,
+        "驿报": "另一处蜜蜡巢留有读数。改用两术实测可交叉校验，加一层。"
+      },
+      "time": 7438.2999999884
+    },
+    {
+      "action": "take_reading",
+      "actor": "mi",
+      "allowed": [
+        "solo_test",
+        "take_reading",
+        "hold_ward",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 151,
+        "completion": 3770,
+        "prompt": 200480,
+        "spent": 212556,
+        "uncertain": 1
+      },
+      "n": 9,
+      "outcome": {
+        "actor": "mi",
+        "channel": "direct",
+        "choice": "take_reading",
+        "detail": "ok",
+        "http": 200,
+        "id": "4569b2d227726e268a0f0187",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 1312,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 128,
+        "charge_nusd": 1148000,
+        "completion": 22,
+        "model": "deepseek-flash",
+        "prompt": 1104,
+        "reasoning": 0,
+        "request_id": "4569b2d227726e268a0f0187"
+      },
+      "reply": "先记下印记，再对照风轮泵旧迹",
+      "sent": 7468.49999998851,
+      "shown": [
+        {
+          "action": "依痕迹应变",
+          "text": "先记下印记，再对照风轮泵旧迹",
+          "time": 7469,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "上回亲历": [],
+        "亲历": "回声短促，敲两拍",
+        "复查": "倒响风脉 · 重车压道、余患1，预计需3层，收尾后64秒看实况。",
+        "局面": "review",
+        "序": 9,
+        "异象": "倒响风脉",
+        "当前状态": "刚核实第一站，考虑是否调整方法",
+        "当地守印": "无",
+        "我的应对": "知旧迹，辨纹更稳、有夜潮矿可消耗。单术或合勘起步两层，辨纹一层；两人术式互补或一人懂旧迹、一人知术可加强。",
+        "打算": "止住矿车震出的逆风",
+        "研究": [
+          "回风阵",
+          "风刃 → 地脉",
+          0,
+          "",
+          "上回余患",
+          1
+        ],
+        "第一站": "风轮泵",
+        "第二站": "隐树洞",
+        "线索（待证）": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+        "自己": "弥朔 · 2粮 · 风刃",
+        "行动习惯": "尚未定型",
+        "阶段": 4,
+        "驿报": "另一处蜜蜡巢留有读数。改用两术实测可交叉校验，加一层。"
+      },
+      "time": 7469.79999998852
+    },
+    {
+      "action": "compose",
+      "actor": "wan",
+      "allowed": [
+        "compose",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 152,
+        "completion": 3826,
+        "prompt": 202282,
+        "spent": 214470,
+        "uncertain": 1
+      },
+      "n": 9,
+      "outcome": {
+        "actor": "wan",
+        "channel": "direct",
+        "choice": "compose",
+        "detail": "ok",
+        "http": 200,
+        "id": "193cc38ef65ae89f70425068",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 1063,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 256,
+        "charge_nusd": 1914000,
+        "completion": 56,
+        "model": "deepseek-flash",
+        "prompt": 1802,
+        "reasoning": 0,
+        "request_id": "193cc38ef65ae89f70425068"
+      },
+      "reply": "给缺粮织户补送一次米汤",
+      "sent": 7623.49999998908,
+      "shown": [
+        {
+          "action": "自主计划",
+          "text": "我打算休息 → 助织户。考量 · 体力不足且缺盐贝，先恢复体力再送餐，机不可失。",
+          "time": 7624,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "advanced": false,
+        "amount": 1,
+        "attempts": 1,
+        "goal": "让缺粮的织户有饭吃",
+        "history": [
+          "阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃",
+          "阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃",
+          "改道 · 米汤送达 0/1 · 心愿 让缺粮的织户有饭吃 · 路线中断或负伤，先休整"
+        ],
+        "metric": "relief",
+        "previous": "feed",
+        "progress": "改道 · 米汤送达 0/1",
+        "promises": [
+          "7371s xiu joint · 和岫合校北灯龛",
+          "7389s  help · 给余粮最少的织户送了米汤",
+          "7595s lian offer · 邀请涟青对照潮灯",
+          "7596s lian pact · 涟青答应共勘"
+        ],
+        "reason": "让缺粮的织户有饭吃",
+        "state": "review",
+        "version": 146
+      },
+      "time": 7624.54999998908
+    },
+    {
+      "action": "solo_trace",
+      "actor": "shi",
+      "allowed": [
+        "solo_test",
+        "solo_trace",
+        "solo_ward",
+        "seek_peer_tao",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 153,
+        "completion": 3851,
+        "prompt": 203477,
+        "spent": 215715,
+        "uncertain": 1
+      },
+      "n": 10,
+      "outcome": {
+        "actor": "shi",
+        "channel": "direct",
+        "choice": "solo_trace",
+        "detail": "ok",
+        "http": 200,
+        "id": "724c6a408faa978bf81588a3",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 962,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 0,
+        "charge_nusd": 1245000,
+        "completion": 25,
+        "model": "deepseek-flash",
+        "prompt": 1195,
+        "reasoning": 0,
+        "request_id": "724c6a408faa978bf81588a3"
+      },
+      "reply": "先辨支渠霜纹，摸清余患再定。",
+      "sent": 7645.84999998916,
+      "shown": [
+        {
+          "action": "独自查证",
+          "text": "先辨支渠霜纹，摸清余患再定。",
+          "time": 7646,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "上回亲历": [],
+        "复查": "白霜药圃 · 水渠吃紧、余患1、药柜空缺，预计需4层，收尾后64秒看实况。",
+        "局面": "scout",
+        "序": 10,
+        "异象": "白霜药圃",
+        "当前状态": "尚未出发。先备粮与核实，再到第二站协作或独立处置",
+        "当地守印": "无",
+        "我的应对": "知旧迹，辨纹更稳、有对应装备。单术或合勘起步两层，辨纹一层；两人术式互补或一人懂旧迹、一人知术可加强。",
+        "打算": "疏通冻住的药圃水道",
+        "旅人": "在响石支渠 · 懂火球 · 信任-1",
+        "研究": [
+          "雾衣",
+          "火球 → 冰锥",
+          0,
+          "",
+          "上回余患",
+          1
+        ],
+        "第一站": "回水铜管",
+        "第二站": "西桥药圃",
+        "线索（待证）": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+        "自己": "石遥 · 3粮 · 火球",
+        "行动习惯": "折锋",
+        "阶段": 2,
+        "驿报": "另一处逆泉眼留有读数。改用两术实测可交叉校验，加一层。"
+      },
+      "time": 7646.79999998916
+    },
+    {
+      "action": "take_reading",
+      "actor": "shi",
+      "allowed": [
+        "solo_test",
+        "take_reading",
+        "hold_ward",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 154,
+        "completion": 3875,
+        "prompt": 204609,
+        "spent": 216895,
+        "uncertain": 1
+      },
+      "n": 10,
+      "outcome": {
+        "actor": "shi",
+        "channel": "direct",
+        "choice": "take_reading",
+        "detail": "ok",
+        "http": 200,
+        "id": "8fcbf64c584c458f1d3cee4d",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 1062,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 128,
+        "charge_nusd": 1180000,
+        "completion": 24,
+        "model": "deepseek-flash",
+        "prompt": 1132,
+        "reasoning": 0,
+        "request_id": "8fcbf64c584c458f1d3cee4d"
+      },
+      "reply": "先认印记，余患未清前不冒险耗法力。",
+      "sent": 7664.74999998923,
+      "shown": [
+        {
+          "action": "依痕迹应变",
+          "text": "先认印记，余患未清前不冒险耗法力。",
+          "time": 7665,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "上回亲历": [],
+        "亲历": "水槽结冰，打开西闸",
+        "复查": "白霜药圃 · 水渠吃紧、余患1、药柜空缺，预计需4层，收尾后64秒看实况。",
+        "局面": "review",
+        "序": 10,
+        "异象": "白霜药圃",
+        "当前状态": "刚核实第一站，考虑是否调整方法",
+        "当地守印": "无",
+        "我的应对": "知旧迹，辨纹更稳、有对应装备。单术或合勘起步两层，辨纹一层；两人术式互补或一人懂旧迹、一人知术可加强。",
+        "打算": "疏通冻住的药圃水道",
+        "研究": [
+          "雾衣",
+          "火球 → 冰锥",
+          0,
+          "",
+          "上回余患",
+          1
+        ],
+        "第一站": "回水铜管",
+        "第二站": "西桥药圃",
+        "线索（待证）": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+        "自己": "石遥 · 2粮 · 火球",
+        "行动习惯": "折锋",
+        "阶段": 4,
+        "驿报": "另一处逆泉眼留有读数。改用两术实测可交叉校验，加一层。"
+      },
+      "time": 7665.79999998923
+    },
+    {
+      "action": "rally",
+      "actor": "mi",
+      "allowed": [
+        "rally",
+        "claim",
+        "barter",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 155,
+        "completion": 3895,
+        "prompt": 206550,
+        "spent": 218876,
+        "uncertain": 1
+      },
+      "n": 10,
+      "outcome": {
+        "actor": "mi",
+        "channel": "direct",
+        "choice": "rally",
+        "detail": "ok",
+        "http": 200,
+        "id": "a6677113aadfdf6d9cc86dcd",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 919,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 256,
+        "charge_nusd": 1981000,
+        "completion": 20,
+        "model": "deepseek-flash",
+        "prompt": 1941,
+        "reasoning": 0,
+        "request_id": "a6677113aadfdf6d9cc86dcd"
+      },
+      "reply": "三只兽，平分最稳，我领队。",
+      "sent": 7841.49999998987,
+      "shown": [
+        {
+          "action": "对乌澈 · 提议均分",
+          "text": "提议弥朔领队，全队平分？",
+          "time": 7842,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "事件编号": 63,
+        "关系": {
+          "交易": 0,
+          "信任": 9,
+          "共同约定": {
+            "broken": 0,
+            "choices": {
+              "mi": true,
+              "wu": true
+            },
+            "expired": 1,
+            "failed": 0,
+            "first_kept": {
+              "at": 2387,
+              "kind": "委托",
+              "result": "kept",
+              "seq": 771,
+              "text": "石滩清障 · 分得灯铢 · 乌澈4、弥朔4"
+            },
+            "kept": 14,
+            "last": {
+              "at": 6917,
+              "kind": "委托",
+              "result": "expired",
+              "seq": 2080,
+              "text": "商议中止，未订立约定"
+            },
+            "partners": true,
+            "refused": 0,
+            "serial": 2080
+          },
+          "共同行程": 17,
+          "向对方学过": [],
+          "教过对方": [
+            "冰锥"
+          ],
+          "竞争": 3
+        },
+        "协商编号": 63,
+        "发言对象": "乌澈",
+        "发起人": "弥朔",
+        "固定领队": "弥朔",
+        "委托": "石滩清障",
+        "存活敌人": 3,
+        "对方信任": 9,
+        "对方干粮": 2,
+        "对方志向": "眼下冒险 · 完成行程 0/2 · 本地",
+        "对方法术": "风刃·回锋 3/3、地脉·石阵 3/3、冰锥·霜扇 3/3、火球 2/3、连雷 0/3",
+        "对方生命": 90,
+        "对方目标": "赶在别人之前拿到霜籽",
+        "对方铜钱": 7,
+        "报酬池": "8灯铢，余数按战斗贡献分配",
+        "缘由": "发现石滩兽迹，打通铁铺矿道",
+        "阶段": "主动提议"
+      },
+      "time": 7842.39999998987
+    },
+    {
+      "action": "agree",
+      "actor": "wu",
+      "allowed": [
+        "agree",
+        "counter",
+        "decline"
+      ],
+      "kind": "field",
+      "meter": {
+        "calls": 156,
+        "completion": 3912,
+        "prompt": 208538,
+        "spent": 220898,
+        "uncertain": 1
+      },
+      "n": 11,
+      "outcome": {
+        "actor": "wu",
+        "channel": "direct",
+        "choice": "agree",
+        "detail": "ok",
+        "http": 200,
+        "id": "333b990113aab993ee8d0bec",
+        "kind": "field",
+        "layer": "local",
+        "mode": "cloud",
+        "ms": 814,
+        "provider_http": 200,
+        "reason": "ok",
+        "survey": false,
+        "transport": 0
+      },
+      "receipt": {
+        "cached": 256,
+        "charge_nusd": 2022000,
+        "completion": 17,
+        "model": "deepseek-flash",
+        "prompt": 1988,
+        "reasoning": 0,
+        "request_id": "333b990113aab993ee8d0bec"
+      },
+      "reply": "平分就行，先打通石滩再说。",
+      "sent": 7842.99999998987,
+      "shown": [
+        {
+          "action": "对弥朔 · 接受条件",
+          "text": "同意！弥朔领队，全队平分",
+          "time": 7843,
+          "who": "云端"
+        }
+      ],
+      "situation": {
+        "事件编号": 63,
+        "关系": {
+          "交易": 0,
+          "信任": 9,
+          "共同约定": {
+            "broken": 0,
+            "choices": {
+              "mi": true,
+              "wu": true
+            },
+            "expired": 1,
+            "failed": 0,
+            "first_kept": {
+              "at": 2387,
+              "kind": "委托",
+              "result": "kept",
+              "seq": 771,
+              "text": "石滩清障 · 分得灯铢 · 乌澈4、弥朔4"
+            },
+            "kept": 14,
+            "last": {
+              "at": 6917,
+              "kind": "委托",
+              "result": "expired",
+              "seq": 2080,
+              "text": "商议中止，未订立约定"
+            },
+            "partners": true,
+            "refused": 0,
+            "serial": 2080
+          },
+          "共同行程": 17,
+          "向对方学过": [
+            "冰锥"
+          ],
+          "教过对方": [],
+          "竞争": 3
+        },
+        "协商编号": 63,
+        "发言对象": "弥朔",
+        "发起人": "弥朔",
+        "固定领队": "弥朔",
+        "委托": "石滩清障",
+        "存活敌人": 3,
+        "对方信任": 9,
+        "对方原话": "提议弥朔领队，全队平分？",
+        "对方干粮": 1,
+        "对方志向": "眼下冒险 · 完成行程 0/2 · 本地",
+        "对方来源": "云端",
+        "对方法术": "冰锥·霜扇 3/3、地脉·石阵 3/3、风刃·回锋 3/3、连雷 0/3、火球 2/3",
+        "对方生命": 90,
+        "对方目标": "保护育种庭，收集能在雪中萌芽的种子",
+        "对方铜钱": 4,
+        "当前条件": "弥朔领队，全队平分",
+        "报酬池": "8灯铢，余数按战斗贡献分配",
+        "缘由": "发现石滩兽迹，打通铁铺矿道",
+        "阶段": "应邀表态"
+      },
+      "time": 7843.79999998988
+    }
+  ],
+  "wall_ms": 1270001
+}

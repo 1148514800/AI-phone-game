@@ -1,0 +1,77 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS Registered individual starting purposes
+
+PASS An empty purse favours funded work over exploration
+
+PASS Remove the actual demand, remove the incentive
+
+PASS No report for an unsolved site
+
+PASS Meet before solving a clue together
+
+PASS Sing together in the actual hall
+
+PASS A personal discovery leads to one career review
+
+PASS A lead creates neither a forced action nor free expertise
+
+PASS Relight the lamp without an assistant
+
+PASS Unaccompanied findings are reports, not eyewitness memories
+
+PASS Keep the rest scheduled after parting
+
+PASS A free traveller acts on the clue and remembers why
+
+PASS Independent motives and review evidence survive reload
+
+PASS Cannot attribute another person's discovery to a bystander
+
+PASS Reject malformed deliberation timer
+
+PASS No workshop without books received and consumed
+
+PASS Migrate a 4.0 charter without changing wallets
+
+PASS Two members with the same aim reform a charter
+
+PASS A single disagreement does not induce immediate departure
+
+PASS Sustained differences lead to a voluntary departure
+
+PASS Departure preserves company balances and eligibility clocks
+
+PASS Competing bids reserve just one shipment
+
+PASS Competition transfers no unearned funds
+
+PASS Sign a real book delivery
+
+PASS No benefit before arrival
+
+PASS Demonstrate one book at the station and keep the other
+
+PASS One practice and one fee on a unique receipt
+
+PASS Real books, food, payment and practice survive save checks
+
+RUN 71 roles=["venture", "venture", "research", "venture", "research", "venture", "trade", "research", "trade"] associations=[[["石径社", "护路清障", ["shi", "mi"]]], [["石径社", "护路清障", ["shi", "mi"]], ["暖炉团", "传书研习", ["tao", "wu"]]]]
+
+PASS Unaided work, finite money and legal persistence 71
+
+RUN 72 roles=["research", "research", "research", "research", "trade", "venture", "trade", "research", "venture"] associations=[[["涟青社", "通商备粮", ["lian", "wan"]]], [["涟青社", "通商备粮", ["lian", "wan"]], ["暖炉团", "通商备粮", ["tao", "mi"]]], [["涟青社", "通商备粮", ["lian", "wan"]], ["暖炉团", "通商备粮", ["tao", "mi", "wu"]]]]
+
+PASS Unaided work, finite money and legal persistence 72
+
+RUN 819957 roles=["venture", "research", "venture", "research", "trade", "venture", "trade", "research", "trade"] associations=[[["暖炉团", "通商备粮", ["tao", "wu"]]], [["暖炉团", "通商备粮", ["tao", "wu"]], ["石径社", "护路清障", ["shi", "mi"]]]]
+
+PASS Unaided work, finite money and legal persistence 819957
+
+PASS Different charter histories across three natural openings
+
+PASS Distinct actual career combinations
+
+PASS life41 checks=33 errors=0

@@ -89,9 +89,11 @@ func reloads():
 		ai.poll(g)
 		check(g.s.plan==plan+1 and replies.size()==count+1 and not ai.flights(),"Round %d exactly one resolution"%i)
 
+const FIRST=["shi","mi","wu","tao","xia"]
+
 func load_pool(tag):
 	var g=app.g
-	var actors=["shi","mi","wu","tao","xia"]
+	var actors=FIRST
 	var sent=[]
 	for id in actors: sent.append(pool.ask(ai,g,id,tag+"/你有什么打算？"))
 	check(sent==["sent","sent","queued","queued","queued"] and await until(func():return both(tag)),
@@ -129,8 +131,22 @@ func stress():
 		await process_frame
 		pool.poll(ai,app.g)
 	var events=resolved.slice(start)
-	check(events.size()==5 and ai.CAST.keys().all(func(id):return events.has([id,"chat",true]))
+	check(events.size()==5 and FIRST.all(func(id):return events.has([id,"chat",true]))
 		and not ai.flights() and not pool.queue,"Five travellers answered once each after saturation")
+
+	# Saturation still means two running plus three queued. The four
+	# additional travellers need their own wave with distinct receipts.
+	var sent=[]
+	for id in ai.CAST:
+		if id not in FIRST: sent.append(pool.ask(ai,app.g,id,"island/你有什么打算？"))
+	check(sent==["sent","sent","queued","queued"],"Island wave after saturation")
+	end=Time.get_ticks_msec()+4000
+	while (ai.flights() or pool.queue) and Time.get_ticks_msec()<end:
+		await process_frame
+		pool.poll(ai,app.g)
+	events=resolved.slice(start)
+	check(events.size()==9 and ai.CAST.keys().all(func(id):return events.count([id,"chat",true])==1)
+		and not ai.flights() and not pool.queue,"Nine travellers each resolved once")
 
 func faults():
 	var g=app.g

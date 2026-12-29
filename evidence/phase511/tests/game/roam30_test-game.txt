@@ -1,0 +1,99 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS Local and personal eastern alternatives for shi
+
+PASS Shared variant and motive for shi
+
+PASS Local and personal eastern alternatives for mi
+
+PASS Shared variant and motive for mi
+
+PASS Local and personal eastern alternatives for wu
+
+PASS Shared variant and motive for wu
+
+PASS Local and personal eastern alternatives for xia
+
+PASS Shared variant and motive for xia
+
+PASS Local and personal eastern alternatives for tao
+
+PASS Shared variant and motive for tao
+
+PASS All eight goals can surface across seeds
+
+PASS Both commissions in the same proposal
+
+PASS Reject goal outside this person's options
+
+PASS New injury invalidates a delayed proposal
+
+RETURN mi t=197 mission=east_echo known=["forage", "east_echo"] gear=鸣铃霜杖 xp=9 bonds={ "shi": 2, "smith": 1 }
+
+PASS Physical stops before return for mi
+
+PASS Real encounter, gear and personal memory for mi
+
+RETURN xia t=227 mission=east_vault known=["pipe", "east_vault"] gear=刻度勘察刀 xp=9 bonds={ "smith": 1 }
+
+PASS Physical stops before return for xia
+
+PASS Real encounter, gear and personal memory for xia
+
+RETURN tao t=262 mission=east_wax known=["book_frost", "east_wax"] gear=厚底铜锅 xp=8 bonds={ "wu": 2, "player": 0, "smith": 1 }
+
+PASS Physical stops before return for tao
+
+PASS Real encounter, gear and personal memory for tao
+
+RETURN shi t=269 mission=east_reed known=["forage", "book_frost", "east_reed"] gear=嵌铜短斧 xp=15 bonds={ "mi": 2, "wu": 0, "smith": 1, "tao": 1 }
+
+PASS Physical stops before return for shi
+
+PASS Real encounter, gear and personal memory for shi
+
+RETURN wu t=462 mission=east_vault known=["seed", "book_spark", "east_vault"] gear=角背猎弓 xp=15 bonds={ "tao": 2, "shi": 0, "player": 0, "smith": 1 }
+
+PASS Physical stops before return for wu
+
+PASS Real encounter, gear and personal memory for wu
+
+PASS All five finish journeys without help
+
+PASS Three regions reached with actual combat
+
+PASS Remote clock advances in collision-checked bursts
+
+PASS No extra field requests while travelling at a distance
+
+PASS Player exploration and treasure flags remain untouched
+
+PASS All five inventories, trips, bonds, knowledge and equipment reload
+
+PASS A specific deep expedition accepted at departure
+
+PASS No arrival or goods at plan time
+
+PASS Water carried and provisions cooked before departure
+
+PASS Write a mid-route checkpoint
+
+PASS Reloaded at the same step with matching model context
+
+PASS Sample obtained only at the landmark
+
+PASS Trade, walk home, recover
+
+PASS Reunion and reply refer to the real field event
+
+PASS Xia remains available for a story pact
+
+PASS Proposal to travel together
+
+PASS Invitation names destination and preserves food preparation
+
+PASS Joined from the valley to the forest and back, shared discovery and food
+
+ROAM30 pass=42 fail=0

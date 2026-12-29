@@ -1,6 +1,7 @@
 """Phase 4.1 loopback transport faults. Run with python -B tools/race41.py."""
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -11,9 +12,9 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE = ROOT / "tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe"
+ENGINE = Path(os.environ.get("GODOT", ROOT / "tmp/android/engine/Godot_v4.5.1-stable_win64_console.exe"))
 TMP = ROOT / "tmp/net41"
-ACTORS = ["shi", "mi", "wu", "tao", "xia"]
+ACTORS = ["shi", "mi", "wu", "tao", "xia", "xiu", "lian", "yan", "wan"]
 lock = threading.Lock()
 counts = Counter()
 requests = set()
@@ -90,7 +91,7 @@ with tempfile.TemporaryDirectory(dir=TMP) as folder, ThreadingHTTPServer(("127.0
 output = p.stdout.decode("utf-8", "replace").replace("\r", "")
 print(output)
 print("Mock POST counts", dict(counts), "unique", len(requests), "errors", errors)
-expected = {"order": 14, "orphan": 2, "drop": 1, "background": 2, "load": 5, "slow": 1}
+expected = {"order": 14, "orphan": 2, "drop": 1, "background": 2, "load": 5, "island": 4, "slow": 1}
 if (p.returncode or errors or dict(counts) != expected or "RACE41 failures=0" not in output
         or any(word in output for word in ("FAIL ", "ERROR:", "WARNING:"))):
     sys.exit(1)

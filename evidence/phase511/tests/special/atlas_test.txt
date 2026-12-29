@@ -1,0 +1,23 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS new journey points to story
+PASS empty commission opens guild orders
+PASS real herb order selected
+PASS track Mi
+PASS goal follows traveller
+PASS back to story retains contract
+PASS selection persisted
+PASS clear tracking restores pending goal
+PASS harvest changes objective
+PASS accept bounty at desk
+PASS unresolved chapter reachable during bounty
+PASS bounty tracking reselected
+PASS follow team while carrying a commission
+PASS display order without leaving the party
+PASS defeated bounty returns to desk
+PASS failed save restores previous goal
+PASS leave map
+PASS ford closed uses accessible bridge
+PASS ice bridge immediately shortens route
+PASS melted ice excluded from route
+PASS Atlas navigation 20 passed 0 failed, graphics=false

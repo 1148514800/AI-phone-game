@@ -1,0 +1,1055 @@
+{
+ "case_type": "Godot 4.5.1 headless, constructed valid event. Inherited dialog, text and button draw methods, measured layout bounds and hit regions only. No phone, visible window, live player or real model.",
+ "script_sha256": "280395a7b6a163d834024430ed2a2ef07dfd325e651a6315772ac1dc2d307eae",
+ "runs": {
+  "7151a8f": {
+   "commit": "7151a8fac3877f27bdefd58dc3c7b8071ea56690",
+   "hud_sha256": "424c893faaae6db1d68ba807aa7c9454dd24f1f8e24496c079ff2981f5ea5715",
+   "summary": {
+    "count": 12,
+    "failed": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   "cases": [
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 468.5,
+     "case": 1,
+     "clipped": [],
+     "gap": 21.5,
+     "height": 720,
+     "last_text_bottom": 447.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 470.5,
+     "case": 2,
+     "clipped": [],
+     "gap": -16.5,
+     "height": 720,
+     "last_text_bottom": 487.0,
+     "lines": 7,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 391.5,
+     "case": 3,
+     "clipped": [],
+     "gap": -52.5,
+     "height": 720,
+     "last_text_bottom": 444.0,
+     "lines": 6,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      3,
+      3,
+      1
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 391.5,
+     "case": 4,
+     "clipped": [],
+     "gap": -95.5,
+     "height": 720,
+     "last_text_bottom": 487.0,
+     "lines": 7,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      3,
+      3,
+      1
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 468.5,
+     "case": 5,
+     "clipped": [],
+     "gap": 21.5,
+     "height": 720,
+     "last_text_bottom": 447.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 470.5,
+     "case": 6,
+     "clipped": [],
+     "gap": -16.5,
+     "height": 720,
+     "last_text_bottom": 487.0,
+     "lines": 7,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 391.5,
+     "case": 7,
+     "clipped": [],
+     "gap": -52.5,
+     "height": 720,
+     "last_text_bottom": 444.0,
+     "lines": 6,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      3,
+      3,
+      1
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 391.5,
+     "case": 8,
+     "clipped": [],
+     "gap": -95.5,
+     "height": 720,
+     "last_text_bottom": 487.0,
+     "lines": 7,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      3,
+      3,
+      1
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 468.5,
+     "case": 9,
+     "clipped": [],
+     "gap": 21.5,
+     "height": 720,
+     "last_text_bottom": 447.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1600
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 470.5,
+     "case": 10,
+     "clipped": [],
+     "gap": -16.5,
+     "height": 720,
+     "last_text_bottom": 487.0,
+     "lines": 7,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1600
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 391.5,
+     "case": 11,
+     "clipped": [],
+     "gap": -52.5,
+     "height": 720,
+     "last_text_bottom": 444.0,
+     "lines": 6,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      3,
+      3,
+      1
+     ],
+     "valid": true,
+     "width": 1600
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 391.5,
+     "case": 12,
+     "clipped": [],
+     "gap": -95.5,
+     "height": 720,
+     "last_text_bottom": 487.0,
+     "lines": 7,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      3,
+      3,
+      1
+     ],
+     "valid": true,
+     "width": 1600
+    }
+   ]
+  },
+  "963872b": {
+   "commit": "963872bfc1c66a792c2960e299e8d3677a5ccfc7",
+   "hud_sha256": "1a5a25cd26da43ca43b08b8ed67d5bcce0bec2984c9c9c7f02568b636c471f86",
+   "summary": {
+    "count": 12,
+    "failed": [
+     3,
+     4,
+     7,
+     8,
+     11,
+     12
+    ]
+   },
+   "cases": [
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 468.5,
+     "case": 1,
+     "clipped": [],
+     "gap": 21.5,
+     "height": 720,
+     "last_text_bottom": 447.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 2,
+     "clipped": [],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 470.5,
+     "case": 3,
+     "clipped": [
+      [
+       "夏芒辨流 · 26精",
+       22,
+       168.0,
+       167.5
+      ]
+     ],
+     "gap": 26.5,
+     "height": 720,
+     "last_text_bottom": 444.0,
+     "lines": 6,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 4,
+     "clipped": [
+      [
+       "夏芒辨流 · 26精",
+       22,
+       168.0,
+       167.5
+      ]
+     ],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 468.5,
+     "case": 5,
+     "clipped": [],
+     "gap": 21.5,
+     "height": 720,
+     "last_text_bottom": 447.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 6,
+     "clipped": [],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 470.5,
+     "case": 7,
+     "clipped": [
+      [
+       "夏芒辨流 · 26精",
+       22,
+       168.0,
+       167.5
+      ]
+     ],
+     "gap": 26.5,
+     "height": 720,
+     "last_text_bottom": 444.0,
+     "lines": 6,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 8,
+     "clipped": [
+      [
+       "夏芒辨流 · 26精",
+       22,
+       168.0,
+       167.5
+      ]
+     ],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 468.5,
+     "case": 9,
+     "clipped": [],
+     "gap": 21.5,
+     "height": 720,
+     "last_text_bottom": 447.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1600
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 10,
+     "clipped": [],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1600
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 470.5,
+     "case": 11,
+     "clipped": [
+      [
+       "夏芒辨流 · 26精",
+       22,
+       168.0,
+       167.5
+      ]
+     ],
+     "gap": 26.5,
+     "height": 720,
+     "last_text_bottom": 444.0,
+     "lines": 6,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 1600
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 12,
+     "clipped": [
+      [
+       "夏芒辨流 · 26精",
+       22,
+       168.0,
+       167.5
+      ]
+     ],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": false,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 1600
+    }
+   ]
+  },
+  "f21c5f5": {
+   "commit": "f21c5f5959d15add08e37f60533a124cd6c0cf1a",
+   "hud_sha256": "cbe709bfb9c745f891ec03e6227bd7d29658fea75597520723fb5a48ee9e0c89",
+   "summary": {
+    "count": 12,
+    "failed": []
+   },
+   "cases": [
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 468.5,
+     "case": 1,
+     "clipped": [],
+     "gap": 21.5,
+     "height": 720,
+     "last_text_bottom": 447.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 2,
+     "clipped": [],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 470.5,
+     "case": 3,
+     "clipped": [],
+     "gap": 26.5,
+     "height": 720,
+     "last_text_bottom": 444.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 4,
+     "clipped": [],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 960
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 468.5,
+     "case": 5,
+     "clipped": [],
+     "gap": 21.5,
+     "height": 720,
+     "last_text_bottom": 447.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 6,
+     "clipped": [],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 470.5,
+     "case": 7,
+     "clipped": [],
+     "gap": 26.5,
+     "height": 720,
+     "last_text_bottom": 444.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 8,
+     "clipped": [],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 1280
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 468.5,
+     "case": 9,
+     "clipped": [],
+     "gap": 21.5,
+     "height": 720,
+     "last_text_bottom": 447.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1600
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 10,
+     "clipped": [],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      3,
+      3
+     ],
+     "valid": true,
+     "width": 1600
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 43.0,
+     "button_top": 470.5,
+     "case": 11,
+     "clipped": [],
+     "gap": 26.5,
+     "height": 720,
+     "last_text_bottom": 444.0,
+     "lines": 6,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 1600
+    },
+    {
+     "actions": [
+      "cur58_yes",
+      "cur58_no",
+      "cur58_pair",
+      "cur58_spell",
+      "cur58_gear",
+      "cur58_0",
+      "cur58_1"
+     ],
+     "advance": 37.0,
+     "button_top": 470.5,
+     "case": 12,
+     "clipped": [],
+     "gap": 19.5,
+     "height": 720,
+     "last_text_bottom": 451.0,
+     "lines": 7,
+     "misses": [],
+     "pass": true,
+     "rows": [
+      4,
+      3
+     ],
+     "valid": true,
+     "width": 1600
+    }
+   ]
+  }
+ }
+}

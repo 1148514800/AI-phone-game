@@ -1,0 +1,145 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS Registered persistent initial aims
+
+PASS Identity, objective and actual counters shi
+
+PASS Identity, objective and actual counters mi
+
+PASS Identity, objective and actual counters wu
+
+PASS Identity, objective and actual counters xia
+
+PASS Identity, objective and actual counters tao
+
+PASS Identity, objective and actual counters xiu
+
+PASS Identity, objective and actual counters lian
+
+PASS Identity, objective and actual counters yan
+
+PASS Identity, objective and actual counters wan
+
+PASS Accept a journey without the new section
+
+PASS Migrate using existing knowledge as the baseline
+
+PASS Reject malformed focus
+
+PASS Reject malformed since
+
+PASS Reject malformed due
+
+PASS Reject malformed serial
+
+PASS Reject malformed source
+
+PASS Reject malformed baseline
+
+PASS Reject partial careers
+
+PASS Same offers, different itinerary for venture
+
+PASS Same offers, different itinerary for research
+
+PASS Same offers, different itinerary for trade
+
+PASS Keep urgent recovery
+
+PASS Learning changes the goal once
+
+PASS No credit for a repeated claim
+
+PASS Real notes complete the second milestone
+
+PASS Save and reload preserve career source and baseline
+
+PASS Local planner actually starts another cycle without a channel
+
+PASS Local questions use the current record
+
+PASS Dispatch a strategic decision before ordinary routes
+
+PASS Bounded career alternatives on protocol 2
+
+PASS Compact request includes actual open lots
+
+PASS Single in-flight review spends a shared slot
+
+PASS A field review cannot consent to a party
+
+PASS Legal strategic response
+
+PASS A new review cannot inherit a stale decision
+
+PASS An intervening order change invalidates the old offer
+
+PASS Response accepted and journalled after main-loop validation
+
+PASS No immediate repeat, no reservation leak
+
+PASS Trade focus starts a physical shipment, no credit in advance
+
+PASS No parley or detours for a working courier
+
+PASS Courier can talk about the correct shipment
+
+PASS One save contains the chosen role and accepted shipment
+
+PASS Only a real delivery advances the trade goal
+
+PASS No phantom cargo or escrow on decline
+
+PASS Reservation released on decline
+
+PASS Decline preserves agenda, career and availability
+
+PASS No counterpromise in a declined review
+
+PASS No phantom cargo or escrow on failure
+
+PASS Reservation released on failure
+
+PASS Reject uncommitted roles on failure
+
+PASS No phantom cargo or escrow on stale
+
+PASS Reservation released on stale
+
+PASS Reject uncommitted roles on stale
+
+PASS Replay the original seller and buyer
+
+PASS Propose a conditional exchange
+
+PASS Live negotiation outranks an eligible strategic review
+
+PASS Retain the transport reply separately from the screen
+
+PASS Screen shows unchanged leader, changed shares and actual exchange
+
+PASS Radio and both journals agree
+
+PASS Decline the counteroffer
+
+PASS Refusal contains no invented price or promise
+
+PASS Refusal changes neither roster nor inventory
+
+Simulated opening [[1.78, "wu", &"rally"], [3.23, "tao", &"agree"], [13.78, "wu", &"agree"], [15.23, "xia", "career_venture"]] reviews=[15.8333333333337]
+
+PASS One long-term review inside the shared opening budget
+
+PASS Negotiation and career requests coexist on the two lanes
+
+PASS Wait for opening without reserving stock
+
+PASS Wait adds no request
+
+PASS A saved plan may bid once at opening time
+
+PASS An intervening refusal cancels the attempt
+
+VOCATION40 pass=69 fail=0

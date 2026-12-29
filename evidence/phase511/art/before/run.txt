@@ -1,0 +1,24 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Road cells behind foliage bounds: 578 intersections: 705
+Road centers behind opaque foliage: 170  from { (0, -2): 50, (-1, -1): 36, (0, -1): 29, (1, -1): 32, (-1, 0): 19, (1, 0): 11, (0, 0): 5 }
+title  (39.0, 120.0)  折枝驿  title  39.0
+map  (39.0, 120.0)  折枝驿  map  164.0
+journal  (39.0, 120.0)  折枝驿  journal  46.0
+understory  (39.0, 92.0)  垂藤溪谷    133.0
+valley  (39.0, 120.0)  折枝驿    113.0
+pass  (40.0, 112.0)  折枝驿    127.0
+hall  (99.0, 113.0)  灯河镇    90.0
+forest  (99.0, 90.0)  鸣铃林    105.0
+vault  (108.0, 21.0)  沉钟地宫    202.0
+snow  (39.0, 16.0)  雪线遗址    138.0
+port  (153.0, 117.0)  白帆渡    178.0
+guild  (39.0, 120.0)  折枝驿  guild  109.0
+isles  (39.0, 120.0)  折枝驿  guild  113.0
+cast  (99.0, 91.6)  鸣铃林    126.0
+walk  (99.0, 91.6)  鸣铃林    126.0
+night  (99.0, 113.0)  灯河镇    90.0
+seal  (59.0, 17.0)  雪线遗址    165.0
+reef  (174.0, 92.0)  潮织遗庭    164.0
+mood  (39.0, 120.0)  折枝驿  guild  109.0

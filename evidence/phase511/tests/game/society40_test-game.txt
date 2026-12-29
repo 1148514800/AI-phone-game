@@ -1,0 +1,111 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS Funded economy
+
+PASS Charter and one membership
+
+PASS Personal payment into charter
+
+PASS No two companies for the same person
+
+PASS Single claim ore
+
+PASS Escrow and locked goods ore
+
+PASS Hold roster while carrying
+
+PASS Loading cannot grant money
+
+PASS Restore sealed parcel
+
+PASS Cannot return goods at the wrong depot
+
+PASS One settlement for ore
+
+PASS Single claim type
+
+PASS Escrow and locked goods type
+
+PASS Hold roster while carrying
+
+PASS Loading cannot grant money
+
+PASS Restore sealed parcel
+
+PASS Cannot return goods at the wrong depot
+
+PASS One settlement for type
+
+PASS Single claim book
+
+PASS Escrow and locked goods book
+
+PASS Hold roster while carrying
+
+PASS Loading cannot grant money
+
+PASS Restore sealed parcel
+
+PASS Cannot return goods at the wrong depot
+
+PASS One settlement for book
+
+PASS Three deliveries distribute four lamp coins and level up
+
+PASS Gross fee, commission, donation and dividends reconcile
+
+PASS Succession, rejoin, no duplicate
+
+PASS Failed save leaves no donation
+
+PASS No invented charter balance
+
+PASS No invented traveller balance
+
+PASS Missing receipt item rejected
+
+PASS Cumulative trips match individual receipts
+
+PASS Duplicate member rejected
+
+PASS Valid charter and money survive failed writes
+
+PASS Book shipment at origin
+
+PASS Retreat returns cargo and escrow, never teleports it for payment
+
+PASS Hostility matters
+
+PASS Willing member recruited
+
+PASS Leader must pack rations
+
+PASS Departure request waits at counter
+
+PASS Departure after a real well and cooking stop
+
+PASS A second player-led company
+
+PASS Independent combatant beats idle party to the reward
+
+PASS Control the last eight spendable coins
+
+PASS Promised reward is unavailable to other jobs
+
+PASS Last full bounty paid without debt
+
+PASS Inn dispenses six local rations
+
+PASS Free stay cannot invent meals or drain a distant store
+
+PASS Actual star herb sale paid by inn
+
+PASS Local kitchen makes new meals
+
+PASS A 3.2-shaped snapshot is accepted
+
+PASS Opening inventory created once
+
+PASS society40 checks=53 errors=0

@@ -1,0 +1,317 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+story 71 t=24 yan review 比对双灯，回屋研究告一段落，盐栈余3包
+
+story 71 t=27 xiu review 拓印沉书礁织谱告一段落，盐栈余3包
+
+story 71 t=28 yan teach 教会岫退潮
+
+story 71 t=30 xiu offer 邀请砚灯对照潮灯
+
+story 71 t=30 xiu pact 砚灯答应共勘
+
+story 71 t=30 yan pact 接下共同勘灯的约定
+
+story 71 t=37 xiu joint 和砚灯合校南灯龛
+
+story 71 t=37 yan joint 共同核对潮纹
+
+story 71 t=77 lian offer 邀请岫对照潮灯
+
+story 71 t=88 xiu teach 教会涟青退潮
+
+story 71 t=240 lian work 海雾，应船社之邀改任盐栈掌柜
+
+seed=71 sec=300 visits=69 fights=18 local sales=8 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=海雾 jobs=["勘潮", "盐栈掌柜", "刻符", "织帆"] core commissions=3 economy shifts=8 stock=2 wealth=2622
+
+story 71 t=399 xiu replan 受伤或体力不足，先补给再商量
+
+story 71 t=480 wan work 季风，应船社之邀改任守灯师
+
+seed=71 sec=600 visits=100 fights=24 local sales=15 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=海雾 jobs=["勘潮", "盐栈掌柜", "刻符", "守灯师"] core commissions=5 economy shifts=16 stock=3 wealth=2622
+
+seed=71 sec=900 visits=131 fights=30 local sales=22 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=盐荒 jobs=["勘潮", "盐栈掌柜", "刻符", "守灯师"] core commissions=7 economy shifts=24 stock=3 wealth=2622
+
+seed=71 sec=1200 visits=168 fights=39 local sales=29 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=季风 jobs=["勘潮", "盐栈掌柜", "教习", "守灯师"] core commissions=8 economy shifts=33 stock=2 wealth=2622
+
+story 71 t=1267 lian replan 心愿 把盐换成生活费 · 改道，路线中断或负伤，先休整 · 改道 · 运盐回款 0/1
+
+seed=71 sec=1500 visits=196 fights=47 local sales=34 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=海雾 jobs=["勘潮", "盐栈掌柜", "教习", "守灯师"] core commissions=10 economy shifts=41 stock=2 wealth=2622
+
+seed=71 sec=1800 visits=231 fights=56 local sales=40 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=海雾 jobs=["勘潮", "盐栈掌柜", "教习", "守灯师"] core commissions=11 economy shifts=49 stock=2 wealth=2622
+
+story 71 t=1815 lian pass 晚禾另有安排，改为独行
+
+story 71 t=1815 wan pass 手边的事还没做完
+
+seed=71 sec=2100 visits=273 fights=68 local sales=46 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=季风 jobs=["勘潮", "盐栈掌柜", "教习", "守灯师"] core commissions=14 economy shifts=58 stock=2 wealth=2622
+
+seed=71 sec=2400 visits=309 fights=79 local sales=50 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=平潮 jobs=["勘潮", "盐栈掌柜", "教习", "守灯师"] core commissions=16 economy shifts=66 stock=2 wealth=2622
+
+seed=71 sec=2700 visits=348 fights=91 local sales=54 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=平潮 jobs=["勘潮", "盐栈掌柜", "教习", "守灯师"] core commissions=19 economy shifts=74 stock=4 wealth=2622
+
+seed=71 sec=3000 visits=387 fights=99 local sales=63 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=盐荒 jobs=["勘潮", "盐栈掌柜", "教习", "守灯师"] core commissions=20 economy shifts=83 stock=3 wealth=2622
+
+seed=71 sec=3300 visits=411 fights=106 local sales=68 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=海雾 jobs=["勘潮", "盐栈掌柜", "教习", "守灯师"] core commissions=21 economy shifts=91 stock=2 wealth=2622
+
+seed=71 sec=3600 visits=450 fights=119 local sales=72 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=23 economy shifts=99 stock=2 wealth=2622
+
+objective 71 xiu {"focus":"venture","latest":["改道 · 运盐回款 0/1 · 心愿 把盐换成生活费 · 路线中断或负伤，先休整","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":17,"pact":13,"pass":2,"relief":7,"sale":13,"survey":3,"teach":1},"state":"active","trust":{"lian":9,"player":0,"shi":1,"smith":7,"tao":2,"wan":3,"yan":9},"version":47,"wins":19}
+
+program=xiu started=24 completed=22 failed=1 active=shore practice={ "practice": 2, "feed": 6, "salt": 13, "sell": 12, "rest": 3, "observe": 3 }
+
+actor=xiu trips=15 skills=["gale", "tide", "fire", "bolt", "spike"] gear=["lens", "guard"] guild=岫社 deliveries=14 xp=50 pos=(149.4582, 117.9079) jobs=["sleep"]
+
+objective 71 lian {"focus":"venture","latest":["阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":14,"pact":11,"pass":1,"relief":1,"sale":26},"state":"active","trust":{"player":0,"smith":9,"tao":3,"wan":1,"xiu":9,"yan":7},"version":41,"wins":19}
+
+program=lian started=21 completed=19 failed=1 active=shore practice={ "salt": 20, "sell": 19, "copy": 1, "feed": 1, "practice": 1, "rest": 6 }
+
+actor=lian trips=14 skills=["bolt", "tide", "fire", "spike", "gale"] gear=["lens", "guard"] guild= deliveries=15 xp=53 pos=(157.207, 117.0) jobs=[]
+
+objective 71 yan {"focus":"research","latest":["阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费","阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃"],"proof":{"joint":18,"pact":15,"pass":2,"relief":8,"sale":12,"teach":2},"state":"won","trust":{"lian":7,"player":0,"smith":6,"tao":5,"wan":9,"xia":1,"xiu":9},"version":36,"wins":18}
+
+program=yan started=18 completed=18 failed=0 active= practice={ "practice": 3, "rest": 2, "copy": 1, "feed": 7, "salt": 8, "sell": 10 }
+
+actor=yan trips=14 skills=["spike", "tide", "fire", "bolt", "gale"] gear=["lens", "guard", "trail"] guild=晚禾社 deliveries=12 xp=40 pos=(155.2418, 114.1894) jobs=["sleep"]
+
+objective 71 wan {"focus":"trade","latest":["阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃 · 约共勘受阻，同伴不再空闲。余3贝、盐0包、体力3","改道 · 米汤送达 0/1 · 心愿 让缺粮的织户有饭吃 · 路线中断或负伤，先休整"],"proof":{"joint":11,"pact":9,"pass":1,"relief":27,"sale":21},"state":"review","trust":{"lian":1,"player":0,"shi":3,"smith":8,"tao":4,"xiu":3,"yan":9},"version":38,"wins":18}
+
+program=wan started=19 completed=16 failed=3 active= practice={ "feed": 18, "practice": 2, "salt": 8, "rest": 2, "sell": 8, "labor": 1 }
+
+actor=wan trips=16 skills=["fire", "tide", "gale", "spike"] gear=["lens", "guard"] guild=晚禾社 deliveries=14 xp=55 pos=(125.8512, 118.9652) jobs=[]
+
+path55 71 shi ["lead",5,0,{"care":2,"lead":17,"mentor":3,"research":10,"trade":23,"venture":17},[{"basis":"自上次定向后，与同伴共同履约12次，新增深交3人","changed":true,"from":"探明安全的采药路，给驿站带药","source":"本地","time":2207,"to":"带石径社的伙伴兑现委托"}]]
+
+path55 71 mi ["venture",0,0,{"care":1,"lead":14,"mentor":1,"research":6,"trade":22,"venture":19},[{"basis":"自上次定向后，查明4处线索，完成27次行程","changed":true,"from":"保护育种庭，收集能在雪中萌芽的种子","source":"本地","time":3532,"to":"循着折枝驿的线索开辟新路"}]]
+
+path55 71 wu ["venture",17,0,{"lead":17,"mentor":2,"research":8,"trade":23,"venture":17},[]]
+
+path55 71 xia ["venture",1,0,{"lead":2,"research":7,"trade":21,"venture":12},[{"basis":"自上次定向后，查明5处线索，完成22次行程","changed":true,"from":"亲自查证回水停滞的原因","source":"本地","time":3199,"to":"循着折枝驿的线索开辟新路"}]]
+
+path55 71 tao ["care",0,0,{"care":4,"lead":14,"mentor":1,"research":11,"trade":25,"venture":15},[{"basis":"自上次定向后，参与互助4次，与同伴共同履约14次","changed":true,"from":"保证驿站的饮水和药品","source":"本地","time":3588,"to":"为途中缺粮的人补给"}]]
+
+path55 71 xiu ["venture",7,0,{"care":7,"lead":8,"mentor":1,"research":27,"trade":27,"venture":7},[]]
+
+path55 71 lian ["trade",41,19,{"care":1,"lead":7,"research":20,"trade":41,"venture":5},[]]
+
+path55 71 yan ["research",30,3,{"care":8,"lead":9,"mentor":2,"research":30,"trade":24,"venture":7},[]]
+
+path55 71 wan ["care",19,14,{"care":29,"lead":8,"research":19,"trade":35,"venture":7},[{"basis":"自上次定向后，参与互助6次，与同伴共同履约3次","changed":true,"from":"养活渡口的十二户人家","source":"本地","time":1119,"to":"为渡口织户和同行者筹粮"}]]
+
+evolution55 71 [1061,{"expired":18,"failed":1,"kept":199,"open":335,"pledged":419,"refused":6,"resolved":83},{"lian|wan":{"broken":0,"expired":1,"failed":0,"kept":0,"last":{"at":3423,"kind":"勘灯","result":"expired","seq":1017,"text":"时限已过，未确认共同成果"},"partners":false,"refused":1,"serial":1017},"lian|xiu":{"broken":0,"choices":{"lian":true,"xiu":true},"expired":3,"failed":0,"first_kept":{"at":93,"kind":"勘灯","result":"kept","seq":51,"text":"双灯均已实地合校，约定兑现"},"kept":5,"last":{"at":3393,"kind":"勘灯","result":"kept","seq":1008,"text":"双灯均已实地合校，约定兑现"},"partners":true,"refused":0,"serial":1008},"lian|yan":{"broken":0,"choices":{"lian":true,"yan":true},"expired":1,"failed":0,"first_kept":{"at":1509,"kind":"勘灯","result":"kept","seq":482,"text":"双灯均已实地合校，约定兑现"},"kept":2,"last":{"at":2940,"kind":"勘灯","result":"kept","seq":872,"text":"双灯均已实地合校，约定兑现"},"partners":true,"refused":0,"serial":872},"mi|shi":{"broken":0,"choices":{"mi":true,"shi":true},"expired":0,"failed":1,"first_kept":{"at":387,"kind":"委托","result":"kept","seq":151,"text":"山道运粮 · 分得灯铢 · 石遥3、弥朔3"},"kept":7,"last":{"at":2324,"kind":"委托","result":"kept","seq":711,"text":"山道运粮 · 分得灯铢 · 石遥3、弥朔3"},"partners":true,"refused":0,"serial":711,"setback":{"at":270,"kind":"委托","result":"failed","seq":108,"text":"铃林扫潮 · 分得灯铢 · 晚禾8"}},"mi|tao":{"broken":0,"choices":{"mi":true,"tao":true},"expired":0,"failed":0,"first_kept":{"at":1703,"kind":"委托","result":"kept","seq":520,"text":"山道运粮 · 分得灯铢 · 陶茵3、弥朔3"},"kept":3,"last":{"at":2249,"kind":"运单","result":"kept","seq":695,"text":"交付术书 · 运费4灯铢"},"partners":true,"refused":0,"serial":695},"mi|wu":{"broken":0,"choices":{"mi":true,"wu":true},"expired":0,"failed":0,"first_kept":{"at":3113,"kind":"运单","result":"kept","seq":929,"text":"交付矿石 · 运费4灯铢"},"kept":3,"last":{"at":3413,"kind":"运单","result":"kept","seq":1012,"text":"交付矿石 · 运费4灯铢"},"partners":true,"refused":0,"serial":1012},"mi|xia":{"broken":0,"choices":{"mi":true,"xia":true},"expired":1,"failed":0,"first_kept":{"at":3092,"kind":"委托","result":"kept","seq":918,"text":"铃林扫潮 · 分得灯铢 · 夏芒4、弥朔4"},"kept":1,"last":{"at":3092,"kind":"委托","result":"kept","seq":918,"text":"铃林扫潮 · 分得灯铢 · 夏芒4、弥朔4"},"partners":false,"refused":0,"serial":918},"shi|tao":{"broken":0,"choices":{"shi":false,"tao":true},"expired":0,"failed":0,"first_kept":{"at":1455,"kind":"求援","result":"kept","seq":461,"text":"陶茵送粮给石遥，两人互助"},"kept":1,"last":{"at":1518,"kind":"委托","result":"refused","seq":491,"text":"陶茵 → 石遥 · 这趟我不跟石遥结伴，条件作罢。"},"partners":false,"refused":2,"serial":491},"shi|wan":{"broken":0,"choices":{"shi":true,"wan":true},"expired":0,"failed":0,"first_kept":{"at":524,"kind":"求援","result":"kept","seq":181,"text":"晚禾送粮给石遥，两人互助"},"kept":2,"last":{"at":759,"kind":"求援","result":"kept","seq":268,"text":"晚禾送粮给石遥，两人互助"},"partners":true,"refused":0,"serial":268},"shi|wu":{"broken":0,"choices":{"shi":true,"wu":true},"expired":0,"failed":0,"first_kept":{"at":662,"kind":"委托","result":"kept","seq":240,"text":"铃林扫潮 · 分得灯铢 · 石遥3、乌澈2、陶茵3"},"kept":6,"last":{"at":2662,"kind":"运单","result":"kept","seq":810,"text":"交付行粮 · 运费3灯铢"},"partners":true,"refused":0,"serial":810},"shi|xia":{"broken":0,"choices":{"shi":true,"xia":true},"expired":0,"failed":0,"first_kept":{"at":3319,"kind":"求援","result":"kept","seq":984,"text":"石遥送粮给夏芒，两人互助"},"kept":1,"last":{"at":3319,"kind":"求援","result":"kept","seq":984,"text":"石遥送粮给夏芒，两人互助"},"partners":false,"refused":0,"serial":984},"tao|wan":{"broken":0,"choices":{"tao":true,"wan":true},"expired":0,"failed":0,"first_kept":{"at":1265,"kind":"求援","result":"kept","seq":415,"text":"陶茵送粮给晚禾，两人互助"},"kept":1,"last":{"at":1265,"kind":"求援","result":"kept","seq":415,"text":"陶茵送粮给晚禾，两人互助"},"partners":false,"refused":0,"serial":415},"tao|wu":{"broken":0,"choices":{"tao":true,"wu":true},"expired":0,"failed":0,"first_kept":{"at":59,"kind":"委托","result":"kept","seq":26,"text":"山道运粮 · 分得灯铢 · 乌澈3、陶茵3"},"kept":8,"last":{"at":1048,"kind":"委托","result":"kept","seq":351,"text":"铃林扫潮 · 分得灯铢 · 乌澈4、陶茵4"},"partners":true,"refused":0,"serial":351},"tao|xia":{"broken":0,"expired":0,"failed":0,"kept":0,"last":{"at":1208,"kind":"委托","result":"refused","seq":398,"text":"陶茵 → 夏芒 · 这趟我不跟夏芒结伴，条件作罢。"},"partners":false,"refused":1,"serial":398},"tao|yan":{"broken":0,"choices":{"tao":true,"yan":true},"expired":0,"failed":0,"first_kept":{"at":3332,"kind":"求援","result":"kept","seq":988,"text":"陶茵送粮给砚灯，两人互助"},"kept":1,"last":{"at":3332,"kind":"求援","result":"kept","seq":988,"text":"陶茵送粮给砚灯，两人互助"},"partners":false,"refused":0,"serial":988},"wan|xiu":{"broken":0,"choices":{"wan":true,"xiu":true},"expired":0,"failed":0,"first_kept":{"at":1851,"kind":"勘灯","result":"kept","seq":580,"text":"双灯均已实地合校，约定兑现"},"kept":1,"last":{"at":1851,"kind":"勘灯","result":"kept","seq":580,"text":"双灯均已实地合校，约定兑现"},"partners":false,"refused":0,"serial":580},"wan|yan":{"broken":0,"choices":{"wan":true,"yan":true},"expired":4,"failed":0,"first_kept":{"at":113,"kind":"勘灯","result":"kept","seq":64,"text":"双灯均已实地合校，约定兑现"},"kept":4,"last":{"at":3428,"kind":"勘灯","result":"kept","seq":1021,"text":"双灯均已实地合校，约定兑现"},"partners":true,"refused":0,"serial":1021},"xiu|yan":{"broken":0,"choices":{"xiu":true,"yan":true},"expired":3,"failed":0,"first_kept":{"at":42,"kind":"勘灯","result":"kept","seq":20,"text":"双灯均已实地合校，约定兑现"},"kept":2,"last":{"at":2295,"kind":"勘灯","result":"refused","seq":708,"text":"砚灯另有打算，未成约"},"partners":true,"refused":2,"serial":708}}]
+
+events seed=71 memories={ "review": 169, "teach": 3, "offer": 29, "pact": 48, "joint": 60, "work": 4, "replan": 10, "pass": 6 }
+
+seed=71 elapsed_ms=39624 careers [["领航员", 64, 3, 2, 8, 5], ["盐栈掌柜", 53, 0, 0, 10, 7], ["教习", 58, 1, 3, 3, 10], ["守灯师", 49, 3, 0, 6, 7]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
+
+story 488 t=24 yan review 比对双灯，回屋研究告一段落，盐栈余3包
+
+story 488 t=27 xiu review 拓印沉书礁织谱告一段落，盐栈余3包
+
+story 488 t=28 yan teach 教会岫退潮
+
+story 488 t=30 xiu offer 邀请砚灯对照潮灯
+
+story 488 t=30 xiu pact 砚灯答应共勘
+
+story 488 t=30 yan pact 接下共同勘灯的约定
+
+story 488 t=37 xiu joint 和砚灯合校南灯龛
+
+story 488 t=37 yan joint 共同核对潮纹
+
+story 488 t=77 lian offer 邀请岫对照潮灯
+
+story 488 t=88 xiu teach 教会涟青退潮
+
+story 488 t=212 lian replan 心愿 把盐换成生活费 · 改道，路线中断或负伤，先休整 · 阶段达成 · 运盐回款 1/1
+
+story 488 t=240 lian work 季风，应船社之邀改任盐栈掌柜
+
+seed=488 sec=300 visits=66 fights=18 local sales=8 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=季风 jobs=["勘潮", "盐栈掌柜", "刻符", "织帆"] core commissions=3 economy shifts=8 stock=3 wealth=2622
+
+story 488 t=401 xiu replan 受伤或体力不足，先补给再商量
+
+story 488 t=480 wan work 盐荒，应船社之邀改任守灯师
+
+seed=488 sec=600 visits=99 fights=26 local sales=14 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=海雾 jobs=["勘潮", "盐栈掌柜", "刻符", "守灯师"] core commissions=5 economy shifts=16 stock=3 wealth=2622
+
+seed=488 sec=900 visits=134 fights=32 local sales=22 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=季风 jobs=["勘潮", "盐栈掌柜", "刻符", "守灯师"] core commissions=7 economy shifts=24 stock=3 wealth=2622
+
+story 488 t=1013 lian pass 砚灯另有安排，改为独行
+
+story 488 t=1013 yan pass 手边的事还没做完
+
+seed=488 sec=1200 visits=171 fights=40 local sales=27 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=季风 jobs=["勘潮", "盐栈掌柜", "教习", "守灯师"] core commissions=8 economy shifts=33 stock=2 wealth=2622
+
+seed=488 sec=1500 visits=210 fights=48 local sales=35 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=季风 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=11 economy shifts=41 stock=2 wealth=2622
+
+seed=488 sec=1800 visits=241 fights=50 local sales=41 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=季风 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=13 economy shifts=49 stock=2 wealth=2622
+
+seed=488 sec=2100 visits=274 fights=61 local sales=46 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=季风 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=15 economy shifts=58 stock=2 wealth=2622
+
+seed=488 sec=2400 visits=308 fights=70 local sales=51 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=16 economy shifts=66 stock=2 wealth=2622
+
+seed=488 sec=2700 visits=349 fights=78 local sales=57 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=18 economy shifts=74 stock=3 wealth=2622
+
+seed=488 sec=3000 visits=380 fights=82 local sales=65 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=19 economy shifts=83 stock=2 wealth=2622
+
+seed=488 sec=3300 visits=414 fights=92 local sales=69 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=21 economy shifts=91 stock=2 wealth=2622
+
+seed=488 sec=3600 visits=451 fights=98 local sales=76 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=白帆社/[1, 3] season=季风 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=23 economy shifts=99 stock=2 wealth=2622
+
+objective 488 xiu {"focus":"venture","latest":["阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费","阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃"],"proof":{"joint":21,"pact":15,"pass":1,"relief":10,"sale":13,"survey":5,"teach":1},"state":"won","trust":{"lian":5,"player":0,"smith":6,"tao":2,"wan":9,"yan":9},"version":52,"wins":21}
+
+program=xiu started=26 completed=26 failed=0 active= practice={ "practice": 2, "feed": 9, "salt": 11, "rest": 3, "sell": 11, "observe": 5 }
+
+actor=xiu trips=15 skills=["gale", "tide", "fire", "bolt", "quake", "spike"] gear=["lens", "guard"] guild= deliveries=13 xp=50 pos=(161.1513, 113.8487) jobs=[]
+
+objective 488 lian {"focus":"research","latest":["阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费","改道 · 运盐回款 0/1 · 心愿 把盐换成生活费 · 路线中断或负伤，先休整"],"proof":{"joint":4,"pact":4,"pass":5,"relief":1,"sale":27},"state":"review","trust":{"player":0,"smith":9,"tao":2,"wan":1,"xiu":8,"yan":3},"version":34,"wins":16}
+
+program=lian started=17 completed=15 failed=2 active= practice={ "salt": 16, "sell": 16, "copy": 1, "feed": 1, "practice": 1, "rest": 1 }
+
+actor=lian trips=14 skills=["bolt", "tide", "fire", "spike", "gale"] gear=["lens", "guard"] guild=涟青社 deliveries=15 xp=51 pos=(164.9096, 110.1424) jobs=[]
+
+objective 488 yan {"focus":"venture","latest":["阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃","放下 · 实查港情 1/1 · 心愿 探听行情 · 行动完成，未推进志向或现实需要"],"proof":{"joint":13,"pact":11,"pass":4,"relief":11,"sale":14,"survey":5,"teach":2},"state":"active","trust":{"lian":3,"player":0,"smith":7,"tao":3,"wan":5,"xiu":9},"version":39,"wins":14}
+
+program=yan started=20 completed=19 failed=0 active=shore practice={ "practice": 3, "rest": 3, "copy": 1, "feed": 6, "salt": 9, "sell": 8, "observe": 5 }
+
+actor=yan trips=13 skills=["spike", "tide", "fire", "bolt", "quake"] gear=["lens", "guard", "trail"] guild=砚灯社 deliveries=13 xp=44 pos=(134.1595, 117.9992) jobs=[]
+
+objective 488 wan {"focus":"trade","latest":["阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃","阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃"],"proof":{"joint":12,"pact":8,"pass":2,"relief":36,"sale":22},"state":"won","trust":{"lian":1,"mi":2,"player":0,"shi":1,"smith":7,"tao":1,"wu":1,"xiu":9,"yan":8},"version":62,"wins":30}
+
+program=wan started=31 completed=29 failed=2 active= practice={ "feed": 29, "salt": 12, "sell": 12, "practice": 1, "labor": 9, "rest": 2 }
+
+actor=wan trips=16 skills=["fire", "tide", "bolt", "spike", "gale"] gear=["lens", "guard"] guild=涟青社 deliveries=14 xp=50 pos=(117.0271, 118.0) jobs=["sleep"]
+
+path55 488 shi ["lead",1,0,{"care":1,"lead":21,"mentor":4,"research":11,"trade":26,"venture":19},[{"basis":"自上次定向后，教会同伴4次，新增术法或笔记6项","changed":true,"from":"探明安全的采药路，给驿站带药","source":"本地","time":1883,"to":"将风刃传给需要的伙伴"},{"basis":"自上次定向后，与同伴共同履约7次，新增深交0人","changed":true,"from":"将风刃传给需要的伙伴","source":"本地","time":3559,"to":"带石径社5的伙伴兑现委托"}]]
+
+path55 488 mi ["venture",0,0,{"care":1,"lead":18,"mentor":2,"research":12,"trade":25,"venture":18},[{"basis":"自上次定向后，查明6处线索，完成28次行程","changed":true,"from":"保护育种庭，收集能在雪中萌芽的种子","source":"本地","time":3560,"to":"循着折枝驿的线索开辟新路"}]]
+
+path55 488 wu ["venture",13,0,{"lead":9,"mentor":1,"research":8,"trade":23,"venture":13},[]]
+
+path55 488 xia ["venture",2,0,{"care":1,"lead":12,"mentor":1,"research":8,"trade":21,"venture":17},[{"basis":"自上次定向后，查明4处线索，完成23次行程","changed":true,"from":"亲自查证回水停滞的原因","source":"本地","time":2852,"to":"循着折枝驿的线索开辟新路"}]]
+
+path55 488 tao ["trade",27,0,{"care":3,"lead":13,"mentor":4,"research":7,"trade":27,"venture":18},[]]
+
+path55 488 xiu ["venture",10,0,{"care":11,"lead":11,"mentor":1,"research":29,"trade":26,"venture":10},[]]
+
+path55 488 lian ["trade",42,16,{"care":1,"lead":2,"research":13,"trade":42,"venture":5},[]]
+
+path55 488 yan ["research",23,3,{"care":11,"lead":6,"mentor":2,"research":23,"trade":27,"venture":7},[]]
+
+path55 488 wan ["care",25,21,{"care":38,"lead":10,"research":20,"trade":36,"venture":7},[{"basis":"自上次定向后，参与互助10次，与同伴共同履约5次","changed":true,"from":"养活渡口的十二户人家","source":"本地","time":1294,"to":"为渡口织户和同行者筹粮"}]]
+
+evolution55 488 [1084,{"expired":15,"failed":1,"kept":204,"open":342,"pledged":428,"refused":7,"resolved":87},{"lian|wan":{"broken":0,"expired":2,"failed":0,"kept":0,"last":{"at":2675,"kind":"勘灯","result":"refused","seq":833,"text":"涟青另有打算，未成约"},"partners":false,"refused":1,"serial":833},"lian|xiu":{"broken":0,"choices":{"lian":true,"xiu":true},"expired":1,"failed":0,"first_kept":{"at":93,"kind":"勘灯","result":"kept","seq":51,"text":"双灯均已实地合校，约定兑现"},"kept":1,"last":{"at":1405,"kind":"勘灯","result":"refused","seq":491,"text":"涟青另有打算，未成约"},"partners":false,"refused":1,"serial":491},"lian|yan":{"broken":0,"choices":{"lian":true,"yan":true},"expired":0,"failed":0,"first_kept":{"at":3110,"kind":"勘灯","result":"kept","seq":944,"text":"双灯均已实地合校，约定兑现"},"kept":1,"last":{"at":3110,"kind":"勘灯","result":"kept","seq":944,"text":"双灯均已实地合校，约定兑现"},"partners":false,"refused":3,"serial":944},"mi|shi":{"broken":0,"choices":{"mi":true,"shi":true},"expired":0,"failed":0,"first_kept":{"at":167,"kind":"委托","result":"kept","seq":76,"text":"山道运粮 · 分得灯铢 · 石遥3、弥朔3"},"kept":6,"last":{"at":3456,"kind":"委托","result":"kept","seq":1027,"text":"铃林扫潮 · 分得灯铢 · 石遥4、弥朔4"},"partners":true,"refused":0,"serial":1027},"mi|tao":{"broken":0,"choices":{"mi":true,"tao":true},"expired":0,"failed":0,"first_kept":{"at":835,"kind":"求援","result":"kept","seq":296,"text":"陶茵送粮给弥朔，两人互助"},"kept":3,"last":{"at":1203,"kind":"委托","result":"kept","seq":420,"text":"山道运粮 · 分得灯铢 · 陶茵3、弥朔3"},"partners":true,"refused":0,"serial":420},"mi|wan":{"broken":0,"choices":{"mi":false,"wan":true},"expired":0,"failed":0,"first_kept":{"at":526,"kind":"求援","result":"kept","seq":201,"text":"晚禾送粮给弥朔，两人互助"},"kept":1,"last":{"at":526,"kind":"求援","result":"kept","seq":201,"text":"晚禾送粮给弥朔，两人互助"},"partners":false,"refused":0,"serial":201},"mi|wu":{"broken":0,"expired":0,"failed":0,"kept":0,"last":{"at":3111,"kind":"委托","result":"refused","seq":946,"text":"弥朔 → 乌澈 · 这趟我不跟乌澈结伴，条件作罢。"},"partners":false,"refused":1,"serial":946},"mi|xia":{"broken":0,"choices":{"mi":true,"xia":true},"expired":0,"failed":0,"first_kept":{"at":378,"kind":"委托","result":"kept","seq":152,"text":"西桥护药 · 分得灯铢 · 弥朔3、夏芒3"},"kept":8,"last":{"at":2566,"kind":"运单","result":"kept","seq":801,"text":"交付术书 · 运费4灯铢"},"partners":true,"refused":0,"serial":801},"shi|tao":{"broken":0,"choices":{"shi":true,"tao":true},"expired":0,"failed":0,"first_kept":{"at":899,"kind":"委托","result":"kept","seq":322,"text":"山道运粮 · 分得灯铢 · 陶茵3、石遥3"},"kept":5,"last":{"at":2313,"kind":"运单","result":"kept","seq":724,"text":"交付矿石 · 运费4灯铢"},"partners":true,"refused":0,"serial":724},"shi|wan":{"broken":0,"choices":{"shi":false,"wan":true},"expired":0,"failed":0,"first_kept":{"at":3566,"kind":"求援","result":"kept","seq":1071,"text":"晚禾送粮给石遥，两人互助"},"kept":1,"last":{"at":3566,"kind":"求援","result":"kept","seq":1071,"text":"晚禾送粮给石遥，两人互助"},"partners":false,"refused":0,"serial":1071},"shi|wu":{"broken":0,"choices":{"shi":true,"wu":true},"expired":0,"failed":0,"first_kept":{"at":1765,"kind":"委托","result":"kept","seq":588,"text":"铃林扫潮 · 分得灯铢 · 石遥3、乌澈3、夏芒2"},"kept":6,"last":{"at":3346,"kind":"运单","result":"kept","seq":1008,"text":"交付矿石 · 运费4灯铢"},"partners":true,"refused":0,"serial":1008},"shi|xia":{"broken":0,"choices":{"shi":true,"xia":true},"expired":0,"failed":0,"first_kept":{"at":537,"kind":"委托","result":"kept","seq":202,"text":"山道运粮 · 分得灯铢 · 石遥3、夏芒3"},"kept":3,"last":{"at":1507,"kind":"求援","result":"kept","seq":511,"text":"夏芒送粮给石遥，两人互助"},"partners":true,"refused":0,"serial":511},"tao|wan":{"broken":0,"choices":{"tao":true,"wan":true},"expired":0,"failed":0,"first_kept":{"at":199,"kind":"求援","result":"kept","seq":92,"text":"陶茵送粮给晚禾，两人互助"},"kept":1,"last":{"at":199,"kind":"求援","result":"kept","seq":92,"text":"陶茵送粮给晚禾，两人互助"},"partners":false,"refused":0,"serial":92},"tao|wu":{"broken":0,"choices":{"tao":true,"wu":true},"expired":0,"failed":0,"first_kept":{"at":49,"kind":"委托","result":"kept","seq":25,"text":"西桥护药 · 分得灯铢 · 乌澈3、陶茵3"},"kept":3,"last":{"at":3032,"kind":"委托","result":"kept","seq":918,"text":"山道运粮 · 分得灯铢 · 乌澈3、陶茵3"},"partners":true,"refused":0,"serial":918},"tao|xia":{"broken":0,"choices":{"tao":true,"xia":true},"expired":0,"failed":1,"first_kept":{"at":2088,"kind":"委托","result":"kept","seq":667,"text":"铃林扫潮 · 分得灯铢 · 陶茵3、夏芒3、弥朔2"},"kept":1,"last":{"at":2088,"kind":"委托","result":"kept","seq":667,"text":"铃林扫潮 · 分得灯铢 · 陶茵3、夏芒3、弥朔2"},"partners":false,"refused":0,"serial":667,"setback":{"at":265,"kind":"委托","result":"failed","seq":111,"text":"铃林扫潮 · 分得灯铢 · 晚禾8"}},"wan|xiu":{"broken":0,"choices":{"wan":true,"xiu":true},"expired":0,"failed":0,"first_kept":{"at":429,"kind":"勘灯","result":"kept","seq":180,"text":"双灯均已实地合校，约定兑现"},"kept":6,"last":{"at":3017,"kind":"勘灯","result":"kept","seq":917,"text":"双灯均已实地合校，约定兑现"},"partners":true,"refused":0,"serial":917},"wan|yan":{"broken":0,"choices":{"wan":true,"yan":true},"expired":1,"failed":0,"first_kept":{"at":113,"kind":"勘灯","result":"kept","seq":60,"text":"双灯均已实地合校，约定兑现"},"kept":1,"last":{"at":2705,"kind":"勘灯","result":"refused","seq":843,"text":"晚禾另有打算，未成约"},"partners":false,"refused":1,"serial":843},"xiu|yan":{"broken":0,"choices":{"xiu":true,"yan":true},"expired":5,"failed":0,"first_kept":{"at":42,"kind":"勘灯","result":"kept","seq":20,"text":"双灯均已实地合校，约定兑现"},"kept":4,"last":{"at":3407,"kind":"勘灯","result":"expired","seq":1020,"text":"时限已过，未确认共同成果"},"partners":true,"refused":0,"serial":1020}}]
+
+events seed=488 memories={ "review": 174, "teach": 3, "offer": 28, "pact": 38, "joint": 50, "replan": 13, "work": 4, "pass": 12 }
+
+seed=488 elapsed_ms=40886 careers [["领航员", 64, 3, 2, 2, 11], ["盐栈掌柜", 46, 0, 3, 11, 4], ["教习", 54, 3, 3, 2, 8], ["守灯师", 58, 3, 1, 2, 5]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
+
+story 9301 t=24 yan review 比对双灯，回屋研究告一段落，盐栈余3包
+
+story 9301 t=27 xiu review 拓印沉书礁织谱告一段落，盐栈余3包
+
+story 9301 t=28 yan teach 教会岫退潮
+
+story 9301 t=30 xiu offer 邀请砚灯对照潮灯
+
+story 9301 t=30 xiu pact 砚灯答应共勘
+
+story 9301 t=30 yan pact 接下共同勘灯的约定
+
+story 9301 t=37 xiu joint 和砚灯合校南灯龛
+
+story 9301 t=37 yan joint 共同核对潮纹
+
+story 9301 t=77 lian offer 邀请岫对照潮灯
+
+story 9301 t=88 xiu teach 教会涟青退潮
+
+seed=9301 sec=300 visits=66 fights=18 local sales=8 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=平潮 jobs=["勘潮", "行商", "刻符", "织帆"] core commissions=3 economy shifts=8 stock=3 wealth=2622
+
+story 9301 t=373 xiu replan 受伤或体力不足，先补给再商量
+
+story 9301 t=480 lian work 盐荒，应船社之邀改任盐栈掌柜
+
+story 9301 t=480 wan work 盐荒，应船社之邀改任守灯师
+
+seed=9301 sec=600 visits=101 fights=22 local sales=16 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=季风 jobs=["勘潮", "盐栈掌柜", "刻符", "守灯师"] core commissions=4 economy shifts=16 stock=2 wealth=2622
+
+story 9301 t=767 yan replan 心愿 把盐换成生活费 · 改道，路线中断或负伤，先休整 · 阶段达成 · 运盐回款 1/1
+
+seed=9301 sec=900 visits=149 fights=32 local sales=24 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=平潮 jobs=["勘潮", "盐栈掌柜", "刻符", "守灯师"] core commissions=7 economy shifts=24 stock=4 wealth=2622
+
+story 9301 t=1116 xiu pass 砚灯另有安排，改为独行
+
+story 9301 t=1116 yan pass 手边的事还没做完
+
+seed=9301 sec=1200 visits=191 fights=43 local sales=30 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=平潮 jobs=["勘潮", "盐栈掌柜", "刻符", "守灯师"] core commissions=8 economy shifts=33 stock=3 wealth=2622
+
+seed=9301 sec=1500 visits=226 fights=54 local sales=35 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=10 economy shifts=41 stock=2 wealth=2622
+
+seed=9301 sec=1800 visits=255 fights=60 local sales=41 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=12 economy shifts=49 stock=2 wealth=2622
+
+seed=9301 sec=2100 visits=288 fights=66 local sales=48 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=14 economy shifts=58 stock=3 wealth=2622
+
+seed=9301 sec=2400 visits=329 fights=78 local sales=53 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=海雾 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=15 economy shifts=66 stock=1 wealth=2622
+
+seed=9301 sec=2700 visits=362 fights=85 local sales=57 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=盐荒 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=18 economy shifts=74 stock=2 wealth=2622
+
+seed=9301 sec=3000 visits=389 fights=90 local sales=64 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=20 economy shifts=83 stock=3 wealth=2622
+
+seed=9301 sec=3300 visits=430 fights=104 local sales=69 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=盐荒 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=21 economy shifts=91 stock=2 wealth=2622
+
+seed=9301 sec=3600 visits=462 fights=108 local sales=75 relics={ "空心灯芯": 2, "双潮刻度": 2, "盐封织谱": 0 } taught=3 crew=盐舟盟/[1, 3] season=平潮 jobs=["领航员", "盐栈掌柜", "教习", "守灯师"] core commissions=23 economy shifts=99 stock=2 wealth=2622
+
+objective 9301 xiu {"focus":"venture","latest":["阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃","放下 · 运盐回款 1/1 · 心愿 把盐换成生活费 · 行动完成，未推进志向或现实需要"],"proof":{"joint":18,"pact":12,"pass":5,"relief":10,"sale":14,"survey":6,"teach":1},"state":"abandoned","trust":{"lian":8,"player":0,"smith":6,"tao":3,"wan":6,"yan":9},"version":62,"wins":22}
+
+program=xiu started=31 completed=29 failed=2 active= practice={ "practice": 2, "feed": 9, "salt": 13, "sell": 13, "observe": 6, "rest": 3 }
+
+actor=xiu trips=14 skills=["gale", "tide", "fire", "bolt", "spike"] gear=["lens", "guard"] guild=岫社 deliveries=13 xp=47 pos=(116.1102, 119.0) jobs=["east_pier", "east_pump", "east_market", "east_home", "sleep"]
+
+objective 9301 lian {"focus":"trade","latest":["阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":11,"pact":9,"pass":1,"relief":1,"sale":27},"state":"won","trust":{"player":0,"smith":8,"tao":2,"wan":9,"xiu":9,"yan":0},"version":36,"wins":18}
+
+program=lian started=18 completed=18 failed=0 active= practice={ "salt": 18, "sell": 18, "copy": 1, "feed": 1, "practice": 1, "rest": 5 }
+
+actor=lian trips=14 skills=["bolt", "tide", "fire", "gale", "spike"] gear=["lens", "guard"] guild=涟青社 deliveries=15 xp=48 pos=(156.276, 117.7268) jobs=[]
+
+objective 9301 yan {"focus":"trade","latest":["阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费","阶段达成 · 运盐回款 1/1 · 心愿 把盐换成生活费"],"proof":{"joint":12,"pact":9,"pass":5,"relief":9,"sale":14,"survey":4,"teach":2},"state":"won","trust":{"lian":0,"player":0,"smith":7,"tao":4,"wan":5,"xiu":9},"version":48,"wins":19}
+
+program=yan started=24 completed=22 failed=2 active= practice={ "practice": 3, "rest": 4, "copy": 1, "feed": 7, "salt": 10, "sell": 12, "observe": 4 }
+
+actor=yan trips=13 skills=["spike", "tide", "fire", "bolt", "gale", "quake"] gear=["lens", "guard"] guild= deliveries=12 xp=46 pos=(78.47969, 116.0) jobs=[]
+
+objective 9301 wan {"focus":"trade","latest":["阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃","阶段达成 · 米汤送达 1/1 · 心愿 让缺粮的织户有饭吃"],"proof":{"joint":13,"pact":10,"pass":1,"relief":35,"sale":20},"state":"won","trust":{"lian":9,"player":0,"shi":1,"smith":7,"tao":2,"xiu":6,"yan":8},"version":60,"wins":29}
+
+program=wan started=30 completed=28 failed=2 active= practice={ "feed": 28, "salt": 9, "sell": 9, "practice": 3, "labor": 5 }
+
+actor=wan trips=14 skills=["fire", "tide", "gale", "spike", "bolt", "quake"] gear=["lens", "guard"] guild=涟青社 deliveries=13 xp=47 pos=(66.54915, 119.0) jobs=[]
+
+path55 9301 shi ["lead",1,0,{"care":1,"lead":18,"mentor":2,"research":10,"trade":22,"venture":19},[{"basis":"自上次定向后，与同伴共同履约17次，新增深交2人","changed":true,"from":"探明安全的采药路，给驿站带药","source":"本地","time":3305,"to":"带暖炉团的伙伴兑现委托"}]]
+
+path55 9301 mi ["mentor",0,0,{"care":1,"lead":23,"mentor":3,"research":10,"trade":23,"venture":20},[{"basis":"自上次定向后，教会同伴3次，新增术法或笔记5项","changed":true,"from":"保护育种庭，收集能在雪中萌芽的种子","source":"本地","time":1731,"to":"将风刃传给需要的伙伴"}]]
+
+path55 9301 wu ["venture",15,0,{"lead":10,"mentor":2,"research":7,"trade":20,"venture":15},[]]
+
+path55 9301 xia ["venture",8,0,{"lead":8,"research":8,"trade":21,"venture":15},[{"basis":"自上次定向后，查明4处线索，完成13次行程","changed":true,"from":"亲自查证回水停滞的原因","source":"本地","time":1667,"to":"循着折枝驿的线索开辟新路"}]]
+
+path55 9301 tao ["care",1,0,{"care":6,"lead":14,"mentor":1,"research":6,"trade":26,"venture":17},[{"basis":"自上次定向后，参与互助5次，与同伴共同履约10次","changed":true,"from":"保证驿站的饮水和药品","source":"本地","time":2914,"to":"为途中缺粮的人补给"}]]
+
+path55 9301 xiu ["venture",9,0,{"care":10,"lead":11,"mentor":1,"research":25,"trade":27,"venture":9},[]]
+
+path55 9301 lian ["trade",42,18,{"care":1,"lead":6,"research":21,"trade":42,"venture":5},[]]
+
+path55 9301 yan ["research",21,3,{"care":9,"lead":8,"mentor":2,"research":21,"trade":26,"venture":7},[]]
+
+path55 9301 wan ["care",21,16,{"care":36,"lead":8,"research":21,"trade":33,"venture":7},[{"basis":"自上次定向后，参与互助12次，与同伴共同履约2次","changed":true,"from":"养活渡口的十二户人家","source":"本地","time":1518,"to":"为渡口织户和同行者筹粮"}]]
+
+evolution55 9301 [1042,{"expired":12,"failed":2,"kept":188,"open":338,"pledged":397,"refused":11,"resolved":94},{"lian|wan":{"broken":0,"choices":{"lian":true,"wan":true},"expired":3,"failed":0,"first_kept":{"at":1095,"kind":"勘灯","result":"kept","seq":377,"text":"双灯均已实地合校，约定兑现"},"kept":4,"last":{"at":3522,"kind":"勘灯","result":"expired","seq":1016,"text":"时限已过，未确认共同成果"},"partners":true,"refused":0,"serial":1016},"lian|xiu":{"broken":0,"choices":{"lian":true,"xiu":true},"expired":1,"failed":0,"first_kept":{"at":93,"kind":"勘灯","result":"kept","seq":48,"text":"双灯均已实地合校，约定兑现"},"kept":2,"last":{"at":3095,"kind":"勘灯","result":"expired","seq":900,"text":"时限已过，未确认共同成果"},"partners":true,"refused":0,"serial":900},"lian|yan":{"broken":0,"expired":1,"failed":0,"kept":0,"last":{"at":2541,"kind":"勘灯","result":"refused","seq":753,"text":"涟青另有打算，未成约"},"partners":false,"refused":1,"serial":753},"mi|shi":{"broken":0,"choices":{"mi":true,"shi":true},"expired":0,"failed":0,"first_kept":{"at":297,"kind":"委托","result":"kept","seq":119,"text":"山道运粮 · 分得灯铢 · 石遥3、弥朔3"},"kept":10,"last":{"at":3541,"kind":"运单","result":"kept","seq":1021,"text":"交付行粮 · 运费3灯铢"},"partners":true,"refused":0,"serial":1021},"mi|tao":{"broken":0,"choices":{"mi":true,"tao":true},"expired":0,"failed":0,"first_kept":{"at":999,"kind":"求援","result":"kept","seq":328,"text":"陶茵送粮给弥朔，两人互助"},"kept":6,"last":{"at":3494,"kind":"求援","result":"kept","seq":1011,"text":"陶茵送粮给弥朔，两人互助"},"partners":true,"refused":0,"serial":1011},"mi|wu":{"broken":0,"choices":{"mi":true,"wu":true},"expired":0,"failed":0,"first_kept":{"at":1316,"kind":"委托","result":"kept","seq":431,"text":"山道运粮 · 分得灯铢 · 弥朔3、乌澈3"},"kept":7,"last":{"at":2534,"kind":"委托","result":"kept","seq":751,"text":"山道运粮 · 分得灯铢 · 弥朔3、乌澈3"},"partners":true,"refused":0,"serial":751},"mi|xia":{"broken":0,"expired":0,"failed":0,"kept":0,"last":{"at":2830,"kind":"委托","result":"refused","seq":827,"text":"弥朔 → 夏芒 · 这趟我不跟夏芒结伴，条件作罢。"},"partners":false,"refused":1,"serial":827},"shi|tao":{"broken":0,"choices":{"shi":true,"tao":true},"expired":0,"failed":0,"first_kept":{"at":2800,"kind":"求援","result":"kept","seq":813,"text":"陶茵送粮给石遥，两人互助"},"kept":1,"last":{"at":2800,"kind":"求援","result":"kept","seq":813,"text":"陶茵送粮给石遥，两人互助"},"partners":false,"refused":0,"serial":813},"shi|wan":{"broken":0,"choices":{"shi":false,"wan":true},"expired":0,"failed":0,"first_kept":{"at":2607,"kind":"求援","result":"kept","seq":764,"text":"晚禾送粮给石遥，两人互助"},"kept":1,"last":{"at":2607,"kind":"求援","result":"kept","seq":764,"text":"晚禾送粮给石遥，两人互助"},"partners":false,"refused":0,"serial":764},"shi|wu":{"broken":0,"expired":0,"failed":0,"kept":0,"last":{"at":3311,"kind":"委托","result":"refused","seq":959,"text":"石遥 → 乌澈 · 这趟我不跟乌澈结伴，条件作罢。"},"partners":false,"refused":4,"serial":959},"shi|xia":{"broken":0,"choices":{"shi":true,"xia":true},"expired":0,"failed":0,"first_kept":{"at":644,"kind":"委托","result":"kept","seq":231,"text":"山道运粮 · 分得灯铢 · 石遥3、夏芒3"},"kept":6,"last":{"at":910,"kind":"运单","result":"kept","seq":316,"text":"交付矿石 · 运费4灯铢"},"partners":true,"refused":0,"serial":316},"tao|wu":{"broken":0,"choices":{"tao":true,"wu":true},"expired":0,"failed":2,"first_kept":{"at":62,"kind":"委托","result":"kept","seq":30,"text":"山道运粮 · 分得灯铢 · 陶茵3、乌澈3"},"kept":3,"last":{"at":3597,"kind":"委托","result":"kept","seq":1040,"text":"铃林扫潮 · 分得灯铢 · 乌澈3、陶茵2、砚灯3"},"partners":true,"refused":0,"serial":1040,"setback":{"at":149,"kind":"委托","result":"failed","seq":77,"text":"铃林扫潮 · 分得灯铢 · 石遥8"}},"tao|xia":{"broken":0,"choices":{"tao":true,"xia":true},"expired":0,"failed":0,"first_kept":{"at":1863,"kind":"委托","result":"kept","seq":582,"text":"山道运粮 · 分得灯铢 · 陶茵3、夏芒3"},"kept":2,"last":{"at":2131,"kind":"求援","result":"kept","seq":658,"text":"陶茵送粮给夏芒，两人互助"},"partners":true,"refused":0,"serial":658},"tao|xiu":{"broken":0,"choices":{"tao":true,"xiu":false},"expired":0,"failed":0,"first_kept":{"at":163,"kind":"求援","result":"kept","seq":83,"text":"陶茵送粮给岫，两人互助"},"kept":1,"last":{"at":163,"kind":"求援","result":"kept","seq":83,"text":"陶茵送粮给岫，两人互助"},"partners":false,"refused":0,"serial":83},"tao|yan":{"broken":0,"choices":{"tao":true,"yan":false},"expired":0,"failed":0,"first_kept":{"at":178,"kind":"求援","result":"kept","seq":86,"text":"陶茵送粮给砚灯，两人互助"},"kept":1,"last":{"at":178,"kind":"求援","result":"kept","seq":86,"text":"陶茵送粮给砚灯，两人互助"},"partners":false,"refused":0,"serial":86},"wan|xiu":{"broken":0,"choices":{"wan":true,"xiu":true},"expired":2,"failed":0,"first_kept":{"at":1640,"kind":"勘灯","result":"kept","seq":527,"text":"双灯均已实地合校，约定兑现"},"kept":2,"last":{"at":2183,"kind":"勘灯","result":"kept","seq":678,"text":"双灯均已实地合校，约定兑现"},"partners":true,"refused":1,"serial":678},"wan|yan":{"broken":0,"choices":{"wan":true,"yan":true},"expired":1,"failed":0,"first_kept":{"at":113,"kind":"勘灯","result":"kept","seq":61,"text":"双灯均已实地合校，约定兑现"},"kept":1,"last":{"at":2193,"kind":"勘灯","result":"expired","seq":679,"text":"时限已过，未确认共同成果"},"partners":false,"refused":0,"serial":679},"xiu|yan":{"broken":0,"choices":{"xiu":true,"yan":true},"expired":2,"failed":0,"first_kept":{"at":42,"kind":"勘灯","result":"kept","seq":20,"text":"双灯均已实地合校，约定兑现"},"kept":6,"last":{"at":3324,"kind":"勘灯","result":"kept","seq":968,"text":"双灯均已实地合校，约定兑现"},"partners":true,"refused":4,"serial":968}}]
+
+events seed=9301 memories={ "review": 189, "teach": 3, "offer": 29, "pact": 40, "joint": 54, "replan": 11, "work": 4, "pass": 12 }
+
+seed=9301 elapsed_ms=39860 careers [["领航员", 69, 3, 3, 4, 9], ["盐栈掌柜", 48, 0, 0, 9, 4], ["教习", 58, 2, 1, 2, 9], ["守灯师", 61, 1, 1, 2, 7]] homes [179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179, 179]
+
+WORLD50 failures=0

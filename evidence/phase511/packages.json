@@ -1,0 +1,55 @@
+{
+  "source": "f21c5f5959d15add08e37f60533a124cd6c0cf1a",
+  "test_certificate": "eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1",
+  "version": "0.5.11",
+  "code": 31,
+  "build": "tools/build.ps1 -WindowsTrial (also -Personal for Standalone)",
+  "packages": [
+    {
+      "name": "MountainTraveler-5.11-Standalone-Windows.apk",
+      "package": "org.mountaintraveler.snowgarden.personal.windows",
+      "sha256": "7e1d1696b86a15904cf3dcba5c738e3de83c11c707ea55ab67cec82aa19014f6",
+      "bytes": 99173438,
+      "entries": 372,
+      "key_pattern_hits": 0,
+      "checks": [
+        "PASS Android Keystore DEX and secure_link.gdc bundled",
+        "Verified using v1 scheme (JAR signing): false",
+        "Verified using v2 scheme (APK Signature Scheme v2): true",
+        "Verified using v3 scheme (APK Signature Scheme v3): true",
+        "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+        "Verified using v4 scheme (APK Signature Scheme v4): false",
+        "Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1",
+        "package: name='org.mountaintraveler.snowgarden.personal.windows' versionCode='31' versionName='0.5.11' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+        "sdkVersion:'24'",
+        "targetSdkVersion:'35'",
+        "uses-permission: name='android.permission.INTERNET'",
+        "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+        "A: android:allowBackup(0x01010280)=(type 0x12)0x0"
+      ]
+    },
+    {
+      "name": "MountainTraveler-5.11-Regular-Windows.apk",
+      "package": "org.mountaintraveler.snowgarden.phase2.windows",
+      "sha256": "77e4d29ac519e75432c98c5cb18a77a48670b83a004a76a4161332b8462a65ab",
+      "bytes": 99173438,
+      "entries": 372,
+      "key_pattern_hits": 0,
+      "checks": [
+        "PASS Android Keystore DEX and secure_link.gdc bundled",
+        "Verified using v1 scheme (JAR signing): false",
+        "Verified using v2 scheme (APK Signature Scheme v2): true",
+        "Verified using v3 scheme (APK Signature Scheme v3): true",
+        "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+        "Verified using v4 scheme (APK Signature Scheme v4): false",
+        "Signer #1 certificate SHA-256 digest: eb1602c2b1236c71efdce94d3b869b8bc0de6a6acff7bf5444fb244b8a2fc9b1",
+        "package: name='org.mountaintraveler.snowgarden.phase2.windows' versionCode='31' versionName='0.5.11' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+        "sdkVersion:'24'",
+        "targetSdkVersion:'35'",
+        "uses-permission: name='android.permission.INTERNET'",
+        "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+        "A: android:allowBackup(0x01010280)=(type 0x12)0x0"
+      ]
+    }
+  ]
+}

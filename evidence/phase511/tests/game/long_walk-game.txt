@@ -1,0 +1,33 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+VISIT storm t=6.8 hp=100 food=3 energy=60 xia=82
+
+VISIT wind t=16.3 hp=100 food=3 energy=30 xia=63
+
+VISIT pipe t=30.1 hp=87 food=3 energy=24 xia=44
+
+VISIT note t=54.1 hp=68 food=2 energy=49 xia=29
+
+VISIT frost t=65.8 hp=68 food=1 energy=28 xia=20
+
+TOUR {"before_reward":1,"below_dodge_seconds":2.36,"empty_seconds":0.0,"finish":true,"fireballs":10,"gathered":1,"last_site":"frost","lowest_energy":9,"lowest_hp":49,"meals_spent":3,"peak_food":3,"prepared":false,"seconds":101.4}
+
+VISIT storm t=6.8 hp=100 food=3 energy=60 xia=82
+
+VISIT cache t=14.1 hp=100 food=5 energy=25 xia=82
+
+VISIT wind t=16.1 hp=100 food=5 energy=35 xia=82
+
+VISIT pipe t=28.9 hp=87 food=5 energy=31 xia=82
+
+VISIT camp t=46.3 hp=68 food=5 energy=100 xia=55
+
+VISIT note t=52.9 hp=68 food=5 energy=49 xia=55
+
+VISIT frost t=64.5 hp=68 food=5 energy=28 xia=42
+
+TOUR {"before_reward":6,"below_dodge_seconds":0.0,"empty_seconds":0.0,"finish":true,"fireballs":9,"gathered":3,"last_site":"frost","lowest_energy":24,"lowest_hp":55,"meals_spent":0,"peak_food":6,"prepared":true,"seconds":99.4}
+
+PASS long route with supply stops

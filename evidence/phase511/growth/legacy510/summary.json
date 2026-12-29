@@ -1,0 +1,85 @@
+{
+ "hz": 10,
+ "seconds": 600,
+ "chunk": 600,
+ "mode": "headless offline, no player input",
+ "driver_sha256": "3e825b75d684351550472f3b8f99f342e76c7195c842fdf6ad55fa398164ba72",
+ "game_scripts_sha256": "d473af01bb611ece8698f9c3fbf759daeb74731785a381ce767f7f36db63eaa5",
+ "segments": [
+  {
+   "digest": "253bd51cb1dcf98c1b5736d7f698d98c19c1bfb2ecc7dbd915ab6e69345f969b",
+   "errors": [],
+   "from": 0,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "shi",
+      "mi"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "follow": "水道稳住，药圃得水（强度2／需1）",
+     "k": "dew",
+     "method": "pair",
+     "n": 1,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 271.999999999993,
+     "text": "白霜药圃 · 石遥、弥朔在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia",
+      "shi"
+     ],
+     "cause": "铁铺新收12块矿，矿车过林惊起回声",
+     "follow": "复核风眼，拦截飞刺（强度2／需2）",
+     "k": "echo",
+     "method": "pair",
+     "n": 2,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 504.000000000046,
+     "text": "倒响风脉 · 夏芒、石遥在蜜蜡巢合勘，风墙挡住飞刺",
+     "v": 0
+    }
+   ],
+   "manual_us": 11864,
+   "new_contracts": 22,
+   "seed": "575057505750575057505750",
+   "seq": 288,
+   "stationary_180s": [],
+   "to": 600,
+   "writes_bytes": 7279944,
+   "wall_s": 6.407
+  }
+ ],
+ "restarts": [
+  {
+   "changed": [],
+   "digest": "253bd51cb1dcf98c1b5736d7f698d98c19c1bfb2ecc7dbd915ab6e69345f969b",
+   "seconds": 600,
+   "seq": 288
+  }
+ ],
+ "warnings": [],
+ "elapsed_s": 7.327,
+ "last_read": {
+  "digest": "253bd51cb1dcf98c1b5736d7f698d98c19c1bfb2ecc7dbd915ab6e69345f969b",
+  "errors": [],
+  "from": 600,
+  "hz": 10,
+  "investigations": [],
+  "manual_us": 6318,
+  "new_contracts": 0,
+  "seed": "575057505750575057505750",
+  "seq": 289,
+  "stationary_180s": [],
+  "to": 600,
+  "writes_bytes": 0,
+  "wall_s": 0.919
+ }
+}

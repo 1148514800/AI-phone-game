@@ -1,0 +1,224 @@
+{
+  "seed": "575057505750575057505750",
+  "hz": 10,
+  "seconds": 1800,
+  "difference": [
+    "game/current_ui58.gd",
+    "game/field59.gd"
+  ],
+  "note": "Isolated offline first segment. The extra lines only enumerate cached game scripts after save and readback, immediately before exit.",
+  "runs": {
+    "3c8d944": {
+      "commit": "3c8d9448219af88f697523b258abe42d0737bb00",
+      "digest": "5da33c7a10c42336c0675945e232e2b661b85dfedcf72160a946ef238ecb7a86",
+      "seq": 814,
+      "errors": [],
+      "cached_files_sha256": "5ffa8a3faaa5bfa4e214a56ae662121cef4e037d43b8a55c2326bd91bca63a7c",
+      "game_scripts_sha256": "72bbdb06bcd5c6e129d20aeeb1f9a864a983871d6b9775c932f2364354531a92"
+    },
+    "7151a8f": {
+      "commit": "7151a8fac3877f27bdefd58dc3c7b8071ea56690",
+      "digest": "5da33c7a10c42336c0675945e232e2b661b85dfedcf72160a946ef238ecb7a86",
+      "seq": 814,
+      "errors": [],
+      "cached_files_sha256": "bb5d7ec201331981dbbb005aadd3041fa6f3bc2b35315e7a6f80bfe5d7d01654",
+      "game_scripts_sha256": "76648a033f290be22342ec82938a4d9c3e668c69d7dbe842e4b083e6baba049a"
+    },
+    "963872b": {
+      "commit": "963872bfc1c66a792c2960e299e8d3677a5ccfc7",
+      "digest": "5da33c7a10c42336c0675945e232e2b661b85dfedcf72160a946ef238ecb7a86",
+      "seq": 814,
+      "errors": [],
+      "cached_files_sha256": "bb5d7ec201331981dbbb005aadd3041fa6f3bc2b35315e7a6f80bfe5d7d01654",
+      "game_scripts_sha256": "3d107d63ea92c308b9f471ac97642320f21a67b8bcb00a12daba384c919dd4f7",
+      "changed_game_files_since_7151a8f": [
+        "game/hud.gd"
+      ]
+    }
+  },
+  "driver_sha256": "5e009dee8dae5d300c6d33535c47e9c2fb7c3c6b5ea60b4b32090c27c4dd59a4",
+  "probe_added_lines": "\tvar loaded=[]\n\tfor file in DirAccess.get_files_at(\"res://\"):\n\t\tif file.ends_with(\".gd\") and ResourceLoader.has_cached(\"res://\"+file): loaded.append(file)\n\tloaded.sort()\n\tprint(\"LOADED \",JSON.stringify(loaded))\n",
+  "cached_files": [
+    "agent53.gd",
+    "apprentice.gd",
+    "atlas.gd",
+    "band.gd",
+    "boss.gd",
+    "chapter.gd",
+    "chapter_ui.gd",
+    "coast.gd",
+    "combat.gd",
+    "council.gd",
+    "current_ui58.gd",
+    "currents58.gd",
+    "direct_prompt.gd",
+    "echo.gd",
+    "expedition.gd",
+    "expertise511.gd",
+    "facts58.gd",
+    "field59.gd",
+    "first_path.gd",
+    "goals54.gd",
+    "guild.gd",
+    "inquiry575.gd",
+    "intentions.gd",
+    "life41.gd",
+    "margins575.gd",
+    "memory575.gd",
+    "parley32.gd",
+    "party.gd",
+    "people.gd",
+    "purpose58.gd",
+    "reach.gd",
+    "reach_land.gd",
+    "registry.gd",
+    "relics56.gd",
+    "relief511.gd",
+    "road_call.gd",
+    "roaming.gd",
+    "scouting.gd",
+    "sea.gd",
+    "sea_book.gd",
+    "social55.gd",
+    "society.gd",
+    "study.gd",
+    "supply.gd",
+    "tales.gd",
+    "tidefolk.gd",
+    "travel.gd",
+    "valley.gd",
+    "vault.gd",
+    "vocation.gd",
+    "voice511.gd",
+    "waybook.gd",
+    "waystones.gd",
+    "world_actions.gd"
+  ],
+  "unmodified_world_a_first_segment_digest": "5da33c7a10c42336c0675945e232e2b661b85dfedcf72160a946ef238ecb7a86",
+  "full_8h_comparison": {
+    "first": "f4d43b738232f48f0828f7d4bd215b9e4d1980b2",
+    "retest": "3c8d9448219af88f697523b258abe42d0737bb00",
+    "worlds": {
+      "A": {
+        "prior_digests": [
+          "5da33c7a10c42336c0675945e232e2b661b85dfedcf72160a946ef238ecb7a86",
+          "4eec91979690016ffebcb33edc74de2abc6da3cb6d95f5e1ac764578508b3d09",
+          "cc79478c771e31b63b92edd0c8d36c56298d4e9157c9d158718e423a580c4a92",
+          "5ef8025294bbc6ed4a31d0189527adc6dc8f2a02e4242646eea4d96d243363a1",
+          "d769595fc30fbf89274f7461e48ea43ae547a485b2d12bc53fd1e3c22f11c9d8",
+          "a83fb4b7b05eb613192948676be128e59712087e0540d19ef028d9f4df4136ce",
+          "79a0ae44d3d3c44d73ddd6a47b4e20cdf5572b98a2dbe147ae08b265a645452d",
+          "5a83e694b2cac5174be205e1567f2719ce9b8803d72803728ca7edd21aa4f8a5",
+          "c8a6e6ea93cd24413ce7bc8c17ec612552d1c2c3042d9c3be789e85fa57101a2",
+          "e405113c05234fb3d819001ad4d1f6ee4e5d65b32f46e6df5816958bc4d27b28",
+          "0b6faafb81f116206e0a071cd428c8df996686fcaa4c029daf4f3d251053690d",
+          "244c9138276293e340f2d91805a7a40e4a8553b64e2927edf5691082aa2135ae",
+          "8a01125718895d4748721d588379ce05894fde6c402715285c2738af943a1350",
+          "1a1fe84b6a5ce24b83ba28a21c80fb3fc78396411b55ff44cb3d6b0699f799e5",
+          "efcb8faba4ffba12bd8cf798572954e6f80eca5375e39cbecf7864a6f568e151",
+          "dccbf994f106bc901c2eb52773716b32cbe0a61918f5703fe027153c1e2a4952"
+        ],
+        "all_16_matched": true,
+        "prior_scripts_sha256": "1fcf5a54182abaf26fd6e70589110c4e6b9b8a10dc33398adbc661954d71ed16",
+        "retested_scripts_sha256": "72bbdb06bcd5c6e129d20aeeb1f9a864a983871d6b9775c932f2364354531a92",
+        "samples_compared": 96,
+        "differing_sample_fields": [
+          "elapsed_ms",
+          "heap_bytes",
+          "tick",
+          "write_tick"
+        ]
+      },
+      "B": {
+        "prior_digests": [
+          "dd43fbb0e56f9c48a189c4494ac8b29bf7254d27c9ff81b8d7ec2c1a99eb3fca",
+          "b0f0f867320d1b7da2d62006723af9d4e1aa0ef5040b1f6b547e60679eb43e8d",
+          "3b769bf4214272e1402729f51a3338f598dfab7b138b9bf182d7b6fb9d3c9e8e",
+          "b0672c476519e4117e7149e275cbac9383003e466cf588f7973e10f9dd8192b6",
+          "a0d0e796224ec80e9b59a7fb5618b8c2c8cb0a0cdbe2d604c198e79b9c77ca6c",
+          "64e3915b2e6d9997e55a98ca6d2371f3fe589a1a9d5633b12afb4d568eba7f87",
+          "ef1fe46bb4994658402b9b20b5f99d220cdeeeaea93b12a8db0ba893066c801e",
+          "7e8050d5c0608bb247a2ef837df473088007e0b284054cdaaa03bf21c50633ee",
+          "7535f1e3033cc9a32cf5bda28f27678d23082e2abdc7d47bc73c28a7a4d86a54",
+          "f5527aada6580870408fee4c508e4fe16ec395f3f70d2a0c0bf08f625a293b63",
+          "beb5188c47cea7e42a28ea6acaf6fe3f62ec09736fb10419e6a9de3f8ce24d96",
+          "1affbcd6c1bfe9c2020f66efa5ca5e072bcac6c4def34c1963580a70c9c98d72",
+          "b88646f670055de63f255426e9131d481d5a6226d654a42d39c8f68ad16468c1",
+          "5a437d911d31de8d161d995af11b5d7c5f82d7cb00d8d93974f2bd93a935bdd8",
+          "7a73a40ef711e60d462e5b4ce7d5a0655fc10436f222db4552b6569eaaab0c1f",
+          "981b2dc5669d0448ceebc0403558731b6324cac1d14a03e6142f201ac018a32b"
+        ],
+        "all_16_matched": true,
+        "prior_scripts_sha256": "1fcf5a54182abaf26fd6e70589110c4e6b9b8a10dc33398adbc661954d71ed16",
+        "retested_scripts_sha256": "72bbdb06bcd5c6e129d20aeeb1f9a864a983871d6b9775c932f2364354531a92",
+        "samples_compared": 96,
+        "differing_sample_fields": [
+          "elapsed_ms",
+          "heap_bytes",
+          "tick",
+          "write_tick"
+        ]
+      },
+      "C": {
+        "prior_digests": [
+          "d6420f5c66e36aeae00b18d3e1172d466d4059960b7dadb44a28a6e6ebe09497",
+          "578b1204e6c624007730e0cb1e0340cef2a3e8b9941d51389fe0b6a5d40bd83b",
+          "5b0d8bd46980ea9f86210d78ead34112d424eb761f8bd03f2a347e7abdd3423f",
+          "a51ee55e761d1f0a3a922f4b85682d240e63a70b98601cba71c56352441dbb8c",
+          "bb46ff7ab21eb6bf4d15742769346fcfdfb39e30e946ad113209175b68373430",
+          "8007b730095c2aca0c69bb8ff8e5dedc6e362b564f0ce1bb363e886af707f348",
+          "85bd3e50271710c2ef5e789d7340aa75d92f4976d088f45c7570c2a070d4d30d",
+          "0538d35b4f04b93b75fda82d2a844f22c27f3bce4b830f45a64c52c5c308b090",
+          "183545984db899f7567b4ef62e4cdf2fbefddf6fe34c2e592d135fb020cf5726",
+          "b4cc8e7c6fbf42a59ed02d15d31b0370b75984ef0d55a5c326a791c3e8ea6b6c",
+          "2ac508988ad3487be19ce8314dcf46622b6300d2eb22bd491328ed57cbdf5685",
+          "8898293d14ef9ca3873ad5f05e0fbc535cf193afea8b44a23bfba71ee55344e0",
+          "5921c7080497552c9fb3f07f2b18b035f617f16b15f5400e7c7c1cb1afd00808",
+          "6200d0b04fbfb3fd50730838152169661c8d69634d2cf9d60d5ed15d3989f773",
+          "0b1a23f74c6a58194d0bb7cebb06e30bd18dfe2e93c0392411e46e315c479a6e",
+          "5934ec72737a02e0acaef42b1a850d26834ef05df6243a40afcd40081d1a7a1e"
+        ],
+        "all_16_matched": true,
+        "prior_scripts_sha256": "1fcf5a54182abaf26fd6e70589110c4e6b9b8a10dc33398adbc661954d71ed16",
+        "retested_scripts_sha256": "72bbdb06bcd5c6e129d20aeeb1f9a864a983871d6b9775c932f2364354531a92",
+        "samples_compared": 96,
+        "differing_sample_fields": [
+          "elapsed_ms",
+          "heap_bytes",
+          "tick",
+          "write_tick"
+        ]
+      }
+    }
+  },
+  "expertise_assertions": {
+    "3c8d944": {
+      "checks": 46,
+      "failures": [],
+      "normalized_transcript_sha256": "2534d5c2e37a2dd90f05c9369d2a6d3ddc73790f9638f5a613d13cfd986c09f2"
+    },
+    "7151a8f": {
+      "checks": 46,
+      "failures": [],
+      "normalized_transcript_sha256": "2534d5c2e37a2dd90f05c9369d2a6d3ddc73790f9638f5a613d13cfd986c09f2"
+    },
+    "963872b": {
+      "checks": 46,
+      "failures": [],
+      "normalized_transcript_sha256": "2534d5c2e37a2dd90f05c9369d2a6d3ddc73790f9638f5a613d13cfd986c09f2"
+    },
+    "f21c5f5": {
+      "checks": 46,
+      "failures": [],
+      "normalized_transcript_sha256": "2534d5c2e37a2dd90f05c9369d2a6d3ddc73790f9638f5a613d13cfd986c09f2"
+    }
+  },
+  "hud_only_change": {
+    "from": "963872b",
+    "to": "f21c5f5959d15add08e37f60533a124cd6c0cf1a",
+    "all_54_previous_dependencies_byte_identical": true,
+    "new_8h": false,
+    "new_1800s": false,
+    "hud_checks": "hud_fit511.json"
+  }
+}

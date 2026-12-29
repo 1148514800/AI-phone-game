@@ -1,0 +1,21 @@
+{
+  "agency511": "AGENCY511 tests=38 failed=0 provider=none",
+  "ai573": "AI573 checks=26 failures=0",
+  "atlas_test": "PASS Atlas navigation 20 passed 0 failed, graphics=false",
+  "branches58": "SUMMARY {\"checks\":1067,\"cold_reads\":79,\"copies\":61,\"decisions\":\"synthetic options + engine\",\"failed\":0,\"provider\":\"none\"}",
+  "direct572": "DIRECT572 checks=39 failures=0",
+  "direct_prompt_test": "direct_prompt_test checks=78 failures=0",
+  "echo41_test": "PASS echo41 checks=56 failed=0",
+  "expertise511": "RESULT {\"checks\":46,\"failures\":[]}",
+  "facts58": "FACTS58 checks=104 failures=0 provider_calls=0",
+  "field59_test": "RESULT 116 failed=0",
+  "first42_test": "FIRST42 failures=0",
+  "followup510": "FOLLOWUP failures=0",
+  "inquiry575_test": "INQUIRY575 failures=0",
+  "migrate591": "failures=0",
+  "peer58": "SUMMARY {\"checks\":69,\"failures\":0,\"phase\":\"after\",\"provider_calls\":0,\"source_sha256\":\"de1df50b8aff573cbd8a00878f161608076fa275c7889231335c9be9b95169de\"}",
+  "phase510": "RESULT 55 failed=0",
+  "relief511_test": "SUMMARY {\"arms\":[\"offline\",\"synthetic choice pair\",\"synthetic choice trace\"],\"checks\":374,\"cold_reads\":18,\"copies\":13,\"failed\":0,\"provider\":\"none\",\"puzzles\":24}",
+  "relief511_tips": "SUMMARY {\"checks\":179,\"failed\":0,\"test\":\"headless draw commands and isolated action fixtures\"}",
+  "branches58_recovery": "RECOVERY after checks=420 errors=0"
+}

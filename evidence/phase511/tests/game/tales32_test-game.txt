@@ -1,0 +1,115 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+
+
+PASS Autonomous fair trade during a different journey
+
+PASS Unsent solo messages cannot cross a new team agreement
+
+PASS A bystander does not earn a share
+
+PASS Repair during an expedition stays effective
+
+PASS Declining keeps the band independent
+
+PASS Winning before another band creates competition
+
+TRACE 71 t=1 open 山道运粮  []
+
+TRACE 71 t=5 reply 山道运粮 teach_gale []
+
+TRACE 71 t=9 prep 山道运粮  ["wu", "tao"]
+
+TRACE 71 t=21 out 山道运粮  ["wu", "tao"]
+
+TRACE 71 t=40 return 山道运粮  ["wu", "tao"]
+
+PASS Save before settlement
+
+PASS No player action required, return and disband after reload
+
+RESULT 71 { "serial": 1, "title": "山道运粮", "lead": "wu", "at": 58.5599999999989, "result": "火塘补满，陶茵得两份行粮", "hits": { "wu": 4, "tao": 3 }, "awards": { "wu": 3, "tao": 3 }, "kills": { "wu": 1, "tao": 1 }, "split": "equal" } { "tao_wu": { "shared": 1, "mentor": ["gale"], "deals": 0, "rival": 0 }, "wu_tao": { "shared": 1, "mentor": [], "deals": 0, "rival": 0 } }
+
+PASS Two autonomous speakers, preparation, journey and settlement
+
+PASS Multiple combatants, one finite purse
+
+PASS Shared history and player funds separate
+
+PASS Teacher and spell remembered
+
+PASS Autonomous student uses new wind spell in combat
+
+PASS Stores replenished
+
+PASS No duplicate claim
+
+PASS Material outcomes and relationships persisted
+
+PASS Changed demand produces a different next commission
+
+TRACE 72 t=1 open 西桥护药  []
+
+TRACE 72 t=5 reply 西桥护药 teach_gale []
+
+TRACE 72 t=9 prep 西桥护药  ["wu", "tao"]
+
+TRACE 72 t=21 out 西桥护药  ["wu", "tao"]
+
+TRACE 72 t=36 return 西桥护药  ["wu", "tao"]
+
+PASS Save before settlement
+
+PASS No player action required, return and disband after reload
+
+RESULT 72 { "serial": 1, "title": "西桥护药", "lead": "wu", "at": 48.5199999999991, "result": "驿站添两份药，药圃恢复", "hits": { "wu": 4, "tao": 3 }, "awards": { "wu": 3, "tao": 3 }, "kills": { "wu": 2 }, "split": "equal" } { "tao_wu": { "shared": 1, "mentor": ["gale"], "deals": 0, "rival": 0 }, "wu_tao": { "shared": 1, "mentor": [], "deals": 0, "rival": 0 } }
+
+PASS Two autonomous speakers, preparation, journey and settlement
+
+PASS Multiple combatants, one finite purse
+
+PASS Shared history and player funds separate
+
+PASS Teacher and spell remembered
+
+PASS Autonomous student uses new wind spell in combat
+
+PASS Medicine replenished
+
+PASS No duplicate claim
+
+PASS Material outcomes and relationships persisted
+
+PASS Changed demand produces a different next commission
+
+PASS Different world histories
+
+PASS Make proposal
+
+PASS Last kill invalidates pending proposal and recruitment
+
+PASS No late side effects
+
+PASS Independent response pays once, without the team
+
+PASS Player recruits two allies
+
+PASS No second membership or pact
+
+PASS Orphaned event targets cannot be mistaken for a legacy save
+
+PASS Duplicate actor rejected
+
+PASS Zero-hit outsider rejected
+
+PASS Failed enlistment rolls back
+
+PASS Can leave on return
+
+PASS Contribution survives departure without instant payout
+
+PASS No last-hit theft by abandoning the party
+
+PASS Migrate a pre-team save without posting rewards
+
+PASS tales32 checks=43 failed=0

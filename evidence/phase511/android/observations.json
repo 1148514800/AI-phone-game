@@ -1,0 +1,275 @@
+{
+  "source": "f21c5f5959d15add08e37f60533a124cd6c0cf1a",
+  "backend": "Private Android 7 API 24 x86_64, software GPU, no proxy, emulator only",
+  "before": "c5f11f0 rebuilt as personal.windows, separate Windows key",
+  "rebuild510": "94250c574b2cc39e38f5c771fbbc4465bb43e793ee613bfaaac5e7019e3a91b0",
+  "snapshots": [
+    {
+      "name": "legacypause.png",
+      "at": "2026-12-29T18:11:31+08:00",
+      "source": "3653220941564d52c027224849c0bfe757199db0f22a02e204fd4453674144c5",
+      "png": "e4db0cd9d45ca30b55083c3e20d88d36ee68c122b11fc03d55baa26cd7f34f15"
+    },
+    {
+      "name": "updated.png",
+      "at": "2026-12-29T18:18:16+08:00",
+      "source": "65569852b0a9ef2c367615b09cc9d64a844a504d51ed97df7f6107087918a0cd",
+      "png": "a64b34f50b1e6e38873a3b96849aea92a447d77a3679007b313dbf22c2e3ae17"
+    },
+    {
+      "name": "Standalone.png",
+      "at": "2026-12-29T18:26:56+08:00",
+      "source": "65569852b0a9ef2c367615b09cc9d64a844a504d51ed97df7f6107087918a0cd",
+      "png": "a64b34f50b1e6e38873a3b96849aea92a447d77a3679007b313dbf22c2e3ae17"
+    },
+    {
+      "name": "connection.png",
+      "at": "2026-12-29T18:33:19+08:00",
+      "source": "41a4f059bc98ec4e9b6c654c1fc9013aefb7022a115eb04033134d41ee274ee4",
+      "png": "35d112106f973fce34517cb2c150a263754db6ec53de9ceb78a09ab5cc113f24"
+    },
+    {
+      "name": "current.png",
+      "at": "2026-12-29T18:52:51+08:00",
+      "source": "5a60acabe3168ce0a525edcddb0f4361fbde67994b247bb95e0e9a6376be7df7",
+      "png": "4ac94b46b0a70876208a9148cd4abd8cd0a145965e211941b2a6c977583ddc43"
+    },
+    {
+      "name": "wake.png",
+      "at": "2026-12-29T18:55:42+08:00",
+      "source": "76832ba47fe0e5ef9f759afee8c53e318c1ae420aac1abb9191a9ab38265b7c9",
+      "png": "35f582df12488f103c60b50ddd9046b4047159e9bf2fc79b601241709162a380"
+    },
+    {
+      "name": "finalconnect.png",
+      "at": "2026-12-29T19:00:16+08:00",
+      "source": "5d4b11f3fb6f4e915f24c5a7a5068adc6548c064bb545c404bc8f885928ce3e2",
+      "png": "bb5986b2b8d56fea9d34b80d2d1eed23645c4abb404e955b89cfbb2e192776a8"
+    },
+    {
+      "name": "go.png",
+      "at": "2026-12-29T19:01:31+08:00",
+      "source": "c6dc1933f6fcba7fe7db1357b1f3288b346942b9d838995649b6104c109fed15",
+      "png": "991b7b7ddac4c95c448f5991b496513b2aecaf6436a7a1c9832069da42257db3"
+    },
+    {
+      "name": "guild.png",
+      "at": "2026-12-29T19:01:41+08:00",
+      "source": "18f913e1602fc0d52ad48459ac8ae9bf69b26449fa354f2478c9d4f576473a4f",
+      "png": "dddf1ffc7f27068272d3aab5392e56c5b63f45497c9c2adf5cb2e651e7db2ae7"
+    },
+    {
+      "name": "xia.png",
+      "at": "2026-12-29T19:03:01+08:00",
+      "source": "80ad235dc628b8ca1ec91fc75c5a4b3b1c49a5574e2b7992020dab3ec15bf0bb",
+      "png": "70aa5d91cf3e89b7f742579fe633ab9d8ac105d694c3187a172c1386f0b1fd9a"
+    },
+    {
+      "name": "thread.png",
+      "at": "2026-12-29T19:03:12+08:00",
+      "source": "3c5934bd125099f88d893869bd055349c4396c7a50a4bc844045028422bd9faa",
+      "png": "fa19d95d1b242ea4c82bc6cfa7a0cd70243f17acf7eb1732f2ca9c3a635585b8"
+    },
+    {
+      "name": "bill.png",
+      "at": "2026-12-29T19:04:30+08:00",
+      "source": "133c0b3b16969a71eb21dd788dc1805918ba2e65b1a8874fba25727e841ee67e",
+      "png": "8011d6905a9aeded91cfebbf8c9c00b0a6278b674b71e9c0152668eba68944c4"
+    },
+    {
+      "name": "lacknet.png",
+      "at": "2026-12-29T19:06:12+08:00",
+      "source": "a24b27ddb6836c1cb7a5addff00016468b5af86015ce80bf9ad7d84bbebcc6bc",
+      "png": "efbdc9dcf63e2b23c8d4091a42f647a2a26da204fe770e9e00c9bf27ff55b203"
+    },
+    {
+      "name": "nowifi.png",
+      "at": "2026-12-29T19:10:02+08:00",
+      "source": "f9c4fe53aaa01c82bf7dec6aa7919104ef5c828b5e1658d0b72909cbf9dd62e7",
+      "png": "46b775f70c4381742c58b074f3ee747a0d416de3bc28f9589956453f6cf13245"
+    },
+    {
+      "name": "disconnected.png",
+      "at": "2026-12-29T19:11:07+08:00",
+      "source": "198fe61ea283f620ac4e0a0cf2d3b89ad54cda62a86d24b5171dea119285cafa",
+      "png": "d42d20c1e78013142f1e2ff6e4b53a6128a71e2e3307d659aa067690c13f7381"
+    },
+    {
+      "name": "backonline.png",
+      "at": "2026-12-29T19:13:43+08:00",
+      "source": "47653c0dd196587e112a14149c80a044da7b4d8ed101da5d641f15b184085fdb",
+      "png": "0dc978873d3ccbda55bdea7fca9c5fbde2314320c278d5102d324bc15fdd7417"
+    },
+    {
+      "name": "coldboot.png",
+      "at": "2026-12-29T19:23:34+08:00",
+      "source": "afca173c146ab0d0efeac353f9313c755c84df6022ffd6d7d1e9ba3cc4639b29",
+      "png": "775e7c03e86c34ea1d15cac84aa2b4fd50a63494acb9a738e721591fea3e3da2"
+    },
+    {
+      "name": "restoretls.png",
+      "at": "2026-12-29T19:25:37+08:00",
+      "source": "e15c201650bda536d24481e3a9e38e5485052152515a691313f06c21dbe2b251",
+      "png": "c07472210d1b1122a9cd5efd6b6e3e5e7da1722b0e1a91730aa835545c5e12b0"
+    },
+    {
+      "name": "picker.png",
+      "at": "2026-12-29T19:26:30+08:00",
+      "source": "952b67ce3417ed61ad02428a00607c0fc69ab4a6bfc1219c9cf5c711329c009b",
+      "png": "6da320154156492fed0c56f79bf57c2b69e0955e3d86f351ba476f9ba18da5fb"
+    },
+    {
+      "name": "lastmeter.png",
+      "at": "2026-12-29T19:27:43+08:00",
+      "source": "3f34b17a157d3fd981904c4954860605fe9b3c9056ea491b7659104d60678144",
+      "png": "bd5f982d7bbe9d1d68e708661735ab4214a20698fe98049672093d33866b9ea7"
+    },
+    {
+      "name": "miask.png",
+      "at": "2026-12-29T19:28:38+08:00",
+      "source": "8e47a0e7becf8570d7be5aa2353637213ca6ba0eca68f11221624c56d82fca31",
+      "png": "97e145cea2555593c8f3537a2369755539cd340cf2cbe19fd3cf1051c1a0ea25"
+    },
+    {
+      "name": "mihistory.png",
+      "at": "2026-12-29T19:29:38+08:00",
+      "source": "254654249d77e344ad0a51d0c419c81cf7d20fcafbe80ee3dacd2466f95933ca",
+      "png": "930823f3ef5b476e2334d926c6ef8c23c7ebf8f0802cbcd5a45ba754a86d077d"
+    },
+    {
+      "name": "mibill.png",
+      "at": "2026-12-29T19:30:07+08:00",
+      "source": "90426e8b95f4249fb62ed14068dfdb7aef9cdf54f74818ca4357772f9c8ec076",
+      "png": "5a0afe24f91fdbfa5eb3cb51e44f3839af7d49508c5f5905bac9dc8b42399a08"
+    },
+    {
+      "name": "automatic.png",
+      "at": "2026-12-29T19:31:39+08:00",
+      "source": "95b74edff73f8cac31e7c2cb5ebfc7c2539fd52cfb985adb5a7258e8d54b9325",
+      "png": "26e84e93278068317f74b2b2ea504c8e8757540c5b5dfeaf805a2a9aad68fedb"
+    },
+    {
+      "name": "removed.png",
+      "at": "2026-12-29T19:33:12+08:00",
+      "source": "02f7b6a8ea15c0a48f327e76b73fc1924606c67db319386f180da7bb86fde840",
+      "png": "588d883d0cab168449f4842692e4d7c38ab3b0d7f149af1728ce4c8b538711e3"
+    },
+    {
+      "name": "ShipRegular.png",
+      "at": "2026-12-29T19:35:38+08:00",
+      "source": "d6dca7a87962095b066bca3cb506b5a59aac73682b49d2642686b9d44a3ba983",
+      "png": "28e24afb786b46bd8c23152c79d86c9167f5dcbc05f82f9793a9619650b8f0a8"
+    },
+    {
+      "name": "regularintro.png",
+      "at": "2026-12-29T19:36:10+08:00",
+      "source": "c2f411f3ec7fc43e36467fb26fc6b202d7105218df8dbea617f392c56aab3b32",
+      "png": "07e497c0bab6aea2482581e3332ca60617c29e07638ceb0214f3cc6bc1a5b7ff"
+    },
+    {
+      "name": "regularresume.png",
+      "at": "2026-12-29T19:36:37+08:00",
+      "source": "9e48a020180457b182603ec57707345955b26314b2451f699324829f69ad4727",
+      "png": "b7978ed634c11bba70aaa3a20c387769b4482597ebff26a6f077f3d3fc342d0a"
+    }
+  ],
+  "devices": [
+    {
+      "package": "org.mountaintraveler.snowgarden.personal.windows",
+      "rows": [
+        "primaryCpuAbi=x86_64",
+        "versionCode=31 minSdk=24 targetSdk=35",
+        "versionName=0.5.11",
+        "firstInstallTime=2026-12-29 10:09:11",
+        "lastUpdateTime=2026-12-29 10:43:04"
+      ],
+      "installed_apk_sha256": "7e1d1696b86a15904cf3dcba5c738e3de83c11c707ea55ab67cec82aa19014f6"
+    },
+    {
+      "package": "org.mountaintraveler.snowgarden.phase2.windows",
+      "rows": [
+        "primaryCpuAbi=x86_64",
+        "versionCode=31 minSdk=24 targetSdk=35",
+        "versionName=0.5.11",
+        "firstInstallTime=2026-12-29 11:34:09",
+        "lastUpdateTime=2026-12-29 11:34:09"
+      ],
+      "installed_apk_sha256": "77e4d29ac519e75432c98c5cb18a77a48670b83a004a76a4161332b8462a65ab"
+    }
+  ],
+  "network": {
+    "flightOn": "Active default network: none",
+    "flightOff": "Active default network: 105",
+    "control": "mobile disabled; WiFi network 100 remained connected",
+    "coldDNS_ms": [
+      10333,
+      10063,
+      10300
+    ],
+    "paidProbeTimeout_ms": 9000,
+    "TLS_check_billable": false
+  },
+  "reading_units": "cumulative calls, cumulative estimated micro-USD, accepted, requests (last two reset on connection changes); blank before connection",
+  "meter": {
+    "connection": [
+      1,
+      901
+    ],
+    "finalconnect": [
+      2,
+      966,
+      0,
+      0
+    ],
+    "bill": [
+      5,
+      4211,
+      2,
+      3
+    ],
+    "disconnected": [
+      5,
+      4211,
+      0,
+      0
+    ],
+    "backonline": [
+      5,
+      4211,
+      0,
+      0
+    ],
+    "coldboot": [
+      5,
+      4211
+    ],
+    "restoretls": [
+      5,
+      4211,
+      0,
+      0
+    ],
+    "lastmeter": [
+      6,
+      5672,
+      0,
+      1
+    ],
+    "mibill": [
+      7,
+      7172,
+      1,
+      2
+    ],
+    "automatic": [
+      7,
+      7172,
+      0,
+      0
+    ],
+    "removed": [
+      7,
+      7172
+    ]
+  }
+}

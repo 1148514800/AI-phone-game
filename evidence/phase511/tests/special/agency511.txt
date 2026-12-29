@@ -1,0 +1,41 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS context shi
+PASS no private itinerary shi
+PASS context mi
+PASS no private itinerary mi
+PASS context wu
+PASS no private itinerary wu
+PASS context xia
+PASS no private itinerary xia
+PASS context tao
+PASS no private itinerary tao
+PASS context xiu
+PASS no private itinerary xiu
+PASS context lian
+PASS no private itinerary lian
+PASS context yan
+PASS no private itinerary yan
+PASS context wan
+PASS no private itinerary wan
+PASS can disagree
+PASS no false promise 我这就来！
+PASS no false promise 先不去，答应给你两份。
+PASS no false promise 不想拖，我已经到了
+PASS no false promise 我不去，但我负责扛。
+PASS no false promise 我不去，成交
+PASS synthetic refusal
+PASS words bound to decision
+PASS no meeting while blocked
+PASS dissent persists
+PASS local failure has no special paid lane
+PASS unresolved cloud goal
+PASS same receipt not repeated
+PASS new failure eligible
+PASS no accelerated transport retry
+PASS fresh refusal eligible under shared cap
+PASS no retry
+PASS global limit respected
+PASS nonbinding motive and authoritative terms
+PASS no invented price
+AGENCY511 tests=38 failed=0 provider=none

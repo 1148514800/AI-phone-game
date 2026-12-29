@@ -1,0 +1,47 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS invitation for refusal test
+PASS decline leaves investigator free to continue
+PASS remember declined lead across reload
+PASS cannot turn investigation into paid contract
+region mi ["seek_rill", "invite_seek_rill", "seek_chime", "invite_seek_chime", "forage", "garden"]
+PASS alternate investigation chime
+region mi [] 1 field56 { "chime": 2 }
+PASS complete and persist chime
+region xiu ["seek_foam", "forage", "survey"]
+PASS alternate investigation foam
+region xiu [] 1 field56 { "foam": 2 }
+PASS complete and persist foam
+PASS eligible reply through mock envelope
+PASS reject unobserved success
+PASS reject inconsistent destination
+PASS request becomes stale when supplies change
+PASS new discovery invalidates outgoing speculation
+PASS joined fixture
+PASS current party may continue instead
+PASS invitation from current companion
+PASS no forced route
+PASS no duplicate
+PASS respect decision to stay the course
+PASS route available
+PASS no profit from a failed trip, choose another lead
+PASS independent investigation invitation
+PASS meeting before provisions, supplies and research
+PASS accept only at physical meeting
+invitation travel [] 0 { &"ask575": 310, "cast_quake": 0, "joint_rill": 0, "return_rill": 1 } (34.25169, 120.6553) (35.31223, 120.8454)
+PASS follow investigator, observe second mark, escort back
+PASS one return after reload
+priority=5.5 options=["seek_rill", "invite_seek_rill", "seek_chime", "invite_seek_chime", "forage", "survey"]
+PASS can investigate without hero
+PASS no duplicate after send
+PASS adopt offered route
+["seek_rill", "trace_rill", "sleep"]
+PASS reject cross-site job
+road 125.1 (35.76312, 120.7631) ["seek_rill", "trace_rill", "sleep"] route
+road 146.799999999999 (53.58353, 91.08833) ["trace_rill", "sleep"] field56
+PASS checkpoint first mark
+road 153.799999999998 (33.45116, 90.09799) ["sleep"] field56
+road 167.899999999998 (35.12189, 120.4405) [] ship
+PASS two physical contacts and rest
+PASS player's puzzle still available
+INQUIRY575 failures=0

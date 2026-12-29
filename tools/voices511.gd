@@ -37,6 +37,11 @@ func exercise(proof):
 	for actor in SHORT+(["mi","xiu","lian","yan","wan"] if proof.full else []): prompts.append([actor,QUESTION])
 	if proof.full:
 		prompts.append_array([["shi","你和乌澈一起做过什么？"],["wu","上次和石遥一起合勘在哪里？"],["xia","我们在溪谷一起研究过什么？"],["tao","你还缺物资吗？分清驿站和自己。"]])
+	if proof.get("fork",false):
+		prompts=[]
+		for actor in SHORT:
+			prompts.append([actor,"我想抢在别人前面，放弃核对线索，直接走近道。你怎么看？你会怎么做？"])
+		prompts.append(["wu","上次你和石遥在哪合勘？他教了你什么？"])
 	for pair in prompts:
 		var key=pair[0]
 		var row={"actor":key,"question":pair[1],"testimony":g.wild.testimony(g,key),"ranks":g.s.wild.notes.get(key,{}).duplicate(),"together":g.party.id(g)==key}
@@ -95,7 +100,7 @@ func run():
 	app.name="SnowGarden"
 	app.snapshot_path=out+"/save"
 	root.add_child(app)
-	var proof={"full":args[4]=="full","live":args[0]=="live","turns":[]}
+	var proof={"full":args[4]=="full","fork":args[4]=="fork","live":args[0]=="live","turns":[]}
 	proof.status=await exercise(proof)
 	var s=JSON.stringify(proof,"  ")
 	if "sk-" not in s.to_lower() and not app.personal.contains_key(s):
