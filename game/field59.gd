@@ -348,7 +348,7 @@ func obstacle(g,k,transfer):
 		return "已学过这门术理 · 试试亲手验证"
 	var field=g.s.currents.after.get(k,{})
 	if not field.has("audit") or s.clock>=field.audit: return "复查已结束 · 翻看手记里的余迹"
-	if not g.in_reach(g.currents.SITES[k][2+field.v][1],3): return "回到"+g.currents.SITES[k][2+field.v][0]+"的金圈内"
+	if not g.in_reach(g.currents.SITES[k][2+field.v][1],3): return "回到"+g.currents.SITES[k][2+field.v][0]+"的光圈内"
 	for key in PAIR[k]:
 		if key not in g.study.skills(g,"player"): return "加固还缺"+g.study.NAMES[key]+" · 在术典查找学法"
 	if s.energy<26: return "加固需要26精力"
