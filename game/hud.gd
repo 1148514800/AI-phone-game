@@ -667,7 +667,7 @@ func dialog():
 	for i in actions.size():
 		var cols=mini(per_row,actions.size()-int(i/per_row)*per_row)
 		var width=790.0/cols
-		button(origin+Vector2(40+width*(0.5+i%per_row),height-67-(rows-1-int(i/per_row))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
+		button(origin+Vector2(40+width*(0.5+i%per_row),height-67-(rows-1-int(i/per_row))*79),width-(8 if cols==4 else 12),actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
 	if id.begins_with("post_"): return g.currents.road.page(g,id.trim_prefix("post_"))
