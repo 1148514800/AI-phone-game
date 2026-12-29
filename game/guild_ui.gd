@@ -251,7 +251,7 @@ func panel(ui):
 	elif not s.done.has("quest_map") and s.garden.mode=="": label="陶茵想知道断水原因"
 	ui.text(o+Vector2(43,438),"驿站药草  %d 份     ·     %s"%[m.herbs,label],23,ui.GOLD,false,false,453)
 	var seed="首枚霜籽还在屋顶" if m.owner=="" else "首发现归"+b.tag(m.owner)
-	ui.text(o+Vector2(43,478),seed+"    ·    委托已完成 %d 份"%m.orders,19,ui.PALE,false,false,453)
+	ui.text(o+Vector2(43,478),seed+"    ·    委托板交单 %d 份"%m.orders,19,ui.PALE,false,false,453)
 	ui.button(o+Vector2(171,544),267,"委托板","quests",true)
 	ui.button(o+Vector2(458,544),264,"伙伴连接","direct")
 	if m.team!="": ui.button(o+Vector2(764,544),306,"离开"+b.tag(m.team)+"的队伍","separate")

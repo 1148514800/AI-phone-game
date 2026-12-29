@@ -170,6 +170,7 @@ func research(g,id,k,rank):
 	if book.get(k,0)>=rank: return
 	book[k]=rank
 	w.notes[id]=book
+	g.currents.road.record(g,id,"scout")
 	var t=w.trails[k]
 	var msg=g.guild.tag(id)+("发现了"+SITE[k][0] if rank==1 else "核实了"+SITE[k][1]+"的线索")
 	g.guild.remember(g,id,"field56",msg)

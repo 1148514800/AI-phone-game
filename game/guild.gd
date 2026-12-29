@@ -575,6 +575,7 @@ func run_job(g,id,dt):
 		g.supply.consume_herbs(g,2,"mixed")
 		market.medicine+=2
 		f.xp+=1
+		g.currents.road.record(g,id,"aid")
 		remember(g,id,"remedy","把两株药草制成了两份疗伤药")
 	elif job=="sleep":
 		if f.mission in Inquiry.TRIPS:
@@ -727,6 +728,9 @@ func battle(g,id,dt):
 		if mob.hp<=0: continue
 		var d=mob.pos.distance_to(a.pos)
 		if d>=radius or mob.get("elite",false) or (not team and (mob.has("wild") or mob.get("starter",false) or mob.id in ["spectrum","nightglass"])) or mob.id=="briar": continue
+		# During the first lesson let the traveller read a full wind-up.
+		# As soon as either side lands a blow or a rush starts, resume assistance.
+		if mob.get("starter",false) and preload("res://first_path.gd").active(g) and mob.hp==mob.max_hp and mob.rush<=0 and mob.get("volley",0)<=int(mob.warn>0): continue
 		var threat=team and mob.pos.distance_to(s.p.pos)<3.2 and g.clear(s.p.pos,mob.pos)
 		var task=band_member and mob.id in s.saga.event.foes
 		var priority=d-(2.2 if threat else 0.0)-(0.7 if team and mob.warn>0 else 0.0)-(1.5 if task else 0.0)

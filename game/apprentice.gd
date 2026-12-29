@@ -263,6 +263,11 @@ func cast(g,id,m):
 		if skill==f.get("focus_skill",""): score+=40
 		if skill!=t.START[id]: score+=8
 		if t.advanced(g,id,skill): score+=4
+		var style=g.currents.road.style(s,id)
+		if style=="weave" and skill in ["fire","gale","bolt"]: score+=6
+		if style=="aid" and skill=="spike" and m.warn>0: score+=22
+		if style=="guard" and dist<3 and skill=="quake": score+=15
+		if skill=="gale" and m.get("breed","")=="moth" and m.warn>0: score+=28
 		if skill=="bolt" and m.wet>0: score+=25
 		if skill=="gale" and (m.frozen>0 or m.get("burn",0)>0): score+=25
 		if skill=="spike" and m.warn>0: score+=18

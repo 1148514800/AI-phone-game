@@ -265,7 +265,7 @@ func _draw():
 				text(center+Vector2(0,100),game.opening.greeting,20,JADE,true,true,530)
 	else: dialog()
 	if g.vault.failed and lesson: text(Vector2(center.x,242),"未能保存，请检查存储空间",20,GOLD,true,true)
-	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["pause","desk","invite","exchange"] or game.page.begins_with("way_") or game.page.begins_with("study_") or game.page.begins_with("folk_")):
+	if game.remaining>0 and (game.page=="" or g.vault.failed or game.page in ["pause","desk","invite","exchange","research59"] or game.page.begins_with("way_") or game.page.begins_with("study_") or game.page.begins_with("folk_")):
 		var width=minf(size.x-60,minf(820,maxf(300,font.get_string_size(game.message,0,-1,22).x+64)))
 		var z=Vector2(center.x,134) if game.page=="" else Vector2(center.x,39)
 		if game.page=="" and lesson:
@@ -301,7 +301,10 @@ func guidance():
 	if mode=="east": return g.reach.hint(g)
 	if s.market.team!="" and g.guild.actor(s,s.market.team).hp<=0: return "靠近"+g.guild.tag(s.market.team)+"救援，或在手记中撤回"
 	if mode=="team": return "跟上队友，协助清敌，回到柜台领口粮" if s.folk[s.market.team].jobs else "同行中 · 可在行旅图选择目的地"
-	if mode=="person": return "靠近后互动，查看对方的行程"
+	if mode=="person":
+		var who=s.market.track
+		if g.in_reach(g.guild.actor(s,who).pos,2.4): return "已到身旁 · 点金色按钮交谈"
+		return g.guild.tag(who)+" · "+g.guild.state(g,who)
 	if mode=="quest": return "公会委托 · "+g.target()[0]
 	if not s.joined and s.market.team=="" and g.council.blocked(g,"xia"): return "夏芒要歇一会儿，你可以先去北门"
 	if not s.joined and s.market.team=="" and not g.near(s.x.pos,9) and p.y>115: return "夏芒已动身，点公会可追踪或旁观"
@@ -329,7 +332,11 @@ func route(goal):
 		route_cache=game.atlas.path
 		route_distance=game.atlas.last_walk
 	if route_cache.size()>=4 and p.distance_to(goal)>4:
-		return Vector2(route_cache[mini(5,route_cache.size()-1)])
+		# Do not aim through a hedge around a blind bend.
+		for i in range(mini(5,route_cache.size()-1),0,-1):
+			var next=Vector2(route_cache[i])
+			if g.clear(p,next) and p.distance_to(next)>.5: return next
+		return Vector2(route_cache[1])
 	return goal
 
 func spell_key(at,id):
@@ -416,6 +423,15 @@ func overlay():
 	hits.append([Rect2(top-Vector2(202,38),Vector2(404,78)),"map"])
 	if game.remaining<=0 and g.combat.boss.nearby(g)==null and not g.radio.active(g):
 		var hint=guidance()
+		if not game.opening.focus(g):
+			var enemy=g.enemy(p,7)
+			if enemy!=null and enemy.warn>0:
+				if enemy.get("breed","")=="moth": hint="展翅蓄势 · 侧移出扇面，或用风刃折翼" if "gale" in s.skills else "展翅蓄势 · 横移到扇面外"
+				elif not enemy.thorn: hint="侧闪引它撞壁，趁眩晕追击"
+			elif enemy==null:
+				for key in g.currents.road.POST:
+					var d=p.distance_to(g.currents.road.POST[key])
+					if d<6 and d>2.2 and key not in s.currents.stones: hint="路旁有三簇微光，近看像是刻痕"
 		if time<g.wild.until and not g.radio.active(g): hint=g.wild.line
 		for boss in s.monsters:
 			if boss.hp>0 and boss.get("shell57",0)>0 and g.near(boss.pos,10):
@@ -523,8 +539,8 @@ func interactions(a):
 		text(center+Vector2(0,118),"泄压剩余 %d 秒   ·   去水尺取样"%ceili(s.vent_time),23,PAPER,true,true)
 	elif g.near(Valley.POINTS.vent[0],3.5) and not s.sample:
 		text(center+Vector2(0,118),"泄压槽   ·   引水后霜结",22,PAPER,true,true)
-	if ford>=0:
-		var hint="点水滴，再点雪花过河" if not s.trough.has(ford) else "再点雪花，冰桥就通了"
+	if ford>=0 and (not lesson or s.ice.has(ford)):
+		var hint="先引水，再霜结过河" if not s.trough.has(ford) else "再点雪花，冰桥就通了"
 		if s.trough.has(ford) and s.p.cast>0: hint="金圈消失再点雪花"
 		if s.ice.has(ford): hint="融化还剩 %d 秒"%ceili(s.ice[ford])
 		var hint_at=center+Vector2(0,147)
@@ -546,7 +562,7 @@ func title_screen():
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
-	text(Vector2(size.x-safe-61,size.y-32),"v 5.9.1",18,PAPER,true,true)
+	text(Vector2(size.x-safe-61,size.y-32),"v 5.10",18,PAPER,true,true)
 	button(at+Vector2(0,151),362,"初次启程  ·  第一封信","intro",true,72)
 	button(at+Vector2(-95,235),174,"跳过引导","begin",false,63)
 	button(at+Vector2(95,235),174,"东行灯河镇","begin_east",false,63)
@@ -621,6 +637,7 @@ func dialog():
 		button(origin+Vector2(40+width*(0.5+i%3),height-67-(rows-1-int(i/3))*79),width-12,actions[i][0],actions[i][1],actions[i].size()>2)
 	
 func copy(id):
+	if id.begins_with("post_"): return g.currents.road.page(g,id.trim_prefix("post_"))
 	if id=="current58": return g.currents.UI.copy(g)
 	if id=="history58": return g.currents.lab.journal(g)
 	if id=="research59": return g.currents.lab.panel(g)

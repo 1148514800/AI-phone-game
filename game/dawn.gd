@@ -101,7 +101,7 @@ static func trail(ui,task):
 		var r=hit[0]
 		if hit[1]=="map" and r.size.x>300: continue
 		ui.box(r.grow(3+sin(t*4)*2),Color.TRANSPARENT,18 if r.size.x>r.size.y else 60,ui.GOLD,3)
-	var title=Vector2(ui.center.x,55)
+	var title=Vector2(ui.center.x,55+ui.top_pad)
 	ui.box(Rect2(title-Vector2(248,40),Vector2(496,84)),ui.PANEL,19,ui.GOLD if ui.game.opening.flash>t else ui.TEAL)
 	ui.text(title-Vector2(0,17),("练习  ·  " if ui.game.practice else "")+"回水无声    %d / 6    ·    点此看地图"%task[5],19,ui.JADE,true)
 	ui.text(title+Vector2(0,16),task[0]+("    %d 步"%ceili(delta.length()) if delta.length()>2.4 else ""),25,ui.GOLD,true,false,462)
@@ -114,6 +114,6 @@ static func trail(ui,task):
 	if ui.s.energy<14 and task[3] in ["ice","water","fire","dash"]: hint="先歇一会儿恢复精力，或点左下干粮"
 	ui.box(Rect2(title+Vector2(-352,53),Vector2(704,50)),ui.PANEL,15)
 	ui.text(title+Vector2(0,78),hint,22,ui.PAPER,true,false,674)
-	ui.button(Vector2(ui.size.x-ui.safe-110,144),216,"更多 · 跳过引导","first_menu",false,58)
-	if ui.game.remaining<=0 and ui.game.opening.overheard(ui.g):
+	ui.button(Vector2(ui.size.x-ui.safe-110,144+ui.top_pad),216,"更多 · 跳过引导","first_menu",false,58)
+	if ui.game.remaining<=0 and not (task[4]=="desk" and delta.length()<6) and ui.game.opening.overheard(ui.g):
 		ui.text(ui.center+Vector2(0,109),ui.game.opening.greeting,20,ui.JADE,true,true,550)

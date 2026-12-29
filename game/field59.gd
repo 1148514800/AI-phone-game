@@ -116,6 +116,7 @@ func hit(g,id,spell):
 		var body=s.p if id=="player" else g.guild.actor(s,id)
 		if body.hp<=0: return
 		a.used+=1
+		g.currents.road.resonance(g,id,body)
 		match k:
 			"dew": body.protected_until=maxf(body.get("protected_until",0.0),s.clock+1.0+.6*rank)
 			"echo":
@@ -134,6 +135,7 @@ func share(g,teacher,pupil,k):
 	var b=note(g.s,pupil,k)
 	if teacher==pupil or not level(a) or b.lesson or level(b): return false
 	b.lesson=1
+	g.currents.road.record(g,teacher,"aid")
 	g.world_dirty=true
 	b.why=g.guild.tag(teacher)+"示范"+NAME[k]
 	for id in [teacher,pupil]:
@@ -158,6 +160,7 @@ func channel(g,row,id,k,pos):
 		g.study.practice(g,id,key)
 	if g.near(pos,14): g.combat._effect(s,FX[k],pos,.8)
 	if not row.has("trials"): row.trials=[]
+	g.currents.road.record(g,id,"weave")
 	row.trials.append({"who":id,"spells":PAIR[k].duplicate(),"spent":26,"at":s.clock})
 	prove(g,id,k,"第%d次异象 · 现场验证"%row.n+idea(g,k))
 
@@ -173,6 +176,9 @@ func finish(g,e,group,method):
 	var strength=1
 	for id in group:
 		observe(g,id,k,g.currents.site(e,true)[0]+"处置异象")
+		if method=="trace":
+			if g.currents.road.style(s,id)=="scout": strength+=1
+			g.currents.road.record(g,id,"scout")
 		var a=note(s,id,k)
 		if method=="experiment":
 			channel(g,c.book.back(),id,k,g.currents.site(e,true)[1])
@@ -183,6 +189,7 @@ func finish(g,e,group,method):
 			strength+=1
 			g.guild.remember(g,id,"experiment59","用夜潮矿加固"+g.currents.site(e,true)[0])
 		if group.size()>1:
+			g.currents.road.record(g,id,"aid")
 			for other in group:
 				if other!=id: share(g,id,other,k)
 	if method in ["gear","spell","pair","experiment"]: strength+=1
@@ -220,6 +227,8 @@ func tick(g):
 		if k=="echo" and s.econ.sent.ore>c.seen.echo: need+=1
 		if k=="wake" and g.sea.Folk.weather(s)!=0: need+=1
 		need=mini(4,need)
+		var ward=c.stones.get(k)=="local" and f.strength<4
+		if ward: f.strength+=1
 		var success=f.strength>=need
 		c.checks59+=1
 		if success:
@@ -238,7 +247,7 @@ func tick(g):
 				s.reach.matures=minf(s.reach.matures,s.clock+12)
 			f.until=minf(f.until,f.audit+60)
 			if k not in c.missed: c.missed.append(k)
-		var line=(FIX[k] if success else PROBLEM[k]+" · 只暂缓")+"（强度%d／需%d）"%[f.strength,need]
+		var line=(g.currents.road.NAME[k]+"镇守 · " if ward else "")+(FIX[k] if success else PROBLEM[k]+" · 只暂缓")+"（强度%d／需%d）"%[f.strength,need]
 		for row in c.book:
 			if row.n==f.serial:
 				row.follow=("旅人加固 · " if row.get("follow","").begins_with("旅人已加固") else "")+line

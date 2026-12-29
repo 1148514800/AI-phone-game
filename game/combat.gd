@@ -419,6 +419,7 @@ func npc_strike(g,who,m,damage):
 	a.combo=combo
 	a.next_cut=g.s.clock+3.0
 	if combo==2:
+		g.currents.road.sweep(g,who,a)
 		if g.study.equipped(g,who,"blade"):
 			damage+=14
 			a.focus31=minf(100.0,a.get("focus31",100.0)+6.0)
@@ -448,6 +449,7 @@ func slash(g,a,is_player):
 			for shot in s.shots.duplicate():
 				if g.in_reach(shot.pos,4): s.shots.erase(shot)
 			_effect(s,"gust",a.pos,.48,a.look)
+		if finisher and is_player: g.currents.road.sweep(g,"player",a)
 		if gauntlet: s.energy=minf(100.0,s.energy+6.0)
 		a.next_cut=s.clock+1.02
 		a.combo=combo
@@ -501,6 +503,7 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 		var who=_wearer(g,a)
 		if who!="" and (kind=="shot" or n>=17) and s.clock>=a.get("shell_ready",0.0) and g.study.equipped(g,who,"shell"):
 			a.shell_ready=s.clock+10.0
+			g.currents.road.record(g,who,"guard")
 			_effect(s,"shell",a.pos,0.55,a.look)
 			_label(g,a,"格挡")
 			return "shell"
@@ -509,6 +512,10 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 		a.hurt=0.78
 		if g.near(a.pos,12): g.sound.emit("hit")
 	else:
+		if a.get("breed","")=="moth" and a.warn>0 and kind=="gale":
+			_interrupt(a,.85)
+			_effect(s,"gust",a.pos,.4,a.aim)
+			_label(g,a,"折翼")
 		if a.has("wild"):
 			n=g.wild.phase_hit(g,a,n,kind,caster)
 			if n<=0: return
@@ -590,7 +597,15 @@ func hostile(g,m,dt):
 		return
 	if m.rush>0:
 		m.rush-=dt
-		if not g.move(m,m.aim,(12.0 if elite else 10.0)*dt): m.rush=0.0
+		if not g.move(m,m.aim,(12.0 if elite else 10.0)*dt):
+			m.rush=0.0
+			if not elite and not starter:
+				_interrupt(m,1.05)
+				if g.near(m.pos,10):
+					_effect(s,"shatter",m.pos,.48)
+					_label(g,m,"撞晕")
+					g.sound.emit("hit")
+				return
 		for who in boss.targets(g) if elite or m.has("wild") else g.guild.contacts(g):
 			if m.pos.distance_to(who.pos)<0.95 and g.clear(m.pos,who.pos):
 				# End this particular rush on a shell parry. Otherwise the same

@@ -17,6 +17,7 @@ var greeting=""
 var speaker=""
 var greet_until=0.0
 var seen={}
+var spoken={}
 var last=""
 var flash=0.0
 
@@ -63,6 +64,8 @@ static func step(g):
 		return ["读夏芒的浅槽木牌",Valley.POINTS.sign[0],"沿路捡矿石，靠近木牌点「读刻字」，看看怎么过溪","use","sign",4]
 	var home=q.has("rubbing")
 	if (home and p.y<106) or (not home and p.y>101):
+		if p.distance_to(NORTH if home else SOUTH)>5:
+			return ["回北岸浅槽" if home else "前往南岸浅槽",NORTH if home else SOUTH,"循金色脚印回到浅槽。走近溪边才能引水铺冰","", "",5 if home else 4]
 		if s.ice.has(0):
 			return ["趁冰未化过溪",SOUTH if home else NORTH,"沿亮蓝的冰面往"+("下" if home else "上")+"走。冰化后可以再造","", "",5 if home else 4]
 		var ice=s.trough.has(0)
@@ -108,7 +111,23 @@ func tick(app,dt):
 		elif s.get("first",{}).has("rubbing") and not s.done.has("first_report"): line="铜锈印在你袖口了。快把拓片送回柜台吧。"
 		elif s.done.has("first_report") or s.paid or seen.size()>=5 and s.clock>90:
 			var jobs=g.s.folk[id].jobs
-			line="我正要去"+g.guild.ROUTES.get(jobs[0],"赶路").trim_prefix("去")+"，回头聊！" if jobs else "难得歇脚。要不要坐下来聊两句？"
+			if jobs and jobs[0] in g.guild.ROUTES:
+				line="我正要"+g.guild.ROUTES[jobs[0]]+"，回头聊！"
+			else:
+				# No manufactured small talk. Prefer a real receipt in this area,
+				# once per journey. The voice model handles open conversation.
+				var local=g.s.currents.book.filter(func(row):return id in row.get("actors",[]) and g.map.area(g.currents.SITES[row.k][2+row.v][1])==g.map.area(a.pos))
+				if local.is_empty():
+					greet_until=0
+					speaker=""
+					continue
+				var row=local.back()
+				line=g.currents.SITES[row.k][2+row.v][0]+"那回，"+row.text.get_slice("，",1)+"。"
+		if spoken.get(id)==line:
+			greet_until=0
+			speaker=""
+			continue
+		spoken[id]=line
 		greeting=g.guild.tag(id)+"  ·  "+line
 		break
 

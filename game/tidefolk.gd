@@ -73,6 +73,7 @@ func meet(g,id,peer):
 	if f.shore.partner==peer and p.shore.partner==id and f.shore.dest==p.shore.dest and f.shore.dest in ["first","second"] and s.clock<minf(f.shore.until,p.shore.until) and p.actor.pos.distance_to(Coast.at(f.shore.dest))<2 and f.arc.joint_key!=joint_key and f.actor.pos.distance_to(Coast.at(f.shore.dest))<2:
 		f.arc.joint_key=joint_key
 		p.arc.joint_key=str(p.shore.until,"/",p.shore.dest)
+		g.currents.road.record(g,id,"aid")
 		g.guild.remember(g,id,"joint","和"+Plan.R.CAST[peer]+"合校"+Coast.SITES[f.shore.dest][1],peer,1)
 		g.guild.remember(g,peer,"joint","共同核对潮纹",id,1)
 	if f.trust.get(peer,0)>=2 and p.trust.get(id,0)>=0 and f.shells>0 and p.shells>0:
@@ -129,6 +130,7 @@ func arrive(g,id,tool=""):
 		var clue=Plan.CLUE[where]
 		if f.mind.heard.erase(clue):
 			f.xp+=1
+			g.currents.road.record(g,id,"scout")
 			g.guild.remember(g,id,"clue","实地核对了传来的"+clue)
 		if clue not in a.clues:
 			a.clues.append(clue)
@@ -136,6 +138,7 @@ func arrive(g,id,tool=""):
 			if clue not in c.known:
 				c.known[clue]=c.crew.find(id)
 				news(s,who+"在"+Coast.SITES[where][1]+"发现"+clue,true)
+			g.currents.road.record(g,id,"scout")
 			g.guild.remember(g,id,"clue","拓下"+clue)
 	elif where=="pool":
 		a.salt=2 if s.reach.flow!="" or c.ending=="fleet" or Plan.R.VALUES[id].trade>=8 else 1
@@ -173,6 +176,7 @@ func arrive(g,id,tool=""):
 				if h.store>=6: return
 				h.store=mini(6,h.store+2)
 				g.Agent.Goals.count(f,"relief")
+				g.currents.road.record(g,id,"aid")
 				g.guild.remember(g,id,"help","给余粮最少的织户送了米汤")
 	if tool!="": return
 	if a.steps:

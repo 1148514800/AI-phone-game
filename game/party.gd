@@ -69,6 +69,7 @@ func aid(g,who):
 	s.folk[who].agenda+=1
 	s.plan+=1
 	g.guild.remember(g,who,"aid","旅人用一份干粮救起了我","player")
+	g.currents.road.record(g,"player","aid")
 	g.record("aid","我用干粮救起"+g.guild.tag(who),who=="xia")
 	return g.commit(prev,"","救起"+g.guild.tag(who)+" · 干粮 -1")
 
@@ -101,6 +102,7 @@ func rescue(g,dt):
 	if s.joined: s.mode="follow"
 	s.plan+=1
 	s.folk[who].agenda+=1
+	g.currents.road.record(g,who,"aid")
 	g.guild.remember(g,who,"rescue","用一份干粮救起旅人","player")
 	g.record("rescue",g.guild.tag(who)+"赶来救起我",who=="xia")
 	g.notice.emit(g.guild.tag(who)+"用一份干粮救起了你","heal")
@@ -159,7 +161,8 @@ func _evade(g,a,dt):
 			if m.hp<=0 or m.warn<=0 or m.warn>0.28: continue
 			var offset=a.pos-m.pos
 			if offset.length()<6 and absf(offset.cross(m.aim))<1.05 and offset.dot(m.aim)>=0:
-				dodge(g,a,m.aim.orthogonal())
+				if dodge(g,a,m.aim.orthogonal()):
+					g.currents.road.record(g,g.combat._wearer(g,a),"guard")
 				break
 	if a.get("evade_end",0.0)<=s.clock: return false
 	# A distant party may be updating several physics frames together.

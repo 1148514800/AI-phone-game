@@ -58,7 +58,7 @@ func copy(g,page):
 				opts.append(["去"+b.SITES[dest][1],"ride_"+dest,1])
 			if id=="campfire": opts.append(["靠火整备","far_rest"])
 			opts.append(["远行手册","way_index"])
-		"caravan": lines=["货车上的旧叶轮正好合用。不必再去取蜡和荧穗。"]; opts=[["带去风轮泵","pin_mill",1]]
+		"caravan": lines=["货车上的旧叶轮正好合用。不必再去取蜡和荧穗。"]; opts=[["改道去风轮泵","pin_mill"],["收好，继续赶路","close",1]]
 		"hall":
 			title="灯河公会   /   "+duty
 			lines=[stats(r)]

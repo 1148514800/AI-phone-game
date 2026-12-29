@@ -333,6 +333,7 @@ func nearby():
 	return list
 
 func site_weight(key):
+	if key.begins_with("audit_"): return -2.0
 	if key=="current58": return -5.0 if s.navigation=="current" else 0.2
 	if key.begins_with("relic_"): return -3.5
 	if key.begins_with("sea_talk"):
@@ -349,7 +350,11 @@ func site_weight(key):
 
 func interact(key):
 	if s.p.hp<=0 or not nearby().any(func(a):return a[0]==key): return
-	if key=="current58" or key.begins_with("relic_") or key.begins_with("sea_"):
+	if key.begins_with("audit_"):
+		currents.lab.active=key.trim_prefix("audit_")
+		panel.emit("research59")
+		return
+	if key.begins_with("post_") or key=="current58" or key.begins_with("relic_") or key.begins_with("sea_"):
 		panel.emit(key)
 		return
 	if key=="freight": return society.command(self,"handoff")

@@ -171,8 +171,13 @@ func update(g,m,dt):
 				area(g,m,RIM,SAFE,17)
 				g.combat._effect(g.s,"rim",m.pos,0.32)
 				if g.near(m.pos,10): g.sound.emit("spell_burst")
-			if m.id!="briar": expose(g,m,COUNTER)
-			m.cd=COUNTER+0.42
+			# Stepping into the undamaged eye of the second wave earns time
+			# to finish a sword chain. Remaining outside still avoids damage.
+			var read_ring=not m.thorn and g.s.p.hp>0 and g.in_reach(m.pos,SAFE-.15)
+			var window=COUNTER+(.7 if read_ring else 0.0)
+			if m.id!="briar": expose(g,m,window)
+			if read_ring: g.combat._label(g,m,"踏入阵眼")
+			m.cd=window+0.42
 		return true
 	if m.warn<=0 and m.rush<=0 and m.get("root_warn",0.0)<=0 and m.get("stomp",0.0)<=0:
 		m.focus=""
@@ -231,6 +236,7 @@ func support(g,id,dt):
 				s.shots.erase(shot)
 				a.cast=0.32
 				a.cd=0.95
+				g.currents.road.record(g,id,"aid")
 				if m!=null: _record(g,m,id,"替旅人挡住飞刺")
 				return true
 	if m==null or not g.near(m.pos,7.0): return false

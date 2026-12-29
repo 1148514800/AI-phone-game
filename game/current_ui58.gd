@@ -11,6 +11,7 @@ static func trails(g,content):
 			content[1][0]=g.guild.tag(e.lead)+"想邀你同行 · 点「同行邀约」" if e.phase=="offer" else e.cause
 	elif c.book: content[2].append(["异象手记","history58"])
 	if g.s.done.has("first_report") or g.s.clock>=205 or c.book: content[2].append(["术理研习","lab59_dew"])
+	if not preload("res://first_path.gd").focus(g): content[2].append(["守路印记","stone_guide"])
 	return content
 
 static func copy(g):

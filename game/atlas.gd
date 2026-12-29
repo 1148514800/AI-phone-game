@@ -411,6 +411,7 @@ func choose(ui,r,key,words,selected,button):
 
 func hint(g,k):
 	if k=="current": return g.s.currents.open.cause
+	if k=="person" and last_walk>2: return g.guild.tag(g.s.market.track)+" · "+g.guild.state(g,g.s.market.track)
 	if k=="wild": return g.wild.hint(g,g.s.wild.pin)
 	if path.is_empty(): return "通路已变，先寻找附近的安全落脚点"
 	if last_walk<=2:
@@ -493,5 +494,5 @@ func draw(ui):
 		ui.text(r.get_center()+Vector2(0,26),g.guild.tag(who),20,TINT.person if active else PAPER,true)
 		ui.hits.append([r,"atlas_"+who])
 	var clear=k=="person" or g.s.get("navigation","auto")!="auto"
-	if clear: ui.button(right+Vector2(cw*0.22,622),cw*0.44,"取消追踪" if k=="person" else "自动指引","atlas_clear")
-	ui.button(right+Vector2(cw*0.73 if clear else cw/2,622),cw*0.54 if clear else cw,"回到旅途","close",true,69)
+	if clear: ui.button(right+Vector2(cw*0.22,622),cw*0.44,"取消追踪" if k=="person" else "取消手动追踪","atlas_clear")
+	ui.button(right+Vector2(cw*0.73 if clear else cw/2,622),cw*0.54 if clear else cw,"沿此路线出发" if clear else "回到旅途","close",true,69)

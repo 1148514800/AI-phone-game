@@ -121,7 +121,7 @@ static func _messages(ctx: Dictionary) -> Array:
 	var scene = state.get("同行现场")
 	if kind == "chat" and scene is Dictionary and scene.get("核对依据") is Dictionary:
 		return _pair(JOURNEY_SYSTEM + CHAT58, {"name":ctx.name,"traits":ctx.traits,"message":ctx.message,
-			"核对依据":scene["核对依据"],"刚说过":scene.get("刚说过",[]).slice(-1),
+			"表达习惯":scene.get("表达习惯",""),"核对依据":scene["核对依据"],"刚说过":scene.get("刚说过",[]).slice(-1),
 			"options":ctx.options,"allowed":ctx.allowed})
 	if state.get("shore"):
 		return _shore_messages(ctx, state, kind)

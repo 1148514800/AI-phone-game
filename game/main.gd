@@ -33,6 +33,8 @@ const CATCHUP=0.25
 var refresh=0.0
 var voices=[]
 var sound_at={}
+var approached=""
+var mix=0.0
 
 func set_display(index,remember):
 	display_mode=clampi(index,0,2)
@@ -209,6 +211,19 @@ func set_song():
 		breeze.stream_paused=muted
 	var name_="village" if g.s.p.pos.y>105 else "trail"
 	if not g.s.get("begun",false): name_="first_snow"
+	# Ease the score behind a nearby hazard instead of starting another loop.
+	var desired=1.0 if g.s.p.hurt>0 or g.s.p.swing>0 or g.s.p.cast>0 else 0.0
+	mix=move_toward(mix,desired,.09 if desired>0 else .009)
+	music.volume_db=(-16 if name_=="trail" else -12)-mix*4
+	if page=="" and not opening.focus(g):
+		var road=g.currents.road
+		if approached!="" and not g.near(road.POST[approached],10): approached=""
+		if approached=="":
+			for k in road.POST:
+				if k not in g.s.currents.stones and g.near(road.POST[k],5.6):
+					approached=k
+					play({"dew":"droplet","echo":"reprise","wake":"water"}[k])
+					break
 	if name_==song: return
 	song=name_
 	music.stream=load("res://audio/"+song+".ogg")

@@ -192,6 +192,7 @@ func _draw():
 	if s.has("econ"): freight_site(s)
 	g.wild.draw(self)
 	g.currents.UI.draw(self)
+	g.currents.road.draw(self)
 	for m in s.monsters:
 		if m.hp<=0 or not bounds.has_point(m.pos): continue
 		if m.warn>0:
@@ -200,8 +201,25 @@ func _draw():
 			draw_line(start,end,Color("ff532f66"),13.0)
 			draw_line(start,end,Color("fff0b2"),1.0)
 			spell_art.charge(self,m,start,end)
+			if m.thorn and m.get("fan",false):
+				for side in [-1,1]:
+					var ray=(end-start).rotated(g.combat.FAN*side)
+					for i in 7:
+						draw_line(start+ray*(i+.3)/7,start+ray*(i+.8)/7,Color("ffc573bc"),1.4)
+			if not m.thorn and not m.get("elite",false):
+				for i in range(1,7):
+					var dest=m.pos+m.aim*i
+					if not map.open(dest):
+						draw_arc((dest-m.aim*.55)*16,6,0,TAU,8,Color("a6ffea"),2)
+						break
 			draw_arc(start,13,0,TAU*(1-m.warn/(m.get("tell",0.8)+0.01)),24,Color("ffcf55"),2)
 		actor(m,"thorn" if m.thorn else "boar")
+		if m.get("echo",0)>0 and not m.thorn and m.get("elite",false):
+			for sector in 6:
+				var ray=Vector2.RIGHT.rotated(sector*PI/3+t)
+				var tip=m.pos*16+ray*18
+				draw_line(tip,tip+ray.rotated(.6)*5,Color("89ffdf"),2)
+				draw_line(tip,tip+ray.rotated(-.6)*5,Color("89ffdf"),2)
 		if event and m.id in event.foes:
 			mark(m.pos*16-Vector2(0,29),Color("ffbf73"))
 	for shot in s.shots:
@@ -376,6 +394,18 @@ func actor(a,key):
 		east.icon("crest",body+Vector2(0,-24),1.0,Color("ffc369") if a.hp*2<=a.max_hp else Color.WHITE)
 	elif friend and key in g.People.R.ISLAND and row!=5:
 		east.icon("hat",body+Vector2(0,-14),1.45)
+	if not mob and row!=5:
+		var road=g.currents.road
+		var habit=road.style(g.s,"player" if player else key)
+		if habit!="":
+			var hue=Color("ff95ab") if habit=="scout" else Color(road.HUE[road.GIFT.find_key(habit)])
+			var hem=body.round()+Vector2(-7 if a.look.x>=0 else 7,-3)
+			draw_rect(Rect2(hem-Vector2(2,2),Vector2(4,5)),INK)
+			draw_rect(Rect2(hem-Vector2(1,1),Vector2(2,3)),hue)
+			if habit=="aid": draw_rect(Rect2(hem-Vector2(2,0),Vector2(4,1)),hue)
+			if habit=="weave": draw_rect(Rect2(hem+Vector2(0,-4),Vector2(1,2)),hue)
+			if a.cast>0 or a.swing>0:
+				draw_arc(p+Vector2(0,3),12,-t*5,PI-t*5,12,hue,1.2)
 	if a.swing>0 and not mob: spell_art.slash(self,a,p)
 	if a.cast>0 and not mob: spell_art.weave(self,a,body)
 	if mob:

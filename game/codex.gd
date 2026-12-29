@@ -286,7 +286,7 @@ func draw(ui):
 		ui.text(pane+Vector2(0,36),SLOTS[b.SLOT[k]]+"    /    "+b.GEAR[k],31,ui.GOLD)
 		ui.text(pane+Vector2(0,104),entry[0],24,ui.PAPER,false,false,content)
 		ui.text(pane+Vector2(0,149),entry[1],21,ui.PALE,false,false,content)
-		ui.text(pane+Vector2(0,215),"已佩戴  ·  三个位置独立生效",21,ui.JADE)
+		ui.text(pane+Vector2(0,215),("正在使用" if worn else "背包中" if own else "尚未获得")+"    /    当前装备",21,ui.JADE if own else ui.PALE)
 		for i in SLOTS.size():
 			var key=SLOTS.keys()[i]
 			var at=pane+Vector2(i*content/3,244)

@@ -20,6 +20,7 @@ const OPTION={"solo_ward":"独自施术","solo_trace":"独自查证","ask_travel
 const PURPOSE={"dew":"疏通冻住的药圃水道","echo":"止住矿车震出的逆风","wake":"给失航的渡船引路"}
 const FAV={"dew":["tao","mi","xia"],"echo":["wu","shi"],"wake":["mi","xia","wu"]}
 const PHASE=["open","scout","reply","offer","walk","review"]
+var road=preload("res://waystones.gd").new()
 var lab=preload("res://field59.gd").new()
 var pulse=0.0
 var wait=0.0
@@ -31,6 +32,7 @@ func setup(g):
 	s.merge({"currents":{"n":0,"next":maxf(s.clock+16,205.0),"open":{},"after":{},"book":[],"lore":{},"seen":{"dew":s.market.season,"echo":s.econ.sent.ore,"wake":s.sea.turns},"missed":[]}})
 	pulse=s.clock
 	lab.setup(s)
+	road.setup(s.currents)
 	wait=0.0
 	s.currents.merge({"cooling":0.0})
 	opened=-1
@@ -40,6 +42,7 @@ static func number(v):
 
 static func valid(s):
 	var c=s.get("currents")
+	if c is Dictionary and not preload("res://waystones.gd").valid(c): return false
 	if not c is Dictionary or not c.has_all(["n","next","open","after","book","lore","seen","missed"]): return false
 	if not c.n is int or c.n<0 or not number(c.next) or not c.open is Dictionary or not c.after is Dictionary or not c.seen is Dictionary or not c.lore is Dictionary: return false
 	if not c.book is Array or c.book.size()>36 or not c.missed is Array or c.missed.size()>3: return false
@@ -125,6 +128,16 @@ func spawn(g):
 		return
 	# Oldest unresolved pressure first, with another region taking precedence
 	# over an immediate repeat. Counts are consumed only when a case is opened.
+	for zone in cause.keys():
+		if c.stones.get(zone)=="local" and zone not in c.missed:
+			for i in range(c.book.size()-1,-1,-1):
+				if c.book[i].k==zone:
+					if s.clock-c.book[i].t<510: cause.erase(zone)
+					break
+	if cause.is_empty():
+		c.next=s.clock+18.0
+		g.world_dirty=true
+		return
 	var keys=cause.keys()
 	var last={}
 	for r in c.book: last[r.k]=r.n
@@ -174,6 +187,11 @@ func rating(g,e,id):
 		if prior and lab.level(prior): points+=4
 		if "tide" in f.bag: points+=2
 	if e.lead!="" and spell(g,id,e.k)!=spell(g,e.lead,e.k): points+=2
+	var habit=road.style(g.s,id)
+	if habit=="aid" and e.lead!="" and e.lead!=id: points+=3
+	if habit=="weave" and lab.ready(g,id,e.k): points+=2
+	if habit=="guard" and e.k=="echo": points+=2
+	if habit=="scout" and e.k in g.s.currents.missed: points+=3
 	if e.lead!="" and e.lead!=id:
 		points+=mini(4,f.trust.get(e.lead,0)+g.s.folk[e.lead].trust.get(id,0))
 	return points-a.pos.distance_to(site(e,false)[1])/40.0
@@ -228,6 +246,9 @@ func context(g,id):
 	var reason={"第二站":site(e,true)[0],"当前状态":"刚核实第一站，考虑是否调整方法" if e.read else "尚未出发。先备粮与核实，再到第二站协作或独立处置","线索（待证）":e.cause,"异象":TITLE[e.k],"第一站":place,"打算":PURPOSE[e.k],"局面":e.phase,"序":s.currents.n,"阶段":e.stage,"自己":info(g,id)}
 	var k=e.k
 	var study=s.currents.lab.get(id,{}).get(k,{})
+	reason["行动习惯"]=road.TRAIN.get(road.style(s,id),"尚未定型")
+	reason["当地守印"]=road.NAME[k]+"守护复查" if s.currents.stones.get(k)=="local" else "无"
+	reason["上回亲历"]=s.currents.book.filter(func(row):return row.k==k and id in row.get("actors",[])).slice(-1).map(func(row):return [row.text,row.get("follow","未复查")])
 	reason["研究"]=[lab.NAME[k],lab.idea(g,k),study.get("proof",0),study.get("why",""),"上回余患",s.currents.strain[k]]
 	if e.phase=="scout":
 		if lab.ready(g,id,k) and a.get("focus31",100)>=26:
@@ -397,9 +418,11 @@ func local(g,e):
 		var bond=f.trust.get("player",0)
 		if "ask_traveler" in d.options and g.near(g.guild.actor(g.s,id).pos,10) and bond>=1 and not f.rounds.has("field58_"+e.k):
 			choice="ask_traveler"
-		elif peers and g.s.currents.strain[e.k]: choice=peers[0]
+		elif peers and (g.s.currents.strain[e.k] or road.style(g.s,id)=="aid"): choice=peers[0]
+		elif "solo_test" in d.options and road.style(g.s,id)=="weave" and lab.level(g.s.currents.lab.get(id,{}).get(e.k,{"seen":0,"lesson":0,"proof":0}))<2: choice="solo_test"
 		elif "solo_test" in d.options and R.VALUES[id].study>=7 and not lab.level(g.s.currents.lab.get(id,{}).get(e.k,{"seen":0,"lesson":0,"proof":0})): choice="solo_test"
 		elif peers and (not "solo_ward" in d.options or id in ["shi","mi","tao"] or f.rations==0 or g.s.annals.people[id].role=="lead"): choice=peers[0]
+		elif "solo_trace" in d.options and road.style(g.s,id)=="scout": choice="solo_trace"
 		elif "solo_ward" in d.options: choice="solo_ward"
 		else: choice="solo_trace"
 	decide(g,id,choice,"本地","")
@@ -598,7 +621,11 @@ func finish(g,e,participants,player,method):
 		f.stuck=0.0
 	c.open={}
 	c.next=s.clock+(110.0 if not won else 165.0)
-	if s.navigation=="current": s.navigation="auto"
+	if s.navigation=="current":
+		s.navigation="auto"
+		if not player:
+			var next_step=" · 到"+end[0]+"可加固" if won and c.after[k].get("strength",4)<4 else ""
+			g.notice.emit(TITLE[k]+(" · "+group+"已处置" if won else " · 已错过")+next_step,"collect")
 	g.save_next=true
 	if test_trace.is_valid(): test_trace.call(g,e)
 	if not player: tell(g,line)
@@ -679,6 +706,14 @@ func tick(g,dt):
 			local(g,e)
 
 func nearby(g,list):
+	if not preload("res://first_path.gd").focus(g):
+		for k in g.s.currents.after:
+			var f=g.s.currents.after[k]
+			if not f.has("audit") or f.strength>=4 or g.s.clock>=f.audit: continue
+			var pos=SITES[k][2+f.v][1]
+			if g.in_reach(pos,3): list.append(["audit_"+k,"现场加固",pos])
+	for k in road.POST:
+		if road.close_to(g,k): list.append(["post_"+k,road.NAME[k],road.POST[k]])
 	var e=g.s.currents.open
 	if not e or preload("res://first_path.gd").focus(g): return
 	var point=target(g)
@@ -719,6 +754,7 @@ func status(g,id):
 	return "复核"+TITLE[e.k] if e.phase=="review" else "调查 · "+stop(g,e,id)[0]
 
 func action(app,id):
+	if road.action(app,id): return true
 	if lab.action(app,id): return true
 	if id=="history58":
 		app.show_page(id)
@@ -756,7 +792,7 @@ func action(app,id):
 	elif key=="scan" and not e.scan:
 		e.scan=true
 		if e.k=="dew": s.water=mini(3,s.water+1)
-		if e.k=="wake": e.ember=s.clock+52
+		if e.k=="wake": e.ember=s.clock+(70 if road.style(s,"player")=="scout" else 52)
 		s.navigation="current"
 		msg=SIGNS[e.k][e.clue]+" · 去"+site(e,true)[0]
 		g.combat._effect(s,"gust",s.p.pos,.4)

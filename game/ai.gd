@@ -378,6 +378,9 @@ func wrong_place(g,line,answer):
 
 func scene_facts(g,id,question="",thread=[]):
 	var scene=g.wild.conversation(g,id)
+	var road=g.currents.road
+	scene["表达习惯"]=road.VOICE.get(id,"按自己的性格说话")+" 不要照念习惯。"
+	scene["近期身手"]=road.TRAIN.get(road.style(g.s,id),"尚未定型")
 	# A second imprint requires seeing the first. Recover both from the saved rank.
 	var sites=[]
 	for key in g.s.wild.notes.get(id,{}):
@@ -387,6 +390,12 @@ func scene_facts(g,id,question="",thread=[]):
 		if fact not in sites: sites.append(fact)
 	scene["个人线索"]=sites
 	scene["同路亲历"]=g.s.folk[id].mem.filter(func(e):return e.key in ["field56","inquiry","venture58","experiment59"] and Facts58.with_player(e)).slice(-3).map(func(e):return e.result)
+	# A public notice is not proof of participation. Use the archived
+	# outcome even after the short personal journal has rotated.
+	for row in g.s.currents.book.slice(-36):
+		if row.get("player",false) and id in row.get("actors",[]) and row.text not in scene["同路亲历"]:
+			scene["同路亲历"].append(row.text)
+	scene["同路亲历"]=scene["同路亲历"].slice(-4)
 	if question!="": scene["刚说过"]=thread.slice(-3).map(func(e):return e["答复"].left(48))
 	scene["对旅人信任"]=g.guild.Memory.trust(g.s,id)
 	var lens=Facts58.topics(g,id,question,thread)
@@ -401,7 +410,7 @@ func scene_facts(g,id,question="",thread=[]):
 
 func scene_changed(g,id,prior,line="",thread=[]):
 	var fresh=scene_facts(g,id,line,thread)
-	for key in ["人在","周围","同行","同行调查","同路亲历","个人线索","对旅人信任","会用"]:
+	for key in ["近期身手","人在","周围","同行","同行调查","同路亲历","个人线索","对旅人信任","会用"]:
 		if fresh.get(key)!=prior.get(key): return true
 	return line!="" and fresh.get("核对依据")!=prior.get("核对依据")
 
