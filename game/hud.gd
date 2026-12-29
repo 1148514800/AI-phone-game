@@ -367,9 +367,18 @@ func vitals():
 		text(at+Vector2(182,0),value,19,color,true)
 	hits.append([Rect2(o,Vector2(302,85)),"journal"])
 
+func moon_key():
+	if s.echo.solved:
+		var r=g.echo
+		var active=r.until>time
+		var cd=ceili(maxf(0,(r.until if active else r.ready)-time))
+		var target=Vector2(safe+64,306+top_pad)
+		button(target,128,("折返 " if active else "月返 ")+(str(cd) if cd else ""), "echo_cast",active,62)
+
 func overlay():
 	if lesson:
 		vitals()
+		moon_key()
 		route(lesson[1])
 		hits.append([Rect2(center.x-248,15+top_pad,496,84),"map"])
 		for i in 2: button(Vector2(size.x-safe-53-i*114,54+top_pad),104,["暂停","地图"][i],["pause","map"][i],false,70)
@@ -388,12 +397,7 @@ func overlay():
 	else: avatar(Vector2(safe+35,136+top_pad),game.board.likeness(g,"xia"),s.x.hp,82,"夏芒 · "+(MODES.get(s.mode,"同行") if s.joined else "在外" if s.folk.xia.jobs.size() else "邀约"),true)
 	var compact=g.enemy(p,7)!=null or s.navigation=="wild" and p.distance_to(g.target()[1])<=9
 	trail_keys(compact)
-	if s.echo.solved:
-		var r=g.echo
-		var active=r.until>time
-		var cd=ceili(maxf(0,(r.until if active else r.ready)-time))
-		var target=Vector2(safe+64,306+top_pad)
-		button(target,128,("折返 " if active else "月返 ")+(str(cd) if cd else ""), "echo_cast",active,62)
+	moon_key()
 	var top=Vector2(center.x,54+top_pad)
 	box(Rect2(top-Vector2(202,38),Vector2(404,78)),Color("102a35e8"),20,Color("fcdb904d"))
 	var label=game.atlas.kind(g)
