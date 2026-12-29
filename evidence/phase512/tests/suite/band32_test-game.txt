@@ -1,0 +1,74 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS No cast when below the same 30 point cost
+PASS A real hit spends the caster's focus
+PASS Recovery delay and shared cooldown
+PASS Combat regeneration is 2.4 per second
+PASS Walking and resting follow the 5 / 7 rates
+PASS Low focus cannot dodge
+PASS One paid dodge, never double-spend
+PASS Active dodge avoids damage
+PASS Store the ongoing dodge
+PASS Dodge cost and cooldown survive reload
+PASS Dodge is no longer active
+PASS A meal restores 42 focus and starts cooldown
+PASS Meal cooldown runs on the game clock
+PASS Four people without claiming the story pact
+PASS No negative or fictitious hit credits
+PASS A rescuer must walk over before spending food
+PASS Exactly one personal ration to rescue another NPC
+PASS Reciprocal trust and rescue can be saved
+PASS No duplicate rescue on reload
+PASS The medic can rescue an empty-handed player
+PASS Rest reaches nearby living teammates only
+PASS Player aid is available for a third member exactly once
+PASS A fallen team without a medic cannot deadlock the event
+BAND route seed=32 clock=0.04 title=西桥护药 site=(14.0, 88.0) phase=prep hits={  }
+BAND party 0s positions=[(36.14, 121.0), (33.14, 119.0)] hp=[108, 90]
+BAND route seed=32 clock=12.0399999999999 title=西桥护药 site=(14.0, 88.0) phase=out hits={  }
+BAND party 15s positions=[(28.25783, 114.9346), (29.95278, 116.6552)] hp=[108, 90]
+PASS Save the column while travelling
+PASS Restored party preserves the agreed trip
+BAND route seed=32 clock=25.9199999999996 title=西桥护药 site=(14.0, 88.0) phase=return hits={ "shi": 5, "mi": 3 }
+BAND party 30s positions=[(22.90214, 99.06425), (21.57878, 97.38471)] hp=[108, 90]
+PASS The party prepared real rations before departure
+PASS At least two members dealt damage to marked foes and returned
+PASS All live foes were defeated
+PASS All arrived at the inn before disbanding
+PASS No input and no unearned player share
+BAND route seed=71 clock=0.04 title=山道运粮 site=(48.0, 83.0) phase=prep hits={  }
+BAND party 0s positions=[(29.14, 119.0), (34.0, 118.0), (42.099, 118.099)] hp=[90, 90, 82]
+BAND route seed=71 clock=12.0399999999999 title=山道运粮 site=(48.0, 83.0) phase=out hits={  }
+BAND party 15s positions=[(32.96256, 110.9691), (33.97439, 112.2803), (34.73617, 112.9324)] hp=[90, 90, 82]
+PASS Save the column while travelling
+PASS Restored party preserves the agreed trip
+BAND party 30s positions=[(43.01475, 84.00044), (41.25714, 84.00606), (40.73636, 84.0152)] hp=[90, 90, 82]
+BAND route seed=71 clock=31.3599999999995 title=山道运粮 site=(48.0, 83.0) phase=return hits={ "wu": 4, "xia": 1, "tao": 1 }
+BAND party 45s positions=[(26.56331, 109.4754), (25.32403, 108.1108), (24.77077, 107.4455)] hp=[90, 90, 82]
+PASS The party prepared real rations before departure
+PASS At least two members dealt damage to marked foes and returned
+PASS All live foes were defeated
+PASS All arrived at the inn before disbanding
+PASS No input and no unearned player share
+BAND route seed=127 clock=0.04 title=铃林扫潮 site=(96.0, 83.0) phase=prep hits={  }
+BAND party 0s positions=[(33.14, 119.0), (29.14, 119.0)] hp=[90, 90]
+BAND route seed=127 clock=12.0399999999999 title=铃林扫潮 site=(96.0, 83.0) phase=out hits={  }
+PASS Save the column while travelling
+PASS Restored party preserves the agreed trip
+BAND party 15s positions=[(45.42992, 117.0548), (43.65258, 117.1098)] hp=[90, 90]
+BAND party 30s positions=[(88.07764, 112.1178), (87.53038, 113.6269)] hp=[90, 90]
+BAND route seed=127 clock=43.9599999999992 title=铃林扫潮 site=(96.0, 83.0) phase=return hits={ "mi": 4, "wu": 3 }
+BAND party 45s positions=[(98.58184, 83.59697), (98.84519, 83.71179)] hp=[90, 90]
+BAND party 60s positions=[(78.20541, 116.0), (80.02311, 116.0)] hp=[90, 90]
+PASS The party prepared real rations before departure
+PASS At least two members dealt damage to marked foes and returned
+PASS All live foes were defeated
+PASS All arrived at the inn before disbanding
+PASS No input and no unearned player share
+PASS Recruit three companions directly at the desk
+PASS No overflow and no second team through the story pact
+PASS Player controls departure after preparation
+PASS Three companions actually followed and fought under player leadership
+PASS Exactly four shares on a completed escort
+BAND player led { "serial": 1, "title": "西桥护药", "lead": "player", "at": 32.9599999999995, "result": "驿站添两份药，药圃恢复", "hits": { "shi": 2, "mi": 2, "tao": 3, "player": 1 }, "awards": { "shi": 2, "mi": 1, "tao": 2, "player": 1 }, "kills": { "tao": 1, "shi": 1 }, "split": "equal" }
+BAND32 pass=49 fail=0

@@ -1,0 +1,7 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS real party formed using isolated save
+Normal Mock delay_ms=350
+FAIL gateway startup; see gateway/README.md for virtualenv
+PASS Mock subprocesses closed
+Mock only, no live model. Failures: 1

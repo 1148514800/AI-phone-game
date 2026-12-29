@@ -1,0 +1,7 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PASS desk_closed camera=(39.5, 119.5) valve=false desk origin=(328, 240) spout origin=(967, 384) matching RGB pixels=0
+PASS desk_open camera=(39.5, 119.5) valve=true desk origin=(328, 240) spout origin=(967, 384) matching RGB pixels=3031
+PASS desk_group camera=(35.25, 117.6) valve=true desk origin=(532, 331) spout origin=(1171, 475) matching RGB pixels=1310
+desk512 failures=0

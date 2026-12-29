@@ -1,0 +1,712 @@
+{
+  "511": {
+    "series": [
+      {
+        "seconds": 1800,
+        "total": 1,
+        "held": 1,
+        "cast": 0,
+        "field_and_healing": 0
+      },
+      {
+        "seconds": 3600,
+        "total": 1,
+        "held": 1,
+        "cast": 0,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 5400,
+        "total": 2,
+        "held": 2,
+        "cast": 0,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 7200,
+        "total": 4,
+        "held": 4,
+        "cast": 0,
+        "field_and_healing": 2
+      },
+      {
+        "seconds": 9000,
+        "total": 7,
+        "held": 7,
+        "cast": 0,
+        "field_and_healing": 2
+      },
+      {
+        "seconds": 10800,
+        "total": 9,
+        "held": 9,
+        "cast": 0,
+        "field_and_healing": 2
+      },
+      {
+        "seconds": 12600,
+        "total": 9,
+        "held": 9,
+        "cast": 0,
+        "field_and_healing": 3
+      },
+      {
+        "seconds": 14400,
+        "total": 12,
+        "held": 12,
+        "cast": 0,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 16200,
+        "total": 14,
+        "held": 14,
+        "cast": 0,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 18000,
+        "total": 17,
+        "held": 17,
+        "cast": 0,
+        "field_and_healing": 5
+      },
+      {
+        "seconds": 19800,
+        "total": 19,
+        "held": 19,
+        "cast": 0,
+        "field_and_healing": 5
+      },
+      {
+        "seconds": 21600,
+        "total": 22,
+        "held": 22,
+        "cast": 0,
+        "field_and_healing": 5
+      },
+      {
+        "seconds": 23400,
+        "total": 25,
+        "held": 25,
+        "cast": 0,
+        "field_and_healing": 5
+      },
+      {
+        "seconds": 25200,
+        "total": 28,
+        "held": 28,
+        "cast": 0,
+        "field_and_healing": 5
+      },
+      {
+        "seconds": 27000,
+        "total": 30,
+        "held": 30,
+        "cast": 0,
+        "field_and_healing": 5
+      },
+      {
+        "seconds": 28800,
+        "total": 31,
+        "held": 31,
+        "cast": 0,
+        "field_and_healing": 6
+      },
+      {
+        "seconds": 30600,
+        "total": 34,
+        "held": 34,
+        "cast": 0,
+        "field_and_healing": 6
+      },
+      {
+        "seconds": 32400,
+        "total": 35,
+        "held": 35,
+        "cast": 0,
+        "field_and_healing": 7
+      },
+      {
+        "seconds": 34200,
+        "total": 37,
+        "held": 37,
+        "cast": 0,
+        "field_and_healing": 8
+      },
+      {
+        "seconds": 36000,
+        "total": 39,
+        "held": 39,
+        "cast": 0,
+        "field_and_healing": 8
+      },
+      {
+        "seconds": 37800,
+        "total": 42,
+        "held": 42,
+        "cast": 0,
+        "field_and_healing": 8
+      },
+      {
+        "seconds": 39600,
+        "total": 45,
+        "held": 45,
+        "cast": 0,
+        "field_and_healing": 8
+      },
+      {
+        "seconds": 41400,
+        "total": 47,
+        "held": 47,
+        "cast": 0,
+        "field_and_healing": 8
+      },
+      {
+        "seconds": 43200,
+        "total": 48,
+        "held": 48,
+        "cast": 0,
+        "field_and_healing": 9
+      },
+      {
+        "seconds": 45000,
+        "total": 51,
+        "held": 51,
+        "cast": 0,
+        "field_and_healing": 9
+      },
+      {
+        "seconds": 46800,
+        "total": 51,
+        "held": 51,
+        "cast": 0,
+        "field_and_healing": 9
+      },
+      {
+        "seconds": 48600,
+        "total": 51,
+        "held": 51,
+        "cast": 0,
+        "field_and_healing": 11
+      },
+      {
+        "seconds": 50400,
+        "total": 53,
+        "held": 53,
+        "cast": 0,
+        "field_and_healing": 11
+      },
+      {
+        "seconds": 52200,
+        "total": 54,
+        "held": 54,
+        "cast": 0,
+        "field_and_healing": 12
+      },
+      {
+        "seconds": 54000,
+        "total": 56,
+        "held": 56,
+        "cast": 0,
+        "field_and_healing": 13
+      },
+      {
+        "seconds": 55800,
+        "total": 58,
+        "held": 58,
+        "cast": 0,
+        "field_and_healing": 13
+      },
+      {
+        "seconds": 57600,
+        "total": 60,
+        "held": 60,
+        "cast": 0,
+        "field_and_healing": 14
+      }
+    ],
+    "scans_after_8h": {
+      "blocked": 1329,
+      "checks": 13728,
+      "empty": 1610,
+      "committed_type": 71,
+      "output_space": 281
+    }
+  },
+  "393921f": {
+    "series": [
+      {
+        "seconds": 1800,
+        "total": 0,
+        "held": 0,
+        "cast": 0,
+        "field_and_healing": 0
+      },
+      {
+        "seconds": 3600,
+        "total": 0,
+        "held": 0,
+        "cast": 0,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 5400,
+        "total": 2,
+        "held": 2,
+        "cast": 0,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 7200,
+        "total": 2,
+        "held": 2,
+        "cast": 2,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 9000,
+        "total": 4,
+        "held": 4,
+        "cast": 2,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 10800,
+        "total": 5,
+        "held": 5,
+        "cast": 2,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 12600,
+        "total": 7,
+        "held": 7,
+        "cast": 2,
+        "field_and_healing": 2
+      },
+      {
+        "seconds": 14400,
+        "total": 6,
+        "held": 5,
+        "cast": 3,
+        "field_and_healing": 2
+      },
+      {
+        "seconds": 16200,
+        "total": 4,
+        "held": 4,
+        "cast": 7,
+        "field_and_healing": 2
+      },
+      {
+        "seconds": 18000,
+        "total": 4,
+        "held": 4,
+        "cast": 9,
+        "field_and_healing": 3
+      },
+      {
+        "seconds": 19800,
+        "total": 7,
+        "held": 7,
+        "cast": 10,
+        "field_and_healing": 3
+      },
+      {
+        "seconds": 21600,
+        "total": 10,
+        "held": 10,
+        "cast": 10,
+        "field_and_healing": 3
+      },
+      {
+        "seconds": 23400,
+        "total": 11,
+        "held": 11,
+        "cast": 12,
+        "field_and_healing": 3
+      },
+      {
+        "seconds": 25200,
+        "total": 12,
+        "held": 12,
+        "cast": 12,
+        "field_and_healing": 3
+      },
+      {
+        "seconds": 27000,
+        "total": 14,
+        "held": 14,
+        "cast": 12,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 28800,
+        "total": 16,
+        "held": 16,
+        "cast": 12,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 30600,
+        "total": 19,
+        "held": 19,
+        "cast": 12,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 32400,
+        "total": 23,
+        "held": 23,
+        "cast": 12,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 34200,
+        "total": 27,
+        "held": 27,
+        "cast": 12,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 36000,
+        "total": 28,
+        "held": 28,
+        "cast": 12,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 37800,
+        "total": 28,
+        "held": 28,
+        "cast": 12,
+        "field_and_healing": 5
+      },
+      {
+        "seconds": 39600,
+        "total": 30,
+        "held": 30,
+        "cast": 12,
+        "field_and_healing": 5
+      },
+      {
+        "seconds": 41400,
+        "total": 33,
+        "held": 33,
+        "cast": 12,
+        "field_and_healing": 5
+      },
+      {
+        "seconds": 43200,
+        "total": 34,
+        "held": 34,
+        "cast": 12,
+        "field_and_healing": 6
+      },
+      {
+        "seconds": 45000,
+        "total": 36,
+        "held": 36,
+        "cast": 12,
+        "field_and_healing": 6
+      },
+      {
+        "seconds": 46800,
+        "total": 37,
+        "held": 37,
+        "cast": 12,
+        "field_and_healing": 8
+      },
+      {
+        "seconds": 48600,
+        "total": 39,
+        "held": 39,
+        "cast": 12,
+        "field_and_healing": 8
+      },
+      {
+        "seconds": 50400,
+        "total": 42,
+        "held": 42,
+        "cast": 12,
+        "field_and_healing": 8
+      },
+      {
+        "seconds": 52200,
+        "total": 44,
+        "held": 44,
+        "cast": 12,
+        "field_and_healing": 9
+      },
+      {
+        "seconds": 54000,
+        "total": 47,
+        "held": 47,
+        "cast": 12,
+        "field_and_healing": 9
+      },
+      {
+        "seconds": 55800,
+        "total": 49,
+        "held": 49,
+        "cast": 12,
+        "field_and_healing": 9
+      },
+      {
+        "seconds": 57600,
+        "total": 52,
+        "held": 52,
+        "cast": 12,
+        "field_and_healing": 9
+      }
+    ],
+    "scans_after_8h": {
+      "blocked": 1895,
+      "checks": 13728,
+      "committed_type": 99,
+      "empty": 1937,
+      "output_space": 42,
+      "station_with_room": 806,
+      "supplier_present": 39,
+      "supplier_committed_type": 3
+    }
+  },
+  "station": {
+    "series": [
+      {
+        "seconds": 1800,
+        "total": 0,
+        "held": 0,
+        "cast": 0,
+        "field_and_healing": 0
+      },
+      {
+        "seconds": 3600,
+        "total": 0,
+        "held": 0,
+        "cast": 0,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 5400,
+        "total": 2,
+        "held": 2,
+        "cast": 0,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 7200,
+        "total": 2,
+        "held": 2,
+        "cast": 2,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 9000,
+        "total": 3,
+        "held": 2,
+        "cast": 3,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 10800,
+        "total": 2,
+        "held": 2,
+        "cast": 5,
+        "field_and_healing": 1
+      },
+      {
+        "seconds": 12600,
+        "total": 2,
+        "held": 2,
+        "cast": 7,
+        "field_and_healing": 2
+      },
+      {
+        "seconds": 14400,
+        "total": 2,
+        "held": 2,
+        "cast": 7,
+        "field_and_healing": 2
+      },
+      {
+        "seconds": 16200,
+        "total": 4,
+        "held": 4,
+        "cast": 8,
+        "field_and_healing": 3
+      },
+      {
+        "seconds": 18000,
+        "total": 3,
+        "held": 2,
+        "cast": 12,
+        "field_and_healing": 3
+      },
+      {
+        "seconds": 19800,
+        "total": 1,
+        "held": 1,
+        "cast": 15,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 21600,
+        "total": 2,
+        "held": 2,
+        "cast": 17,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 23400,
+        "total": 3,
+        "held": 3,
+        "cast": 19,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 25200,
+        "total": 2,
+        "held": 2,
+        "cast": 22,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 27000,
+        "total": 3,
+        "held": 3,
+        "cast": 25,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 28800,
+        "total": 2,
+        "held": 2,
+        "cast": 27,
+        "field_and_healing": 4
+      },
+      {
+        "seconds": 30600,
+        "total": 3,
+        "held": 2,
+        "cast": 28,
+        "field_and_healing": 6
+      },
+      {
+        "seconds": 32400,
+        "total": 2,
+        "held": 2,
+        "cast": 31,
+        "field_and_healing": 6
+      },
+      {
+        "seconds": 34200,
+        "total": 2,
+        "held": 2,
+        "cast": 33,
+        "field_and_healing": 6
+      },
+      {
+        "seconds": 36000,
+        "total": 3,
+        "held": 2,
+        "cast": 34,
+        "field_and_healing": 6
+      },
+      {
+        "seconds": 37800,
+        "total": 1,
+        "held": 1,
+        "cast": 35,
+        "field_and_healing": 8
+      },
+      {
+        "seconds": 39600,
+        "total": 2,
+        "held": 2,
+        "cast": 35,
+        "field_and_healing": 8
+      },
+      {
+        "seconds": 41400,
+        "total": 2,
+        "held": 2,
+        "cast": 38,
+        "field_and_healing": 9
+      },
+      {
+        "seconds": 43200,
+        "total": 3,
+        "held": 3,
+        "cast": 39,
+        "field_and_healing": 9
+      },
+      {
+        "seconds": 45000,
+        "total": 2,
+        "held": 2,
+        "cast": 41,
+        "field_and_healing": 9
+      },
+      {
+        "seconds": 46800,
+        "total": 2,
+        "held": 2,
+        "cast": 43,
+        "field_and_healing": 10
+      },
+      {
+        "seconds": 48600,
+        "total": 2,
+        "held": 2,
+        "cast": 46,
+        "field_and_healing": 10
+      },
+      {
+        "seconds": 50400,
+        "total": 3,
+        "held": 3,
+        "cast": 48,
+        "field_and_healing": 10
+      },
+      {
+        "seconds": 52200,
+        "total": 2,
+        "held": 2,
+        "cast": 52,
+        "field_and_healing": 10
+      },
+      {
+        "seconds": 54000,
+        "total": 1,
+        "held": 1,
+        "cast": 53,
+        "field_and_healing": 11
+      },
+      {
+        "seconds": 55800,
+        "total": 1,
+        "held": 1,
+        "cast": 56,
+        "field_and_healing": 11
+      },
+      {
+        "seconds": 57600,
+        "total": 2,
+        "held": 2,
+        "cast": 57,
+        "field_and_healing": 11
+      }
+    ],
+    "scans_after_8h": {
+      "blocked": 959,
+      "checks": 13728,
+      "committed_type": 104,
+      "empty": 1485,
+      "station_with_room": 28,
+      "supplier_present": 2,
+      "output_space": 526
+    }
+  }
+}

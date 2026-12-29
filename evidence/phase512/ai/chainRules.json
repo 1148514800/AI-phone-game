@@ -1,0 +1,4530 @@
+{
+ "after": {
+  "calls": 0,
+  "completion": 0,
+  "prompt": 0,
+  "spent": 0,
+  "uncertain": 0
+ },
+ "clock": 6751.2999999859,
+ "end": {
+  "lian": {
+   "decisions": 4,
+   "expertise": "",
+   "food": 3,
+   "goal": "把盐换成生活费",
+   "receipts": [
+    {
+     "key": "purpose",
+     "peer": "",
+     "place": "(134.0, 117.0)",
+     "result": "比对双灯，回屋研究 · 愿意交换手里的拓印",
+     "serial": 4992,
+     "source": "未来计划",
+     "time": 8005,
+     "weight": 0,
+     "who": "lian"
+    },
+    {
+     "key": "pact",
+     "peer": "yan",
+     "place": "(134.0, 117.0)",
+     "result": "接下共同勘灯的约定",
+     "serial": 4994,
+     "source": "亲历",
+     "time": 8005,
+     "weight": 1,
+     "who": "lian"
+    },
+    {
+     "key": "joint",
+     "peer": "yan",
+     "place": "(166.0, 104.0)",
+     "result": "和砚灯合校南灯龛",
+     "serial": 4998,
+     "source": "亲历",
+     "time": 8020,
+     "weight": 1,
+     "who": "lian"
+    }
+   ],
+   "stage": "won",
+   "trips": 31,
+   "trust": {
+    "player": 1,
+    "smith": 9,
+    "tao": 9,
+    "wan": 9,
+    "xiu": 0,
+    "yan": 9
+   },
+   "xp": 115
+  },
+  "mi": {
+   "decisions": 8,
+   "expertise": "续咏 · 险途施术、回风共鸣",
+   "food": 3,
+   "goal": "",
+   "receipts": [
+    {
+     "key": "ship",
+     "peer": "",
+     "place": "(34.0, 119.0)",
+     "result": "接下运单340 · 取行粮 · 折枝驿",
+     "serial": 4957,
+     "source": "亲历",
+     "time": 7925,
+     "weight": 0,
+     "who": "mi"
+    },
+    {
+     "key": "shipping",
+     "peer": "",
+     "place": "(111.0, 118.0)",
+     "result": "送达灯河铁铺，实收2灯铢",
+     "serial": 4967,
+     "source": "亲历",
+     "time": 7943,
+     "weight": 0,
+     "who": "mi"
+    },
+    {
+     "key": "route",
+     "peer": "",
+     "place": "(33.0, 119.0)",
+     "result": "决定去晴岩封龛寻找晴岩甲",
+     "serial": 4986,
+     "source": "亲历",
+     "time": 7993,
+     "weight": 0,
+     "who": "mi"
+    }
+   ],
+   "stage": "",
+   "trips": 66,
+   "trust": {
+    "lian": -1,
+    "player": -2,
+    "shi": 9,
+    "smith": 9,
+    "tao": 9,
+    "wan": -1,
+    "wu": 9,
+    "xia": -2,
+    "yan": -1
+   },
+   "xp": 196
+  },
+  "shi": {
+   "decisions": 11,
+   "expertise": "折锋 · 险途护卫、打断扑击",
+   "food": 2,
+   "goal": "",
+   "receipts": [
+    {
+     "key": "route",
+     "peer": "",
+     "place": "(36.0, 121.0)",
+     "result": "决定去晴岩封龛寻找晴岩甲",
+     "serial": 4966,
+     "source": "亲历",
+     "time": 7943,
+     "weight": 0,
+     "who": "shi"
+    },
+    {
+     "key": "cook",
+     "peer": "",
+     "place": "(34.0, 119.0)",
+     "result": "用井水备了2份行粮",
+     "serial": 4968,
+     "source": "亲历",
+     "time": 7951,
+     "weight": 0,
+     "who": "shi"
+    },
+    {
+     "key": "equip_shell",
+     "peer": "",
+     "place": "(124.0, 23.0)",
+     "result": "在晴岩封龛找到并换上晴岩甲",
+     "serial": 4985,
+     "source": "亲历",
+     "time": 7992,
+     "weight": 2,
+     "who": "shi"
+    }
+   ],
+   "stage": "",
+   "trips": 71,
+   "trust": {
+    "lian": -1,
+    "mi": 9,
+    "player": -1,
+    "smith": 9,
+    "tao": 9,
+    "wan": -1,
+    "wu": 9,
+    "xia": -1,
+    "yan": -1
+   },
+   "xp": 208
+  },
+  "tao": {
+   "decisions": 9,
+   "expertise": "折锋 · 近战制敌、避开蓄击",
+   "food": 30,
+   "goal": "接下一张折枝驿至灯河铁铺的矿石运单并完成交付，实收运费以补充送货生计的铜钱",
+   "receipts": [
+    {
+     "key": "east_home",
+     "peer": "",
+     "place": "(35.0, 118.0)",
+     "result": "从灯岸客栈回驿休整",
+     "serial": 4983,
+     "source": "亲历",
+     "time": 7986,
+     "weight": 0,
+     "who": "tao"
+    },
+    {
+     "key": "ship",
+     "peer": "",
+     "place": "(35.0, 118.0)",
+     "result": "接下运单341 · 取行粮 · 折枝驿",
+     "serial": 4984,
+     "source": "亲历",
+     "time": 7991,
+     "weight": 0,
+     "who": "tao"
+    },
+    {
+     "key": "shipping",
+     "peer": "",
+     "place": "(111.0, 118.0)",
+     "result": "送达灯河铁铺，实收3灯铢",
+     "serial": 4996,
+     "source": "亲历",
+     "time": 8012,
+     "weight": 0,
+     "who": "tao"
+    }
+   ],
+   "stage": "won",
+   "trips": 77,
+   "trust": {
+    "lian": 8,
+    "mi": 9,
+    "player": 0,
+    "shi": 9,
+    "smith": 9,
+    "wan": 9,
+    "wu": 9,
+    "xia": -1,
+    "xiu": 7,
+    "yan": 5
+   },
+   "xp": 233
+  },
+  "wan": {
+   "decisions": 5,
+   "expertise": "同袍 · 送米汤、合校潮纹",
+   "food": 2,
+   "goal": "让缺粮的织户有饭吃",
+   "receipts": [
+    {
+     "key": "joint",
+     "peer": "yan",
+     "place": "(166.0, 94.0)",
+     "result": "共同核对潮纹",
+     "serial": 4947,
+     "source": "亲历",
+     "time": 7913,
+     "weight": 1,
+     "who": "wan"
+    },
+    {
+     "key": "route",
+     "peer": "",
+     "place": "(165.0, 107.0)",
+     "result": "决定把口粮送去山上火塘",
+     "serial": 4952,
+     "source": "亲历",
+     "time": 7919,
+     "weight": 0,
+     "who": "wan"
+    },
+    {
+     "key": "lost",
+     "peer": "",
+     "place": "(44.0, 53.0)",
+     "result": "补给情况改变，先回驿",
+     "serial": 4982,
+     "source": "亲历",
+     "time": 7980,
+     "weight": 1,
+     "who": "wan"
+    }
+   ],
+   "stage": "won",
+   "trips": 33,
+   "trust": {
+    "lian": 9,
+    "player": 1,
+    "smith": 9,
+    "tao": 9,
+    "xiu": 9,
+    "yan": 9
+   },
+   "xp": 122
+  },
+  "wu": {
+   "decisions": 9,
+   "expertise": "折锋 · 打断扑击、近战制敌、避开蓄击",
+   "food": 2,
+   "goal": "走访北门水槽，完成一次野外行程并回驿交差",
+   "receipts": [
+    {
+     "key": "east_cache",
+     "peer": "",
+     "place": "(127.0, 60.0)",
+     "result": "摸到树洞深处，找到了琥珀",
+     "serial": 4981,
+     "source": "亲历",
+     "time": 7977,
+     "weight": 2,
+     "who": "wu"
+    },
+    {
+     "key": "east_market",
+     "peer": "smith",
+     "place": "(112.0, 118.0)",
+     "result": "用琥珀向岚铎换了口粮和 2 灯铢，修好角背猎弓",
+     "serial": 4987,
+     "source": "亲历",
+     "swap": {
+      "交出": "琥珀",
+      "修好": "角背猎弓",
+      "对方": "岚铎",
+      "换回": "口粮 1 份、2 灯铢"
+     },
+     "time": 7998,
+     "weight": 1,
+     "who": "wu"
+    },
+    {
+     "key": "east_home",
+     "peer": "",
+     "place": "(36.0, 118.0)",
+     "result": "从隐树洞回驿休整",
+     "serial": 4997,
+     "source": "亲历",
+     "time": 8019,
+     "weight": 0,
+     "who": "wu"
+    }
+   ],
+   "stage": "won",
+   "trips": 62,
+   "trust": {
+    "mi": 9,
+    "player": -1,
+    "shi": 9,
+    "smith": 9,
+    "tao": 9,
+    "xia": -2
+   },
+   "xp": 189
+  },
+  "xia": {
+   "decisions": 9,
+   "expertise": "折锋 · 避开蓄击、近战制敌",
+   "food": 0,
+   "goal": "",
+   "receipts": [
+    {
+     "key": "cast_spike",
+     "peer": "",
+     "place": "(45.0, 81.0)",
+     "result": "对岩背兽施展了冰锥",
+     "serial": 4958,
+     "source": "亲历",
+     "time": 7931,
+     "weight": 0,
+     "who": "xia"
+    },
+    {
+     "key": "rescue",
+     "peer": "player",
+     "place": "(45.0, 81.0)",
+     "result": "用一份干粮救起旅人",
+     "serial": 4959,
+     "source": "亲历",
+     "time": 7937,
+     "weight": 0,
+     "who": "xia"
+    },
+    {
+     "key": "notice",
+     "peer": "",
+     "place": "(45.0, 81.0)",
+     "result": "山道运粮 · 分得6灯铢",
+     "serial": 4962,
+     "source": "亲历",
+     "time": 7939,
+     "weight": 0,
+     "who": "xia"
+    }
+   ],
+   "stage": "",
+   "trips": 9,
+   "trust": {
+    "player": 9
+   },
+   "xp": 23
+  },
+  "xiu": {
+   "decisions": 2,
+   "expertise": "同袍 · 送米汤、合校潮纹、险途协作",
+   "food": 2,
+   "goal": "让缺粮的织户有饭吃",
+   "receipts": [
+    {
+     "key": "inquiry",
+     "peer": "",
+     "place": "(166.0, 99.0)",
+     "result": "在风旗台校准夜航灯",
+     "serial": 4974,
+     "source": "亲历",
+     "time": 7959,
+     "weight": 0,
+     "who": "xiu"
+    },
+    {
+     "key": "purpose",
+     "peer": "",
+     "place": "(150.0, 118.0)",
+     "result": "让缺粮的织户有饭吃 · 我打算助织户。",
+     "serial": 4978,
+     "source": "未来计划",
+     "time": 7970,
+     "weight": 0,
+     "who": "xiu"
+    },
+    {
+     "key": "ship",
+     "peer": "",
+     "place": "(153.0, 119.0)",
+     "result": "接下运单337 · 取矿石 · 折枝驿",
+     "serial": 4979,
+     "source": "亲历",
+     "time": 7971,
+     "weight": 0,
+     "who": "xiu"
+    }
+   ],
+   "stage": "active",
+   "trips": 32,
+   "trust": {
+    "lian": 0,
+    "player": 1,
+    "smith": 9,
+    "tao": 7,
+    "wan": 9,
+    "yan": 9
+   },
+   "xp": 111
+  },
+  "yan": {
+   "decisions": 2,
+   "expertise": "同袍 · 合校潮纹、送米汤、合勘水路",
+   "food": 1,
+   "goal": "把盐换成生活费",
+   "receipts": [
+    {
+     "key": "purpose",
+     "peer": "",
+     "place": "(150.0, 118.0)",
+     "result": "比对双灯，回屋研究 · 与涟青核对双灯",
+     "serial": 4993,
+     "source": "未来计划",
+     "time": 8005,
+     "weight": 0,
+     "who": "yan"
+    },
+    {
+     "key": "pact",
+     "peer": "lian",
+     "place": "(150.0, 118.0)",
+     "result": "涟青答应共勘",
+     "serial": 4995,
+     "source": "亲历",
+     "time": 8005,
+     "weight": 1,
+     "who": "yan"
+    },
+    {
+     "key": "joint",
+     "peer": "lian",
+     "place": "(166.0, 104.0)",
+     "result": "共同核对潮纹",
+     "serial": 4999,
+     "source": "亲历",
+     "time": 8020,
+     "weight": 1,
+     "who": "yan"
+    }
+   ],
+   "stage": "won",
+   "trips": 30,
+   "trust": {
+    "lian": 9,
+    "player": 1,
+    "smith": 9,
+    "tao": 6,
+    "wan": 9,
+    "xiu": 9
+   },
+   "xp": 104
+  }
+ },
+ "events": [
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 5,
+   "personal": {},
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "k": "wake",
+    "method": "spell",
+    "n": 5,
+    "offer": "",
+    "origin": "",
+    "player": true,
+    "t": 6652.53333332067,
+    "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 6751.3,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 5,
+   "personal": {},
+   "routes": {
+    "tao": "pool"
+   },
+   "saga": -1,
+   "settled": {
+    "actors": [],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "k": "wake",
+    "method": "spell",
+    "n": 5,
+    "offer": "",
+    "origin": "",
+    "player": true,
+    "t": 6652.53333332067,
+    "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 6792.5,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 5,
+   "personal": {},
+   "routes": {
+    "tao": "pool"
+   },
+   "saga": 56,
+   "settled": {
+    "actors": [],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "k": "wake",
+    "method": "spell",
+    "n": 5,
+    "offer": "",
+    "origin": "",
+    "player": true,
+    "t": 6652.53333332067,
+    "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "open",
+   "t": 6807.5,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 5,
+   "personal": {
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 56,
+   "settled": {
+    "actors": [],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "k": "wake",
+    "method": "spell",
+    "n": 5,
+    "offer": "",
+    "origin": "",
+    "player": true,
+    "t": 6652.53333332067,
+    "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "open",
+   "t": 6809.8,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 5,
+   "personal": {
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 56,
+   "settled": {
+    "actors": [],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "k": "wake",
+    "method": "spell",
+    "n": 5,
+    "offer": "",
+    "origin": "",
+    "player": true,
+    "t": 6652.53333332067,
+    "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "reply",
+   "t": 6811.8,
+   "team": [],
+   "why": "",
+   "words": "提议弥朔领队，全队平分？"
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 5,
+   "personal": {
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "shi": "snare"
+   },
+   "saga": 56,
+   "settled": {
+    "actors": [],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "k": "wake",
+    "method": "spell",
+    "n": 5,
+    "offer": "",
+    "origin": "",
+    "player": true,
+    "t": 6652.53333332067,
+    "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "reply",
+   "t": 6813.1,
+   "team": [],
+   "why": "",
+   "words": "提议弥朔领队，全队平分？"
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 5,
+   "personal": {
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "shi": "snare"
+   },
+   "saga": -1,
+   "settled": {
+    "actors": [],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "k": "wake",
+    "method": "spell",
+    "n": 5,
+    "offer": "",
+    "origin": "",
+    "player": true,
+    "t": 6652.53333332067,
+    "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 6815.8,
+   "team": [
+    "mi",
+    "wu"
+   ],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 6,
+   "personal": {
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "shi": "snare"
+   },
+   "saga": -1,
+   "stage": 1,
+   "state": "open",
+   "step": "",
+   "t": 6817.8,
+   "team": [
+    "mi",
+    "wu"
+   ],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 6,
+   "personal": {
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "shi": "snare"
+   },
+   "saga": -1,
+   "stage": 1,
+   "state": "open",
+   "step": "",
+   "t": 6820.5,
+   "team": [
+    "mi",
+    "wu",
+    "tao"
+   ],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 6,
+   "personal": {
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 1,
+   "state": "open",
+   "step": "",
+   "t": 6840.9,
+   "team": [
+    "mi",
+    "wu",
+    "tao"
+   ],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 6,
+   "personal": {
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 1,
+   "state": "open",
+   "step": "",
+   "t": 6850.5,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [
+    "wu"
+   ],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 6,
+   "personal": {
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 2,
+   "state": "scout",
+   "step": "",
+   "t": 6850.8,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [
+    "wu"
+   ],
+   "intent": [
+    "独自施术",
+    "本地",
+    ""
+   ],
+   "method": "spell",
+   "n": 6,
+   "personal": {
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 3,
+   "state": "walk",
+   "step": "",
+   "t": 6862.8,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [
+    "wu"
+   ],
+   "intent": [
+    "独自施术",
+    "本地",
+    ""
+   ],
+   "method": "spell",
+   "n": 6,
+   "personal": {
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 4,
+   "state": "walk",
+   "step": "",
+   "t": 6890.4,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 6,
+   "personal": {
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "铁铺新收10块矿，矿车过林惊起回声",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+    "k": "echo",
+    "method": "spell",
+    "n": 6,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 6901.24999998645,
+    "text": "倒响风脉 · 乌澈在蜜蜡巢施术，风墙挡住飞刺",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 6901.2,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 6,
+   "personal": {
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "mi": "feed"
+   },
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "铁铺新收10块矿，矿车过林惊起回声",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+    "k": "echo",
+    "method": "spell",
+    "n": 6,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 6901.24999998645,
+    "text": "倒响风脉 · 乌澈在蜜蜡巢施术，风墙挡住飞刺",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 6921.1,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 6,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "铁铺新收10块矿，矿车过林惊起回声",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+    "k": "echo",
+    "method": "spell",
+    "n": 6,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 6901.24999998645,
+    "text": "倒响风脉 · 乌澈在蜜蜡巢施术，风墙挡住飞刺",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 6949.9,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 6,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "wu": "chart"
+   },
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "铁铺新收10块矿，矿车过林惊起回声",
+    "follow": "重车压道、矿车又至 · 护墙被矿车震松 · 只暂缓（强度2／需3）",
+    "k": "echo",
+    "method": "spell",
+    "n": 6,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 6901.24999998645,
+    "text": "倒响风脉 · 乌澈在蜜蜡巢施术，风墙挡住飞刺",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7003.3,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 6,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "铁铺新收10块矿，矿车过林惊起回声",
+    "follow": "重车压道、矿车又至 · 护墙被矿车震松 · 只暂缓（强度2／需3）",
+    "k": "echo",
+    "method": "spell",
+    "n": 6,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 6901.24999998645,
+    "text": "倒响风脉 · 乌澈在蜜蜡巢施术，风墙挡住飞刺",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7050.1,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "dew",
+   "crew": [],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 1,
+   "state": "open",
+   "step": "",
+   "t": 7066.3,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "dew",
+   "crew": [
+    "shi"
+   ],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 2,
+   "state": "scout",
+   "step": "",
+   "t": 7074.3,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "dew",
+   "crew": [
+    "shi"
+   ],
+   "intent": [
+    "独自施术",
+    "本地",
+    ""
+   ],
+   "method": "spell",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 3,
+   "state": "walk",
+   "step": "",
+   "t": 7086.3,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "dew",
+   "crew": [
+    "shi"
+   ],
+   "intent": [
+    "独自施术",
+    "本地",
+    ""
+   ],
+   "method": "spell",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 4,
+   "state": "review",
+   "step": "",
+   "t": 7090.7,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "dew",
+   "crew": [
+    "shi"
+   ],
+   "intent": [
+    "施术应变",
+    "本地",
+    ""
+   ],
+   "method": "spell",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 5,
+   "state": "walk",
+   "step": "",
+   "t": 7100.7,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "shi"
+    ],
+    "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+    "k": "dew",
+    "method": "spell",
+    "n": 7,
+    "offer": "施术应变",
+    "origin": "本地",
+    "player": false,
+    "t": 7110.74999998721,
+    "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7110.7,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": 57,
+   "settled": {
+    "actors": [
+     "shi"
+    ],
+    "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+    "k": "dew",
+    "method": "spell",
+    "n": 7,
+    "offer": "施术应变",
+    "origin": "本地",
+    "player": false,
+    "t": 7110.74999998721,
+    "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "open",
+   "t": 7123.8,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": 57,
+   "settled": {
+    "actors": [
+     "shi"
+    ],
+    "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+    "k": "dew",
+    "method": "spell",
+    "n": 7,
+    "offer": "施术应变",
+    "origin": "本地",
+    "player": false,
+    "t": 7110.74999998721,
+    "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "reply",
+   "t": 7127.8,
+   "team": [],
+   "why": "",
+   "words": "提议石遥领队，全队平分？"
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "shi"
+    ],
+    "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+    "k": "dew",
+    "method": "spell",
+    "n": 7,
+    "offer": "施术应变",
+    "origin": "本地",
+    "player": false,
+    "t": 7110.74999998721,
+    "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7131.8,
+   "team": [
+    "shi",
+    "mi"
+   ],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "shi"
+    ],
+    "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+    "k": "dew",
+    "method": "spell",
+    "n": 7,
+    "offer": "施术应变",
+    "origin": "本地",
+    "player": false,
+    "t": 7110.74999998721,
+    "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7132.1,
+   "team": [
+    "shi",
+    "mi",
+    "tao"
+   ],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "shi"
+    ],
+    "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需3",
+    "k": "dew",
+    "method": "spell",
+    "n": 7,
+    "offer": "施术应变",
+    "origin": "本地",
+    "player": false,
+    "t": 7110.74999998721,
+    "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7166.1,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": 58,
+   "settled": {
+    "actors": [
+     "shi"
+    ],
+    "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "水渠吃紧、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需3）",
+    "k": "dew",
+    "method": "spell",
+    "n": 7,
+    "offer": "施术应变",
+    "origin": "本地",
+    "player": false,
+    "t": 7110.74999998721,
+    "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "open",
+   "t": 7231.6,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": 58,
+   "settled": {
+    "actors": [
+     "shi"
+    ],
+    "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "水渠吃紧、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需3）",
+    "k": "dew",
+    "method": "spell",
+    "n": 7,
+    "offer": "施术应变",
+    "origin": "本地",
+    "player": false,
+    "t": 7110.74999998721,
+    "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "reply",
+   "t": 7235.9,
+   "team": [],
+   "why": "",
+   "words": "提议石遥领队，全队平分？"
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "shi"
+    ],
+    "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "水渠吃紧、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需3）",
+    "k": "dew",
+    "method": "spell",
+    "n": 7,
+    "offer": "施术应变",
+    "origin": "本地",
+    "player": false,
+    "t": 7110.74999998721,
+    "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7238.9,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 7,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {
+    "yan": "pool"
+   },
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "shi"
+    ],
+    "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "水渠吃紧、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需3）",
+    "k": "dew",
+    "method": "spell",
+    "n": 7,
+    "offer": "施术应变",
+    "origin": "本地",
+    "player": false,
+    "t": 7110.74999998721,
+    "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7270.3,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "wake",
+   "crew": [],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {
+    "yan": "pool"
+   },
+   "saga": -1,
+   "stage": 1,
+   "state": "open",
+   "step": "",
+   "t": 7275.8,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "wake",
+   "crew": [
+    "wu"
+   ],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    }
+   },
+   "routes": {
+    "yan": "pool"
+   },
+   "saga": -1,
+   "stage": 2,
+   "state": "scout",
+   "step": "",
+   "t": 7303.8,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "wake",
+   "crew": [
+    "wu"
+   ],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 2,
+   "state": "scout",
+   "step": "",
+   "t": 7311.4,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "wake",
+   "crew": [
+    "wu"
+   ],
+   "intent": [
+    "独自施术",
+    "本地",
+    ""
+   ],
+   "method": "spell",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 3,
+   "state": "walk",
+   "step": "",
+   "t": 7315.8,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "wake",
+   "crew": [
+    "wu"
+   ],
+   "intent": [
+    "独自施术",
+    "本地",
+    ""
+   ],
+   "method": "spell",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "tao": "beacon"
+   },
+   "saga": -1,
+   "stage": 3,
+   "state": "walk",
+   "step": "",
+   "t": 7340.7,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "wake",
+   "crew": [
+    "wu"
+   ],
+   "intent": [
+    "独自施术",
+    "本地",
+    ""
+   ],
+   "method": "spell",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "tao": "beacon"
+   },
+   "saga": -1,
+   "stage": 4,
+   "state": "walk",
+   "step": "",
+   "t": 7349.2,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "wake",
+   "crew": [
+    "wu"
+   ],
+   "intent": [
+    "独自施术",
+    "本地",
+    ""
+   ],
+   "method": "spell",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "tao": "beacon"
+   },
+   "saga": 59,
+   "stage": 4,
+   "state": "walk",
+   "step": "open",
+   "t": 7355.4,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "tao": "beacon"
+   },
+   "saga": 59,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需2",
+    "k": "wake",
+    "method": "spell",
+    "n": 8,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 7357.64999998811,
+    "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "open",
+   "t": 7357.6,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "tao": "beacon"
+   },
+   "saga": 59,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需2",
+    "k": "wake",
+    "method": "spell",
+    "n": 8,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 7357.64999998811,
+    "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "reply",
+   "t": 7359.5,
+   "team": [],
+   "why": "",
+   "words": "提议石遥领队，全队平分？"
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "tao": "beacon"
+   },
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需2",
+    "k": "wake",
+    "method": "spell",
+    "n": 8,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 7357.64999998811,
+    "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7363.5,
+   "team": [
+    "shi",
+    "mi"
+   ],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需2",
+    "k": "wake",
+    "method": "spell",
+    "n": 8,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 7357.64999998811,
+    "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7383.9,
+   "team": [
+    "shi",
+    "mi"
+   ],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "follow": "暂时平息 · 64秒后复查，强度2／预计需2",
+    "k": "wake",
+    "method": "spell",
+    "n": 8,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 7357.64999998811,
+    "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7399.1,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 60,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+    "k": "wake",
+    "method": "spell",
+    "n": 8,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 7357.64999998811,
+    "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "open",
+   "t": 7464.7,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "shi": "flue"
+   },
+   "saga": 60,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+    "k": "wake",
+    "method": "spell",
+    "n": 8,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 7357.64999998811,
+    "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "open",
+   "t": 7467.1,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "shi": "flue"
+   },
+   "saga": 60,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+    "k": "wake",
+    "method": "spell",
+    "n": 8,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 7357.64999998811,
+    "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "reply",
+   "t": 7469.0,
+   "team": [],
+   "why": "",
+   "words": "提议弥朔领队，全队平分？"
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "mi": "flue",
+    "shi": "flue"
+   },
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+    "k": "wake",
+    "method": "spell",
+    "n": 8,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 7357.64999998811,
+    "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7471.2,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "mi": "flue"
+   },
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+    "k": "wake",
+    "method": "spell",
+    "n": 8,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 7357.64999998811,
+    "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7484.0,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 8,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "wu"
+    ],
+    "cause": "海雾漫过渡口，灯船偏离航道",
+    "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+    "k": "wake",
+    "method": "spell",
+    "n": 8,
+    "offer": "独自施术",
+    "origin": "本地",
+    "player": false,
+    "t": 7357.64999998811,
+    "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7488.1,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 1,
+   "state": "open",
+   "step": "",
+   "t": 7522.8,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [
+    "shi"
+   ],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 2,
+   "state": "scout",
+   "step": "",
+   "t": 7535.8,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [
+    "shi",
+    "mi"
+   ],
+   "intent": [
+    "邀弥朔合勘",
+    "本地",
+    ""
+   ],
+   "method": "trace",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 3,
+   "state": "reply",
+   "step": "",
+   "t": 7547.8,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [
+    "shi",
+    "mi"
+   ],
+   "intent": [
+    "结伴分工",
+    "本地",
+    ""
+   ],
+   "method": "pair",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 4,
+   "state": "walk",
+   "step": "",
+   "t": 7559.8,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "echo",
+   "crew": [
+    "shi",
+    "mi"
+   ],
+   "intent": [
+    "结伴分工",
+    "本地",
+    ""
+   ],
+   "method": "pair",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 61,
+   "stage": 4,
+   "state": "walk",
+   "step": "open",
+   "t": 7581.7,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "echo",
+   "crew": [
+    "shi",
+    "mi"
+   ],
+   "intent": [
+    "结伴分工",
+    "本地",
+    ""
+   ],
+   "method": "pair",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 61,
+   "stage": 4,
+   "state": "walk",
+   "step": "reply",
+   "t": 7586.4,
+   "team": [],
+   "why": "",
+   "words": "提议乌澈领队，全队平分？"
+  },
+  {
+   "case": "echo",
+   "crew": [
+    "shi",
+    "mi"
+   ],
+   "intent": [
+    "结伴分工",
+    "本地",
+    ""
+   ],
+   "method": "pair",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 61,
+   "stage": 5,
+   "state": "walk",
+   "step": "reply",
+   "t": 7590.2,
+   "team": [],
+   "why": "",
+   "words": "提议乌澈领队，全队平分？"
+  },
+  {
+   "case": "echo",
+   "crew": [
+    "shi",
+    "mi"
+   ],
+   "intent": [
+    "结伴分工",
+    "本地",
+    ""
+   ],
+   "method": "pair",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 5,
+   "state": "walk",
+   "step": "",
+   "t": 7590.4,
+   "team": [
+    "wu",
+    "tao"
+   ],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "shi",
+     "mi"
+    ],
+    "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收20块矿，矿车过林惊起回声",
+    "follow": "暂时平息 · 64秒后复查，强度4／预计需3",
+    "k": "echo",
+    "method": "pair",
+    "n": 9,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7598.04999998898,
+    "text": "倒响风脉 · 石遥、弥朔在隐树洞合勘，风墙挡住飞刺",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7598.0,
+   "team": [
+    "wu",
+    "tao"
+   ],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "shi",
+     "mi"
+    ],
+    "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收20块矿，矿车过林惊起回声",
+    "follow": "暂时平息 · 64秒后复查，强度4／预计需3",
+    "k": "echo",
+    "method": "pair",
+    "n": 9,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7598.04999998898,
+    "text": "倒响风脉 · 石遥、弥朔在隐树洞合勘，风墙挡住飞刺",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7627.2,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 62,
+   "settled": {
+    "actors": [
+     "shi",
+     "mi"
+    ],
+    "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收20块矿，矿车过林惊起回声",
+    "follow": "重车压道、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+    "k": "echo",
+    "method": "pair",
+    "n": 9,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7598.04999998898,
+    "text": "倒响风脉 · 石遥、弥朔在隐树洞合勘，风墙挡住飞刺",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "open",
+   "t": 7692.8,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 62,
+   "settled": {
+    "actors": [
+     "shi",
+     "mi"
+    ],
+    "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收20块矿，矿车过林惊起回声",
+    "follow": "重车压道、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+    "k": "echo",
+    "method": "pair",
+    "n": 9,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7598.04999998898,
+    "text": "倒响风脉 · 石遥、弥朔在隐树洞合勘，风墙挡住飞刺",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "reply",
+   "t": 7698.2,
+   "team": [],
+   "why": "",
+   "words": "提议石遥领队，全队平分？"
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 9,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "shi",
+     "mi"
+    ],
+    "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收20块矿，矿车过林惊起回声",
+    "follow": "重车压道、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+    "k": "echo",
+    "method": "pair",
+    "n": 9,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7598.04999998898,
+    "text": "倒响风脉 · 石遥、弥朔在隐树洞合勘，风墙挡住飞刺",
+    "v": 1
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7700.0,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "dew",
+   "crew": [],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 1,
+   "state": "open",
+   "step": "",
+   "t": 7763.3,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "dew",
+   "crew": [
+    "yan"
+   ],
+   "intent": [
+    "",
+    "",
+    ""
+   ],
+   "method": "trace",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 2,
+   "state": "scout",
+   "step": "",
+   "t": 7771.3,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "dew",
+   "crew": [
+    "yan",
+    "tao"
+   ],
+   "intent": [
+    "邀陶茵合勘",
+    "本地",
+    ""
+   ],
+   "method": "trace",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 3,
+   "state": "reply",
+   "step": "",
+   "t": 7783.3,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "dew",
+   "crew": [
+    "yan",
+    "tao"
+   ],
+   "intent": [
+    "结伴分工",
+    "本地",
+    ""
+   ],
+   "method": "pair",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 4,
+   "state": "walk",
+   "step": "",
+   "t": 7795.3,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "dew",
+   "crew": [
+    "yan",
+    "tao"
+   ],
+   "intent": [
+    "结伴分工",
+    "本地",
+    ""
+   ],
+   "method": "pair",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 63,
+   "stage": 4,
+   "state": "walk",
+   "step": "open",
+   "t": 7821.1,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "dew",
+   "crew": [
+    "yan",
+    "tao"
+   ],
+   "intent": [
+    "结伴分工",
+    "本地",
+    ""
+   ],
+   "method": "pair",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 63,
+   "stage": 4,
+   "state": "walk",
+   "step": "reply",
+   "t": 7826.5,
+   "team": [],
+   "why": "",
+   "words": "提议石遥领队，全队平分？"
+  },
+  {
+   "case": "dew",
+   "crew": [
+    "yan",
+    "tao"
+   ],
+   "intent": [
+    "结伴分工",
+    "本地",
+    ""
+   ],
+   "method": "pair",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 4,
+   "state": "walk",
+   "step": "",
+   "t": 7830.5,
+   "team": [
+    "shi",
+    "wu"
+   ],
+   "why": ""
+  },
+  {
+   "case": "dew",
+   "crew": [
+    "yan",
+    "tao"
+   ],
+   "intent": [
+    "结伴分工",
+    "本地",
+    ""
+   ],
+   "method": "pair",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "stage": 5,
+   "state": "walk",
+   "step": "",
+   "t": 7845.6,
+   "team": [
+    "shi",
+    "wu"
+   ],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "yan",
+     "tao"
+    ],
+    "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "暂时平息 · 64秒后复查，强度4／预计需3",
+    "k": "dew",
+    "method": "pair",
+    "n": 10,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7858.14999998993,
+    "text": "白霜药圃 · 砚灯、陶茵在西桥药圃合勘，渠水流回药圃",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7858.1,
+   "team": [
+    "shi",
+    "wu"
+   ],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "yan",
+     "tao"
+    ],
+    "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "暂时平息 · 64秒后复查，强度4／预计需3",
+    "k": "dew",
+    "method": "pair",
+    "n": 10,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7858.14999998993,
+    "text": "白霜药圃 · 砚灯、陶茵在西桥药圃合勘，渠水流回药圃",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7866.5,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 64,
+   "settled": {
+    "actors": [
+     "yan",
+     "tao"
+    ],
+    "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "水渠吃紧、余患1 · 水道稳住，药圃得水（强度4／需3）",
+    "k": "dew",
+    "method": "pair",
+    "n": 10,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7858.14999998993,
+    "text": "白霜药圃 · 砚灯、陶茵在西桥药圃合勘，渠水流回药圃",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "open",
+   "t": 7932.1,
+   "team": [],
+   "why": "",
+   "words": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": 64,
+   "settled": {
+    "actors": [
+     "yan",
+     "tao"
+    ],
+    "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "水渠吃紧、余患1 · 水道稳住，药圃得水（强度4／需3）",
+    "k": "dew",
+    "method": "pair",
+    "n": 10,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7858.14999998993,
+    "text": "白霜药圃 · 砚灯、陶茵在西桥药圃合勘，渠水流回药圃",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "reply",
+   "t": 7936.7,
+   "team": [],
+   "why": "",
+   "words": "提议乌澈领队，全队平分？"
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "yan",
+     "tao"
+    ],
+    "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "水渠吃紧、余患1 · 水道稳住，药圃得水（强度4／需3）",
+    "k": "dew",
+    "method": "pair",
+    "n": 10,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7858.14999998993,
+    "text": "白霜药圃 · 砚灯、陶茵在西桥药圃合勘，渠水流回药圃",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7939.3,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {
+    "xiu": "beacon"
+   },
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "yan",
+     "tao"
+    ],
+    "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "水渠吃紧、余患1 · 水道稳住，药圃得水（强度4／需3）",
+    "k": "dew",
+    "method": "pair",
+    "n": 10,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7858.14999998993,
+    "text": "白霜药圃 · 砚灯、陶茵在西桥药圃合勘，渠水流回药圃",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7940.1,
+   "team": [],
+   "why": ""
+  },
+  {
+   "case": "",
+   "crew": [],
+   "method": "",
+   "n": 10,
+   "personal": {
+    "mi": {
+     "den": "feed",
+     "kiln": "flue"
+    },
+    "shi": {
+     "den": "snare",
+     "kiln": "flue"
+    },
+    "tao": {
+     "kiln": "pool",
+     "post": "beacon"
+    },
+    "wu": {
+     "post": "chart"
+    },
+    "xiu": {
+     "post": "beacon"
+    },
+    "yan": {
+     "kiln": "pool"
+    }
+   },
+   "routes": {},
+   "saga": -1,
+   "settled": {
+    "actors": [
+     "yan",
+     "tao"
+    ],
+    "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+    "follow": "水渠吃紧、余患1 · 水道稳住，药圃得水（强度4／需3）",
+    "k": "dew",
+    "method": "pair",
+    "n": 10,
+    "offer": "结伴分工",
+    "origin": "本地",
+    "player": false,
+    "t": 7858.14999998993,
+    "text": "白霜药圃 · 砚灯、陶茵在西桥药圃合勘，渠水流回药圃",
+    "v": 0
+   },
+   "stage": -1,
+   "state": "",
+   "step": "",
+   "t": 7959.3,
+   "team": [],
+   "why": ""
+  }
+ ],
+ "final_clock": 8021.29999999052,
+ "fork": false,
+ "full": true,
+ "history": [
+  {
+   "actors": [
+    "wu",
+    "shi"
+   ],
+   "cause": "季风漫过渡口，灯船偏离航道",
+   "k": "wake",
+   "method": "pair",
+   "n": 1,
+   "offer": "分粮合勘",
+   "origin": "云端",
+   "player": false,
+   "t": 5878.18333333194,
+   "text": "雾中归灯 · 乌澈、石遥在北灯龛合勘，归灯照亮潮路",
+   "v": 1
+  },
+  {
+   "actors": [
+    "mi"
+   ],
+   "cause": "药圃余2株，柜台余1株 · 灌渠结霜",
+   "k": "dew",
+   "method": "trace",
+   "n": 2,
+   "offer": "依痕迹应变",
+   "origin": "云端",
+   "player": false,
+   "t": 6071.76666666246,
+   "text": "白霜药圃 · 弥朔在逆泉眼开东闸，渠水流回药圃",
+   "v": 1
+  },
+  {
+   "actors": [],
+   "cause": "铁铺新收10块矿，矿车过林惊起回声",
+   "k": "echo",
+   "method": "trace",
+   "n": 3,
+   "offer": "结伴分工",
+   "origin": "云端",
+   "player": true,
+   "t": 6263.24999999301,
+   "text": "倒响风脉 · 旅人在蜜蜡巢敲两拍，风墙挡住飞刺",
+   "v": 0
+  },
+  {
+   "actors": [
+    "tao"
+   ],
+   "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+   "k": "dew",
+   "method": "trace",
+   "n": 4,
+   "offer": "依痕迹应变",
+   "origin": "本地",
+   "player": false,
+   "t": 6469.99999999,
+   "text": "白霜药圃 · 陶茵在逆泉眼开东闸，渠水流回药圃",
+   "v": 1
+  },
+  {
+   "actors": [],
+   "cause": "海雾漫过渡口，灯船偏离航道",
+   "k": "wake",
+   "method": "spell",
+   "n": 5,
+   "offer": "",
+   "origin": "",
+   "player": true,
+   "t": 6652.53333332067,
+   "text": "雾中归灯 · 旅人在南灯龛施术，归灯照亮潮路",
+   "v": 0
+  },
+  {
+   "actors": [
+    "wu"
+   ],
+   "cause": "铁铺新收10块矿，矿车过林惊起回声",
+   "follow": "重车压道、矿车又至 · 护墙被矿车震松 · 只暂缓（强度2／需3）",
+   "k": "echo",
+   "method": "spell",
+   "n": 6,
+   "offer": "独自施术",
+   "origin": "本地",
+   "player": false,
+   "t": 6901.24999998645,
+   "text": "倒响风脉 · 乌澈在蜜蜡巢施术，风墙挡住飞刺",
+   "v": 0
+  },
+  {
+   "actors": [
+    "shi"
+   ],
+   "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+   "follow": "水渠吃紧、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需3）",
+   "k": "dew",
+   "method": "spell",
+   "n": 7,
+   "offer": "施术应变",
+   "origin": "本地",
+   "player": false,
+   "t": 7110.74999998721,
+   "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+   "v": 1
+  },
+  {
+   "actors": [
+    "wu"
+   ],
+   "cause": "海雾漫过渡口，灯船偏离航道",
+   "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+   "k": "wake",
+   "method": "spell",
+   "n": 8,
+   "offer": "独自施术",
+   "origin": "本地",
+   "player": false,
+   "t": 7357.64999998811,
+   "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+   "v": 0
+  },
+  {
+   "actors": [
+    "shi",
+    "mi"
+   ],
+   "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收20块矿，矿车过林惊起回声",
+   "follow": "重车压道、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+   "k": "echo",
+   "method": "pair",
+   "n": 9,
+   "offer": "结伴分工",
+   "origin": "本地",
+   "player": false,
+   "t": 7598.04999998898,
+   "text": "倒响风脉 · 石遥、弥朔在隐树洞合勘，风墙挡住飞刺",
+   "v": 1
+  },
+  {
+   "actors": [
+    "yan",
+    "tao"
+   ],
+   "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+   "follow": "水渠吃紧、余患1 · 水道稳住，药圃得水（强度4／需3）",
+   "k": "dew",
+   "method": "pair",
+   "n": 10,
+   "offer": "结伴分工",
+   "origin": "本地",
+   "player": false,
+   "t": 7858.14999998993,
+   "text": "白霜药圃 · 砚灯、陶茵在西桥药圃合勘，渠水流回药圃",
+   "v": 0
+  }
+ ],
+ "live": false,
+ "reloaded": true,
+ "save": 3289,
+ "start": {
+  "lian": {
+   "decisions": 4,
+   "expertise": "",
+   "food": 3,
+   "goal": "把盐换成生活费",
+   "receipts": [
+    {
+     "key": "joint",
+     "peer": "wan",
+     "place": "(166.0, 104.0)",
+     "result": "和晚禾合校南灯龛",
+     "serial": 4135,
+     "source": "亲历",
+     "time": 6702,
+     "weight": 1,
+     "who": "lian"
+    },
+    {
+     "key": "route",
+     "peer": "",
+     "place": "(166.0, 101.0)",
+     "result": "决定到灯河镇学烤麦饼",
+     "serial": 4140,
+     "source": "亲历",
+     "time": 6705,
+     "weight": 0,
+     "who": "lian"
+    },
+    {
+     "key": "cook",
+     "peer": "",
+     "place": "(35.0, 119.0)",
+     "result": "用井水备了2份行粮",
+     "serial": 4183,
+     "source": "亲历",
+     "time": 6751,
+     "weight": 0,
+     "who": "lian"
+    }
+   ],
+   "stage": "won",
+   "trips": 25,
+   "trust": {
+    "player": 1,
+    "smith": 9,
+    "tao": 8,
+    "wan": 9,
+    "xiu": 0,
+    "yan": 5
+   },
+   "xp": 93
+  },
+  "mi": {
+   "decisions": 8,
+   "expertise": "",
+   "food": 3,
+   "goal": "",
+   "receipts": [
+    {
+     "key": "forage",
+     "peer": "",
+     "place": "(20.0, 96.0)",
+     "result": "过西桥采药",
+     "serial": 4178,
+     "source": "亲历",
+     "time": 6740,
+     "weight": 0,
+     "who": "mi"
+    },
+    {
+     "key": "report",
+     "peer": "",
+     "place": "(34.0, 119.0)",
+     "result": "陶茵在外，西桥药圃的收获先随身带着",
+     "serial": 4181,
+     "source": "亲历",
+     "time": 6749,
+     "weight": 1,
+     "who": "mi"
+    },
+    {
+     "key": "clinic",
+     "peer": "",
+     "place": "(34.0, 119.0)",
+     "result": "在折枝驿药柜交一株药草，收两灯铢",
+     "serial": 4182,
+     "source": "亲历",
+     "time": 6750,
+     "weight": 0,
+     "who": "mi"
+    }
+   ],
+   "stage": "",
+   "trips": 56,
+   "trust": {
+    "lian": -1,
+    "player": -2,
+    "shi": 9,
+    "smith": 9,
+    "tao": 9,
+    "wan": -1,
+    "wu": 9,
+    "xia": -2,
+    "yan": -1
+   },
+   "xp": 169
+  },
+  "shi": {
+   "decisions": 11,
+   "expertise": "",
+   "food": 2,
+   "goal": "",
+   "receipts": [
+    {
+     "key": "east_market",
+     "peer": "smith",
+     "place": "(112.0, 117.0)",
+     "result": "用荧穗向岚铎换了口粮和 2 灯铢，修好嵌铜短斧",
+     "serial": 4147,
+     "source": "亲历",
+     "swap": {
+      "交出": "荧穗",
+      "修好": "嵌铜短斧",
+      "对方": "岚铎",
+      "换回": "口粮 1 份、2 灯铢"
+     },
+     "time": 6718,
+     "weight": 1,
+     "who": "shi"
+    },
+    {
+     "key": "east_home",
+     "peer": "",
+     "place": "(36.0, 118.0)",
+     "result": "从荧穗滩回驿休整",
+     "serial": 4170,
+     "source": "亲历",
+     "time": 6738,
+     "weight": 0,
+     "who": "shi"
+    },
+    {
+     "key": "ship",
+     "peer": "",
+     "place": "(36.0, 120.0)",
+     "result": "接下运单284 · 取术书 · 铃禾书坊",
+     "serial": 4179,
+     "source": "亲历",
+     "time": 6742,
+     "weight": 0,
+     "who": "shi"
+    }
+   ],
+   "stage": "",
+   "trips": 61,
+   "trust": {
+    "lian": -1,
+    "mi": 9,
+    "player": -1,
+    "smith": 9,
+    "tao": 9,
+    "wan": -1,
+    "wu": 9,
+    "xia": -1,
+    "yan": -1
+   },
+   "xp": 179
+  },
+  "tao": {
+   "decisions": 9,
+   "expertise": "",
+   "food": 26,
+   "goal": "接下一张折枝驿至灯河铁铺的矿石运单并完成交付，实收运费以补充送货生计的铜钱",
+   "receipts": [
+    {
+     "key": "east_home",
+     "peer": "",
+     "place": "(36.0, 118.0)",
+     "result": "从灯岸客栈回驿休整",
+     "serial": 4154,
+     "source": "亲历",
+     "time": 6726,
+     "weight": 0,
+     "who": "tao"
+    },
+    {
+     "key": "ship",
+     "peer": "",
+     "place": "(35.0, 118.0)",
+     "result": "接下运单285 · 取行粮 · 折枝驿",
+     "serial": 4157,
+     "source": "亲历",
+     "time": 6729,
+     "weight": 0,
+     "who": "tao"
+    },
+    {
+     "key": "shipping",
+     "peer": "",
+     "place": "(111.0, 118.0)",
+     "result": "送达灯河铁铺，实收3灯铢",
+     "serial": 4184,
+     "source": "亲历",
+     "time": 6751,
+     "weight": 0,
+     "who": "tao"
+    }
+   ],
+   "stage": "won",
+   "trips": 65,
+   "trust": {
+    "lian": 7,
+    "mi": 9,
+    "player": 0,
+    "shi": 9,
+    "smith": 9,
+    "wan": 7,
+    "wu": 9,
+    "xia": -1,
+    "xiu": 5,
+    "yan": 4
+   },
+   "xp": 198
+  },
+  "wan": {
+   "decisions": 5,
+   "expertise": "",
+   "food": 2,
+   "goal": "让缺粮的织户有饭吃",
+   "receipts": [
+    {
+     "key": "help",
+     "peer": "",
+     "place": "(155.0, 120.0)",
+     "result": "给余粮最少的织户送了米汤",
+     "serial": 4168,
+     "source": "亲历",
+     "time": 6737,
+     "weight": 0,
+     "who": "wan"
+    },
+    {
+     "key": "review",
+     "peer": "",
+     "place": "(155.0, 120.0)",
+     "result": "心愿 让缺粮的织户有饭吃 · 行程结束 · 阶段达成 · 米汤送达 1/1",
+     "serial": 4169,
+     "source": "个人判断 · 亲历",
+     "time": 6737,
+     "weight": 0,
+     "who": "wan"
+    },
+    {
+     "key": "purpose",
+     "peer": "",
+     "place": "(155.0, 120.0)",
+     "result": "为渡口织户筹粮 · 十二户要开饭，火塘余粮3",
+     "serial": 4177,
+     "source": "未来计划",
+     "time": 6740,
+     "weight": 0,
+     "who": "wan"
+    }
+   ],
+   "stage": "won",
+   "trips": 28,
+   "trust": {
+    "lian": 9,
+    "player": 1,
+    "smith": 9,
+    "tao": 7,
+    "xiu": 9,
+    "yan": 9
+   },
+   "xp": 102
+  },
+  "wu": {
+   "decisions": 9,
+   "expertise": "",
+   "food": 3,
+   "goal": "走访北门水槽，完成一次野外行程并回驿交差",
+   "receipts": [
+    {
+     "key": "east_home",
+     "peer": "",
+     "place": "(36.0, 118.0)",
+     "result": "从灯河铁铺回驿休整",
+     "serial": 4162,
+     "source": "亲历",
+     "time": 6733,
+     "weight": 0,
+     "who": "wu"
+    },
+    {
+     "key": "career",
+     "peer": "",
+     "place": "(30.0, 119.0)",
+     "result": "上一阶段已达成。这阵子我想专心冒险，完成行程 0/2。看过石滩清障的悬赏，想去护路",
+     "serial": 4172,
+     "source": "个人判断 · 本地",
+     "time": 6738,
+     "weight": 0,
+     "who": "wu"
+    },
+    {
+     "key": "ship",
+     "peer": "",
+     "place": "(30.0, 119.0)",
+     "result": "接下运单282 · 取矿石 · 折枝驿",
+     "serial": 4174,
+     "source": "亲历",
+     "time": 6740,
+     "weight": 0,
+     "who": "wu"
+    }
+   ],
+   "stage": "won",
+   "trips": 52,
+   "trust": {
+    "mi": 9,
+    "player": -1,
+    "shi": 9,
+    "smith": 9,
+    "tao": 9,
+    "xia": -2
+   },
+   "xp": 162
+  },
+  "xia": {
+   "decisions": 9,
+   "expertise": "",
+   "food": 0,
+   "goal": "",
+   "receipts": [
+    {
+     "key": "notice",
+     "peer": "",
+     "place": "(49.0, 80.0)",
+     "result": "山道运粮 · 分得3灯铢",
+     "serial": 3656,
+     "source": "亲历",
+     "time": 5937,
+     "weight": 0,
+     "who": "xia"
+    },
+    {
+     "key": "field56",
+     "peer": "player",
+     "place": "(92.0, 62.0)",
+     "result": "与旅人补全月潭风卷的「听风」",
+     "serial": 3775,
+     "source": "亲历",
+     "time": 6130,
+     "weight": 1,
+     "who": "xia"
+    },
+    {
+     "key": "cast_spike",
+     "peer": "",
+     "place": "(32.0, 89.0)",
+     "result": "对铁甲卫施展了冰锥",
+     "serial": 4173,
+     "source": "亲历",
+     "time": 6739,
+     "weight": 0,
+     "who": "xia"
+    }
+   ],
+   "stage": "",
+   "trips": 4,
+   "trust": {
+    "player": 9
+   },
+   "xp": 13
+  },
+  "xiu": {
+   "decisions": 2,
+   "expertise": "",
+   "food": 3,
+   "goal": "把盐换成生活费",
+   "receipts": [
+    {
+     "key": "help",
+     "peer": "",
+     "place": "(155.0, 120.0)",
+     "result": "给余粮最少的织户送了米汤",
+     "serial": 4163,
+     "source": "亲历",
+     "time": 6734,
+     "weight": 0,
+     "who": "xiu"
+    },
+    {
+     "key": "review",
+     "peer": "",
+     "place": "(155.0, 120.0)",
+     "result": "心愿 让缺粮的织户有饭吃 · 行程结束 · 阶段达成 · 米汤送达 1/1",
+     "serial": 4164,
+     "source": "个人判断 · 亲历",
+     "time": 6734,
+     "weight": 0,
+     "who": "xiu"
+    },
+    {
+     "key": "purpose",
+     "peer": "",
+     "place": "(155.0, 120.0)",
+     "result": "把盐换成生活费 · 我打算采盐 → 运盐。",
+     "serial": 4167,
+     "source": "未来计划",
+     "time": 6737,
+     "weight": 0,
+     "who": "xiu"
+    }
+   ],
+   "stage": "active",
+   "trips": 26,
+   "trust": {
+    "lian": 0,
+    "player": 1,
+    "smith": 9,
+    "tao": 5,
+    "wan": 9,
+    "yan": 9
+   },
+   "xp": 94
+  },
+  "yan": {
+   "decisions": 2,
+   "expertise": "",
+   "food": 3,
+   "goal": "把盐换成生活费",
+   "receipts": [
+    {
+     "key": "help",
+     "peer": "",
+     "place": "(155.0, 120.0)",
+     "result": "给余粮最少的织户送了米汤",
+     "serial": 4175,
+     "source": "亲历",
+     "time": 6740,
+     "weight": 0,
+     "who": "yan"
+    },
+    {
+     "key": "review",
+     "peer": "",
+     "place": "(155.0, 120.0)",
+     "result": "心愿 让缺粮的织户有饭吃 · 行程结束 · 阶段达成 · 米汤送达 1/1",
+     "serial": 4176,
+     "source": "个人判断 · 亲历",
+     "time": 6740,
+     "weight": 0,
+     "who": "yan"
+    },
+    {
+     "key": "purpose",
+     "peer": "",
+     "place": "(155.0, 120.0)",
+     "result": "把盐换成生活费 · 我打算采盐 → 运盐。",
+     "serial": 4180,
+     "source": "未来计划",
+     "time": 6743,
+     "weight": 0,
+     "who": "yan"
+    }
+   ],
+   "stage": "active",
+   "trips": 25,
+   "trust": {
+    "lian": 5,
+    "player": 1,
+    "smith": 9,
+    "tao": 5,
+    "wan": 9,
+    "xiu": 9
+   },
+   "xp": 90
+  }
+ },
+ "status": "complete",
+ "turns": [],
+ "wall_ms": 19676
+}

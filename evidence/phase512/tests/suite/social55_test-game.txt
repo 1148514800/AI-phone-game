@@ -1,0 +1,53 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS request from actual shortage
+PASS consent reserves no food
+PASS tracked deadline
+PASS pledge reloaded
+PASS no remote transfer
+PASS one ration and trust on receipt
+PASS no double spending
+PASS journal reload
+PASS broken causal chain refused
+PASS request from actual shortage
+PASS consent reserves no food
+PASS tracked deadline
+PASS pledge reloaded
+PASS withdrawal matters
+PASS no double spending
+PASS journal reload
+PASS broken causal chain refused
+PASS request from actual shortage
+PASS consent reserves no food
+PASS tracked deadline
+PASS pledge reloaded
+PASS missed deadline
+PASS no double spending
+PASS journal reload
+PASS broken causal chain refused
+PASS request from actual shortage
+PASS consent reserves no food
+PASS tracked deadline
+PASS pledge reloaded
+PASS need disappeared
+PASS no double spending
+PASS journal reload
+PASS broken causal chain refused
+PASS request from actual shortage
+PASS decline once
+PASS independent handoff
+PASS correct parties
+PASS no double spending
+PASS journal reload
+PASS broken causal chain refused
+PASS rumour is not a commitment
+PASS bad counter ["survey", 1, ["observe"]]
+PASS bad counter ["cash", 3, ["labor"]]
+PASS bad counter ["cash", 1, ["rest"]]
+PASS bad counter ["tide", 2, ["north", "south", "study"]]
+PASS bad counter ["field", 1, ["observe"]]
+PASS equipment is not learning
+PASS bounded history
+PASS partner history survives pruning and ends
+PASS pruned journal reload
+SOCIAL55 failures=0

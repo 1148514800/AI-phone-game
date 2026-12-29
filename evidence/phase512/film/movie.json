@@ -1,0 +1,29 @@
+{
+  "all_pts_verified": true,
+  "longest_gap_ms": 216,
+  "sample_count": 2790,
+  "stream": {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 540,
+    "avg_frame_rate": "62000/10331",
+    "duration": "464.862000",
+    "nb_frames": "2790"
+  },
+  "bytes": 60083445,
+  "sha256": "22f974f57a890a804dbf4aa77d0378064b544e91d6b0de1fff5f088ddf88ccdc",
+  "wall_ms": 465028,
+  "live": false,
+  "latency_ms": null,
+  "usage": {
+    "calls": 0,
+    "completion": 0,
+    "prompt": 0,
+    "spent": 0,
+    "uncertain": 0
+  },
+  "reasons": {},
+  "actors": {},
+  "kinds": {},
+  "accepted": 0
+}

@@ -1,0 +1,53 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS copy public 5.10 slot
+PASS 5.10 cold read without migration write
+PASS retained actual residents, memories and economy
+PASS 5.10 habits survive without invented deeds
+PASS first verifiable action publishes new evidence
+PASS 5.11 slot retains 5.10 social facts after restart
+PASS pre-511 habits saved without invented evidence
+PASS lazy migration preserves old six, no extra save
+PASS equipped armor intercepts
+PASS same actor trained by parry and interrupt
+PASS counter removes projectile, grants short protection
+CASE {"evidence":{"best":"guard","changes":0,"pick":"","since":45.0,"skills":{"guard":{"at":45.0,"deeds":["parry","interrupt"],"drills":2,"route512":"applied"}}},"habit":"guard","notes":[],"proof":"折锋 · 打断扑击、格挡重击","seed":"575057505750575057505750","skills":["spike","gale"],"who":"mi"}
+PASS three hundred identical craft batches cannot replace combat
+PASS repetition stays bounded
+PASS sustained varied teaching can overtake; guard skill retained
+PASS field fixture unobstructed
+PASS ordinary scout cannot read a distant trace
+PASS two distinct relic sites in person
+PASS same position now within reading range
+CASE {"evidence":{"best":"scout","changes":0,"pick":"","since":90.0,"skills":{"scout":{"at":90.0,"deeds":["find_chime","find_rill","find_foam"],"drills":2,"route512":"first"}}},"habit":"scout","notes":[],"proof":"辨迹 · 查铃痕、查泉痕、查潮痕","seed":"575057505750575057505750","skills":["spike"],"who":"mi"}
+PASS untrained 5.5s misses
+PASS two mastered forms
+PASS same timing now observes then proves
+PASS past 6s still misses
+CASE {"evidence":{"best":"weave","changes":0,"pick":"","since":50.5,"skills":{"weave":{"at":50.5,"deeds":["master_fire","master_spike"],"drills":2,"route512":"first"}}},"habit":"weave","notes":["fire","spike"],"proof":"续咏 · 掌握余焰、掌握霜扇","seed":"575057505750575057505750","skills":["spike","fire"],"who":"mi"}
+PASS ordinary teacher does not copy mastery
+PASS teaching with joint work copies a mastered note, not proficiency
+PASS no transfer to untrained pupil
+CASE {"evidence":{"best":"aid","changes":0,"pick":"","since":45.0,"skills":{"aid":{"at":45.0,"deeds":["teach","pair_dew"],"drills":2,"route512":"first"},"weave":{"at":0.0,"deeds":["master_spike"],"drills":1,"route512":""}}},"habit":"aid","notes":["spike"],"proof":"同袍 · 授术、合勘水路","seed":"575057505750575057505750","skills":["spike"],"who":"mi"}
+PASS one fight never graduates
+PASS secondary retained without rapid flip
+PASS guide offers an actual alternative
+PASS save earned primary and secondary
+PASS failed save rolls back manual switch
+PASS player selects learned alternative
+PASS cold restore maintains training and chosen activation
+PASS loan overrides, never earns or erases a choice
+PASS reject corrupt owner
+PASS reject corrupt fabricated
+PASS reject corrupt repeat
+PASS reject corrupt unearned
+PASS reject corrupt pick
+PASS reject corrupt role
+PASS reject corrupt counter
+PASS reject corrupt amount
+PASS reject corrupt shape
+PASS reject corrupt clock
+PASS reject corrupt future
+PASS reject corrupt empty
+PASS same initial world in all four branches
+RESULT {"checks":46,"failures":[]}

@@ -1,0 +1,23 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS empty field states the actual lock range
+PASS nine steps suggests closing by one
+PASS range marker stops at eight and expires
+PASS house distinguished from distance
+PASS guide ends at the obstruction
+PASS all misses preserve resources, cooldown and flights
+PASS exact range lock clears prior miss
+PASS unmodified direct damage at the range limit
+PASS gauntlet finisher adds 14 and restores 6
+PASS light armour reduces damage by four
+PASS bell occupies its own slot
+PASS moon sword and spell discount coexist
+PASS moon wave replaces gauntlet effect
+PASS solid shell starts recharge on parry
+PASS dark shell cannot block again
+PASS recoil reads the hurt timer
+PASS dash and landing differ from casting
+PASS windup, lunge and recovery
+PASS cast lift
+PASS cast release
+art512 gameplay failures=0

@@ -1,0 +1,17 @@
+{
+  "file": "After512.mp4",
+  "sha256": "7a0c1a363c99f71d10b70305260cb990835c36d9d4d4f3eb5e7b7a5fb08220a9",
+  "size": 41784781,
+  "observations": 148,
+  "source": "9c599e71d9511320dc49a9fedd25350bf7a51fb8",
+  "input": "season",
+  "mode": "offline replay, thinking time excluded",
+  "video": {
+    "codec_name": "h264",
+    "width": 800,
+    "height": 450,
+    "avg_frame_rate": "10/1",
+    "duration": "251.800000",
+    "nb_frames": "2518"
+  }
+}

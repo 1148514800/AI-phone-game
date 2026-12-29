@@ -1,0 +1,43 @@
+{
+  "rect_xywh": {
+    "desk": [
+      328,
+      240,
+      336,
+      15
+    ],
+    "spout": [
+      967,
+      384,
+      12,
+      30
+    ],
+    "crowd": [
+      532,
+      331,
+      336,
+      15
+    ]
+  },
+  "a4c9237": {
+    "desk_RGB_60d6ec_before_valve": 0,
+    "desk_RGB_60d6ec_after_valve": 3031,
+    "crowd_RGB_60d6ec_after_valve": 1310,
+    "desk_changed_pixels": 5010,
+    "spout_changed_pixels": 0
+  },
+  "393921f": {
+    "desk_RGB_60d6ec_before_valve": 0,
+    "desk_RGB_60d6ec_after_valve": 3031,
+    "crowd_RGB_60d6ec_after_valve": 1310,
+    "desk_changed_pixels": 5010,
+    "spout_changed_pixels": 0
+  },
+  "9c599e7": {
+    "desk_RGB_60d6ec_before_valve": 0,
+    "desk_RGB_60d6ec_after_valve": 0,
+    "crowd_RGB_60d6ec_after_valve": 0,
+    "desk_changed_pixels": 0,
+    "spout_changed_pixels": 108
+  }
+}

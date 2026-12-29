@@ -1,0 +1,63 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Unknown spell stays locked
+SITE lamp (49.0, 117.0)
+PASS Reachable lamp
+SITE mirror (24.0, 97.0)
+PASS Reachable mirror
+SITE tree (95.0, 74.0)
+PASS Reachable tree
+SITE choir (113.0, 33.0)
+PASS Reachable choir
+PASS Distance enforced
+PASS Need living ally
+PASS No free fire
+PASS Only one lantern reward
+PASS Discovery invalidates a stale reply about intentions
+PASS Summoning locks peaceful route
+PASS Marked position committed before strike
+PASS Walk out of marked area
+PASS Staying inside costs health
+PASS Claim scale without standard ore
+PASS Use another discovery instead of wind
+PASS Independent relic chain complete
+PASS Pay to leave one mark
+PASS No long-range teleport
+PASS Fold back along segment and root target
+PASS Dispel and heal nearby ally
+PASS Record relics and cooldown
+PASS Reopen without stale return point
+PASS Reject wrong site proof
+PASS Reject infinite spell cooldown
+PASS Wash instead of fighting
+PASS Pay actual residents for recovery
+PASS Purchase two unreserved rations
+PASS No duplicate or unpaid handover
+PASS Accept false
+PASS Write legacy order without deadline
+PASS One full period on 4.0 migration
+PASS Save order near expiry
+PASS Reload cannot extend lease
+PASS No expired handoff
+PASS Deadline releases carrier and route
+PASS Exact escrow and stock return
+PASS Idempotent expiry and valid accounts
+PASS Accept true
+PASS Physical pickup
+PASS Write legacy order without deadline
+PASS One full period on 4.0 migration
+PASS Save order near expiry
+PASS Reload cannot extend lease
+PASS No expired handoff
+PASS Deadline releases carrier and route
+PASS Exact escrow and stock return
+PASS Idempotent expiry and valid accounts
+PASS Traveller carries real cargo
+PASS Remote gift rejected
+PASS One roadside gift per courier
+PASS Actual ration, trust and memory
+PASS Relic still attainable
+PASS Friendly witness shortens recharge
+PASS A real delivery takes the innkeeper out
+PASS No face-to-face report while innkeeper is away
+PASS echo41 checks=56 failed=0

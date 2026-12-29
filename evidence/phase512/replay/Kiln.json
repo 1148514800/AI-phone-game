@@ -1,0 +1,17 @@
+{
+  "file": "Kiln512.mp4",
+  "sha256": "055e178b3dca9c3a60401b206befc2b2e794bda848e22cb8ea4f0e7485024f64",
+  "size": 39462865,
+  "observations": 133,
+  "source": "9c599e71d9511320dc49a9fedd25350bf7a51fb8",
+  "input": "pilgrim",
+  "mode": "offline replay, thinking time excluded",
+  "video": {
+    "codec_name": "h264",
+    "width": 800,
+    "height": 450,
+    "avg_frame_rate": "10/1",
+    "duration": "195.100000",
+    "nb_frames": "1951"
+  }
+}

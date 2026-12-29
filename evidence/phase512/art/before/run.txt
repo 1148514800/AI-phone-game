@@ -1,0 +1,29 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+Atlas (512, 696) hero [P: (212.0, 288.0), S: (64.0, 96.0)]
+PASS capture cast (99.0, 91.6)
+PASS capture crowd (99.0, 91.6)
+PASS capture walk (37.0, 120.0)
+PASS capture moon (37.0, 120.0)
+PASS capture brass (37.0, 120.0)
+PASS capture cut (37.0, 120.0)
+PASS capture dash (37.0, 120.0)
+PASS capture parry (37.0, 120.0)
+PASS capture hurt (37.0, 120.0)
+PASS out of range costs nothing
+Range response 靠近看得见的敌人，再施法。
+PASS capture far (37.0, 120.0)
+PASS house prevents lock
+Wall response 靠近看得见的敌人，再施法。
+PASS capture wall (33.0, 117.0)
+PASS 8 step boundary cast with lens
+PASS capture fire (37.0, 120.0)
+PASS capture rill (99.0, 91.6)
+PASS capture chime (99.0, 91.6)
+PASS capture foam (99.0, 91.6)
+PASS capture eye (99.0, 91.6)
+PASS capture stomp (99.0, 91.6)
+PASS capture fan (99.0, 91.6)
+PASS capture ironjaw (99.0, 91.6)
+art512 failures=0

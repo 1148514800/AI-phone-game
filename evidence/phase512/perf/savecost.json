@@ -1,0 +1,782 @@
+{
+  "method": "Offline, one mature raw game state. A=5.11 a4c9237 B=5.12 9c599e7. Each process warms 8 times and writes 120 generations, advancing only clock by .25. Costs of component calls measured separately after each write, not additive. No model, no rendering.",
+  "inherited_cpu_mask": 255,
+  "script": "fdf1b7c5e995a10a5ef843fa1ff9fe532056aa710136a73b12fc895cb2ae29ec",
+  "fixture": "507adfdac35497a9ccf7a18de5531c0acf994abc7040943cbf4a4ca15594068a",
+  "vault": {
+    "A": "d8b3b40428ccc09e2ee267bc61c1c98f4c4347e15911415997f3f74e58c64c8d",
+    "B": "913971fd06b4ec2a1fa6f1f34461e26248ed52db1e058c3e36f1e2b8c3ad6146"
+  },
+  "runs": [
+    {
+      "digest": "2ec90251d0fb9d10566f9207790c320767c67bc1f45f2170d313ef78fb8c5730",
+      "file_bytes": 50043,
+      "generation": 128,
+      "match": true,
+      "raw_bytes": 382652,
+      "timings": {
+        "check_source": {
+          "count": 120,
+          "max_us": 5502,
+          "mean_us": 3135.1,
+          "p50_us": 3087,
+          "p95_us": 3637,
+          "p99_us": 4165
+        },
+        "checksum": {
+          "count": 120,
+          "max_us": 142,
+          "mean_us": 119.8,
+          "p50_us": 119,
+          "p95_us": 127,
+          "p99_us": 140
+        },
+        "compare": {
+          "count": 120,
+          "max_us": 9340,
+          "mean_us": 573.0,
+          "p50_us": 463,
+          "p95_us": 750,
+          "p99_us": 959
+        },
+        "create_write_close": {
+          "count": 120,
+          "max_us": 565,
+          "mean_us": 383.4,
+          "p50_us": 381,
+          "p95_us": 470,
+          "p99_us": 562
+        },
+        "decode": {
+          "count": 120,
+          "max_us": 3323,
+          "mean_us": 2536.0,
+          "p50_us": 2490,
+          "p95_us": 2780,
+          "p99_us": 3122
+        },
+        "decode_check_release": {
+          "count": 120,
+          "max_us": 8754,
+          "mean_us": 5925.1,
+          "p50_us": 5822,
+          "p95_us": 6457,
+          "p99_us": 8615
+        },
+        "encode": {
+          "count": 120,
+          "max_us": 3008,
+          "mean_us": 2333.8,
+          "p50_us": 2283,
+          "p95_us": 2671,
+          "p99_us": 2929
+        },
+        "pack": {
+          "count": 120,
+          "max_us": 982,
+          "mean_us": 741.4,
+          "p50_us": 732,
+          "p95_us": 811,
+          "p99_us": 932
+        },
+        "read_check_unpack": {
+          "count": 120,
+          "max_us": 632,
+          "mean_us": 470.9,
+          "p50_us": 461,
+          "p95_us": 558,
+          "p99_us": 611
+        },
+        "release": {
+          "count": 120,
+          "max_us": 1391,
+          "mean_us": 648.8,
+          "p50_us": 623,
+          "p95_us": 814,
+          "p99_us": 908
+        },
+        "write": {
+          "count": 120,
+          "max_us": 13598,
+          "mean_us": 8166.2,
+          "p50_us": 8017,
+          "p95_us": 9451,
+          "p99_us": 10701
+        }
+      },
+      "version": "A"
+    },
+    {
+      "digest": "2ec90251d0fb9d10566f9207790c320767c67bc1f45f2170d313ef78fb8c5730",
+      "file_bytes": 50043,
+      "generation": 128,
+      "match": true,
+      "raw_bytes": 382652,
+      "timings": {
+        "check_source": {
+          "count": 120,
+          "max_us": 3752,
+          "mean_us": 3034.1,
+          "p50_us": 2984,
+          "p95_us": 3505,
+          "p99_us": 3623
+        },
+        "checksum": {
+          "count": 120,
+          "max_us": 189,
+          "mean_us": 119.4,
+          "p50_us": 119,
+          "p95_us": 125,
+          "p99_us": 133
+        },
+        "compare": {
+          "count": 120,
+          "max_us": 1262,
+          "mean_us": 452.2,
+          "p50_us": 410,
+          "p95_us": 667,
+          "p99_us": 944
+        },
+        "create_write_close": {
+          "count": 120,
+          "max_us": 651,
+          "mean_us": 374.5,
+          "p50_us": 363,
+          "p95_us": 500,
+          "p99_us": 555
+        },
+        "decode": {
+          "count": 120,
+          "max_us": 3251,
+          "mean_us": 2522.8,
+          "p50_us": 2482,
+          "p95_us": 2733,
+          "p99_us": 3193
+        },
+        "decode_check_release": {
+          "count": 120,
+          "max_us": 6600,
+          "mean_us": 5845.5,
+          "p50_us": 5836,
+          "p95_us": 6242,
+          "p99_us": 6465
+        },
+        "encode": {
+          "count": 120,
+          "max_us": 2744,
+          "mean_us": 2285.3,
+          "p50_us": 2246,
+          "p95_us": 2516,
+          "p99_us": 2715
+        },
+        "pack": {
+          "count": 120,
+          "max_us": 977,
+          "mean_us": 742.2,
+          "p50_us": 731,
+          "p95_us": 815,
+          "p99_us": 931
+        },
+        "read_check_unpack": {
+          "count": 120,
+          "max_us": 568,
+          "mean_us": 462.0,
+          "p50_us": 457,
+          "p95_us": 491,
+          "p99_us": 546
+        },
+        "release": {
+          "count": 120,
+          "max_us": 958,
+          "mean_us": 625.8,
+          "p50_us": 593,
+          "p95_us": 778,
+          "p99_us": 896
+        },
+        "write": {
+          "count": 120,
+          "max_us": 9975,
+          "mean_us": 7863.6,
+          "p50_us": 7715,
+          "p95_us": 8778,
+          "p99_us": 9202
+        }
+      },
+      "version": "B"
+    },
+    {
+      "digest": "2ec90251d0fb9d10566f9207790c320767c67bc1f45f2170d313ef78fb8c5730",
+      "file_bytes": 50043,
+      "generation": 128,
+      "match": true,
+      "raw_bytes": 382652,
+      "timings": {
+        "check_source": {
+          "count": 120,
+          "max_us": 4206,
+          "mean_us": 3150.7,
+          "p50_us": 3077,
+          "p95_us": 3710,
+          "p99_us": 4038
+        },
+        "checksum": {
+          "count": 120,
+          "max_us": 189,
+          "mean_us": 121.7,
+          "p50_us": 120,
+          "p95_us": 130,
+          "p99_us": 180
+        },
+        "compare": {
+          "count": 120,
+          "max_us": 1153,
+          "mean_us": 518.8,
+          "p50_us": 473,
+          "p95_us": 769,
+          "p99_us": 883
+        },
+        "create_write_close": {
+          "count": 120,
+          "max_us": 655,
+          "mean_us": 379.0,
+          "p50_us": 368,
+          "p95_us": 505,
+          "p99_us": 625
+        },
+        "decode": {
+          "count": 120,
+          "max_us": 4104,
+          "mean_us": 2592.5,
+          "p50_us": 2556,
+          "p95_us": 2807,
+          "p99_us": 3721
+        },
+        "decode_check_release": {
+          "count": 120,
+          "max_us": 8936,
+          "mean_us": 5916.4,
+          "p50_us": 5812,
+          "p95_us": 6515,
+          "p99_us": 8052
+        },
+        "encode": {
+          "count": 120,
+          "max_us": 3928,
+          "mean_us": 2340.7,
+          "p50_us": 2280,
+          "p95_us": 2631,
+          "p99_us": 3801
+        },
+        "pack": {
+          "count": 120,
+          "max_us": 927,
+          "mean_us": 746.4,
+          "p50_us": 737,
+          "p95_us": 832,
+          "p99_us": 899
+        },
+        "read_check_unpack": {
+          "count": 120,
+          "max_us": 628,
+          "mean_us": 470.8,
+          "p50_us": 461,
+          "p95_us": 542,
+          "p99_us": 615
+        },
+        "release": {
+          "count": 120,
+          "max_us": 938,
+          "mean_us": 647.7,
+          "p50_us": 627,
+          "p95_us": 783,
+          "p99_us": 895
+        },
+        "write": {
+          "count": 120,
+          "max_us": 10694,
+          "mean_us": 8125.1,
+          "p50_us": 8019,
+          "p95_us": 9203,
+          "p99_us": 10269
+        }
+      },
+      "version": "B"
+    },
+    {
+      "digest": "2ec90251d0fb9d10566f9207790c320767c67bc1f45f2170d313ef78fb8c5730",
+      "file_bytes": 50043,
+      "generation": 128,
+      "match": true,
+      "raw_bytes": 382652,
+      "timings": {
+        "check_source": {
+          "count": 120,
+          "max_us": 4179,
+          "mean_us": 3391.0,
+          "p50_us": 3406,
+          "p95_us": 3876,
+          "p99_us": 4130
+        },
+        "checksum": {
+          "count": 120,
+          "max_us": 237,
+          "mean_us": 123.9,
+          "p50_us": 122,
+          "p95_us": 130,
+          "p99_us": 181
+        },
+        "compare": {
+          "count": 120,
+          "max_us": 1104,
+          "mean_us": 695.0,
+          "p50_us": 685,
+          "p95_us": 954,
+          "p99_us": 1089
+        },
+        "create_write_close": {
+          "count": 120,
+          "max_us": 584,
+          "mean_us": 434.2,
+          "p50_us": 427,
+          "p95_us": 509,
+          "p99_us": 570
+        },
+        "decode": {
+          "count": 120,
+          "max_us": 3095,
+          "mean_us": 2726.0,
+          "p50_us": 2717,
+          "p95_us": 2904,
+          "p99_us": 3033
+        },
+        "decode_check_release": {
+          "count": 120,
+          "max_us": 6783,
+          "mean_us": 5979.3,
+          "p50_us": 5955,
+          "p95_us": 6432,
+          "p99_us": 6699
+        },
+        "encode": {
+          "count": 120,
+          "max_us": 3018,
+          "mean_us": 2408.6,
+          "p50_us": 2390,
+          "p95_us": 2695,
+          "p99_us": 2946
+        },
+        "pack": {
+          "count": 120,
+          "max_us": 931,
+          "mean_us": 758.1,
+          "p50_us": 747,
+          "p95_us": 853,
+          "p99_us": 903
+        },
+        "read_check_unpack": {
+          "count": 120,
+          "max_us": 596,
+          "mean_us": 482.6,
+          "p50_us": 477,
+          "p95_us": 538,
+          "p99_us": 570
+        },
+        "release": {
+          "count": 120,
+          "max_us": 1093,
+          "mean_us": 753.6,
+          "p50_us": 742,
+          "p95_us": 945,
+          "p99_us": 1036
+        },
+        "write": {
+          "count": 120,
+          "max_us": 10130,
+          "mean_us": 8654.9,
+          "p50_us": 8655,
+          "p95_us": 9469,
+          "p99_us": 9860
+        }
+      },
+      "version": "A"
+    },
+    {
+      "digest": "2ec90251d0fb9d10566f9207790c320767c67bc1f45f2170d313ef78fb8c5730",
+      "file_bytes": 50043,
+      "generation": 128,
+      "match": true,
+      "raw_bytes": 382652,
+      "timings": {
+        "check_source": {
+          "count": 120,
+          "max_us": 3800,
+          "mean_us": 3001.2,
+          "p50_us": 2978,
+          "p95_us": 3421,
+          "p99_us": 3654
+        },
+        "checksum": {
+          "count": 120,
+          "max_us": 166,
+          "mean_us": 119.5,
+          "p50_us": 118,
+          "p95_us": 124,
+          "p99_us": 142
+        },
+        "compare": {
+          "count": 120,
+          "max_us": 856,
+          "mean_us": 456.4,
+          "p50_us": 430,
+          "p95_us": 656,
+          "p99_us": 761
+        },
+        "create_write_close": {
+          "count": 120,
+          "max_us": 520,
+          "mean_us": 373.8,
+          "p50_us": 376,
+          "p95_us": 440,
+          "p99_us": 487
+        },
+        "decode": {
+          "count": 120,
+          "max_us": 3073,
+          "mean_us": 2534.5,
+          "p50_us": 2502,
+          "p95_us": 2740,
+          "p99_us": 3073
+        },
+        "decode_check_release": {
+          "count": 120,
+          "max_us": 6622,
+          "mean_us": 5796.0,
+          "p50_us": 5770,
+          "p95_us": 6084,
+          "p99_us": 6228
+        },
+        "encode": {
+          "count": 120,
+          "max_us": 2676,
+          "mean_us": 2326.7,
+          "p50_us": 2305,
+          "p95_us": 2501,
+          "p99_us": 2592
+        },
+        "pack": {
+          "count": 120,
+          "max_us": 962,
+          "mean_us": 749.5,
+          "p50_us": 740,
+          "p95_us": 808,
+          "p99_us": 890
+        },
+        "read_check_unpack": {
+          "count": 120,
+          "max_us": 561,
+          "mean_us": 465.7,
+          "p50_us": 460,
+          "p95_us": 504,
+          "p99_us": 534
+        },
+        "release": {
+          "count": 120,
+          "max_us": 869,
+          "mean_us": 622.8,
+          "p50_us": 609,
+          "p95_us": 722,
+          "p99_us": 793
+        },
+        "write": {
+          "count": 120,
+          "max_us": 9606,
+          "mean_us": 7879.3,
+          "p50_us": 7789,
+          "p95_us": 8622,
+          "p99_us": 9495
+        }
+      },
+      "version": "A"
+    },
+    {
+      "digest": "2ec90251d0fb9d10566f9207790c320767c67bc1f45f2170d313ef78fb8c5730",
+      "file_bytes": 50043,
+      "generation": 128,
+      "match": true,
+      "raw_bytes": 382652,
+      "timings": {
+        "check_source": {
+          "count": 120,
+          "max_us": 3718,
+          "mean_us": 3139.7,
+          "p50_us": 3112,
+          "p95_us": 3514,
+          "p99_us": 3704
+        },
+        "checksum": {
+          "count": 120,
+          "max_us": 170,
+          "mean_us": 120.7,
+          "p50_us": 119,
+          "p95_us": 128,
+          "p99_us": 168
+        },
+        "compare": {
+          "count": 120,
+          "max_us": 899,
+          "mean_us": 505.0,
+          "p50_us": 490,
+          "p95_us": 731,
+          "p99_us": 853
+        },
+        "create_write_close": {
+          "count": 120,
+          "max_us": 545,
+          "mean_us": 389.4,
+          "p50_us": 387,
+          "p95_us": 456,
+          "p99_us": 504
+        },
+        "decode": {
+          "count": 120,
+          "max_us": 2824,
+          "mean_us": 2535.7,
+          "p50_us": 2522,
+          "p95_us": 2715,
+          "p99_us": 2756
+        },
+        "decode_check_release": {
+          "count": 120,
+          "max_us": 6712,
+          "mean_us": 5902.8,
+          "p50_us": 5865,
+          "p95_us": 6233,
+          "p99_us": 6673
+        },
+        "encode": {
+          "count": 120,
+          "max_us": 3119,
+          "mean_us": 2324.0,
+          "p50_us": 2276,
+          "p95_us": 2586,
+          "p99_us": 3016
+        },
+        "pack": {
+          "count": 120,
+          "max_us": 965,
+          "mean_us": 747.9,
+          "p50_us": 738,
+          "p95_us": 828,
+          "p99_us": 910
+        },
+        "read_check_unpack": {
+          "count": 120,
+          "max_us": 581,
+          "mean_us": 465.8,
+          "p50_us": 461,
+          "p95_us": 508,
+          "p99_us": 563
+        },
+        "release": {
+          "count": 120,
+          "max_us": 858,
+          "mean_us": 650.3,
+          "p50_us": 637,
+          "p95_us": 791,
+          "p99_us": 852
+        },
+        "write": {
+          "count": 120,
+          "max_us": 12339,
+          "mean_us": 8122.2,
+          "p50_us": 8047,
+          "p95_us": 8922,
+          "p99_us": 9884
+        }
+      },
+      "version": "B"
+    }
+  ],
+  "medians": {
+    "A": {
+      "check_source": {
+        "count": 120,
+        "max_us": 4179,
+        "mean_us": 3135.1,
+        "p50_us": 3087,
+        "p95_us": 3637,
+        "p99_us": 4130
+      },
+      "checksum": {
+        "count": 120,
+        "max_us": 166,
+        "mean_us": 119.8,
+        "p50_us": 119,
+        "p95_us": 127,
+        "p99_us": 142
+      },
+      "compare": {
+        "count": 120,
+        "max_us": 1104,
+        "mean_us": 573.0,
+        "p50_us": 463,
+        "p95_us": 750,
+        "p99_us": 959
+      },
+      "create_write_close": {
+        "count": 120,
+        "max_us": 565,
+        "mean_us": 383.4,
+        "p50_us": 381,
+        "p95_us": 470,
+        "p99_us": 562
+      },
+      "decode": {
+        "count": 120,
+        "max_us": 3095,
+        "mean_us": 2536.0,
+        "p50_us": 2502,
+        "p95_us": 2780,
+        "p99_us": 3073
+      },
+      "decode_check_release": {
+        "count": 120,
+        "max_us": 6783,
+        "mean_us": 5925.1,
+        "p50_us": 5822,
+        "p95_us": 6432,
+        "p99_us": 6699
+      },
+      "encode": {
+        "count": 120,
+        "max_us": 3008,
+        "mean_us": 2333.8,
+        "p50_us": 2305,
+        "p95_us": 2671,
+        "p99_us": 2929
+      },
+      "pack": {
+        "count": 120,
+        "max_us": 962,
+        "mean_us": 749.5,
+        "p50_us": 740,
+        "p95_us": 811,
+        "p99_us": 903
+      },
+      "read_check_unpack": {
+        "count": 120,
+        "max_us": 596,
+        "mean_us": 470.9,
+        "p50_us": 461,
+        "p95_us": 538,
+        "p99_us": 570
+      },
+      "release": {
+        "count": 120,
+        "max_us": 1093,
+        "mean_us": 648.8,
+        "p50_us": 623,
+        "p95_us": 814,
+        "p99_us": 908
+      },
+      "write": {
+        "count": 120,
+        "max_us": 10130,
+        "mean_us": 8166.2,
+        "p50_us": 8017,
+        "p95_us": 9451,
+        "p99_us": 9860
+      }
+    },
+    "B": {
+      "check_source": {
+        "count": 120,
+        "max_us": 3752,
+        "mean_us": 3139.7,
+        "p50_us": 3077,
+        "p95_us": 3514,
+        "p99_us": 3704
+      },
+      "checksum": {
+        "count": 120,
+        "max_us": 189,
+        "mean_us": 120.7,
+        "p50_us": 119,
+        "p95_us": 128,
+        "p99_us": 168
+      },
+      "compare": {
+        "count": 120,
+        "max_us": 1153,
+        "mean_us": 505.0,
+        "p50_us": 473,
+        "p95_us": 731,
+        "p99_us": 883
+      },
+      "create_write_close": {
+        "count": 120,
+        "max_us": 651,
+        "mean_us": 379.0,
+        "p50_us": 368,
+        "p95_us": 500,
+        "p99_us": 555
+      },
+      "decode": {
+        "count": 120,
+        "max_us": 3251,
+        "mean_us": 2535.7,
+        "p50_us": 2522,
+        "p95_us": 2733,
+        "p99_us": 3193
+      },
+      "decode_check_release": {
+        "count": 120,
+        "max_us": 6712,
+        "mean_us": 5902.8,
+        "p50_us": 5836,
+        "p95_us": 6242,
+        "p99_us": 6673
+      },
+      "encode": {
+        "count": 120,
+        "max_us": 3119,
+        "mean_us": 2324.0,
+        "p50_us": 2276,
+        "p95_us": 2586,
+        "p99_us": 3016
+      },
+      "pack": {
+        "count": 120,
+        "max_us": 965,
+        "mean_us": 746.4,
+        "p50_us": 737,
+        "p95_us": 828,
+        "p99_us": 910
+      },
+      "read_check_unpack": {
+        "count": 120,
+        "max_us": 581,
+        "mean_us": 465.8,
+        "p50_us": 461,
+        "p95_us": 508,
+        "p99_us": 563
+      },
+      "release": {
+        "count": 120,
+        "max_us": 938,
+        "mean_us": 647.7,
+        "p50_us": 627,
+        "p95_us": 783,
+        "p99_us": 895
+      },
+      "write": {
+        "count": 120,
+        "max_us": 10694,
+        "mean_us": 8122.2,
+        "p50_us": 8019,
+        "p95_us": 8922,
+        "p99_us": 9884
+      }
+    }
+  }
+}

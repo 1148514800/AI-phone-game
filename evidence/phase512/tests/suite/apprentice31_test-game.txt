@@ -1,0 +1,61 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Choices include a solo and shared book plus a second activity for shi
+PASS Readable facts and a new subject for shi
+PASS Choices include a solo and shared book plus a second activity for mi
+PASS Readable facts and a new subject for mi
+PASS Choices include a solo and shared book plus a second activity for wu
+PASS Readable facts and a new subject for wu
+PASS Choices include a solo and shared book plus a second activity for xia
+PASS Readable facts and a new subject for xia
+PASS Choices include a solo and shared book plus a second activity for tao
+PASS Readable facts and a new subject for tao
+PASS An affordable lesson is an actual choice
+PASS A stale decision cannot overdraw tuition
+PASS A remembered injury changes the reason to buy protection
+PASS Empty purse rules out paid training and purchases
+PASS A shared option cannot be manufactured
+PASS Choose a real lesson
+PASS No instant reward or escort for tuition
+PASS Save en route to the tutor
+PASS No charge or spell before arrival, including reload
+PASS Walk to the tutor and pay from Shi's own purse
+PASS The receipt and spell have the right owner
+PASS Return to base without duplicate lessons
+PASS Shi chooses his new spell, using personal energy
+PASS Cannot cast again during recovery, even with remaining energy
+PASS Real projectile hits after reload and grants only the caster practice
+PASS Practice alone does not replace research
+PASS Reject mixed or forged errands
+PASS No knowledge while travelling
+PASS Personal field research unlocks the practised spell only for Xia
+PASS Equipment is proposed before it is acquired
+PASS Arrival checks the current balance again
+PASS A second traveller makes her own purchase
+PASS Equip paid armour in the personal slot
+PASS The same armour rule reduces real damage
+PASS Receipts, advancements and equipment persist
+PASS A traveller can choose a spare item for the next route
+PASS Switching changes speed without paying twice or earning a trip
+PASS An undiscovered seal cannot grant armour
+PASS A live sentinel still guards the armour
+PASS Defeat opens an option, with no automatic reward
+PASS Personal find leaves the player's chest available
+PASS Choose a book invitation
+PASS Accept in person with a named destination
+PASS No reading remotely or at the invitation
+PASS Both reach the same volume and learn on site
+PASS Reload keeps the reading unique
+FIELD 165 xia (26.0, 14.0) 读了雪园霜简，读懂霜扇 balance=3
+FIELD 169 wu (120.0, 109.0) 付 3 灯铢向铃禾学会了连雷 balance=0
+FIELD 174 tao (27.0, 14.0) 读了雪园霜简，学会冰锥，读懂霜扇 balance=3
+FIELD 222 shi (123.0, 32.0) 读了炉室石刻，读懂石阵 balance=5
+FIELD 371 tao (98.0, 83.0) 对荧刺蛾施展了冰锥
+FIELD 382 tao (91.0, 60.0) 读了月潭风卷，学会风刃，读懂回锋 balance=5
+FIELD 410 shi (91.0, 60.0) 读了月潭风卷，学会风刃，读懂回锋 balance=5
+FIELD 431 xia (111.0, 118.0) 付 4 灯铢向岚铎买下并换上鸣铁护手 balance=1
+FIELD 434 mi (91.0, 60.0) 读了月潭风卷，学会风刃，读懂回锋 balance=5
+PASS All five grow independently, including paid lessons, purchases, reading and research
+PASS An autonomous traveller uses a new spell without giving the player credit
+PASS Five independent histories and ongoing decisions survive reload
+APPRENTICE31 pass=49 fail=0

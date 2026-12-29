@@ -1,0 +1,17 @@
+{
+  "file": "Coast512.mp4",
+  "sha256": "2086183fec82e99c630ab81f0864122ab8070d2a39c861792ad0c138e688046b",
+  "size": 14515182,
+  "observations": 67,
+  "source": "9c599e71d9511320dc49a9fedd25350bf7a51fb8",
+  "input": "season2",
+  "mode": "offline replay, thinking time excluded",
+  "video": {
+    "codec_name": "h264",
+    "width": 800,
+    "height": 450,
+    "avg_frame_rate": "10/1",
+    "duration": "70.300000",
+    "nb_frames": "703"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "agency511": {
+    "exit": 0,
+    "ok": true,
+    "last": "AGENCY511 tests=38 failed=0 provider=none"
+  },
+  "ai573": {
+    "exit": 0,
+    "ok": true,
+    "last": "AI573 checks=26 failures=0"
+  },
+  "atlas_test": {
+    "exit": 0,
+    "ok": true,
+    "last": "PASS Atlas navigation 20 passed 0 failed, graphics=false"
+  },
+  "branches58": {
+    "exit": 0,
+    "ok": true,
+    "last": "SUMMARY {\"checks\":1093,\"cold_reads\":79,\"copies\":61,\"decisions\":\"synthetic options + engine\",\"failed\":0,\"provider\":\"none\"}"
+  },
+  "direct572": {
+    "exit": 0,
+    "ok": true,
+    "last": "DIRECT572 checks=39 failures=0"
+  },
+  "direct_prompt_test": {
+    "exit": 0,
+    "ok": true,
+    "last": "direct_prompt_test checks=78 failures=0"
+  },
+  "echo41_test": {
+    "exit": 0,
+    "ok": true,
+    "last": "PASS echo41 checks=56 failed=0"
+  },
+  "expertise511": {
+    "exit": 0,
+    "ok": true,
+    "last": "RESULT {\"checks\":46,\"failures\":[]}"
+  },
+  "facts58": {
+    "exit": 0,
+    "ok": true,
+    "last": "FACTS58 checks=104 failures=0 provider_calls=0"
+  },
+  "field59_test": {
+    "exit": 0,
+    "ok": true,
+    "last": "RESULT 116 failed=0"
+  },
+  "first42_test": {
+    "exit": 0,
+    "ok": true,
+    "last": "FIRST42 failures=0"
+  },
+  "followup510": {
+    "exit": 0,
+    "ok": true,
+    "last": "FOLLOWUP failures=0"
+  },
+  "inquiry575_test": {
+    "exit": 0,
+    "ok": true,
+    "last": "INQUIRY575 failures=0"
+  },
+  "migrate591": {
+    "exit": 0,
+    "ok": true,
+    "last": "failures=0"
+  },
+  "peer58": {
+    "exit": 0,
+    "ok": true,
+    "last": "SUMMARY {\"checks\":69,\"failures\":0,\"phase\":\"after\",\"provider_calls\":0,\"source_sha256\":\"de1df50b8aff573cbd8a00878f161608076fa275c7889231335c9be9b95169de\"}"
+  },
+  "phase510": {
+    "exit": 0,
+    "ok": true,
+    "last": "RESULT 55 failed=0"
+  },
+  "relief511_test": {
+    "exit": 0,
+    "ok": true,
+    "last": "SUMMARY {\"arms\":[\"offline\",\"synthetic choice pair\",\"synthetic choice trace\"],\"checks\":374,\"cold_reads\":18,\"copies\":13,\"failed\":0,\"provider\":\"none\",\"puzzles\":24}"
+  },
+  "relief511_tips": {
+    "exit": 0,
+    "ok": true,
+    "last": "SUMMARY {\"checks\":179,\"failed\":0,\"test\":\"headless draw commands and isolated action fixtures\"}"
+  },
+  "branches58_recovery": {
+    "exit": 0,
+    "ok": true,
+    "last": "RECOVERY after checks=420 errors=0"
+  },
+  "voyage_check512": {
+    "exit": 0,
+    "ok": true,
+    "last": "VOYAGES512 total=175 failures=0"
+  },
+  "art512": {
+    "exit": 0,
+    "ok": true,
+    "last": "art512 gameplay failures=0"
+  },
+  "growth512": {
+    "exit": 0,
+    "ok": true,
+    "last": "SUMMARY {\"checks\":288,\"cold_reads\":4,\"controlled\":true,\"copies\":20,\"failures\":[]}"
+  },
+  "economy512": {
+    "exit": 0,
+    "ok": true,
+    "last": "ECONOMY512 checks=69 failed=0"
+  }
+}

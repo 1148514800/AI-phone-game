@@ -1,0 +1,60 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Tao attacks before changing team
+PASS Switch before burn damage
+PASS Delayed spell belongs to original caster after reload
+PASS Distant partner cannot claim joint reading
+PASS New hero has only fire
+PASS No unlearned shortcut
+PASS Pin persisted to snow garden
+PASS Reading at a distance rejected
+PASS Pinned page wins stacked prompt
+PASS First discovery teaches technique and knowledge
+PASS No duplicate study
+PASS Reading alone cannot advance
+PASS Unique fire
+PASS Unique spike
+PASS Unique bolt
+PASS Unique gale
+PASS Unique quake
+PASS Unique tide
+PASS Assign active slot
+PASS Two taps restore order, all five accessible, no cooldown reset
+PASS Saved toolbar reload
+PASS Empty cast earns nothing
+PASS Mastery unlock once at threshold
+PASS Practice alone cannot grant knowledge
+PASS Learning after practice also works
+PASS Readable and reachable frost
+PASS Readable and reachable basalt
+PASS Readable and reachable reed
+PASS Readable and reachable spark
+PASS Readable and reachable ember
+PASS Readable and reachable moon
+PASS Readable and reachable sun
+PASS Teacher must be close
+PASS Meet in person
+PASS Malformed lesson cannot grant research or trust
+PASS Cannot teach an unknown skill
+PASS Recheck proximity at commit
+PASS Teacher transfers once
+PASS Reciprocal student can cast
+PASS Notes cannot transfer practice
+PASS Learning and relationship reloaded
+PASS Failed transaction rolls back both learners and bond
+PASS Independent equipment slots
+PASS Exploration bell doubles harvest
+PASS Sword hunt replaces weapon only
+PASS Seal cannot be bypassed
+PASS Changing charm removes old effect
+PASS Reload all equipment
+PASS Wrong item category rejected
+PASS Legacy snapshot writes
+PASS Preserve old hero and seed
+PASS Only formerly active item auto-equipped
+PASS No repeat migration
+PASS Night tide arrives before player enters the east
+PASS Starlight moves by season
+PASS In-flight ice save
+PASS Corrupt ray rejected without losing previous checkpoint
+STUDY31 pass=57 fail=0

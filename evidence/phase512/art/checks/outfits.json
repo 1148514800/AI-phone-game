@@ -1,0 +1,14 @@
+{
+  "before": 0,
+  "after": 1361,
+  "region": [
+    570,
+    290,
+    710,
+    394
+  ],
+  "frames": [
+    "moon.png",
+    "brass.png"
+  ]
+}

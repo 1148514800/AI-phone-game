@@ -1,0 +1,60 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Complete personal pack and grouped ore, even beyond six items
+PASS Personal, player and camp supplies kept distinct
+PASS Named trust includes story history without making a team
+PASS Observed, reported and public facts are labelled
+PASS Tool, worn gear, spare item and empty slot
+PASS Only learned spells and actual advancement
+PASS Same authoritative facts for planning and speech
+PASS Invitation is not a past agreement
+PASS Past agreement separate from current companion
+PASS Legacy unstructured exchange survives
+PASS Exchange recorded by actual market job
+PASS Paid sample no longer carried, proceeds accounted for
+PASS No older competing trade in recollections
+PASS Retrieve most recent exchange with this person
+PASS Tuition queried separately
+PASS Purpose distinguishes provisioning from gear purchases
+PASS Never borrow another traveller's exchange
+PASS Structured trade survives reload
+PASS Merchant gives seed to player for ore
+PASS Gardener receives seed from player
+PASS Unrelated movement and a job change do not cancel a reply
+PASS Reject an obsolete ration count
+PASS A first trade invalidates a delayed denial
+PASS An intervening trade invalidates the old answer
+PASS Newly learned skill invalidates old list
+PASS Equipment slot changed in flight
+PASS Explicitly contradictory quantity rejected
+PASS A merchant is not a party member
+PASS Past tense does not assert a present partner
+PASS A spell on offer is not a learned spell
+PASS Explicit gear assertion checked against active slot
+PASS Trust changes invalidate only relevant answers
+PASS Accepted external speech is never replaced by a canned correction
+PASS Solo and shared book and eastern options shi
+PASS Dialogue can also propose a real exploration shi
+PASS No invitation to a personal lesson or purchase shi
+PASS Proposal starts a rendezvous, not a team
+PASS Physical invitation, refusal, solo continuation and cooldown
+PASS Solo and shared book and eastern options mi
+PASS Dialogue can also propose a real exploration mi
+PASS No invitation to a personal lesson or purchase mi
+PASS Stale book proposal rejected mi
+PASS Solo and shared book and eastern options wu
+PASS Dialogue can also propose a real exploration wu
+PASS No invitation to a personal lesson or purchase wu
+PASS Stale book proposal rejected wu
+PASS Solo and shared book and eastern options xia
+PASS Dialogue can also propose a real exploration xia
+PASS No invitation to a personal lesson or purchase xia
+PASS Stale book proposal rejected xia
+PASS Solo and shared book and eastern options tao
+PASS Dialogue can also propose a real exploration tao
+PASS No invitation to a personal lesson or purchase tao
+PASS Stale book proposal rejected tao
+Largest test chat context 6708 bytes
+PASS Full conversation and question fit the gateway envelope
+PASS All growth actions can reach a model
+FACTS31 pass=56 fail=0

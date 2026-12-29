@@ -1,0 +1,27 @@
+[
+  {
+    "t": "2026-12-29T22:51:23",
+    "item": "before",
+    "value": "0"
+  },
+  {
+    "t": "2026-12-29T22:51:37",
+    "item": "airplane",
+    "value": "1"
+  },
+  {
+    "t": "2026-12-29T22:51:39",
+    "item": "unsigned HEAD /",
+    "value": "java.net.UnknownHostException elapsed 12"
+  },
+  {
+    "t": "2026-12-29T22:53:54",
+    "item": "restored",
+    "value": "0"
+  },
+  {
+    "t": "2026-12-29T22:54:14",
+    "item": "unsigned HEAD /",
+    "value": "resolved rows 4 ms 10795\r\nunbilled HEAD / 401 ms 11214"
+  }
+]

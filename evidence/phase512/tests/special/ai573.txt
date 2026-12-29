@@ -1,0 +1,32 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS first chat dispatched
+PASS same active turn not queued twice
+Repeated tap POSTs=1 ledger calls=1
+PASS one paid turn for a double tap
+PASS distinct actors can ask the same thing
+PASS second lane rejects duplicate but permits follow-up
+PASS follow-up uses the committed turn
+PASS two cancellations retain debit and ignore stale callback
+Pre-shift POSTs=0 ledger calls=0
+PASS avoid a paid request just before the shift
+PASS the displaced plan would fail the existing live facts check
+PASS fresh shore planning remains available
+Fresh plan request bytes=4579
+PASS local snapshot retains revisions and purpose
+PASS wire omits control fields and preserves tools and limits
+PASS fresh contract is valid
+PASS later stock change still blocks action and settles receipt
+PASS time-sensitive invitation still sent near a shift
+PASS manual chat remains available near a shift
+PASS reserve at configured rates
+PASS price and model bound once to original dispatch
+PASS inconsistent ledger blocked spent
+PASS inconsistent ledger blocked prompt
+PASS inconsistent ledger blocked completion
+PASS inconsistent ledger blocked inflight
+PASS synthetic connection probe
+PASS unrelated cancellation cannot interrupt probe
+PASS independent timeout probe
+PASS failed probe is closed with durable uncertain debit
+AI573 checks=26 failures=0

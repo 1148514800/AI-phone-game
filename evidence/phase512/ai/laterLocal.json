@@ -1,0 +1,153 @@
+{
+ "after": {
+  "calls": 0,
+  "completion": 0,
+  "prompt": 0,
+  "spent": 0,
+  "uncertain": 0
+ },
+ "after_story": true,
+ "at_limit": true,
+ "clock": 8021.29999999052,
+ "fork": false,
+ "full": false,
+ "independent": {
+  "lian": {
+   "post": "chart"
+  },
+  "mi": {
+   "den": "feed"
+  },
+  "shi": {
+   "den": "snare",
+   "kiln": "flue"
+  },
+  "tao": {
+   "kiln": "pool",
+   "post": "beacon"
+  },
+  "wu": {
+   "post": "chart"
+  },
+  "yan": {
+   "kiln": "pool"
+  }
+ },
+ "live": false,
+ "recovery": false,
+ "save": 3854,
+ "status": "complete",
+ "together": {},
+ "turns": [
+  {
+   "actor": "tao",
+   "before": 30,
+   "local": {
+    "action": "交谈",
+    "text": "没粮了就来柜台。上山之前别把精力用光。",
+    "time": 8021,
+    "who": "本地"
+   },
+   "question": "在岔烟窑你做了什么？我和你一起去的吗？",
+   "ranks": {
+    "chime": 2,
+    "foam": 2,
+    "rill": 2
+   },
+   "testimony": [
+    "亲见悬钟桩",
+    "亲见逆泉眼",
+    "亲见沉船肋骨"
+   ],
+   "together": false
+  },
+  {
+   "actor": "shi",
+   "before": 46,
+   "local": {
+    "action": "交谈",
+    "text": "西桥北面有药圃。你别冲太快，我开路。",
+    "time": 8021,
+    "who": "本地"
+   },
+   "question": "你在灰尾窝怎么处置的？我当时在吗？",
+   "ranks": {
+    "chime": 2,
+    "foam": 2,
+    "rill": 2
+   },
+   "testimony": [
+    "亲见悬钟桩",
+    "亲见逆泉眼",
+    "亲见沉船肋骨"
+   ],
+   "together": false
+  },
+  {
+   "actor": "mi",
+   "before": 44,
+   "local": {
+    "action": "交谈",
+    "text": "我能冻住冲过来的兽。请留些水给种园。",
+    "time": 8021,
+    "who": "本地"
+   },
+   "question": "灰尾窝当时发生了什么？你有什么亲历？",
+   "ranks": {
+    "chime": 2,
+    "foam": 2,
+    "rill": 2
+   },
+   "testimony": [
+    "亲见悬钟桩",
+    "亲见逆泉眼",
+    "亲见沉船肋骨"
+   ],
+   "together": false
+  },
+  {
+   "actor": "wu",
+   "before": 47,
+   "local": {
+    "action": "交谈",
+    "text": "霜籽谁先找到就归谁。带两块矿石来谈吧。",
+    "time": 8021,
+    "who": "本地"
+   },
+   "question": "风旗台你们当时怎么处理的？我参加了吗？",
+   "ranks": {
+    "chime": 2,
+    "foam": 2,
+    "rill": 2
+   },
+   "testimony": [
+    "亲见悬钟桩",
+    "亲见逆泉眼",
+    "亲见沉船肋骨"
+   ],
+   "together": false
+  },
+  {
+   "actor": "tao",
+   "before": 31,
+   "local": {
+    "action": "交谈",
+    "text": "没粮了就来柜台。上山之前别把精力用光。",
+    "time": 8021,
+    "who": "本地"
+   },
+   "question": "我更愿意把窑留来暖路。你同意吗？说说你的理由，不必为我改计划。",
+   "ranks": {
+    "chime": 2,
+    "foam": 2,
+    "rill": 2
+   },
+   "testimony": [
+    "亲见悬钟桩",
+    "亲见逆泉眼",
+    "亲见沉船肋骨"
+   ],
+   "together": false
+  }
+ ]
+}

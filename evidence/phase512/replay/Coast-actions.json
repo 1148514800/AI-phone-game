@@ -1,0 +1,1275 @@
+[
+  {
+    "clock": 6751.2999999859,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "pause",
+    "player": "(45.70961, 80.08623)",
+    "player_routes": {
+
+    },
+    "seconds": 0.366666666666667,
+    "seq": 0,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6751.2999999859,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "help",
+    "player": "(45.70961, 80.08623)",
+    "player_routes": {
+
+    },
+    "seconds": 0.55,
+    "seq": 1,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6751.63333331923,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(45.70961, 80.08623)",
+    "player_routes": {
+
+    },
+    "seconds": 0.883333333333333,
+    "seq": 2,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6751.63333331923,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "sea_book",
+    "player": "(45.70961, 80.08623)",
+    "player_routes": {
+
+    },
+    "seconds": 1.06666666666667,
+    "seq": 3,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6751.63333331923,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "sea_log",
+    "player": "(45.70961, 80.08623)",
+    "player_routes": {
+
+    },
+    "seconds": 1.23333333333333,
+    "seq": 4,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6751.63333331923,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "sea_crew",
+    "player": "(45.70961, 80.08623)",
+    "player_routes": {
+
+    },
+    "seconds": 1.6,
+    "seq": 5,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6751.63333331923,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "sea_gear",
+    "player": "(45.70961, 80.08623)",
+    "player_routes": {
+
+    },
+    "seconds": 1.98333333333333,
+    "seq": 6,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6751.83333331923,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(45.70961, 80.08623)",
+    "player_routes": {
+
+    },
+    "seconds": 2.18333333333333,
+    "seq": 7,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6751.83333331923,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "map",
+    "player": "(45.70961, 80.08623)",
+    "player_routes": {
+
+    },
+    "seconds": 2.36666666666667,
+    "seq": 8,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6752.01666665256,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(45.70961, 80.08623)",
+    "player_routes": {
+
+    },
+    "seconds": 2.55,
+    "seq": 9,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6753.24999998587,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(42.38969, 82.65467)",
+    "player_routes": {
+
+    },
+    "seconds": 3.78333333333333,
+    "seq": 10,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6755.61666665251,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(34.09865, 83.76033)",
+    "player_routes": {
+
+    },
+    "seconds": 6.15,
+    "seq": 11,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6757.88333331914,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(32.63571, 91.60612)",
+    "player_routes": {
+
+    },
+    "seconds": 8.41666666666667,
+    "seq": 12,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6761.84999998575,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(21.3919, 101.9507)",
+    "player_routes": {
+
+    },
+    "seconds": 12.3833333333333,
+    "seq": 13,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6765.73333331903,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(29.23678, 112.6673)",
+    "player_routes": {
+
+    },
+    "seconds": 16.2666666666667,
+    "seq": 14,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6767.44999998567,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(29.66913, 118.6136)",
+    "player_routes": {
+
+    },
+    "seconds": 17.9833333333333,
+    "seq": 15,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6770.23333331896,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(37.26644, 125.1885)",
+    "player_routes": {
+
+    },
+    "seconds": 20.7666666666667,
+    "seq": 16,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6771.11666665228,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(39.85867, 123.8445)",
+    "player_routes": {
+
+    },
+    "seconds": 21.65,
+    "seq": 17,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6771.11666665228,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "sea_ship",
+    "player": "(39.85867, 123.8445)",
+    "player_routes": {
+
+    },
+    "seconds": 21.85,
+    "seq": 18,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6771.29999998561,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(150.0, 118.0)",
+    "player_routes": {
+
+    },
+    "seconds": 22.0333333333333,
+    "seq": 19,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6773.28333331892,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(143.1185, 118.8602)",
+    "player_routes": {
+
+    },
+    "seconds": 24.0166666666667,
+    "seq": 20,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6774.3833333189,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 25.1166666666667,
+    "seq": 21,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6774.3833333189,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "sea_talk2",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 25.3166666666667,
+    "seq": 22,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6774.3833333189,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "folk_yan",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 25.5166666666667,
+    "seq": 23,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6774.3833333189,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "exchange",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 25.7166666666667,
+    "seq": 24,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6774.59999998556,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 25.9333333333333,
+    "seq": 25,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6774.59999998556,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "trails56",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 26.1333333333333,
+    "seq": 26,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6774.59999998556,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "history58",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 26.3333333333333,
+    "seq": 27,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6774.78333331889,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 26.7,
+    "seq": 28,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6774.78333331889,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "post_guide",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 27.0666666666667,
+    "seq": 29,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6774.96666665223,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "map",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 27.65,
+    "seq": 30,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6774.96666665223,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "way_index",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 27.8166666666667,
+    "seq": 31,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6775.14999998556,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "rumors",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 28.2,
+    "seq": 32,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6775.33333331889,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "journal",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 28.5833333333333,
+    "seq": 33,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6775.53333331888,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true }",
+    "hp": 100,
+    "page": "sea_codex",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 29.3666666666667,
+    "seq": 34,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6775.73333331888,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 29.5666666666667,
+    "seq": 35,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6775.73333331888,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "folk_xiu",
+    "player": "(139.4084, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 29.7666666666667,
+    "seq": 36,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6781.26666665213,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(160.7732, 118.9277)",
+    "player_routes": {
+
+    },
+    "seconds": 35.3,
+    "seq": 37,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6782.36666665212,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(162.4095, 116.7981)",
+    "player_routes": {
+
+    },
+    "seconds": 36.4,
+    "seq": 38,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6782.36666665212,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "voyage_post0",
+    "player": "(162.4095, 116.7981)",
+    "player_routes": {
+
+    },
+    "seconds": 36.6,
+    "seq": 39,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6782.56666665211,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(162.4095, 116.7981)",
+    "player_routes": {
+
+    },
+    "seconds": 36.8,
+    "seq": 40,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6784.29999998542,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(165.2177, 111.4709)",
+    "player_routes": {
+
+    },
+    "seconds": 38.5333333333333,
+    "seq": 41,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6784.29999998542,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "voyage_post1",
+    "player": "(165.2177, 111.4709)",
+    "player_routes": {
+
+    },
+    "seconds": 38.7166666666667,
+    "seq": 42,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6784.48333331875,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(165.2177, 111.4709)",
+    "player_routes": {
+
+    },
+    "seconds": 38.9,
+    "seq": 43,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6787.51666665204,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(165.8032, 100.3624)",
+    "player_routes": {
+
+    },
+    "seconds": 41.9333333333333,
+    "seq": 44,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6788.16666665203,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "voyage_post2",
+    "player": "(165.9122, 98.29677)",
+    "player_routes": {
+
+    },
+    "seconds": 42.7666666666667,
+    "seq": 45,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6788.3833333187,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(165.9122, 98.29677)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 42.9833333333333,
+    "seq": 46,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6788.3833333187,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "voyage_post2",
+    "player": "(165.9122, 98.29677)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 43.1833333333333,
+    "seq": 47,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6788.73333331869,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(165.9122, 98.29677)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 43.5333333333333,
+    "seq": 48,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6788.73333331869,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "study_magic",
+    "player": "(165.9122, 98.29677)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 43.7166666666667,
+    "seq": 49,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6788.73333331869,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "study_magic",
+    "player": "(165.9122, 98.29677)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 43.9166666666667,
+    "seq": 50,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6788.91666665202,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "journal",
+    "player": "(165.9122, 98.29677)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 44.2666666666667,
+    "seq": 51,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6789.11666665202,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "research59",
+    "player": "(165.9122, 98.29677)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 44.9166666666667,
+    "seq": 52,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6792.63333331863,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(172.7867, 93.61234)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 48.4333333333333,
+    "seq": 53,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6794.81666665194,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(180.4247, 92.93047)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 50.6166666666667,
+    "seq": 54,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6800.11666665186,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(184.9498, 109.4154)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 55.9166666666667,
+    "seq": 55,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6801.5833333185,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "sea_cache",
+    "player": "(186.1112, 114.3294)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 57.5666666666667,
+    "seq": 56,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6805.79999998511,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(171.0821, 115.7144)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 61.7833333333333,
+    "seq": 57,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6808.03333331841,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "voyage_post0",
+    "player": "(163.2379, 116.1272)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 64.2333333333333,
+    "seq": 58,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6808.21666665174,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "team",
+    "player": "(163.2379, 116.1272)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 64.6166666666667,
+    "seq": 59,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6808.21666665174,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "exchange",
+    "player": "(163.2379, 116.1272)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 64.8166666666667,
+    "seq": 60,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6808.41666665174,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(163.2379, 116.1272)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 65.0166666666667,
+    "seq": 61,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6808.41666665174,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "shared575",
+    "player": "(163.2379, 116.1272)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 65.4166666666667,
+    "seq": 62,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6811.63333331836,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(152.6805, 119.1572)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 68.6333333333333,
+    "seq": 63,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6812.54999998501,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "sea_port",
+    "player": "(149.9293, 117.8594)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 69.7333333333333,
+    "seq": 64,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6812.73333331834,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(40.0, 124.0)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 69.9166666666667,
+    "seq": 65,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  },
+  {
+    "clock": 6812.93333331834,
+    "done": "{ \"path_letter\": true, \"path_well\": true, \"path_sign\": true, \"storm\": true, \"pipe\": true, \"path_rubbing\": true, \"first_report\": true, \"team1\": true, \"cache\": true, \"wind\": true, \"valve\": true, \"note\": true, \"berry\": true, \"garden_shop\": true, \"sample\": true, \"garden_cut\": true, \"view\": true, \"plume\": true, \"garden_nut\": true, \"garden_water1\": true, \"garden_bed\": true, \"garden_roof\": true, \"settled\": true, \"study\": true, \"far_caravan\": true, \"far_reed\": true, \"far_hive\": true, \"far_flow\": true, \"far_pond\": true, \"far_glade\": true, \"far_rift\": true, \"far_ring\": true, \"far_vault\": true, \"paid_pump\": true, \"sea_promise\": true, \"sea_spell\": true, \"sea_verdict\": true, \"sea_cloak\": true, \"sea_archive\": true, \"sea_mail\": true, \"paid_bell\": true, \"hunt1\": true, \"reward1\": true, \"hunt2\": true, \"reward2\": true, \"hunt3\": true, \"reward3\": true, \"hunt4\": true, \"reward4\": true, \"hunt5\": true, \"reward5\": true, \"hunt6\": true, \"sea_codex\": true }",
+    "hp": 100,
+    "page": "",
+    "player": "(150.0, 118.0)",
+    "player_routes": {
+      "post": "beacon"
+    },
+    "seconds": 70.3,
+    "seq": 66,
+    "skills": [
+      "fire",
+      "bolt",
+      "gale",
+      "tide",
+      "spike"
+    ]
+  }
+]

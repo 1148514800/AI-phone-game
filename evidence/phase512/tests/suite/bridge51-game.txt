@@ -1,0 +1,15 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS imported companion
+PASS reject remote or premature settlement
+PASS talk
+PASS join exactly once
+PASS both fighters acted
+PASS single letter and food reward
+PASS failed save rolls back payment
+PASS mail delivery cannot pay twice
+PASS reload party, escrow and reward
+PASS real progression and equipment
+PROOF world=d593cf6ddfb42db913c42180 credit=6 salt=1 balance=2622 food=5 xp=1 trust=3 archive=true closed=true ally=lian
+PASS input unchanged
+BRIDGE51 errors=0

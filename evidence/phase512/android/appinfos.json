@@ -1,0 +1,24 @@
+[
+  {
+    "package": "org.mountaintraveler.snowgarden.personal.windows",
+    "rows": [
+      "primaryCpuAbi=x86_64",
+      "versionCode=32 minSdk=24 targetSdk=35",
+      "versionName=0.5.12",
+      "firstInstallTime=2026-12-29 10:09:11",
+      "lastUpdateTime=2026-12-29 14:33:28"
+    ],
+    "installed_apk_sha256": "f90aec79f826e8c921859b2355c4fc1e8d441967588ff590cab1dc7466e04218"
+  },
+  {
+    "package": "org.mountaintraveler.snowgarden.phase2.windows",
+    "rows": [
+      "primaryCpuAbi=x86_64",
+      "versionCode=32 minSdk=24 targetSdk=35",
+      "versionName=0.5.12",
+      "firstInstallTime=2026-12-29 11:34:09",
+      "lastUpdateTime=2026-12-29 14:34:08"
+    ],
+    "installed_apk_sha256": "60b85aea21ad06f8af61873d9e862065c347c2b8b283eb25e1d8bc4c989eac70"
+  }
+]

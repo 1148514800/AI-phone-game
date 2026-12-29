@@ -1,0 +1,191 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS lamp invitation
+PASS wait for pending recipient within actual offer TTL false
+PASS can answer live offer only false
+PASS lamp invitation
+PASS wait for pending recipient within actual offer TTL true
+PASS can answer live offer only true
+PASS first tree visit equips lens
+PASS no stale clue after discovery
+PASS can revisit completed hollow
+PASS revisit clears pin without reward
+PASS decline cannot contract: 我不去，但我保证明天送两份粮。
+PASS decline cannot contract: 先缓缓，回头替你带灯油。
+PASS decline cannot contract: 我走不开，交给我。
+PASS decline cannot contract: 不接，药我会送到。
+PASS retain genuine objection
+PASS remote and out of order cannot open spring
+PASS voyage_kiln0 in reach
+PASS begin available
+PASS follow the clue, new destination
+PASS voyage_kiln1 in reach
+PASS west available
+PASS wrong dial resets without reward
+PASS voyage_kiln1 in reach
+PASS east available
+PASS save after first gate
+PASS voyage_kiln1 in reach
+PASS north available
+PASS warm vent has travel effect
+PASS voyage_den0 in reach
+PASS feed available
+PASS dash scares cub; find it at trap
+PASS voyage_den0 in reach
+PASS soothe available
+PASS comfort costs no second meal
+PASS voyage_den1 in reach
+PASS home available
+PASS migration trail reopened without a kill
+PASS voyage_post0 in reach
+PASS begin available
+PASS voyage_post1 in reach
+PASS read available
+PASS voyage_post2 in reach
+PASS dot available
+PASS ship does not acknowledge wrong signal
+PASS voyage_post2 in reach
+PASS beacon available
+PASS coastal signal affects actual spell price only at sea
+PASS three endings survive fresh load
+PASS duplicate action rejected
+PASS wrong region outcome rejected
+PASS remote and out of order cannot open spring
+PASS voyage_kiln0 in reach
+PASS begin available
+PASS follow the clue, new destination
+PASS voyage_kiln1 in reach
+PASS pool available
+PASS spent exactly one water
+PASS voyage_kiln1 in reach
+PASS fill available
+PASS restored spring refills canteen
+PASS voyage_den0 in reach
+PASS begin available
+PASS voyage_den1 in reach
+PASS fight available
+PASS guard alive, no credit for fight start
+PASS cannot claim guard while alive
+PASS real melee defeat, no invented ore
+PASS voyage_den1 in reach
+PASS snare available
+PASS no food cost to break trap
+PASS voyage_post0 in reach
+PASS begin available
+PASS voyage_post1 in reach
+PASS read available
+PASS voyage_post2 in reach
+PASS chart available
+PASS high water hides route from an untrained traveller
+PASS voyage_post2 in reach
+PASS chart available
+PASS coastal signal affects actual spell price only at sea
+PASS three endings survive fresh load
+PASS duplicate action rejected
+PASS wrong region outcome rejected
+PASS shi can consider personal route when free
+PREFERENCE shi voy_den snare ["voy_den", "invite_voy_den", "voy_kiln"]
+PASS shi elects feasible route
+PASS shi route survives cold load
+PASS shi cannot work from afar
+PASS shi failed trip remains readable
+PASS shi settlement mismatch rejected
+PASS mi can consider personal route when free
+PREFERENCE mi voy_den feed ["voy_den", "invite_voy_den", "voy_kiln"]
+PASS mi elects feasible route
+PASS mi route survives cold load
+PASS mi cannot work from afar
+PASS mi failed trip remains readable
+PASS mi settlement mismatch rejected
+PASS wu can consider personal route when free
+PREFERENCE wu voy_den feed ["voy_den", "invite_voy_den", "voy_kiln"]
+PASS wu elects feasible route
+PASS wu route survives cold load
+PASS wu cannot work from afar
+PASS wu failed trip remains readable
+PASS wu settlement mismatch rejected
+PASS xia can consider personal route when free
+PREFERENCE xia voy_kiln flue ["voy_kiln", "invite_voy_kiln", "voy_den"]
+PASS xia elects feasible route
+PASS xia route survives cold load
+PASS xia cannot work from afar
+PASS xia failed trip remains readable
+PASS xia settlement mismatch rejected
+PASS tao can consider personal route when free
+PREFERENCE tao voy_kiln pool ["voy_kiln", "invite_voy_kiln", "voy_den"]
+PASS tao elects feasible route
+PASS tao route survives cold load
+PASS tao cannot work from afar
+PASS tao failed trip remains readable
+PASS tao settlement mismatch rejected
+PASS xiu can consider personal route when free
+PREFERENCE xiu voy_post beacon ["voy_post"]
+PASS xiu elects feasible route
+PASS xiu route survives cold load
+PASS xiu cannot work from afar
+PASS xiu failed trip remains readable
+PASS xiu settlement mismatch rejected
+PASS lian can consider personal route when free
+PREFERENCE lian voy_post chart ["voy_post"]
+PASS lian elects feasible route
+PASS lian route survives cold load
+PASS lian cannot work from afar
+PASS lian failed trip remains readable
+PASS lian settlement mismatch rejected
+PASS yan can consider personal route when free
+PREFERENCE yan voy_post beacon ["voy_post"]
+PASS yan elects feasible route
+PASS yan route survives cold load
+PASS yan cannot work from afar
+PASS yan failed trip remains readable
+PASS yan settlement mismatch rejected
+PASS wan can consider personal route when free
+PREFERENCE wan voy_post beacon ["voy_post"]
+PASS wan elects feasible route
+PASS wan route survives cold load
+PASS wan cannot work from afar
+PASS wan failed trip remains readable
+PASS wan settlement mismatch rejected
+PASS synthetic request, actual field planner accepts options
+PASS valid invitation accepted
+PASS stale provision check rejected
+PASS available invitation, goes through engine
+PASS encountered traveller
+PASS can decline once only
+AFTERMATH false { "pin": "", "clue": {  }, "methods": {  }, "reports": { "shi": { "den": "snare" } }, "links": {  }, "dial": 0, "bait": false, "scared": false } ["sleep"] (88.57155, 82.61492)
+PASS adventurer completes by movement, without forcing player success
+PASS only actual companion gains shared memory, player free to choose
+PASS traveller record persisted
+PASS synthetic request, actual field planner accepts options
+PASS valid invitation accepted
+PASS stale provision check rejected
+PASS available invitation, goes through engine
+PASS encountered traveller
+PASS accepted real invitation
+AFTERMATH true { "pin": "", "clue": {  }, "methods": {  }, "reports": { "shi": { "den": "snare" } }, "links": { "shi": { "den": "snare" } }, "dial": 0, "bait": false, "scared": false } ["sleep"] (88.77052, 82.69995)
+PASS adventurer completes by movement, without forcing player success
+PASS only actual companion gains shared memory, player free to choose
+PASS traveller record persisted
+PASS synthetic request, actual field planner accepts options
+PASS valid invitation accepted
+PASS stale provision check rejected
+PASS available invitation, goes through engine
+PASS encountered traveller
+PASS can decline once only
+PASS transferred one meal
+AFTERMATH false { "pin": "", "clue": {  }, "methods": {  }, "reports": { "shi": { "den": "snare" } }, "links": {  }, "dial": 0, "bait": false, "scared": false } ["sleep"] (88.57155, 82.61492)
+PASS adventurer completes by movement, without forcing player success
+PASS only actual companion gains shared memory, player free to choose
+PASS traveller record persisted
+PASS synthetic request, actual field planner accepts options
+PASS valid invitation accepted
+PASS stale provision check rejected
+PASS available invitation, goes through engine
+PASS encountered traveller
+PASS can decline once only
+PASS alternative accepted on trust and actual food
+AFTERMATH false { "pin": "", "clue": {  }, "methods": {  }, "reports": { "shi": { "den": "feed" } }, "links": {  }, "dial": 0, "bait": false, "scared": false } ["sleep"] (89.17218, 83.54857)
+PASS adventurer completes by movement, without forcing player success
+PASS only actual companion gains shared memory, player free to choose
+PASS traveller record persisted
+VOYAGES512 total=175 failures=0

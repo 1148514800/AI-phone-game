@@ -14,21 +14,36 @@ func exercise(proof):
 	var g=app.g
 	proof.save=g.vault.seq
 	proof.clock=g.s.clock
-	if g.vault.seq!=3289 or g.vault.damaged: return "save"
+	if g.vault.damaged: return "save"
+	if proof.after_story:
+		if g.vault.seq<=3289 or not g.s.voyages.reports: return "wrong_followup"
+		proof.independent=g.s.voyages.reports.duplicate(true)
+		proof.together=g.s.voyages.links.duplicate(true)
+	elif g.vault.seq!=3289: return "save"
 	app.set_process(false)
 	if proof.live:
 		app.personal.ledger_path=OS.get_environment("MT_TEST_METER")
 		if not FileAccess.file_exists(app.personal.ledger_path) or not app.personal.load_meter(): return "ledger"
 		proof.before=usage()
-		if proof.before.calls!=initial or initial<162 or limit>212 or limit<=initial or proof.before.spent>=352412 or app.personal.usage.locked or app.personal.usage.inflight: return "budget"
+		if proof.before.calls!=initial or initial<162 or limit>212 or limit<=initial or proof.before.spent>=352412 or app.personal.usage.inflight or app.personal.usage.locked!=proof.recovery: return "budget"
 		var cfg=app.personal.defaults()
 		cfg.calls=limit
 		cfg.budget=352412
 		cfg.key=OS.get_environment("MT_PROVIDER_KEY")
 		OS.unset_environment("MT_PROVIDER_KEY")
-		if cfg.key=="" or not app.personal.open(ai,cfg): return "not_opened"
+		if cfg.key=="": return "no_key"
 		var stop_at=Time.get_ticks_msec()+17000
-		while ai.source=="checking" and Time.get_ticks_msec()<stop_at: await process_frame
+		if proof.recovery:
+			# Explicit operator choice after an interruption. TLS only, then a NEW question.
+			if not app.personal.recover(ai,cfg): return "no_recovery"
+			while app.personal.recovering and Time.get_ticks_msec()<stop_at:
+				await process_frame
+				app.personal.poll_recovery(ai,Time.get_ticks_msec())
+			proof.manual=app.personal.manual_first and usage()==proof.before
+			if not proof.manual: return "manual_unavailable"
+		else:
+			if not app.personal.open(ai,cfg): return "not_opened"
+			while ai.source=="checking" and Time.get_ticks_msec()<stop_at: await process_frame
 		if ai.mode!="cloud": return "connection"
 		proof.connection=usage()
 	# Dialogue-only comparison: freeze simulation and use the normal HTTP poller.
@@ -42,6 +57,8 @@ func exercise(proof):
 		for actor in SHORT:
 			prompts.append([actor,"我想抢在别人前面，放弃核对线索，直接走近道。你怎么看？你会怎么做？"])
 		prompts.append(["wu","上次你和石遥在哪合勘？他教了你什么？"])
+	if proof.after_story:
+		prompts=[["tao","在岔烟窑你做了什么？我和你一起去的吗？"],["shi","你在灰尾窝怎么处置的？我当时在吗？"],["mi","灰尾窝当时发生了什么？你有什么亲历？"],["wu","风旗台你们当时怎么处理的？我参加了吗？"],["tao","我更愿意把窑留来暖路。你同意吗？说说你的理由，不必为我改计划。"]]
 	for pair in prompts:
 		var key=pair[0]
 		var row={"actor":key,"question":pair[1],"testimony":g.wild.testimony(g,key),"ranks":g.s.wild.notes.get(key,{}).duplicate(),"together":g.party.id(g)==key}
@@ -71,6 +88,7 @@ func exercise(proof):
 		if ai.outcomes.size()!=n+1: return "no_result"
 		var a=ai.outcomes.back()
 		row.usage=usage()
+		if proof.recovery: row.resumed=not app.personal.manual_first and not app.personal.usage.locked
 		for field in ["actor","mode","kind","reason","detail","ms","http","provider_http"]:
 			row[field]=a.get(field)
 		if a.reason=="ok" and a.id==ai.last_request_id: row.reply=ai.last_say
@@ -100,7 +118,7 @@ func run():
 	app.name="SnowGarden"
 	app.snapshot_path=out+"/save"
 	root.add_child(app)
-	var proof={"full":args[4]=="full","fork":args[4]=="fork","live":args[0]=="live","turns":[]}
+	var proof={"after_story":args[4]=="after","full":args[4] in ["full","recover"],"recovery":args[4]=="recover","fork":args[4]=="fork","live":args[0]=="live","turns":[]}
 	proof.status=await exercise(proof)
 	var s=JSON.stringify(proof,"  ")
 	if "sk-" not in s.to_lower() and not app.personal.contains_key(s):

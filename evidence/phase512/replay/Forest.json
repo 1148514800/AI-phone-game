@@ -1,0 +1,17 @@
+{
+  "file": "Forest512.mp4",
+  "sha256": "4425222be692c8677b85626d6d9916923a08da33678783a4962383e64c38d75a",
+  "size": 32996781,
+  "observations": 109,
+  "source": "9c599e71d9511320dc49a9fedd25350bf7a51fb8",
+  "input": "pilgrim2",
+  "mode": "offline replay, thinking time excluded",
+  "video": {
+    "codec_name": "h264",
+    "width": 800,
+    "height": 450,
+    "avg_frame_rate": "10/1",
+    "duration": "156.300000",
+    "nb_frames": "1563"
+  }
+}
