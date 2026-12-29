@@ -175,12 +175,14 @@ func bounty():
 	s.monsters.append(mob)
 	return commit(before,"hunt%d"%s.hunt,"接下悬赏 · 追击"+NAMES[slot]+"兽王",together())
 
+var chest_review=false
 func unseal(key):
 	if not key in Valley.CHESTS or s.done.has(key) or not in_reach(Valley.POINTS[key][0],2.4): return
 	if key=="plume" and by_id("watcher").hp>0:
 		notice.emit("先击倒戴金冠的守卫","alert")
 		return
 	var prev=s.duplicate(true)
+	chest_review=(key=="storm" and "bolt" in s.skills) or (key=="wind" and "gale" in s.skills)
 	match key:
 		"storm":
 			study.learn(self,"player","bolt")
@@ -188,6 +190,7 @@ func unseal(key):
 			study.learn(self,"player","gale")
 		"plume": s.field_kit=true
 	var msg={"storm":"学会连雷 · 近敌之间跳跃","wind":"学会风刃 · 贯穿敌群，吹散飞刺","plume":"佩戴霜羽 · 闪避耗能减半，冷却缩短"}
+	if chest_review: msg[key]="已学过 · 宝箱里还有施法提示"
 	if commit(prev,key,msg[key],together()):
 		panel.emit(key)
 

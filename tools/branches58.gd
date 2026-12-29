@@ -520,6 +520,83 @@ func unprompted(path,k):
 	msg("LOCAL",{"k":k,"root_sha256":FileAccess.get_sha256(path),"ticks":elapsed,"observed":route,"before":initial,"after":final,"receipt":entry})
 	replay(g)
 
+# An intervening fight can spend focus even when the survey doesn't. Observe
+# successful casts directly; the guild only writes one memory per season.
+class ReplanCombat extends "res://combat.gd":
+	var lead=""
+	var casts=[]
+	func npc_cast(g,who,skill,foe):
+		if who!=lead or foe==null: return super(g,who,skill,foe)
+		var a=g.guild.actor(g.s,who)
+		var start=a.get("focus31",100.)
+		var target=foe.id
+		var ok=super(g,who,skill,foe)
+		if ok:
+			casts.append({"at":snappedf(g.s.clock,.1),"skill":skill,"foe":target,"from":start,"to":a.focus31,"cost":cost(g,skill,who)})
+		return ok
+
+func replan_step(g,e,id,account):
+	var s=g.s
+	var f=s.folk[id]
+	var a=g.guild.actor(s,id)
+	var key=e.k
+	var leg=e.steps[id].leg
+	var serial=s.market.seq
+	var meals={}
+	for who in s.folk: meals[who]=s.folk[who].rations
+	var water="water" in f.bag
+	var allowed=a.get("recover32",0.)
+	var walking=a.walk
+	var alive=a.hp>0
+	var focus=a.get("focus31",100.)
+	g.tick(dt,Vector2.ZERO,false)
+	# Check both ends of each gift, preparation at the cook and the
+	# consumption exactly on the first reading. No unexplained changes.
+	var expected=meals[id]
+	var receipts=f.mem.filter(func(m):return m.serial>serial and m.source=="亲历" and m.who==id)
+	for receipt in receipts:
+		if receipt.key not in ["relief","cook","field58"]: continue
+		var event={"at":snappedf(s.clock,.1),"leg":leg,"from":expected,"action":receipt.result}
+		if receipt.key=="relief":
+			var donor=receipt.peer
+			if not check(donor in s.folk and donor!=id and receipt.time==int(s.clock),"identified real donor "+key): continue
+			var other=s.folk[donor]
+			var giver=g.guild.actor(s,donor)
+			var gift=other.mem.any(func(m):return m.serial>serial and m.key=="relief" and m.source=="亲历" and m.peer==id and m.who==donor)
+			check(gift and giver.pos.distance_to(a.pos)<=3 and g.clear(giver.pos,a.pos),"reciprocal in-person relief "+key)
+			check(meals[donor]==other.rations+1,"donor debited exactly once "+key)
+			event.donor=[donor,meals[donor],other.rations]
+			expected+=1
+			account.gifts+=1
+		elif receipt.key=="cook":
+			check(leg==1 and water and not "water" in f.bag and g.currents.at(g,id,g.guild.LOC.cook),"two meals made at counter with water "+key)
+			expected+=2
+			account.cooked+=2
+		else:
+			check(leg==2 and e.read and e.phase=="review" and C.SIGNS[key][e.clue] in receipt.result and g.currents.at(g,id,g.currents.site(e,false)[1]),"one meal at the sign "+key)
+			expected-=1
+			account.readings+=1
+		event.to=expected
+		account.food.append(event)
+	if expected!=meals[id] or f.rations!=expected: check(f.rations==expected,"no other meal movement "+key)
+	# Recovery happens before the survey tick. Reconstruct it independently
+	# using the actual threat cache and the pre-step walking flag.
+	var gain=0.
+	if alive and focus<100 and s.clock>=allowed:
+		var rate=2.4 if g.party.threats[id].danger else (5.0 if walking else 7.0)
+		gain=minf(100.-focus,dt*rate)
+	account.recovered+=gain
+	var predicted=focus+gain
+	for cast in g.combat.casts:
+		check(absf(predicted-cast.from)<.00001 and absf(cast.from-cast.to-cast.cost)<.00001,"exact battle cost "+key+" "+cast.skill)
+		predicted-=cast.cost
+		account.spent+=cast.cost
+		account.casts.append(cast)
+	g.combat.casts.clear()
+	if absf(predicted-a.get("focus31",100.))>.00001: check(false,"unexplained focus change "+key+" "+str(s.clock))
+	if not s.currents.open:
+		check(leg==3 and absf(focus+gain-a.get("focus31",100.))<.00001,"no charge on manual resolution "+key)
+
 func replan(path,k):
 	# Isolated equipment/condition probe. Set a 48 HP, empty-rations leader.
 	# No item grants. Force neither the leg nor the result. Only tell the
@@ -540,6 +617,9 @@ func replan(path,k):
 	var last=-1
 	var before_focus=a.get("focus31",100.)
 	var before_food=f.rations
+	var account={"food":[],"cooked":0,"gifts":0,"readings":0,"casts":[],"recovered":0.,"spent":0.}
+	g.combat=ReplanCombat.new()
+	g.combat.lead=id
 	for i in 2600:
 		var step=e.steps[id].leg
 		if last!=step:
@@ -547,8 +627,10 @@ func replan(path,k):
 			last=step
 		if e.phase=="review" and not was_reviewed:
 			was_reviewed=true
-			check(e.read and f.rations==1 and g.currents.at(g,id,g.currents.site(e,false)[1]),"one meal consumed only on reading "+k)
+			check(e.read and account.readings==1 and account.cooked==2 and f.rations==1+account.gifts and g.currents.at(g,id,g.currents.site(e,false)[1]),"one meal consumed only on reading "+k)
 			g=boot(g)
+			g.combat=ReplanCombat.new()
+			g.combat.lead=id
 			s=g.s
 			e=s.currents.open
 			f=s.folk[id]
@@ -557,15 +639,17 @@ func replan(path,k):
 			check(d.options.has_all(["hold_ward","take_reading"]) and d.status["异象调查"]["亲历"]==C.SIGNS[k][e.clue],"actual finding and meaningful alternative")
 			if not request(g,id,"take_reading"): return
 			check(e.tactic=="trace","audit before revising route "+k)
-		g.tick(dt,Vector2.ZERO,false)
+		replan_step(g,e,id,account)
 		if not s.currents.open: break
 		if not id in e.crew:
 			check(false,"replan traveller left before finishing "+k)
 			return
 	if not check(not s.currents.open and not g.vault.failed,"replanned case completed"): return
 	var row=s.currents.book.back()
-	check(was_reviewed and row.method=="trace" and row.actors==[id] and f.rations==1 and a.get("focus31",100.)==before_focus,"followed visible clue and saved energy "+k)
-	msg("REPLAN",{"k":k,"root_sha256":FileAccess.get_sha256(path),"injected":{"hp":48,"food":before_food,"orders":["solo_ward","take_reading"]},"legs":legs,
+	check(was_reviewed and row.method=="trace" and row.actors==[id] and not row.get("trials",[]),"only visible clue selected "+k)
+	check(account.readings==1 and account.cooked==2 and f.rations==1+account.gifts,"end-to-end single meal debit "+k)
+	check(absf(a.get("focus31",100.)-(before_focus+account.recovered-account.spent))<.00001,"no focus spent outside actual combat "+k)
+	msg("REPLAN",{"k":k,"account":account,"root_sha256":FileAccess.get_sha256(path),"injected":{"hp":48,"food":before_food,"orders":["solo_ward","take_reading"]},"legs":legs,
 		"had_water":had_water,"food_after":f.rations,"hp_after":a.hp,"focus_before":before_focus,"focus_after":a.get("focus31",100.),"receipt":row})
 	replay(g)
 

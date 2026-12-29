@@ -324,6 +324,9 @@ func guidance():
 		if effect.kind=="block": return "正面有盾！绕到侧面或用火球"
 	return ""
 
+static func ford_hint(state,pos,goal,kind):
+	return kind in ["wild","story","voyage"] and state.done.has("storm") and not state.ice.has(0) and pos.y>=106 and pos.y<123 and absf(pos.x-39)<8 and goal.y<=101 and goal.x<=65 and goal.x>=22
+
 func route(goal):
 	if route_time>time or route_time+0.35<time or route_goal!=goal.round() or route_flags!=g.map.flags or (route_cache and p.distance_squared_to(route_cache[0])>4):
 		route_time=time
@@ -433,6 +436,10 @@ func overlay():
 			draw_rect(Rect2(hp.position,Vector2(hp.size.x*float(foe.hp)/foe.max_hp,8)),GOLD if foe.get("shell57",0)>0 else Color("ff8666"))
 			for percent in [.34,.68]: draw_rect(Rect2(hp.position+Vector2(percent*hp.size.x-2,0),Vector2(4,8)),INK)
 			break
+	# Once the player has learned the crossing, point at the real south
+	# bank until an ice bridge exists. The atlas keeps the dry route.
+	var shortcut=ford_hint(s,p,goal[1],label)
+	if shortcut: goal=["浅槽捷径 · "+("霜结" if s.trough.has(0) else "引水"),Vector2(39,107)]
 	var guide=route(goal[1])
 	var dir=p.direction_to(guide)
 	var distance=route_distance if route_cache else roundi(p.distance_to(goal[1]))
@@ -449,7 +456,7 @@ func overlay():
 				line([v-dir*10+dir.orthogonal()*12,v,v-dir*10-dir.orthogonal()*12],GOLD,4)
 	hits.append([Rect2(top-Vector2(202,38),Vector2(404,78)),"map"])
 	if game.remaining<=0 and g.combat.boss.nearby(g)==null and not g.radio.active(g):
-		var hint=guidance()
+		var hint="浅槽引水、霜结可近渡 · 地图保留西桥路" if shortcut else guidance()
 		if not game.opening.focus(g):
 			var enemy=g.enemy(p,7)
 			if enemy!=null and enemy.warn>0:
@@ -596,7 +603,7 @@ func title_screen():
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
-	text(Vector2(size.x-safe-61,size.y-32),"v 5.11",18,PAPER,true,true)
+	text(Vector2(size.x-safe-61,size.y-32),"v 5.12",18,PAPER,true,true)
 	button(at+Vector2(0,151),362,"初次启程  ·  第一封信","intro",true,72)
 	button(at+Vector2(-95,235),174,"跳过引导","begin",false,63)
 	button(at+Vector2(95,235),174,"东行灯河镇","begin_east",false,63)
@@ -757,8 +764,8 @@ func copy(id):
 			if s.paid:
 				task="下张悬赏  ·  "+g.NAMES[s.hunt%3]+"兽王" if s.hunt_state=="" else g.target()[0]
 			return ["折枝驿   /   柜台",[task,"矿石 %d   ·   刻印 +%d / 3"%[g.ore(),s.power],"每两块矿石可强化一次近战和魔法。" if s.power<3 else "刻印已满级。"],opts]
-		"storm": return ["学会了连雷",["点击紫色闪电，雷光会在敌人之间跳跃。","敌人湿透时，闪电还能多跳一次。","箱底有张纸条：风声藏在西边旧行囊的后面。"],[["去试试","close",1]]]
-		"wind": return ["学会了风刃",["绿色风刃穿过整排敌人，也能吹散飞刺。","试试先冻住敌人，再用风刃击碎冰壳。"],[["去试试","close",1]]]
+		"storm": return ["雷纹宝箱 · 已会连雷" if g.chest_review else "学会了连雷",[("先点「换页」，再点紫色闪电。" if "bolt" not in g.study.bar(g) else "点紫色闪电，雷光会在敌人之间跳跃。"),"敌人湿透时，闪电还能多跳一次。","箱底有张纸条：风声藏在西边旧行囊的后面。"],[["去试试","close",1]]]
+		"wind": return ["风蚀宝箱 · 已会风刃" if g.chest_review else "学会了风刃",[("先点「换页」，再点绿色风刃。它能吹散飞刺。" if "gale" not in g.study.bar(g) else "绿色风刃穿过整排敌人，也能吹散飞刺。"),"试试先冻住敌人，再用风刃击碎冰壳。"],[["去试试","close",1]]]
 		"plume": return ["佩戴了霜羽",["现在闪避只消耗一半精力，也能更快再次闪避。"],[["好","close",1]]]
 		"check": return ["撤回折枝驿",["带回伙伴与全部随身物品，结束当前操作。","已开通的浮桥、线索和约定会保留。"],[["继续探索","close"],["确认撤回","withdraw",1]]]
 		"lost": return ["醒来时，身边是熟悉的驿站",["这次没能撑住，掉落的矿石可以回现场找回。","关键样本和调查记录仍在。可以整备后再出发。"],[["查看手记","journal"],["起身","close",1]]]

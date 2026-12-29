@@ -55,6 +55,8 @@ func run(path,original):
 		expected.currents.merge({"lab":{},"strain":{"dew":0,"echo":0,"wake":0},"used59":0,"checks59":0,"repairs59":0})
 	if ResourceLoader.exists("res://waystones.gd"):
 		expected.currents.merge({"stones":{},"habits":{}})
+	if ResourceLoader.exists("res://voyages512.gd"):
+		expected.merge({"voyages":{"pin":"","clue":{},"methods":{},"reports":{},"links":{},"dial":0,"bait":false,"scared":false}})
 	if not check(g.s==expected and g.vault.seq==24243 and not g.vault.recovered and not g.vault.damaged,"ignore unpublished pending on boot"): return
 	if not check(g.vault.restore()==previous,"migration never edits original committed generation"): return
 	print("BOOT ",JSON.stringify(sample(g)))

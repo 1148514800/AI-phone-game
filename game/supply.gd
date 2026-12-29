@@ -173,6 +173,9 @@ func deliver(g,oid):
 	if _room(e,o.dst,o.good)<0: return false
 	e.shops[o.dst].stock[o.good]+=o.qty
 	e.sent[o.good]+=o.qty
+	if o.good=="ore" and _in_station(e):
+		e.tide512.sent+=1
+		_log(g,"运单#%d 的矿里有一块夜潮矿，已入铁铺"%oid)
 	e.value[o.good]+=o.price
 	_credit(e,o.src,o.price)
 	g.society.pay(g,o)
@@ -280,14 +283,14 @@ func _seller(g,point,buyer=""):
 		best=units
 	return chosen
 
-func _pay_supplier(g,id,buyer):
+func _pay_supplier(g,id,buyer,station=false):
 	var f=g.s.folk[id]
 	f.bag.erase("tide")
 	f.study.credit+=2
 	f.revision+=1
 	f.agenda+=1
-	var name=NAMES.smith if buyer=="" else g.guild.tag(buyer)
-	g.guild.remember(g,id,"ore512","卖给"+name+"一块夜潮矿，收2灯铢",buyer)
+	var name=NAMES.home if station else NAMES.smith if buyer=="" else g.guild.tag(buyer)
+	g.guild.remember(g,id,"station512" if station else "ore512","卖给"+name+"一块夜潮矿，收2灯铢",buyer)
 	g.save_next=true
 
 func _buy_ore(g,id,reason):
@@ -333,25 +336,68 @@ func provision(g):
 func furnace(g):
 	var e=g.s.econ
 	var ledger=e.get("tide512",{})
+	if ledger.get("bought",0)>ledger.get("cast",0): return false
 	if e.shops.smith.stock.ore or e.shifts<=ledger.get("last",0) or _room(e,"smith","type")<1: return false
 	var seller=_seller(g,SITES.smith)
 	if seller=="" or not purchase(g,"smith",2,seller): return false
-	if not ledger:
-		ledger={"bought":0,"cast":0,"last":0,"sellers":{}}
-		e.tide512=ledger
+	_receipt(g,seller,false)
+	return true
+
+# Replace one unit of local mining after a real delivery has freed space.
+# No retroactive substitution on a signed manifest. On cancellation the
+# tagged unit returns in that same crate. No second purchase until firing.
+func station(g):
+	var e=g.s.econ
+	var h=e.shops.home
+	var l=e.get("tide512",{})
+	if not e.sent.ore or e.shifts<=l.get("last",0) or l.get("bought",0)>l.get("cast",0): return false
+	if h.cash-_reserved(e,"home",true)<2 or _room(e,"home","ore")<1: return false
+	if e.orders.any(func(o):return o.good=="ore" and o.stage!="open"): return false
+	var seller=_seller(g,SITES.home)
+	if seller=="": return false
+	h.cash-=2
+	h.purchases+=2
+	h.stock.ore+=1
+	_log(g,"折枝驿付2铢向"+g.guild.tag(seller)+"收夜潮矿一块，随下一批矿车出发")
+	_receipt(g,seller,true)
+	return true
+
+func _receipt(g,seller,at_home):
+	var e=g.s.econ
+	if not e.has("tide512"): e.tide512={"bought":0,"cast":0,"last":0,"sellers":{}}
+	var ledger=e.tide512
+	if at_home:
+		ledger.station=ledger.get("station",0)+1
+		ledger.sent=ledger.get("sent",0)
+		ledger.station_shift=e.shifts
+		ledger.previous_ore=e.sent.ore
 	ledger.bought+=1
 	ledger.last=e.shifts
 	ledger.sellers[seller]=ledger.sellers.get(seller,0)+1
-	_pay_supplier(g,seller,"")
-	return true
+	_pay_supplier(g,seller,"",at_home)
+
+static func _in_station(e):
+	var l=e.get("tide512",{})
+	return l.get("station",0)>l.get("sent",0)
 
 static func _ore_valid(e):
 	if not e.has("tide512"): return true
 	var l=e.tide512
 	if not _counts(l,["bought","cast","last"]) or not l.get("sellers") is Dictionary: return false
 	if l.bought<1 or l.last<l.bought or l.last>e.shifts or l.cast>e.used.ore: return false
-	if l.bought*2>e.shops.smith.purchases or l.bought-l.cast!=int(l.last==e.shifts): return false
-	if l.bought-l.cast>e.shops.smith.stock.ore: return false
+	if l.has("station") or l.has("sent") or l.has("station_shift") or l.has("previous_ore"):
+		if not _counts(l,["station","sent","station_shift","previous_ore"]) or l.station<1 or l.station>l.bought: return false
+		if l.station*2>l.previous_ore or l.previous_ore%2 or l.previous_ore>e.sent.ore: return false
+		if l.station_shift<l.station or l.station_shift>l.last: return false
+		if l.station-l.sent!=int(l.previous_ore==e.sent.ore): return false
+		if l.station>l.sent and l.station_shift!=l.last: return false
+		if e.made.ore+l.station-int(l.station_shift==e.shifts)>2*e.shifts: return false
+	var pending=l.bought-l.cast
+	if pending not in [0,1] or l.last==e.shifts and not pending: return false
+	if (l.bought-l.get("station",0))*2>e.shops.smith.purchases: return false
+	if _in_station(e):
+		if not pending or (not e.shops.home.stock.ore and not e.orders.any(func(o):return o.good=="ore" and o.stage!="open")): return false
+	elif pending>e.shops.smith.stock.ore: return false
 	var n=0
 	for id in l.sellers:
 		if id not in preload("res://registry.gd").IDS or not l.sellers[id] is int or l.sellers[id]<1 or l.sellers[id]>l.bought: return false
@@ -485,7 +531,9 @@ func tick(g,_dt):
 	var h=e.shops.home.stock
 	var f=e.shops.smith.stock
 	var t=e.shops.tutor.stock
-	var ore=mini(1 if hazard(g,"home") else 2,_room(e,"home","ore"))
+	# Buying a piece locally replaces one unit of the next mining shift.
+	var replacement=e.get("tide512",{}).get("station_shift",-1)==e.shifts-1
+	var ore=mini((1 if hazard(g,"home") else 2)-int(replacement),_room(e,"home","ore"))
 	var cast=mini(f.ore,mini(2 if f.meal>0 else 1,_room(e,"smith","type")))
 	var books=mini(t.type,mini(1 if hazard(g,"tutor") else 2,_room(e,"tutor","book")))
 	var food=mini(1+mini(h.book,2),_room(e,"home","meal"))
@@ -507,8 +555,8 @@ func tick(g,_dt):
 	e.used.type+=books
 	e.used.book+=reads
 	e.used.meal+=eaten
-	# The night ore entered an empty bin and is first into the furnace.
-	if cast and e.has("tide512") and e.tide512.cast<e.tide512.bought:
+	# A delivered night ore has priority at the next firing.
+	if cast and e.has("tide512") and not _in_station(e) and e.tide512.cast<e.tide512.bought:
 		e.tide512.cast+=1
 		_log(g,"灯河铁铺用一块夜潮矿铸成一份铜活字")
 	_dressings(g,reads)
@@ -565,7 +613,7 @@ static func _balanced(e,site):
 	if site=="tutor" and (d.purchases!=0 or 3*e.lessons>d.sales or produced>5*e.made.book): return false
 	if site=="home":
 		var c=e.get("clinic",{})
-		var legacy=d.purchases-2*c.get("bought",0)
+		var legacy=d.purchases-2*(c.get("bought",0)+e.get("tide512",{}).get("station",0))
 		var other=d.local-2*c.get("workers",0)
 		if legacy<0 or other<legacy or e.meals>2*d.sales or other+d.unsold>legacy+7*e.used.book: return false
 	if site=="smith" and produced>5*e.made.type+4*e.used.meal: return false
@@ -576,6 +624,7 @@ static func _balanced(e,site):
 		var units=INITIAL[site][k]
 		if ROUTES[k].src==site:
 			units+=e.made[k]-e.sent[k]
+			if k=="ore": units+=e.get("tide512",{}).get("station",0)
 			if k=="book": units-=e.lessons
 			if k=="meal": units-=e.meals
 			cash+=e.value[k]
@@ -603,6 +652,8 @@ static func valid(s):
 	for k in ["made","used","value","sent"]:
 		if not _counts(e.get(k),GOODS) or e[k].size()!=GOODS.size(): return false
 	if not _clinic_valid(s,e): return false
+	var night=e.get("tide512",{})
+	if not night is Dictionary or (night.has("station") and not _counts(night,["station"])): return false
 	if e.made.type!=e.used.ore or e.made.book!=e.used.type or e.meals%2: return false
 	if e.made.meal<e.used.book or e.made.meal-e.used.book>e.shifts: return false
 	if e.made.ore>2*e.shifts or e.made.type>2*e.shifts or e.made.book>2*e.shifts or e.used.book>2*e.shifts: return false

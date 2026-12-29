@@ -78,6 +78,59 @@ func trade():
 	var legacy=fresh()
 	check(not legacy.s.econ.has("tide512") and legacy.save() and not World.new(legacy.vault.folder).s.econ.has("tide512"),"no ledger before first sale")
 
+func depot():
+	var g=fresh()
+	var s=g.s
+	var f=s.folk.shi
+	f.actor.pos=g.supply.SITES.home
+	f.bag.append_array(["tide","tide","tide"])
+	shift(g)
+	check(not g.supply.station(g),"no local purchase until a real mine shipment")
+	var o=s.econ.orders.filter(func(item):return item.good=="ore").front()
+	s.p.pos=g.supply.SITES.home
+	check(g.society.command(g,"take_"+str(o.id)) and g.society.command(g,"handoff"),"first shipment loaded")
+	s.p.pos=g.supply.SITES.smith
+	check(g.society.command(g,"handoff") and s.econ.sent.ore==2,"first ore delivery creates replacement demand")
+	var home=s.econ.shops.home
+	var cash=home.cash
+	var credit=f.study.credit
+	var stock=home.stock.ore
+	home.cash=g.supply._reserved(s.econ,"home",true)+1
+	check(not g.supply.station(g),"home protects other purchase orders")
+	home.cash=cash
+	g.blocked=true
+	check(not g.supply.station(g),"station cannot reach through a wall")
+	g.blocked=false
+	check(g.supply.station(g) and balanced(g) and not g.supply.station(g),"one physical replacement purchase")
+	check(f.study.credit==credit+2 and home.cash==cash-2 and f.bag.count("tide")==2 and home.stock.ore==stock+1,"replacement debits till and credits actual supplier")
+	var l=s.econ.tide512
+	var ore=s.econ.made.ore
+	check(l.station==1 and l.sent==0 and l.cast==0 and g.save(),"one waiting unit saved at home")
+	for pair in [["previous_ore",0],["previous_ore",1],["station",-1],["station","one"],["station",2],["station_shift",0],["sent",1],["sent",-1],["cast",1]]:
+		var bad=s.duplicate(true)
+		bad.econ.tide512[pair[0]]=pair[1]
+		check(not g.supply.valid(bad),"reject malformed replacement "+str(pair))
+	shift(g)
+	check(s.econ.made.ore-ore==1 and s.econ.used.ore==1 and not l.cast and balanced(g),"one less mined and only existing ore fired")
+	o=s.econ.orders.filter(func(item):return item.good=="ore").front()
+	s.p.pos=g.supply.SITES.home
+	check(g.society.command(g,"take_"+str(o.id)) and g.society.command(g,"handoff") and not g.supply.station(g),"bound to next real crate without another purchase")
+	g=World.new(g.vault.folder)
+	s=g.s
+	l=s.econ.tide512
+	check(l.sent==0 and not l.cast and g.society.assignment(g,"player").stage=="carry" and balanced(g),"restart while en route")
+	check(g.society.command(g,"cancel") and l.sent==0 and l.cast==0 and balanced(g),"cancel restores crate without seller refund or second payment")
+	shift(g)
+	o=s.econ.orders.filter(func(item):return item.good=="ore").front()
+	check(g.society.command(g,"take_"+str(o.id)) and g.society.command(g,"handoff"),"next carrier loads returned material")
+	s.p.pos=g.supply.SITES.smith
+	check(g.society.command(g,"handoff") and not g.society.command(g,"handoff") and l.sent==1 and l.cast==0 and balanced(g),"actual handoff delivers exactly once")
+	g=World.new(g.vault.folder)
+	shift(g)
+	check(g.s.econ.tide512.cast==1 and g.s.econ.sent.ore==4 and balanced(g),"ordinary firing consumes replacement once")
+	shift(g)
+	check(g.s.econ.tide512.cast==1 and g.s.folk.shi.study.credit==credit+2 and balanced(g),"no duplicate consumption or payment")
+
 func treatment():
 	var g=fresh()
 	var s=g.s
@@ -173,6 +226,7 @@ func salt():
 
 func _initialize():
 	trade()
+	depot()
 	treatment()
 	provision()
 	salt()

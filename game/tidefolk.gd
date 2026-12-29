@@ -280,7 +280,10 @@ func tick(g):
 		var f=s.folk[id]
 		var a=f.shore
 		if a.offer!="" and (not g.People.on_duty(g,a.offer) or s.folk[a.offer].shore.until<s.clock or s.folk[a.offer].shore.partner!=id): a.offer=""
-		if a.partner!="" and (s.clock>a.until or not g.People.on_duty(g,a.partner)): a.partner=""
+		# A pending answer freezes its recipient. It does not cancel the invitation.
+		if a.partner!="":
+			var reply=s.folk[a.partner].shore.offer==id
+			if s.clock>a.until or not g.People.on_duty(g,a.partner,reply): a.partner=""
 		if s.clock<a.wait: continue
 		if f.mind.mode=="shore":
 			g.Agent.progress(g,id,elapsed)

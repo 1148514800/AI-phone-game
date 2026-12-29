@@ -16,6 +16,9 @@ class Observer extends "res://guild.gd":
 	var spare=0
 	var wounds=0
 	var cast=0
+	var delivered=0
+	var load_id=0
+	var loaded=0
 
 	func record(g,kind,id,details={}):
 		var a=actor(g.s,id)
@@ -29,13 +32,31 @@ class Observer extends "res://guild.gd":
 		if key=="experiment59":
 			if words.begins_with("用夜潮矿加固"): record(g,"bind",id,{"n":g.s.currents.n})
 			if words.begins_with("将夜潮矿磨成止血粉"): record(g,"heal",id,{"hp":actor(g.s,id).hp})
-		if key=="ore512":
-			var target=g.supply.SITES.smith if peer=="" else actor(g.s,peer).pos
-			var use="forge" if peer=="" else "survey" if g.currents.held(g,peer) else "wound"
+		if key in ["ore512","station512"]:
+			var site="home" if key=="station512" else "smith"
+			var target=g.supply.SITES[site] if peer=="" else actor(g.s,peer).pos
+			var use="station" if site=="home" else "forge" if peer=="" else "survey" if g.currents.held(g,peer) else "wound"
 			var payee=g.s.folk[id].study.credit
-			var payer=g.s.econ.shops.smith.cash if peer=="" else g.s.folk[peer].study.credit
+			var payer=g.s.econ.shops[site].cash if peer=="" else g.s.folk[peer].study.credit
 			record(g,"sale",id,{"peer":peer,"receipt":words,"purpose":use,"seller_after":payee,
 				"buyer_after":payer,"n":g.s.currents.n,"distance":actor(g.s,id).pos.distance_to(target)})
+
+	func shipment(s,restored=false):
+		var e=s.econ
+		var l=e.get("tide512",{})
+		if delivered<l.get("sent",0):
+			if not restored:
+				var row=s.society.contracts.filter(func(r):return r.good=="ore").front()
+				flow.append({"event":"deliver","order":row.id,"t":snappedf(s.clock,.01),"crew":row.crew,"fee":row.fee})
+			delivered=l.sent
+		if loaded==e.loads: return
+		loaded=e.loads
+		if l.get("station",0)<=delivered: return
+		for order in e.orders:
+			if order.good=="ore" and order.stage=="carry" and order.id!=load_id:
+				load_id=order.id
+				if not restored:
+					flow.append({"event":"load","order":load_id,"t":snappedf(s.clock,.01),"crew":order.crew,"qty":order.qty})
 
 	func survey(g,e):
 		var s=g.s
@@ -77,6 +98,7 @@ class World extends "res://expedition.gd":
 			currents.test_trace=guild.survey
 			guild.alarm=s.reach.alarm
 			guild.cast=s.econ.get("tide512",{}).get("cast",0)
+			guild.shipment(s,true)
 
 	func on_kill(m,is_player,caster=""):
 		var who=fighter
@@ -267,6 +289,7 @@ func run():
 		var elapsed=Time.get_ticks_usec()-t
 		if g.guild is Observer:
 			if g.s.sea.stock==0: g.guild.dry+=1
+			if g.s.econ.has("tide512"): g.guild.shipment(g.s)
 			if g.s.econ.has("tide512") and g.s.econ.tide512.cast>g.guild.cast:
 				g.guild.flow.append({"t":snappedf(g.s.clock,.01),"event":"smelt","shift":g.s.econ.shifts})
 				g.guild.cast=g.s.econ.tide512.cast

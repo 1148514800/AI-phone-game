@@ -155,11 +155,12 @@ func _draw():
 	g.chapter.paint(self)
 	garden_items(s)
 	Moon.sites(self)
-	if s.done.has("valve") and bounds.grow(4).has_point(Vector2(36,117)):
-		for j in 7:
-			var z=Vector2(33+j,117)*16
-			draw_rect(Rect2(z,Vector2(16,5)),Color("60d6ec"))
-			draw_line(z+Vector2(3,1),z+Vector2(8,1),Color.WHITE)
+	# The restored branch feeds a spout at the well, not a bar over the desk.
+	if s.done.has("valve") and bounds.has_point(Valley.POINTS.well[0]):
+		var lip=Valley.POINTS.well[0]*16+Vector2(5,0)
+		for j in 3:
+			var drip=fposmod(t*8+j*2.5,8)
+			draw_rect(Rect2(lip+Vector2(j,roundf(drip)),Vector2(2,2)),Color("9adfeb",.89-drip*.08))
 	for key in Valley.POINTS:
 		var p=Valley.POINTS[key][0]
 		if not bounds.has_point(p): continue

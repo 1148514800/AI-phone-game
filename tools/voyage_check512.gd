@@ -188,7 +188,39 @@ func invitation(join,gift=""):
 	expect(s.voyages.links.has("shi")==join and g.voyages.done(s,k)=="","only actual companion gains shared memory, player free to choose")
 	expect(g.save() and Game.new(g.vault.folder).s.voyages==s.voyages,"traveller record persisted")
 
+func revisit():
+	g=Game.new(root_path+"revisit")
+	g.panel.connect(show_page)
+	g.s.p.pos=g.reach.SITES.glade[0]
+	g.interact("far_glade")
+	var gear=g.s.reach.gear.duplicate()
+	var book=preload("res://waybook.gd").new()
+	expect("far_glade" in g.s.done and "lens" in gear,"first tree visit equips lens")
+	expect(["隐树洞 ✓","pin_glade"] in book.copy(g,"way_wood")[2] and book.copy(g,"way_pond")[2][0][1]=="way_pack","no stale clue after discovery")
+	g.reach.set_east(g,"glade")
+	page=""
+	expect(g.nearby().any(func(row):return row[0]=="far_glade" and "已探" in row[1]),"can revisit completed hollow")
+	g.interact("far_glade")
+	expect(page=="way_glade" and g.s.reach.mark=="" and g.s.reach.gear==gear,"revisit clears pin without reward")
+
+func pending_lamps(expired):
+	g=Game.new(root_path+"lamps"+str(expired))
+	var s=g.s
+	var p=g.council.Intents
+	var a=s.folk.xiu.shore
+	var peer=p.peer(g,"xiu")
+	expect(peer!="" and p.change(g,"xiu","tandem","想核对两处潮灯"),"lamp invitation")
+	if peer=="": return
+	g.guild.pending[peer]=true
+	s.clock+=25 if expired else 1.3
+	g.sea.folk.tick(g)
+	expect((a.partner==peer)==(not expired),"wait for pending recipient within actual offer TTL "+str(expired))
+	expect(p.change(g,peer,"agree","同行")!=expired,"can answer live offer only "+str(expired))
+
 func run():
+	pending_lamps(false)
+	pending_lamps(true)
+	revisit()
 	for text in ["我不去，但我保证明天送两份粮。","先缓缓，回头替你带灯油。","我走不开，交给我。","不接，药我会送到。"]:
 		expect(Voice.reason(text)=="","decline cannot contract: "+text)
 	expect(Voice.reason("我不去，风太大，船会翻。")!="","retain genuine objection")

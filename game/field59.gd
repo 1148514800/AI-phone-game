@@ -321,7 +321,7 @@ func tick(g):
 
 func journal(g):
 	var rows=g.s.currents.book
-	if not rows: return ["异象手记",["还没有结案的调查。"],[["回寻迹","trails56"]]]
+	if not rows: return ["异象手记",["这里记录会随天气、商路变化的异象。","遗迹和信物另记在「山海寻迹」。"],[["回寻迹","trails56"]]]
 	var idx=clampi(rows.size()-1-page,0,rows.size()-1)
 	var row=rows[idx]
 	var lines=["第%d次 · %d分 · "%[row.n,int(row.t/60)]+row.cause.left(24),row.text.left(33)]

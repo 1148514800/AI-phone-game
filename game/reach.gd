@@ -87,7 +87,8 @@ func label(g,id):
 	if id=="mill" and r.flow!="": return "风轮泵 · 已修"
 	if id=="bell" and r.rung: return "沉钟 · 已鸣"
 	if id in r.tuned: return SITES[id][1]+" · 已调"
-	if id in ["reed","hive","glade","vault","caravan"] and "far_"+id in g.s.done: return ""
+	if id=="glade" and "far_glade" in g.s.done: return "隐树洞 · 已探"
+	if id in ["reed","hive","vault","caravan"] and "far_"+id in g.s.done: return ""
 	return SITES[id][1]
 
 func gather_spots(g):
@@ -205,6 +206,7 @@ func interact(g,key):
 	if not id in SITES: return
 	var instant=id in ["caravan","reed","hive","glade","vault","pond","rift"]
 	if not instant or key in s.done:
+		if id=="glade" and r.mark==id: r.mark=""
 		g.panel.emit("way_"+id)
 		return
 	var before=s.duplicate(true)

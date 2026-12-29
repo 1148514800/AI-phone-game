@@ -29,7 +29,7 @@ func copy(g,page):
 	if id in LANDS:
 		for key in LANDS[id][1]:
 			opts.append([b.SITES[key][1]+(" ✓" if key in r.seen else ""),"pin_"+key])
-		if id=="wood" and "glade" in r.seen: opts.append(["隐树洞","pin_glade"])
+		if id=="wood" and "glade" in r.seen: opts.append(["隐树洞 ✓" if "far_glade" in s.done else "隐树洞","pin_glade"])
 		if id=="town": lines=["铸造护具、拜师学法，或去公会接下镇民的委托。"]
 		elif id=="wood": lines=["采星草、修风轮，穿过北边井梯可下地宫。"]
 		else: lines=["回声碑刻着调律的秘密，东北封库等着钟响。"]
@@ -115,6 +115,9 @@ func copy(g,page):
 		"pond":
 			lines=["风刃能清除风轮上的淤积。","残页写着，越过东边山岩，最深的树洞里有星光。"]
 			opts=[["东行探路","pin_glade"],["去风轮泵","pin_mill"]]
+			if "far_glade" in s.done:
+				lines[1]="树洞的星砂棱镜已取走，佩戴后施法省力。"
+				opts[0]=["查看装备","way_pack"]
 		"glade": lines=["失落的星砂棱镜已收入装备。","所有攻击法术消耗减少 5 点精力。"]; opts=[["查看装备","way_pack"]]
 		"steps": lines=["井下的回声从两侧传来。听懂钟声，就不必惊动守兽。"]; opts=[["下到井底","pin_mouth"]]
 		"rift":

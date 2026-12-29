@@ -5,7 +5,7 @@ const KEYS=["dew","echo","wake"]
 const SCAR={"dew":["","水渠吃紧","药畦缺水"],"echo":["","重车压道","连车过林"],"wake":["","灯船受阻","雾里缺盐"]}
 const SIDE={"dew":"分水暗槽","echo":"回音木舌","wake":"引潮灯盘"}
 const POINT={"dew":Vector2(50,91),"echo":Vector2(97,92),"wake":Vector2(163,115)}
-const WAY={"dew":"鱼骨刻痕西边","echo":"哑铃树南边","wake":"蓝沙脚印东边"}
+const WAY={"dew":"鱼骨刻痕西边","echo":"铃林营火西南两步","wake":"蓝沙脚印东边"}
 const PERK={"dew":"暗槽可补水","echo":"木舌能挡飞刺","wake":"灯盘能护身"}
 
 static func valid(c):
