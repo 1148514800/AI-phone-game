@@ -1,0 +1,95 @@
+{
+  "runner": "a4c9237:tools/world58.py at 10Hz, world A, 3600s, 1800s chunks, mask 0xff; summaries of 300s blocks. Automatic write time includes entire step.",
+  "gd": "5e009dee8dae5d300c6d33535c47e9c2fb7c3c6b5ea60b4b32090c27c4dd59a4",
+  "py": "c69e2b32fd04eab32a3e52dcf02cbe71df54114bb53c4ab3053e3efb97551f6c",
+  "runs": {
+    "old1": {
+      "version": "511",
+      "game": "da7f31b0445392d5c1a6daf9db2cbd31b848f1fe12a069ac1d2c5d2730649877",
+      "hashes": [
+        "5da33c7a10c42336c0675945e232e2b661b85dfedcf72160a946ef238ecb7a86",
+        "4eec91979690016ffebcb33edc74de2abc6da3cb6d95f5e1ac764578508b3d09"
+      ],
+      "elapsed_s": 28.449,
+      "bytes": 61291494,
+      "tick": {
+        "p95_us": 848.0,
+        "p99_us": 10134.0,
+        "steps": 36000,
+        "max_us": 17933
+      },
+      "write_tick": {
+        "p95_us": 11449.0,
+        "p99_us": 12690.5,
+        "steps": 1604,
+        "max_us": 17933
+      }
+    },
+    "final1": {
+      "version": "512",
+      "game": "1413278872264db7aaa0211e72c597f45d5b610f740f219f5ba978fc6a7e2471",
+      "hashes": [
+        "ba4fcace3454ca52b7b780358d9a1b01ff89da6098b802c98e55be7d8c05c78e",
+        "c9b817db9af986db7f4ee2b0817104f9cc759133340acd05ab3fe2c428671d77"
+      ],
+      "elapsed_s": 28.305,
+      "bytes": 63140539,
+      "tick": {
+        "p95_us": 860.5,
+        "p99_us": 10463.5,
+        "steps": 36000,
+        "max_us": 18786
+      },
+      "write_tick": {
+        "p95_us": 11455.0,
+        "p99_us": 12462.0,
+        "steps": 1620,
+        "max_us": 18786
+      }
+    },
+    "final2": {
+      "version": "512",
+      "game": "1413278872264db7aaa0211e72c597f45d5b610f740f219f5ba978fc6a7e2471",
+      "hashes": [
+        "ba4fcace3454ca52b7b780358d9a1b01ff89da6098b802c98e55be7d8c05c78e",
+        "c9b817db9af986db7f4ee2b0817104f9cc759133340acd05ab3fe2c428671d77"
+      ],
+      "elapsed_s": 28.145,
+      "bytes": 63140539,
+      "tick": {
+        "p95_us": 869.0,
+        "p99_us": 9599.0,
+        "steps": 36000,
+        "max_us": 17545
+      },
+      "write_tick": {
+        "p95_us": 11932.5,
+        "p99_us": 13320.5,
+        "steps": 1620,
+        "max_us": 17545
+      }
+    },
+    "old2": {
+      "version": "511",
+      "game": "da7f31b0445392d5c1a6daf9db2cbd31b848f1fe12a069ac1d2c5d2730649877",
+      "hashes": [
+        "5da33c7a10c42336c0675945e232e2b661b85dfedcf72160a946ef238ecb7a86",
+        "4eec91979690016ffebcb33edc74de2abc6da3cb6d95f5e1ac764578508b3d09"
+      ],
+      "elapsed_s": 26.157,
+      "bytes": 61291494,
+      "tick": {
+        "p95_us": 865.5,
+        "p99_us": 8739.0,
+        "steps": 36000,
+        "max_us": 17813
+      },
+      "write_tick": {
+        "p95_us": 10616.0,
+        "p99_us": 11514.5,
+        "steps": 1604,
+        "max_us": 17813
+      }
+    }
+  }
+}

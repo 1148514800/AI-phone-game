@@ -1,4 +1,16 @@
-# 山外旅人 · AI 原生体验与游戏品质收口
+# 山外旅人 · 路边的三件事
+
+Phase 5.12 · Android 横屏 · 2D 像素冒险 · `codex/phase-5.12`
+
+[下载独立试游 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/1a199719af0827143fe8eddb818b7d0b3109f616/MountainTraveler-5.12-Standalone-Windows.apk) · [下载常规试游 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/1a199719af0827143fe8eddb818b7d0b3109f616/MountainTraveler-5.12-Regular-Windows.apk) · [安装与模型配置](docs/phase512-android.md) · [桌面试玩录像](docs/phase512-play.md) · [本版报告](docs/phase512-report.md)
+
+第一次玩建议选**独立试游版**，离线就能出发。已装 Windows 签名的 5.11 试游包，选与原应用相同的版本覆盖安装。两个包各存各的进度。旧的 Mac 签名正式版请保留，旁装包无法接管它的存档。直连云端请在手机内自行填入密钥并设置预算，也可继续用原游戏网关。
+
+先把信交给阿禾。之后不必等公会派单，可以去溪谷药圃摸一摸半只陶枕，到鸣铃林桥边找挂在铁夹上的毛，或者看看海鸟为什么不肯离开那只邮筒。伙伴也可能先你一步。回到原地，看看他们留下了什么。
+
+---
+
+## 历史版本 5.11 · AI 原生体验与游戏品质收口
 
 Phase 5.11 · Android 横屏 · 2D · `codex/phase-5.11`
 

@@ -1,0 +1,28 @@
+{
+  "scenario": "Frozen 9c599e7, stopped before the computer restarted, excluded. Cause unconfirmed.",
+  "sha256": "423215c5ebfd9ec74a79141f0aa6b074f0f527bed39e78096c083087680e50c4",
+  "complete_rows": 98017,
+  "last_complete": {
+    "elapsed_us": "3267290565",
+    "frame_us": "33314",
+    "focused": "1",
+    "drawable": "1",
+    "rendered": "1",
+    "forced": "0",
+    "readback_us": "0",
+    "process_us": "7881",
+    "draw_calls": "145",
+    "heap": "125045452",
+    "game_ms": "8545049",
+    "page": "",
+    "network_us": "104",
+    "sim_us": "673",
+    "steps": "2",
+    "save_us": "0",
+    "encode_us": "0",
+    "validate_us": "0",
+    "compare_us": "0",
+    "io_us": "0"
+  },
+  "tail": "3267323894,33329,1,1,1,0,0,7881,145,125045452,8545083,,106,659,2,"
+}
