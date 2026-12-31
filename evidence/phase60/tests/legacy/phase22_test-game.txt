@@ -1,0 +1,43 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Field action queued behind a direct reply
+PASS Queued decision surfaces during play
+PASS Disconnected session drops pending cards
+PASS Partner history corrects false denial
+PASS No surprise login on first launch
+PASS Pairing restrictions
+PASS One-line input
+PASS Do not store before handshake
+PASS Explicit opt-in on verified pair
+PASS Cold auto handshake
+PASS Transient error keeps stored endpoint
+PASS Backoff respected
+PASS Timed retry
+PASS Auth refusal stops retries
+PASS One session cannot silently replace a saved pair
+PASS Explicit reconnect updates both values
+PASS Disconnect current session
+PASS Forget cancels login
+PASS Four most recent turns for shi
+PASS Four most recent turns for mi
+PASS Four most recent turns for wu
+PASS Four most recent turns for xia
+PASS Four most recent turns for tao
+PASS Four most recent turns for xiu
+PASS Four most recent turns for lian
+PASS Four most recent turns for yan
+PASS Four most recent turns for wan
+PASS Raw prompt never serialized by the journal
+PASS Previous journey cannot leak a chat thread
+PASS Negative statement is not an order
+PASS Letter can issue an applicable party order
+PASS Release hold through conversation
+PASS Refusal locks chat commands
+PASS Offer creates a detour
+PASS No instant enlistment or lost route
+PASS Rendezvous survives restart
+PASS Visible invitation after arrival
+PASS Player joins an ongoing route
+PASS Expired detour resumes mission without invitation spam
+PASS No join card if disk commit fails
+PHASE22 pass=40 fail=0

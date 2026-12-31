@@ -1,0 +1,71 @@
+{
+  "source": "45a2ead51936e37ab38d92766fa815f91b78d24e",
+  "packages": [
+    {
+      "file": "MountainTraveler-Phase5.10-Standalone.apk",
+      "sha256": "14d0448873ac9a48ed9a6415a959179303a54de556275cfcc986a0d20a5d70fe",
+      "bytes": 99111170,
+      "package": "org.mountaintraveler.snowgarden.personal",
+      "code": 30,
+      "version": "0.5.10",
+      "certs": [
+        "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+      ],
+      "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+      "debug": false,
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "file": "MountainTraveler-Phase5.10.apk",
+      "sha256": "b9b8447a2b410b7038edf416f414c2585e9d4b728db99142500e1be610f42539",
+      "bytes": 99111170,
+      "package": "org.mountaintraveler.snowgarden.phase2",
+      "code": 30,
+      "version": "0.5.10",
+      "certs": [
+        "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+      ],
+      "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+      "debug": false,
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "file": "MountainTraveler-Phase6.0-RC-Standalone.apk",
+      "sha256": "318e62d6e1c5464460577729eb5fc332b99453aa366364ee3c371d29e776a7d1",
+      "bytes": 99247591,
+      "package": "org.mountaintraveler.snowgarden.personal",
+      "code": 33,
+      "version": "0.6.0-rc",
+      "certs": [
+        "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+      ],
+      "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+      "debug": false,
+      "permissions": [
+        "android.permission.INTERNET"
+      ],
+      "alignment16k": true
+    },
+    {
+      "file": "MountainTraveler-Phase6.0-RC.apk",
+      "sha256": "398e2a0c3e51a977daf015dee3655aafab34e093dda109877d6392a42ce9c04b",
+      "bytes": 99247591,
+      "package": "org.mountaintraveler.snowgarden.phase2",
+      "code": 33,
+      "version": "0.6.0-rc",
+      "certs": [
+        "6b4440660401530ecf1a0df7dccf5a9672d29595c578ea453355153de0011283"
+      ],
+      "abis": "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'",
+      "debug": false,
+      "permissions": [
+        "android.permission.INTERNET"
+      ],
+      "alignment16k": true
+    }
+  ]
+}

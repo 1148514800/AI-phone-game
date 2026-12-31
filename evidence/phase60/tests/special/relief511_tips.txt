@@ -1,0 +1,25 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+STALE {"actual":"本轮已验证过 · 等待复查","energy":0,"hidden":true,"preferred":"本轮已验证过 · 等待复查","site":"西桥药圃","unaffected":true}
+ACCESS {"k":"dew","messages":["回到西桥药圃的光圈内","加固还缺火球 · 在术典查找学法","加固还缺冰锥 · 在术典查找学法","加固需要26精力","等法术冷却后再试","复查已结束 · 翻看手记里的余迹","本轮已验证过 · 等待复查"],"site":"西桥药圃","v":0}
+STALE {"actual":"本轮已验证过 · 等待复查","energy":0,"hidden":true,"preferred":"本轮已验证过 · 等待复查","site":"逆泉眼","unaffected":true}
+ACCESS {"k":"dew","messages":["回到逆泉眼的光圈内","加固还缺火球 · 在术典查找学法","加固还缺冰锥 · 在术典查找学法","加固需要26精力","等法术冷却后再试","复查已结束 · 翻看手记里的余迹","本轮已验证过 · 等待复查"],"site":"逆泉眼","v":1}
+FORECAST {"k":"dew","layers":[2,3,3],"text":"复查还看药草余量。未稳住可循残环补救。"}
+ARROW {"from":"(20.0, 95.0)","k":"dew","text":"补救 · 鱼骨刻痕西边可补救 · 160秒","to":"(50.0, 91.0)","v":0}
+ARROW {"from":"(33.0, 90.0)","k":"dew","text":"补救 · 鱼骨刻痕西边可补救 · 160秒","to":"(50.0, 91.0)","v":1}
+STALE {"actual":"本轮已验证过 · 等待复查","energy":0,"hidden":true,"preferred":"本轮已验证过 · 等待复查","site":"蜜蜡巢","unaffected":true}
+ACCESS {"k":"echo","messages":["回到蜜蜡巢的光圈内","加固还缺风刃 · 在术典查找学法","加固还缺地脉 · 在术典查找学法","加固需要26精力","等法术冷却后再试","复查已结束 · 翻看手记里的余迹","本轮已验证过 · 等待复查"],"site":"蜜蜡巢","v":0}
+STALE {"actual":"本轮已验证过 · 等待复查","energy":0,"hidden":true,"preferred":"本轮已验证过 · 等待复查","site":"隐树洞","unaffected":true}
+ACCESS {"k":"echo","messages":["回到隐树洞的光圈内","加固还缺风刃 · 在术典查找学法","加固还缺地脉 · 在术典查找学法","加固需要26精力","等法术冷却后再试","复查已结束 · 翻看手记里的余迹","本轮已验证过 · 等待复查"],"site":"隐树洞","v":1}
+FORECAST {"k":"echo","layers":[2,3,3],"text":"复查还看是否又有矿车通过。未稳住可循残环补救。"}
+ARROW {"from":"(121.0, 82.0)","k":"echo","text":"补救 · 铃林营火西南两步可补救 · 160秒","to":"(97.0, 92.0)","v":0}
+ARROW {"from":"(128.0, 60.0)","k":"echo","text":"补救 · 铃林营火西南两步可补救 · 160秒","to":"(97.0, 92.0)","v":1}
+STALE {"actual":"本轮已验证过 · 等待复查","energy":0,"hidden":true,"preferred":"本轮已验证过 · 等待复查","site":"南灯龛","unaffected":true}
+ACCESS {"k":"wake","messages":["回到南灯龛的光圈内","加固还缺连雷 · 在术典查找学法","加固还缺火球 · 在术典查找学法","加固需要26精力","等法术冷却后再试","复查已结束 · 翻看手记里的余迹","本轮已验证过 · 等待复查"],"site":"南灯龛","v":0}
+STALE {"actual":"本轮已验证过 · 等待复查","energy":0,"hidden":true,"preferred":"本轮已验证过 · 等待复查","site":"北灯龛","unaffected":true}
+ACCESS {"k":"wake","messages":["回到北灯龛的光圈内","加固还缺连雷 · 在术典查找学法","加固还缺火球 · 在术典查找学法","加固需要26精力","等法术冷却后再试","复查已结束 · 翻看手记里的余迹","本轮已验证过 · 等待复查"],"site":"北灯龛","v":1}
+FORECAST {"k":"wake","layers":[2,3,3],"text":"复查还看海上天气。未稳住可循残环补救。"}
+ARROW {"from":"(166.0, 104.0)","k":"wake","text":"补救 · 蓝沙脚印东边可补救 · 160秒","to":"(163.0, 115.0)","v":0}
+ARROW {"from":"(166.0, 94.0)","k":"wake","text":"补救 · 蓝沙脚印东边可补救 · 160秒","to":"(163.0, 115.0)","v":1}
+TRANSFER {"messages":["走到同伴身边再传习","同伴暂不愿传习","两人都还在摸索 · 先观察，再验证两次","已学过这门术理 · 试试亲手验证"]}
+SUMMARY {"checks":179,"failed":0,"test":"headless draw commands and isolated action fixtures"}

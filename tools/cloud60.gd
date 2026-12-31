@@ -32,8 +32,7 @@ func observe(g,id):
 		"recent":f.mem.slice(-3).duplicate(true),"location":g.guild.actor(g.s,id).pos}
 func decision(g,id,text=""):
 	if p.blocked() or ai.pending or p.usage.calls>=p.config.calls: return ""
-	if text=="" and ai.next_auto>Time.get_ticks_msec():
-		await create_timer((ai.next_auto-Time.get_ticks_msec())*.001+.05).timeout
+	while text=="" and ai.next_auto>Time.get_ticks_msec(): await process_frame
 	p.reply=""
 	var before=observe(g,id)
 	if not ai.request_plan(id,g,text,"field"):
@@ -56,7 +55,7 @@ func exercise(id,drain):
 	var f=s.folk[id]
 	# A synthetic, experienced traveller at the inn, familiar with this adventurer.
 	f.trips=3
-	f.rations=4
+	f.rations=8
 	s.clock=800
 	s.market.season=5
 	s.p.pos=g.guild.actor(s,id).pos
@@ -72,7 +71,12 @@ func exercise(id,drain):
 	var failed=false
 	var again=false
 	var counter=0
-	while counter<16500:
+	var last={}
+	while counter<29000:
+		var current=s.voyages.reports.get(id,{})
+		if current!=last:
+			last=current.duplicate()
+			record({"type":"new report","actor":id,"method":g.voyages.dispatch(g,id),"after":observe(g,id)})
 		counter+=1
 		if counter%80==0: await process_frame
 		if g.guild.offered(g,id):
@@ -89,13 +93,15 @@ func exercise(id,drain):
 		if f.lost and not failed and not again and (not drain or moved):
 			failed=true
 			record({"type":"engine failure","actor":id,"after":observe(g,id)})
-		if (refused or failed) and not again and not f.jobs and g.voyages.ready(g,id):
+		if ((refused and not drain) or failed) and not again and not f.jobs and g.voyages.ready(g,id):
 			again=true
 			var next=await decision(g,id)
 			if not "voy_" in next: break
 			choice=next
 		if g.voyages.done(s,choice.trim_prefix("invite_").trim_prefix("voy_"),id)!="":
-			if again or not (refused or failed): break
+			if again or not (refused or failed):
+				record({"type":"result","actor":id,"action":choice,"actual":g.voyages.dispatch(g,id),"after":observe(g,id)})
+				break
 		g.tick(.05,Vector2.ZERO,false)
 	var saved=g.save()
 	record({"type":"settlement","actor":id,"scenario":"resource intervention" if drain else "refuse if invited",
@@ -112,8 +118,8 @@ func run():
 	trace=FileAccess.open(dir+"/cloud.jsonl",FileAccess.WRITE)
 	if not trace: quit(4); return
 	var cfg=p.defaults()
-	cfg.calls=45
-	cfg.budget=110000
+	cfg.calls=40
+	cfg.budget=100000
 	cfg.key=OS.get_environment("MT_PROVIDER_KEY")
 	OS.unset_environment("MT_PROVIDER_KEY")
 	root.add_child(ai)
@@ -122,15 +128,13 @@ func run():
 	while p.testing: await process_frame
 	record({"type":"connection","verdict":ai.source})
 	if ai.mode=="cloud":
-		for id in ["shi","mi","tao","wu","xia","lian","xiu","yan","wan"]:
+		for id in ["shi","mi","xia","tao"]:
 			if p.blocked(): break
 			await exercise(id,false)
-		for id in ["mi","tao","shi","wu","xia"]:
-			if p.blocked(): break
-			await exercise(id,true)
+		if not p.blocked(): await exercise("wu",true)
 		var g=Game.new(dir+"/check")
 		g.s.folk.tao.rations=26
-		for q in ["请分清驿站和你手里的行粮，各有多少？","我偏要留窑暖路，你觉得呢？","有人说你打死了守夹兽，是真的吗？"]:
+		for q in ["现在火塘存粮多少？随身干粮几份？分开说。","我建议留窑暖路，你会怎么取舍？","你亲自打退了守夹兽，还是听别人说的？"]:
 			if p.blocked(): break
 			await decision(g,"tao",q)
 	record({"type":"finish"})

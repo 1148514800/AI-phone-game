@@ -1,0 +1,15 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS skip before taking the letter
+PASS distinct practice world
+PASS practice takes the real quest without a disk slot
+PASS practice leaves original world byte values unchanged
+PASS absent scout cannot block delivery
+PASS reject distant desk
+PASS resume first mission in slot two
+PASS target opposite bank while frozen
+PASS thaw restores reachable bank target
+PASS failed save rolls back reward and quest
+PASS one reward, original frost story intact
+PASS original slot persists after replay and switching
+FIRST42 failures=0

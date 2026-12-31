@@ -1,0 +1,14 @@
+Performing Streamed Install
+Success
+    versionCode=33 minSdk=24 targetSdk=35
+    firstInstallTime=2026-12-31 16:08:49
+    lastUpdateTime=2026-12-31 16:08:49
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Performing Streamed Install
+Success
+    versionCode=33 minSdk=24 targetSdk=35
+    firstInstallTime=2026-12-31 16:08:59
+    lastUpdateTime=2026-12-31 16:08:59
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+OK: killing emulator, bye bye
+OK

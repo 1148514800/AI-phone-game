@@ -1,0 +1,565 @@
+{
+  "512": {
+    "A": {
+      "orders": 1398,
+      "shipments": 1477,
+      "nontrade": 1351,
+      "trips": 1685,
+      "ore": 3,
+      "ore_drop": 37,
+      "dry_s": 4750.4,
+      "stalls": [],
+      "credit_share": 0.2933,
+      "cash_short": 0,
+      "people": {
+        "lian": 126,
+        "mi": 195,
+        "shi": 198,
+        "tao": 231,
+        "wan": 129,
+        "wu": 180,
+        "xia": 181,
+        "xiu": 121,
+        "yan": 116
+      },
+      "stories": {
+        "beacon": 5,
+        "feed": 2,
+        "flue": 3,
+        "snare": 2,
+        "pool": 2,
+        "chart": 1
+      },
+      "active": {
+        "aid": 4,
+        "weave": 4,
+        "guard": 1
+      },
+      "review": {
+        "pair": {
+          "passed": 29,
+          "repair_actions": 6,
+          "partial": 3,
+          "eventually_repaired": 3
+        },
+        "solo": {
+          "passed": 71,
+          "repair_actions": 17,
+          "partial": 23,
+          "eventually_repaired": 22
+        },
+        "experiment": {
+          "passed": 32,
+          "repair_actions": 17
+        },
+        "trace": {
+          "partial": 2,
+          "eventually_repaired": 2,
+          "passed": 11,
+          "repair_actions": 0
+        },
+        "spell": {
+          "partial": 21,
+          "eventually_repaired": 20,
+          "passed": 28,
+          "repair_actions": 0
+        }
+      },
+      "trial_energy": 832,
+      "method_audits": {
+        "pair": 29,
+        "pair_miss": 3,
+        "experiment": 32,
+        "trace_miss": 2,
+        "spell_miss": 21,
+        "trace": 11,
+        "spell": 28
+      }
+    },
+    "B": {
+      "orders": 1420,
+      "shipments": 1453,
+      "nontrade": 1328,
+      "trips": 1675,
+      "ore": 7,
+      "ore_drop": 68,
+      "dry_s": 4392.2,
+      "stalls": [],
+      "credit_share": 0.304,
+      "cash_short": 0,
+      "people": {
+        "lian": 125,
+        "mi": 190,
+        "shi": 200,
+        "tao": 232,
+        "wan": 127,
+        "wu": 176,
+        "xia": 170,
+        "xiu": 118,
+        "yan": 115
+      },
+      "stories": {
+        "chart": 2,
+        "feed": 2,
+        "beacon": 3,
+        "snare": 3,
+        "pool": 3,
+        "flue": 2
+      },
+      "active": {
+        "scout": 2,
+        "weave": 4,
+        "guard": 1,
+        "aid": 2
+      },
+      "review": {
+        "solo": {
+          "passed": 87,
+          "repair_actions": 12,
+          "partial": 18,
+          "eventually_repaired": 18,
+          "unreviewed": 1
+        },
+        "spell": {
+          "passed": 50,
+          "repair_actions": 0,
+          "partial": 14,
+          "eventually_repaired": 14
+        },
+        "trace": {
+          "passed": 10,
+          "repair_actions": 0,
+          "partial": 4,
+          "eventually_repaired": 4,
+          "unreviewed": 1
+        },
+        "pair": {
+          "passed": 21,
+          "repair_actions": 4
+        },
+        "experiment": {
+          "passed": 27,
+          "repair_actions": 12
+        }
+      },
+      "trial_energy": 702,
+      "method_audits": {
+        "spell": 50,
+        "trace": 10,
+        "trace_miss": 4,
+        "spell_miss": 14,
+        "pair": 21,
+        "experiment": 27
+      }
+    },
+    "C": {
+      "orders": 1406,
+      "shipments": 1431,
+      "nontrade": 1304,
+      "trips": 1689,
+      "ore": 2,
+      "ore_drop": 40,
+      "dry_s": 6041.6,
+      "stalls": [],
+      "credit_share": 0.3216,
+      "cash_short": 0,
+      "people": {
+        "lian": 127,
+        "mi": 177,
+        "shi": 193,
+        "tao": 230,
+        "wan": 131,
+        "wu": 173,
+        "xia": 169,
+        "xiu": 118,
+        "yan": 113
+      },
+      "stories": {
+        "chart": 2,
+        "feed": 1,
+        "beacon": 3,
+        "pool": 5,
+        "snare": 2,
+        "flue": 1
+      },
+      "active": {
+        "scout": 3,
+        "aid": 3,
+        "weave": 3
+      },
+      "review": {
+        "solo": {
+          "passed": 84,
+          "repair_actions": 10,
+          "partial": 13,
+          "eventually_repaired": 13
+        },
+        "trace": {
+          "passed": 21,
+          "repair_actions": 0,
+          "partial": 1,
+          "eventually_repaired": 1
+        },
+        "spell": {
+          "partial": 12,
+          "passed": 35,
+          "repair_actions": 0,
+          "eventually_repaired": 12
+        },
+        "pair": {
+          "passed": 28,
+          "repair_actions": 2,
+          "partial": 1,
+          "eventually_repaired": 1
+        },
+        "experiment": {
+          "passed": 28,
+          "repair_actions": 10
+        }
+      },
+      "trial_energy": 728,
+      "method_audits": {
+        "trace": 21,
+        "spell_miss": 12,
+        "pair": 28,
+        "spell": 35,
+        "experiment": 28,
+        "trace_miss": 1,
+        "pair_miss": 1
+      }
+    },
+    "combined": {
+      "stories": {
+        "beacon": 11,
+        "feed": 5,
+        "flue": 6,
+        "snare": 7,
+        "pool": 10,
+        "chart": 5
+      },
+      "active": {
+        "aid": 9,
+        "weave": 11,
+        "guard": 2,
+        "scout": 5
+      },
+      "method_audits": {
+        "pair": 78,
+        "pair_miss": 4,
+        "experiment": 87,
+        "trace_miss": 7,
+        "spell_miss": 47,
+        "trace": 42,
+        "spell": 113
+      },
+      "people": {
+        "lian": 378,
+        "mi": 562,
+        "shi": 591,
+        "tao": 693,
+        "wan": 387,
+        "wu": 529,
+        "xia": 520,
+        "xiu": 357,
+        "yan": 344
+      },
+      "pair": {
+        "passed": 78,
+        "repair_actions": 12,
+        "partial": 4,
+        "eventually_repaired": 4
+      },
+      "solo": {
+        "passed": 242,
+        "repair_actions": 39,
+        "partial": 54,
+        "eventually_repaired": 53,
+        "unreviewed": 1
+      },
+      "experiment": {
+        "passed": 87,
+        "repair_actions": 39
+      }
+    }
+  },
+  "60": {
+    "A": {
+      "orders": 1434,
+      "shipments": 1450,
+      "nontrade": 1324,
+      "trips": 1701,
+      "ore": 4,
+      "ore_drop": 38,
+      "dry_s": 2162.9,
+      "stalls": [],
+      "credit_share": 0.2933,
+      "cash_short": 0,
+      "people": {
+        "lian": 126,
+        "mi": 191,
+        "shi": 198,
+        "tao": 217,
+        "wan": 131,
+        "wu": 185,
+        "xia": 168,
+        "xiu": 121,
+        "yan": 113
+      },
+      "stories": {
+        "beacon": 4,
+        "snare": 3,
+        "flue": 2,
+        "pool": 4,
+        "chart": 1,
+        "feed": 1
+      },
+      "active": {
+        "scout": 1,
+        "weave": 5,
+        "aid": 3
+      },
+      "review": {
+        "pair": {
+          "passed": 21,
+          "repair_actions": 2,
+          "partial": 2,
+          "eventually_repaired": 2
+        },
+        "solo": {
+          "passed": 87,
+          "repair_actions": 15,
+          "partial": 16,
+          "eventually_repaired": 15
+        },
+        "experiment": {
+          "passed": 47,
+          "repair_actions": 15
+        },
+        "trace": {
+          "passed": 19,
+          "repair_actions": 0
+        },
+        "spell": {
+          "partial": 16,
+          "eventually_repaired": 15,
+          "passed": 21,
+          "repair_actions": 0
+        }
+      },
+      "trial_energy": 1222,
+      "method_audits": {
+        "pair": 21,
+        "pair_miss": 2,
+        "experiment": 47,
+        "trace": 19,
+        "spell_miss": 16,
+        "spell": 21
+      }
+    },
+    "B": {
+      "orders": 1429,
+      "shipments": 1448,
+      "nontrade": 1322,
+      "trips": 1706,
+      "ore": 12,
+      "ore_drop": 65,
+      "dry_s": 1880.9,
+      "stalls": [],
+      "credit_share": 0.2591,
+      "cash_short": 0,
+      "people": {
+        "lian": 126,
+        "mi": 189,
+        "shi": 196,
+        "tao": 231,
+        "wan": 126,
+        "wu": 175,
+        "xia": 168,
+        "xiu": 120,
+        "yan": 117
+      },
+      "stories": {
+        "beacon": 3,
+        "feed": 1,
+        "flue": 3,
+        "snare": 3,
+        "pool": 4,
+        "chart": 1
+      },
+      "active": {
+        "scout": 2,
+        "weave": 5,
+        "aid": 1,
+        "guard": 1
+      },
+      "review": {
+        "solo": {
+          "passed": 91,
+          "repair_actions": 9,
+          "partial": 13,
+          "eventually_repaired": 13
+        },
+        "spell": {
+          "passed": 31,
+          "repair_actions": 0,
+          "partial": 11,
+          "eventually_repaired": 11
+        },
+        "pair": {
+          "partial": 1,
+          "passed": 21,
+          "repair_actions": 3,
+          "eventually_repaired": 1
+        },
+        "trace": {
+          "passed": 22,
+          "repair_actions": 1
+        },
+        "experiment": {
+          "passed": 38,
+          "repair_actions": 8,
+          "partial": 2,
+          "eventually_repaired": 2
+        }
+      },
+      "trial_energy": 1040,
+      "method_audits": {
+        "spell": 31,
+        "spell_miss": 11,
+        "pair_miss": 1,
+        "pair": 21,
+        "trace": 22,
+        "experiment": 38,
+        "experiment_miss": 2
+      }
+    },
+    "C": {
+      "orders": 1409,
+      "shipments": 1415,
+      "nontrade": 1289,
+      "trips": 1621,
+      "ore": 4,
+      "ore_drop": 34,
+      "dry_s": 2289.3,
+      "stalls": [],
+      "credit_share": 0.3242,
+      "cash_short": 0,
+      "people": {
+        "lian": 126,
+        "mi": 186,
+        "shi": 191,
+        "tao": 213,
+        "wan": 126,
+        "wu": 168,
+        "xia": 167,
+        "xiu": 123,
+        "yan": 115
+      },
+      "stories": {
+        "chart": 2,
+        "snare": 2,
+        "pool": 4,
+        "beacon": 3,
+        "feed": 1,
+        "flue": 2
+      },
+      "active": {
+        "scout": 2,
+        "weave": 4,
+        "guard": 1,
+        "aid": 2
+      },
+      "review": {
+        "solo": {
+          "passed": 93,
+          "repair_actions": 9,
+          "partial": 13,
+          "eventually_repaired": 13
+        },
+        "trace": {
+          "passed": 22,
+          "repair_actions": 0
+        },
+        "spell": {
+          "partial": 13,
+          "eventually_repaired": 13,
+          "passed": 34,
+          "repair_actions": 0
+        },
+        "pair": {
+          "passed": 20,
+          "repair_actions": 3,
+          "partial": 2,
+          "eventually_repaired": 2
+        },
+        "experiment": {
+          "passed": 37,
+          "repair_actions": 9
+        }
+      },
+      "trial_energy": 962,
+      "method_audits": {
+        "trace": 22,
+        "spell_miss": 13,
+        "pair": 20,
+        "pair_miss": 2,
+        "experiment": 37,
+        "spell": 34
+      }
+    },
+    "combined": {
+      "stories": {
+        "beacon": 10,
+        "snare": 8,
+        "flue": 7,
+        "pool": 12,
+        "chart": 4,
+        "feed": 3
+      },
+      "active": {
+        "scout": 5,
+        "weave": 14,
+        "aid": 6,
+        "guard": 2
+      },
+      "method_audits": {
+        "pair": 62,
+        "pair_miss": 5,
+        "experiment": 122,
+        "trace": 63,
+        "spell_miss": 40,
+        "spell": 86,
+        "experiment_miss": 2
+      },
+      "people": {
+        "lian": 378,
+        "mi": 566,
+        "shi": 585,
+        "tao": 661,
+        "wan": 383,
+        "wu": 528,
+        "xia": 503,
+        "xiu": 364,
+        "yan": 345
+      },
+      "pair": {
+        "passed": 62,
+        "repair_actions": 8,
+        "partial": 5,
+        "eventually_repaired": 5
+      },
+      "solo": {
+        "passed": 271,
+        "repair_actions": 33,
+        "partial": 42,
+        "eventually_repaired": 41
+      },
+      "experiment": {
+        "passed": 122,
+        "repair_actions": 32,
+        "partial": 2,
+        "eventually_repaired": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS join xia
+PASS must approach xia
+PASS rescue preserves route xia
+PASS actual rescuer xia
+PASS downed companion has priority xia
+PASS downed state restored xia
+PASS aid spends one meal xia
+PASS aid persists xia
+PASS keep emergency meal xia
+PASS wound care xia
+PASS wound care cooldown xia
+PASS team drop at gate xia
+PASS guard intercepts ordinary shot xia
+PASS join shi
+PASS must approach shi
+PASS rescue preserves route shi
+PASS actual rescuer shi
+PASS downed companion has priority shi
+PASS downed state restored shi
+PASS aid spends one meal shi
+PASS aid persists shi
+PASS keep emergency meal shi
+PASS wound care shi
+PASS wound care cooldown shi
+PASS team drop at gate shi
+PASS guard intercepts ordinary shot shi
+PASS join mi
+PASS must approach mi
+PASS rescue preserves route mi
+PASS actual rescuer mi
+PASS downed companion has priority mi
+PASS downed state restored mi
+PASS aid spends one meal mi
+PASS aid persists mi
+PASS keep emergency meal mi
+PASS wound care mi
+PASS wound care cooldown mi
+PASS team drop at gate mi
+PASS guard intercepts ordinary shot mi
+PASS join wu
+PASS must approach wu
+PASS rescue preserves route wu
+PASS actual rescuer wu
+PASS downed companion has priority wu
+PASS downed state restored wu
+PASS aid spends one meal wu
+PASS aid persists wu
+PASS keep emergency meal wu
+PASS wound care wu
+PASS wound care cooldown wu
+PASS team drop at gate wu
+PASS guard intercepts ordinary shot wu
+PASS join tao
+PASS must approach tao
+PASS rescue preserves route tao
+PASS actual rescuer tao
+PASS downed companion has priority tao
+PASS downed state restored tao
+PASS aid spends one meal tao
+PASS aid persists tao
+PASS keep emergency meal tao
+PASS wound care tao
+PASS wound care cooldown tao
+PASS team drop at gate tao
+PASS guard intercepts ordinary shot tao
+PASS story pact
+PASS must approach xia
+PASS rescue preserves route xia
+PASS actual rescuer xia
+PASS downed companion has priority xia
+PASS downed state restored xia
+PASS aid spends one meal xia
+PASS aid persists xia
+PASS keep emergency meal xia
+PASS wound care xia
+PASS wound care cooldown xia
+PASS team drop at gate xia
+PASS guard intercepts ordinary shot xia
+PASS join tao
+PASS wait keeps follower in place
+PASS empty route follows after wait
+PASS disband restores autonomous recovery
+PASS join wu
+PASS closed ford prevents rescue even beside Xia
+PASS recovered at inn
+PASS join mi
+PASS no free revival
+PASS join shi
+PASS failed save rolls back aid
+PASS refusal blocks pact
+PASS refusal blocks direct order
+PASS emergency does not erase refusal
+PARTY23 pass=92 fail=0

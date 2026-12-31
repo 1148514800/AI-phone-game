@@ -1,0 +1,6 @@
+    versionCode=30 minSdk=24 targetSdk=35
+    firstInstallTime=2026-12-31 12:29:04
+    lastUpdateTime=2026-12-31 12:29:04
+    versionCode=30 minSdk=24 targetSdk=35
+    firstInstallTime=2026-12-31 12:29:06
+    lastUpdateTime=2026-12-31 12:29:06

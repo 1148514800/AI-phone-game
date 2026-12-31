@@ -1,0 +1,30 @@
+Performing Streamed Install
+Success
+    versionCode=30 minSdk=24 targetSdk=35
+    firstInstallTime=2026-12-31 19:44:59
+    lastUpdateTime=2026-12-31 19:44:59
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Warning: Activity not started, its current task has been brought to the front
+Performing Streamed Install
+Success
+    versionCode=33 minSdk=24 targetSdk=35
+    firstInstallTime=2026-12-31 19:44:59
+    lastUpdateTime=2026-12-31 19:45:21
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.personal/com.godot.game.GodotApp }
+Performing Streamed Install
+Success
+    versionCode=30 minSdk=24 targetSdk=35
+    firstInstallTime=2026-12-31 19:45:30
+    lastUpdateTime=2026-12-31 19:45:30
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+Warning: Activity not started, its current task has been brought to the front
+Performing Streamed Install
+Success
+    versionCode=33 minSdk=24 targetSdk=35
+    firstInstallTime=2026-12-31 19:45:30
+    lastUpdateTime=2026-12-31 19:45:52
+Starting: Intent { cmp=org.mountaintraveler.snowgarden.phase2/com.godot.game.GodotApp }
+OK: killing emulator, bye bye
+OK

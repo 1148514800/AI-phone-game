@@ -1,0 +1,71 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS Trade truth saved after memory eviction
+PASS Latest merchant record outranks recurring news
+PASS Local account matches the actual exchange
+PASS No borrowing another traveller's purchase
+PASS No unvisited lift
+PASS Carriage and request invalidation
+PASS Seeded event activated
+PASS Unattended night tide spawns threat
+PASS Regional order points at missing part
+PASS Harvest physically consumed once
+PASS No material, no power
+PASS Seed-specific repair materials
+PASS Stale interaction cannot repair remotely
+PASS Repair ends surge
+PASS Cannot claim both branches
+PASS Single receipt
+PASS Free inn only with power
+PASS Visible harvest after 100s reflects irrigation
+PASS Save regional event
+PASS Persistent resources and branch
+PASS One replenishment per market season
+WORLD 40 wood [(94.0, 76.0), (114.0, 87.0)] reed tune=["west", "east"] tide=(91.0, 85.0)
+PASS No unvisited lift
+PASS Carriage and request invalidation
+PASS Seeded event activated
+PASS Unattended night tide spawns threat
+PASS Regional order points at missing part
+PASS Harvest physically consumed once
+PASS No material, no power
+PASS Seed-specific repair materials
+PASS Stale interaction cannot repair remotely
+PASS Repair ends surge
+PASS Cannot claim both branches
+PASS Single receipt
+PASS Free inn only with power
+PASS Visible harvest after 100s reflects irrigation
+PASS Save regional event
+PASS Persistent resources and branch
+PASS One replenishment per market season
+WORLD 43 town [(94.0, 76.0), (100.0, 62.0)] hive tune=["east", "west"] tide=(113.0, 80.0)
+PASS Independent resource, fault, puzzle and surge changes
+PASS Vault sealed
+PASS Incorrect tone resets
+PASS One resonator and book restored
+PASS Ritual and one grimoire reward
+PASS Learned fire refund
+PASS Secret lens modifies mana cost
+PASS Trade preserves chapter crystal
+PASS Armor absorbs four
+PASS Town learning plus original chest
+PASS Gauntlet finisher
+PASS Guardian guards bell
+Bell duel hp=0 elapsed=15.8199999999998 player=82 food=2
+PASS Live standalone duel without retreat
+PASS Combat route can ring without ritual
+PASS 2.3.1 shaped snapshot
+PASS Additive migration
+PASS Legacy world seed stable across first loads
+PASS Migrated save
+PASS Cannot wear unowned equipment
+PASS Last good generation retained
+PASS Start with Xia
+PASS Cannot teleport a distant partner
+PASS Side by side in town
+PASS Model sees town
+PASS Transit preserves destination
+PASS Walk past a sign without getting stuck
+PASS No last-second eastern home reward
+REACH30 pass=65 fail=0

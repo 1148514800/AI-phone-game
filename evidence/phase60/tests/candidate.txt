@@ -1,0 +1,33 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS anonymous recovery
+PASS cold DNS still valid at 10.8 s
+PASS TLS receives a separate connection window
+PASS no paid request after recovery
+PASS second session
+PASS expired resolver released
+PASS one bounded retry
+PASS second failure locks and cools
+PASS after cooldown
+PASS certificate error cannot retry
+PASS 5.12 volunteered quantity
+PASS matching number but wrong unit
+PASS real count
+PASS plan is not stock
+PASS live wrong camp unit
+PASS 口 is not an inventory unit
+PASS volunteered bare count
+PASS distinct stocks
+PASS ration synonym
+PASS actual hit and finishing blow
+PASS third party starts investigation
+PASS late arrival gets investigation only
+PASS false kill blocked
+PASS actual finisher
+PASS credit survives cold boot
+PASS cannot have two finishers
+PASS legacy report grants no inferred kill
+PASS invitation and decline consistency
+PASS before letter
+PASS both shores acknowledge lamp
+RC60 checks=30 errors=0

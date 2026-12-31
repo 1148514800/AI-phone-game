@@ -1,0 +1,87 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS rival seed reachable without temporary shortcuts
+PASS at gate opens local controls
+PASS sample required
+PASS at gate opens local controls
+PASS remote actions rejected
+PASS no stealing guarded material
+PASS briar marks current ground before impact
+PASS hazard survives reload
+PASS freezing cancels root blast
+PASS at gate opens local controls
+PASS flow restores water and disables crops
+PASS gardener and apprentice react differently
+PASS at bed opens local controls
+PASS lost plants cannot be sampled
+PASS at gate opens local controls
+PASS confirm separately keep
+PASS confirmed keep
+PASS reopen cooling cannot undo loss
+PASS at gate opens local controls
+PASS confirm separately flow
+PASS confirmed flow
+PASS at gate opens local controls
+PASS confirm separately keep
+PASS confirmed keep
+PASS mode cycling cannot farm trust
+PASS distinct water experiences not duplicated
+PASS at roof opens local controls
+PASS engraving once after reload
+PASS water memory, place and reputation survive reload
+PASS at gate opens local controls
+PASS take a cutting before deciding
+PASS at bed opens local controls
+PASS at gate opens local controls
+PASS confirm separately flow
+PASS confirmed flow
+PASS saved cutting survives heat
+PASS at gate opens local controls
+PASS confirm separately keep
+PASS confirmed keep
+PASS keep preserves plants and returns partial supplies
+PASS at bed opens local controls
+PASS full plant sample grants permanent technique once
+PASS wet target freezes at end of dodge
+PASS well supplies use current water mode
+PASS at gate opens local controls
+PASS confirm separately flow
+PASS confirmed flow
+PASS later loss preserves full technique
+PASS start solo at frost gauge with live enemies
+PASS walk gate steps=37
+PASS at gate opens local controls
+PASS cannot repair without clamp
+PASS maker location pinned
+PASS walk shop steps=126
+PASS defeat frost briar with player attacks
+PASS walk shop steps=11
+PASS at shop opens local controls
+PASS crafted once at workbench
+PASS walk nut steps=61
+PASS at nut opens local controls
+PASS moving cancels work without cost
+PASS at nut opens local controls
+PASS solo hold complete, clamp not spent yet
+PASS latch persists
+PASS walk gate steps=60
+PASS at gate opens local controls
+PASS failed write rolls back entire repair
+PASS social memory rolls back too
+PASS at gate opens local controls
+PASS confirm separately split
+PASS confirmed split
+PASS split preserves spring and seed
+PASS walk roof steps=88
+PASS at roof opens local controls
+PASS maintenance route preserves sample
+PASS chapter ending persists
+PASS copper mirror clears incoming thorns on dodge
+PASS at gate opens local controls
+PASS confirm separately keep
+PASS confirmed keep
+PASS at gate opens local controls
+PASS confirm separately split
+PASS confirmed split
+PASS repaired junction can be reused but never duplicated
+CHAPTER pass=84 fail=0

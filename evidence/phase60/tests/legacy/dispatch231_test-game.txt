@@ -1,0 +1,30 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS No premature departure
+PASS Experienced traveller can prepare
+PASS Due route gets priority
+PASS No duplicate deliberation
+PASS Respect refusal
+PASS No unfunded invitation
+PASS Funded expedition possible
+PASS Two portions needed for seed
+PASS Existing stock counts
+PASS Skip transient leg buy
+PASS Skip transient leg report
+PASS Skip transient leg meet
+PASS Skip transient leg pair
+PASS Skip transient leg aid
+PASS Skip transient leg cook
+PASS Skip transient leg sleep
+PASS Skip transient leg remedy
+PASS Skip transient leg supplies
+PASS No invitation to depleted patch
+PASS Working, no travel decisions
+PASS Too close to arrival
+PASS Long journey considered
+PASS No repeat on same long leg
+PASS New risk justifies reconsideration
+PASS Queued instructions cannot gain party authority
+PASS Changed commission invalidates queued question
+PASS Sliding plan cap shared between lanes
+DISPATCH231 pass=27 fail=0

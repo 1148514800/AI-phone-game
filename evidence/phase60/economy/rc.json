@@ -1,0 +1,2695 @@
+{
+  "A": {
+    "seed": "575057505750575057505750",
+    "seconds": 28800,
+    "steps": 288000,
+    "segments": 16,
+    "game_sha256": "5c33d86f499ba3780456cc84bc2ddc2db176012df2cc8e8d1dbaab31699533d7",
+    "flow": {
+      "spawns": 88,
+      "dry_steps": 21629,
+      "unit_seconds": 66220,
+      "wound_seconds": 2380,
+      "wound_with_stock_seconds": 2015,
+      "survey": 126,
+      "drop": 38,
+      "heal": 6,
+      "sale": 22,
+      "load": 21,
+      "deliver": 21,
+      "smelt": 21,
+      "bind": 7
+    },
+    "pressure": {
+      "below_forecast": 15,
+      "ore_elsewhere_only": 13,
+      "sufficient_with_ore_left_in_crew": 34,
+      "spare_elsewhere_only": 2
+    },
+    "sales": {
+      "station": 21,
+      "wound": 1
+    },
+    "commerce": {
+      "paid_credit": 44,
+      "freight_in_existing_contracts": 84,
+      "treated_immediately": 1,
+      "station_to_cast_count": 21,
+      "station_to_cast_max_s": 188.7,
+      "station_to_cast_median_s": 113.1,
+      "furnace_delay_max_s": 0,
+      "furnace_delay_median_s": 0
+    },
+    "final_stock": 4,
+    "pending": 0,
+    "peak_bag_stock": 5,
+    "held_distance_estimate": 152378,
+    "dry_seconds": 2162.9,
+    "salt_delivery_runs": 629,
+    "wealth": 2622,
+    "shells": 2416,
+    "credit_top_share_peak": 0.2933,
+    "goods_sent": {
+      "book": 684,
+      "meal": 788,
+      "ore": 698,
+      "type": 690
+    },
+    "hourly_freight": [
+      {
+        "book": 72,
+        "meal": 98,
+        "ore": 90,
+        "type": 80
+      },
+      {
+        "book": 90,
+        "meal": 100,
+        "ore": 86,
+        "type": 88
+      },
+      {
+        "book": 88,
+        "meal": 98,
+        "ore": 86,
+        "type": 86
+      },
+      {
+        "book": 90,
+        "meal": 98,
+        "ore": 88,
+        "type": 88
+      },
+      {
+        "book": 86,
+        "meal": 100,
+        "ore": 88,
+        "type": 88
+      },
+      {
+        "book": 88,
+        "meal": 98,
+        "ore": 88,
+        "type": 86
+      },
+      {
+        "book": 84,
+        "meal": 98,
+        "ore": 84,
+        "type": 88
+      },
+      {
+        "book": 86,
+        "meal": 98,
+        "ore": 88,
+        "type": 86
+      }
+    ],
+    "orders": 1434,
+    "made": {
+      "book": 689,
+      "meal": 790,
+      "ore": 681,
+      "type": 696
+    },
+    "used": {
+      "book": 684,
+      "meal": 787,
+      "ore": 696,
+      "type": 689
+    },
+    "ore_manifest_units_not_night": 677,
+    "cancelled": 0,
+    "short_cash_samples": 0,
+    "returns": 0,
+    "events": 8311,
+    "commissions": 180,
+    "active": {
+      "scout": 1,
+      "weave": 5,
+      "aid": 3
+    },
+    "people": {
+      "lian": {
+        "role": "trade",
+        "active": "scout",
+        "primary": "scout",
+        "learned": [
+          "aid",
+          "scout"
+        ],
+        "applied": [
+          "scout",
+          "aid"
+        ],
+        "retrainings": 0,
+        "observed_changes": 0,
+        "trips": 126,
+        "shipments": 126,
+        "credit": 13,
+        "shells": 12,
+        "peak_credit": 18,
+        "final_ore": 1,
+        "peak_ore": 1,
+        "peak_bag": 1,
+        "ore_events": {
+          "drop": 2,
+          "bind": 1
+        },
+        "bought": 0,
+        "max_static_s": 20,
+        "job_samples": {
+          "sleep": 24,
+          "other": 45,
+          "east_home": 10,
+          "report": 3,
+          "equip_guard": 1,
+          "east_pier": 6,
+          "book_basalt": 1,
+          "supplies": 2,
+          "east_inn": 2,
+          "supply": 2
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "post": {
+            "route": "beacon",
+            "first_seen_s": 900
+          }
+        },
+        "hourly_shipments": [
+          14,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "operator_completed": 175,
+        "operator_failed": 21
+      },
+      "mi": {
+        "role": "lead",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave",
+          "aid"
+        ],
+        "retrainings": 1,
+        "observed_changes": 2,
+        "trips": 235,
+        "shipments": 191,
+        "credit": 54,
+        "shells": 0,
+        "peak_credit": 61,
+        "final_ore": 1,
+        "peak_ore": 3,
+        "peak_bag": 3,
+        "ore_events": {
+          "drop": 16,
+          "heal": 4,
+          "sale": 12
+        },
+        "bought": 1,
+        "max_static_s": 40,
+        "job_samples": {
+          "other": 56,
+          "trace_chime": 1,
+          "sleep": 20,
+          "east_home": 5,
+          "east_reed": 3,
+          "east_market": 3,
+          "east_echo": 2,
+          "forage": 1,
+          "pair": 2,
+          "east_pier": 2,
+          "east_wax": 1
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "den": {
+            "route": "snare",
+            "first_seen_s": 900
+          },
+          "kiln": {
+            "route": "flue",
+            "first_seen_s": 1500
+          }
+        },
+        "hourly_shipments": [
+          26,
+          23,
+          24,
+          22,
+          24,
+          24,
+          25,
+          23
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "shi": {
+        "role": "lead",
+        "active": "aid",
+        "primary": "aid",
+        "learned": [
+          "aid",
+          "guard",
+          "scout"
+        ],
+        "applied": [
+          "guard",
+          "scout",
+          "aid"
+        ],
+        "retrainings": 2,
+        "observed_changes": 2,
+        "trips": 257,
+        "shipments": 198,
+        "credit": 67,
+        "shells": 0,
+        "peak_credit": 74,
+        "final_ore": 1,
+        "peak_ore": 2,
+        "peak_bag": 5,
+        "ore_events": {
+          "drop": 16,
+          "sale": 10,
+          "bind": 5
+        },
+        "bought": 0,
+        "max_static_s": 45,
+        "job_samples": {
+          "other": 56,
+          "sleep": 15,
+          "book_ember": 1,
+          "voy_post": 1,
+          "east_market": 4,
+          "east_home": 6,
+          "pair": 2,
+          "east_cache": 2,
+          "east_pump": 1,
+          "forage": 4,
+          "east_pier": 2,
+          "east_reed": 2
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "den": {
+            "route": "snare",
+            "first_seen_s": 900
+          },
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 1500
+          },
+          "post": {
+            "route": "beacon",
+            "first_seen_s": 4200
+          }
+        },
+        "hourly_shipments": [
+          26,
+          28,
+          24,
+          25,
+          24,
+          25,
+          24,
+          22
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "tao": {
+        "role": "care",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave",
+          "aid"
+        ],
+        "retrainings": 1,
+        "observed_changes": 2,
+        "trips": 270,
+        "shipments": 217,
+        "credit": 72,
+        "shells": 0,
+        "peak_credit": 77,
+        "final_ore": 1,
+        "peak_ore": 1,
+        "peak_bag": 3,
+        "ore_events": {
+          "drop": 1
+        },
+        "bought": 0,
+        "max_static_s": 45,
+        "job_samples": {
+          "report": 1,
+          "other": 45,
+          "sleep": 21,
+          "east_pier": 13,
+          "east_home": 10,
+          "east_forge": 3,
+          "east_inn": 2,
+          "east_market": 1
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 900
+          }
+        },
+        "hourly_shipments": [
+          26,
+          25,
+          28,
+          28,
+          27,
+          29,
+          26,
+          28
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "wan": {
+        "role": "care",
+        "active": "aid",
+        "primary": "aid",
+        "learned": [
+          "aid",
+          "scout"
+        ],
+        "applied": [
+          "aid"
+        ],
+        "retrainings": 1,
+        "observed_changes": 1,
+        "trips": 130,
+        "shipments": 131,
+        "credit": 13,
+        "shells": 1,
+        "peak_credit": 19,
+        "final_ore": 0,
+        "peak_ore": 0,
+        "peak_bag": 1,
+        "ore_events": {},
+        "bought": 0,
+        "max_static_s": 25,
+        "job_samples": {
+          "supplies": 2,
+          "report": 2,
+          "sleep": 16,
+          "other": 47,
+          "east_wax": 6,
+          "east_home": 10,
+          "east_market": 3,
+          "east_pier": 10
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "post": {
+            "route": "beacon",
+            "first_seen_s": 1800
+          }
+        },
+        "hourly_shipments": [
+          15,
+          16,
+          16,
+          16,
+          17,
+          17,
+          17,
+          17
+        ],
+        "operator_completed": 286,
+        "operator_failed": 17
+      },
+      "wu": {
+        "role": "venture",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "guard",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave",
+          "aid"
+        ],
+        "retrainings": 2,
+        "observed_changes": 2,
+        "trips": 220,
+        "shipments": 185,
+        "credit": 41,
+        "shells": 0,
+        "peak_credit": 51,
+        "final_ore": 0,
+        "peak_ore": 0,
+        "peak_bag": 12,
+        "ore_events": {
+          "drop": 1,
+          "heal": 1
+        },
+        "bought": 0,
+        "max_static_s": 35,
+        "job_samples": {
+          "other": 48,
+          "trace_foam": 1,
+          "sleep": 18,
+          "east_home": 7,
+          "east_pier": 7,
+          "research_quake": 1,
+          "east_market": 5,
+          "botany": 3,
+          "report": 3,
+          "east_vault": 3
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "post": {
+            "route": "chart",
+            "first_seen_s": 900
+          },
+          "den": {
+            "route": "feed",
+            "first_seen_s": 1500
+          },
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 3300
+          }
+        },
+        "hourly_shipments": [
+          22,
+          23,
+          24,
+          24,
+          22,
+          23,
+          23,
+          24
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "xia": {
+        "role": "venture",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave",
+          "aid"
+        ],
+        "retrainings": 1,
+        "observed_changes": 4,
+        "trips": 211,
+        "shipments": 168,
+        "credit": 16,
+        "shells": 0,
+        "peak_credit": 43,
+        "final_ore": 0,
+        "peak_ore": 0,
+        "peak_bag": 7,
+        "ore_events": {
+          "drop": 1,
+          "heal": 1
+        },
+        "bought": 0,
+        "max_static_s": 40,
+        "job_samples": {
+          "other": 46,
+          "east_echo": 2,
+          "seek_chime": 1,
+          "report": 10,
+          "east_pier": 2,
+          "research_gale": 1,
+          "equip_guard": 1,
+          "east_market": 9,
+          "east_home": 6,
+          "sleep": 14,
+          "pipe": 4
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "kiln": {
+            "route": "flue",
+            "first_seen_s": 900
+          },
+          "den": {
+            "route": "snare",
+            "first_seen_s": 1800
+          }
+        },
+        "hourly_shipments": [
+          22,
+          21,
+          19,
+          24,
+          23,
+          17,
+          20,
+          22
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "xiu": {
+        "role": "venture",
+        "active": "aid",
+        "primary": "aid",
+        "learned": [
+          "aid"
+        ],
+        "applied": [
+          "aid"
+        ],
+        "retrainings": 0,
+        "observed_changes": 0,
+        "trips": 126,
+        "shipments": 121,
+        "credit": 10,
+        "shells": 6,
+        "peak_credit": 20,
+        "final_ore": 0,
+        "peak_ore": 0,
+        "peak_bag": 2,
+        "ore_events": {
+          "drop": 1,
+          "bind": 1
+        },
+        "bought": 0,
+        "max_static_s": 25,
+        "job_samples": {
+          "supplies": 3,
+          "other": 43,
+          "book_ember": 1,
+          "east_home": 2,
+          "book_spark": 1,
+          "east_cache": 3,
+          "book_frost": 1,
+          "east_pier": 7,
+          "equip_guard": 1,
+          "east_market": 1,
+          "sleep": 19,
+          "book_basalt": 1,
+          "forage": 9,
+          "report": 3,
+          "east_pump": 1
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "post": {
+            "route": "beacon",
+            "first_seen_s": 5700
+          }
+        },
+        "hourly_shipments": [
+          13,
+          15,
+          17,
+          15,
+          15,
+          16,
+          15,
+          15
+        ],
+        "operator_completed": 185,
+        "operator_failed": 5
+      },
+      "yan": {
+        "role": "lead",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave",
+          "aid"
+        ],
+        "retrainings": 1,
+        "observed_changes": 1,
+        "trips": 126,
+        "shipments": 113,
+        "credit": 13,
+        "shells": 4,
+        "peak_credit": 22,
+        "final_ore": 0,
+        "peak_ore": 0,
+        "peak_bag": 2,
+        "ore_events": {},
+        "bought": 0,
+        "max_static_s": 20,
+        "job_samples": {
+          "sleep": 30,
+          "other": 43,
+          "east_market": 5,
+          "report": 3,
+          "forage": 5,
+          "east_home": 4,
+          "east_pier": 4,
+          "east_echo": 2
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 3900
+          }
+        },
+        "hourly_shipments": [
+          12,
+          15,
+          14,
+          14,
+          14,
+          15,
+          14,
+          15
+        ],
+        "operator_completed": 196,
+        "operator_failed": 10
+      }
+    },
+    "progress_by_second": {
+      "1800": {
+        "primary": {
+          "scout": 5,
+          "guard": 1,
+          "aid": 3
+        },
+        "learned_count": {
+          "1": 6,
+          "3": 2,
+          "2": 1
+        },
+        "learned": 14,
+        "applied": 8,
+        "reports": 11,
+        "reporters": 7,
+        "retrainings": 3
+      },
+      "3600": {
+        "primary": {
+          "scout": 4,
+          "weave": 1,
+          "guard": 1,
+          "aid": 3
+        },
+        "learned_count": {
+          "1": 4,
+          "2": 3,
+          "3": 2
+        },
+        "learned": 16,
+        "applied": 10,
+        "reports": 12,
+        "reporters": 7,
+        "retrainings": 4
+      },
+      "7200": {
+        "primary": {
+          "scout": 3,
+          "weave": 3,
+          "guard": 1,
+          "aid": 2
+        },
+        "learned_count": {
+          "1": 3,
+          "2": 4,
+          "3": 1,
+          "4": 1
+        },
+        "learned": 18,
+        "applied": 15,
+        "reports": 15,
+        "reporters": 9,
+        "retrainings": 6
+      },
+      "14400": {
+        "primary": {
+          "scout": 2,
+          "weave": 4,
+          "guard": 1,
+          "aid": 2
+        },
+        "learned_count": {
+          "1": 2,
+          "2": 5,
+          "3": 1,
+          "4": 1
+        },
+        "learned": 19,
+        "applied": 17,
+        "reports": 15,
+        "reporters": 9,
+        "retrainings": 7
+      },
+      "28800": {
+        "primary": {
+          "scout": 1,
+          "weave": 5,
+          "aid": 3
+        },
+        "learned_count": {
+          "2": 2,
+          "3": 5,
+          "4": 1,
+          "1": 1
+        },
+        "learned": 24,
+        "applied": 22,
+        "reports": 15,
+        "reporters": 9,
+        "retrainings": 9
+      }
+    },
+    "stories": {
+      "beacon": 4,
+      "snare": 3,
+      "flue": 2,
+      "pool": 4,
+      "chart": 1,
+      "feed": 1
+    },
+    "learned": {
+      "aid": 9,
+      "scout": 8,
+      "weave": 5,
+      "guard": 2
+    },
+    "applied": {
+      "scout": 7,
+      "aid": 9,
+      "weave": 5,
+      "guard": 1
+    },
+    "max_static_s": 45,
+    "max_job_samples": 2,
+    "stationary_180s": [],
+    "audits": 126,
+    "repairs": 17,
+    "review": {
+      "pair": {
+        "passed": 21,
+        "repair_actions": 2,
+        "partial": 2,
+        "eventually_repaired": 2
+      },
+      "solo": {
+        "passed": 87,
+        "repair_actions": 15,
+        "partial": 16,
+        "eventually_repaired": 15
+      },
+      "experiment": {
+        "passed": 47,
+        "repair_actions": 15
+      },
+      "trace": {
+        "passed": 19,
+        "repair_actions": 0
+      },
+      "spell": {
+        "partial": 16,
+        "eventually_repaired": 15,
+        "passed": 21,
+        "repair_actions": 0
+      }
+    },
+    "partial": 18,
+    "cases": 126,
+    "snapshot_bytes": 47927,
+    "snapshot_peak": 48247,
+    "heap_peak": 46225327,
+    "write_steps": 13052,
+    "write_bytes": 596861157,
+    "median_p95_us": 1214.5,
+    "median_p99_us": 12427.0,
+    "max_step_us": 106774,
+    "max_write_step_us": 106774,
+    "method_audits": {
+      "pair": 21,
+      "pair_miss": 2,
+      "experiment": 47,
+      "trace": 19,
+      "spell_miss": 16,
+      "spell": 21
+    },
+    "max_consecutive_misses": {
+      "dew": 1,
+      "echo": 1,
+      "wake": 1
+    },
+    "open_miss_streak": {
+      "dew": 0,
+      "echo": 1,
+      "wake": 0
+    },
+    "resolved_streaks": {
+      "echo": 12,
+      "wake": 4,
+      "dew": 1
+    },
+    "trials": 47,
+    "trial_energy": 1222,
+    "zero_salt_samples": 10,
+    "zero_camp_food_samples": 0,
+    "wallet_peak_share": 0.472,
+    "max_pages": 60,
+    "max_memories": 32,
+    "salt60": {
+      "delivered": 492,
+      "demand": 4009,
+      "dry_shifts": 98,
+      "empty": 148,
+      "loads": 492,
+      "shifts": 1439,
+      "short": 195,
+      "sum_stock": 17162,
+      "cargo": 0
+    }
+  },
+  "B": {
+    "seed": "285627566111048206684775",
+    "seconds": 28800,
+    "steps": 288000,
+    "segments": 16,
+    "game_sha256": "5c33d86f499ba3780456cc84bc2ddc2db176012df2cc8e8d1dbaab31699533d7",
+    "flow": {
+      "spawns": 79,
+      "dry_steps": 18809,
+      "unit_seconds": 202415,
+      "wound_seconds": 545,
+      "wound_with_stock_seconds": 460,
+      "drop": 65,
+      "heal": 16,
+      "survey": 126,
+      "sale": 31,
+      "load": 29,
+      "deliver": 29,
+      "smelt": 31,
+      "bind": 6
+    },
+    "pressure": {
+      "below_forecast": 11,
+      "ore_elsewhere_only": 10,
+      "sufficient_with_ore_left_in_crew": 72,
+      "spare_elsewhere_only": 3
+    },
+    "sales": {
+      "station": 29,
+      "forge": 2
+    },
+    "commerce": {
+      "paid_credit": 62,
+      "freight_in_existing_contracts": 116,
+      "station_to_cast_count": 29,
+      "station_to_cast_max_s": 237.0,
+      "station_to_cast_median_s": 111.8,
+      "furnace_delay_max_s": 31.4,
+      "furnace_delay_median_s": 29.75
+    },
+    "final_stock": 12,
+    "pending": 0,
+    "peak_bag_stock": 12,
+    "held_distance_estimate": 345302,
+    "dry_seconds": 1880.9,
+    "salt_delivery_runs": 593,
+    "wealth": 2622,
+    "shells": 2416,
+    "credit_top_share_peak": 0.2591,
+    "goods_sent": {
+      "book": 688,
+      "meal": 772,
+      "ore": 700,
+      "type": 694
+    },
+    "hourly_freight": [
+      {
+        "book": 80,
+        "meal": 96,
+        "ore": 86,
+        "type": 82
+      },
+      {
+        "book": 82,
+        "meal": 94,
+        "ore": 92,
+        "type": 86
+      },
+      {
+        "book": 86,
+        "meal": 96,
+        "ore": 86,
+        "type": 88
+      },
+      {
+        "book": 90,
+        "meal": 102,
+        "ore": 90,
+        "type": 88
+      },
+      {
+        "book": 86,
+        "meal": 96,
+        "ore": 86,
+        "type": 88
+      },
+      {
+        "book": 88,
+        "meal": 96,
+        "ore": 84,
+        "type": 86
+      },
+      {
+        "book": 88,
+        "meal": 94,
+        "ore": 86,
+        "type": 86
+      },
+      {
+        "book": 88,
+        "meal": 98,
+        "ore": 90,
+        "type": 90
+      }
+    ],
+    "orders": 1429,
+    "made": {
+      "book": 694,
+      "meal": 772,
+      "ore": 673,
+      "type": 700
+    },
+    "used": {
+      "book": 686,
+      "meal": 769,
+      "ore": 700,
+      "type": 694
+    },
+    "ore_manifest_units_not_night": 671,
+    "cancelled": 0,
+    "short_cash_samples": 0,
+    "returns": 0,
+    "events": 8315,
+    "commissions": 168,
+    "active": {
+      "scout": 2,
+      "weave": 5,
+      "aid": 1,
+      "guard": 1
+    },
+    "people": {
+      "lian": {
+        "role": "trade",
+        "active": "scout",
+        "primary": "scout",
+        "learned": [
+          "scout"
+        ],
+        "applied": [
+          "scout"
+        ],
+        "retrainings": 0,
+        "observed_changes": 0,
+        "trips": 125,
+        "shipments": 126,
+        "credit": 12,
+        "shells": 11,
+        "peak_credit": 15,
+        "final_ore": 0,
+        "peak_ore": 1,
+        "peak_bag": 1,
+        "ore_events": {
+          "drop": 1,
+          "bind": 1
+        },
+        "bought": 0,
+        "max_static_s": 15,
+        "job_samples": {
+          "east_pier": 6,
+          "sleep": 24,
+          "other": 51,
+          "report": 1,
+          "supplies": 1,
+          "east_home": 9,
+          "east_market": 1,
+          "east_inn": 2,
+          "supply": 1
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "post": {
+            "route": "beacon",
+            "first_seen_s": 900
+          }
+        },
+        "hourly_shipments": [
+          15,
+          15,
+          16,
+          16,
+          17,
+          15,
+          16,
+          16
+        ],
+        "operator_completed": 162,
+        "operator_failed": 20
+      },
+      "mi": {
+        "role": "lead",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave",
+          "aid"
+        ],
+        "retrainings": 1,
+        "observed_changes": 1,
+        "trips": 250,
+        "shipments": 189,
+        "credit": 53,
+        "shells": 0,
+        "peak_credit": 60,
+        "final_ore": 1,
+        "peak_ore": 1,
+        "peak_bag": 5,
+        "ore_events": {
+          "drop": 3,
+          "bind": 1,
+          "sale": 1
+        },
+        "bought": 0,
+        "max_static_s": 40,
+        "job_samples": {
+          "sleep": 23,
+          "other": 44,
+          "voy_kiln": 1,
+          "report": 4,
+          "east_pier": 11,
+          "east_home": 3,
+          "pair": 1,
+          "east_echo": 2,
+          "east_reed": 2,
+          "cook": 1,
+          "east_market": 4
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "den": {
+            "route": "feed",
+            "first_seen_s": 900
+          },
+          "kiln": {
+            "route": "flue",
+            "first_seen_s": 1800
+          }
+        },
+        "hourly_shipments": [
+          23,
+          22,
+          24,
+          25,
+          25,
+          24,
+          22,
+          24
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "shi": {
+        "role": "venture",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "guard",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "guard",
+          "scout",
+          "weave"
+        ],
+        "retrainings": 1,
+        "observed_changes": 1,
+        "trips": 260,
+        "shipments": 196,
+        "credit": 56,
+        "shells": 0,
+        "peak_credit": 73,
+        "final_ore": 1,
+        "peak_ore": 2,
+        "peak_bag": 5,
+        "ore_events": {
+          "drop": 7,
+          "heal": 4,
+          "sale": 1,
+          "bind": 1
+        },
+        "bought": 0,
+        "max_static_s": 60,
+        "job_samples": {
+          "other": 51,
+          "sleep": 22,
+          "report": 3,
+          "east_pump": 2,
+          "east_home": 7,
+          "pair": 2,
+          "east_pier": 3,
+          "east_market": 3,
+          "supplies": 1,
+          "east_cache": 1,
+          "forage": 1
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "den": {
+            "route": "snare",
+            "first_seen_s": 900
+          },
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 3000
+          }
+        },
+        "hourly_shipments": [
+          24,
+          24,
+          26,
+          23,
+          26,
+          24,
+          24,
+          25
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "tao": {
+        "role": "care",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave",
+          "aid"
+        ],
+        "retrainings": 1,
+        "observed_changes": 2,
+        "trips": 267,
+        "shipments": 231,
+        "credit": 74,
+        "shells": 0,
+        "peak_credit": 77,
+        "final_ore": 1,
+        "peak_ore": 1,
+        "peak_bag": 4,
+        "ore_events": {
+          "drop": 1
+        },
+        "bought": 0,
+        "max_static_s": 45,
+        "job_samples": {
+          "east_home": 15,
+          "other": 41,
+          "sleep": 21,
+          "equip_blade": 1,
+          "equip_lens": 1,
+          "east_pier": 9,
+          "east_forge": 6,
+          "east_inn": 1,
+          "east_market": 1
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 900
+          },
+          "den": {
+            "route": "snare",
+            "first_seen_s": 1500
+          }
+        },
+        "hourly_shipments": [
+          26,
+          29,
+          29,
+          31,
+          28,
+          29,
+          28,
+          31
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "wan": {
+        "role": "care",
+        "active": "aid",
+        "primary": "aid",
+        "learned": [
+          "aid"
+        ],
+        "applied": [
+          "aid"
+        ],
+        "retrainings": 0,
+        "observed_changes": 0,
+        "trips": 122,
+        "shipments": 126,
+        "credit": 15,
+        "shells": 2,
+        "peak_credit": 17,
+        "final_ore": 0,
+        "peak_ore": 0,
+        "peak_bag": 1,
+        "ore_events": {},
+        "bought": 0,
+        "max_static_s": 55,
+        "job_samples": {
+          "east_home": 9,
+          "sleep": 17,
+          "other": 51,
+          "supplies": 1,
+          "supply": 3,
+          "voy_kiln": 1,
+          "east_wax": 8,
+          "east_pier": 4,
+          "east_market": 2
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "post": {
+            "route": "beacon",
+            "first_seen_s": 1200
+          },
+          "kiln": {
+            "route": "flue",
+            "first_seen_s": 3000
+          }
+        },
+        "hourly_shipments": [
+          14,
+          16,
+          16,
+          17,
+          15,
+          16,
+          16,
+          16
+        ],
+        "operator_completed": 245,
+        "operator_failed": 21
+      },
+      "wu": {
+        "role": "lead",
+        "active": "guard",
+        "primary": "guard",
+        "learned": [
+          "aid",
+          "guard",
+          "scout"
+        ],
+        "applied": [
+          "scout",
+          "aid"
+        ],
+        "retrainings": 0,
+        "observed_changes": 0,
+        "trips": 225,
+        "shipments": 175,
+        "credit": 41,
+        "shells": 0,
+        "peak_credit": 45,
+        "final_ore": 1,
+        "peak_ore": 3,
+        "peak_bag": 12,
+        "ore_events": {
+          "drop": 8,
+          "bind": 2,
+          "sale": 4,
+          "heal": 1
+        },
+        "bought": 0,
+        "max_static_s": 45,
+        "job_samples": {
+          "other": 35,
+          "report": 5,
+          "voy_post": 1,
+          "sleep": 29,
+          "east_market": 2,
+          "east_home": 9,
+          "botany": 3,
+          "east_forge": 2,
+          "east_pier": 7,
+          "east_vault": 2,
+          "east_cache": 1
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "den": {
+            "route": "snare",
+            "first_seen_s": 900
+          },
+          "post": {
+            "route": "chart",
+            "first_seen_s": 1800
+          },
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 2100
+          }
+        },
+        "hourly_shipments": [
+          23,
+          24,
+          21,
+          22,
+          21,
+          21,
+          22,
+          21
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "xia": {
+        "role": "venture",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave",
+          "aid"
+        ],
+        "retrainings": 1,
+        "observed_changes": 2,
+        "trips": 215,
+        "shipments": 168,
+        "credit": 36,
+        "shells": 0,
+        "peak_credit": 52,
+        "final_ore": 1,
+        "peak_ore": 5,
+        "peak_bag": 12,
+        "ore_events": {
+          "drop": 21,
+          "sale": 13,
+          "heal": 7
+        },
+        "bought": 0,
+        "max_static_s": 35,
+        "job_samples": {
+          "other": 44,
+          "sleep": 21,
+          "report": 5,
+          "book_spark": 1,
+          "east_home": 8,
+          "east_market": 5,
+          "east_pier": 3,
+          "east_vault": 2,
+          "pipe": 6,
+          "note": 1
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "kiln": {
+            "route": "flue",
+            "first_seen_s": 900
+          }
+        },
+        "hourly_shipments": [
+          24,
+          18,
+          21,
+          22,
+          20,
+          20,
+          22,
+          21
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "xiu": {
+        "role": "venture",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "weave"
+        ],
+        "applied": [
+          "weave",
+          "aid"
+        ],
+        "retrainings": 1,
+        "observed_changes": 1,
+        "trips": 123,
+        "shipments": 120,
+        "credit": 11,
+        "shells": 3,
+        "peak_credit": 20,
+        "final_ore": 6,
+        "peak_ore": 6,
+        "peak_bag": 7,
+        "ore_events": {
+          "drop": 16,
+          "sale": 8,
+          "heal": 2
+        },
+        "bought": 0,
+        "max_static_s": 20,
+        "job_samples": {
+          "other": 49,
+          "sleep": 19,
+          "book_ember": 1,
+          "east_cache": 2,
+          "book_frost": 1,
+          "equip_trail": 1,
+          "east_home": 6,
+          "forage": 4,
+          "east_market": 4,
+          "east_pier": 5,
+          "report": 3,
+          "east_pump": 1
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "post": {
+            "route": "beacon",
+            "first_seen_s": 1500
+          }
+        },
+        "hourly_shipments": [
+          13,
+          15,
+          15,
+          15,
+          15,
+          15,
+          16,
+          16
+        ],
+        "operator_completed": 166,
+        "operator_failed": 7
+      },
+      "yan": {
+        "role": "lead",
+        "active": "scout",
+        "primary": "scout",
+        "learned": [
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave"
+        ],
+        "retrainings": 0,
+        "observed_changes": 0,
+        "trips": 119,
+        "shipments": 117,
+        "credit": 14,
+        "shells": 1,
+        "peak_credit": 17,
+        "final_ore": 1,
+        "peak_ore": 3,
+        "peak_bag": 4,
+        "ore_events": {
+          "drop": 8,
+          "heal": 2,
+          "sale": 4,
+          "bind": 1
+        },
+        "bought": 0,
+        "max_static_s": 20,
+        "job_samples": {
+          "sleep": 24,
+          "equip_lens": 1,
+          "east_market": 3,
+          "report": 3,
+          "east_home": 4,
+          "other": 48,
+          "east_pump": 3,
+          "east_echo": 2,
+          "east_pier": 3,
+          "forage": 5
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 7200
+          }
+        },
+        "hourly_shipments": [
+          13,
+          15,
+          15,
+          15,
+          14,
+          15,
+          15,
+          15
+        ],
+        "operator_completed": 187,
+        "operator_failed": 9
+      }
+    },
+    "progress_by_second": {
+      "1800": {
+        "primary": {
+          "scout": 5,
+          "guard": 2,
+          "aid": 2
+        },
+        "learned_count": {
+          "1": 7,
+          "2": 1,
+          "3": 1
+        },
+        "learned": 12,
+        "applied": 7,
+        "reports": 11,
+        "reporters": 8,
+        "retrainings": 0
+      },
+      "3600": {
+        "primary": {
+          "scout": 4,
+          "guard": 2,
+          "aid": 2,
+          "weave": 1
+        },
+        "learned_count": {
+          "1": 5,
+          "2": 3,
+          "3": 1
+        },
+        "learned": 14,
+        "applied": 9,
+        "reports": 14,
+        "reporters": 8,
+        "retrainings": 1
+      },
+      "7200": {
+        "primary": {
+          "scout": 3,
+          "guard": 2,
+          "weave": 2,
+          "aid": 2
+        },
+        "learned_count": {
+          "1": 4,
+          "3": 2,
+          "2": 3
+        },
+        "learned": 16,
+        "applied": 14,
+        "reports": 15,
+        "reporters": 9,
+        "retrainings": 2
+      },
+      "14400": {
+        "primary": {
+          "scout": 2,
+          "weave": 4,
+          "aid": 2,
+          "guard": 1
+        },
+        "learned_count": {
+          "1": 3,
+          "3": 4,
+          "2": 2
+        },
+        "learned": 19,
+        "applied": 17,
+        "reports": 15,
+        "reporters": 9,
+        "retrainings": 4
+      },
+      "28800": {
+        "primary": {
+          "scout": 2,
+          "weave": 5,
+          "aid": 1,
+          "guard": 1
+        },
+        "learned_count": {
+          "1": 2,
+          "3": 5,
+          "2": 2
+        },
+        "learned": 21,
+        "applied": 20,
+        "reports": 15,
+        "reporters": 9,
+        "retrainings": 5
+      }
+    },
+    "stories": {
+      "beacon": 3,
+      "feed": 1,
+      "flue": 3,
+      "snare": 3,
+      "pool": 4,
+      "chart": 1
+    },
+    "learned": {
+      "scout": 7,
+      "aid": 6,
+      "weave": 6,
+      "guard": 2
+    },
+    "applied": {
+      "scout": 7,
+      "weave": 6,
+      "aid": 6,
+      "guard": 1
+    },
+    "max_static_s": 60,
+    "max_job_samples": 2,
+    "stationary_180s": [],
+    "audits": 126,
+    "repairs": 12,
+    "review": {
+      "solo": {
+        "passed": 91,
+        "repair_actions": 9,
+        "partial": 13,
+        "eventually_repaired": 13
+      },
+      "spell": {
+        "passed": 31,
+        "repair_actions": 0,
+        "partial": 11,
+        "eventually_repaired": 11
+      },
+      "pair": {
+        "partial": 1,
+        "passed": 21,
+        "repair_actions": 3,
+        "eventually_repaired": 1
+      },
+      "trace": {
+        "passed": 22,
+        "repair_actions": 1
+      },
+      "experiment": {
+        "passed": 38,
+        "repair_actions": 8,
+        "partial": 2,
+        "eventually_repaired": 2
+      }
+    },
+    "partial": 14,
+    "cases": 126,
+    "snapshot_bytes": 47036,
+    "snapshot_peak": 47362,
+    "heap_peak": 46210411,
+    "write_steps": 13027,
+    "write_bytes": 593562909,
+    "median_p95_us": 1174.0,
+    "median_p99_us": 12403.0,
+    "max_step_us": 96191,
+    "max_write_step_us": 96191,
+    "method_audits": {
+      "spell": 31,
+      "spell_miss": 11,
+      "pair_miss": 1,
+      "pair": 21,
+      "trace": 22,
+      "experiment": 38,
+      "experiment_miss": 2
+    },
+    "max_consecutive_misses": {
+      "dew": 2,
+      "echo": 1,
+      "wake": 1
+    },
+    "open_miss_streak": {
+      "dew": 0,
+      "echo": 0,
+      "wake": 0
+    },
+    "resolved_streaks": {
+      "echo": 8,
+      "wake": 1,
+      "dew": 3
+    },
+    "trials": 40,
+    "trial_energy": 1040,
+    "zero_salt_samples": 5,
+    "zero_camp_food_samples": 0,
+    "wallet_peak_share": 0.528,
+    "max_pages": 60,
+    "max_memories": 32,
+    "salt60": {
+      "delivered": 498,
+      "demand": 3904,
+      "dry_shifts": 80,
+      "empty": 121,
+      "loads": 503,
+      "shifts": 1439,
+      "short": 174,
+      "sum_stock": 16786,
+      "cargo": 5
+    }
+  },
+  "C": {
+    "seed": "555988177132513295703042",
+    "seconds": 28800,
+    "steps": 288000,
+    "segments": 16,
+    "game_sha256": "5c33d86f499ba3780456cc84bc2ddc2db176012df2cc8e8d1dbaab31699533d7",
+    "flow": {
+      "spawns": 67,
+      "dry_steps": 22893,
+      "unit_seconds": 67900,
+      "wound_seconds": 2365,
+      "wound_with_stock_seconds": 1725,
+      "survey": 128,
+      "drop": 34,
+      "sale": 24,
+      "load": 19,
+      "deliver": 19,
+      "smelt": 22,
+      "bind": 6,
+      "heal": 2
+    },
+    "pressure": {
+      "below_forecast": 12,
+      "ore_elsewhere_only": 9,
+      "sufficient_with_ore_left_in_crew": 33,
+      "spare_elsewhere_only": 1
+    },
+    "sales": {
+      "station": 19,
+      "wound": 1,
+      "forge": 4
+    },
+    "commerce": {
+      "paid_credit": 48,
+      "freight_in_existing_contracts": 76,
+      "treated_immediately": 1,
+      "station_to_cast_count": 18,
+      "station_to_cast_max_s": 193.4,
+      "station_to_cast_median_s": 112.15,
+      "furnace_delay_max_s": 33.4,
+      "furnace_delay_median_s": 17.75
+    },
+    "final_stock": 4,
+    "pending": 1,
+    "peak_bag_stock": 5,
+    "held_distance_estimate": 145500,
+    "dry_seconds": 2289.3,
+    "salt_delivery_runs": 609,
+    "wealth": 2622,
+    "shells": 2416,
+    "credit_top_share_peak": 0.3242,
+    "goods_sent": {
+      "book": 678,
+      "meal": 764,
+      "ore": 688,
+      "type": 684
+    },
+    "hourly_freight": [
+      {
+        "book": 74,
+        "meal": 96,
+        "ore": 86,
+        "type": 78
+      },
+      {
+        "book": 84,
+        "meal": 90,
+        "ore": 86,
+        "type": 86
+      },
+      {
+        "book": 84,
+        "meal": 98,
+        "ore": 84,
+        "type": 86
+      },
+      {
+        "book": 92,
+        "meal": 96,
+        "ore": 88,
+        "type": 88
+      },
+      {
+        "book": 84,
+        "meal": 98,
+        "ore": 86,
+        "type": 86
+      },
+      {
+        "book": 86,
+        "meal": 94,
+        "ore": 84,
+        "type": 86
+      },
+      {
+        "book": 84,
+        "meal": 94,
+        "ore": 86,
+        "type": 86
+      },
+      {
+        "book": 90,
+        "meal": 98,
+        "ore": 88,
+        "type": 88
+      }
+    ],
+    "orders": 1409,
+    "made": {
+      "book": 682,
+      "meal": 764,
+      "ore": 671,
+      "type": 690
+    },
+    "used": {
+      "book": 676,
+      "meal": 762,
+      "ore": 690,
+      "type": 682
+    },
+    "ore_manifest_units_not_night": 669,
+    "cancelled": 0,
+    "short_cash_samples": 0,
+    "returns": 0,
+    "events": 8348,
+    "commissions": 140,
+    "active": {
+      "scout": 2,
+      "weave": 4,
+      "guard": 1,
+      "aid": 2
+    },
+    "people": {
+      "lian": {
+        "role": "trade",
+        "active": "scout",
+        "primary": "scout",
+        "learned": [
+          "scout"
+        ],
+        "applied": [
+          "scout"
+        ],
+        "retrainings": 0,
+        "observed_changes": 0,
+        "trips": 126,
+        "shipments": 126,
+        "credit": 14,
+        "shells": 11,
+        "peak_credit": 18,
+        "final_ore": 0,
+        "peak_ore": 0,
+        "peak_bag": 1,
+        "ore_events": {},
+        "bought": 0,
+        "max_static_s": 20,
+        "job_samples": {
+          "sleep": 28,
+          "other": 50,
+          "east_pier": 6,
+          "report": 2,
+          "supplies": 1,
+          "book_basalt": 1,
+          "east_home": 5,
+          "east_market": 2,
+          "east_inn": 1
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "post": {
+            "route": "chart",
+            "first_seen_s": 2100
+          }
+        },
+        "hourly_shipments": [
+          15,
+          16,
+          15,
+          15,
+          17,
+          15,
+          17,
+          16
+        ],
+        "operator_completed": 169,
+        "operator_failed": 20
+      },
+      "mi": {
+        "role": "lead",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "guard",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave",
+          "aid"
+        ],
+        "retrainings": 1,
+        "observed_changes": 1,
+        "trips": 229,
+        "shipments": 186,
+        "credit": 60,
+        "shells": 0,
+        "peak_credit": 60,
+        "final_ore": 1,
+        "peak_ore": 2,
+        "peak_bag": 8,
+        "ore_events": {
+          "drop": 16,
+          "sale": 15
+        },
+        "bought": 0,
+        "max_static_s": 45,
+        "job_samples": {
+          "other": 52,
+          "sleep": 18,
+          "report": 2,
+          "east_market": 6,
+          "east_pier": 5,
+          "east_wax": 1,
+          "east_reed": 4,
+          "pair": 3,
+          "east_echo": 1,
+          "forage": 2,
+          "east_home": 2
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "den": {
+            "route": "snare",
+            "first_seen_s": 900
+          },
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 1500
+          }
+        },
+        "hourly_shipments": [
+          25,
+          20,
+          24,
+          24,
+          24,
+          23,
+          22,
+          24
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "shi": {
+        "role": "venture",
+        "active": "guard",
+        "primary": "guard",
+        "learned": [
+          "guard",
+          "scout"
+        ],
+        "applied": [
+          "guard",
+          "scout"
+        ],
+        "retrainings": 0,
+        "observed_changes": 0,
+        "trips": 248,
+        "shipments": 191,
+        "credit": 72,
+        "shells": 0,
+        "peak_credit": 73,
+        "final_ore": 1,
+        "peak_ore": 3,
+        "peak_bag": 5,
+        "ore_events": {
+          "drop": 16,
+          "sale": 9,
+          "bind": 6
+        },
+        "bought": 0,
+        "max_static_s": 45,
+        "job_samples": {
+          "other": 50,
+          "sleep": 18,
+          "east_market": 7,
+          "east_home": 7,
+          "east_pier": 4,
+          "east_reed": 3,
+          "cook": 1,
+          "east_cache": 1,
+          "pair": 3,
+          "east_pump": 1,
+          "forage": 1
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "den": {
+            "route": "snare",
+            "first_seen_s": 900
+          },
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 1500
+          }
+        },
+        "hourly_shipments": [
+          22,
+          24,
+          26,
+          26,
+          23,
+          23,
+          24,
+          23
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "tao": {
+        "role": "care",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave",
+          "aid"
+        ],
+        "retrainings": 2,
+        "observed_changes": 3,
+        "trips": 255,
+        "shipments": 213,
+        "credit": 71,
+        "shells": 0,
+        "peak_credit": 78,
+        "final_ore": 1,
+        "peak_ore": 1,
+        "peak_bag": 10,
+        "ore_events": {
+          "drop": 1
+        },
+        "bought": 0,
+        "max_static_s": 45,
+        "job_samples": {
+          "east_pier": 12,
+          "east_home": 14,
+          "other": 43,
+          "east_wax": 1,
+          "equip_blade": 1,
+          "report": 2,
+          "sleep": 19,
+          "east_market": 1,
+          "east_forge": 2,
+          "east_inn": 1
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 900
+          },
+          "post": {
+            "route": "beacon",
+            "first_seen_s": 1500
+          },
+          "den": {
+            "route": "feed",
+            "first_seen_s": 2100
+          }
+        },
+        "hourly_shipments": [
+          25,
+          27,
+          26,
+          26,
+          27,
+          25,
+          28,
+          29
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "wan": {
+        "role": "care",
+        "active": "aid",
+        "primary": "aid",
+        "learned": [
+          "aid"
+        ],
+        "applied": [
+          "aid"
+        ],
+        "retrainings": 0,
+        "observed_changes": 0,
+        "trips": 124,
+        "shipments": 126,
+        "credit": 14,
+        "shells": 1,
+        "peak_credit": 17,
+        "final_ore": 0,
+        "peak_ore": 0,
+        "peak_bag": 1,
+        "ore_events": {},
+        "bought": 0,
+        "max_static_s": 60,
+        "job_samples": {
+          "east_home": 6,
+          "other": 46,
+          "supplies": 2,
+          "sleep": 24,
+          "book_reed": 1,
+          "east_wax": 6,
+          "east_pier": 4,
+          "supply": 1,
+          "east_market": 4,
+          "report": 2
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "post": {
+            "route": "beacon",
+            "first_seen_s": 6000
+          },
+          "kiln": {
+            "route": "flue",
+            "first_seen_s": 7200
+          }
+        },
+        "hourly_shipments": [
+          14,
+          15,
+          16,
+          16,
+          15,
+          17,
+          16,
+          17
+        ],
+        "operator_completed": 262,
+        "operator_failed": 17
+      },
+      "wu": {
+        "role": "venture",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "guard",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave"
+        ],
+        "retrainings": 2,
+        "observed_changes": 2,
+        "trips": 189,
+        "shipments": 168,
+        "credit": 14,
+        "shells": 0,
+        "peak_credit": 38,
+        "final_ore": 0,
+        "peak_ore": 0,
+        "peak_bag": 6,
+        "ore_events": {
+          "heal": 1
+        },
+        "bought": 1,
+        "max_static_s": 45,
+        "job_samples": {
+          "other": 34,
+          "seek_rill": 1,
+          "report": 12,
+          "east_home": 5,
+          "east_pier": 3,
+          "sleep": 22,
+          "east_vault": 7,
+          "east_cache": 3,
+          "east_forge": 1,
+          "east_market": 5,
+          "botany": 3
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "post": {
+            "route": "chart",
+            "first_seen_s": 900
+          }
+        },
+        "hourly_shipments": [
+          20,
+          22,
+          20,
+          22,
+          20,
+          22,
+          22,
+          20
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "xia": {
+        "role": "venture",
+        "active": "weave",
+        "primary": "weave",
+        "learned": [
+          "aid",
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave",
+          "aid"
+        ],
+        "retrainings": 1,
+        "observed_changes": 2,
+        "trips": 193,
+        "shipments": 167,
+        "credit": 18,
+        "shells": 0,
+        "peak_credit": 33,
+        "final_ore": 0,
+        "peak_ore": 0,
+        "peak_bag": 6,
+        "ore_events": {},
+        "bought": 0,
+        "max_static_s": 35,
+        "job_samples": {
+          "other": 39,
+          "sleep": 13,
+          "book_spark": 1,
+          "cook": 2,
+          "east_echo": 6,
+          "report": 9,
+          "pipe": 4,
+          "east_market": 8,
+          "east_pump": 3,
+          "east_home": 6,
+          "east_vault": 1,
+          "east_pier": 4
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "kiln": {
+            "route": "flue",
+            "first_seen_s": 900
+          }
+        },
+        "hourly_shipments": [
+          22,
+          22,
+          19,
+          22,
+          21,
+          19,
+          20,
+          22
+        ],
+        "operator_completed": 0,
+        "operator_failed": 0
+      },
+      "xiu": {
+        "role": "lead",
+        "active": "aid",
+        "primary": "aid",
+        "learned": [
+          "aid"
+        ],
+        "applied": [
+          "aid"
+        ],
+        "retrainings": 0,
+        "observed_changes": 0,
+        "trips": 129,
+        "shipments": 123,
+        "credit": 15,
+        "shells": 7,
+        "peak_credit": 19,
+        "final_ore": 0,
+        "peak_ore": 0,
+        "peak_bag": 3,
+        "ore_events": {},
+        "bought": 0,
+        "max_static_s": 30,
+        "job_samples": {
+          "other": 51,
+          "sleep": 22,
+          "report": 3,
+          "east_cache": 2,
+          "east_market": 2,
+          "east_home": 3,
+          "forage": 9,
+          "east_pier": 3,
+          "east_pump": 1
+        },
+        "longest_same_job_samples": 1,
+        "voyages": {
+          "post": {
+            "route": "beacon",
+            "first_seen_s": 5700
+          }
+        },
+        "hourly_shipments": [
+          13,
+          15,
+          16,
+          17,
+          15,
+          15,
+          16,
+          16
+        ],
+        "operator_completed": 178,
+        "operator_failed": 6
+      },
+      "yan": {
+        "role": "venture",
+        "active": "scout",
+        "primary": "scout",
+        "learned": [
+          "scout",
+          "weave"
+        ],
+        "applied": [
+          "scout",
+          "weave"
+        ],
+        "retrainings": 0,
+        "observed_changes": 0,
+        "trips": 128,
+        "shipments": 115,
+        "credit": 12,
+        "shells": 3,
+        "peak_credit": 26,
+        "final_ore": 0,
+        "peak_ore": 1,
+        "peak_bag": 3,
+        "ore_events": {
+          "drop": 1,
+          "heal": 1
+        },
+        "bought": 0,
+        "max_static_s": 15,
+        "job_samples": {
+          "sleep": 20,
+          "other": 52,
+          "equip_guard": 1,
+          "east_echo": 6,
+          "east_home": 3,
+          "east_market": 3,
+          "voy_kiln": 1,
+          "report": 2,
+          "forage": 6,
+          "supplies": 1,
+          "east_pier": 1
+        },
+        "longest_same_job_samples": 2,
+        "voyages": {
+          "kiln": {
+            "route": "pool",
+            "first_seen_s": 10800
+          }
+        },
+        "hourly_shipments": [
+          13,
+          13,
+          14,
+          14,
+          15,
+          16,
+          14,
+          16
+        ],
+        "operator_completed": 173,
+        "operator_failed": 8
+      }
+    },
+    "progress_by_second": {
+      "1800": {
+        "primary": {
+          "scout": 5,
+          "guard": 2,
+          "aid": 2
+        },
+        "learned_count": {
+          "1": 5,
+          "2": 4
+        },
+        "learned": 13,
+        "applied": 7,
+        "reports": 8,
+        "reporters": 5,
+        "retrainings": 1
+      },
+      "3600": {
+        "primary": {
+          "scout": 4,
+          "guard": 2,
+          "aid": 3
+        },
+        "learned_count": {
+          "1": 5,
+          "2": 4
+        },
+        "learned": 13,
+        "applied": 7,
+        "reports": 10,
+        "reporters": 6,
+        "retrainings": 2
+      },
+      "7200": {
+        "primary": {
+          "scout": 2,
+          "weave": 3,
+          "guard": 1,
+          "aid": 3
+        },
+        "learned_count": {
+          "1": 4,
+          "3": 2,
+          "2": 3
+        },
+        "learned": 16,
+        "applied": 14,
+        "reports": 13,
+        "reporters": 8,
+        "retrainings": 5
+      },
+      "14400": {
+        "primary": {
+          "scout": 2,
+          "weave": 4,
+          "guard": 1,
+          "aid": 2
+        },
+        "learned_count": {
+          "1": 3,
+          "3": 3,
+          "2": 3
+        },
+        "learned": 18,
+        "applied": 16,
+        "reports": 14,
+        "reporters": 9,
+        "retrainings": 6
+      },
+      "28800": {
+        "primary": {
+          "scout": 2,
+          "weave": 4,
+          "guard": 1,
+          "aid": 2
+        },
+        "learned_count": {
+          "1": 3,
+          "4": 1,
+          "2": 2,
+          "3": 3
+        },
+        "learned": 20,
+        "applied": 18,
+        "reports": 14,
+        "reporters": 9,
+        "retrainings": 6
+      }
+    },
+    "stories": {
+      "chart": 2,
+      "snare": 2,
+      "pool": 4,
+      "beacon": 3,
+      "feed": 1,
+      "flue": 2
+    },
+    "learned": {
+      "scout": 7,
+      "aid": 5,
+      "guard": 3,
+      "weave": 5
+    },
+    "applied": {
+      "scout": 7,
+      "weave": 5,
+      "aid": 5,
+      "guard": 1
+    },
+    "max_static_s": 60,
+    "max_job_samples": 2,
+    "stationary_180s": [],
+    "audits": 128,
+    "repairs": 12,
+    "review": {
+      "solo": {
+        "passed": 93,
+        "repair_actions": 9,
+        "partial": 13,
+        "eventually_repaired": 13
+      },
+      "trace": {
+        "passed": 22,
+        "repair_actions": 0
+      },
+      "spell": {
+        "partial": 13,
+        "eventually_repaired": 13,
+        "passed": 34,
+        "repair_actions": 0
+      },
+      "pair": {
+        "passed": 20,
+        "repair_actions": 3,
+        "partial": 2,
+        "eventually_repaired": 2
+      },
+      "experiment": {
+        "passed": 37,
+        "repair_actions": 9
+      }
+    },
+    "partial": 15,
+    "cases": 128,
+    "snapshot_bytes": 47090,
+    "snapshot_peak": 47562,
+    "heap_peak": 46190527,
+    "write_steps": 12802,
+    "write_bytes": 581877251,
+    "median_p95_us": 1119.5,
+    "median_p99_us": 12369.0,
+    "max_step_us": 111270,
+    "max_write_step_us": 111270,
+    "method_audits": {
+      "trace": 22,
+      "spell_miss": 13,
+      "pair": 20,
+      "pair_miss": 2,
+      "experiment": 37,
+      "spell": 34
+    },
+    "max_consecutive_misses": {
+      "dew": 1,
+      "echo": 4,
+      "wake": 1
+    },
+    "open_miss_streak": {
+      "dew": 0,
+      "echo": 0,
+      "wake": 0
+    },
+    "resolved_streaks": {
+      "wake": 2,
+      "echo": 6,
+      "dew": 4
+    },
+    "trials": 37,
+    "trial_energy": 962,
+    "zero_salt_samples": 5,
+    "zero_camp_food_samples": 0,
+    "wallet_peak_share": 0.472,
+    "max_pages": 60,
+    "max_memories": 32,
+    "salt60": {
+      "delivered": 588,
+      "demand": 4084,
+      "dry_shifts": 104,
+      "empty": 146,
+      "loads": 593,
+      "shifts": 1439,
+      "short": 217,
+      "sum_stock": 15955,
+      "cargo": 5
+    }
+  }
+}

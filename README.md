@@ -1,5 +1,13 @@
 # 山外旅人 · 路边的三件事
 
+Phase 6.0 RC · 2D 横屏试玩候选 · `codex/phase-6.0-rc`
+
+[下载独立试玩 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/860e1727fd3903a0de8bc9dc91fab03d98b2294c/MountainTraveler-Phase6.0-RC-Standalone.apk) · [下载常规 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/860e1727fd3903a0de8bc9dc91fab03d98b2294c/MountainTraveler-Phase6.0-RC.apk) · [安装与试玩](docs/phase60-play.md) · [验收报告](docs/phase60-report.md) · [桌面自动试玩录像](https://raw.githubusercontent.com/godblack3610/AI-phone-game/860e1727fd3903a0de8bc9dc91fab03d98b2294c/Journey60.mp4)
+
+首次试玩建议选 **独立试玩版**，离线就能开始。两款均为 Mac 历史证书，和 Windows 5.11、5.12 试游版并存，无法接管它们的存档或直接覆盖。请保留原应用和数据。
+
+## 历史版本 5.12
+
 Phase 5.12 · Android 横屏 · 2D 像素冒险 · `codex/phase-5.12`
 
 [下载独立试游 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/1a199719af0827143fe8eddb818b7d0b3109f616/MountainTraveler-5.12-Standalone-Windows.apk) · [下载常规试游 APK](https://raw.githubusercontent.com/godblack3610/AI-phone-game/1a199719af0827143fe8eddb818b7d0b3109f616/MountainTraveler-5.12-Regular-Windows.apk) · [安装与模型配置](docs/phase512-android.md) · [桌面试玩录像](docs/phase512-play.md) · [本版报告](docs/phase512-report.md)

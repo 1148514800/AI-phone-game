@@ -1,0 +1,3047 @@
+{
+ "hz": 10,
+ "seconds": 28800,
+ "chunk": 1800,
+ "mode": "headless offline, no player input",
+ "driver_sha256": "98d3ac742b4492594d872a9049494e86724d65840ddb4be86c3c7c8ec84c7d91",
+ "game_scripts_sha256": "5c33d86f499ba3780456cc84bc2ddc2db176012df2cc8e8d1dbaab31699533d7",
+ "segments": [
+  {
+   "digest": "582ad16d47b50d9cc934248dfcd23004a2fc16183500e60d2e00b3231d683438",
+   "errors": [],
+   "from": 0,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "follow": "药柜空缺 · 水道稳住，药圃得水（强度2／需2）",
+     "k": "dew",
+     "method": "spell",
+     "n": 1,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 254.69999999999,
+     "text": "白霜药圃 · 弥朔在西桥药圃施术，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "xiu"
+     ],
+     "cause": "铁铺新收12块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 护墙被矿车震松 · 只暂缓（强度2／需3）",
+     "k": "echo",
+     "method": "spell",
+     "n": 2,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 474.500000000039,
+     "text": "倒响风脉 · 岫在蜜蜡巢施术，风墙挡住飞刺",
+     "v": 0
+    },
+    {
+     "actors": [
+      "yan"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、盐荒 · 潮雾吞没灯光 · 只暂缓（强度2／需3）",
+     "k": "wake",
+     "method": "spell",
+     "n": 3,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 676.100000000085,
+     "text": "雾中归灯 · 砚灯在北灯龛施术，归灯照亮潮路",
+     "v": 1
+    },
+    {
+     "actors": [
+      "shi",
+      "wu"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需3）",
+     "k": "dew",
+     "method": "pair",
+     "n": 4,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 901.800000000136,
+     "text": "白霜药圃 · 石遥、乌澈在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi",
+      "wu"
+     ],
+     "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收18块矿，矿车过林惊起回声",
+     "follow": "连车过林、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "pair",
+     "n": 5,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 1147.90000000005,
+     "text": "倒响风脉 · 石遥、乌澈在隐树洞合勘，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "潮雾吞没灯光 · 上回未解，异象移位。季风漫过渡口，灯船偏离航道",
+     "follow": "余患1、季风 · 稳住航标，近处可避险（强度3／需3）",
+     "k": "wake",
+     "method": "trace",
+     "n": 6,
+     "offer": "依痕迹应变",
+     "origin": "本地",
+     "player": false,
+     "t": 1384.09999999984,
+     "text": "雾中归灯 · 弥朔在南灯龛挂高灯，归灯照亮潮路",
+     "v": 0
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、余患1、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需4）",
+     "k": "dew",
+     "method": "spell",
+     "n": 7,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 1596.69999999964,
+     "text": "白霜药圃 · 陶茵在逆泉眼施术，渠水流回药圃",
+     "v": 1
+    }
+   ],
+   "manual_us": 9319,
+   "new_contracts": 81,
+   "salt60": {
+    "cargo": 5,
+    "delivered": 36,
+    "demand": 250,
+    "dry_shifts": 7,
+    "empty": 11,
+    "loads": 41,
+    "shifts": 89,
+    "short": 16,
+    "sum_stock": 739
+   },
+   "seed": "285627566111048206684775",
+   "seq": 840,
+   "stationary_180s": [],
+   "to": 1800,
+   "writes_bytes": 29878931,
+   "wall_s": 13.55
+  },
+  {
+   "digest": "c40912d4e19b095f39ab3947ba19eb764add92d9e5b1240c93acba5f7c4bca79",
+   "errors": [],
+   "from": 1800,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 护墙被矿车震松 · 只暂缓（强度2／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 8,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 1838.09999999942,
+     "text": "倒响风脉 · 陶茵在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "季风 · 稳住航标，近处可避险（强度3／需2）",
+     "k": "wake",
+     "method": "trace",
+     "n": 9,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 2066.79999999922,
+     "text": "雾中归灯 · 弥朔在北灯龛挂高灯，归灯照亮潮路",
+     "v": 1
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、余患2、药柜空缺 · 水道稳住，药圃得水（强度4／需4）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 10,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 2311.79999999899,
+     "text": "白霜药圃 · 夏芒在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 2311.79999999899,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "xia"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "experiment",
+     "n": 11,
+     "offer": "独立验证回风阵",
+     "origin": "本地",
+     "player": false,
+     "t": 2542.39999999878,
+     "text": "倒响风脉 · 夏芒在蜜蜡巢实验证实回风阵，风墙挡住飞刺",
+     "trials": [
+      {
+       "at": 2542.39999999878,
+       "spells": [
+        "gale",
+        "quake"
+       ],
+       "spent": 26,
+       "who": "xia"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "wu"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 支渠再次结冰 · 只暂缓（强度2／需3）",
+     "k": "dew",
+     "method": "spell",
+     "n": 12,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 2756.59999999859,
+     "text": "白霜药圃 · 乌澈在西桥药圃施术，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "lian"
+     ],
+     "cause": "铁铺新收12块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度3／需3）",
+     "k": "echo",
+     "method": "spell",
+     "n": 13,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 2992.19999999837,
+     "text": "倒响风脉 · 涟青在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、海雾 · 稳住航标，近处可避险（强度3／需3）",
+     "k": "wake",
+     "method": "trace",
+     "n": 14,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 3223.29999999816,
+     "text": "雾中归灯 · 陶茵在南灯龛挂高灯，归灯照亮潮路",
+     "v": 0
+    },
+    {
+     "actors": [
+      "xiu"
+     ],
+     "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、余患1、药柜空缺 · 支渠再次结冰 · 只暂缓（强度3／需4）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 15,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 3462.09999999795,
+     "text": "白霜药圃 · 岫在逆泉眼实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 3462.09999999795,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "xiu"
+      }
+     ],
+     "v": 1
+    }
+   ],
+   "manual_us": 9372,
+   "new_contracts": 86,
+   "salt60": {
+    "cargo": 0,
+    "delivered": 48,
+    "demand": 252,
+    "dry_shifts": 11,
+    "empty": 15,
+    "loads": 43,
+    "shifts": 90,
+    "short": 22,
+    "sum_stock": 785
+   },
+   "seed": "285627566111048206684775",
+   "seq": 1654,
+   "stationary_180s": [],
+   "to": 3600,
+   "writes_bytes": 34782866,
+   "wall_s": 14.415
+  },
+  {
+   "digest": "6d8e5d61287826b33c8db9a21ad52fed08eb525569645990a02d559f9952fdcd",
+   "errors": [],
+   "from": 3600,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "xiu"
+     ],
+     "cause": "铁铺新收12块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 护墙被矿车震松 · 只暂缓（强度2／需3）",
+     "k": "echo",
+     "method": "spell",
+     "n": 16,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 3676.29999999775,
+     "text": "倒响风脉 · 岫在蜜蜡巢施术，风墙挡住飞刺",
+     "v": 0
+    },
+    {
+     "actors": [
+      "wu",
+      "mi"
+     ],
+     "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余1株，柜台余0株 · 灌渠结霜",
+     "follow": "药畦缺水、余患2、药柜空缺 · 水道稳住，药圃得水（强度4／需4）",
+     "k": "dew",
+     "method": "pair",
+     "n": 17,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 3902.89999999755,
+     "text": "白霜药圃 · 乌澈、弥朔在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "lian"
+     ],
+     "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收10块矿，矿车过林惊起回声",
+     "follow": "重车压道、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "experiment",
+     "n": 18,
+     "offer": "独立验证回风阵",
+     "origin": "本地",
+     "player": false,
+     "t": 4126.69999999748,
+     "text": "倒响风脉 · 涟青在隐树洞实验证实回风阵，风墙挡住飞刺",
+     "trials": [
+      {
+       "at": 4126.69999999748,
+       "spells": [
+        "gale",
+        "quake"
+       ],
+       "spent": 26,
+       "who": "lian"
+      }
+     ],
+     "v": 1
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度3／需3）",
+     "k": "dew",
+     "method": "trace",
+     "n": 19,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 4337.69999999825,
+     "text": "白霜药圃 · 陶茵在西桥药圃开西闸，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、盐荒 · 稳住航标，近处可避险（强度3／需3）",
+     "k": "wake",
+     "method": "trace",
+     "n": 20,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 4558.49999999905,
+     "text": "雾中归灯 · 弥朔在南灯龛挂高灯，归灯照亮潮路",
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "铁铺新收18块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 21,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 4799.19999999993,
+     "text": "倒响风脉 · 弥朔在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "yan"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧 · 水道稳住，药圃得水（强度3／需2）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 22,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 5041.90000000081,
+     "text": "白霜药圃 · 砚灯在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 5041.90000000081,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "yan"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "铁铺新收12块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "experiment",
+     "n": 23,
+     "offer": "独立验证回风阵",
+     "origin": "本地",
+     "player": false,
+     "t": 5278.40000000167,
+     "text": "倒响风脉 · 夏芒在隐树洞实验证实回风阵，风墙挡住飞刺",
+     "trials": [
+      {
+       "at": 5278.40000000167,
+       "spells": [
+        "gale",
+        "quake"
+       ],
+       "spent": 26,
+       "who": "xia"
+      }
+     ],
+     "v": 1
+    }
+   ],
+   "manual_us": 7713,
+   "new_contracts": 88,
+   "salt60": {
+    "cargo": 0,
+    "delivered": 53,
+    "demand": 293,
+    "dry_shifts": 13,
+    "empty": 16,
+    "loads": 53,
+    "shifts": 91,
+    "short": 28,
+    "sum_stock": 945
+   },
+   "seed": "285627566111048206684775",
+   "seq": 2492,
+   "stationary_180s": [],
+   "to": 5400,
+   "writes_bytes": 37060186,
+   "wall_s": 15.857
+  },
+  {
+   "digest": "66ed43338cac0a36d3ac04f11fe7f8ea847e72c3dbb4bf0974bf3eecb0f8ccef",
+   "errors": [],
+   "from": 5400,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "lian"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "follow": "暂稳 · 水道稳住，药圃得水（强度3／需1）",
+     "k": "dew",
+     "method": "trace",
+     "n": 24,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 5528.90000000258,
+     "text": "白霜药圃 · 涟青在西桥药圃开东闸，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "lian"
+     ],
+     "cause": "铁铺新收12块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度3／需3）",
+     "k": "echo",
+     "method": "trace",
+     "n": 25,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 5745.50000000337,
+     "text": "倒响风脉 · 涟青在隐树洞敲三拍，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "wu"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、季风 · 稳住航标，近处可避险（强度3／需3）",
+     "k": "wake",
+     "method": "spell",
+     "n": 26,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 5967.50000000418,
+     "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "药圃余1株，柜台余1株 · 灌渠结霜",
+     "follow": "暂稳 · 水道稳住，药圃得水（强度2／需1）",
+     "k": "dew",
+     "method": "spell",
+     "n": 27,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 6161.80000000489,
+     "text": "白霜药圃 · 石遥在逆泉眼施术，渠水流回药圃",
+     "v": 1
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "铁铺新收18块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 护墙被矿车震松 · 只暂缓（强度3／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 28,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 6376.80000000567,
+     "text": "倒响风脉 · 石遥在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "wan",
+      "mi"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "盐荒 · 稳住航标，近处可避险（强度3／需2）",
+     "k": "wake",
+     "method": "pair",
+     "n": 29,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 6615.00000000653,
+     "text": "雾中归灯 · 晚禾、弥朔在北灯龛合勘，归灯照亮潮路",
+     "v": 1
+    },
+    {
+     "actors": [
+      "yan"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度3／需3）",
+     "k": "dew",
+     "method": "trace",
+     "n": 30,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 6859.80000000742,
+     "text": "白霜药圃 · 砚灯在西桥药圃开西闸，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "experiment",
+     "n": 31,
+     "offer": "独立验证回风阵",
+     "origin": "本地",
+     "player": false,
+     "t": 7098.10000000829,
+     "text": "倒响风脉 · 陶茵在蜜蜡巢实验证实回风阵，风墙挡住飞刺",
+     "trials": [
+      {
+       "at": 7098.10000000829,
+       "spells": [
+        "gale",
+        "quake"
+       ],
+       "spent": 26,
+       "who": "tao"
+      }
+     ],
+     "v": 0
+    }
+   ],
+   "manual_us": 8268,
+   "new_contracts": 87,
+   "salt60": {
+    "cargo": 2,
+    "delivered": 51,
+    "demand": 270,
+    "dry_shifts": 6,
+    "empty": 11,
+    "loads": 53,
+    "shifts": 90,
+    "short": 13,
+    "sum_stock": 697
+   },
+   "seed": "285627566111048206684775",
+   "seq": 3307,
+   "stationary_180s": [],
+   "to": 7200,
+   "writes_bytes": 36979158,
+   "wall_s": 14.607
+  },
+  {
+   "digest": "30d451958938b3b8a962de43c46438f791d09147f2a3067d87c09712ec479547",
+   "errors": [],
+   "from": 7200,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度3／需3）",
+     "k": "dew",
+     "method": "trace",
+     "n": 32,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 7308.90000000906,
+     "text": "白霜药圃 · 弥朔在西桥药圃开东闸，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "lian"
+     ],
+     "cause": "铁铺新收10块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度3／需3）",
+     "k": "echo",
+     "method": "trace",
+     "n": 33,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 7532.10000000987,
+     "text": "倒响风脉 · 涟青在蜜蜡巢敲两拍，风墙挡住飞刺",
+     "v": 0
+    },
+    {
+     "actors": [
+      "wu",
+      "mi"
+     ],
+     "cause": "药圃余2株，柜台余0株 · 灌渠结霜",
+     "follow": "药畦缺水 · 水道稳住，药圃得水（强度4／需3）",
+     "k": "dew",
+     "method": "pair",
+     "n": 34,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 7754.90000001068,
+     "text": "白霜药圃 · 乌澈、弥朔在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "lian"
+     ],
+     "cause": "铁铺新收10块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度3／需3）",
+     "k": "echo",
+     "method": "trace",
+     "n": 35,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 7970.00000001146,
+     "text": "倒响风脉 · 涟青在隐树洞敲三拍，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "wu"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻 · 稳住航标，近处可避险（强度2／需2）",
+     "k": "wake",
+     "method": "spell",
+     "n": 36,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 8192.00000001227,
+     "text": "雾中归灯 · 乌澈在南灯龛施术，归灯照亮潮路",
+     "v": 0
+    },
+    {
+     "actors": [
+      "yan"
+     ],
+     "cause": "药圃余2株，柜台余1株 · 灌渠结霜",
+     "follow": "暂稳 · 水道稳住，药圃得水（强度3／需1）",
+     "k": "dew",
+     "method": "trace",
+     "n": 37,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 8435.10000001316,
+     "text": "白霜药圃 · 砚灯在西桥药圃开东闸，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "铁铺新收18块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 护墙被矿车震松 · 只暂缓（强度3／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 38,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 8668.300000014,
+     "text": "倒响风脉 · 弥朔在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "wu",
+      "tao"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、季风 · 稳住航标，近处可避险（强度3／需3）",
+     "k": "wake",
+     "method": "pair",
+     "n": 39,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 8902.50000001486,
+     "text": "雾中归灯 · 乌澈、陶茵在南灯龛合勘，归灯照亮潮路",
+     "v": 0
+    }
+   ],
+   "manual_us": 7956,
+   "new_contracts": 87,
+   "salt60": {
+    "cargo": 0,
+    "delivered": 60,
+    "demand": 285,
+    "dry_shifts": 8,
+    "empty": 14,
+    "loads": 58,
+    "shifts": 90,
+    "short": 13,
+    "sum_stock": 821
+   },
+   "seed": "285627566111048206684775",
+   "seq": 4110,
+   "stationary_180s": [],
+   "to": 9000,
+   "writes_bytes": 36866425,
+   "wall_s": 15.219
+  },
+  {
+   "digest": "8d0432dc828e49a62d66cb61cabc9945d0704c6e8a0c5f27ca3f1268d87ed418",
+   "errors": [],
+   "from": 9000,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "follow": "药柜空缺 · 水道稳住，药圃得水（强度4／需2）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 40,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 9118.90000001564,
+     "text": "白霜药圃 · 夏芒在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 9118.90000001564,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "xia"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "experiment",
+     "n": 41,
+     "offer": "独立验证回风阵",
+     "origin": "本地",
+     "player": false,
+     "t": 9347.50000001647,
+     "text": "倒响风脉 · 弥朔在蜜蜡巢实验证实回风阵，风墙挡住飞刺",
+     "trials": [
+      {
+       "at": 9347.50000001647,
+       "spells": [
+        "gale",
+        "quake"
+       ],
+       "spent": 26,
+       "who": "mi"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "yan"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药苗稀少 · 水道稳住，药圃得水（强度3／需3）",
+     "k": "dew",
+     "method": "trace",
+     "n": 42,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 9599.80000001739,
+     "text": "白霜药圃 · 砚灯在西桥药圃开西闸，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "tao",
+      "wan"
+     ],
+     "cause": "铁铺新收12块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "pair",
+     "n": 43,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 9837.30000001826,
+     "text": "倒响风脉 · 陶茵、晚禾在隐树洞合勘，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "wu",
+      "mi"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "海雾 · 稳住航标，近处可避险（强度3／需2）",
+     "k": "wake",
+     "method": "pair",
+     "n": 44,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 10091.6000000192,
+     "text": "雾中归灯 · 乌澈、弥朔在北灯龛合勘，归灯照亮潮路",
+     "v": 1
+    },
+    {
+     "actors": [
+      "wan",
+      "tao"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度3／需3）",
+     "k": "dew",
+     "method": "pair",
+     "n": 45,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 10338.3000000201,
+     "text": "白霜药圃 · 晚禾、陶茵在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "铁铺新收20块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 护墙被矿车震松 · 只暂缓（强度3／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 46,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 10552.6000000209,
+     "text": "倒响风脉 · 石遥在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "yan"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "暂时平息 · 64秒后复查，强度3／预计需3",
+     "k": "wake",
+     "method": "trace",
+     "n": 47,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 10742.6000000215,
+     "text": "雾中归灯 · 砚灯在南灯龛挂高灯，归灯照亮潮路",
+     "v": 0
+    }
+   ],
+   "manual_us": 11046,
+   "new_contracts": 88,
+   "salt60": {
+    "cargo": 0,
+    "delivered": 0,
+    "demand": 198,
+    "dry_shifts": 0,
+    "empty": 0,
+    "loads": 0,
+    "shifts": 90,
+    "short": 0,
+    "sum_stock": 1837
+   },
+   "seed": "285627566111048206684775",
+   "seq": 4923,
+   "stationary_180s": [],
+   "to": 10800,
+   "writes_bytes": 37454760,
+   "wall_s": 16.817
+  },
+  {
+   "digest": "c546a769568565bb401ec4381f105d62e60d19faf25497938e41d46f692ab6ab",
+   "errors": [],
+   "from": 10800,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "药圃余2株，柜台余1株 · 灌渠结霜",
+     "follow": "药柜空缺 · 水道稳住，药圃得水（强度3／需2）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 48,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 10963.6000000224,
+     "text": "白霜药圃 · 陶茵在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 10963.6000000224,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "tao"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "wu",
+      "tao"
+     ],
+     "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收14块矿，矿车过林惊起回声",
+     "follow": "重车压道、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "pair",
+     "n": 49,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 11195.0000000232,
+     "text": "倒响风脉 · 乌澈、陶茵在蜜蜡巢合勘，风墙挡住飞刺",
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻 · 稳住航标，近处可避险（强度3／需2）",
+     "k": "wake",
+     "method": "experiment",
+     "n": 50,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 11417.900000024,
+     "text": "雾中归灯 · 夏芒在南灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 11417.900000024,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "xia"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "药圃余2株，柜台余0株 · 灌渠结霜",
+     "follow": "药畦缺水、药柜空缺 · 水道稳住，药圃得水（强度4／需4）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 51,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 11628.9000000248,
+     "text": "白霜药圃 · 弥朔在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 11628.9000000248,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "mi"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "tao",
+      "wu"
+     ],
+     "cause": "铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "pair",
+     "n": 52,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 11885.3000000257,
+     "text": "倒响风脉 · 陶茵、乌澈在隐树洞合勘，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "shi",
+      "tao"
+     ],
+     "cause": "药圃余2株，柜台余0株 · 灌渠结霜",
+     "follow": "药畦缺水、药柜空缺 · 水道稳住，药圃得水（强度4／需4）",
+     "k": "dew",
+     "method": "pair",
+     "n": 53,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 12123.8000000266,
+     "text": "白霜药圃 · 石遥、陶茵在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "铁铺新收12块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "spell",
+     "n": 54,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 12343.5000000274,
+     "text": "倒响风脉 · 夏芒在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "暂时平息 · 64秒后复查，强度4／预计需3",
+     "k": "wake",
+     "method": "experiment",
+     "n": 55,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 12579.0000000282,
+     "text": "雾中归灯 · 夏芒在北灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 12579.0000000282,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "xia"
+      }
+     ],
+     "v": 1
+    }
+   ],
+   "manual_us": 13347,
+   "new_contracts": 88,
+   "salt60": {
+    "cargo": 2,
+    "delivered": 17,
+    "demand": 219,
+    "dry_shifts": 3,
+    "empty": 4,
+    "loads": 19,
+    "shifts": 90,
+    "short": 7,
+    "sum_stock": 1485
+   },
+   "seed": "285627566111048206684775",
+   "seq": 5721,
+   "stationary_180s": [],
+   "to": 12600,
+   "writes_bytes": 36950822,
+   "wall_s": 17.014
+  },
+  {
+   "digest": "b79de633e491da7d0fe5a3ef618aff65b78ebbc0e28e6dd39c2bf0296e97e9a8",
+   "errors": [],
+   "from": 12600,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "药圃余2株，柜台余1株 · 灌渠结霜",
+     "follow": "暂稳 · 水道稳住，药圃得水（强度4／需1）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 56,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 12800.100000029,
+     "text": "白霜药圃 · 陶茵在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 12800.100000029,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "tao"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "lian"
+     ],
+     "cause": "铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 护墙被矿车震松 · 只暂缓（强度2／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 57,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 13024.5000000299,
+     "text": "倒响风脉 · 涟青在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "lian"
+     ],
+     "cause": "药圃余2株，柜台余1株 · 灌渠结霜",
+     "follow": "药柜空缺 · 水道稳住，药圃得水（强度3／需2）",
+     "k": "dew",
+     "method": "trace",
+     "n": 58,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 13259.6000000307,
+     "text": "白霜药圃 · 涟青在西桥药圃开东闸，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、季风 · 稳住航标，近处可避险（强度3／需3）",
+     "k": "wake",
+     "method": "experiment",
+     "n": 59,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 13487.7000000315,
+     "text": "雾中归灯 · 陶茵在南灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 13487.7000000315,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "tao"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "experiment",
+     "n": 60,
+     "offer": "独立验证回风阵",
+     "origin": "本地",
+     "player": false,
+     "t": 13717.1000000324,
+     "text": "倒响风脉 · 石遥在蜜蜡巢实验证实回风阵，风墙挡住飞刺",
+     "trials": [
+      {
+       "at": 13717.1000000324,
+       "spells": [
+        "gale",
+        "quake"
+       ],
+       "spent": 26,
+       "who": "shi"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "lian"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "follow": "暂稳 · 水道稳住，药圃得水（强度3／需1）",
+     "k": "dew",
+     "method": "trace",
+     "n": 61,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 13964.8000000333,
+     "text": "白霜药圃 · 涟青在西桥药圃开东闸，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "铁铺新收14块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "spell",
+     "n": 62,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 14181.2000000341,
+     "text": "倒响风脉 · 石遥在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    }
+   ],
+   "manual_us": 12561,
+   "new_contracts": 90,
+   "salt60": {
+    "cargo": 2,
+    "delivered": 20,
+    "demand": 216,
+    "dry_shifts": 4,
+    "empty": 4,
+    "loads": 20,
+    "shifts": 90,
+    "short": 7,
+    "sum_stock": 937
+   },
+   "seed": "285627566111048206684775",
+   "seq": 6524,
+   "stationary_180s": [],
+   "to": 14400,
+   "writes_bytes": 37312325,
+   "wall_s": 17.92
+  },
+  {
+   "digest": "7d3f43ff0c888c40f4eedf18faf4cf6755107c4a04983ac9a8dc593b8920a04a",
+   "errors": [],
+   "from": 14400,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "xiu",
+      "xia"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "雾里缺盐、盐荒 · 稳住航标，近处可避险（强度4／需4）",
+     "k": "wake",
+     "method": "pair",
+     "n": 63,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 14428.600000035,
+     "text": "雾中归灯 · 岫、夏芒在南灯龛合勘，归灯照亮潮路",
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "follow": "药柜空缺 · 水道稳住，药圃得水（强度4／需2）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 64,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 14639.4000000357,
+     "text": "白霜药圃 · 弥朔在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 14639.4000000357,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "mi"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "lian"
+     ],
+     "cause": "铁铺新收14块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度3／需3）",
+     "k": "echo",
+     "method": "trace",
+     "n": 65,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 14859.8000000365,
+     "text": "倒响风脉 · 涟青在蜜蜡巢敲两拍，风墙挡住飞刺",
+     "v": 0
+    },
+    {
+     "actors": [
+      "wu",
+      "mi"
+     ],
+     "cause": "药圃余2株，柜台余0株 · 灌渠结霜",
+     "follow": "药畦缺水、药柜空缺 · 水道稳住，药圃得水（强度4／需4）",
+     "k": "dew",
+     "method": "pair",
+     "n": 66,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 15085.7000000374,
+     "text": "白霜药圃 · 乌澈、弥朔在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、盐荒 · 稳住航标，近处可避险（强度3／需3）",
+     "k": "wake",
+     "method": "experiment",
+     "n": 67,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 15303.2000000381,
+     "text": "雾中归灯 · 石遥在南灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 15303.2000000381,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "shi"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "铁铺新收18块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 68,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 15523.0000000389,
+     "text": "倒响风脉 · 夏芒在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度4／需3）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 69,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 15734.0000000397,
+     "text": "白霜药圃 · 陶茵在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 15734.0000000397,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "tao"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "暂稳 · 稳住航标，近处可避险（强度4／需1）",
+     "k": "wake",
+     "method": "experiment",
+     "n": 70,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 15963.6000000405,
+     "text": "雾中归灯 · 石遥在北灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 15963.6000000405,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "shi"
+      }
+     ],
+     "v": 1
+    },
+    {
+     "actors": [
+      "wan",
+      "tao"
+     ],
+     "cause": "铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "暂时平息 · 64秒后复查，强度4／预计需4",
+     "k": "echo",
+     "method": "pair",
+     "n": 71,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 16195.9000000414,
+     "text": "倒响风脉 · 晚禾、陶茵在隐树洞合勘，风墙挡住飞刺",
+     "v": 1
+    }
+   ],
+   "manual_us": 9612,
+   "new_contracts": 85,
+   "salt60": {
+    "cargo": 0,
+    "delivered": 37,
+    "demand": 252,
+    "dry_shifts": 6,
+    "empty": 10,
+    "loads": 35,
+    "shifts": 90,
+    "short": 15,
+    "sum_stock": 1001
+   },
+   "seed": "285627566111048206684775",
+   "seq": 7339,
+   "stationary_180s": [],
+   "to": 16200,
+   "writes_bytes": 38009174,
+   "wall_s": 17.584
+  },
+  {
+   "digest": "8ea63cfb54015980209f7c9f62f331c23e4122e7b5c6dec98364d2b074fbd670",
+   "errors": [],
+   "from": 16200,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "wu",
+      "mi"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度4／需3）",
+     "k": "dew",
+     "method": "pair",
+     "n": 72,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 16449.5000000411,
+     "text": "白霜药圃 · 乌澈、弥朔在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "wan",
+      "xia"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、盐荒 · 稳住航标，近处可避险（强度4／需3）",
+     "k": "wake",
+     "method": "pair",
+     "n": 73,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 16685.2000000377,
+     "text": "雾中归灯 · 晚禾、夏芒在南灯龛合勘，归灯照亮潮路",
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 74,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 16944.5000000339,
+     "text": "倒响风脉 · 石遥在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "follow": "药柜空缺 · 水道稳住，药圃得水（强度4／需2）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 75,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 17166.6000000307,
+     "text": "白霜药圃 · 陶茵在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 17166.6000000307,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "tao"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi",
+      "xia"
+     ],
+     "cause": "铁铺新收12块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "pair",
+     "n": 76,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 17407.0000000272,
+     "text": "倒响风脉 · 弥朔、夏芒在隐树洞合勘，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、季风 · 稳住航标，近处可避险（强度4／需3）",
+     "k": "wake",
+     "method": "experiment",
+     "n": 77,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 17627.800000024,
+     "text": "雾中归灯 · 陶茵在南灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 17627.800000024,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "tao"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "药圃余2株，柜台余0株 · 灌渠结霜",
+     "follow": "药畦缺水、药柜空缺 · 水道稳住，药圃得水（强度4／需4）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 78,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 17844.4000000208,
+     "text": "白霜药圃 · 夏芒在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 17844.4000000208,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "xia"
+      }
+     ],
+     "v": 0
+    }
+   ],
+   "manual_us": 10073,
+   "new_contracts": 91,
+   "salt60": {
+    "cargo": 0,
+    "delivered": 35,
+    "demand": 249,
+    "dry_shifts": 5,
+    "empty": 8,
+    "loads": 35,
+    "shifts": 90,
+    "short": 9,
+    "sum_stock": 742
+   },
+   "seed": "285627566111048206684775",
+   "seq": 8157,
+   "stationary_180s": [],
+   "to": 18000,
+   "writes_bytes": 38228287,
+   "wall_s": 17.917
+  },
+  {
+   "digest": "7f70135a40e4bad84ddd2e065803cb6046f72e147f69aff01d09beaf56bdabb4",
+   "errors": [],
+   "from": 18000,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "铁铺新收18块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 79,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 18062.5000000176,
+     "text": "倒响风脉 · 陶茵在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "药圃余2株，柜台余0株 · 灌渠结霜",
+     "follow": "药畦缺水、药柜空缺 · 支渠再次结冰 · 只暂缓（强度3／需4）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 80,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 18288.8000000144,
+     "text": "白霜药圃 · 石遥在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 18288.8000000144,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "shi"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、盐荒 · 稳住航标，近处可避险（强度4／需3）",
+     "k": "wake",
+     "method": "spell",
+     "n": 81,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 18512.0000000111,
+     "text": "雾中归灯 · 夏芒在南灯龛施术，归灯照亮潮路",
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 82,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 18741.0000000078,
+     "text": "倒响风脉 · 石遥在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "支渠再次结冰 · 上回未解，异象移位。药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、余患1、药柜空缺 · 水道稳住，药圃得水（强度4／需4）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 83,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 18947.5000000048,
+     "text": "白霜药圃 · 夏芒在逆泉眼实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 18947.5000000048,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "xia"
+      }
+     ],
+     "v": 1
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、季风 · 稳住航标，近处可避险（强度4／需3）",
+     "k": "wake",
+     "method": "experiment",
+     "n": 84,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 19171.4000000015,
+     "text": "雾中归灯 · 陶茵在北灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 19171.4000000015,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "tao"
+      }
+     ],
+     "v": 1
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "铁铺新收14块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "spell",
+     "n": 85,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 19396.9999999982,
+     "text": "倒响风脉 · 石遥在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "wu"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度3／需3）",
+     "k": "dew",
+     "method": "spell",
+     "n": 86,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 19626.0999999949,
+     "text": "白霜药圃 · 乌澈在西桥药圃施术，渠水流回药圃",
+     "v": 0
+    }
+   ],
+   "manual_us": 13026,
+   "new_contracts": 86,
+   "salt60": {
+    "cargo": 0,
+    "delivered": 29,
+    "demand": 232,
+    "dry_shifts": 0,
+    "empty": 1,
+    "loads": 29,
+    "shifts": 89,
+    "short": 0,
+    "sum_stock": 971
+   },
+   "seed": "285627566111048206684775",
+   "seq": 8968,
+   "stationary_180s": [],
+   "to": 19800,
+   "writes_bytes": 38001443,
+   "wall_s": 18.238
+  },
+  {
+   "digest": "4b1da122fa8615baf7587660a880039cecacd1225b86ded226c2610d75d24113",
+   "errors": [],
+   "from": 19800,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "wu",
+      "shi"
+     ],
+     "cause": "铁铺新收10块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "pair",
+     "n": 87,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 19872.1999999913,
+     "text": "倒响风脉 · 乌澈、石遥在隐树洞合勘，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻 · 稳住航标，近处可避险（强度4／需2）",
+     "k": "wake",
+     "method": "spell",
+     "n": 88,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 20100.899999988,
+     "text": "雾中归灯 · 夏芒在南灯龛施术，归灯照亮潮路",
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "药圃余1株，柜台余1株 · 灌渠结霜",
+     "follow": "药柜空缺 · 水道稳住，药圃得水（强度4／需2）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 89,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 20306.099999985,
+     "text": "白霜药圃 · 弥朔在逆泉眼实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 20306.099999985,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "mi"
+      }
+     ],
+     "v": 1
+    },
+    {
+     "actors": [
+      "wu"
+     ],
+     "cause": "铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 90,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 20533.8999999817,
+     "text": "倒响风脉 · 乌澈在蜜蜡巢施术，风墙挡住飞刺",
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "海雾 · 稳住航标，近处可避险（强度3／需2）",
+     "k": "wake",
+     "method": "trace",
+     "n": 91,
+     "offer": "依痕迹应变",
+     "origin": "本地",
+     "player": false,
+     "t": 20770.4999999782,
+     "text": "雾中归灯 · 夏芒在北灯龛挂低灯，归灯照亮潮路",
+     "v": 1
+    },
+    {
+     "actors": [
+      "wu",
+      "shi"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度4／需3）",
+     "k": "dew",
+     "method": "pair",
+     "n": 92,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 20993.599999975,
+     "text": "白霜药圃 · 乌澈、石遥在西桥药圃合勘，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "铁铺新收18块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 93,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 21222.3999999717,
+     "text": "倒响风脉 · 弥朔在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度4／需3）",
+     "k": "dew",
+     "method": "spell",
+     "n": 94,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 21477.7999999679,
+     "text": "白霜药圃 · 夏芒在西桥药圃施术，渠水流回药圃",
+     "v": 0
+    }
+   ],
+   "manual_us": 10722,
+   "new_contracts": 88,
+   "salt60": {
+    "cargo": 0,
+    "delivered": 13,
+    "demand": 216,
+    "dry_shifts": 2,
+    "empty": 3,
+    "loads": 13,
+    "shifts": 90,
+    "short": 7,
+    "sum_stock": 1243
+   },
+   "seed": "285627566111048206684775",
+   "seq": 9786,
+   "stationary_180s": [],
+   "to": 21600,
+   "writes_bytes": 38440347,
+   "wall_s": 18.044
+  },
+  {
+   "digest": "b76a15757b956c1c1a3b128df57f9f498934640e15b0aaf4f5b86742cfc3d436",
+   "errors": [],
+   "from": 21600,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "wu",
+      "mi"
+     ],
+     "cause": "铁铺新收12块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "pair",
+     "n": 95,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 21711.3999999645,
+     "text": "倒响风脉 · 乌澈、弥朔在隐树洞合勘，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "yan"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度4／需3）",
+     "k": "dew",
+     "method": "trace",
+     "n": 96,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 21946.5999999611,
+     "text": "白霜药圃 · 砚灯在西桥药圃开西闸，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、盐荒 · 稳住航标，近处可避险（强度4／需3）",
+     "k": "wake",
+     "method": "experiment",
+     "n": 97,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 22164.299999958,
+     "text": "雾中归灯 · 石遥在南灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 22164.299999958,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "shi"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "yan"
+     ],
+     "cause": "铁铺新收14块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度3／需3）",
+     "k": "echo",
+     "method": "trace",
+     "n": 98,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 22387.0999999547,
+     "text": "倒响风脉 · 砚灯在隐树洞敲三拍，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "follow": "药柜空缺 · 水道稳住，药圃得水（强度4／需2）",
+     "k": "dew",
+     "method": "spell",
+     "n": 99,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 22605.9999999515,
+     "text": "白霜药圃 · 夏芒在西桥药圃施术，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "铁铺新收10块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "spell",
+     "n": 100,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 22834.3999999482,
+     "text": "倒响风脉 · 弥朔在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、海雾 · 稳住航标，近处可避险（强度4／需3）",
+     "k": "wake",
+     "method": "spell",
+     "n": 101,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 23057.599999945,
+     "text": "雾中归灯 · 夏芒在南灯龛施术，归灯照亮潮路",
+     "v": 0
+    },
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "药圃余2株，柜台余1株 · 灌渠结霜",
+     "follow": "药柜空缺 · 水道稳住，药圃得水（强度4／需2）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 102,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 23272.5999999418,
+     "text": "白霜药圃 · 弥朔在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 23272.5999999418,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "mi"
+      }
+     ],
+     "v": 0
+    }
+   ],
+   "manual_us": 11026,
+   "new_contracts": 84,
+   "salt60": {
+    "cargo": 5,
+    "delivered": 15,
+    "demand": 252,
+    "dry_shifts": 4,
+    "empty": 7,
+    "loads": 20,
+    "shifts": 90,
+    "short": 11,
+    "sum_stock": 1282
+   },
+   "seed": "285627566111048206684775",
+   "seq": 10588,
+   "stationary_180s": [],
+   "to": 23400,
+   "writes_bytes": 37626418,
+   "wall_s": 17.694
+  },
+  {
+   "digest": "37cdfcc7f89b1e279e94977dced489c79cc47b53732fbb82aa42c5cd1d7cc2fb",
+   "errors": [],
+   "from": 23400,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 103,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 23487.9999999387,
+     "text": "倒响风脉 · 石遥在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "lian"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度3／需3）",
+     "k": "dew",
+     "method": "trace",
+     "n": 104,
+     "offer": "独自查证",
+     "origin": "本地",
+     "player": false,
+     "t": 23749.3999999349,
+     "text": "白霜药圃 · 涟青在西桥药圃开东闸，渠水流回药圃",
+     "v": 0
+    },
+    {
+     "actors": [
+      "wu",
+      "mi"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻 · 稳住航标，近处可避险（强度3／需2）",
+     "k": "wake",
+     "method": "pair",
+     "n": 105,
+     "offer": "结伴分工",
+     "origin": "本地",
+     "player": false,
+     "t": 23986.4999999314,
+     "text": "雾中归灯 · 乌澈、弥朔在北灯龛合勘，归灯照亮潮路",
+     "v": 1
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "铁铺新收18块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 106,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 24241.5999999277,
+     "text": "倒响风脉 · 夏芒在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "药圃余1株，柜台余0株 · 灌渠结霜",
+     "follow": "药畦缺水、药柜空缺 · 水道稳住，药圃得水（强度4／需4）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 107,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 24446.2999999248,
+     "text": "白霜药圃 · 石遥在逆泉眼实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 24446.2999999248,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "shi"
+      }
+     ],
+     "v": 1
+    },
+    {
+     "actors": [
+      "wu"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "季风 · 稳住航标，近处可避险（强度2／需2）",
+     "k": "wake",
+     "method": "spell",
+     "n": 108,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 24670.9999999215,
+     "text": "雾中归灯 · 乌澈在北灯龛施术，归灯照亮潮路",
+     "v": 1
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 109,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 24886.6999999183,
+     "text": "倒响风脉 · 石遥在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "药圃余2株，柜台余0株 · 灌渠结霜",
+     "follow": "药畦缺水、药柜空缺 · 水道稳住，药圃得水（强度4／需4）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 110,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 25133.3999999148,
+     "text": "白霜药圃 · 石遥在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 25133.3999999148,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "shi"
+      }
+     ],
+     "v": 0
+    }
+   ],
+   "manual_us": 10018,
+   "new_contracts": 88,
+   "salt60": {
+    "cargo": 0,
+    "delivered": 33,
+    "demand": 216,
+    "dry_shifts": 3,
+    "empty": 5,
+    "loads": 28,
+    "shifts": 90,
+    "short": 7,
+    "sum_stock": 1013
+   },
+   "seed": "285627566111048206684775",
+   "seq": 11396,
+   "stationary_180s": [],
+   "to": 25200,
+   "writes_bytes": 38035043,
+   "wall_s": 17.904
+  },
+  {
+   "digest": "e448cfae599bbd82a1e8b8ec4e5c360575f14f914ec553ee72adde992752fb3c",
+   "errors": [],
+   "from": 25200,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "mi"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、海雾 · 稳住航标，近处可避险（强度4／需3）",
+     "k": "wake",
+     "method": "experiment",
+     "n": 111,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 25365.2999999114,
+     "text": "雾中归灯 · 弥朔在南灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 25365.2999999114,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "mi"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "铁铺新收18块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 112,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 25585.2999999082,
+     "text": "倒响风脉 · 夏芒在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药柜空缺 · 水道稳住，药圃得水（强度4／需3）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 113,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 25795.9999999051,
+     "text": "白霜药圃 · 石遥在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 25795.9999999051,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "shi"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "铁铺新收10块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "spell",
+     "n": 114,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 26036.9999999016,
+     "text": "倒响风脉 · 夏芒在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "药圃余2株，柜台余1株 · 灌渠结霜",
+     "follow": "暂稳 · 水道稳住，药圃得水（强度4／需1）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 115,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 26247.1999998985,
+     "text": "白霜药圃 · 石遥在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 26247.1999998985,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "shi"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻、盐荒 · 稳住航标，近处可避险（强度4／需3）",
+     "k": "wake",
+     "method": "experiment",
+     "n": 116,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 26465.0999998954,
+     "text": "雾中归灯 · 石遥在南灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 26465.0999998954,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "shi"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "yan"
+     ],
+     "cause": "铁铺新收18块矿，矿车过林惊起回声",
+     "follow": "连车过林、矿车又至 · 护墙被矿车震松 · 只暂缓（强度3／需4）",
+     "k": "echo",
+     "method": "spell",
+     "n": 117,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 26682.1999998922,
+     "text": "倒响风脉 · 砚灯在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "药圃余3株，柜台余0株 · 灌渠结霜",
+     "follow": "水渠吃紧、药苗稀少 · 水道稳住，药圃得水（强度4／需3）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 118,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 26893.7999998891,
+     "text": "白霜药圃 · 陶茵在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 26893.7999998891,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "tao"
+      }
+     ],
+     "v": 0
+    }
+   ],
+   "manual_us": 11528,
+   "new_contracts": 89,
+   "salt60": {
+    "cargo": 0,
+    "delivered": 34,
+    "demand": 252,
+    "dry_shifts": 4,
+    "empty": 5,
+    "loads": 34,
+    "shifts": 90,
+    "short": 10,
+    "sum_stock": 1181
+   },
+   "seed": "285627566111048206684775",
+   "seq": 12209,
+   "stationary_180s": [],
+   "to": 27000,
+   "writes_bytes": 38076353,
+   "wall_s": 17.965
+  },
+  {
+   "digest": "3081f8cf8ebae5859ba5fb2ece6b3b470894cbac56af101f36b3c0fedb1610b6",
+   "errors": [],
+   "from": 27000,
+   "hz": 10,
+   "investigations": [
+    {
+     "actors": [
+      "xiu"
+     ],
+     "cause": "海雾漫过渡口，灯船偏离航道",
+     "follow": "灯船受阻 · 稳住航标，近处可避险（强度4／需2）",
+     "k": "wake",
+     "method": "experiment",
+     "n": 119,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 27085.0999998864,
+     "text": "雾中归灯 · 岫在南灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 27085.0999998864,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "xiu"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "tao"
+     ],
+     "cause": "护墙被矿车震松 · 上回未解，异象移位。铁铺新收16块矿，矿车过林惊起回声",
+     "follow": "连车过林、余患1、矿车又至 · 复核风眼，拦截飞刺（强度4／需4）",
+     "k": "echo",
+     "method": "experiment",
+     "n": 120,
+     "offer": "独立验证回风阵",
+     "origin": "本地",
+     "player": false,
+     "t": 27313.599999883,
+     "text": "倒响风脉 · 陶茵在蜜蜡巢实验证实回风阵，风墙挡住飞刺",
+     "trials": [
+      {
+       "at": 27313.599999883,
+       "spells": [
+        "gale",
+        "quake"
+       ],
+       "spent": 26,
+       "who": "tao"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "xiu"
+     ],
+     "cause": "药圃余3株，柜台余1株 · 灌渠结霜",
+     "follow": "药柜空缺 · 水道稳住，药圃得水（强度4／需2）",
+     "k": "dew",
+     "method": "experiment",
+     "n": 121,
+     "offer": "独立验证雾衣",
+     "origin": "本地",
+     "player": false,
+     "t": 27548.8999998796,
+     "text": "白霜药圃 · 岫在西桥药圃实验证实雾衣，渠水流回药圃",
+     "trials": [
+      {
+       "at": 27548.8999998796,
+       "spells": [
+        "fire",
+        "spike"
+       ],
+       "spent": 26,
+       "who": "xiu"
+      }
+     ],
+     "v": 0
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "铁铺新收14块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "spell",
+     "n": 122,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 27768.6999998764,
+     "text": "倒响风脉 · 夏芒在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "xiu"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "海雾 · 稳住航标，近处可避险（强度4／需2）",
+     "k": "wake",
+     "method": "experiment",
+     "n": 123,
+     "offer": "独立验证引航焰",
+     "origin": "本地",
+     "player": false,
+     "t": 27960.0999998736,
+     "text": "雾中归灯 · 岫在北灯龛实验证实引航焰，归灯照亮潮路",
+     "trials": [
+      {
+       "at": 27960.0999998736,
+       "spells": [
+        "bolt",
+        "fire"
+       ],
+       "spent": 26,
+       "who": "xiu"
+      }
+     ],
+     "v": 1
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "药圃余1株，柜台余0株 · 灌渠结霜",
+     "follow": "药畦缺水、药柜空缺 · 水道稳住，药圃得水（强度4／需4）",
+     "k": "dew",
+     "method": "spell",
+     "n": 124,
+     "offer": "施术应变",
+     "origin": "本地",
+     "player": false,
+     "t": 28167.2999998706,
+     "text": "白霜药圃 · 夏芒在逆泉眼施术，渠水流回药圃",
+     "v": 1
+    },
+    {
+     "actors": [
+      "shi"
+     ],
+     "cause": "铁铺新收14块矿，矿车过林惊起回声",
+     "follow": "重车压道、矿车又至 · 复核风眼，拦截飞刺（强度4／需3）",
+     "k": "echo",
+     "method": "spell",
+     "n": 125,
+     "offer": "独自施术",
+     "origin": "本地",
+     "player": false,
+     "t": 28382.5999998675,
+     "text": "倒响风脉 · 石遥在隐树洞施术，风墙挡住飞刺",
+     "v": 1
+    },
+    {
+     "actors": [
+      "xia"
+     ],
+     "cause": "季风漫过渡口，灯船偏离航道",
+     "follow": "盐荒 · 稳住航标，近处可避险（强度3／需2）",
+     "k": "wake",
+     "method": "trace",
+     "n": 126,
+     "offer": "依痕迹应变",
+     "origin": "本地",
+     "player": false,
+     "t": 28618.699999864,
+     "text": "雾中归灯 · 夏芒在北灯龛挂低灯，归灯照亮潮路",
+     "v": 1
+    }
+   ],
+   "manual_us": 11204,
+   "new_contracts": 88,
+   "salt60": {
+    "cargo": 5,
+    "delivered": 17,
+    "demand": 252,
+    "dry_shifts": 4,
+    "empty": 7,
+    "loads": 22,
+    "shifts": 90,
+    "short": 9,
+    "sum_stock": 1107
+   },
+   "seed": "285627566111048206684775",
+   "seq": 13057,
+   "stationary_180s": [],
+   "to": 28800,
+   "writes_bytes": 39860371,
+   "wall_s": 18.282
+  }
+ ],
+ "restarts": [
+  {
+   "changed": [],
+   "digest": "582ad16d47b50d9cc934248dfcd23004a2fc16183500e60d2e00b3231d683438",
+   "seconds": 1800,
+   "seq": 840
+  },
+  {
+   "changed": [],
+   "digest": "c40912d4e19b095f39ab3947ba19eb764add92d9e5b1240c93acba5f7c4bca79",
+   "seconds": 3600,
+   "seq": 1654
+  },
+  {
+   "changed": [],
+   "digest": "6d8e5d61287826b33c8db9a21ad52fed08eb525569645990a02d559f9952fdcd",
+   "seconds": 5400,
+   "seq": 2492
+  },
+  {
+   "changed": [],
+   "digest": "66ed43338cac0a36d3ac04f11fe7f8ea847e72c3dbb4bf0974bf3eecb0f8ccef",
+   "seconds": 7200,
+   "seq": 3307
+  },
+  {
+   "changed": [],
+   "digest": "30d451958938b3b8a962de43c46438f791d09147f2a3067d87c09712ec479547",
+   "seconds": 9000,
+   "seq": 4110
+  },
+  {
+   "changed": [],
+   "digest": "8d0432dc828e49a62d66cb61cabc9945d0704c6e8a0c5f27ca3f1268d87ed418",
+   "seconds": 10800,
+   "seq": 4923
+  },
+  {
+   "changed": [],
+   "digest": "c546a769568565bb401ec4381f105d62e60d19faf25497938e41d46f692ab6ab",
+   "seconds": 12600,
+   "seq": 5721
+  },
+  {
+   "changed": [],
+   "digest": "b79de633e491da7d0fe5a3ef618aff65b78ebbc0e28e6dd39c2bf0296e97e9a8",
+   "seconds": 14400,
+   "seq": 6524
+  },
+  {
+   "changed": [],
+   "digest": "7d3f43ff0c888c40f4eedf18faf4cf6755107c4a04983ac9a8dc593b8920a04a",
+   "seconds": 16200,
+   "seq": 7339
+  },
+  {
+   "changed": [],
+   "digest": "8ea63cfb54015980209f7c9f62f331c23e4122e7b5c6dec98364d2b074fbd670",
+   "seconds": 18000,
+   "seq": 8157
+  },
+  {
+   "changed": [],
+   "digest": "7f70135a40e4bad84ddd2e065803cb6046f72e147f69aff01d09beaf56bdabb4",
+   "seconds": 19800,
+   "seq": 8968
+  },
+  {
+   "changed": [],
+   "digest": "4b1da122fa8615baf7587660a880039cecacd1225b86ded226c2610d75d24113",
+   "seconds": 21600,
+   "seq": 9786
+  },
+  {
+   "changed": [],
+   "digest": "b76a15757b956c1c1a3b128df57f9f498934640e15b0aaf4f5b86742cfc3d436",
+   "seconds": 23400,
+   "seq": 10588
+  },
+  {
+   "changed": [],
+   "digest": "37cdfcc7f89b1e279e94977dced489c79cc47b53732fbb82aa42c5cd1d7cc2fb",
+   "seconds": 25200,
+   "seq": 11396
+  },
+  {
+   "changed": [],
+   "digest": "e448cfae599bbd82a1e8b8ec4e5c360575f14f914ec553ee72adde992752fb3c",
+   "seconds": 27000,
+   "seq": 12209
+  },
+  {
+   "changed": [],
+   "digest": "3081f8cf8ebae5859ba5fb2ece6b3b470894cbac56af101f36b3c0fedb1610b6",
+   "seconds": 28800,
+   "seq": 13057
+  }
+ ],
+ "warnings": [],
+ "ledger": true,
+ "elapsed_s": 270.23,
+ "last_read": {
+  "digest": "3081f8cf8ebae5859ba5fb2ece6b3b470894cbac56af101f36b3c0fedb1610b6",
+  "errors": [],
+  "from": 28800,
+  "hz": 10,
+  "investigations": [],
+  "manual_us": 10708,
+  "new_contracts": 0,
+  "salt60": {
+   "cargo": 5,
+   "delivered": 0,
+   "demand": 0,
+   "dry_shifts": 0,
+   "empty": 0,
+   "loads": 0,
+   "shifts": 0,
+   "short": 0,
+   "sum_stock": 0
+  },
+  "seed": "285627566111048206684775",
+  "seq": 13058,
+  "stationary_180s": [],
+  "to": 28800,
+  "writes_bytes": 0,
+  "wall_s": 1.172
+ }
+}

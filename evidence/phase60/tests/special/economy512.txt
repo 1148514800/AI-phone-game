@@ -1,0 +1,72 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS no remote sale
+PASS blocked line of sight
+PASS wounded seller keeps own supply
+PASS no output space
+PASS no replacement while ore is stocked
+PASS does not spend money committed to an existing bid
+PASS pending decision keeps ownership
+PASS person hands one unit to an empty furnace
+PASS both ledgers reconcile and orders stay intact
+PASS one purchase before firing
+PASS pending smelt saved
+PASS pending smelt survives restart once
+PASS one ingot becomes one unit of movable type
+PASS can restock at the next shortage
+PASS last emergency unit is retained
+PASS reject forged smelting entry ["cast", -1]
+PASS reject forged smelting entry ["cast", 3]
+PASS reject forged smelting entry ["cast", 1]
+PASS reject forged smelting entry ["last", 99]
+PASS reject forged smelting entry ["bought", 3]
+PASS reject forged smelting entry ["sellers", { "player": 2 }]
+PASS reject forged smelting entry ["sellers", { "shi": 1 }]
+PASS reject forged smelting entry ["sellers", { "shi": 2.0 }]
+PASS no ledger before first sale
+PASS no local purchase until a real mine shipment
+PASS first shipment loaded
+PASS first ore delivery creates replacement demand
+PASS home protects other purchase orders
+PASS station cannot reach through a wall
+PASS one physical replacement purchase
+PASS replacement debits till and credits actual supplier
+PASS one waiting unit saved at home
+PASS reject malformed replacement ["previous_ore", 0]
+PASS reject malformed replacement ["previous_ore", 1]
+PASS reject malformed replacement ["station", -1]
+PASS reject malformed replacement ["station", "one"]
+PASS reject malformed replacement ["station", 2]
+PASS reject malformed replacement ["station_shift", 0]
+PASS reject malformed replacement ["sent", 1]
+PASS reject malformed replacement ["sent", -1]
+PASS reject malformed replacement ["cast", 1]
+PASS one less mined and only existing ore fired
+PASS bound to next real crate without another purchase
+PASS restart while en route
+PASS cancel restores crate without seller refund or second payment
+PASS next carrier loads returned material
+PASS actual handoff delivers exactly once
+PASS ordinary firing consumes replacement once
+PASS no duplicate consumption or payment
+PASS healthy traveller will not buy
+PASS leave at least one coin for provisions
+PASS no sale across a feud
+PASS player companion excluded
+PASS no trade through a wall
+PASS buyer pays seller from own purse
+PASS one powder binds exactly twelve missing health
+PASS treatment survives restart
+PASS no repeat payment after healing
+PASS adequate spell strength needs no ore
+PASS existing ward is counted
+PASS player invitation does not purchase automatically
+PASS solo traveller buys for a forecast shortfall
+PASS no repeated purchase or consumption before arrival
+PASS material adds exactly one missing layer
+PASS second pan uses a second point of effort on a direct run
+PASS explicit tool sequence keeps its effort budget
+PASS full warehouse leaves the whole cargo with its owner
+PASS urgent shipment is funded even before seasonal departure
+PASS club avoids a purchase that will not fit
+ECONOMY512 checks=69 failed=0
