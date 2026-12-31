@@ -242,6 +242,16 @@ func shift(g):
 		if h.craft==1 and h.store>=3 and c.stock<24:
 			c.stock+=1
 			h.store-=3
+	# Non-salters can work a spare pan at the pools. Reserve four units of
+	# household stores as cargo until this same household reaches the quay.
+	for h in c.homes:
+		if h.craft==1: continue
+		if h.port==3 and h.store>=4 and c.stock<9 and not h.get("pan60",false):
+			h.store-=4
+			h.pan60=true
+		elif h.port==2 and h.get("pan60",false) and c.stock<24:
+			c.stock+=1
+			h.erase("pan60")
 	c.stock=maxi(0,c.stock-(1 if c.ending=="fleet" else 2)-3*int(weather(s)==3))
 	if c.pupils>=6 and c.turns%6==0: s.market.medicine=mini(6,s.market.medicine+1) if s.market.medicine<6 else s.market.medicine
 	if c.turns%4==0 and c.fund>0 and c.club:

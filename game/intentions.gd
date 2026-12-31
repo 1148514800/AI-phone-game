@@ -46,6 +46,11 @@ static func rank(g,id):
 		var k=line.get_slice(" ",0)
 		if k in scores: scores[k]-=13 if "改道" in line else 6
 	if "盐封织谱" in a.clues: scores.salvage-=6
+	# Leave committed cargo alone. A well stocked quay is a chance for
+	# solvent crews to pursue fieldwork instead of another empty run.
+	if a.salt==0 and f.shells>=3 and s.sea.stock>=6 and need==0:
+		scores.freight-=maxi(0,12-v.trade)
+		if s.camp_stock>=3: scores.relief-=maxi(0,10-v.care)
 	return scores
 
 static func favorite(scores):

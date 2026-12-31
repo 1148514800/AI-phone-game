@@ -236,6 +236,7 @@ func _draw():
 			draw_arc(a.pos*16+Vector2(0,3),10,0.3,PI-0.3,12,tint,1.5)
 		actor(a,id)
 	actor(s.p,"hero")
+	g.voyages.escort(self)
 	if s.has("econ"):
 		for order in s.econ.orders:
 			if order.stage!="carry": continue

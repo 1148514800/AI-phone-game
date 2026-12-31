@@ -321,6 +321,7 @@ func _notification(what):
 	if what==NOTIFICATION_APPLICATION_PAUSED or what==NOTIFICATION_APPLICATION_FOCUS_OUT or what==NOTIFICATION_WM_CLOSE_REQUEST:
 		if paused: return
 		paused=true
+		frame_tick=0
 		silence_effects()
 		held=-1
 		joystick=-1
@@ -360,8 +361,31 @@ func direction():
 	return stick if joystick>=0 else d.normalized()
 
 var trace59=[0,0,0]
+# Per-session counters, deliberately outside both saves and network logs.
+var frame_tick=0
+var slow60=0
+var long60=0
+var worst60=0
+var recent_error=""
 func _process(delta):
 	if paused: return
+	var tick=Time.get_ticks_usec()
+	if frame_tick and page=="":
+		var gap=tick-frame_tick
+		slow60+=int(gap>50000)
+		long60+=int(gap>100000)
+		worst60=maxi(worst60,gap)
+	frame_tick=tick if page=="" else 0
+	if ai.failure!="":
+		recent_error="连接或应答异常"
+		if "域名" in ai.failure: recent_error="域名解析失败"
+		elif "超时" in ai.failure: recent_error="网络超时"
+		elif "TLS" in ai.failure: recent_error="TLS 验证失败"
+		elif "额度" in ai.failure: recent_error="额度不足"
+		elif "限流" in ai.failure: recent_error="服务限流"
+	if g.vault.failed: recent_error="写盘异常"
+	if personal.fault: recent_error="用量账异常"
+	if g.vault.damaged: recent_error="存档异常"
 	atlas.warm(g)
 	var mark59=Time.get_ticks_usec()
 	if not practice: link.tick(ai,Time.get_ticks_msec())

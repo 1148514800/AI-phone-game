@@ -12,7 +12,13 @@ var probe
 var probe_end=0
 var retry_at=0
 var failures=0
-const PROBE_MS=8000
+const PROBE_MS=36000
+const DNS_MS=16000
+const TLS_MS=10000
+var stage_end=0
+var retry_probe_at=0
+var probe_attempt=0
+var connecting=false
 
 # Only an explicit Restore can open this socket. No HTTP request, credentials,
 # model, payload or prior turn are sent. The first paid turn stays manual.
@@ -20,7 +26,9 @@ func recovery_left():
 	return maxi(0,retry_at-Time.get_ticks_msec())
 
 func recovery_note():
-	if recovering: return "仅检查 TLS · 不计费 · 最多再等 %d 秒"%ceili(maxi(0,probe_end-Time.get_ticks_msec())/1000.0)
+	if recovering:
+		var stage="等待重连" if retry_probe_at else "建立安全连接" if connecting else "解析域名"
+		return "%s %d/2 · 不扣次 · 最多 %d 秒"%[stage,probe_attempt,ceili(maxi(0,probe_end-Time.get_ticks_msec())/1000.0)]
 	if recovery_left()>0: return "网络或服务未就绪 · %d 秒后可手动恢复 · 不重发旧请求"%ceili(recovery_left()/1000.0)
 	return info
 
@@ -40,17 +48,37 @@ func recover(ai,cfg):
 	manual_first=false
 	recovering=true
 	info="正在检查 TLS · 不发送密钥或问题"
-	probe_end=Time.get_ticks_msec()+PROBE_MS
-	var host=cfg.base.get_slice("/",2)
+	var now=Time.get_ticks_msec()
+	probe_end=now+PROBE_MS
+	probe_attempt=0
+	start_probe(ai,now)
+	return recovering
+
+func start_probe(ai,now):
+	probe_attempt+=1
+	retry_probe_at=0
+	connecting=false
+	stage_end=mini(now+DNS_MS,probe_end)
+	var host=config.base.get_slice("/",2)
 	var port=int(host.get_slice(":",1)) if ":" in host else 443
 	probe=HTTPClient.new()
 	if probe.connect_to_host(host.get_slice(":",0),port,TLSOptions.client())!=OK:
 		finish_recovery(ai,"连接未启动")
-	return recovering
+
+# A retry is limited to an anonymous socket. No HTTP request, quota
+# reservation or queued player action enters this state machine.
+func transient(ai,now,why):
+	if probe_attempt>=2 or now+1800>=probe_end:
+		finish_recovery(ai,why)
+		return
+	if probe!=null: probe.close()
+	probe=null
+	retry_probe_at=now+1200
 
 func close_probe():
 	if probe!=null: probe.close()
 	probe=null
+	retry_probe_at=0
 	recovering=false
 
 func finish_recovery(ai,error):
@@ -67,17 +95,28 @@ func finish_recovery(ai,error):
 
 func poll_recovery(ai,now):
 	if not recovering: return
+	if ai.direct!=self:
+		close_probe()
+		return
 	if now>=probe_end:
 		finish_recovery(ai,"TLS 检查超时")
 		return
+	if retry_probe_at:
+		if now>=retry_probe_at: start_probe(ai,now)
+		return
 	var err=probe.poll()
-	match probe.get_status():
+	var status=probe.get_status()
+	if status==HTTPClient.STATUS_CONNECTING and not connecting:
+		connecting=true
+		stage_end=mini(now+TLS_MS,probe_end)
+	match status:
 		HTTPClient.STATUS_CONNECTED: finish_recovery(ai,"")
-		HTTPClient.STATUS_CANT_RESOLVE: finish_recovery(ai,"域名解析失败")
+		HTTPClient.STATUS_CANT_RESOLVE: transient(ai,now,"域名解析失败")
 		HTTPClient.STATUS_TLS_HANDSHAKE_ERROR: finish_recovery(ai,"TLS 验证失败")
-		HTTPClient.STATUS_DISCONNECTED,HTTPClient.STATUS_CANT_CONNECT,HTTPClient.STATUS_CONNECTION_ERROR: finish_recovery(ai,"网络连接失败")
+		HTTPClient.STATUS_DISCONNECTED,HTTPClient.STATUS_CANT_CONNECT,HTTPClient.STATUS_CONNECTION_ERROR: transient(ai,now,"网络连接失败")
 		_:
-			if err!=OK: finish_recovery(ai,"网络检查中断")
+			if err!=OK: transient(ai,now,"网络检查中断")
+			elif now>=stage_end: transient(ai,now,"安全连接超时" if connecting else "域名解析超时")
 
 func accepted(kind):
 	if pause_reason!="": return
@@ -233,7 +272,7 @@ func open(ai,cfg):
 	ai.nonce=id
 	ai.direct=self
 	ai.source="checking"
-	ai.check=ai.make_http(9.0)
+	ai.check=ai.make_http(30.0)
 	ai.check.request_completed.connect(checked.bind(ai,id))
 	if post(ai.check,body)!=OK: checked(-1,0,[],PackedByteArray(),ai,id)
 	return true

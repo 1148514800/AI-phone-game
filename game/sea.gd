@@ -338,6 +338,7 @@ static func valid(s):
 	for i in c.club:
 		if i not in [0,1,2,3]: return false
 	for h in c.homes:
+		if h is Dictionary and h.has("pan60") and (not h.pan60 is bool or not h.pan60 or h.get("craft")==1): return false
 		if not h is Dictionary or not h.has_all(["craft","store","port","work","trained"]) or not h.trained is bool or not h.work is int or not h.store is int or h.port not in [0,1,2,3,4] or h.craft not in [0,1,2]: return false
 	if c.has("shell_total"):
 		if c.crew!=preload("res://registry.gd").ISLAND or not c.get("shell_bank") is int or c.shell_bank<0 or not s.get("folk") is Dictionary: return false

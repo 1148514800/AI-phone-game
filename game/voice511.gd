@@ -36,7 +36,7 @@ static func describe(g,id,data,kind):
 static func reason(text):
 	# Keep a character's dissent but never publish an invented agreement.
 	if text.length()>0 and RegEx.create_from_string("不(去|接|想|打算|愿|行|成|能|方便|同意|合适|值|够)|先缓|再议|改天|算了|别去|拒绝|暂缓|等一等|走不开").search(text):
-		if not RegEx.create_from_string("保证|包在|送到|算我|有我|准时|一定|到时|说好|替你|留给|等我|明[天早晚日]|回头.{0,5}[送带给找去来]|[一二两三四五六七八九十]+[枚份袋斤个壶]|答应|成交|没问题|说定|我(这就|马上|会|去|来|负责|已经|已)|一起去|跟你走|交给我|给你|[0-9]|灯铢|铜钱|平分|已(经|完成|收到)").search(text):
+		if not RegEx.create_from_string("说好了|约定|一言为定|记我一份|交由我|我包了|放心交|保证|包在|送到|算我|有我|准时|一定|到时|说好|替你|留给|等我|明[天早晚日]|回头.{0,5}[送带给找去来]|[一二两三四五六七八九十]+[枚份袋斤个壶]|答应|成交|没问题|说定|我(这就|马上|会|去|来|负责|已经|已)|一起去|跟你走|交给我|给你|[0-9]|灯铢|铜钱|平分|已(经|完成|收到)").search(text):
 			return text
 	return ""
 

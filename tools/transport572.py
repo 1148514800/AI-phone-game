@@ -25,7 +25,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ("ai", "direct_client", "direct_meter", "direct_prompt", "secure_link",
-           "registry", "request_pool", "goals54", "facts58", "memory575")
+           "registry", "request_pool", "goals54", "facts58", "memory575", "voice511")
 BEARER = "synthetic-transport-572-only"
 # Counts are checked by the HTTP server independently of Godot's client counters.
 # Each ordinary case first posts a connection test, then one gameplay prompt.

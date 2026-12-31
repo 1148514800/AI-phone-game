@@ -202,10 +202,11 @@ def resolutions(cases):
     return table
 
 
-def evaluate(v, name, curves, extra=False):
+def evaluate(v, name, curves, extra=False, observer=None):
     folder = (WORLDS if v == "512" else ECON / v) / name
     driver = Path(__file__).with_name("world58.gd") if v == "512" else ECON / "baseline-driver/world58.gd"
     summary, rows = read(folder / "summary.json"), series(folder)
+    if observer is not None: driver = observer
     assert summary["driver_sha256"] == hashlib.sha256(driver.read_bytes()).hexdigest()
     seconds = summary["seconds"]
     assert (seconds > 28800 if extra else seconds == 28800)

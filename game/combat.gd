@@ -576,6 +576,8 @@ func harm(g,a,n,is_player=true,kind="melee",caster=""):
 		a.hurt=0.16
 		if n>6: _effect(s,"strike",a.pos,0.22,a.look)
 	a.hp=maxi(0,a.hp-n)
+	if a.get("id","")=="ironjaw512" and n>0:
+		g.voyages.strike(s,"player" if is_player else (caster if caster!="" else g.fighter),a.hp==0)
 	g.fx.append([a.pos,0.45,"-"+str(n)])
 	if a.hp!=0: return
 	if a.has("id"):

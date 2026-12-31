@@ -256,7 +256,12 @@ func bid(g,id):
 	if not pick: return false
 	var group_ids=[id]
 	var second=helper(g,id)
-	if second!="" and pick.fee>=3: group_ids.append(second)
+	# Pair up for large loads, long waits or shortages. On routine small
+	# runs a second, solvent member need not abandon their own pursuits.
+	if second!="" and pick.fee>=3:
+		var urgent=s.econ.shops[pick.dst].stock[pick.good]==0 or s.clock-pick.since>60
+		if urgent or pick.qty>=3 or s.folk[second].study.credit<4 or g.council.vocation.focus(g,second)=="trade":
+			group_ids.append(second)
 	if not g.supply.claim(g,pick.id,group_ids): return false
 	var thread=g.Social.start(g,"ship/"+str(pick.id),"运单",group_ids,shipment(g,pick)+" · 运费%d"%pick.fee)
 	g.Social.add(g,thread,"、".join(group_ids.map(g.guild.tag))+"接单前往"+g.supply.NAMES[pick.dst],"pledged",id)
@@ -521,7 +526,12 @@ func _settle(g,o,success):
 		f.jobs=["sleep"]
 		f.work=0.0
 		f.stuck=0.0
-		q.next[id]=s.clock+(38 if success else 72)
+		var interval=38 if success else 72
+		# After a paid delivery, solvent non-traders get a chance to pursue
+		# their own work. Keep hard-up carriers and trade specialists eligible.
+		if success and f.study.credit>=4 and g.council.vocation.focus(g,id)!="trade":
+			interval+=28
+		q.next[id]=s.clock+interval
 		q.solo[id]=f.trips
 	refresh(g)
 	g.guild.refresh(g)

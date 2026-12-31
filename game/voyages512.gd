@@ -31,6 +31,20 @@ func setup(g):
 	if not g.s.has("voyages"):
 		g.s.voyages={"pin":"","clue":{},"methods":{},"reports":{},"links":{},"dial":0,"bait":false,"scared":false}
 
+func strike(s,who,final):
+	if who!="player" and not s.folk.has(who): return
+	var v=s.voyages
+	if not v.has("jaw60"): v.jaw60={}
+	v.jaw60[who]="last" if final else "hit"
+
+func role(s,who):
+	var hits=s.voyages.get("jaw60",{})
+	if hits.get(who)=="last": return "亲自击退守夹兽"
+	if hits.has(who):
+		return "协助击退守夹兽" if "last" in hits.values() else "与守夹兽交过手"
+	if done(s,"den",who)=="snare": return "现场拆夹，未有参战凭据"
+	return ""
+
 static func valid(s):
 	if not s.has("voyages"):
 		if s.get("navigation")=="voyage": return false
@@ -39,6 +53,13 @@ static func valid(s):
 		return true
 	var v=s.voyages
 	if not v is Dictionary or not v.has_all(["pin","clue","reports","methods","links","dial","bait","scared"]): return false
+	var hits=v.get("jaw60",{})
+	if not hits is Dictionary or hits.values().count("last")>1: return false
+	for who in hits:
+		if (who!="player" and not s.folk.has(who)) or hits[who] not in ["last","hit"]: return false
+	if hits:
+		var beast=s.monsters.filter(func(a):return a is Dictionary and a.get("id")==FOE)
+		if beast.size()!=1 or (beast[0].get("hp",-1)==0)!=("last" in hits.values()): return false
 	if v.pin!="" and v.pin not in BOOK: return false
 	if v.dial not in [0,1] or not v.bait is bool or not v.scared is bool: return false
 	for a in [v.clue,v.methods,v.reports,v.links]:
@@ -134,8 +155,13 @@ func lesson(g,who,k,m):
 	v.reports[who][k]=m
 	var spell=SPELL[m]
 	var note=g.study.study_hint(g,who,spell)
-	g.currents.road.adventure(g,who,KEYS[m])
-	return " · "+g.study.NAMES[spell]+"进阶笔记" if note else " · "+g.study.NAMES[spell]+"旧笔记已印证"
+	var field=KEYS[m]
+	if m=="snare" and not v.get("jaw60",{}).has(who): field="scout"
+	g.currents.road.adventure(g,who,field)
+	var label=g.study.NAMES[spell]
+	if g.study.advanced(g,who,spell): return " · "+label+"「"+g.study.FORMS[spell]+"」已掌握"
+	if spell not in g.study.skills(g,who): return " · "+label+"笔记已存，先习得此术"
+	return " · "+label+("新笔记" if note else "笔记已存")+" · 施术 %d/%d"%[g.study.profile(g,who).xp.get(spell,0),g.study.NEED]
 
 func bond(g,id,k,m):
 	var v=g.s.voyages
@@ -150,6 +176,8 @@ func dispatch(g,who):
 	var lines=[]
 	for k in BOOK:
 		if done(g.s,k,who)!="": lines.append(SITE[k][-1]+"·"+OUT[done(g.s,k,who)]+("（旅人在场）" if v.links.get(who,{}).has(k) else "（独立）"))
+	var credit=role(g.s,who)
+	if credit!="": lines.append(credit)
 	return lines
 
 func story(g,page):
@@ -381,6 +409,15 @@ func proposal(g,id):
 		routes[key]=options[key]
 	var b=g.guild
 	var state={"inquiry":{"个人调查":STORY[best],"牵挂":fav[2],"方法":routes,"路线":SITE[best],"可能印证":g.study.NAMES[SPELL[m]],"曾失手":f.rounds.get("miss512_"+best,0),"实地记录":dispatch(g,id),"我会":know.duplicate(),"玩家信任":f.trust.get("player",0),"志向":life.purpose},"food":f.rations,"life":b.actor(s,id).hp,"with_player":false,"traveller":{"task":s.market.commission,"meals":s.food}}
+	var setbacks=[]
+	for event in f.mem:
+		if event.key in ["passed","lost"] and event.source=="亲历":
+			setbacks.append({"时间":event.time,"结果":event.result})
+	if setbacks: state.inquiry["过往受阻或婉拒"]=setbacks.slice(-2)
+	var unavailable=[]
+	for site in BOOK:
+		if f.rounds.has("passed512_"+site): unavailable.append(STORY[site])
+	if unavailable: state.inquiry["旅人已婉拒同行"]=unavailable
 	return {"options":offered,"status":state,"revision":f.revision,"name":b.tag(id),"traits":b.PEOPLE[id][1],"goal":life.purpose,"memories":b.recall(g,id,"inquiry","player",3)}
 
 const INTEREST={
@@ -403,13 +440,14 @@ func ready(g,id):
 	return not proposal(g,id).is_empty()
 
 func valid_speech(g,id,choice,say):
-	if choice=="decline": return true
+	if choice=="decline": return not RegEx.create_from_string("保证|算我一份|交给我|说定了|约好了|我会带|我一定|一言为定").search(say)
 	var k=choice.trim_prefix("invite_voy_").trim_prefix("voy_")
 	if k not in BOOK: return false
 	for other in BOOK:
 		if other!=k and (STORY[other] in say or SITE[other].any(func(site):return site in say)): return false
 	if not g.wild.inquiry.consistent(g,id,choice,say): return false
 	if RegEx.create_from_string("已(经)?(查|接通|拆|完成|找到|送回|学会|抄下|发出|复原)|你(已|答应)|说定了|咱们约好").search(say): return false
+	if choice.begins_with("invite_") and RegEx.create_from_string("我独自|我一个人|我自己去|不必同行|别跟来").search(say): return false
 	return choice.begins_with("invite_") or not RegEx.create_from_string("一起去|同去|一起走|跟我|你来|要不要|同行吗").search(say)
 
 func depart(g,id,choice,source,say):
@@ -506,7 +544,7 @@ func arrive(g,id,job):
 	lesson(g,id,k,m)
 	f.trips+=1
 	if g.party.id(g)==id and s.p.hp>0 and g.in_reach(loc,4.0): bond(g,id,k,m)
-	else: b.remember(g,id,"inquiry","在"+SITE[k][-1]+OUT[m])
+	else: b.remember(g,id,"inquiry","在"+SITE[k][-1]+OUT[m]+(" · "+role(s,id) if m=="snare" else ""))
 	if g.near(loc,9): g.wild.speak(g,b.tag(id)+" · "+OUT[m])
 	b.advance(g,f)
 	g.save_next=true
@@ -553,7 +591,19 @@ func draw(land):
 			for j in 3:
 				var p=at+Vector2(12*sin(t+j*1.9),-10+15*cos(t+j*1.9))
 				land.draw_rect(Rect2(p.round(),Vector2(2,2)),cold)
-	if s.voyages.bait and not s.voyages.scared: fox(land,(s.p.pos*16-s.p.look*15).round(),t)
+# Draw after the walkers. Prefer the trailing side away from the companion.
+func escort(land):
+	var g=land.g
+	var s=g.s
+	if not s.voyages.bait or s.voyages.scared: return
+	var side=-1 if s.p.look.x>0 else 1
+	var id=g.party.id(g)
+	if id!="":
+		var delta=g.guild.actor(s,id).pos-s.p.pos
+		if delta.length()<2.5 and absf(delta.x)>.15: side=-1 if delta.x>0 else 1
+	var foot=(s.p.pos*16+Vector2(17*side,4)).round()
+	land.draw_rect(Rect2(foot+Vector2(-6,0),Vector2(13,3)),Color("1f203799"))
+	fox(land,foot,land.t)
 
 func fox(land,p,t):
 	var at=p+Vector2(0,roundf(sin(t*8)))

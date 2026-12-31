@@ -38,7 +38,7 @@ static func copy(g,id):
 			var friend=F.CREW[j][0]+" · "+str(a.trust[j]) if a.trust[j] else "暂无"
 			return ["%s   /   %s   ·   %d / 4"%[t[0],a.job,i+1],[t[1]+"。想"+t[2]+"。","行踪 · "+loc+"    历练 %d   盐贝 %d   好友 "%[s.folk[a.identity].xp,a.coin]+friend,("退潮术已学会" if a.skill else "正在研习")+"   ·   "+("、".join(a.clues) if a.clues else "还没有线索"),"近况    "+(a.memory[0] if a.memory else t[5]),"船社    "+(c.name+"  %d 人  公款 %d 贝"%[c.club.size(),c.fund] if c.name else "来往两次、彼此信任后会合资"),"织校 %d/12 户   ·   盐栈 %d 包   船队到港 %d 次"%[c.pupils,c.stock,c.ships]],[BACK,["岛上来信","sea_log"],["下一位","sea_next",1]]]
 		"ship","port":
-			return ["白帆渡   /   "+("出海" if op=="ship" else "归山"),["这里的人不把死者的名字刻上石头。","他们把名字织在帆上，等风带着帆回家。","三艘船空着回来。白帆上结了雪，水手却没了踪影。","渡船免费，同行伙伴请一起靠岸。"],[["海图","sea_book"],["前往白帆渡" if op=="ship" else "返回折枝驿","sea_board",1]]]
+			return ["白帆渡   /   "+("出海" if op=="ship" else "归山"),["这里的人不把死者的名字刻上石头。","他们把名字织在帆上，等风带着帆回家。",{"beacon":"风旗台又亮了。守渡人正照着你的灯信练习回灯。","chart":"你摹下的暗流线，守渡人已记在出海图上。"}.get(g.voyages.done(s,"post"),"三艘船空着回来。白帆上结了雪，水手却没了踪影。"),"渡船免费，同行伙伴请一起靠岸。"],[["海图","sea_book"],["前往白帆渡" if op=="ship" else "返回折枝驿","sea_board",1]]]
 		"loom":
 			match c.stage:
 				0: return ["祭织屋   /   帆上的空白",["一位老妇把一块帆布举到窗前。没有名字。","“我女儿在船上。还有两个孩子。你看，布是干的。”","“山上拦住了水，潮也开始倒着走。”","“带包东边的月盐回来。染过盐，白布才肯说话。”"],[CLOSE,["我去找月盐","sea_begin",1]]]

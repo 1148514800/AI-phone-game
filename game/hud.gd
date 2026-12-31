@@ -603,7 +603,7 @@ func title_screen():
 	text(at-Vector2(0,75),"山 外 旅 人",82,PAPER,true,true)
 	text(at+Vector2(0,12),"—   盛 夏 的 雪 园   —",27,GOLD,true,true)
 	text(at+Vector2(0,78),"山下七日无泉，山上却落起了雪。",20,PAPER,true,true)
-	text(Vector2(size.x-safe-61,size.y-32),"v 5.12",18,PAPER,true,true)
+	text(Vector2(size.x-safe-61,size.y-32),"6.0 RC",18,PAPER,true,true)
 	button(at+Vector2(0,151),362,"初次启程  ·  第一封信","intro",true,72)
 	button(at+Vector2(-95,235),174,"跳过引导","begin",false,63)
 	button(at+Vector2(95,235),174,"东行灯河镇","begin_east",false,63)
@@ -746,7 +746,18 @@ func copy(id):
 			if game.scroll>0: opts.append(["更近","newer"])
 			if s.events.size()>game.scroll+5: opts.append(["更早","older"])
 			return ["手记   /   "+g.target()[0],lines,opts]
-		"help": return ["行路指南",["左手拖动走，右手按住剑连斩，双箭头闪避。","火球会爆燃，连雷打成群敌人，风刃能吹散飞刺。","施法和闪避消耗精力。干粮补 36 生命和 42 精力。","点目标栏切换路线。公会里点头像可传话或旁观。","柜台和井可休整。火塘只补部分生命，干粮有限。","桌面   WASD 走   J 剑   空格闪避   E 互动","F 火球   K 连雷   L 风刃   Q 引水   R 霜结   N 传闻   V 月返"],[["明白了","close",1]]]
+		"diagnostic60":
+			var vault=g.vault
+			var state="数据异常" if vault.damaged else "已回退恢复" if vault.recovered else "正常"
+			var net="检查中" if game.personal.recovering or game.personal.testing else "离线" if game.ai.mode!="cloud" else "直连" if game.ai.direct!=null else "游戏网关"
+			var fault=game.recent_error if game.recent_error!="" else "未记录"
+			return ["本次旅途诊断   /   6.0 RC · 33",[
+				"%s · 当前 %d FPS · 行走最长 %.1f ms"%[game.DISPLAY_LABELS[game.display_mode],Engine.get_frames_per_second(),game.worst60/1000.0],
+				"游玩间隔超过 50 ms  %d 次 · 超过 100 ms  %d 次"%[game.slow60,game.long60],
+				"伙伴连接 · "+net+"    最近异常 · "+fault,
+				"存档第 %d 代 · %s"%[vault.seq,state],
+				"仅本机查看。反馈时可截图并说明当时的操作。"],[["操作说明","help"],["返回暂停","pause",1]]]
+		"help": return ["行路指南",["左手拖动走，右手按住剑连斩，双箭头闪避。","火球会爆燃，连雷打成群敌人，风刃能吹散飞刺。","施法和闪避消耗精力。干粮补 36 生命和 42 精力。","点目标栏切换路线。公会里点头像可传话或旁观。","柜台和井可休整。火塘只补部分生命，干粮有限。","桌面   WASD 走   J 剑   空格闪避   E 互动","F 火球   K 连雷   L 风刃   Q 引水   R 霜结   N 传闻   V 月返"],[["旅途诊断","diagnostic60"],["明白了","close",1]]]
 		"desk":
 			if s.market.commission!="" and ("herb" in s.market.pocket if s.market.commission=="herb" else clues>0): return ["公会委托",["陶茵正在等这份交付。"],[["交付委托","deliver",1],["普通柜台","desk_only"]]]
 			return copy("desk_only")
