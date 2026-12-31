@@ -44,6 +44,11 @@ var mobs591=0
 var idle591=false
 var cursor591=0
 var forced591=false
+var maintain60=false
+var posts60=0
+var prev_posts60=0
+func submitted60():
+	posts60+=1
 var gpu591=false
 var hidden591=false
 var research591=""
@@ -102,6 +107,11 @@ func measure_frames():
 	if previous_us:
 		frame_ms.append((stamp-previous_us)*0.001)
 		if profile:
+			# A tick under macOS occlusion is not a rendered frame. In the
+			# separate QA arm only, submit the missing draw without a swap.
+			if maintain60 and posts60==prev_posts60:
+				RenderingServer.force_draw(false,0.0)
+				forced591=true
 			var drawn=Engine.get_frames_drawn()
 			var player=app.g.s.p.pos
 			if last591!=Vector2.ZERO and player.distance_to(last591)<2: length591+=player.distance_to(last591)
@@ -109,7 +119,8 @@ func measure_frames():
 			var costs=[]
 			if gpu591:
 				costs=[RenderingServer.viewport_get_measured_render_time_cpu(root.get_viewport_rid()),RenderingServer.viewport_get_measured_render_time_gpu(root.get_viewport_rid())]
-			profile.store_line(",".join([stamp-start,stamp-previous_us,int(root.has_focus()),int(DisplayServer.window_can_draw()),drawn-draw_count,int(forced591),capture_us,int(Performance.get_monitor(Performance.TIME_PROCESS)*1000000),int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),OS.get_static_memory_usage(),int(app.g.s.clock*1000),app.page]+app.trace59+app.g.vault.timings+costs))
+			profile.store_line(",".join([stamp-start,stamp-previous_us,int(root.has_focus()),int(DisplayServer.window_can_draw()),drawn-draw_count,int(forced591),capture_us,int(Performance.get_monitor(Performance.TIME_PROCESS)*1000000),int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),OS.get_static_memory_usage(),int(app.g.s.clock*1000),app.page]+app.trace59+app.g.vault.timings+costs+([posts60-prev_posts60] if maintain60 else [])))
+			prev_posts60=posts60
 			draw_count=drawn
 			forced591=false
 			if rendered%300==0: profile.flush()
@@ -209,7 +220,7 @@ func monitor():
 func capture():
 	# A covered desktop window may suppress swaps. Sample only real renders,
 	# never padding a missed deadline with a second copy of the last image.
-	if not DisplayServer.window_can_draw() or Engine.get_frames_drawn()==last_render:
+	if not maintain60 and (not DisplayServer.window_can_draw() or Engine.get_frames_drawn()==last_render):
 		forced591=true
 		RenderingServer.force_draw(false,0.0)
 	last_render=Engine.get_frames_drawn()
@@ -436,6 +447,8 @@ func run():
 		return
 	timeline.store_line("frame,ms")
 	var stock=OS.get_environment("MT_STOCK591")=="1"
+	maintain60=not stock and OS.get_environment("MT_RENDER60")=="1"
+	if maintain60: RenderingServer.frame_post_draw.connect(submitted60)
 	if stock: root.always_on_top=true
 	app=preload("res://main.gd").new() if stock else capture_script().new()
 	app.name="SnowGarden"
@@ -458,7 +471,7 @@ func run():
 		gpu591=OS.get_environment("MT_GPU591")=="1"
 		hidden591=OS.get_environment("MT_HIDE591")=="1"
 		if gpu591: RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
-		profile.store_line("elapsed_us,frame_us,focused,drawable,rendered,forced,readback_us,process_us,draw_calls,heap,game_ms,page,network_us,sim_us,steps,save_us,encode_us,validate_us,compare_us,io_us"+(",render_cpu_ms,render_gpu_ms" if gpu591 else ""))
+		profile.store_line("elapsed_us,frame_us,focused,drawable,rendered,forced,readback_us,process_us,draw_calls,heap,game_ms,page,network_us,sim_us,steps,save_us,encode_us,validate_us,compare_us,io_us"+(",render_cpu_ms,render_gpu_ms" if gpu591 else "")+(",submitted" if maintain60 else ""))
 		root.grab_focus()
 	if real and not await connect_live():
 		record("connection_failed")

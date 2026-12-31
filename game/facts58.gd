@@ -404,12 +404,14 @@ static func false_stock(g,id,question,answer):
 		var workshop=M.has_any(part,["柜台","驿站","火塘","公会","药箱","库房","仓库"])
 		var myself=not workshop and M.has_any(part,["我有","我手里","手头","身上","背包","包里","袋里","随身","带着","我带","我还","我缺","我只","我现","我剩"])
 		# The speaker can volunteer counts without a stock question.
-		var food=RegEx.create_from_string("(?:干粮(?:还剩|还有|有|剩|共|是)?"+nums+"("+units+")|"+nums+"("+units+")干粮)")
+		var food=RegEx.create_from_string("(?:干粮|存粮)(?:还剩|还有|有|剩|共|是)?"+nums+"("+units+"|口)?|"+nums+"("+units+"|口)?(?:干粮|存粮)")
 		if not M.has_any(part,["你有","你带","旅人有","给你","想问","买","要用","需要","你还","吗","？"]):
+			# 口粮 is a synonym, but 两口粮 is not a ledger quantity.
+			if RegEx.create_from_string(nums+"口粮").search(raw): return true
 			for item in food.search_all(part):
 				var count_text=item.get_string(1)+item.get_string(3)
 				var unit=item.get_string(2)+item.get_string(4)
-				if unit!="份" or quantity(count_text)!=(g.s.camp_stock if workshop else held["干粮"]): return true
+				if unit not in ["","份"] or quantity(count_text)!=(g.s.camp_stock if workshop else held["干粮"]): return true
 		if not current and not myself: continue
 		if M.has_any(part,["你有","你带","旅人有","你还","想问","不知道","没带过"]): continue
 		if "灯油" in part and M.has_any(part,["带着","还剩","手头有","我有","缺","耗尽","用尽","备了","带了","尚有","我还有","用完","没了"]): return true
